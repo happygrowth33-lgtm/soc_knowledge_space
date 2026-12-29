@@ -1,5 +1,7 @@
 # Find the limit of error correction
 
+**Micro Architecture Planning** · [MA-MEDIA · Media reliability envelope](../microarchitecture/MA-MEDIA.md) · [MA-READ-ECC · Tagged ECC pipeline](../microarchitecture/MA-READ-ECC.md)
+
 `V-nand-N28` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

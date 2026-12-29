@@ -1,5 +1,7 @@
 # Test each core die with a loopback
 
+**Micro Architecture Planning** · [MA-TSV-DIAG · Vertical wire diagnostics](../microarchitecture/MA-TSV-DIAG.md)
+
 `V-tsv-T09` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

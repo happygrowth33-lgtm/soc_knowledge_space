@@ -1,5 +1,7 @@
 # Keep a valid mapping across a warm reset
 
+**Micro Architecture Planning** · [MA-TABLE · Persistent boot map](../microarchitecture/MA-TABLE.md)
+
 `IP-nand-N13` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Reuse the retained table only when it still passes the integrity and configuration checks.

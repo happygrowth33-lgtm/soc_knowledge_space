@@ -1,5 +1,7 @@
 # Keep both paths to a register consistent
 
+**Micro Architecture Planning** · [MA-ADMIN · Management register file](../microarchitecture/MA-ADMIN.md) · [MA-ER-SEC · Management erase sequencer](../microarchitecture/MA-ER-SEC.md)
+
 `IP-hbf-admin_reg` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Compare mainband and sideband access to the same register. Test read-only fields, invalid addresses and the always-on region.

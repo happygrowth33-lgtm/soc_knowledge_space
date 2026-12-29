@@ -1,5 +1,7 @@
 # Support the required expert shapes
 
+**Micro Architecture Planning** · [MA-EXPERT · Expert compute tile](../microarchitecture/MA-EXPERT.md)
+
 `V-npu-R4` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

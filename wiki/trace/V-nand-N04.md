@@ -1,5 +1,7 @@
 # Make progress on writes and erases
 
+**Micro Architecture Planning** · [MA-COMMAND · NAND command arbiter](../microarchitecture/MA-COMMAND.md) · [MA-ER-AUTO · Automatic erase scheduling](../microarchitecture/MA-ER-AUTO.md)
+
 `V-nand-N04` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

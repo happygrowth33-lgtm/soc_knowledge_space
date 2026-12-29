@@ -228,6 +228,9 @@ def outputs(db):
             "Linked files and historical runs are evidence for review. Approval is recorded separately."])
         trail = " → ".join(f"[{r[t]}](../trace/{r[t]}.md)" for t in ("ard","soc","subsystem","ip","verification"))
         page += [f"## {ip}", f"**[{k}](../../index.html#sdd/{k}) · {r['title']}**", trail]
+        plans = rows("select plan,role from ma_allocation where requirement=? order by role,plan", k)
+        page.append("**Micro Architecture Planning** · " + " · ".join(
+            f"[{m}](../microarchitecture/{m}.md#{anchor}) ({role})" for m,role in plans))
         requirement = rows("select * from requirement where id=?",k)[0]
         page.append(f"**요구사항** {requirement['acceptance']}")
         if not paths:

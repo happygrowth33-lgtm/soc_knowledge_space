@@ -1,5 +1,7 @@
 # Keep the rails within their limits during shutdown
 
+**Micro Architecture Planning** · [MA-RAILS · Power sequencing](../microarchitecture/MA-RAILS.md)
+
 `V-sys-S03` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

@@ -1,5 +1,7 @@
 # Change the wear-leveling policy safely
 
+**Micro Architecture Planning** · [MA-WEAR · Wear and refresh policy](../microarchitecture/MA-WEAR.md)
+
 `IP-nand-N37` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Switch modes while the device is active. Check that only permitted moves occur and data remains intact.

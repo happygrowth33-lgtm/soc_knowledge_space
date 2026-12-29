@@ -1,5 +1,7 @@
 # Wait until both ends are ready
 
+**Micro Architecture Planning** · [MA-LINK-STATE · UCIe link control](../microarchitecture/MA-LINK-STATE.md) · [MA-START · Boot and reset sequencing](../microarchitecture/MA-START.md)
+
 `V-ucie-1064` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

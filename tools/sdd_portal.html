@@ -29,6 +29,7 @@ details{padding:11px 0;border-top:1px solid #e1e8ee;font-size:14px}summary{font-
 <div id="tiles" class="tiles"></div>
 <p class="sub">Implementation and verification rates cover assigned hardware requirements. Each shared IP requirement counts once. Models and proposals are excluded.</p>
 <div class="row" id="v8bar"></div><div id="unmapped"></div>
+<div id="ma-browser"></div>
 <div class="filters"><input type="search" id="query" aria-label="Search requirements" placeholder="Search IDs, operations, registers or files · DMA_DONE, W15, need/ecc">
 <select id="area" aria-label="Domain"><option value="">All domains</option></select>
 <select id="filter" aria-label="Review status"><option value="">All statuses</option><option value="kv260">FPGA · KV260 tested</option><option value="latestfpga">FPGA · Latest board run</option><option value="nofpga">FPGA · No board record</option><option value="required">Retest required</option><option value="review">Review scope</option><option value="covered">Linked tests passed</option><option value="unchanged">No linked changes</option><option value="diff">HBF discrepancies</option><option value="blocked">Blocked</option><option value="gap">Evidence gap</option><option value="none">No criteria</option><option value="pass">Hardware verified</option><option value="proposal">Proposals</option></select><button id="reset">Reset</button></div>
@@ -38,6 +39,7 @@ details{padding:11px 0;border-top:1px solid #e1e8ee;font-size:14px}summary{font-
 This snapshot tracks passing criteria and final approval separately. Wiki links open the latest documents. Code and run evidence link to pinned commits.</footer>
 </main>
 <script type="application/json" id="v8meta">__V8__</script>
+__PLANNING__
 __SYNC__
 <script type="application/json" id="payload">__DB__</script>
 <script>
@@ -80,7 +82,10 @@ $('v8bar').onclick=ev=>{
  const b=ev.target.closest('button');
  if(b){$('filter').value=$('filter').value===b.dataset.v8?'':b.dataset.v8; $('query').value='';render()}
 };
-const indexed=new Map(records.map(r=>[r.id,JSON.stringify(Object.values(r)).toLowerCase()]));
+const maStates=new Map(records.map(r=>[r.id,r.v8.state]));
+const maView=makePlanning(maData, root, id=>maStates.get(id));
+$('ma-browser').innerHTML=maView.picker();
+const indexed=new Map(records.map(r=>[r.id,JSON.stringify(Object.values(r)).toLowerCase()+' '+maView.search(r.id)]));
 let active=location.hash.slice(1)||'sys/S31';
 for(const d of stats)$('area').add(new Option(d.domain,d.domain));
 function show(r){
@@ -100,6 +105,7 @@ function show(r){
  $('detail').innerHTML=`<div class="row"><code>${esc(k)}</code>${tag('',r.domain)}${tag('',labels[r.implementation]||r.implementation)}${verdict(r)}</div>
  <h2>${esc(r.title)}</h2><p>${esc(r.acceptance)}</p>
  <div class="links">${main}${peer}${link('Verification record',root+'trace/'+r.verification+'.md')}</div>
+ ${maView.trace(r.id)}
  ${syncStatus.detail(r.id)}
  ${v8detail(r.v8)}
  <div class="paths">${trail('Knowledge Space',[r.ard,r.soc,r.subsystem,r.ip])}
@@ -145,6 +151,16 @@ function render(){
 }
 $('items').onclick=ev=>{const b=ev.target.closest('[data-id]');if(b){show(records.find(r=>r.id===b.dataset.id));if(innerWidth<=800)$('detail').scrollIntoView()}};
 for(const id of ['query','area','filter']) $(id).oninput=render;
-$('reset').onclick=()=>{active='sys/S31';for(const id of ['query','area','filter'])$(id).value='';render()};
+function goIP(id){
+ active=id;
+ for(const field of ['query','area','filter'])$(field).value='';
+ openPlan('',false);
+ render();
+}
+const openPlan=maView.bind(document.querySelector('main'),id=>{goIP(id);$('detail').scrollIntoView()});
+$('reset').onclick=()=>goIP('sys/S31');
+const initialPlan=Object.hasOwn(maData.plans,active)?active:'';
+if(initialPlan)active=maData.plans[initialPlan].members[0];
 render();
+if(initialPlan)openPlan(initialPlan,false);
 </script></body></html>

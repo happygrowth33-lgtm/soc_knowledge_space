@@ -1,5 +1,7 @@
 # Build the first map from factory bad-block marks
 
+**Micro Architecture Planning** · [MA-TABLE · Persistent boot map](../microarchitecture/MA-TABLE.md)
+
 `V-nand-N11` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

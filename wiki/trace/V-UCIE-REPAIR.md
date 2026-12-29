@@ -1,5 +1,7 @@
 # Agree on the replacement lanes
 
+**Micro Architecture Planning** · [MA-PROPOSED-TRAIN · Lane training and repair](../microarchitecture/MA-PROPOSED-TRAIN.md)
+
 `V-UCIE-REPAIR` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

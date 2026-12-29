@@ -1,5 +1,7 @@
 # Track flow control per channel
 
+**Micro Architecture Planning** · [MA-LINK-DATA · UCIe flit data path](../microarchitecture/MA-LINK-DATA.md)
+
 `IP-ucie-3357` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Exhaust credits on one channel and ensure the others continue to make progress without overspending their own credits.

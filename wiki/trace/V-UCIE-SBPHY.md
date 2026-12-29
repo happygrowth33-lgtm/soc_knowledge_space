@@ -1,5 +1,7 @@
 # Measure the sideband at the receiver
 
+**Micro Architecture Planning** · [MA-PROPOSED-SI · Physical lane margins](../microarchitecture/MA-PROPOSED-SI.md)
+
 `V-UCIE-SBPHY` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

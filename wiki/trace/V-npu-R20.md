@@ -1,5 +1,7 @@
 # Stay inside the die area and routing budgets
 
+**Micro Architecture Planning** · [MA-AREA · Floorplan envelopes](../microarchitecture/MA-AREA.md)
+
 `V-npu-R20` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

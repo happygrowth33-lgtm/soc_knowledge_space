@@ -1,5 +1,7 @@
 # Keep all eight SYNC bits intact
 
+**Micro Architecture Planning** · [MA-PROFILE · HBF streaming profile](../microarchitecture/MA-PROFILE.md)
+
 `IP-ucie-3366.2` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Toggle each bit across message boundaries and compare the reconstructed value at the receiver.

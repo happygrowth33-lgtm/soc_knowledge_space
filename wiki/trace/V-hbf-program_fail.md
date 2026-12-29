@@ -1,5 +1,7 @@
 # Recover from a failed page program
 
+**Micro Architecture Planning** · [MA-WR-RESP · Write completion and recovery](../microarchitecture/MA-WR-RESP.md)
+
 `V-hbf-program_fail` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

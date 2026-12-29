@@ -1,5 +1,7 @@
 # Estimate how spare wires affect stack yield
 
+**Micro Architecture Planning** · [MA-BOND · Stack connectivity](../microarchitecture/MA-BOND.md)
+
 `V-tsv-T28` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

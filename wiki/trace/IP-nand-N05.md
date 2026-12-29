@@ -1,5 +1,7 @@
 # Prevent a second command from claiming a busy plane
 
+**Micro Architecture Planning** · [MA-COMMAND · NAND command arbiter](../microarchitecture/MA-COMMAND.md)
+
 `IP-nand-N05` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Cover the delay between issuing a command and seeing its busy flag. Only one owner may use the plane.

@@ -1,5 +1,7 @@
 # Save the cause before clearing an interrupt
 
+**Micro Architecture Planning** · [MA-PROPOSED-LINKFW · Link discovery and management](../microarchitecture/MA-PROPOSED-LINKFW.md)
+
 `V-UCIE-LOG` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

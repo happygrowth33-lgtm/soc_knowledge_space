@@ -1,5 +1,7 @@
 # Retry a read at a different voltage
 
+**Micro Architecture Planning** · [MA-READ-RETRY · Read retry and remap](../microarchitecture/MA-READ-RETRY.md)
+
 `IP-hbf-retry` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Check both host and device retries. At every step, verify the requested level, retry limit, final status and returned data.

@@ -1,5 +1,7 @@
 # Check basic operations with SkyHigh SLC
 
+**Micro Architecture Planning** · [MA-PROPOSED-PROFILE · Candidate NAND devices](../microarchitecture/MA-PROPOSED-PROFILE.md)
+
 `IP-NAND-REF-01` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Use the 4 Gb S34ML04G3 as a reference for device discovery. A 4 KiB page has 256 spare bytes, too few for the current 512-byte error correction layout.

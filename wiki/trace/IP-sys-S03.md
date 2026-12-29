@@ -1,5 +1,7 @@
 # Keep the rails within their limits during shutdown
 
+**Micro Architecture Planning** · [MA-RAILS · Power sequencing](../microarchitecture/MA-RAILS.md)
+
 `IP-sys-S03` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Check the voltage differences between rails as they fall and verify the shutdown sequence.

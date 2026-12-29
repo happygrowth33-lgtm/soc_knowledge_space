@@ -1,5 +1,7 @@
 # Preserve the full 14-bit transaction ID
 
+**Micro Architecture Planning** · [MA-PROFILE · HBF streaming profile](../microarchitecture/MA-PROFILE.md)
+
 `V-ucie-3366.4` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

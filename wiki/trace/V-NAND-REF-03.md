@@ -1,5 +1,7 @@
 # Measure the power cost of a 375-layer die
 
+**Micro Architecture Planning** · [MA-PROPOSED-PROFILE · Candidate NAND devices](../microarchitecture/MA-PROPOSED-PROFILE.md)
+
 `V-NAND-REF-03` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

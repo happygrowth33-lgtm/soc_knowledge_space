@@ -1,5 +1,7 @@
 # Keep traffic safe during recalibration
 
+**Micro Architecture Planning** · [MA-PROPOSED-TRAIN · Lane training and repair](../microarchitecture/MA-PROPOSED-TRAIN.md)
+
 `V-UCIE-RECAL` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

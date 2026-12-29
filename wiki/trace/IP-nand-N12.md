@@ -1,5 +1,7 @@
 # Tell a clean shutdown from a power failure
 
+**Micro Architecture Planning** · [MA-TABLE · Persistent boot map](../microarchitecture/MA-TABLE.md)
+
 `IP-nand-N12` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Use the saved metadata to choose the correct recovery path when power returns.

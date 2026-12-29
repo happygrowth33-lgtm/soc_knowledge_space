@@ -1,5 +1,7 @@
 # UCIe adapter
 
+**Micro Architecture Planning** · [MA-CHANNEL · Channel partitioning](../microarchitecture/MA-CHANNEL.md) · [MA-FAULT · Package fault containment](../microarchitecture/MA-FAULT.md) · [MA-LINK-DATA · UCIe flit data path](../microarchitecture/MA-LINK-DATA.md) · [MA-LINK-STATE · UCIe link control](../microarchitecture/MA-LINK-STATE.md) · [MA-LOG · Channel event capture](../microarchitecture/MA-LOG.md) · [MA-PROFILE · HBF streaming profile](../microarchitecture/MA-PROFILE.md) · [MA-PROPOSED-COMPLY · Link compliance plan](../microarchitecture/MA-PROPOSED-COMPLY.md) · [MA-PROPOSED-IFACE · UCIe boundary handshakes](../microarchitecture/MA-PROPOSED-IFACE.md) · [MA-PROPOSED-REPLAY · Flit replay design review](../microarchitecture/MA-PROPOSED-REPLAY.md) · [MA-PROPOSED-SB · Sideband transaction control](../microarchitecture/MA-PROPOSED-SB.md) · [MA-PROPOSED-SI · Physical lane margins](../microarchitecture/MA-PROPOSED-SI.md) · [MA-PROPOSED-STREAM · HBF stream startup](../microarchitecture/MA-PROPOSED-STREAM.md) · [MA-START · Boot and reset sequencing](../microarchitecture/MA-START.md)
+
 `PNR-ucie_adapter_wrap` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Bring up the link, check CRCs and replay transfers after errors.

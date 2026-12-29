@@ -1,5 +1,7 @@
 # Refresh data before it becomes unreliable
 
+**Micro Architecture Planning** · [MA-WEAR · Wear and refresh policy](../microarchitecture/MA-WEAR.md)
+
 `IP-hbf-refresh` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Trigger a rewrite at the read or retention limit. Verify data, counters and concurrent reads while the mapping changes.

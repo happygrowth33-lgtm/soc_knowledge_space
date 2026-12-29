@@ -1,5 +1,7 @@
 # Measure junction temperature accurately
 
+**Micro Architecture Planning** · [MA-THERM · Thermal rate control](../microarchitecture/MA-THERM.md)
+
 `IP-sys-S08` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Compare sensor values with a calibrated reference across the supported operating range.

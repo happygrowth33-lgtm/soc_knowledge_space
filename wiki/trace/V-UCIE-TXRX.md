@@ -1,5 +1,7 @@
 # Measure signal margin at 32 GT/s
 
+**Micro Architecture Planning** · [MA-PROPOSED-SI · Physical lane margins](../microarchitecture/MA-PROPOSED-SI.md)
+
 `V-UCIE-TXRX` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

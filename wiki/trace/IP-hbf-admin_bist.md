@@ -1,5 +1,7 @@
 # Run a built-in memory test
 
+**Micro Architecture Planning** · [MA-BIST · Self-test sequencer](../microarchitecture/MA-BIST.md) · [MA-TSV-ADMIN · Repair command sequencer](../microarchitecture/MA-TSV-ADMIN.md)
+
 `IP-hbf-admin_bist` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Check pattern writes, scanning, fault detection and reporting against the vendor test plan. Record the decision if the feature is omitted.

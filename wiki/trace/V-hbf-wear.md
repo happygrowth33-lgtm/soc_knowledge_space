@@ -1,5 +1,7 @@
 # Spread erase cycles across blocks
 
+**Micro Architecture Planning** · [MA-WEAR · Wear and refresh policy](../microarchitecture/MA-WEAR.md)
+
 `V-hbf-wear` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

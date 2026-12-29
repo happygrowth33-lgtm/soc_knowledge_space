@@ -1,5 +1,7 @@
 # Replace bad blocks and report any loss of capacity
 
+**Micro Architecture Planning** · [MA-BLOCK · Bad-block retirement](../microarchitecture/MA-BLOCK.md) · [MA-READ-RETRY · Read retry and remap](../microarchitecture/MA-READ-RETRY.md)
+
 `IP-hbf-bad_blocks` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Handle factory defects and failures during use. Assign each spare once and report retired addresses when spares run out.

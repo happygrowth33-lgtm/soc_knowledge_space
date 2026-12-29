@@ -1,5 +1,7 @@
 # Enforce the production debug policy
 
+**Micro Architecture Planning** · [MA-ACCESS · Access interlocks](../microarchitecture/MA-ACCESS.md)
+
 `IP-sys-S23` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Check that a device leaving manufacturing exposes only the debug functions allowed for its lifecycle state.

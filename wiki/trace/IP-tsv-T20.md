@@ -1,5 +1,7 @@
 # Run a self-repair request
 
+**Micro Architecture Planning** · [MA-TSV-ADMIN · Repair command sequencer](../microarchitecture/MA-TSV-ADMIN.md)
+
 `IP-tsv-T20` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Issue SELF_REP and check the selected channel, operation state and completion response.

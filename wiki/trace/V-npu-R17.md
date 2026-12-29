@@ -1,5 +1,7 @@
 # Allow for clock skew between tiles
 
+**Micro Architecture Planning** · [MA-BRIDGE · Compute die bridge](../microarchitecture/MA-BRIDGE.md) · [MA-STA · Clock and reset crossings](../microarchitecture/MA-STA.md)
+
 `V-npu-R17` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

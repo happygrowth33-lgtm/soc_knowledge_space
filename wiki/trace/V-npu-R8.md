@@ -1,5 +1,7 @@
 # Keep the flash busy across context lengths
 
+**Micro Architecture Planning** · [MA-MODEL-PERF · Whole-step performance model](../microarchitecture/MA-MODEL-PERF.md)
+
 `V-npu-R8` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

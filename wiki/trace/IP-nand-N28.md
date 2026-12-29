@@ -1,5 +1,7 @@
 # Find the limit of error correction
 
+**Micro Architecture Planning** · [MA-MEDIA · Media reliability envelope](../microarchitecture/MA-MEDIA.md) · [MA-READ-ECC · Tagged ECC pipeline](../microarchitecture/MA-READ-ECC.md)
+
 `IP-nand-N28` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Inject faults below, at and above the correction limit and check both the data and the reported result.

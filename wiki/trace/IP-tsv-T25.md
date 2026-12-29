@@ -1,5 +1,7 @@
 # Provide enough power and ground connections
 
+**Micro Architecture Planning** · [MA-BOND · Stack connectivity](../microarchitecture/MA-BOND.md)
+
 `IP-tsv-T25` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Check the current in power vias and the return path under simultaneous activity.

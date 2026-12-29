@@ -10,6 +10,8 @@ The first path belongs to Knowledge Space. Concept to GDS allocations follow whe
 
 [ARD-06](../trace/ARD-06.md) → [SOC-06](../trace/SOC-06.md) → [SS-TEST](../trace/SS-TEST.md) → [IP-hbf-admin_bist](../trace/IP-hbf-admin_bist.md) → [V-hbf-admin_bist](../trace/V-hbf-admin_bist.md)
 
+**Micro Architecture Planning** · [MA-BIST](../microarchitecture/MA-BIST.md#ip-hbf-admin_bist) (primary) · [MA-TSV-ADMIN](../microarchitecture/MA-TSV-ADMIN.md#ip-hbf-admin_bist) (shared)
+
 **요구사항** 지원 형식의 패턴 쓰기·스캔·결함 검출과 결과 보고를 제조사 기준으로 확인한다. 미채택 시 공식 범위 제외를 기록한다.
 
 **Concept to GDS · primary** `ARD-RELEASE` 물리 구현과 출하 검사 → `SOC-DFT` 생산 검사와 자가 진단 → `SS-BIST` 자가 진단 → `need/admin_bist`
@@ -38,6 +40,8 @@ HBF · Lab `out` · Design graph `out`
 **[need/admin_erase](../../index.html#sdd/need/admin_erase) · Erase exactly the requested region**
 
 [ARD-06](../trace/ARD-06.md) → [SOC-06](../trace/SOC-06.md) → [SS-MGMT](../trace/SS-MGMT.md) → [IP-hbf-admin_erase](../trace/IP-hbf-admin_erase.md) → [V-hbf-admin_erase](../trace/V-hbf-admin_erase.md)
+
+**Micro Architecture Planning** · [MA-ER-SEC](../microarchitecture/MA-ER-SEC.md#ip-hbf-admin_erase) (primary) · [MA-UPDATE](../microarchitecture/MA-UPDATE.md#ip-hbf-admin_erase) (shared)
 
 **요구사항** 지정 채널·영역의 소거 범위, 동시 읽기 처리와 완료 상태를 확인한다. 지워야 할 기존 데이터가 남거나 다른 채널이 변하면 실패다.
 
@@ -91,6 +95,8 @@ HBF · Lab `tested` · Design graph `tested`
 
 [ARD-06](../trace/ARD-06.md) → [SOC-06](../trace/SOC-06.md) → [SS-MGMT](../trace/SS-MGMT.md) → [IP-hbf-admin_feature](../trace/IP-hbf-admin_feature.md) → [V-hbf-admin_feature](../trace/V-hbf-admin_feature.md)
 
+**Micro Architecture Planning** · [MA-ADMIN](../microarchitecture/MA-ADMIN.md#ip-hbf-admin_feature) (primary)
+
 **요구사항** 지원 기능마다 설정한 값을 다시 읽어 일치시킨다. 예약 필드와 미지원 값은 지정 오류를 반환하고 기존 설정을 유지한다.
 
 **Concept to GDS · primary** `ARD-CONTROL` 제어와 장애 처리 → `SOC-MGMT` 장치 관리 → `SS-ADMIN` 관리 명령 → `need/admin_feature`
@@ -121,6 +127,8 @@ HBF · Lab `tested` · Design graph `tested`
 **[need/admin_log](../../index.html#sdd/need/admin_log) · Keep accurate health and error logs**
 
 [ARD-06](../trace/ARD-06.md) → [SOC-06](../trace/SOC-06.md) → [SS-MGMT](../trace/SS-MGMT.md) → [IP-hbf-admin_log](../trace/IP-hbf-admin_log.md) → [V-hbf-admin_log](../trace/V-hbf-admin_log.md)
+
+**Micro Architecture Planning** · [MA-LOG](../microarchitecture/MA-LOG.md#ip-hbf-admin_log) (primary)
 
 **요구사항** 접근·정정·유실·실패·소거·예비 수·시간을 독립 계수하고 로그의 값, 포화, 지우기와 읽기 일관성을 대조한다.
 
@@ -161,6 +169,8 @@ HBF · Lab `open` · Design graph `open`
 
 [ARD-06](../trace/ARD-06.md) → [SOC-06](../trace/SOC-06.md) → [SS-MGMT](../trace/SS-MGMT.md) → [IP-hbf-admin_reg](../trace/IP-hbf-admin_reg.md) → [V-hbf-admin_reg](../trace/V-hbf-admin_reg.md)
 
+**Micro Architecture Planning** · [MA-ADMIN](../microarchitecture/MA-ADMIN.md#ip-hbf-admin_reg) (primary) · [MA-ER-SEC](../microarchitecture/MA-ER-SEC.md#ip-hbf-admin_reg) (shared)
+
 **요구사항** 메인밴드 관리 명령과 사이드밴드에서 상시 전원·MMIO 레지스터를 대조하고 접근권한·읽기 전용·불법 주소 처리를 확인한다.
 
 **Concept to GDS · primary** `ARD-CONTROL` 제어와 장애 처리 → `SOC-MGMT` 장치 관리 → `SS-ADMIN` 관리 명령 → `need/admin_reg`
@@ -199,6 +209,8 @@ HBF · Lab `open` · Design graph `open`
 
 [ARD-06](../trace/ARD-06.md) → [SOC-06](../trace/SOC-06.md) → [SS-MGMT](../trace/SS-MGMT.md) → [IP-hbf-admin_ucie](../trace/IP-hbf-admin_ucie.md) → [V-hbf-admin_ucie](../trace/V-hbf-admin_ucie.md)
 
+**Micro Architecture Planning** · [MA-LOG](../microarchitecture/MA-LOG.md#ip-hbf-admin_ucie) (primary)
+
 **요구사항** 실제 링크에서 발생시킨 플릿·CRC 오류·재전송·재훈련 수와 채널별 관리 명령의 값을 정확히 일치시킨다.
 
 **Concept to GDS · primary** `ARD-CONTROL` 제어와 장애 처리 → `SOC-MGMT` 장치 관리 → `SS-LOG` 상태와 경보 → `need/admin_ucie`
@@ -225,6 +237,8 @@ HBF · Lab `open` · Design graph `open`
 **[need/always_on](../../index.html#sdd/need/always_on) · Keep essential registers available during power changes**
 
 [ARD-06](../trace/ARD-06.md) → [SOC-06](../trace/SOC-06.md) → [SS-POWER](../trace/SS-POWER.md) → [IP-hbf-always_on](../trace/IP-hbf-always_on.md) → [V-hbf-always_on](../trace/V-hbf-always_on.md)
+
+**Micro Architecture Planning** · [MA-ADMIN](../microarchitecture/MA-ADMIN.md#ip-hbf-always_on) (primary)
 
 **요구사항** 주 전원 전환 및 리셋 전후에 상시 전원 레지스터의 가용성, 전압 포인터와 유지·초기화 값을 비교한다.
 
@@ -278,6 +292,8 @@ HBF · Lab `older` · Design graph `tested`
 
 [ARD-03](../trace/ARD-03.md) → [SOC-03](../trace/SOC-03.md) → [SS-FTL](../trace/SS-FTL.md) → [IP-hbf-bad_blocks](../trace/IP-hbf-bad_blocks.md) → [V-hbf-bad_blocks](../trace/V-hbf-bad_blocks.md)
 
+**Micro Architecture Planning** · [MA-BLOCK](../microarchitecture/MA-BLOCK.md#ip-hbf-bad_blocks) (primary) · [MA-READ-RETRY](../microarchitecture/MA-READ-RETRY.md#ip-hbf-bad_blocks) (shared)
+
 **요구사항** 공장 불량 및 동작 중 고장을 주입한다. 대체 블록의 중복 할당이 없고 예비 블록 소진 시 퇴역 주소와 용량이 맞아야 한다.
 
 **Concept to GDS · primary** `ARD-MEDIA` 플래시 수명과 복구 → `SOC-LIFE` 수명·보존 관리 → `SS-BLOCK` 블록 관리 → `need/bad_blocks`
@@ -316,6 +332,8 @@ HBF · Lab `open` · Design graph `open`
 
 [ARD-01](../trace/ARD-01.md) → [SOC-01](../trace/SOC-01.md) → [SS-READ](../trace/SS-READ.md) → [IP-hbf-batch](../trace/IP-hbf-batch.md) → [V-hbf-batch](../trace/V-hbf-batch.md)
 
+**Micro Architecture Planning** · [MA-READ-AXI](../microarchitecture/MA-READ-AXI.md#ip-hbf-batch) (primary)
+
 **요구사항** 묶음 힌트는 타이머를 기다리지 않고 다른 포트·플레인의 대기 중인 일반 읽기도 포함한다. 힌트가 없을 때에는 설정한 대기 창을 지킨다.
 
 **Concept to GDS · primary** `ARD-DATA` 모델 데이터 무결성 → `SOC-READ` Read · 데이터 반환 → `SS-READ-AXI` HBF 읽기 포트 → `need/batch`
@@ -353,6 +371,8 @@ HBF · Lab `open` · Design graph `open`
 **[need/cattrip](../../index.html#sdd/need/cattrip) · Latch a critical temperature alarm**
 
 [ARD-06](../trace/ARD-06.md) → [SOC-06](../trace/SOC-06.md) → [SS-THERM](../trace/SS-THERM.md) → [IP-hbf-cattrip](../trace/IP-hbf-cattrip.md) → [V-hbf-cattrip](../trace/V-hbf-cattrip.md)
+
+**Micro Architecture Planning** · [MA-THERM](../microarchitecture/MA-THERM.md#ip-hbf-cattrip) (primary) · [MA-TRIP](../microarchitecture/MA-TRIP.md#ip-hbf-cattrip) (shared)
 
 **요구사항** 베이스 및 코어 다이 센서를 각각 초과시켜 CATTRIP 발생, 유지, 초기화 및 리셋 해제 직후의 LOW 구간을 확인한다.
 
@@ -395,6 +415,8 @@ HBF · Lab `open` · Design graph `open`
 
 [ARD-01](../trace/ARD-01.md) → [SOC-01](../trace/SOC-01.md) → [SS-IO](../trace/SS-IO.md) → [IP-hbf-channels](../trace/IP-hbf-channels.md) → [V-hbf-channels](../trace/V-hbf-channels.md)
 
+**Micro Architecture Planning** · [MA-CHANNEL](../microarchitecture/MA-CHANNEL.md#ip-hbf-channels) (primary)
+
 **요구사항** 16개 채널을 함께 구동하고 서로 다른 클록·리셋에서 대상 외 요청, 데이터 손실 및 다른 채널의 상태 변화가 0건이어야 한다.
 
 **Concept to GDS · primary** `ARD-FABRIC` 다이 간 데이터 전달 → `SOC-CHANNEL` 채널·용량·처리량 → `SS-CHANNEL` 베이스 다이 채널 → `need/channels`
@@ -431,6 +453,8 @@ HBF · Lab `older` · Design graph `older`
 
 [ARD-01](../trace/ARD-01.md) → [SOC-01](../trace/SOC-01.md) → [SS-WRITE](../trace/SS-WRITE.md) → [IP-hbf-collect](../trace/IP-hbf-collect.md) → [V-hbf-collect](../trace/V-hbf-collect.md)
 
+**Micro Architecture Planning** · [MA-WR-COLLECT](../microarchitecture/MA-WR-COLLECT.md#ip-hbf-collect) (primary)
+
 **요구사항** 4 KiB의 모든 조각을 기한 내 받으면 한 번 기록한다. 시간 초과 시 해당 페이지는 0x5, 대기 중인 후속 페이지는 0x6 정보 1을 반환하고 전체 재요청은 성공해야 한다.
 
 **Concept to GDS · primary** `ARD-DATA` 모델 데이터 무결성 → `SOC-WRITE` Write · 페이지 기록 → `SS-WR-COLLECT` HBF 쓰기 포트 → `need/collect`
@@ -466,6 +490,8 @@ HBF · Lab `tested` · Design graph `tested`
 **[need/ecc](../../index.html#sdd/need/ecc) · Correct recoverable errors and report lost data**
 
 [ARD-03](../trace/ARD-03.md) → [SOC-03](../trace/SOC-03.md) → [SS-ECC](../trace/SS-ECC.md) → [IP-hbf-ecc](../trace/IP-hbf-ecc.md) → [V-hbf-ecc](../trace/V-hbf-ecc.md)
+
+**Micro Architecture Planning** · [MA-READ-ECC](../microarchitecture/MA-READ-ECC.md#ip-hbf-ecc) (primary)
 
 **요구사항** 정정 범위 안에서는 원 데이터와 동일하고 초과 시 유실을 보고한다. 목표 오류율의 통계 근거와 재시도·페이지 이동 시 유실 보고를 확인한다.
 
@@ -507,6 +533,8 @@ HBF · Lab `open` · Design graph `failed`
 
 [ARD-06](../trace/ARD-06.md) → [SOC-06](../trace/SOC-06.md) → [SS-TEST](../trace/SS-TEST.md) → [IP-hbf-firmware](../trace/IP-hbf-firmware.md) → [V-hbf-firmware](../trace/V-hbf-firmware.md)
 
+**Micro Architecture Planning** · [MA-UPDATE](../microarchitecture/MA-UPDATE.md#ip-hbf-firmware) (primary)
+
 **요구사항** 지원 시 전송·무결성·활성화와 실패 복구를 확인한다. 미지원 시 기능 표기와 승인된 범위 제외 근거가 필요하다.
 
 **Concept to GDS · primary** `ARD-RELEASE` 물리 구현과 출하 검사 → `SOC-TRUST` 현장 접근과 업데이트 → `SS-UPDATE` 제품 보호 → `need/firmware`
@@ -526,6 +554,8 @@ HBF · Lab `out` · Design graph `out`
 **[need/geometry](../../index.html#sdd/need/geometry) · Report the actual flash layout**
 
 [ARD-01](../trace/ARD-01.md) → [SOC-01](../trace/SOC-01.md) → [SS-IO](../trace/SS-IO.md) → [IP-hbf-geometry](../trace/IP-hbf-geometry.md) → [V-hbf-geometry](../trace/V-hbf-geometry.md)
+
+**Micro Architecture Planning** · [MA-CHANNEL](../microarchitecture/MA-CHANNEL.md#ip-hbf-geometry) (primary)
 
 **요구사항** 지원 형상별 다이·플레인·블록·페이지 수와 용량을 실제 주소 디코딩 및 경계 주소 결과와 대조한다.
 
@@ -566,6 +596,8 @@ HBF · Lab `older` · Design graph `older`
 
 [ARD-01](../trace/ARD-01.md) → [SOC-01](../trace/SOC-01.md) → [SS-IO](../trace/SS-IO.md) → [IP-hbf-grades](../trace/IP-hbf-grades.md) → [V-hbf-grades](../trace/V-hbf-grades.md)
 
+**Micro Architecture Planning** · [MA-CHANNEL](../microarchitecture/MA-CHANNEL.md#ip-hbf-grades) (primary)
+
 **요구사항** 지원 형상별 AXI 1·2·4포트를 시험하고 SG1·2·3의 8·16·32 GT/s와 0.384·1.536·3.072 TB/s를 각각 확인한다.
 
 **Concept to GDS · primary** `ARD-FABRIC` 다이 간 데이터 전달 → `SOC-CHANNEL` 채널·용량·처리량 → `SS-CHANNEL` 베이스 다이 채널 → `need/grades`
@@ -599,6 +631,8 @@ HBF · Lab `open` · Design graph `open`
 **[need/heat](../../index.html#sdd/need/heat) · Slow traffic as the stack heats up**
 
 [ARD-06](../trace/ARD-06.md) → [SOC-06](../trace/SOC-06.md) → [SS-THERM](../trace/SS-THERM.md) → [IP-hbf-heat](../trace/IP-hbf-heat.md) → [V-hbf-heat](../trace/V-hbf-heat.md)
+
+**Micro Architecture Planning** · [MA-THERM](../microarchitecture/MA-THERM.md#ip-hbf-heat) (primary)
 
 **요구사항** 온도를 임계점 양쪽으로 움직여 정상·경미·심각·종료 단계와 복귀 히스테리시스, 허용 요청 및 경고를 확인한다.
 
@@ -651,6 +685,8 @@ HBF · Lab `open` · Design graph `open`
 
 [ARD-06](../trace/ARD-06.md) → [SOC-06](../trace/SOC-06.md) → [SS-MGMT](../trace/SS-MGMT.md) → [IP-hbf-irq](../trace/IP-hbf-irq.md) → [V-hbf-irq](../trace/V-hbf-irq.md)
 
+**Micro Architecture Planning** · [MA-LOG](../microarchitecture/MA-LOG.md#ip-hbf-irq) (primary)
+
 **요구사항** 각 이벤트를 단독·동시로 주입하고 마스크 설정과 상태 지우기 전후의 IRQ, 재발생, 해제 시점을 확인한다.
 
 **Concept to GDS · primary** `ARD-CONTROL` 제어와 장애 처리 → `SOC-MGMT` 장치 관리 → `SS-LOG` 상태와 경보 → `need/irq`
@@ -686,6 +722,8 @@ HBF · Lab `open` · Design graph `open`
 **[need/mmio](../../index.html#sdd/need/mmio) · Let firmware configure and inspect each channel**
 
 [ARD-06](../trace/ARD-06.md) → [SOC-06](../trace/SOC-06.md) → [SS-MGMT](../trace/SS-MGMT.md) → [IP-hbf-mmio](../trace/IP-hbf-mmio.md) → [V-hbf-mmio](../trace/V-hbf-mmio.md)
+
+**Micro Architecture Planning** · [MA-ADMIN](../microarchitecture/MA-ADMIN.md#ip-hbf-mmio) (primary)
 
 **요구사항** 전체 등록 오프셋의 초기값, 접근권한, 예약 비트, 마스크 및 쓰기 부작용을 채널별로 검증한다.
 
@@ -754,6 +792,8 @@ HBF · Lab `older` · Design graph `tested`
 
 [ARD-03](../trace/ARD-03.md) → [SOC-03](../trace/SOC-03.md) → [SS-CMD](../trace/SS-CMD.md) → [IP-hbf-nand_cmd](../trace/IP-hbf-nand_cmd.md) → [V-hbf-nand_cmd](../trace/V-hbf-nand_cmd.md)
 
+**Micro Architecture Planning** · [MA-COMMAND](../microarchitecture/MA-COMMAND.md#ip-hbf-nand_cmd) (primary)
+
 **요구사항** 읽기·프로그램·지우기 경쟁, 최대 동시성 및 busy 경계에서 불법 명령, 이중 발행, 데이터 혼선이 없어야 한다.
 
 **Concept to GDS · primary** `ARD-MEDIA` 플래시 수명과 복구 → `SOC-CMD` NAND 명령 제어 → `SS-COMMAND` 플래시 명령 중재 → `need/nand_cmd`
@@ -798,6 +838,8 @@ HBF · Lab `older` · Design graph `tested`
 **[need/nand_init](../../index.html#sdd/need/nand_init) · Prepare the flash before serving requests**
 
 [ARD-03](../trace/ARD-03.md) → [SOC-03](../trace/SOC-03.md) → [SS-BOOT](../trace/SS-BOOT.md) → [IP-hbf-nand_init](../trace/IP-hbf-nand_init.md) → [V-hbf-nand_init](../trace/V-hbf-nand_init.md)
+
+**Micro Architecture Planning** · [MA-START](../microarchitecture/MA-START.md#ip-hbf-nand_init) (primary)
 
 **요구사항** 전원 인가 직후 불량표와 매핑을 복원한다. 연속 기동·무응답·기록 중단에서 준비 전 접근 차단 및 복원 또는 실패 보고를 확인한다.
 
@@ -844,6 +886,8 @@ HBF · Lab `open` · Design graph `open`
 
 [ARD-05](../trace/ARD-05.md) → [SOC-05](../trace/SOC-05.md) → [SS-PKG](../trace/SS-PKG.md) → [IP-hbf-outline](../trace/IP-hbf-outline.md) → [V-hbf-outline](../trace/V-hbf-outline.md)
 
+**Micro Architecture Planning** · [MA-AREA](../microarchitecture/MA-AREA.md#ip-hbf-outline) (primary)
+
 **요구사항** 베이스 다이 16 × 10.975 mm 및 한 변의 UCIe 4개씩 4그룹을 최종 배치 도면·범프 좌표와 대조한다.
 
 **Concept to GDS · primary** `ARD-RELEASE` 물리 구현과 출하 검사 → `SOC-PHYSICAL` 다이 구현과 타이밍 → `SS-AREA` 물리 설계 → `need/outline`
@@ -865,6 +909,8 @@ HBF · Lab `part` · Design graph `part`
 **[need/pending](../../index.html#sdd/need/pending) · Limit the number of unfinished writes**
 
 [ARD-01](../trace/ARD-01.md) → [SOC-01](../trace/SOC-01.md) → [SS-WRITE](../trace/SS-WRITE.md) → [IP-hbf-pending](../trace/IP-hbf-pending.md) → [V-hbf-pending](../trace/V-hbf-pending.md)
+
+**Micro Architecture Planning** · [MA-WR-COLLECT](../microarchitecture/MA-WR-COLLECT.md#ip-hbf-pending) (primary)
 
 **요구사항** 설정 한도 직전·도달·초과·해제에서 미완료 페이지 수, 거부 응답 및 슬롯 회수를 확인한다. 허용량 초과 수락은 0건이어야 한다.
 
@@ -901,6 +947,8 @@ HBF · Lab `open` · Design graph `open`
 
 [ARD-02](../trace/ARD-02.md) → [SOC-02](../trace/SOC-02.md) → [SS-ADAPTER](../trace/SS-ADAPTER.md) → [IP-hbf-phy](../trace/IP-hbf-phy.md) → [V-hbf-phy](../trace/V-hbf-phy.md)
 
+**Micro Architecture Planning** · [MA-LINK-STATE](../microarchitecture/MA-LINK-STATE.md#ip-hbf-phy) (primary)
+
 **요구사항** x64 레인의 훈련, 레인 정렬 및 SG3 32 GT/s를 지정 전압·온도·채널에서 독립 계측하고 전기 규격을 모두 충족한다.
 
 **Concept to GDS · primary** `ARD-FABRIC` 다이 간 데이터 전달 → `SOC-LINK` UCIe 호스트 연결 → `SS-LINK-STATE` UCIe 상태 제어 → `need/phy`
@@ -922,6 +970,8 @@ HBF · Lab `out` · Design graph `out`
 **[need/power_up](../../index.html#sdd/need/power_up) · Bring each channel to Ready**
 
 [ARD-06](../trace/ARD-06.md) → [SOC-06](../trace/SOC-06.md) → [SS-POWER](../trace/SS-POWER.md) → [IP-hbf-power_up](../trace/IP-hbf-power_up.md) → [V-hbf-power_up](../trace/V-hbf-power_up.md)
+
+**Micro Architecture Planning** · [MA-START](../microarchitecture/MA-START.md#ip-hbf-power_up) (primary) · [MA-LINK-STATE](../microarchitecture/MA-LINK-STATE.md#ip-hbf-power_up) (shared) · [MA-RAILS](../microarchitecture/MA-RAILS.md#ip-hbf-power_up) (shared)
 
 **요구사항** 허용 전원 및 리셋 순서를 시도하여 READY와 실제 거래 가능 시점을 확인한다. 기동 교착 또는 준비 전 수락은 0건이어야 한다.
 
@@ -984,6 +1034,8 @@ HBF · Lab `older` · Design graph `older`
 
 [ARD-01](../trace/ARD-01.md) → [SOC-01](../trace/SOC-01.md) → [SS-WRITE](../trace/SS-WRITE.md) → [IP-hbf-program_fail](../trace/IP-hbf-program_fail.md) → [V-hbf-program_fail](../trace/V-hbf-program_fail.md)
 
+**Micro Architecture Planning** · [MA-WR-RESP](../microarchitecture/MA-WR-RESP.md#ip-hbf-program_fail) (primary)
+
 **요구사항** 프로그램 실패를 강제하여 페이지 0부터의 재기록, 명령별 오류 0x7 및 후속 페이지 0x6 정보 2 및 예비 블록 소진 처리를 비교한다. 성공으로 오보고한 페이지가 없어야 한다.
 
 **Concept to GDS · primary** `ARD-DATA` 모델 데이터 무결성 → `SOC-WRITE` Write · 페이지 기록 → `SS-WR-RESP` 쓰기 완료·복구 → `need/program_fail`
@@ -1017,6 +1069,8 @@ HBF · Lab `tested` · Design graph `tested`
 **[need/rate](../../index.html#sdd/need/rate) · Sustain 3.072 TB/s from one HBF stack**
 
 [ARD-01](../trace/ARD-01.md) → [SOC-01](../trace/SOC-01.md) → [SS-IO](../trace/SS-IO.md) → [IP-hbf-rate](../trace/IP-hbf-rate.md) → [V-hbf-rate](../trace/V-hbf-rate.md)
+
+**Micro Architecture Planning** · [MA-CHANNEL](../microarchitecture/MA-CHANNEL.md#ip-hbf-rate) (primary) · [MA-WEIGHT](../microarchitecture/MA-WEIGHT.md#ip-hbf-rate) (shared)
 
 **요구사항** SG3에서 16채널을 동시에 읽어 채널별 유효 대역폭 192 GB/s 이상, 스택 합계 3.072 TB/s 이상을 같은 계측 창에서 충족한다.
 
@@ -1053,6 +1107,8 @@ HBF · Lab `open` · Design graph `open`
 **[need/raw](../../index.html#sdd/need/raw) · Read the latest write to an address**
 
 [ARD-01](../trace/ARD-01.md) → [SOC-01](../trace/SOC-01.md) → [SS-READ](../trace/SS-READ.md) → [IP-hbf-raw](../trace/IP-hbf-raw.md) → [V-hbf-raw](../trace/V-hbf-raw.md)
+
+**Micro Architecture Planning** · [MA-COHERENCE](../microarchitecture/MA-COHERENCE.md#ip-hbf-raw) (primary)
 
 **요구사항** 같은 페이지의 읽기와 쓰기를 교차한다. 완료 쓰기는 후속 읽기에 반영되고 선행 읽기는 뒤따른 쓰기로 값이 바뀌지 않아야 한다.
 
@@ -1095,6 +1151,8 @@ HBF · Lab `open` · Design graph `open`
 
 [ARD-03](../trace/ARD-03.md) → [SOC-03](../trace/SOC-03.md) → [SS-FTL](../trace/SS-FTL.md) → [IP-hbf-read_count](../trace/IP-hbf-read_count.md) → [V-hbf-read_count](../trace/V-hbf-read_count.md)
 
+**Micro Architecture Planning** · [MA-WEAR](../microarchitecture/MA-WEAR.md#ip-hbf-read_count) (primary)
+
 **요구사항** 실제 센스마다 횟수를 한 번 증가시키고 임계치를 낮춘 뒤 최대 64회 읽기 안에 초과를 보고한다. 임계치 전후의 경고와 포화·소거·재시작 처리 결과를 기준값과 비교한다.
 
 **Concept to GDS · primary** `ARD-MEDIA` 플래시 수명과 복구 → `SOC-LIFE` 수명·보존 관리 → `SS-WEAR` 마모·리프레시 → `need/read_count`
@@ -1130,6 +1188,8 @@ HBF · Lab `tested` · Design graph `tested`
 **[need/read_order](../../index.html#sdd/need/read_order) · Return reads in order for each ID**
 
 [ARD-01](../trace/ARD-01.md) → [SOC-01](../trace/SOC-01.md) → [SS-READ](../trace/SS-READ.md) → [IP-hbf-read_order](../trace/IP-hbf-read_order.md) → [V-hbf-read_order](../trace/V-hbf-read_order.md)
+
+**Micro Architecture Planning** · [MA-READ-AXI](../microarchitecture/MA-READ-AXI.md#ip-hbf-read_order) (primary) · [MA-ID](../microarchitecture/MA-ID.md#ip-hbf-read_order) (shared)
 
 **요구사항** 동일 ID는 수락 순서와 버스트 순서를 보존한다. 독립 ID의 적중은 순서 위반이 없는 경우 선행 미스가 있어도 즉시 서비스한다.
 
@@ -1183,6 +1243,8 @@ HBF · Lab `open` · Design graph `open`
 
 [ARD-01](../trace/ARD-01.md) → [SOC-01](../trace/SOC-01.md) → [SS-READ](../trace/SS-READ.md) → [IP-hbf-read_sizes](../trace/IP-hbf-read_sizes.md) → [V-hbf-read_sizes](../trace/V-hbf-read_sizes.md)
 
+**Micro Architecture Planning** · [MA-READ-AXI](../microarchitecture/MA-READ-AXI.md#ip-hbf-read_sizes) (primary)
+
 **요구사항** 64 B 정렬, 1~64 beat, 4 KiB 페이지 내의 읽기는 비트 일치와 마지막 RLAST를 보장한다. 비정렬·경계 초과는 0x3으로 거부한다.
 
 **Concept to GDS · primary** `ARD-DATA` 모델 데이터 무결성 → `SOC-READ` Read · 데이터 반환 → `SS-READ-AXI` HBF 읽기 포트 → `need/read_sizes`
@@ -1230,6 +1292,8 @@ HBF · Lab `older` · Design graph `tested`
 **[need/read_status](../../index.html#sdd/need/read_status) · Tell the host when read data is safe to use**
 
 [ARD-01](../trace/ARD-01.md) → [SOC-01](../trace/SOC-01.md) → [SS-READ](../trace/SS-READ.md) → [IP-hbf-read_status](../trace/IP-hbf-read_status.md) → [V-hbf-read_status](../trace/V-hbf-read_status.md)
+
+**Micro Architecture Planning** · [MA-READ-ECC](../microarchitecture/MA-READ-ECC.md#ip-hbf-read_status) (primary) · [MA-LOG](../microarchitecture/MA-LOG.md#ip-hbf-read_status) (shared)
 
 **요구사항** 주소·필드·열 제한·정정·유실 상태를 각각 주입하여 데이터 유무와 상태 코드를 대조한다. 재시도 중 블록 이동에서 허위 유실이 없어야 한다.
 
@@ -1287,6 +1351,8 @@ HBF · Lab `open` · Design graph `failed`
 
 [ARD-03](../trace/ARD-03.md) → [SOC-03](../trace/SOC-03.md) → [SS-FTL](../trace/SS-FTL.md) → [IP-hbf-reduced](../trace/IP-hbf-reduced.md) → [V-hbf-reduced](../trace/V-hbf-reduced.md)
 
+**Micro Architecture Planning** · [MA-BLOCK](../microarchitecture/MA-BLOCK.md#ip-hbf-reduced) (primary)
+
 **요구사항** 퇴역 전후 및 재기동 후 비트맵과 가용 용량을 참조 지도와 대조한다. 퇴역 주소 접근은 모두 거부한다.
 
 **Concept to GDS · primary** `ARD-MEDIA` 플래시 수명과 복구 → `SOC-LIFE` 수명·보존 관리 → `SS-BLOCK` 블록 관리 → `need/reduced`
@@ -1320,6 +1386,8 @@ HBF · Lab `tested` · Design graph `tested`
 
 [ARD-03](../trace/ARD-03.md) → [SOC-03](../trace/SOC-03.md) → [SS-FTL](../trace/SS-FTL.md) → [IP-hbf-refresh](../trace/IP-hbf-refresh.md) → [V-hbf-refresh](../trace/V-hbf-refresh.md)
 
+**Micro Architecture Planning** · [MA-WEAR](../microarchitecture/MA-WEAR.md#ip-hbf-refresh) (primary)
+
 **요구사항** 읽기 한도 또는 보존 시간에 따른 재기록 요청을 주입한다. 재기록 후 유효 데이터, 오류 보고, 카운터와 동시 읽기 결과를 대조한다.
 
 **Concept to GDS · primary** `ARD-MEDIA` 플래시 수명과 복구 → `SOC-LIFE` 수명·보존 관리 → `SS-WEAR` 마모·리프레시 → `need/refresh`
@@ -1352,6 +1420,8 @@ HBF · Lab `open` · Design graph `open`
 **[need/resets](../../index.html#sdd/need/resets) · Protect data across external resets**
 
 [ARD-06](../trace/ARD-06.md) → [SOC-06](../trace/SOC-06.md) → [SS-POWER](../trace/SS-POWER.md) → [IP-hbf-resets](../trace/IP-hbf-resets.md) → [V-hbf-resets](../trace/V-hbf-resets.md)
+
+**Micro Architecture Planning** · [MA-START](../microarchitecture/MA-START.md#ip-hbf-resets) (primary) · [MA-CLK](../microarchitecture/MA-CLK.md#ip-hbf-resets) (shared)
 
 **요구사항** 외부 리셋의 종류와 순서별로 진행 중인 요청·상태·영속 데이터를 확인한다. 대상 외 채널 간섭 및 이전 응답 혼입은 허용하지 않는다.
 
@@ -1397,6 +1467,8 @@ HBF · Lab `older` · Design graph `tested`
 
 [ARD-03](../trace/ARD-03.md) → [SOC-03](../trace/SOC-03.md) → [SS-ECC](../trace/SS-ECC.md) → [IP-hbf-retry](../trace/IP-hbf-retry.md) → [V-hbf-retry](../trace/V-hbf-retry.md)
 
+**Micro Architecture Planning** · [MA-READ-RETRY](../microarchitecture/MA-READ-RETRY.md#ip-hbf-retry) (primary)
+
 **요구사항** 호스트와 베이스 다이 재시도를 각각 시험한다. 0x5 및 UECC에서 단계·최대 횟수·최종 데이터와 상태가 규정에 맞아야 한다.
 
 **Concept to GDS · primary** `ARD-DATA` 모델 데이터 무결성 → `SOC-READ` Read · 데이터 반환 → `SS-READ-RETRY` 읽기 복구 → `need/retry`
@@ -1435,6 +1507,8 @@ HBF · Lab `open` · Design graph `open`
 
 [ARD-01](../trace/ARD-01.md) → [SOC-01](../trace/SOC-01.md) → [SS-IO](../trace/SS-IO.md) → [IP-hbf-scratchpad](../trace/IP-hbf-scratchpad.md) → [V-hbf-scratchpad](../trace/V-hbf-scratchpad.md)
 
+**Micro Architecture Planning** · [MA-READ-AXI](../microarchitecture/MA-READ-AXI.md#ip-hbf-scratchpad) (primary)
+
 **요구사항** 채택 시 광고 용량 전체를 읽고 쓰며 우선순위와 리셋 보존을 확인한다. 미채택 시 크기 0과 규정 오류를 확인하고 범위 제외를 승인받는다.
 
 **Concept to GDS · primary** `ARD-DATA` 모델 데이터 무결성 → `SOC-READ` Read · 데이터 반환 → `SS-READ-AXI` HBF 읽기 포트 → `need/scratchpad`
@@ -1458,6 +1532,8 @@ HBF · Lab `out` · Design graph `out`
 
 [ARD-06](../trace/ARD-06.md) → [SOC-06](../trace/SOC-06.md) → [SS-TEST](../trace/SS-TEST.md) → [IP-hbf-security](../trace/IP-hbf-security.md) → [V-hbf-security](../trace/V-hbf-security.md)
 
+**Micro Architecture Planning** · [MA-UPDATE](../microarchitecture/MA-UPDATE.md#ip-hbf-security) (primary)
+
 **요구사항** 채택한 보안 기능의 활성화·키 접근 통제·초기화와 부팅 시 삭제의 완료 조건을 확인한다. 미채택은 별도 승인한다.
 
 **Concept to GDS · primary** `ARD-RELEASE` 물리 구현과 출하 검사 → `SOC-TRUST` 현장 접근과 업데이트 → `SS-UPDATE` 제품 보호 → `need/security`
@@ -1477,6 +1553,8 @@ HBF · Lab `out` · Design graph `out`
 **[need/sideband](../../index.html#sdd/need/sideband) · Read and write registers over the sideband**
 
 [ARD-06](../trace/ARD-06.md) → [SOC-06](../trace/SOC-06.md) → [SS-MGMT](../trace/SS-MGMT.md) → [IP-hbf-sideband](../trace/IP-hbf-sideband.md) → [V-hbf-sideband](../trace/V-hbf-sideband.md)
+
+**Micro Architecture Planning** · [MA-ADMIN](../microarchitecture/MA-ADMIN.md#ip-hbf-sideband) (primary)
 
 **요구사항** 채널과 주소별 읽기·쓰기, 오류 응답과 응답 순서를 확인한다. 호스트 우편함의 귀속을 확정하고 대상별 시험을 수행한다.
 
@@ -1517,6 +1595,8 @@ HBF · Lab `open` · Design graph `open`
 
 [ARD-06](../trace/ARD-06.md) → [SOC-06](../trace/SOC-06.md) → [SS-POWER](../trace/SS-POWER.md) → [IP-hbf-soft_reset](../trace/IP-hbf-soft_reset.md) → [V-hbf-soft_reset](../trace/V-hbf-soft_reset.md)
 
+**Micro Architecture Planning** · [MA-START](../microarchitecture/MA-START.md#ip-hbf-soft_reset) (primary)
+
 **요구사항** BUCR의 모든 지원 리셋 종류에서 명령 중단, 데이터 보존, 링크 재기동 및 정상 서비스 복귀를 반복 확인한다.
 
 **Concept to GDS · primary** `ARD-MEDIA` 플래시 수명과 복구 → `SOC-BOOT` 기동과 복구 → `SS-START` 기동·리셋 → `need/soft_reset`
@@ -1554,6 +1634,8 @@ HBF · Lab `older` · Design graph `tested`
 **[need/stop](../../index.html#sdd/need/stop) · Save the mapping before shutdown**
 
 [ARD-03](../trace/ARD-03.md) → [SOC-03](../trace/SOC-03.md) → [SS-BOOT](../trace/SS-BOOT.md) → [IP-hbf-stop](../trace/IP-hbf-stop.md) → [V-hbf-stop](../trace/V-hbf-stop.md)
+
+**Micro Architecture Planning** · [MA-TABLE](../microarchitecture/MA-TABLE.md#ip-hbf-stop) (primary)
 
 **요구사항** 종료 시 신규 요청을 차단하고 미완료 명령과 메타데이터 저장을 마친다. 재시작 시 복원값과 종료 상태를 대조한다.
 
@@ -1595,6 +1677,8 @@ HBF · Lab `open` · Design graph `open`
 
 [ARD-06](../trace/ARD-06.md) → [SOC-06](../trace/SOC-06.md) → [SS-TEST](../trace/SS-TEST.md) → [IP-hbf-test_ports](../trace/IP-hbf-test_ports.md) → [V-hbf-test_ports](../trace/V-hbf-test_ports.md)
 
+**Micro Architecture Planning** · [MA-TEST](../microarchitecture/MA-TEST.md#ip-hbf-test_ports) (primary) · [MA-ACCESS](../microarchitecture/MA-ACCESS.md#ip-hbf-test_ports) (shared)
+
 **요구사항** 적용 제품에서 IEEE 1500과 직접 접근의 핀·명령·채널 선택·잠금·리셋 및 타이밍을 시험하고 미채택 항목은 승인받는다.
 
 **Concept to GDS · primary** `ARD-RELEASE` 물리 구현과 출하 검사 → `SOC-DFT` 생산 검사와 자가 진단 → `SS-TEST` 테스트 접근 → `need/test_ports`
@@ -1619,6 +1703,8 @@ HBF · Lab `out` · Design graph `out`
 
 [ARD-05](../trace/ARD-05.md) → [SOC-05](../trace/SOC-05.md) → [SS-REPAIR](../trace/SS-REPAIR.md) → [IP-hbf-tsv](../trace/IP-hbf-tsv.md) → [V-hbf-tsv](../trace/V-hbf-tsv.md)
 
+**Micro Architecture Planning** · [MA-TSV-DIAG](../microarchitecture/MA-TSV-DIAG.md#ip-hbf-tsv) (primary) · [MA-TSV-REPAIR](../microarchitecture/MA-TSV-REPAIR.md#ip-hbf-tsv) (shared)
+
 **요구사항** 제조사 지도에 따라 단선과 중복 불량을 주입하고 예비선 재배치, 상태 기록과 복구 불가 보고를 확인한다.
 
 **Concept to GDS · primary** `ARD-STACK` 적층·전력·온도 → `SOC-TSV` 베이스·코어 수직 연결 → `SS-TSV-DIAG` 불량 진단 → `need/tsv`
@@ -1642,6 +1728,8 @@ HBF · Lab `out` · Design graph `out`
 **[need/types](../../index.html#sdd/need/types) · Send each command to the right destination**
 
 [ARD-02](../trace/ARD-02.md) → [SOC-02](../trace/SOC-02.md) → [SS-AOU](../trace/SS-AOU.md) → [IP-hbf-types](../trace/IP-hbf-types.md) → [V-hbf-types](../trace/V-hbf-types.md)
+
+**Micro Architecture Planning** · [MA-CHANNEL](../microarchitecture/MA-CHANNEL.md#ip-hbf-types) (primary) · [MA-ADMIN](../microarchitecture/MA-ADMIN.md#ip-hbf-types) (shared) · [MA-LINK-DATA](../microarchitecture/MA-LINK-DATA.md#ip-hbf-types) (shared) · [MA-READ-AXI](../microarchitecture/MA-READ-AXI.md#ip-hbf-types) (shared) · [MA-WR-COLLECT](../microarchitecture/MA-WR-COLLECT.md#ip-hbf-types) (shared)
 
 **요구사항** AxUSER별 플래시·스크래치패드·관리 요청과 예약값에 대해 올바른 분기, 응답 유형 및 미지원 오류를 확인한다.
 
@@ -1694,6 +1782,8 @@ HBF · Lab `open` · Design graph `open`
 
 [ARD-02](../trace/ARD-02.md) → [SOC-02](../trace/SOC-02.md) → [SS-ADAPTER](../trace/SS-ADAPTER.md) → [IP-hbf-ucie](../trace/IP-hbf-ucie.md) → [V-hbf-ucie](../trace/V-hbf-ucie.md)
 
+**Micro Architecture Planning** · [MA-LINK-DATA](../microarchitecture/MA-LINK-DATA.md#ip-hbf-ucie) (primary) · [MA-CHANNEL](../microarchitecture/MA-CHANNEL.md#ip-hbf-ucie) (shared)
+
 **요구사항** 기동·협상·흐름 제어·오류 복구 및 HBF Profile을 포함한 모든 링크 조건을 통과해야 한다. 상세 조건은 UCIe 카드에서 확인한다.
 
 **Concept to GDS · primary** `ARD-FABRIC` 다이 간 데이터 전달 → `SOC-LINK` UCIe 호스트 연결 → `SS-LINK-DATA` UCIe 데이터 전송 → `need/ucie`
@@ -1744,6 +1834,8 @@ HBF · Lab `open` · Design graph `open`
 
 [ARD-03](../trace/ARD-03.md) → [SOC-03](../trace/SOC-03.md) → [SS-FTL](../trace/SS-FTL.md) → [IP-hbf-wear](../trace/IP-hbf-wear.md) → [V-hbf-wear](../trace/V-hbf-wear.md)
 
+**Micro Architecture Planning** · [MA-WEAR](../microarchitecture/MA-WEAR.md#ip-hbf-wear) (primary)
+
 **요구사항** 자동·호스트 주도·비활성 설정별로 이동 허용 여부와 소거 횟수를 검증한다. 이동 후 전 주소의 데이터가 보존돼야 한다.
 
 **Concept to GDS · primary** `ARD-MEDIA` 플래시 수명과 복구 → `SOC-LIFE` 수명·보존 관리 → `SS-WEAR` 마모·리프레시 → `need/wear`
@@ -1786,6 +1878,8 @@ HBF · Lab `older` · Design graph `tested`
 **[need/write_answer](../../index.html#sdd/need/write_answer) · Acknowledge a write only when it finishes**
 
 [ARD-01](../trace/ARD-01.md) → [SOC-01](../trace/SOC-01.md) → [SS-WRITE](../trace/SS-WRITE.md) → [IP-hbf-write_answer](../trace/IP-hbf-write_answer.md) → [V-hbf-write_answer](../trace/V-hbf-write_answer.md)
+
+**Micro Architecture Planning** · [MA-WR-RESP](../microarchitecture/MA-WR-RESP.md#ip-hbf-write_answer) (primary) · [MA-COHERENCE](../microarchitecture/MA-COHERENCE.md#ip-hbf-write_answer) (shared)
 
 **요구사항** 요청마다 저장 완료 또는 확정 오류 뒤에 B 응답을 정확히 한 번 내보낸다. 정지와 ID 재사용에서도 조기·중복·누락 응답은 허용하지 않는다.
 
@@ -1832,6 +1926,8 @@ HBF · Lab `open` · Design graph `open`
 **[need/write_order](../../index.html#sdd/need/write_order) · Write the pages of a block in sequence**
 
 [ARD-01](../trace/ARD-01.md) → [SOC-01](../trace/SOC-01.md) → [SS-WRITE](../trace/SS-WRITE.md) → [IP-hbf-write_order](../trace/IP-hbf-write_order.md) → [V-hbf-write_order](../trace/V-hbf-write_order.md)
+
+**Micro Architecture Planning** · [MA-WR-PROG](../microarchitecture/MA-WR-PROG.md#ip-hbf-write_order) (primary) · [MA-ER-AUTO](../microarchitecture/MA-ER-AUTO.md#ip-hbf-write_order) (shared)
 
 **요구사항** 블록 내부의 4 KiB 페이지를 순서대로 쓴다. 중복·건너뛰기·거부된 페이지 0 이후 요청은 지정 오류 정보까지 일치해야 한다.
 
@@ -1884,6 +1980,8 @@ HBF · Lab `open` · Design graph `open`
 
 [ARD-01](../trace/ARD-01.md) → [SOC-01](../trace/SOC-01.md) → [SS-WRITE](../trace/SS-WRITE.md) → [IP-hbf-write_sizes](../trace/IP-hbf-write_sizes.md) → [V-hbf-write_sizes](../trace/V-hbf-write_sizes.md)
 
+**Micro Architecture Planning** · [MA-WR-COLLECT](../microarchitecture/MA-WR-COLLECT.md#ip-hbf-write_sizes) (primary)
+
 **요구사항** 64 B~4 KiB의 정렬 조각을 완전한 페이지로 모은다. 잘못된 길이·주소·WLAST를 검출하고 거부된 데이터가 기록되지 않아야 한다.
 
 **Concept to GDS · primary** `ARD-DATA` 모델 데이터 무결성 → `SOC-WRITE` Write · 페이지 기록 → `SS-WR-COLLECT` HBF 쓰기 포트 → `need/write_sizes`
@@ -1924,6 +2022,8 @@ HBF · Lab `open` · Design graph `open`
 **[need/zones](../../index.html#sdd/need/zones) · Swap zones without mixing up their data**
 
 [ARD-03](../trace/ARD-03.md) → [SOC-03](../trace/SOC-03.md) → [SS-FTL](../trace/SS-FTL.md) → [IP-hbf-zones](../trace/IP-hbf-zones.md) → [V-hbf-zones](../trace/V-hbf-zones.md)
+
+**Micro Architecture Planning** · [MA-WEAR](../microarchitecture/MA-WEAR.md#ip-hbf-zones) (primary)
 
 **요구사항** 두 영역의 교환 전후 주소·소거 횟수·데이터를 대조한다. 불법 교환은 상태를 바꾸지 않으며 동시 읽기에서 다른 영역의 데이터가 나오지 않아야 한다.
 

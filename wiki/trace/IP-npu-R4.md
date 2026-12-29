@@ -1,5 +1,7 @@
 # Support the required expert shapes
 
+**Micro Architecture Planning** · [MA-EXPERT · Expert compute tile](../microarchitecture/MA-EXPERT.md)
+
 `IP-npu-R4` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Sweep expert count, activation width and token count. Reject a configuration that exceeds the 75.5 Mbit budget.

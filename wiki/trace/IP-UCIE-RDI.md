@@ -1,5 +1,7 @@
 # Start transfers only when the PHY is ready
 
+**Micro Architecture Planning** · [MA-PROPOSED-IFACE · UCIe boundary handshakes](../microarchitecture/MA-PROPOSED-IFACE.md)
+
 `IP-UCIE-RDI` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Vary reset timing, wake requests and clock acknowledgements. Count one transfer at each valid RDI handshake.

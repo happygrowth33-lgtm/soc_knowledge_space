@@ -1,5 +1,7 @@
 # Handle different attention shapes
 
+**Micro Architecture Planning** · [MA-ATTN · Attention tile and KV buffering](../microarchitecture/MA-ATTN.md)
+
 `IP-npu-R5` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Compare keys, values, head counts and block sizes at their limits against the reference attention calculation.

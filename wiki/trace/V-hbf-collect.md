@@ -1,5 +1,7 @@
 # Handle an incomplete page write
 
+**Micro Architecture Planning** · [MA-WR-COLLECT · Write fragment collection](../microarchitecture/MA-WR-COLLECT.md)
+
 `V-hbf-collect` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

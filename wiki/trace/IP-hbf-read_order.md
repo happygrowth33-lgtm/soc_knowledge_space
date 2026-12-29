@@ -1,5 +1,7 @@
 # Return reads in order for each ID
 
+**Micro Architecture Planning** · [MA-ID · Transaction identity](../microarchitecture/MA-ID.md) · [MA-READ-AXI · AXI read ingress](../microarchitecture/MA-READ-AXI.md)
+
 `IP-hbf-read_order` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Keep the original order for requests that share an ID. Independent IDs may finish in a different order.

@@ -1,5 +1,7 @@
 # Resume work after the core resets
 
+**Micro Architecture Planning** · [MA-COMMAND · NAND command arbiter](../microarchitecture/MA-COMMAND.md)
+
 `IP-nand-N08` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Clear stale work, restore ownership and verify the first new command completes correctly.

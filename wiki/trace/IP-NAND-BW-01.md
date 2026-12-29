@@ -1,5 +1,7 @@
 # How many planes can feed one channel?
 
+**Micro Architecture Planning** · [MA-PROPOSED-SUPPLY · Array throughput sizing](../microarchitecture/MA-PROPOSED-SUPPLY.md)
+
 `IP-NAND-BW-01` · [Guide](../guide.md) · [Design status](../../index.html)
 
 For 192 GB/s with 4 KiB pages, a 2 µs read needs at least 94 independent planes. At 3 µs it needs 141. A channel with 128 planes falls short in the second case.

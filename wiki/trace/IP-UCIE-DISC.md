@@ -1,5 +1,7 @@
 # Find out what the link actually supports
 
+**Micro Architecture Planning** · [MA-PROPOSED-LINKFW · Link discovery and management](../microarchitecture/MA-PROPOSED-LINKFW.md)
+
 `IP-UCIE-DISC` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Compare the reported link capability with the format both ends selected. Confirm how firmware reaches the standard registers from the local address map.

@@ -1,5 +1,7 @@
 # Control access to the manufacturing test ports
 
+**Micro Architecture Planning** · [MA-ACCESS · Access interlocks](../microarchitecture/MA-ACCESS.md) · [MA-TEST · Test port selection](../microarchitecture/MA-TEST.md)
+
 `IP-hbf-test_ports` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Check IEEE 1500 and direct access for pin selection, channel isolation, locking, reset and timing in the chosen product configuration.

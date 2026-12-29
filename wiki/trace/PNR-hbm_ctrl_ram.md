@@ -1,5 +1,7 @@
 # HBM4 channel controller
 
+**Micro Architecture Planning** · [MA-MEM · Memory mesh arbitration](../microarchitecture/MA-MEM.md) · [MA-WEIGHT · Expert weight delivery](../microarchitecture/MA-WEIGHT.md)
+
 `PNR-hbm_ctrl_ram` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Connect one HBM4 channel controller to its 96 RAM blocks.

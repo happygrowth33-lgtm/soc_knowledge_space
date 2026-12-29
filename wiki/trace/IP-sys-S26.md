@@ -1,5 +1,7 @@
 # Protect power bumps at the package boundary
 
+**Micro Architecture Planning** · [MA-QUAL · Production qualification](../microarchitecture/MA-QUAL.md)
+
 `IP-sys-S26` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Confirm that the external protection network covers each required power path.

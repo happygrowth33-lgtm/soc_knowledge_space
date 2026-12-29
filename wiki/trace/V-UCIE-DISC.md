@@ -1,5 +1,7 @@
 # Find out what the link actually supports
 
+**Micro Architecture Planning** · [MA-PROPOSED-LINKFW · Link discovery and management](../microarchitecture/MA-PROPOSED-LINKFW.md)
+
 `V-UCIE-DISC` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

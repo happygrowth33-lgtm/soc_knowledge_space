@@ -1,5 +1,7 @@
 # Handle a link partner that does not respond
 
+**Micro Architecture Planning** · [MA-LINK-STATE · UCIe link control](../microarchitecture/MA-LINK-STATE.md)
+
 `IP-ucie-1004` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Change which side advertises first, delay the reply and check the timeout and recovery behavior.

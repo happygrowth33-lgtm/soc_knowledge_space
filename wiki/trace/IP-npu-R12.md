@@ -1,5 +1,7 @@
 # Transfer data both ways between compute dies
 
+**Micro Architecture Planning** · [MA-BRIDGE · Compute die bridge](../microarchitecture/MA-BRIDGE.md)
+
 `IP-npu-R12` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Measure both directions together. Each direction needs 230 GB/s for 256 B words and 180 GB/s for 64 B packets.

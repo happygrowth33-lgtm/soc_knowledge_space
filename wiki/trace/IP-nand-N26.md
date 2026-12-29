@@ -1,5 +1,7 @@
 # Restore the original data after scrambling
 
+**Micro Architecture Planning** · [MA-WR-PROG · Page program ordering](../microarchitecture/MA-WR-PROG.md)
+
 `IP-nand-N26` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Check the order of scrambling and error correction on both write and read paths.

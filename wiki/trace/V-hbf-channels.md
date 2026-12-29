@@ -1,5 +1,7 @@
 # Keep all 16 channels independent
 
+**Micro Architecture Planning** · [MA-CHANNEL · Channel partitioning](../microarchitecture/MA-CHANNEL.md)
+
 `V-hbf-channels` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

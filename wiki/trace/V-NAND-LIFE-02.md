@@ -1,5 +1,7 @@
 # Preserve the map through power loss
 
+**Micro Architecture Planning** · [MA-PROPOSED-LIFE · NAND service life policy](../microarchitecture/MA-PROPOSED-LIFE.md)
+
 `V-NAND-LIFE-02` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

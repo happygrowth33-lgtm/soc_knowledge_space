@@ -1,5 +1,7 @@
 # Channel register access
 
+**Micro Architecture Planning** · [MA-ADMIN · Management register file](../microarchitecture/MA-ADMIN.md) · [MA-PROPOSED-SB · Sideband transaction control](../microarchitecture/MA-PROPOSED-SB.md)
+
 `PNR-hbf_sbreg` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Reach the channel registers through the sideband link.

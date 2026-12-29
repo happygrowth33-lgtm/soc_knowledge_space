@@ -1,5 +1,7 @@
 # Meet the synthesis clock targets
 
+**Micro Architecture Planning** · [MA-STA · Clock and reset crossings](../microarchitecture/MA-STA.md)
+
 `IP-npu-R18` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Check each required block at 1.15 GHz or above and the controller at 500 MHz or above under typical pre-route conditions.

@@ -1,5 +1,7 @@
 # Keep AXI traffic intact across UCIe
 
+**Micro Architecture Planning** · [MA-CHANNEL · Channel partitioning](../microarchitecture/MA-CHANNEL.md) · [MA-LINK-DATA · UCIe flit data path](../microarchitecture/MA-LINK-DATA.md)
+
 `V-hbf-ucie` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

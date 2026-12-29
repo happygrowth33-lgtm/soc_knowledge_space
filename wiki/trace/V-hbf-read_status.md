@@ -1,5 +1,7 @@
 # Tell the host when read data is safe to use
 
+**Micro Architecture Planning** · [MA-LOG · Channel event capture](../microarchitecture/MA-LOG.md) · [MA-READ-ECC · Tagged ECC pipeline](../microarchitecture/MA-READ-ECC.md)
+
 `V-hbf-read_status` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

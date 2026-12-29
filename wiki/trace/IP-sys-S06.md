@@ -1,5 +1,7 @@
 # Handle a brief drop in supply voltage
 
+**Micro Architecture Planning** · [MA-RAILS · Power sequencing](../microarchitecture/MA-RAILS.md)
+
 `IP-sys-S06` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Inject a brownout, block reverse current and verify a clean recovery without stale commands.

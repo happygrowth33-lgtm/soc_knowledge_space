@@ -1,5 +1,7 @@
 # Host register access
 
+**Micro Architecture Planning** · [MA-ADMIN · Management register file](../microarchitecture/MA-ADMIN.md) · [MA-PROPOSED-SB · Sideband transaction control](../microarchitecture/MA-PROPOSED-SB.md)
+
 `PNR-hbf_sbreg_host` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Access sideband registers from the NPU.

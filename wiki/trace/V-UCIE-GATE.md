@@ -1,5 +1,7 @@
 # Hold the first request until the link is ready
 
+**Micro Architecture Planning** · [MA-PROPOSED-STREAM · HBF stream startup](../microarchitecture/MA-PROPOSED-STREAM.md)
+
 `V-UCIE-GATE` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

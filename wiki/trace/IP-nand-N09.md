@@ -1,5 +1,7 @@
 # Isolate a plane that stops responding
 
+**Micro Architecture Planning** · [MA-COMMAND · NAND command arbiter](../microarchitecture/MA-COMMAND.md)
+
 `IP-nand-N09` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Report the timeout, keep healthy planes working and verify recovery before using the plane again.

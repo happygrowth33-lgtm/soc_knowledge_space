@@ -1,5 +1,7 @@
 # Discover optional PCIe control paths safely
 
+**Micro Architecture Planning** · [MA-PROPOSED-LINKFW · Link discovery and management](../microarchitecture/MA-PROPOSED-LINKFW.md)
+
 `IP-UCIE-ENUM` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Check the register locations and interrupts for the chosen enumeration scheme. Firmware must never write through a missing capability.

@@ -1,5 +1,7 @@
 # Keep traffic safe during recalibration
 
+**Micro Architecture Planning** · [MA-PROPOSED-TRAIN · Lane training and repair](../microarchitecture/MA-PROPOSED-TRAIN.md)
+
 `IP-UCIE-RECAL` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Change temperature and voltage during a recalibration request. Check that the link resumes safely or reports a failure without replaying stale data.

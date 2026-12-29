@@ -100,7 +100,7 @@ class HBFReviewTests(unittest.TestCase):
 
     def test_llm_graph_has_readable_pages(self):
         graph = json.loads((ROOT/"wiki/trace/graph.json").read_text())
-        self.assertEqual((len(graph["nodes"]),len(graph["edges"])),(639,1127))
+        self.assertEqual((len(graph["nodes"]),len(graph["edges"])),(704,1449))
         dest = {(view,item["id"]) for view,items in self.payload.items() for item in items}
         for node in graph["nodes"]:
             text = (ROOT/node["path"]).read_text()

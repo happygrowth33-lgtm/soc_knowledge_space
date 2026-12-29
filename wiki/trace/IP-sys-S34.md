@@ -1,5 +1,7 @@
 # Isolate a failed stack
 
+**Micro Architecture Planning** · [MA-FAULT · Package fault containment](../microarchitecture/MA-FAULT.md)
+
 `IP-sys-S34` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Take one stack offline, report its state and measure which operations can still run on the remaining stacks.

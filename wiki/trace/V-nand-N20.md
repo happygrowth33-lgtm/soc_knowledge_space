@@ -1,5 +1,7 @@
 # Overlap sensing and data transfer safely
 
+**Micro Architecture Planning** · [MA-READ-SENSE · Sense and transfer overlap](../microarchitecture/MA-READ-SENSE.md)
+
 `V-nand-N20` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

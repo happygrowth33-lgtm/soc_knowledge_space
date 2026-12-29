@@ -1,5 +1,7 @@
 # Load the repair map before normal traffic
 
+**Micro Architecture Planning** · [MA-TSV-REPAIR · Vertical spare selection](../microarchitecture/MA-TSV-REPAIR.md)
+
 `IP-tsv-T15` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Power up with a known repair map and verify the first command uses the repaired lanes.

@@ -10,6 +10,8 @@ The first path belongs to Knowledge Space. Concept to GDS allocations follow whe
 
 [ARD-04](../trace/ARD-04.md) → [SOC-04](../trace/SOC-04.md) → [SS-EXEC](../trace/SS-EXEC.md) → [IP-npu-R1](../trace/IP-npu-R1.md) → [V-npu-R1](../trace/V-npu-R1.md)
 
+**Micro Architecture Planning** · [MA-WEIGHT](../microarchitecture/MA-WEIGHT.md#ip-npu-r1) (primary)
+
 **요구사항** 메시 연결 전후를 동일 형상으로 짝지어 4채널·32행에서 M4 ≥191.5, V4.1-Flash ≥191.3 GB/s/채널을 확인한다. M4의 96개 전문가 기준을 먼저 일치시킨다.
 
 **Concept to GDS · primary** `ARD-COMPUTE` 공통 추론 아키텍처 → `SOC-FEED` 가중치 공급 → `SS-WEIGHT` 가중치 이동 → `npu/R1`
@@ -33,6 +35,8 @@ The first path belongs to Knowledge Space. Concept to GDS allocations follow whe
 **[npu/R10](../../index.html#sdd/npu/R10) · Keep the slowest block reads within budget**
 
 [ARD-04](../trace/ARD-04.md) → [SOC-04](../trace/SOC-04.md) → [SS-NOC](../trace/SS-NOC.md) → [IP-npu-R10](../trace/IP-npu-R10.md) → [V-npu-R10](../trace/V-npu-R10.md)
+
+**Micro Architecture Planning** · [MA-MEM](../microarchitecture/MA-MEM.md#ip-npu-r10) (primary)
 
 **요구사항** 4 KiB 반환 지연의 99백분위수는 어텐션 ≤600, 행렬 ≤400, 최대 링 경합 ≤1800사이클이다.
 
@@ -60,6 +64,8 @@ The first path belongs to Knowledge Space. Concept to GDS allocations follow whe
 
 [ARD-04](../trace/ARD-04.md) → [SOC-04](../trace/SOC-04.md) → [SS-NOC](../trace/SS-NOC.md) → [IP-npu-R11](../trace/IP-npu-R11.md) → [V-npu-R11](../trace/V-npu-R11.md)
 
+**Micro Architecture Planning** · [MA-MEM](../microarchitecture/MA-MEM.md#ip-npu-r11) (primary)
+
 **요구사항** 단순 HBM을 각 방향 30단으로 연결하고 같은 구간에 읽기 ≥200 GB/s와 쓰기 ≥60 GB/s를 동시 달성한다.
 
 **Concept to GDS · primary** `ARD-FABRIC` 다이 간 데이터 전달 → `SOC-MESH` 메모리·다이 간 전송 → `SS-MEM` 메모리 네트워크 → `npu/R11`
@@ -83,6 +89,8 @@ The first path belongs to Knowledge Space. Concept to GDS allocations follow whe
 **[npu/R12](../../index.html#sdd/npu/R12) · Transfer data both ways between compute dies**
 
 [ARD-04](../trace/ARD-04.md) → [SOC-04](../trace/SOC-04.md) → [SS-NOC](../trace/SS-NOC.md) → [IP-npu-R12](../trace/IP-npu-R12.md) → [V-npu-R12](../trace/V-npu-R12.md)
+
+**Micro Architecture Planning** · [MA-BRIDGE](../microarchitecture/MA-BRIDGE.md#ip-npu-r12) (primary)
 
 **요구사항** 두 계산 다이가 동시에 양방향 전송할 때 방향별 256 B 워드 ≥230 GB/s와 64 B 패킷 ≥180 GB/s를 만족한다.
 
@@ -108,6 +116,8 @@ The first path belongs to Knowledge Space. Concept to GDS allocations follow whe
 **[npu/R13](../../index.html#sdd/npu/R13) · Deliver activations and partial sums on time**
 
 [ARD-04](../trace/ARD-04.md) → [SOC-04](../trace/SOC-04.md) → [SS-NOC](../trace/SS-NOC.md) → [IP-npu-R13](../trace/IP-npu-R13.md) → [V-npu-R13](../trace/V-npu-R13.md)
+
+**Micro Architecture Planning** · [MA-BRIDGE](../microarchitecture/MA-BRIDGE.md#ip-npu-r13) (primary)
 
 **요구사항** 각 라인당 64 B 패킷 1개/사이클, 엔진당 활성값 128개/사이클, 각 스택에서 두 다이로 동시 28 GB/s, 요청당 필드 2개 이상을 확인한다.
 
@@ -135,6 +145,8 @@ The first path belongs to Knowledge Space. Concept to GDS allocations follow whe
 **[npu/R14](../../index.html#sdd/npu/R14) · Avoid idle cycles between expert layers**
 
 [ARD-04](../trace/ARD-04.md) → [SOC-04](../trace/SOC-04.md) → [SS-FW](../trace/SS-FW.md) → [IP-npu-R14](../trace/IP-npu-R14.md) → [V-npu-R14](../trace/V-npu-R14.md)
+
+**Micro Architecture Planning** · [MA-ISSUE](../microarchitecture/MA-ISSUE.md#ip-npu-r14) (primary)
 
 **요구사항** 레이어 레코드가 8.5 µs 먼저 도착하면 레이어 경계 제어 유휴가 0사이클이고 지연 도착 시 오동작 없이 기다린다.
 
@@ -167,6 +179,8 @@ The first path belongs to Knowledge Space. Concept to GDS allocations follow whe
 
 [ARD-04](../trace/ARD-04.md) → [SOC-04](../trace/SOC-04.md) → [SS-FW](../trace/SS-FW.md) → [IP-npu-R15](../trace/IP-npu-R15.md) → [V-npu-R15](../trace/V-npu-R15.md)
 
+**Micro Architecture Planning** · [MA-ISSUE](../microarchitecture/MA-ISSUE.md#ip-npu-r15) (primary)
+
 **요구사항** 타일 레코드가 600사이클 선행하면 작업 사이 제어 유휴 0사이클이며 지연 시 작업을 중복하거나 건너뛰지 않는다.
 
 **Concept to GDS · primary** `ARD-CONTROL` 제어와 장애 처리 → `SOC-EXEC` 호스트·CPU·스케줄링 → `SS-ISSUE` 타일 제어 → `npu/R15`
@@ -193,6 +207,8 @@ The first path belongs to Knowledge Space. Concept to GDS allocations follow whe
 **[npu/R16](../../index.html#sdd/npu/R16) · Give the control CPU enough time to issue work**
 
 [ARD-04](../trace/ARD-04.md) → [SOC-04](../trace/SOC-04.md) → [SS-FW](../trace/SS-FW.md) → [IP-npu-R16](../trace/IP-npu-R16.md) → [V-npu-R16](../trace/V-npu-R16.md)
+
+**Micro Architecture Planning** · [MA-ISSUE](../microarchitecture/MA-ISSUE.md#ip-npu-r16) (primary)
 
 **요구사항** 2 ns 클록에서 레코드별 전송 최댓값 ≤150사이클, 같은 작업 구간의 컨트롤러 점유율 ≤50%를 함께 측정한다.
 
@@ -284,6 +300,8 @@ The first path belongs to Knowledge Space. Concept to GDS allocations follow whe
 
 [ARD-04](../trace/ARD-04.md) → [SOC-04](../trace/SOC-04.md) → [SS-NOC](../trace/SS-NOC.md) → [IP-npu-R17](../trace/IP-npu-R17.md) → [V-npu-R17](../trace/V-npu-R17.md)
 
+**Micro Architecture Planning** · [MA-STA](../microarchitecture/MA-STA.md#ip-npu-r17) (primary) · [MA-BRIDGE](../microarchitecture/MA-BRIDGE.md#ip-npu-r17) (shared)
+
 **요구사항** 위상 이동 1152~1760 ps에서 데이터 오류가 없어야 하고, 허용 범위 밖에서 벤치가 오류를 검출해야 한다.
 
 **Concept to GDS · primary** `ARD-RELEASE` 물리 구현과 출하 검사 → `SOC-PHYSICAL` 다이 구현과 타이밍 → `SS-STA` 클록·리셋 검증 → `npu/R17`
@@ -313,6 +331,8 @@ The first path belongs to Knowledge Space. Concept to GDS allocations follow whe
 
 [ARD-04](../trace/ARD-04.md) → [SOC-04](../trace/SOC-04.md) → [SS-NOC](../trace/SS-NOC.md) → [IP-npu-R18](../trace/IP-npu-R18.md) → [V-npu-R18](../trace/V-npu-R18.md)
 
+**Micro Architecture Planning** · [MA-STA](../microarchitecture/MA-STA.md#ip-npu-r18) (primary)
+
 **요구사항** 전 대상 블록의 배선 제외 TT 합성 결과가 각각 ≥1.15 GHz, 제어기는 ≥500 MHz여야 한다. 누락된 블록이 있으면 보류한다.
 
 **Concept to GDS · primary** `ARD-RELEASE` 물리 구현과 출하 검사 → `SOC-PHYSICAL` 다이 구현과 타이밍 → `SS-STA` 클록·리셋 검증 → `npu/R18`
@@ -337,6 +357,8 @@ The first path belongs to Knowledge Space. Concept to GDS allocations follow whe
 **[npu/R19](../../index.html#sdd/npu/R19) · Replay a step after losing a flash page**
 
 [ARD-04](../trace/ARD-04.md) → [SOC-04](../trace/SOC-04.md) → [SS-FW](../trace/SS-FW.md) → [IP-npu-R19](../trace/IP-npu-R19.md) → [V-npu-R19](../trace/V-npu-R19.md)
+
+**Micro Architecture Planning** · [MA-FAULT](../microarchitecture/MA-FAULT.md#ip-npu-r19) (primary)
 
 **요구사항** 페이지 유실을 주입해 스택·채널·레인·페이지가 모두 기록되고 스텝 재실행 후 최종 출력이 정상 실행과 비트 단위로 일치하는지 본다.
 
@@ -374,6 +396,8 @@ The first path belongs to Knowledge Space. Concept to GDS allocations follow whe
 
 [ARD-04](../trace/ARD-04.md) → [SOC-04](../trace/SOC-04.md) → [SS-NOC](../trace/SS-NOC.md) → [IP-npu-R2](../trace/IP-npu-R2.md) → [V-npu-R2](../trace/V-npu-R2.md)
 
+**Micro Architecture Planning** · [MA-WEIGHT](../microarchitecture/MA-WEIGHT.md#ip-npu-r2) (primary) · [MA-MEM](../microarchitecture/MA-MEM.md#ip-npu-r2) (shared)
+
 **요구사항** 모든 링 동시 부하에서 21단 단순 메모리의 상·하향 ≥193.3·192 GB/s, 컨트롤러 연결 시 양방향 각각 ≥110 GB/s와 쓰기 뒤 읽기 일치를 확인한다.
 
 **Concept to GDS · primary** `ARD-COMPUTE` 공통 추론 아키텍처 → `SOC-FEED` 가중치 공급 → `SS-WEIGHT` 가중치 이동 → `npu/R2`
@@ -408,6 +432,8 @@ The first path belongs to Knowledge Space. Concept to GDS allocations follow whe
 
 [ARD-04](../trace/ARD-04.md) → [SOC-04](../trace/SOC-04.md) → [SS-NOC](../trace/SS-NOC.md) → [IP-npu-R20](../trace/IP-npu-R20.md) → [V-npu-R20](../trace/V-npu-R20.md)
 
+**Micro Architecture Planning** · [MA-AREA](../microarchitecture/MA-AREA.md#ip-npu-r20) (primary)
+
 **요구사항** 33 × 26 mm의 각 다이에서 추가 셀과 RAM ≤60 mm², 모든 채널과 타일 상부의 경로별 트랙 사용률 ≤60%를 최종 도면과 대조한다.
 
 **Concept to GDS · primary** `ARD-RELEASE` 물리 구현과 출하 검사 → `SOC-PHYSICAL` 다이 구현과 타이밍 → `SS-AREA` 물리 설계 → `npu/R20`
@@ -433,6 +459,8 @@ The first path belongs to Knowledge Space. Concept to GDS allocations follow whe
 **[npu/R21](../../index.html#sdd/npu/R21) · Run flash maintenance in the background**
 
 [ARD-04](../trace/ARD-04.md) → [SOC-04](../trace/SOC-04.md) → [SS-FW](../trace/SS-FW.md) → [IP-npu-R21](../trace/IP-npu-R21.md) → [V-npu-R21](../trace/V-npu-R21.md)
+
+**Micro Architecture Planning** · [MA-HOST](../microarchitecture/MA-HOST.md#ip-npu-r21) (primary) · [MA-WEAR](../microarchitecture/MA-WEAR.md#ip-npu-r21) (shared)
 
 **요구사항** M4·V4.1의 스택당 재기록률이 최고 속도에서 각각 ≥5.7·4.6 GB/s, 열 제한에서 ≥1.2·1.0 GB/s이며 R1 성능 하락이 1% 이하여야 한다.
 
@@ -483,6 +511,8 @@ The first path belongs to Knowledge Space. Concept to GDS allocations follow whe
 
 [ARD-04](../trace/ARD-04.md) → [SOC-04](../trace/SOC-04.md) → [SS-FW](../trace/SS-FW.md) → [IP-npu-R22](../trace/IP-npu-R22.md) → [V-npu-R22](../trace/V-npu-R22.md)
 
+**Micro Architecture Planning** · [MA-HOST](../microarchitecture/MA-HOST.md#ip-npu-r22) (primary) · [MA-CONFIG](../microarchitecture/MA-CONFIG.md#ip-npu-r22) (shared)
+
 **요구사항** 호스트 명령은 정확히 64 B이고 정상·오류·재시도에서 로짓 데이터가 칩 외부 인터페이스에 나타나지 않아야 한다.
 
 **Concept to GDS · primary** `ARD-CONTROL` 제어와 장애 처리 → `SOC-EXEC` 호스트·CPU·스케줄링 → `SS-HOST` 호스트·DMA → `npu/R22`
@@ -514,6 +544,8 @@ The first path belongs to Knowledge Space. Concept to GDS allocations follow whe
 
 [ARD-04](../trace/ARD-04.md) → [SOC-04](../trace/SOC-04.md) → [SS-FW](../trace/SS-FW.md) → [IP-npu-R23](../trace/IP-npu-R23.md) → [V-npu-R23](../trace/V-npu-R23.md)
 
+**Micro Architecture Planning** · [MA-COHERENCE](../microarchitecture/MA-COHERENCE.md#ip-npu-r23) (primary)
+
 **요구사항** 쓰기 ADD 후 시작한 읽기는 최신값을 반환해야 한다. 지연·위상·정지를 각각 독립 변경해 결과가 비트 단위로 같아야 한다.
 
 **Concept to GDS · primary** `ARD-DATA` 모델 데이터 무결성 → `SOC-ORDER` 읽기·쓰기 일관성 → `SS-COHERENCE` 메모리 일관성 → `npu/R23`
@@ -544,6 +576,8 @@ The first path belongs to Knowledge Space. Concept to GDS allocations follow whe
 **[npu/R3](../../index.html#sdd/npu/R3) · Run both models on the same hardware and firmware**
 
 [ARD-04](../trace/ARD-04.md) → [SOC-04](../trace/SOC-04.md) → [SS-FW](../trace/SS-FW.md) → [IP-npu-R3](../trace/IP-npu-R3.md) → [V-npu-R3](../trace/V-npu-R3.md)
+
+**Micro Architecture Planning** · [MA-CONFIG](../microarchitecture/MA-CONFIG.md#ip-npu-r3) (primary) · [MA-EXPERT](../microarchitecture/MA-EXPERT.md#ip-npu-r3) (shared)
 
 **요구사항** R4~R6의 모든 모델 형상을 동일 RTL 파라미터 및 동일 펌웨어 해시로 실행하고 모델별 정답과 대조한다.
 
@@ -599,6 +633,8 @@ The first path belongs to Knowledge Space. Concept to GDS allocations follow whe
 
 [ARD-04](../trace/ARD-04.md) → [SOC-04](../trace/SOC-04.md) → [SS-EXEC](../trace/SS-EXEC.md) → [IP-npu-R4](../trace/IP-npu-R4.md) → [V-npu-R4](../trace/V-npu-R4.md)
 
+**Micro Architecture Planning** · [MA-EXPERT](../microarchitecture/MA-EXPERT.md#ip-npu-r4) (primary)
+
 **요구사항** 입력 8192에서 4비트 2048토큰·8비트 1024토큰, 선택 32, 전문가 2048 및 2종 형상을 시험한다. 75.5 Mbit 초과는 거부한다.
 
 **Concept to GDS · primary** `ARD-COMPUTE` 공통 추론 아키텍처 → `SOC-MODEL` 여러 모델의 실행 → `SS-TILES` 연산 타일 → `npu/R4`
@@ -629,6 +665,8 @@ The first path belongs to Knowledge Space. Concept to GDS allocations follow whe
 
 [ARD-04](../trace/ARD-04.md) → [SOC-04](../trace/SOC-04.md) → [SS-EXEC](../trace/SS-EXEC.md) → [IP-npu-R5](../trace/IP-npu-R5.md) → [V-npu-R5](../trace/V-npu-R5.md)
 
+**Micro Architecture Planning** · [MA-ATTN](../microarchitecture/MA-ATTN.md#ip-npu-r5) (primary)
+
 **요구사항** 키 64~1088, 값 64~1024, 헤드 1~16, 단위 1~128의 경계와 접근 유형별로 참조 attention에 일치해야 한다. 두 소스 및 플래시 적재도 포함한다.
 
 **Concept to GDS · primary** `ARD-COMPUTE` 공통 추론 아키텍처 → `SOC-MODEL` 여러 모델의 실행 → `SS-TILES` 연산 타일 → `npu/R5`
@@ -658,6 +696,8 @@ The first path belongs to Knowledge Space. Concept to GDS allocations follow whe
 
 [ARD-04](../trace/ARD-04.md) → [SOC-04](../trace/SOC-04.md) → [SS-EXEC](../trace/SS-EXEC.md) → [IP-npu-R6](../trace/IP-npu-R6.md) → [V-npu-R6](../trace/V-npu-R6.md)
 
+**Micro Architecture Planning** · [MA-VECTOR](../microarchitecture/MA-VECTOR.md#ip-npu-r6) (primary)
+
 **요구사항** 4~64헤드, 128·256차원, 키 간격 1·2·4·8·16, 선택 16~2048, 합·최대 방식에서 한 번의 스캔으로 토큰당 1~4개 목록을 정답과 대조한다.
 
 **Concept to GDS · primary** `ARD-COMPUTE` 공통 추론 아키텍처 → `SOC-MODEL` 여러 모델의 실행 → `SS-TILES` 연산 타일 → `npu/R6`
@@ -686,6 +726,8 @@ The first path belongs to Knowledge Space. Concept to GDS allocations follow whe
 
 [ARD-04](../trace/ARD-04.md) → [SOC-04](../trace/SOC-04.md) → [SS-EXEC](../trace/SS-EXEC.md) → [IP-npu-R7](../trace/IP-npu-R7.md) → [V-npu-R7](../trace/V-npu-R7.md)
 
+**Micro Architecture Planning** · [MA-CONFIG](../microarchitecture/MA-CONFIG.md#ip-npu-r7) (primary)
+
 **요구사항** 반 다이별 64항목 표를 고정한 채 8K·114K를 절반씩 처리한다. 정렬 시 평균과의 허용차 및 비정렬 시 19% 추가 비용의 판정 기준을 확정하고 측정한다.
 
 **Concept to GDS · primary** `ARD-COMPUTE` 공통 추론 아키텍처 → `SOC-MODEL` 여러 모델의 실행 → `SS-CONFIG` 실행 테이블 → `npu/R7`
@@ -711,6 +753,8 @@ The first path belongs to Knowledge Space. Concept to GDS allocations follow whe
 **[npu/R8](../../index.html#sdd/npu/R8) · Keep the flash busy across context lengths**
 
 [ARD-04](../trace/ARD-04.md) → [SOC-04](../trace/SOC-04.md) → [SS-EXEC](../trace/SS-EXEC.md) → [IP-npu-R8](../trace/IP-npu-R8.md) → [V-npu-R8](../trace/V-npu-R8.md)
+
+**Micro Architecture Planning** · [MA-MODEL-PERF](../microarchitecture/MA-MODEL-PERF.md#ip-npu-r8) (primary)
 
 **요구사항** 체인 모델의 M4 이용률은 8K·32K·114K에서 각각 ≥0.92, 294K에서 ≥0.89다. V4.1-Flash는 8K ≥0.73, 114K ≥0.69다.
 
@@ -739,6 +783,8 @@ The first path belongs to Knowledge Space. Concept to GDS allocations follow whe
 **[npu/R9](../../index.html#sdd/npu/R9) · Share memory bandwidth across tiles**
 
 [ARD-04](../trace/ARD-04.md) → [SOC-04](../trace/SOC-04.md) → [SS-NOC](../trace/SS-NOC.md) → [IP-npu-R9](../trace/IP-npu-R9.md) → [V-npu-R9](../trace/V-npu-R9.md)
+
+**Micro Architecture Planning** · [MA-MEM](../microarchitecture/MA-MEM.md#ip-npu-r9) (primary)
 
 **요구사항** 반 다이 32타일에서 링 부하 없이 동시 64 B/사이클 및 이용률 ≥95%를 확인한다. 링 최대·k_share 0에서 ≥40 GB/s, 목록 8개·32블록 선행 시 이용률 ≥93%다.
 

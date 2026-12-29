@@ -1,5 +1,7 @@
 # Read the repair map even when a path has failed
 
+**Micro Architecture Planning** · [MA-TABLE · Persistent boot map](../microarchitecture/MA-TABLE.md) · [MA-TSV-REPAIR · Vertical spare selection](../microarchitecture/MA-TSV-REPAIR.md)
+
 `IP-tsv-T16` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Check that the device can reach the map before it has applied the repairs described in that map.

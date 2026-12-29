@@ -1,5 +1,7 @@
 # Measure the raw link error rate
 
+**Micro Architecture Planning** · [MA-PROPOSED-SI · Physical lane margins](../microarchitecture/MA-PROPOSED-SI.md)
+
 `IP-UCIE-BER` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Use the 10⁻¹⁵ limit for the 32 GT/s advanced package. Report bits tested, errors and confidence. Keep negotiated retry active until the next link initialization.

@@ -1,5 +1,7 @@
 # Overlap reads across independent planes
 
+**Micro Architecture Planning** · [MA-PROPOSED-SUPPLY · Array throughput sizing](../microarchitecture/MA-PROPOSED-SUPPLY.md)
+
 `IP-NAND-BW-02` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Stall one logical unit. Check that another unit can make progress while shared buses, buffers and busy planes have only one owner.

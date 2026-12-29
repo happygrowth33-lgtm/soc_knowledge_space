@@ -1,5 +1,7 @@
 # Handle a missing or stale temperature reading
 
+**Micro Architecture Planning** · [MA-THERM · Thermal rate control](../microarchitecture/MA-THERM.md) · [MA-TRIP · Emergency power shutdown](../microarchitecture/MA-TRIP.md)
+
 `IP-sys-S14` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Stop a sensor or delay its updates and verify that the controller enters the specified safe state.

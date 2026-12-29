@@ -1,5 +1,7 @@
 # Expose only the scratchpad capacity that exists
 
+**Micro Architecture Planning** · [MA-READ-AXI · AXI read ingress](../microarchitecture/MA-READ-AXI.md)
+
 `IP-hbf-scratchpad` · [Guide](../guide.md) · [Design status](../../index.html)
 
 If enabled, check capacity, priority and reset behavior. If omitted, report zero capacity and reject access as specified.

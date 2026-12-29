@@ -1,5 +1,7 @@
 # Keep diagnostic results consistent
 
+**Micro Architecture Planning** · [MA-BIST · Self-test sequencer](../microarchitecture/MA-BIST.md) · [MA-TSV-ADMIN · Repair command sequencer](../microarchitecture/MA-TSV-ADMIN.md) · [MA-TSV-DIAG · Vertical wire diagnostics](../microarchitecture/MA-TSV-DIAG.md)
+
 `IP-tsv-T22` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Repeat the same fault at boot, through a management command and through self-repair. Compare the reported locations.

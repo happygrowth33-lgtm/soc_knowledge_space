@@ -1,5 +1,7 @@
 # Count link errors on the right channel
 
+**Micro Architecture Planning** · [MA-LOG · Channel event capture](../microarchitecture/MA-LOG.md)
+
 `IP-hbf-admin_ucie` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Inject flit errors, retries and retraining. Compare the hardware counters with the events observed on each channel.

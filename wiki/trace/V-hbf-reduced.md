@@ -1,5 +1,7 @@
 # Remember which blocks have retired
 
+**Micro Architecture Planning** · [MA-BLOCK · Bad-block retirement](../microarchitecture/MA-BLOCK.md)
+
 `V-hbf-reduced` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

@@ -1,5 +1,7 @@
 # Activate only a verified firmware image
 
+**Micro Architecture Planning** · [MA-UPDATE · Firmware and data protection](../microarchitecture/MA-UPDATE.md)
+
 `V-sys-S22` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

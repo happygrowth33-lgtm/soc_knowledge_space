@@ -1,5 +1,7 @@
 # Remember which blocks have retired
 
+**Micro Architecture Planning** · [MA-BLOCK · Bad-block retirement](../microarchitecture/MA-BLOCK.md)
+
 `IP-hbf-reduced` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Check the retirement map and usable capacity before and after a restart. Reject every access to a retired address.

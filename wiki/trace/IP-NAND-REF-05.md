@@ -1,5 +1,7 @@
 # Define what the HBF core die must deliver
 
+**Micro Architecture Planning** · [MA-PROPOSED-PROFILE · Candidate NAND devices](../microarchitecture/MA-PROPOSED-PROFILE.md)
+
 `IP-NAND-REF-05` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Start with a 4 KiB logical page, 128 independent planes per channel and a 2 µs sense time. Confirm the pins, timing and concurrency rules with the supplier.

@@ -1,5 +1,7 @@
 # Latch a critical temperature alarm
 
+**Micro Architecture Planning** · [MA-THERM · Thermal rate control](../microarchitecture/MA-THERM.md) · [MA-TRIP · Emergency power shutdown](../microarchitecture/MA-TRIP.md)
+
 `IP-hbf-cattrip` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Overheat the base and core dies separately. Check when the alarm rises, how long it stays active and how reset clears it.

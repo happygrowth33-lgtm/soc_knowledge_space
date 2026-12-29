@@ -1,5 +1,7 @@
 # System integration
 
+**Micro Architecture Planning** · [MA-BRIDGE · Compute die bridge](../microarchitecture/MA-BRIDGE.md) · [MA-CHANNEL · Channel partitioning](../microarchitecture/MA-CHANNEL.md) · [MA-COHERENCE · Read-after-write ordering](../microarchitecture/MA-COHERENCE.md) · [MA-DMA · Channel DMA recovery](../microarchitecture/MA-DMA.md) · [MA-EXPERT · Expert compute tile](../microarchitecture/MA-EXPERT.md) · [MA-FAULT · Package fault containment](../microarchitecture/MA-FAULT.md) · [MA-HOST · Host work and maintenance](../microarchitecture/MA-HOST.md) · [MA-ID · Transaction identity](../microarchitecture/MA-ID.md) · [MA-ISSUE · Tile issue schedule](../microarchitecture/MA-ISSUE.md) · [MA-MEM · Memory mesh arbitration](../microarchitecture/MA-MEM.md) · [MA-PROPOSED-COMPLY · Link compliance plan](../microarchitecture/MA-PROPOSED-COMPLY.md) · [MA-PROPOSED-STREAM · HBF stream startup](../microarchitecture/MA-PROPOSED-STREAM.md) · [MA-PROPOSED-SUPPLY · Array throughput sizing](../microarchitecture/MA-PROPOSED-SUPPLY.md) · [MA-QUAL · Production qualification](../microarchitecture/MA-QUAL.md) · [MA-STA · Clock and reset crossings](../microarchitecture/MA-STA.md) · [MA-WEAR · Wear and refresh policy](../microarchitecture/MA-WEAR.md) · [MA-WEIGHT · Expert weight delivery](../microarchitecture/MA-WEIGHT.md)
+
 `PNR-system` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Test the complete path across the integrated design.

@@ -1,5 +1,7 @@
 # Replace bad blocks and report any loss of capacity
 
+**Micro Architecture Planning** · [MA-BLOCK · Bad-block retirement](../microarchitecture/MA-BLOCK.md) · [MA-READ-RETRY · Read retry and remap](../microarchitecture/MA-READ-RETRY.md)
+
 `V-hbf-bad_blocks` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

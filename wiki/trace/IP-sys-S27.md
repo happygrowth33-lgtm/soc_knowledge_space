@@ -1,5 +1,7 @@
 # Support reliability estimates with measurements
 
+**Micro Architecture Planning** · [MA-QUAL · Production qualification](../microarchitecture/MA-QUAL.md)
+
 `IP-sys-S27` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Trace the failure-rate estimates to sample size, operating conditions and measured device life.

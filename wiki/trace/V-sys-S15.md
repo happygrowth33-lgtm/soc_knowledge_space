@@ -1,5 +1,7 @@
 # Select one channel through the IEEE 1500 port
 
+**Micro Architecture Planning** · [MA-TEST · Test port selection](../microarchitecture/MA-TEST.md)
+
 `V-sys-S15` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

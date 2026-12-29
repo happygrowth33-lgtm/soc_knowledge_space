@@ -1,5 +1,7 @@
 # Report the actual flash layout
 
+**Micro Architecture Planning** · [MA-CHANNEL · Channel partitioning](../microarchitecture/MA-CHANNEL.md)
+
 `IP-hbf-geometry` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Compare the reported die, plane, block and page counts with the address decoder. Probe the first and last addresses of each region.

@@ -1,5 +1,7 @@
 # Check die order and mirrored connections
 
+**Micro Architecture Planning** · [MA-BOND · Stack connectivity](../microarchitecture/MA-BOND.md) · [MA-QUAL · Production qualification](../microarchitecture/MA-QUAL.md)
+
 `V-tsv-T23` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

@@ -1,5 +1,7 @@
 # Check optional parity testing under load
 
+**Micro Architecture Planning** · [MA-PROPOSED-REPLAY · Flit replay design review](../microarchitecture/MA-PROPOSED-REPLAY.md)
+
 `V-UCIE-PARITY` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

@@ -1,5 +1,7 @@
 # Report which repairs the hardware supports
 
+**Micro Architecture Planning** · [MA-TSV-ADMIN · Repair command sequencer](../microarchitecture/MA-TSV-ADMIN.md)
+
 `V-tsv-T19` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

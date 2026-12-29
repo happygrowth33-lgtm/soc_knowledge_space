@@ -1,5 +1,7 @@
 # Protect the flit header and both CRCs
 
+**Micro Architecture Planning** · [MA-LINK-DATA · UCIe flit data path](../microarchitecture/MA-LINK-DATA.md)
+
 `IP-ucie-1014` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Compare the header and each half of the flit against the reference encoding. Check the response to injected bit errors.

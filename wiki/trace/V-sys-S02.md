@@ -1,5 +1,7 @@
 # Control how quickly voltage changes
 
+**Micro Architecture Planning** · [MA-RAILS · Power sequencing](../microarchitecture/MA-RAILS.md)
+
 `V-sys-S02` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

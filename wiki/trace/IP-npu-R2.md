@@ -1,5 +1,7 @@
 # Move HBM weights around the ring
 
+**Micro Architecture Planning** · [MA-MEM · Memory mesh arbitration](../microarchitecture/MA-MEM.md) · [MA-WEIGHT · Expert weight delivery](../microarchitecture/MA-WEIGHT.md)
+
 `IP-npu-R2` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Measure both directions together and verify readback. The controller configuration needs at least 110 GB/s in each direction.

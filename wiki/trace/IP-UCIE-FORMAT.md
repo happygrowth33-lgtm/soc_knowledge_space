@@ -1,5 +1,7 @@
 # Keep every byte in its assigned position
 
+**Micro Architecture Planning** · [MA-PROPOSED-STREAM · HBF stream startup](../microarchitecture/MA-PROPOSED-STREAM.md)
+
 `IP-UCIE-FORMAT` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Check all 256 byte positions in both directions. Two header bytes and four CRC bytes leave 250 bytes for the protocol, including its own control information.

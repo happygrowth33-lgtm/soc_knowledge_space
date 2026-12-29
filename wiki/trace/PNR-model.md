@@ -1,5 +1,7 @@
 # Model evaluation
 
+**Micro Architecture Planning** · [MA-CONFIG · Job table dispatch](../microarchitecture/MA-CONFIG.md) · [MA-MODEL-PERF · Whole-step performance model](../microarchitecture/MA-MODEL-PERF.md) · [MA-PROPOSED-ONFI · NAND device bring-up](../microarchitecture/MA-PROPOSED-ONFI.md) · [MA-PROPOSED-PROFILE · Candidate NAND devices](../microarchitecture/MA-PROPOSED-PROFILE.md) · [MA-PROPOSED-SUPPLY · Array throughput sizing](../microarchitecture/MA-PROPOSED-SUPPLY.md)
+
 `PNR-model` · [Guide](../guide.md) · [Design status](../../index.html)
 
 This result covers a model. It has no individual block layout.

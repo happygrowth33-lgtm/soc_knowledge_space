@@ -1,5 +1,7 @@
 # 요구사항 추적표
 
+[Micro Architecture Planning](../microarchitecture/index.md)
+
 [홈](../../README.md) · [아키텍처](../ARD.md) · [판정 기준](../method.md) · [배치·배선](pnr.md)
 
 고정 검토본 · 200건 · blocked 8 · deferred 7 · gap 135 · pass 49 · pass (모델) 1

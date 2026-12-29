@@ -1,5 +1,7 @@
 # Advertise only the management features in use
 
+**Micro Architecture Planning** · [MA-PROPOSED-LINKFW · Link discovery and management](../microarchitecture/MA-PROPOSED-LINKFW.md)
+
 `IP-UCIE-MGMT` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Check which management, debug and early download paths are present. Unsupported requests must leave the link and device state unchanged.

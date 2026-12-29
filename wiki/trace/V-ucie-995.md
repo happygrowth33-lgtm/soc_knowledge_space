@@ -1,5 +1,7 @@
 # Agree on the same streaming format
 
+**Micro Architecture Planning** · [MA-LINK-STATE · UCIe link control](../microarchitecture/MA-LINK-STATE.md) · [MA-PROFILE · HBF streaming profile](../microarchitecture/MA-PROFILE.md)
+
 `V-ucie-995` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

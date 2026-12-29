@@ -1,5 +1,7 @@
 # Meet the synthesis clock targets
 
+**Micro Architecture Planning** · [MA-STA · Clock and reset crossings](../microarchitecture/MA-STA.md)
+
 `V-npu-R18` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

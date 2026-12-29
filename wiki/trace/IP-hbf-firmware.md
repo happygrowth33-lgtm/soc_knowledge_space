@@ -1,5 +1,7 @@
 # Update device firmware safely
 
+**Micro Architecture Planning** · [MA-UPDATE · Firmware and data protection](../microarchitecture/MA-UPDATE.md)
+
 `IP-hbf-firmware` · [Guide](../guide.md) · [Design status](../../index.html)
 
 If downloads are supported, check image transfer, activation and recovery after an interruption. Record the product’s support decision.

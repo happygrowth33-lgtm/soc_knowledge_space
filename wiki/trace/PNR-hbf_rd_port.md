@@ -1,5 +1,7 @@
 # AXI read port
 
+**Micro Architecture Planning** · [MA-ID · Transaction identity](../microarchitecture/MA-ID.md) · [MA-LOG · Channel event capture](../microarchitecture/MA-LOG.md) · [MA-PROPOSED-MARGIN · NAND correction margin](../microarchitecture/MA-PROPOSED-MARGIN.md) · [MA-READ-AXI · AXI read ingress](../microarchitecture/MA-READ-AXI.md) · [MA-READ-ECC · Tagged ECC pipeline](../microarchitecture/MA-READ-ECC.md)
+
 `PNR-hbf_rd_port` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Handle requests and responses on one of four read ports.

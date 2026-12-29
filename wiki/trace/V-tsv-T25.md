@@ -1,5 +1,7 @@
 # Provide enough power and ground connections
 
+**Micro Architecture Planning** · [MA-BOND · Stack connectivity](../microarchitecture/MA-BOND.md)
+
 `V-tsv-T25` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

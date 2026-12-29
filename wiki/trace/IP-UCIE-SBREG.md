@@ -1,5 +1,7 @@
 # Match each sideband reply to its request
 
+**Micro Architecture Planning** · [MA-PROPOSED-SB · Sideband transaction control](../microarchitecture/MA-PROPOSED-SB.md)
+
 `IP-UCIE-SBREG` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Check addresses, access width and response codes. At offset 0x8004, wait for busy to clear before sending another request through 0x8010.

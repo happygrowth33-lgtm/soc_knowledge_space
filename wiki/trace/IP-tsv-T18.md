@@ -1,5 +1,7 @@
 # Meet timing after rerouting a damaged wire
 
+**Micro Architecture Planning** · [MA-TSV-REPAIR · Vertical spare selection](../microarchitecture/MA-TSV-REPAIR.md)
+
 `IP-tsv-T18` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Measure delay and throughput along the repaired path at the worst supported operating conditions.

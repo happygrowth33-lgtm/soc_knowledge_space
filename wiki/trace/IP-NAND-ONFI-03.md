@@ -1,5 +1,7 @@
 # Compare interfaces in the same units
 
+**Micro Architecture Planning** · [MA-PROPOSED-ONFI · NAND device bring-up](../microarchitecture/MA-PROPOSED-ONFI.md)
+
 `IP-NAND-ONFI-03` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Keep ONFI, Toggle DDR and the HBF core bus separate. A pin transfer rate alone cannot tell us how long a cell read takes.

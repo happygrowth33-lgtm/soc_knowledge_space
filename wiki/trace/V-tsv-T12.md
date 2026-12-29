@@ -1,5 +1,7 @@
 # Apply the same repair at both ends
 
+**Micro Architecture Planning** · [MA-TSV-REPAIR · Vertical spare selection](../microarchitecture/MA-TSV-REPAIR.md)
+
 `V-tsv-T12` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

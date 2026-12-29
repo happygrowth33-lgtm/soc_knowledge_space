@@ -1,5 +1,7 @@
 # Schedule flash operations without collisions
 
+**Micro Architecture Planning** · [MA-COMMAND · NAND command arbiter](../microarchitecture/MA-COMMAND.md)
+
 `V-hbf-nand_cmd` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

@@ -1,5 +1,7 @@
 # Refresh data before wear affects reads
 
+**Micro Architecture Planning** · [MA-PROPOSED-LIFE · NAND service life policy](../microarchitecture/MA-PROPOSED-LIFE.md)
+
 `V-NAND-LIFE-01` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

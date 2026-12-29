@@ -1,5 +1,7 @@
 # Slow traffic as the stack heats up
 
+**Micro Architecture Planning** · [MA-THERM · Thermal rate control](../microarchitecture/MA-THERM.md)
+
 `IP-hbf-heat` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Check the rate limits, temperature thresholds and recovery behavior as the stack warms up and cools down.

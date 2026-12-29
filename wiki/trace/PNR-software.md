@@ -1,5 +1,7 @@
 # Software integration
 
+**Micro Architecture Planning** · [MA-COHERENCE · Read-after-write ordering](../microarchitecture/MA-COHERENCE.md) · [MA-CONFIG · Job table dispatch](../microarchitecture/MA-CONFIG.md) · [MA-EXPERT · Expert compute tile](../microarchitecture/MA-EXPERT.md) · [MA-FAULT · Package fault containment](../microarchitecture/MA-FAULT.md) · [MA-HOST · Host work and maintenance](../microarchitecture/MA-HOST.md) · [MA-ISSUE · Tile issue schedule](../microarchitecture/MA-ISSUE.md) · [MA-PROPOSED-LIFE · NAND service life policy](../microarchitecture/MA-PROPOSED-LIFE.md) · [MA-PROPOSED-LINKFW · Link discovery and management](../microarchitecture/MA-PROPOSED-LINKFW.md) · [MA-PROPOSED-MARGIN · NAND correction margin](../microarchitecture/MA-PROPOSED-MARGIN.md) · [MA-WEAR · Wear and refresh policy](../microarchitecture/MA-WEAR.md)
+
 `PNR-software` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Test the firmware and controller together on the target hardware.

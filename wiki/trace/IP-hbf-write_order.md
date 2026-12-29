@@ -1,5 +1,7 @@
 # Write the pages of a block in sequence
 
+**Micro Architecture Planning** · [MA-ER-AUTO · Automatic erase scheduling](../microarchitecture/MA-ER-AUTO.md) · [MA-WR-PROG · Page program ordering](../microarchitecture/MA-WR-PROG.md)
+
 `IP-hbf-write_order` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Start at page zero. Report 0x2 for a page already written and 0x6 for a skipped page, with the correct detail code.

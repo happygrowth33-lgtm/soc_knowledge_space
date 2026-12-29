@@ -1,5 +1,9 @@
 # SoC Knowledge Space
 
+**[Micro Architecture Planning](wiki/microarchitecture/index.md)** · [English dashboard](index.html#ma/MA-READ-ECC) · [SDD tracker](sdd.html#need/ecc) · [Plan allocations](wiki/microarchitecture/trace.csv)
+
+Follow an IP requirement through its design plan, RTL, verification and PnR. Browse 52 draft plans for the 200 reviewed requirements and 13 proposed plans for 62 additional requirements. Open [DMA recovery](wiki/microarchitecture/MA-DMA.md) to see how one IP participates in several plans.
+
 **[FPGA verification by requirement](wiki/FPGA.md)** · [Interactive dashboard](index.html#fpga/need/retry) · [Google Cloud results](wiki/cloud.md) · [Physical KV260 log](runs/2026-12-30-cloud/fpga/board.log)
 
 Four requirements have evidence from the latest KV260 run. Five more have evidence only from earlier probes. The other 253 have no recorded board test. Open a requirement to see the tested behavior, remaining work, board log and Vivado timing report.

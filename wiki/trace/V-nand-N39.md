@@ -1,5 +1,7 @@
 # Refresh a block before repeated reads damage it
 
+**Micro Architecture Planning** · [MA-WEAR · Wear and refresh policy](../microarchitecture/MA-WEAR.md)
+
 `V-nand-N39` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

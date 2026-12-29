@@ -1,5 +1,7 @@
 # Replay a step after losing a flash page
 
+**Micro Architecture Planning** · [MA-FAULT · Package fault containment](../microarchitecture/MA-FAULT.md)
+
 `IP-npu-R19` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Log the lost page, recover the data and replay the step. Compare the output bit for bit with the original run.

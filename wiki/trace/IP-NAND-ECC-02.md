@@ -1,5 +1,7 @@
 # Compare BCH and LDPC on the same errors
 
+**Micro Architecture Planning** · [MA-PROPOSED-MARGIN · NAND correction margin](../microarchitecture/MA-PROPOSED-MARGIN.md)
+
 `IP-NAND-ECC-02` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Measure the remaining error rate, read overhead, area, energy and latency on identical error traces before choosing a code.

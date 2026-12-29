@@ -1,5 +1,7 @@
 # Check the device before enabling writes
 
+**Micro Architecture Planning** · [MA-PROPOSED-ONFI · NAND device bring-up](../microarchitecture/MA-PROPOSED-ONFI.md)
+
 `IP-NAND-ONFI-01` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Validate the ONFI signature, revision and checksum on each parameter page. Block writes and erases if no trustworthy copy remains.

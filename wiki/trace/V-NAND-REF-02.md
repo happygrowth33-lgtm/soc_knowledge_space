@@ -1,5 +1,7 @@
 # Check what a 321-layer TLC die can support
 
+**Micro Architecture Planning** · [MA-PROPOSED-PROFILE · Candidate NAND devices](../microarchitecture/MA-PROPOSED-PROFILE.md)
+
 `V-NAND-REF-02` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

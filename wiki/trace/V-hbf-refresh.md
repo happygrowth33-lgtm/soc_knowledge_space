@@ -1,5 +1,7 @@
 # Refresh data before it becomes unreliable
 
+**Micro Architecture Planning** · [MA-WEAR · Wear and refresh policy](../microarchitecture/MA-WEAR.md)
+
 `V-hbf-refresh` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

@@ -1,5 +1,7 @@
 # Restart a channel from firmware
 
+**Micro Architecture Planning** · [MA-START · Boot and reset sequencing](../microarchitecture/MA-START.md)
+
 `IP-hbf-soft_reset` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Exercise each supported BUCR reset. Check pending requests, retained data, link recovery and the first operation after restart.

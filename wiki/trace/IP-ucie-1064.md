@@ -1,5 +1,7 @@
 # Wait until both ends are ready
 
+**Micro Architecture Planning** · [MA-LINK-STATE · UCIe link control](../microarchitecture/MA-LINK-STATE.md) · [MA-START · Boot and reset sequencing](../microarchitecture/MA-START.md)
+
 `IP-ucie-1064` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Hold one partner in startup and send an early request. The link must neither accept it too soon nor leave it waiting forever.

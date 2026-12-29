@@ -1,5 +1,7 @@
 # Publish the retention limit after power loss
 
+**Micro Architecture Planning** · [MA-MEDIA · Media reliability envelope](../microarchitecture/MA-MEDIA.md)
+
 `IP-nand-N41` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Document the tested storage time and temperature the device can tolerate without power.

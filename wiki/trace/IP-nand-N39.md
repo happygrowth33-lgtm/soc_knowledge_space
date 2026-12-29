@@ -1,5 +1,7 @@
 # Refresh a block before repeated reads damage it
 
+**Micro Architecture Planning** · [MA-WEAR · Wear and refresh policy](../microarchitecture/MA-WEAR.md)
+
 `IP-nand-N39` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Track reads per physical block and verify that a refresh starts before the safe limit.

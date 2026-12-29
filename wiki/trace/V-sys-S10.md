@@ -1,5 +1,7 @@
 # Keep the critical alarm active until it is safe to clear
 
+**Micro Architecture Planning** · [MA-THERM · Thermal rate control](../microarchitecture/MA-THERM.md)
+
 `V-sys-S10` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

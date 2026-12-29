@@ -1,5 +1,7 @@
 # Layer dispatch
 
+**Micro Architecture Planning** · [MA-EXPERT · Expert compute tile](../microarchitecture/MA-EXPERT.md) · [MA-WEIGHT · Expert weight delivery](../microarchitecture/MA-WEIGHT.md)
+
 `PNR-npu_disp` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Dispatch work and maintain the layer lists for a stack.

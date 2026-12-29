@@ -1,5 +1,7 @@
 # How many planes can feed one channel?
 
+**Micro Architecture Planning** · [MA-PROPOSED-SUPPLY · Array throughput sizing](../microarchitecture/MA-PROPOSED-SUPPLY.md)
+
 `V-NAND-BW-01` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

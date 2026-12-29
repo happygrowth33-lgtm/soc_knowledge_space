@@ -1,5 +1,7 @@
 # Verify the physical 64-lane link
 
+**Micro Architecture Planning** · [MA-LINK-STATE · UCIe link control](../microarchitecture/MA-LINK-STATE.md)
+
 `V-hbf-phy` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

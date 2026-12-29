@@ -1,5 +1,7 @@
 # Correct recoverable errors and report lost data
 
+**Micro Architecture Planning** · [MA-READ-ECC · Tagged ECC pipeline](../microarchitecture/MA-READ-ECC.md)
+
 `V-hbf-ecc` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

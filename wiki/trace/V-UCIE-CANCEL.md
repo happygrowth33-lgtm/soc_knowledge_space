@@ -1,5 +1,7 @@
 # Cancel a damaged flit before AXI sees it
 
+**Micro Architecture Planning** · [MA-PROPOSED-IFACE · UCIe boundary handshakes](../microarchitecture/MA-PROPOSED-IFACE.md)
+
 `V-UCIE-CANCEL` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

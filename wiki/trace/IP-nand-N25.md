@@ -1,5 +1,7 @@
 # Reject addresses outside the flash array
 
+**Micro Architecture Planning** · [MA-CORE · NAND geometry adapter](../microarchitecture/MA-CORE.md)
+
 `IP-nand-N25` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Exercise the last valid block and the first invalid one. Invalid requests must never reach a real block.

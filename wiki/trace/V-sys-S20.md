@@ -1,5 +1,7 @@
 # Run a read-only health check
 
+**Micro Architecture Planning** · [MA-BIST · Self-test sequencer](../microarchitecture/MA-BIST.md)
+
 `V-sys-S20` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

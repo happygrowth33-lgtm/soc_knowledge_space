@@ -1,5 +1,7 @@
 # Keep retries on the same page version
 
+**Micro Architecture Planning** · [MA-PROPOSED-MARGIN · NAND correction margin](../microarchitecture/MA-PROPOSED-MARGIN.md)
+
 `IP-NAND-ECC-03` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Move the page between attempts. A host retry must restart or report the change if the version changes. One of 64 transfers still returned 0x4 in the earlier test.

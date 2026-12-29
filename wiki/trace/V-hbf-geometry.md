@@ -1,5 +1,7 @@
 # Report the actual flash layout
 
+**Micro Architecture Planning** · [MA-CHANNEL · Channel partitioning](../microarchitecture/MA-CHANNEL.md)
+
 `V-hbf-geometry` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

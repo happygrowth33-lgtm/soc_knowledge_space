@@ -1,5 +1,7 @@
 # Select a supported link speed
 
+**Micro Architecture Planning** · [MA-CHANNEL · Channel partitioning](../microarchitecture/MA-CHANNEL.md)
+
 `IP-hbf-grades` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Check 8, 16 and 32 GT/s and the supported combinations of one, two or four AXI ports per channel. Reject configurations the device does not advertise.

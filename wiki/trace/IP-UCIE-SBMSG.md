@@ -1,5 +1,7 @@
 # Reject malformed sideband messages
 
+**Micro Architecture Planning** · [MA-PROPOSED-SB · Sideband transaction control](../microarchitecture/MA-PROPOSED-SB.md)
+
 `IP-UCIE-SBMSG` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Vary the opcode, length, destination and payload. Invalid packets must leave control registers and link state unchanged.

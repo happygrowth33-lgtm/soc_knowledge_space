@@ -1,5 +1,7 @@
 # Run flash maintenance in the background
 
+**Micro Architecture Planning** · [MA-HOST · Host work and maintenance](../microarchitecture/MA-HOST.md) · [MA-WEAR · Wear and refresh policy](../microarchitecture/MA-WEAR.md)
+
 `V-npu-R21` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

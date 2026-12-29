@@ -1,5 +1,7 @@
 # Keep the slowest block reads within budget
 
+**Micro Architecture Planning** · [MA-MEM · Memory mesh arbitration](../microarchitecture/MA-MEM.md)
+
 `V-npu-R10` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

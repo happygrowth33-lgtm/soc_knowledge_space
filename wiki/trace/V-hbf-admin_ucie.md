@@ -1,5 +1,7 @@
 # Count link errors on the right channel
 
+**Micro Architecture Planning** · [MA-LOG · Channel event capture](../microarchitecture/MA-LOG.md)
+
 `V-hbf-admin_ucie` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

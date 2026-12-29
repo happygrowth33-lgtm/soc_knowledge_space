@@ -1,5 +1,7 @@
 # Issue commands at the promised rate
 
+**Micro Architecture Planning** · [MA-COMMAND · NAND command arbiter](../microarchitecture/MA-COMMAND.md)
+
 `V-nand-N03` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

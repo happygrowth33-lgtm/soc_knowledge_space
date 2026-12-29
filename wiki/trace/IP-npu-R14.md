@@ -1,5 +1,7 @@
 # Avoid idle cycles between expert layers
 
+**Micro Architecture Planning** · [MA-ISSUE · Tile issue schedule](../microarchitecture/MA-ISSUE.md)
+
 `IP-npu-R14` · [Guide](../guide.md) · [Design status](../../index.html)
 
 When the next layer record arrives 8.5 µs early, the controller must keep the expert engines running without a gap.

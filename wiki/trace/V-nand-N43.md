@@ -1,5 +1,7 @@
 # Allow enough time to recover from read disturb
 
+**Micro Architecture Planning** · [MA-MEDIA · Media reliability envelope](../microarchitecture/MA-MEDIA.md)
+
 `V-nand-N43` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

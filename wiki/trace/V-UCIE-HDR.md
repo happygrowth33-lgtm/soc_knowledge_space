@@ -1,5 +1,7 @@
 # Keep acknowledgements out of the flit type
 
+**Micro Architecture Planning** · [MA-PROPOSED-REPLAY · Flit replay design review](../microarchitecture/MA-PROPOSED-REPLAY.md)
+
 `V-UCIE-HDR` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

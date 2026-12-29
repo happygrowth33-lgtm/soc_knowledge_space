@@ -1,5 +1,7 @@
 # Hold the command steady while stalled
 
+**Micro Architecture Planning** · [MA-COMMAND · NAND command arbiter](../microarchitecture/MA-COMMAND.md) · [MA-TSV-DATA · Vertical data path](../microarchitecture/MA-TSV-DATA.md) · [MA-WR-PROG · Page program ordering](../microarchitecture/MA-WR-PROG.md)
+
 `IP-nand-N02` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Keep the command and its payload unchanged until the receiving side accepts it.

@@ -1,5 +1,7 @@
 # Measure all 16 channels at once
 
+**Micro Architecture Planning** · [MA-PROPOSED-SUPPLY · Array throughput sizing](../microarchitecture/MA-PROPOSED-SUPPLY.md)
+
 `IP-NAND-BW-03` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Count useful completed bytes over the same interval. Each channel must sustain 192 GB/s for a total of 3,072 GB/s. Exclude retries, headers and padding.

@@ -1,5 +1,7 @@
 # Startup and shutdown
 
+**Micro Architecture Planning** · [MA-COMMAND · NAND command arbiter](../microarchitecture/MA-COMMAND.md) · [MA-LINK-STATE · UCIe link control](../microarchitecture/MA-LINK-STATE.md) · [MA-PROPOSED-LIFE · NAND service life policy](../microarchitecture/MA-PROPOSED-LIFE.md) · [MA-PROPOSED-ONFI · NAND device bring-up](../microarchitecture/MA-PROPOSED-ONFI.md) · [MA-RAILS · Power sequencing](../microarchitecture/MA-RAILS.md) · [MA-START · Boot and reset sequencing](../microarchitecture/MA-START.md) · [MA-TABLE · Persistent boot map](../microarchitecture/MA-TABLE.md)
+
 `PNR-hbf_boot` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Restore saved tables at startup and save them during shutdown.

@@ -1,5 +1,7 @@
 # Use the private retry extension only by agreement
 
+**Micro Architecture Planning** · [MA-PROPOSED-REPLAY · Flit replay design review](../microarchitecture/MA-PROPOSED-REPLAY.md)
+
 `V-UCIE-VENDOR` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

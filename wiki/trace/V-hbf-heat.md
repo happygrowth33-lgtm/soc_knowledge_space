@@ -1,5 +1,7 @@
 # Slow traffic as the stack heats up
 
+**Micro Architecture Planning** · [MA-THERM · Thermal rate control](../microarchitecture/MA-THERM.md)
+
 `V-hbf-heat` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

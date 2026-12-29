@@ -1,5 +1,7 @@
 # Handle a failed metadata write during boot
 
+**Micro Architecture Planning** · [MA-TABLE · Persistent boot map](../microarchitecture/MA-TABLE.md)
+
 `IP-nand-N16` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Isolate the failed block and protect the last usable copy of the mapping.

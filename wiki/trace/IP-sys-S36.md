@@ -1,5 +1,7 @@
 # Keep every workload moving under mixed traffic
 
+**Micro Architecture Planning** · [MA-MEM · Memory mesh arbitration](../microarchitecture/MA-MEM.md)
+
 `IP-sys-S36` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Run competing workloads for an extended period and measure service latency and starvation.

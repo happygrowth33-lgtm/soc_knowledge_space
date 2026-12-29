@@ -1,5 +1,7 @@
 # Rebalance traffic limits after a channel reset
 
+**Micro Architecture Planning** · [MA-THERM · Thermal rate control](../microarchitecture/MA-THERM.md)
+
 `V-sys-S12` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

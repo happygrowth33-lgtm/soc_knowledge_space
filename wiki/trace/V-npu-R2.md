@@ -1,5 +1,7 @@
 # Move HBM weights around the ring
 
+**Micro Architecture Planning** · [MA-MEM · Memory mesh arbitration](../microarchitecture/MA-MEM.md) · [MA-WEIGHT · Expert weight delivery](../microarchitecture/MA-WEIGHT.md)
+
 `V-npu-R2` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

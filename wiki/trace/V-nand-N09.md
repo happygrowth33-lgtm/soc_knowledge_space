@@ -1,5 +1,7 @@
 # Isolate a plane that stops responding
 
+**Micro Architecture Planning** · [MA-COMMAND · NAND command arbiter](../microarchitecture/MA-COMMAND.md)
+
 `V-nand-N09` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

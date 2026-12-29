@@ -1,5 +1,7 @@
 # Start each NAND die in the right order
 
+**Micro Architecture Planning** · [MA-START · Boot and reset sequencing](../microarchitecture/MA-START.md)
+
 `IP-nand-N10` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Check the reset and initialization sequence for every die before the first data access.

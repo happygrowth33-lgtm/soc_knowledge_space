@@ -1,5 +1,7 @@
 # Keep both NAND models consistent at the pins
 
+**Micro Architecture Planning** · [MA-CORE · NAND geometry adapter](../microarchitecture/MA-CORE.md)
+
 `IP-nand-N27` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Replay the same commands against the two models and compare the pin timing and responses.

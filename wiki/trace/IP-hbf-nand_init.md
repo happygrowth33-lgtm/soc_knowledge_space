@@ -1,5 +1,7 @@
 # Prepare the flash before serving requests
 
+**Micro Architecture Planning** · [MA-START · Boot and reset sequencing](../microarchitecture/MA-START.md)
+
 `IP-hbf-nand_init` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Initialize the core dies and rebuild the required mapping state. Keep user traffic out until the channel is ready.

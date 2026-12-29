@@ -1,5 +1,7 @@
 # Reject a map saved for another device layout
 
+**Micro Architecture Planning** · [MA-TABLE · Persistent boot map](../microarchitecture/MA-TABLE.md)
+
 `IP-nand-N14` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Change the geometry and confirm the boot path refuses the incompatible table.

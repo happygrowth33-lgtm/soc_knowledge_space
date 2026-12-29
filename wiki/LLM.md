@@ -8,11 +8,17 @@ For changed inputs, read [V8](V8.md) and the `revalidation` object in `tools/con
 
 **For current status**, start with [the retest ledger](retests.md) and [the directory experiment](../runs/2026-12-30-directory/README.md). Run `python3 tools/context.py DIR-KV260 --full` to find the requirements exercised by the board check. For a requirement such as `need/retry`, cite `experiments` for the measured outcomes, `followup` for the earlier scenario decision and `physical_trials` for routed results. Preserve the platform and test limits. Use `verification_status` and `review_note` for the original review. Keep the 32-plane FPGA probe, the 128-plane read regression and the two ASIC blocks separate. Repeated vectors contribute one set of coverage.
 
+## Which design decisions connect an IP to RTL and PnR?
+
+Open [Micro Architecture Planning](microarchitecture/index.md) or run `python3 tools/context.py MA-READ-ECC --full`. Each plan has an interface, data flow, control and budget checks, revision and [explicit IP assignments](../planning/allocations.tsv). The plan describes intent. Use each IP's own verification state and source versions when reporting coverage.
+
+For example, [need/ecc](trace/IP-hbf-ecc.md) → [MA-READ-ECC](microarchitecture/MA-READ-ECC.md#ip-hbf-ecc) → `hbf_ecc_dec.sv` → [V-hbf-ecc](trace/V-hbf-ecc.md) → [PNR-hbf_ecc_dec](trace/PNR-hbf_ecc_dec.md). The reviewed implementation is full. Verification remains blocked at 6 of 8 criteria even though the decoder has a historical accepted block run. Use `python3 tools/context.py gds:rtl/hbf/hbf_ecc_dec.sv` or `python3 tools/context.py PNR-hbf_ecc_dec` to go in the reverse direction. See [queries and editing rules](../planning/README.md).
+
 ## How do I follow an IP into Concept to GDS?
 
 Open the [SDD index](SDD.md), [crosswalk CSV](sdd.csv) or [DMA review](../index.html#sdd/sys/S31). Run `python3 tools/context.py gds:DMA_DONE --full`. Read the design paths, conditions, firmware steps and evidence URLs in `sdd` alongside the local verification status and physical review. Use `gds:SS-QUAL` for the design subsystem and `SS-QUAL` for the local allocation. A reused name can have different children. The [operating guide](SDD-workflow.md) explains the separate HBF observations and how to recheck both repositories.
 
-Use this page to find evidence for a design question. The [dashboard](../index.html) shows the same snapshot. The working notes preserve the original Korean text, and each of the 639 linked design pages starts with an English summary.
+Use this page to find evidence for a design question. The [dashboard](../index.html) shows the same snapshot. The working notes preserve the original Korean text, and each of the 704 linked design pages starts with an English summary.
 
 ## What should I retrieve for an architecture review?
 
@@ -64,7 +70,7 @@ The JSON result includes the snapshot revision, matching requirements, design pa
 
 ## How the evidence fits together
 
-The [graph](trace/graph.json) has 639 nodes and 1,127 directed relationships. Each node has an ID, type, page path, English title and English summary. Edges are triples in the order `parent, relation, child`. Follow `allocated_to` from architecture to SoC, subsystem and IP. Follow `verified_by` to verification and `physical_context` to each physical target. Read the graph in reverse to assess the impact of a changed block.
+The [graph](trace/graph.json) has 704 nodes and 1,449 directed relationships. Each node has an ID, type, page path, English title and English summary. Edges are triples in the order `parent, relation, child`. Follow `allocated_to` from architecture to SoC, subsystem and IP. From IP, follow `planned_in` to one or more plans. Keep the IP key when reading its RTL and evidence. Follow `verified_by` to verification and `physical_context` to each physical target. Read the graph in reverse to assess the impact of a changed block.
 
 The [source catalog](../data/sources.json) identifies each PDF by edition, URL and hash. The shared wiki includes source locations and project interpretations. The [original HBF 0.7.0 PDF](../raw/hbf.pdf) is included. The [source catalog](../raw/README.md) describes the other documents. Extracted passages and the full-text search index stay local. With the original material installed, open `.local/hbf/index.html` to inspect a source row against the PDF. For UCIe, use `.local/ucie/index.html`.
 

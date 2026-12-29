@@ -1,5 +1,7 @@
 # Retry a read at a different voltage
 
+**Micro Architecture Planning** · [MA-READ-RETRY · Read retry and remap](../microarchitecture/MA-READ-RETRY.md)
+
 `V-hbf-retry` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

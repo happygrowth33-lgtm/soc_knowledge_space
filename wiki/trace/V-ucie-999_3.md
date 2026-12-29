@@ -1,5 +1,7 @@
 # Enter or decline a low-power state safely
 
+**Micro Architecture Planning** · [MA-LINK-STATE · UCIe link control](../microarchitecture/MA-LINK-STATE.md)
+
 `V-ucie-999_3` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

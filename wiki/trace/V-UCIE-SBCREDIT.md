@@ -1,5 +1,7 @@
 # Keep sideband traffic moving
 
+**Micro Architecture Planning** · [MA-PROPOSED-SB · Sideband transaction control](../microarchitecture/MA-PROPOSED-SB.md)
+
 `V-UCIE-SBCREDIT` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

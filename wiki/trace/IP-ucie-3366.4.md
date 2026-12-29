@@ -1,5 +1,7 @@
 # Preserve the full 14-bit transaction ID
 
+**Micro Architecture Planning** · [MA-PROFILE · HBF streaming profile](../microarchitecture/MA-PROFILE.md)
+
 `IP-ucie-3366.4` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Exercise all ID bits and reuse the same number on different ports. Each response must match the correct request.

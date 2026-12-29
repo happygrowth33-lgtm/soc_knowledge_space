@@ -1,5 +1,7 @@
 # Change the traffic rate at the right temperature
 
+**Micro Architecture Planning** · [MA-THERM · Thermal rate control](../microarchitecture/MA-THERM.md)
+
 `IP-sys-S09` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Cross each threshold in both directions and verify the selected thermal state and recovery point.

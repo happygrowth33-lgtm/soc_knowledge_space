@@ -1,5 +1,7 @@
 # Choose the newest valid copy after a counter wraps
 
+**Micro Architecture Planning** · [MA-TABLE · Persistent boot map](../microarchitecture/MA-TABLE.md)
+
 `V-nand-N18` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

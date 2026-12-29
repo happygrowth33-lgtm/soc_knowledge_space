@@ -1,5 +1,7 @@
 # Detect open and stuck wires
 
+**Micro Architecture Planning** · [MA-TSV-DIAG · Vertical wire diagnostics](../microarchitecture/MA-TSV-DIAG.md)
+
 `IP-tsv-T05` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Exercise both signal values on every path and verify that the diagnostic identifies opens and stuck signals.

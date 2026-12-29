@@ -1,5 +1,7 @@
 # Meet timing after rerouting a damaged wire
 
+**Micro Architecture Planning** · [MA-TSV-REPAIR · Vertical spare selection](../microarchitecture/MA-TSV-REPAIR.md)
+
 `V-tsv-T18` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

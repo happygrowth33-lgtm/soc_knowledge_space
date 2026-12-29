@@ -1,5 +1,7 @@
 # Swap zones without mixing up their data
 
+**Micro Architecture Planning** · [MA-WEAR · Wear and refresh policy](../microarchitecture/MA-WEAR.md)
+
 `V-hbf-zones` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

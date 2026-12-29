@@ -1,5 +1,7 @@
 # Start the sideband before the main link
 
+**Micro Architecture Planning** · [MA-PROPOSED-TRAIN · Lane training and repair](../microarchitecture/MA-PROPOSED-TRAIN.md)
+
 `V-UCIE-SBINIT` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

@@ -1,5 +1,7 @@
 # Report the result of each repair
 
+**Micro Architecture Planning** · [MA-TSV-ADMIN · Repair command sequencer](../microarchitecture/MA-TSV-ADMIN.md)
+
 `IP-tsv-T21` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Compare SELF_REP_RESULTS with the injected faults and the mapping actually used on the next transfer.

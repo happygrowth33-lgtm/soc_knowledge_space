@@ -1,5 +1,7 @@
 # Enter or decline a low-power state safely
 
+**Micro Architecture Planning** · [MA-LINK-STATE · UCIe link control](../microarchitecture/MA-LINK-STATE.md)
+
 `IP-ucie-999_3` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Request L1 and L2 under load. Check the response and verify that neither partner loses track of outstanding traffic.

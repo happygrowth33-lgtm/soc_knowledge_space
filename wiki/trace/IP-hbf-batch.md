@@ -1,5 +1,7 @@
 # Let a batch request release waiting reads
 
+**Micro Architecture Planning** · [MA-READ-AXI · AXI read ingress](../microarchitecture/MA-READ-AXI.md)
+
 `IP-hbf-batch` · [Guide](../guide.md) · [Design status](../../index.html)
 
 A batch hint should release pending reads across ports and planes without waiting for the timer. Without a hint, honor the configured delay.

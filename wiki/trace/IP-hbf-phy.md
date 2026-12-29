@@ -1,5 +1,7 @@
 # Verify the physical 64-lane link
 
+**Micro Architecture Planning** · [MA-LINK-STATE · UCIe link control](../microarchitecture/MA-LINK-STATE.md)
+
 `IP-hbf-phy` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Check the UCIe-A interface on a physical link, including training, lane repair, signaling and electrical limits.

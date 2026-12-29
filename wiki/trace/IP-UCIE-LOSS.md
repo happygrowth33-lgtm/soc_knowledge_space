@@ -1,5 +1,7 @@
 # Catch a missing or duplicated flit
 
+**Micro Architecture Planning** · [MA-PROPOSED-REPLAY · Flit replay design review](../microarchitecture/MA-PROPOSED-REPLAY.md)
+
 `IP-UCIE-LOSS` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Drop or duplicate a complete flit without a PHY warning. The earlier test delivered incorrect data in all 20 trials of each fault. Define how both ends detect and report it.

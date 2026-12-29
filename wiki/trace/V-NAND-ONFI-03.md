@@ -1,5 +1,7 @@
 # Compare interfaces in the same units
 
+**Micro Architecture Planning** · [MA-PROPOSED-ONFI · NAND device bring-up](../microarchitecture/MA-PROPOSED-ONFI.md)
+
 `V-NAND-ONFI-03` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

@@ -1,5 +1,7 @@
 # Measure how wear and heat affect cell errors
 
+**Micro Architecture Planning** · [MA-MEDIA · Media reliability envelope](../microarchitecture/MA-MEDIA.md)
+
 `V-nand-N32` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

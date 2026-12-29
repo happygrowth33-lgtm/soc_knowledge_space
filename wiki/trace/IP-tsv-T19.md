@@ -1,5 +1,7 @@
 # Report which repairs the hardware supports
 
+**Micro Architecture Planning** · [MA-TSV-ADMIN · Repair command sequencer](../microarchitecture/MA-TSV-ADMIN.md)
+
 `IP-tsv-T19` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Read HS_REP_CAP and compare the reported capabilities with the implemented repair paths.

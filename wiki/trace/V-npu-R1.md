@@ -1,5 +1,7 @@
 # Feed the expert engines at full speed
 
+**Micro Architecture Planning** · [MA-WEIGHT · Expert weight delivery](../microarchitecture/MA-WEIGHT.md)
+
 `V-npu-R1` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

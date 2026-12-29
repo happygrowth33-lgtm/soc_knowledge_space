@@ -1,5 +1,7 @@
 # Keep both NAND models consistent at the pins
 
+**Micro Architecture Planning** · [MA-CORE · NAND geometry adapter](../microarchitecture/MA-CORE.md)
+
 `V-nand-N27` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

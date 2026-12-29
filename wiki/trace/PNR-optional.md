@@ -1,5 +1,7 @@
 # Optional feature
 
+**Micro Architecture Planning** · [MA-ACCESS · Access interlocks](../microarchitecture/MA-ACCESS.md) · [MA-BIST · Self-test sequencer](../microarchitecture/MA-BIST.md) · [MA-PROPOSED-COMPLY · Link compliance plan](../microarchitecture/MA-PROPOSED-COMPLY.md) · [MA-PROPOSED-LINKFW · Link discovery and management](../microarchitecture/MA-PROPOSED-LINKFW.md) · [MA-READ-AXI · AXI read ingress](../microarchitecture/MA-READ-AXI.md) · [MA-TEST · Test port selection](../microarchitecture/MA-TEST.md) · [MA-TSV-ADMIN · Repair command sequencer](../microarchitecture/MA-TSV-ADMIN.md) · [MA-UPDATE · Firmware and data protection](../microarchitecture/MA-UPDATE.md)
+
 `PNR-optional` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Confirm the product scope and implementation before planning the layout.

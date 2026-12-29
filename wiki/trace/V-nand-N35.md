@@ -1,5 +1,7 @@
 # Replace a failed block and handle the last spare
 
+**Micro Architecture Planning** · [MA-BLOCK · Bad-block retirement](../microarchitecture/MA-BLOCK.md) · [MA-WR-RESP · Write completion and recovery](../microarchitecture/MA-WR-RESP.md)
+
 `V-nand-N35` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

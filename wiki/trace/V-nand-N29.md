@@ -1,5 +1,7 @@
 # Coordinate retries between the host and device
 
+**Micro Architecture Planning** · [MA-READ-RETRY · Read retry and remap](../microarchitecture/MA-READ-RETRY.md)
+
 `V-nand-N29` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

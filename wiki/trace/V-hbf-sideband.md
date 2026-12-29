@@ -1,5 +1,7 @@
 # Read and write registers over the sideband
 
+**Micro Architecture Planning** · [MA-ADMIN · Management register file](../microarchitecture/MA-ADMIN.md)
+
 `V-hbf-sideband` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

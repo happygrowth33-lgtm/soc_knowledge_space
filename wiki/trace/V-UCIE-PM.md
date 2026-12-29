@@ -1,5 +1,7 @@
 # Handle requests to save power
 
+**Micro Architecture Planning** · [MA-PROPOSED-REPLAY · Flit replay design review](../microarchitecture/MA-PROPOSED-REPLAY.md)
+
 `V-UCIE-PM` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

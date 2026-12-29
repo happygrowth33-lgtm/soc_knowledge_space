@@ -1,5 +1,7 @@
 # Check the ready signal at timing limits
 
+**Micro Architecture Planning** · [MA-PROPOSED-ONFI · NAND device bring-up](../microarchitecture/MA-PROPOSED-ONFI.md)
+
 `V-NAND-ONFI-04` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

@@ -1,5 +1,7 @@
 # Limit a write test to its selected range
 
+**Micro Architecture Planning** · [MA-BIST · Self-test sequencer](../microarchitecture/MA-BIST.md)
+
 `IP-sys-S19` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Write and read the selected test pattern and compare the data outside the test region before and after.

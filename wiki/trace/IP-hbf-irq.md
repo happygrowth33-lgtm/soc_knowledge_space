@@ -1,5 +1,7 @@
 # Notify the host when a channel needs attention
 
+**Micro Architecture Planning** · [MA-LOG · Channel event capture](../microarchitecture/MA-LOG.md)
+
 `IP-hbf-irq` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Trigger each interrupt source alone and in combination. Check masking, clearing and events that arrive while firmware services the interrupt.

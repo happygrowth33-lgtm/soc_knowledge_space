@@ -1,5 +1,7 @@
 # Read link status before issuing a command
 
+**Micro Architecture Planning** · [MA-PROPOSED-LINKFW · Link discovery and management](../microarchitecture/MA-PROPOSED-LINKFW.md)
+
 `IP-UCIE-CSR` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Check the channel connection at 0x8000. At 0x8004 distinguish ready, down, error, busy and the last response before using the data.

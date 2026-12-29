@@ -1,5 +1,7 @@
 # Save the mapping before shutdown
 
+**Micro Architecture Planning** · [MA-TABLE · Persistent boot map](../microarchitecture/MA-TABLE.md)
+
 `V-hbf-stop` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

@@ -1,5 +1,7 @@
 # Latch a critical temperature alarm
 
+**Micro Architecture Planning** · [MA-THERM · Thermal rate control](../microarchitecture/MA-THERM.md) · [MA-TRIP · Emergency power shutdown](../microarchitecture/MA-TRIP.md)
+
 `V-hbf-cattrip` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

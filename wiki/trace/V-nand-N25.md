@@ -1,5 +1,7 @@
 # Reject addresses outside the flash array
 
+**Micro Architecture Planning** · [MA-CORE · NAND geometry adapter](../microarchitecture/MA-CORE.md)
+
 `V-nand-N25` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

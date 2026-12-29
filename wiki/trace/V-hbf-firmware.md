@@ -1,5 +1,7 @@
 # Update device firmware safely
 
+**Micro Architecture Planning** · [MA-UPDATE · Firmware and data protection](../microarchitecture/MA-UPDATE.md)
+
 `V-hbf-firmware` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

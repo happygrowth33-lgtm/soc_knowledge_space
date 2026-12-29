@@ -1,5 +1,7 @@
 # Decline configurations this design does not support
 
+**Micro Architecture Planning** · [MA-PROPOSED-COMPLY · Link compliance plan](../microarchitecture/MA-PROPOSED-COMPLY.md)
+
 `IP-UCIE-SCOPE` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Offer only incompatible modes such as x32 or PCIe-only traffic. The HBF link must never advertise a false match or start a transfer.

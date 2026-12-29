@@ -1,5 +1,7 @@
 # Check optional parity testing under load
 
+**Micro Architecture Planning** · [MA-PROPOSED-REPLAY · Flit replay design review](../microarchitecture/MA-PROPOSED-REPLAY.md)
+
 `IP-UCIE-PARITY` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Enable and disable the test, inject a fault and try an unsupported partner. Compare counters and make sure normal traffic stays intact.

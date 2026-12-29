@@ -1,5 +1,7 @@
 # Match the assembled package to the board
 
+**Micro Architecture Planning** · [MA-QUAL · Production qualification](../microarchitecture/MA-QUAL.md)
+
 `V-sys-S30` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

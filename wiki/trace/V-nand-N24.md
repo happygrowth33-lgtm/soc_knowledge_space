@@ -1,5 +1,7 @@
 # Recover after power fails during a write or erase
 
+**Micro Architecture Planning** · [MA-ER-AUTO · Automatic erase scheduling](../microarchitecture/MA-ER-AUTO.md) · [MA-TABLE · Persistent boot map](../microarchitecture/MA-TABLE.md) · [MA-WR-PROG · Page program ordering](../microarchitecture/MA-WR-PROG.md)
+
 `V-nand-N24` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

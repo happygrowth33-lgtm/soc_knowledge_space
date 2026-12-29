@@ -1,5 +1,7 @@
 # Bring each channel to Ready
 
+**Micro Architecture Planning** · [MA-LINK-STATE · UCIe link control](../microarchitecture/MA-LINK-STATE.md) · [MA-RAILS · Power sequencing](../microarchitecture/MA-RAILS.md) · [MA-START · Boot and reset sequencing](../microarchitecture/MA-START.md)
+
 `V-hbf-power_up` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

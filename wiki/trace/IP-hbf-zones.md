@@ -1,5 +1,7 @@
 # Swap zones without mixing up their data
 
+**Micro Architecture Planning** · [MA-WEAR · Wear and refresh policy](../microarchitecture/MA-WEAR.md)
+
 `IP-hbf-zones` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Check addresses, data and erase counts after a swap. Reject an invalid swap without changing either zone.

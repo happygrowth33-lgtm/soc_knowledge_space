@@ -1,5 +1,7 @@
 # Read path
 
+**Micro Architecture Planning** · [MA-PROPOSED-SUPPLY · Array throughput sizing](../microarchitecture/MA-PROPOSED-SUPPLY.md) · [MA-READ-AXI · AXI read ingress](../microarchitecture/MA-READ-AXI.md) · [MA-READ-RETRY · Read retry and remap](../microarchitecture/MA-READ-RETRY.md) · [MA-WR-PROG · Page program ordering](../microarchitecture/MA-WR-PROG.md)
+
 `PNR-hbf_rd_core` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Connect the read ports, page directories, decoders and 44 page memories.

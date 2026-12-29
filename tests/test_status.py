@@ -57,7 +57,7 @@ class PublishedDataTests(unittest.TestCase):
     def test_dashboard_all_destinations(self):
         html = (ROOT / "index.html").read_text(encoding="utf-8")
         data = json.loads(html.split('id="payload">', 1)[1].split("</script>", 1)[0])
-        self.assertEqual({k: len(v) for k,v in data.items()}, {"fpga":262, "sdd":262, "arch":44, "retest":28, "req":200, "hbf":326, "draft":62, "spec":508, "fw":57, "fault":41, "pnr":53})
+        self.assertEqual({k: len(v) for k,v in data.items()}, {"ma":65, "fpga":262, "sdd":262, "arch":44, "retest":28, "req":200, "hbf":326, "draft":62, "spec":508, "fw":57, "fault":41, "pnr":53})
         links = Links()
         links.feed(html)
         destinations = set()

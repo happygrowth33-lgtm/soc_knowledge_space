@@ -1,5 +1,7 @@
 # Make room for error correction
 
+**Micro Architecture Planning** · [MA-PROPOSED-MARGIN · NAND correction margin](../microarchitecture/MA-PROPOSED-MARGIN.md)
+
 `IP-NAND-ECC-01` · [Guide](../guide.md) · [Design status](../../index.html)
 
 A 4 KiB page holds 64 codewords. Each needs eight extra bytes. Reject layouts with less than 512 spare bytes plus any required metadata.

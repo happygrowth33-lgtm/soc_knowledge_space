@@ -1,5 +1,7 @@
 # Handle different attention shapes
 
+**Micro Architecture Planning** · [MA-ATTN · Attention tile and KV buffering](../microarchitecture/MA-ATTN.md)
+
 `V-npu-R5` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

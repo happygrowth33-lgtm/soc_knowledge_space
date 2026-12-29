@@ -1,5 +1,7 @@
 # Block management
 
+**Micro Architecture Planning** · [MA-BLOCK · Bad-block retirement](../microarchitecture/MA-BLOCK.md) · [MA-ER-AUTO · Automatic erase scheduling](../microarchitecture/MA-ER-AUTO.md) · [MA-LOG · Channel event capture](../microarchitecture/MA-LOG.md) · [MA-PROPOSED-LIFE · NAND service life policy](../microarchitecture/MA-PROPOSED-LIFE.md) · [MA-READ-ECC · Tagged ECC pipeline](../microarchitecture/MA-READ-ECC.md) · [MA-READ-RETRY · Read retry and remap](../microarchitecture/MA-READ-RETRY.md) · [MA-WEAR · Wear and refresh policy](../microarchitecture/MA-WEAR.md) · [MA-WR-PROG · Page program ordering](../microarchitecture/MA-WR-PROG.md) · [MA-WR-RESP · Write completion and recovery](../microarchitecture/MA-WR-RESP.md)
+
 `PNR-hbf_blk` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Track spare blocks, wear and read counts.

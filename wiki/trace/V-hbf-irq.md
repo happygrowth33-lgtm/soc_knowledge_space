@@ -1,5 +1,7 @@
 # Notify the host when a channel needs attention
 
+**Micro Architecture Planning** · [MA-LOG · Channel event capture](../microarchitecture/MA-LOG.md)
+
 `V-hbf-irq` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

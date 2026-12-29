@@ -1,5 +1,7 @@
 # Publish the retention limit after power loss
 
+**Micro Architecture Planning** · [MA-MEDIA · Media reliability envelope](../microarchitecture/MA-MEDIA.md)
+
 `V-nand-N41` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

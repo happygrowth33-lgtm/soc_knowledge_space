@@ -1,5 +1,7 @@
 # Preserve AXI identifiers and credits
 
+**Micro Architecture Planning** · [MA-PROPOSED-STREAM · HBF stream startup](../microarchitecture/MA-PROPOSED-STREAM.md)
+
 `IP-UCIE-AXI` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Exercise the 8 SYNC bits, 9 USER bits and 14 ID bits where the HBF profile uses them. Check for lost data, duplicate responses and credit overruns.

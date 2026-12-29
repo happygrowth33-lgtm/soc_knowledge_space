@@ -1,5 +1,7 @@
 # Warn when a block exceeds its read limit
 
+**Micro Architecture Planning** · [MA-WEAR · Wear and refresh policy](../microarchitecture/MA-WEAR.md)
+
 `V-hbf-read_count` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

@@ -1,5 +1,7 @@
 # Warn when a block exceeds its read limit
 
+**Micro Architecture Planning** · [MA-WEAR · Wear and refresh policy](../microarchitecture/MA-WEAR.md)
+
 `IP-hbf-read_count` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Count physical reads, check the warning threshold and verify how each counter changes after a refresh.

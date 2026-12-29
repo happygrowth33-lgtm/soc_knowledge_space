@@ -1,5 +1,7 @@
 # Sustain 3.072 TB/s from one HBF stack
 
+**Micro Architecture Planning** · [MA-CHANNEL · Channel partitioning](../microarchitecture/MA-CHANNEL.md) · [MA-WEIGHT · Expert weight delivery](../microarchitecture/MA-WEIGHT.md)
+
 `IP-hbf-rate` · [Guide](../guide.md) · [Design status](../../index.html)
 
 At speed grade 3, all 16 channels must deliver at least 192 GB/s each. Measure them over the same interval and count each completed byte once.

@@ -1,5 +1,7 @@
 # Read the link capabilities
 
+**Micro Architecture Planning** · [MA-LINK-STATE · UCIe link control](../microarchitecture/MA-LINK-STATE.md)
+
 `IP-ucie-1012` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Compare the link’s advertised capabilities with the configuration that firmware discovers and the mode the endpoints select.

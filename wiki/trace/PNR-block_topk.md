@@ -1,5 +1,7 @@
 # Attention block selection
 
+**Micro Architecture Planning** · [MA-VECTOR · Vector score and block selection](../microarchitecture/MA-VECTOR.md)
+
 `PNR-block_topk` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Select the most relevant blocks for each query token.

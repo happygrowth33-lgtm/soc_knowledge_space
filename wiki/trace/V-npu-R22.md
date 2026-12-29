@@ -1,5 +1,7 @@
 # Keep model outputs on the chip
 
+**Micro Architecture Planning** · [MA-CONFIG · Job table dispatch](../microarchitecture/MA-CONFIG.md) · [MA-HOST · Host work and maintenance](../microarchitecture/MA-HOST.md)
+
 `V-npu-R22` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

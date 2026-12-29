@@ -1,5 +1,7 @@
 # Make progress on writes and erases
 
+**Micro Architecture Planning** · [MA-COMMAND · NAND command arbiter](../microarchitecture/MA-COMMAND.md) · [MA-ER-AUTO · Automatic erase scheduling](../microarchitecture/MA-ER-AUTO.md)
+
 `IP-nand-N04` · [Guide](../guide.md) · [Design status](../../index.html)
 
 A continuous stream of reads must still leave opportunities to program and erase blocks.

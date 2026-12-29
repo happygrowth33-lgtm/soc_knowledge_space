@@ -1,5 +1,7 @@
 # Honor program and erase timing
 
+**Micro Architecture Planning** · [MA-ER-AUTO · Automatic erase scheduling](../microarchitecture/MA-ER-AUTO.md) · [MA-WR-PROG · Page program ordering](../microarchitecture/MA-WR-PROG.md)
+
 `IP-nand-N21` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Check the busy interval, completion time and error status for each operation.

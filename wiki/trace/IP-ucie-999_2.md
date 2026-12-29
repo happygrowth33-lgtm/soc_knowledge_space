@@ -1,5 +1,7 @@
 # Replay damaged traffic in order
 
+**Micro Architecture Planning** · [MA-LINK-DATA · UCIe flit data path](../microarchitecture/MA-LINK-DATA.md)
+
 `IP-ucie-999_2` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Drop, repeat and corrupt flits. Compare the delivered data with the original stream and flag every missing or duplicated transfer.

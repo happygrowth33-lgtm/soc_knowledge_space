@@ -1,5 +1,7 @@
 # Write data path
 
+**Micro Architecture Planning** · [MA-COHERENCE · Read-after-write ordering](../microarchitecture/MA-COHERENCE.md) · [MA-COMMAND · NAND command arbiter](../microarchitecture/MA-COMMAND.md) · [MA-ER-AUTO · Automatic erase scheduling](../microarchitecture/MA-ER-AUTO.md) · [MA-FAULT · Package fault containment](../microarchitecture/MA-FAULT.md) · [MA-MEDIA · Media reliability envelope](../microarchitecture/MA-MEDIA.md) · [MA-PROPOSED-MARGIN · NAND correction margin](../microarchitecture/MA-PROPOSED-MARGIN.md) · [MA-PROPOSED-PROFILE · Candidate NAND devices](../microarchitecture/MA-PROPOSED-PROFILE.md) · [MA-PROPOSED-SUPPLY · Array throughput sizing](../microarchitecture/MA-PROPOSED-SUPPLY.md) · [MA-READ-ECC · Tagged ECC pipeline](../microarchitecture/MA-READ-ECC.md) · [MA-READ-RETRY · Read retry and remap](../microarchitecture/MA-READ-RETRY.md) · [MA-READ-SENSE · Sense and transfer overlap](../microarchitecture/MA-READ-SENSE.md) · [MA-TSV-DATA · Vertical data path](../microarchitecture/MA-TSV-DATA.md) · [MA-WEAR · Wear and refresh policy](../microarchitecture/MA-WEAR.md) · [MA-WR-PROG · Page program ordering](../microarchitecture/MA-WR-PROG.md) · [MA-WR-RESP · Write completion and recovery](../microarchitecture/MA-WR-RESP.md)
+
 `PNR-hbf_dat` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Encode write data and decide which request reaches the flash dies next.

@@ -1,5 +1,7 @@
 # Return the same result regardless of timing
 
+**Micro Architecture Planning** · [MA-COHERENCE · Read-after-write ordering](../microarchitecture/MA-COHERENCE.md)
+
 `V-npu-R23` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

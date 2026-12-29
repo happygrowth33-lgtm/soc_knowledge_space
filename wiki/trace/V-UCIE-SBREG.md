@@ -1,5 +1,7 @@
 # Match each sideband reply to its request
 
+**Micro Architecture Planning** · [MA-PROPOSED-SB · Sideband transaction control](../microarchitecture/MA-PROPOSED-SB.md)
+
 `V-UCIE-SBREG` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

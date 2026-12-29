@@ -1,5 +1,7 @@
 # Recover when either end of the link disconnects
 
+**Micro Architecture Planning** · [MA-FAULT · Package fault containment](../microarchitecture/MA-FAULT.md) · [MA-LINK-STATE · UCIe link control](../microarchitecture/MA-LINK-STATE.md)
+
 `IP-ucie-971` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Drop each end in turn. Both partners must report the disconnect and resume without accepting stale data.

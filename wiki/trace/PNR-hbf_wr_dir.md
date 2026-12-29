@@ -1,5 +1,7 @@
 # Write directory
 
+**Micro Architecture Planning** · [MA-FAULT · Package fault containment](../microarchitecture/MA-FAULT.md) · [MA-PROPOSED-MARGIN · NAND correction margin](../microarchitecture/MA-PROPOSED-MARGIN.md) · [MA-READ-RETRY · Read retry and remap](../microarchitecture/MA-READ-RETRY.md) · [MA-WR-COLLECT · Write fragment collection](../microarchitecture/MA-WR-COLLECT.md)
+
 `PNR-hbf_wr_dir` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Track pages waiting for the device to program them.

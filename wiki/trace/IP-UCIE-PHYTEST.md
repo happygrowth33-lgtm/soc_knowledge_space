@@ -1,5 +1,7 @@
 # Run physical compliance tests on the chosen package
 
+**Micro Architecture Planning** · [MA-PROPOSED-COMPLY · Link compliance plan](../microarchitecture/MA-PROPOSED-COMPLY.md)
+
 `IP-UCIE-PHYTEST` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Compare injected faults with measured results across speeds and lanes. Exit test mode and verify the first normal transaction.

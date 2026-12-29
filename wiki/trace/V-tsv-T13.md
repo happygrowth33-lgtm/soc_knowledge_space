@@ -1,5 +1,7 @@
 # Stop safely when a group runs out of spares
 
+**Micro Architecture Planning** · [MA-TSV-REPAIR · Vertical spare selection](../microarchitecture/MA-TSV-REPAIR.md)
+
 `V-tsv-T13` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

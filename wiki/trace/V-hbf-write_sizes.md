@@ -1,5 +1,7 @@
 # Build a full page from smaller writes
 
+**Micro Architecture Planning** · [MA-WR-COLLECT · Write fragment collection](../microarchitecture/MA-WR-COLLECT.md)
+
 `V-hbf-write_sizes` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

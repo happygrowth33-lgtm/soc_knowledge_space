@@ -1,5 +1,7 @@
 # Prevent a destructive self-test during normal use
 
+**Micro Architecture Planning** · [MA-BIST · Self-test sequencer](../microarchitecture/MA-BIST.md)
+
 `V-sys-S18` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

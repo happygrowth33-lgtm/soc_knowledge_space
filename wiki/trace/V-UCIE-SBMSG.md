@@ -1,5 +1,7 @@
 # Reject malformed sideband messages
 
+**Micro Architecture Planning** · [MA-PROPOSED-SB · Sideband transaction control](../microarchitecture/MA-PROPOSED-SB.md)
+
 `V-UCIE-SBMSG` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

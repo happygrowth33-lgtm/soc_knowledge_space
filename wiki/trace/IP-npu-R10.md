@@ -1,5 +1,7 @@
 # Keep the slowest block reads within budget
 
+**Micro Architecture Planning** · [MA-MEM · Memory mesh arbitration](../microarchitecture/MA-MEM.md)
+
 `IP-npu-R10` · [Guide](../guide.md) · [Design status](../../index.html)
 
 For a 4 KiB return, the 99th percentile may take up to 600 cycles for attention, 400 for matrix work and 1,800 at peak ring contention.

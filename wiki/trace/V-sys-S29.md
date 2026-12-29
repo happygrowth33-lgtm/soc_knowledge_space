@@ -1,5 +1,7 @@
 # Test the worst combined operating conditions
 
+**Micro Architecture Planning** · [MA-QUAL · Production qualification](../microarchitecture/MA-QUAL.md)
+
 `V-sys-S29` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

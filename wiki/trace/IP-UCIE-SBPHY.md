@@ -1,5 +1,7 @@
 # Measure the sideband at the receiver
 
+**Micro Architecture Planning** · [MA-PROPOSED-SI · Physical lane margins](../microarchitecture/MA-PROPOSED-SI.md)
+
 `IP-UCIE-SBPHY` · [Guide](../guide.md) · [Design status](../../index.html)
 
 At 800 MT/s, check at least 200 ps of setup and hold around the falling edge. Exercise permitted requests while the main clock is stopped.

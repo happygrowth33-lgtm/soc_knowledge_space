@@ -1,5 +1,7 @@
 # Protect adjacent cells during programming
 
+**Micro Architecture Planning** · [MA-MEDIA · Media reliability envelope](../microarchitecture/MA-MEDIA.md)
+
 `IP-nand-N44` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Check neighboring pages after a write, a failed program and an interrupted program.

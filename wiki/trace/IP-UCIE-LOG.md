@@ -1,5 +1,7 @@
 # Save the cause before clearing an interrupt
 
+**Micro Architecture Planning** · [MA-PROPOSED-LINKFW · Link discovery and management](../microarchitecture/MA-PROPOSED-LINKFW.md)
+
 `IP-UCIE-LOG` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Capture the channel, timestamp, header and PHY error details. Check simultaneous interrupts, masked events and counter rollover.

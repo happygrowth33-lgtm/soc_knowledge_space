@@ -1,5 +1,7 @@
 # Keep a session intact during retraining
 
+**Micro Architecture Planning** · [MA-LINK-STATE · UCIe link control](../microarchitecture/MA-LINK-STATE.md)
+
 `IP-ucie-999` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Start retraining with traffic in flight. Check that each outstanding transaction completes once or reports an explicit failure.

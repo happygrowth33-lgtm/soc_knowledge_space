@@ -1,5 +1,7 @@
 # Read the boot settings and device identity
 
+**Micro Architecture Planning** · [MA-CLK · Reference and identity capture](../microarchitecture/MA-CLK.md)
+
 `IP-sys-S07` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Check each strap combination and compare the reported identity with the physical configuration.

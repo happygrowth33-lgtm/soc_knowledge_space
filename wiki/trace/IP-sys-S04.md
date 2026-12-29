@@ -1,5 +1,7 @@
 # Isolate the high-voltage monitor pins
 
+**Micro Architecture Planning** · [MA-RAILS · Power sequencing](../microarchitecture/MA-RAILS.md)
+
 `IP-sys-S04` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Verify the pin voltages and isolation while the associated power domains switch on and off.

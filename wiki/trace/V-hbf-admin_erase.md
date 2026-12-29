@@ -1,5 +1,7 @@
 # Erase exactly the requested region
 
+**Micro Architecture Planning** · [MA-ER-SEC · Management erase sequencer](../microarchitecture/MA-ER-SEC.md) · [MA-UPDATE · Firmware and data protection](../microarchitecture/MA-UPDATE.md)
+
 `V-hbf-admin_erase` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

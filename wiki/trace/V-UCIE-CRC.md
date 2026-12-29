@@ -1,5 +1,7 @@
 # Check both halves of each flit
 
+**Micro Architecture Planning** · [MA-PROPOSED-REPLAY · Flit replay design review](../microarchitecture/MA-PROPOSED-REPLAY.md)
+
 `V-UCIE-CRC` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

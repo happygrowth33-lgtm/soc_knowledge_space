@@ -1,5 +1,7 @@
 # Read link status before issuing a command
 
+**Micro Architecture Planning** · [MA-PROPOSED-LINKFW · Link discovery and management](../microarchitecture/MA-PROPOSED-LINKFW.md)
+
 `V-UCIE-CSR` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

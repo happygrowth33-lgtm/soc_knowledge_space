@@ -1,5 +1,7 @@
 # Trace each die through assembly
 
+**Micro Architecture Planning** · [MA-QUAL · Production qualification](../microarchitecture/MA-QUAL.md)
+
 `IP-sys-S28` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Record screening results, die identity and assembly stage so a failed stack can be traced to its components.

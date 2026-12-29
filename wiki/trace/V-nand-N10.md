@@ -1,5 +1,7 @@
 # Start each NAND die in the right order
 
+**Micro Architecture Planning** · [MA-START · Boot and reset sequencing](../microarchitecture/MA-START.md)
+
 `V-nand-N10` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

@@ -1,5 +1,7 @@
 # Read the right copy when a page moves
 
+**Micro Architecture Planning** · [MA-FAULT · Package fault containment](../microarchitecture/MA-FAULT.md) · [MA-READ-RETRY · Read retry and remap](../microarchitecture/MA-READ-RETRY.md)
+
 `IP-nand-N30` · [Guide](../guide.md) · [Design status](../../index.html)
 
 If a page moves during a retry, keep reading the same version or restart safely. Never report a healthy page as lost or return data from another version.

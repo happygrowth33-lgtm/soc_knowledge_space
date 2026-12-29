@@ -14262,6 +14262,916 @@
    "impact": null,
    "title_en": "Physical link",
    "summary_en": "Measure the electrical behavior of the PHY and link on hardware."
+  },
+  {
+   "id": "MA-ACCESS",
+   "title": "Access interlocks",
+   "interface": "Debug lock",
+   "data_flow": "Route production unlock and test selects through a common privilege check.",
+   "control_review": "Start locked. Attempt the same access through every alternate port after relock.",
+   "reference": "docs/design/hbf_test.md",
+   "state": "draft",
+   "revision": "2f87a271a1fd84e8ca5339e21d6c8e383435f3bbb59ffb0c3885314d8b903824",
+   "type": "micro_architecture",
+   "title_en": "Access interlocks",
+   "summary_en": "Route production unlock and test selects through a common privilege check.",
+   "path": "wiki/microarchitecture/MA-ACCESS.md"
+  },
+  {
+   "id": "MA-ADMIN",
+   "title": "Management register file",
+   "interface": "CSR, sideband and always-on domain",
+   "data_flow": "Decode channel, register and access mode once for both host paths. Return the value from the owning domain.",
+   "control_review": "Compare readback after interleaved writes and a power transition. Specify which fields survive reset.",
+   "reference": "docs/design/hbf_top.md",
+   "state": "draft",
+   "revision": "9c12ca6c83a0af745a30b76ac85391e04f242dde9d9aedf3b690198bead4380c",
+   "type": "micro_architecture",
+   "title_en": "Management register file",
+   "summary_en": "Decode channel, register and access mode once for both host paths. Return the value from the owning domain.",
+   "path": "wiki/microarchitecture/MA-ADMIN.md"
+  },
+  {
+   "id": "MA-AREA",
+   "title": "Floorplan envelopes",
+   "interface": "Base die, compute dies and bumps",
+   "data_flow": "Partition module edges, memory sites and routing corridors before allocating spare area.",
+   "control_review": "Check the 16 × 10.975 mm base outline separately from the 33 × 26 mm compute die. Review the 60% routing limit.",
+   "reference": "docs/design/layout.md",
+   "state": "draft",
+   "revision": "a83317fca2d90d7734268f121aea45be25b7b8504d9b86e2133ccfc3c21b7c7d",
+   "type": "micro_architecture",
+   "title_en": "Floorplan envelopes",
+   "summary_en": "Partition module edges, memory sites and routing corridors before allocating spare area.",
+   "path": "wiki/microarchitecture/MA-AREA.md"
+  },
+  {
+   "id": "MA-ATTN",
+   "title": "Attention tile and KV buffering",
+   "interface": "KV buffer and attention datapath",
+   "data_flow": "Map heads and blocks to KV storage and feed the selected keys and values into the attention calculation.",
+   "control_review": "Exercise minimum and maximum shapes, partial blocks and simultaneous head requests against the reference.",
+   "reference": "docs/design/attn.md",
+   "state": "draft",
+   "revision": "4228b19f3e59dd065e0fbd7f26985f5fcff9afb1d57764406c9a64fe8f33a286",
+   "type": "micro_architecture",
+   "title_en": "Attention tile and KV buffering",
+   "summary_en": "Map heads and blocks to KV storage and feed the selected keys and values into the attention calculation.",
+   "path": "wiki/microarchitecture/MA-ATTN.md"
+  },
+  {
+   "id": "MA-BIST",
+   "title": "Self-test sequencer",
+   "interface": "Admin command and test range",
+   "data_flow": "Check the selected window before issuing destructive cycles. Route a health check through the read path only.",
+   "control_review": "Define busy, timeout and abort behavior. Sample guard addresses before and after an interrupted test.",
+   "reference": "docs/design/hbf_test.md",
+   "state": "draft",
+   "revision": "9082b807eff4434ed551f9ef89b4e766d73d5da8b863024b9cfd1e1ca1b8c5b5",
+   "type": "micro_architecture",
+   "title_en": "Self-test sequencer",
+   "summary_en": "Check the selected window before issuing destructive cycles. Route a health check through the read path only.",
+   "path": "wiki/microarchitecture/MA-BIST.md"
+  },
+  {
+   "id": "MA-BLOCK",
+   "title": "Bad-block retirement",
+   "interface": "Block table and spare allocator",
+   "data_flow": "Exclude factory marks, reserve a replacement and publish the new translation only after data is recoverable.",
+   "control_review": "Exercise the final spare, exhaustion and restart. Reconcile exposed capacity with the persistent map.",
+   "reference": "docs/design/planes.md",
+   "state": "draft",
+   "revision": "41acf7d0ae309fd838e3ff76be429215f3e85833ee20154b58eccc55befe41df",
+   "type": "micro_architecture",
+   "title_en": "Bad-block retirement",
+   "summary_en": "Exclude factory marks, reserve a replacement and publish the new translation only after data is recoverable.",
+   "path": "wiki/microarchitecture/MA-BLOCK.md"
+  },
+  {
+   "id": "MA-BOND",
+   "title": "Stack connectivity",
+   "interface": "Bond map, keepouts and supply grid",
+   "data_flow": "Transform the bit and power map for each die orientation. Carry spare sites through the assembly drawing.",
+   "control_review": "Compare extracted delays and crosstalk with the vertical timing budget. Require cycling and yield evidence outside RTL.",
+   "reference": "docs/design/hbf_die.md",
+   "state": "draft",
+   "revision": "41323ab52ae77e59b14d995bcd8c73cc6c293a156665d57221b5c835130d630f",
+   "type": "micro_architecture",
+   "title_en": "Stack connectivity",
+   "summary_en": "Transform the bit and power map for each die orientation. Carry spare sites through the assembly drawing.",
+   "path": "wiki/microarchitecture/MA-BOND.md"
+  },
+  {
+   "id": "MA-BRIDGE",
+   "title": "Compute die bridge",
+   "interface": "Remote activation and reduction ports",
+   "data_flow": "Keep direction and destination with each activation or partial sum. Return backpressure to the originating tile.",
+   "control_review": "Stall each direction independently and check ordering and delivery deadlines at both ends.",
+   "reference": "docs/design/soc.md",
+   "state": "draft",
+   "revision": "d33cdd3d83f827da298a62151839d16d5117e0cfeefd9d79016f817394110d9c",
+   "type": "micro_architecture",
+   "title_en": "Compute die bridge",
+   "summary_en": "Keep direction and destination with each activation or partial sum. Return backpressure to the originating tile.",
+   "path": "wiki/microarchitecture/MA-BRIDGE.md"
+  },
+  {
+   "id": "MA-CHANNEL",
+   "title": "Channel partitioning",
+   "interface": "HBF stack ingress",
+   "data_flow": "Dispatch commands to independent channel state. Read geometry and speed grade from the selected channel.",
+   "control_review": "At grade 3 check all 16 channels over one interval at 192 GB/s per channel. Count completed bytes only.",
+   "reference": "docs/design/hbf_channel.md",
+   "state": "draft",
+   "revision": "5e23a820f7c7532e5db00e3a358e68b5fd1963b3293cca5d07579cfa64416b7b",
+   "type": "micro_architecture",
+   "title_en": "Channel partitioning",
+   "summary_en": "Dispatch commands to independent channel state. Read geometry and speed grade from the selected channel.",
+   "path": "wiki/microarchitecture/MA-CHANNEL.md"
+  },
+  {
+   "id": "MA-CLK",
+   "title": "Reference and identity capture",
+   "interface": "Clock tree and always-on straps",
+   "data_flow": "Sample boot identity in the powered domain. Qualify each downstream clock before releasing its reset.",
+   "control_review": "Check unstable reference, strap changes after sampling and restart while a consumer is held in reset.",
+   "reference": "docs/design/hbf_die.md",
+   "state": "draft",
+   "revision": "4a9b98a2212a0e03a9413fd0f0bb5adb0e9ed9ca3cbf53fdf9d2850390a1a863",
+   "type": "micro_architecture",
+   "title_en": "Reference and identity capture",
+   "summary_en": "Sample boot identity in the powered domain. Qualify each downstream clock before releasing its reset.",
+   "path": "wiki/microarchitecture/MA-CLK.md"
+  },
+  {
+   "id": "MA-COHERENCE",
+   "title": "Read-after-write ordering",
+   "interface": "HBF route and memory mesh",
+   "data_flow": "Track outstanding writes by address. Delay or forward a conflicting read until the newest data can be returned.",
+   "control_review": "Compare write visibility under stalled responses and different route delays.",
+   "reference": "docs/design/soc.md",
+   "state": "draft",
+   "revision": "7f7a88b9cd3ca89725bf073379a3be14691f7aabada7b2496dcfbcbf8ef8543e",
+   "type": "micro_architecture",
+   "title_en": "Read-after-write ordering",
+   "summary_en": "Track outstanding writes by address. Delay or forward a conflicting read until the newest data can be returned.",
+   "path": "wiki/microarchitecture/MA-COHERENCE.md"
+  },
+  {
+   "id": "MA-COMMAND",
+   "title": "NAND command arbiter",
+   "interface": "Boot and normal command ports",
+   "data_flow": "Select a free plane and hold opcode, address and owner until accepted. Associate the response with that reservation.",
+   "control_review": "Test handoff from boot, starvation under reads, plane timeout and reset with a command in flight.",
+   "reference": "docs/design/planes.md",
+   "state": "draft",
+   "revision": "26eba84407d391063ada206fd7877c5a4f4eba0b11bc9ea17ed94cf4aba22dd7",
+   "type": "micro_architecture",
+   "title_en": "NAND command arbiter",
+   "summary_en": "Select a free plane and hold opcode, address and owner until accepted. Associate the response with that reservation.",
+   "path": "wiki/microarchitecture/MA-COMMAND.md"
+  },
+  {
+   "id": "MA-CONFIG",
+   "title": "Job table dispatch",
+   "interface": "Firmware compiler and controller",
+   "data_flow": "Represent each model as table records with dimensions and buffer selections. Check record bounds before issue.",
+   "control_review": "Mix long and short requests and switch model tables at a defined job boundary.",
+   "reference": "docs/design/soc.md",
+   "state": "draft",
+   "revision": "508a193be8c2a4b2b2a3d39512d2dee0dabd8b8cbd4dca07f56855742eea62ba",
+   "type": "micro_architecture",
+   "title_en": "Job table dispatch",
+   "summary_en": "Represent each model as table records with dimensions and buffer selections. Check record bounds before issue.",
+   "path": "wiki/microarchitecture/MA-CONFIG.md"
+  },
+  {
+   "id": "MA-CORE",
+   "title": "NAND geometry adapter",
+   "interface": "Core pins and address decoder",
+   "data_flow": "Decode die, plane, block and page from the selected geometry. Reject out-of-range accesses before asserting a command.",
+   "control_review": "Compare pin traces from both array models at the last valid address and first invalid address.",
+   "reference": "docs/design/planes.md",
+   "state": "draft",
+   "revision": "932f6a68eebad9a00feb2d341d36ae94e3258103793183efcbfcca2aa9dcffc7",
+   "type": "micro_architecture",
+   "title_en": "NAND geometry adapter",
+   "summary_en": "Decode die, plane, block and page from the selected geometry. Reject out-of-range accesses before asserting a command.",
+   "path": "wiki/microarchitecture/MA-CORE.md"
+  },
+  {
+   "id": "MA-DMA",
+   "title": "Channel DMA recovery",
+   "interface": "HBM, channel DMA and HBF",
+   "data_flow": "Split flash reads and page writes into separate contexts. Arbitrate commands, queries and pages on the shared outbound path.",
+   "control_review": "On link loss, account for committed pages before retry or abort. Check both directions with acknowledgements outstanding.",
+   "reference": "docs/design/soc.md",
+   "state": "draft",
+   "revision": "07a6001cf56bf34afbb030ec051558331b253d3413c69a284fd8bd72333382f2",
+   "type": "micro_architecture",
+   "title_en": "Channel DMA recovery",
+   "summary_en": "Split flash reads and page writes into separate contexts. Arbitrate commands, queries and pages on the shared outbound path.",
+   "path": "wiki/microarchitecture/MA-DMA.md"
+  },
+  {
+   "id": "MA-ER-AUTO",
+   "title": "Automatic erase scheduling",
+   "interface": "Program scheduler and block metadata",
+   "data_flow": "Reserve the target block through erase busy and completion. Gate the first program on erase success.",
+   "control_review": "Interrupt each transition and recover a consistent block state at boot. Confirm program and erase intervals.",
+   "reference": "docs/design/planes.md",
+   "state": "draft",
+   "revision": "239e38ead910cc6bc61e85342c92a982db59ebf61497fcd645f0022bef451d63",
+   "type": "micro_architecture",
+   "title_en": "Automatic erase scheduling",
+   "summary_en": "Reserve the target block through erase busy and completion. Gate the first program on erase success.",
+   "path": "wiki/microarchitecture/MA-ER-AUTO.md"
+  },
+  {
+   "id": "MA-ER-SEC",
+   "title": "Management erase sequencer",
+   "interface": "Admin range command",
+   "data_flow": "Validate bounds and authorization, enumerate the selected blocks and return a terminal status for the job.",
+   "control_review": "Check adjacent guard regions, cancellation and failure halfway through the selection.",
+   "reference": "docs/design/hbf_top.md",
+   "state": "draft",
+   "revision": "b45dee3bb17a9fa0b58506094873997c97411bd7b0a3a18ae956a1bd23dfce04",
+   "type": "micro_architecture",
+   "title_en": "Management erase sequencer",
+   "summary_en": "Validate bounds and authorization, enumerate the selected blocks and return a terminal status for the job.",
+   "path": "wiki/microarchitecture/MA-ER-SEC.md"
+  },
+  {
+   "id": "MA-EXPERT",
+   "title": "Expert compute tile",
+   "interface": "Job record, activation and weight buffers",
+   "data_flow": "Translate the expert shape into local storage needs and reject oversized records before loading weights.",
+   "control_review": "Sweep token count, expert count and activation width at the 75.5 Mbit boundary.",
+   "reference": "docs/design/engine.md",
+   "state": "draft",
+   "revision": "b593e16043d24962f6170d916dd45a44ef89e39df3d4aeac038ee9f7239dad93",
+   "type": "micro_architecture",
+   "title_en": "Expert compute tile",
+   "summary_en": "Translate the expert shape into local storage needs and reject oversized records before loading weights.",
+   "path": "wiki/microarchitecture/MA-EXPERT.md"
+  },
+  {
+   "id": "MA-FAULT",
+   "title": "Package fault containment",
+   "interface": "Channel status, step control and firmware",
+   "data_flow": "Propagate stack, channel and failing operation to the requester. Isolate a failed stack before replaying work.",
+   "control_review": "Inject page loss and simultaneous link drops. Require a terminal disposition for each outstanding transfer.",
+   "reference": "docs/design/soc.md",
+   "state": "draft",
+   "revision": "0569c88c5bce69b56ae8c53850e2d0ab0845ec916489aab703c67f0b7e9edf0d",
+   "type": "micro_architecture",
+   "title_en": "Package fault containment",
+   "summary_en": "Propagate stack, channel and failing operation to the requester. Isolate a failed stack before replaying work.",
+   "path": "wiki/microarchitecture/MA-FAULT.md"
+  },
+  {
+   "id": "MA-HOST",
+   "title": "Host work and maintenance",
+   "interface": "Mailbox, channel DMA and model buffers",
+   "data_flow": "Keep model output buffers local. Schedule maintenance copies without reusing a live inference buffer.",
+   "control_review": "Measure foreground progress and verify buffer ownership across cancellation and background work.",
+   "reference": "docs/design/soc.md",
+   "state": "draft",
+   "revision": "7bc2863f3825e087cefca10e4a92a93576608863824245d360ea80bb596f84bc",
+   "type": "micro_architecture",
+   "title_en": "Host work and maintenance",
+   "summary_en": "Keep model output buffers local. Schedule maintenance copies without reusing a live inference buffer.",
+   "path": "wiki/microarchitecture/MA-HOST.md"
+  },
+  {
+   "id": "MA-ID",
+   "title": "Transaction identity",
+   "interface": "Group reads and control replies",
+   "data_flow": "Match each reply with its outstanding owner. Prevent reuse across a timeout or an unfinished step.",
+   "control_review": "Hold a previous reply past the step boundary. Verify that it cannot satisfy the next request.",
+   "reference": "docs/design/soc.md",
+   "state": "draft",
+   "revision": "ef97ee0d8515886f8b656efe519720e149d2ff80e90e5f3e0d7f28a30eec1e6a",
+   "type": "micro_architecture",
+   "title_en": "Transaction identity",
+   "summary_en": "Match each reply with its outstanding owner. Prevent reuse across a timeout or an unfinished step.",
+   "path": "wiki/microarchitecture/MA-ID.md"
+  },
+  {
+   "id": "MA-ISSUE",
+   "title": "Tile issue schedule",
+   "interface": "RISC-V control and job records",
+   "data_flow": "Prepare the next tile record while the current operation consumes its buffers. Track availability before issue.",
+   "control_review": "Check expert handoff with 8.5 µs of lead time. Measure attention bubbles and controller issue cycles separately.",
+   "reference": "docs/design/soc.md",
+   "state": "draft",
+   "revision": "4d92f29c51bbaeb1ae4eefbcae8d3043001b7af39c4b2595e06cfc2d3c82d2f3",
+   "type": "micro_architecture",
+   "title_en": "Tile issue schedule",
+   "summary_en": "Prepare the next tile record while the current operation consumes its buffers. Track availability before issue.",
+   "path": "wiki/microarchitecture/MA-ISSUE.md"
+  },
+  {
+   "id": "MA-LINK-DATA",
+   "title": "UCIe flit data path",
+   "interface": "AXI ports and streaming adapter",
+   "data_flow": "Pack channel, ID and payload with header protection and CRCs. Track credits and replay order across width conversion.",
+   "control_review": "Corrupt one flit, stall a channel and compare the delivered sequence and response IDs with the accepted stream.",
+   "reference": "docs/design/ucie_adapter.md",
+   "state": "draft",
+   "revision": "4b0dee40adc91ade720ee271e2c7887f635bb31b2cf61270bc7ddd0214caf4b8",
+   "type": "micro_architecture",
+   "title_en": "UCIe flit data path",
+   "summary_en": "Pack channel, ID and payload with header protection and CRCs. Track credits and replay order across width conversion.",
+   "path": "wiki/microarchitecture/MA-LINK-DATA.md"
+  },
+  {
+   "id": "MA-LINK-STATE",
+   "title": "UCIe link control",
+   "interface": "Adapter LSM and physical partner",
+   "data_flow": "Read capabilities, negotiate a common format and gate traffic on agreement at both ends.",
+   "control_review": "Test asymmetric reset, training timeout, retraining and low-power refusal. Check session continuity explicitly.",
+   "reference": "docs/design/ucie_adapter.md",
+   "state": "draft",
+   "revision": "bdd74515fdc1488b0ae402cafb4aeba711bd11ae9bc56fb1521010800cc8c25c",
+   "type": "micro_architecture",
+   "title_en": "UCIe link control",
+   "summary_en": "Read capabilities, negotiate a common format and gate traffic on agreement at both ends.",
+   "path": "wiki/microarchitecture/MA-LINK-STATE.md"
+  },
+  {
+   "id": "MA-LOG",
+   "title": "Channel event capture",
+   "interface": "Health counters, logs and IRQ",
+   "data_flow": "Tag events with channel and severity. Expose latched causes and counter snapshots through the management path.",
+   "control_review": "Race new events against clear and mask writes. Check attribution when two channels report together.",
+   "reference": "docs/design/hbf_channel.md",
+   "state": "draft",
+   "revision": "d5fa214488307b4aaa44dcc38fa39d8da06da7d6f9831cae9554432ee2778c87",
+   "type": "micro_architecture",
+   "title_en": "Channel event capture",
+   "summary_en": "Tag events with channel and severity. Expose latched causes and counter snapshots through the management path.",
+   "path": "wiki/microarchitecture/MA-LOG.md"
+  },
+  {
+   "id": "MA-MEDIA",
+   "title": "Media reliability envelope",
+   "interface": "Array characterization and ECC",
+   "data_flow": "Feed measured raw-error distributions into the correction study. Separate wear, temperature, retention and read disturb.",
+   "control_review": "Require residual-error and recovery-time bounds for each operating point before choosing a media limit.",
+   "reference": "docs/design/ecc.md",
+   "state": "draft",
+   "revision": "c887ca55cbb740e80ca2f4313cb2c4c170280c0ed8dd67b59573220e87465602",
+   "type": "micro_architecture",
+   "title_en": "Media reliability envelope",
+   "summary_en": "Feed measured raw-error distributions into the correction study. Separate wear, temperature, retention and read disturb.",
+   "path": "wiki/microarchitecture/MA-MEDIA.md"
+  },
+  {
+   "id": "MA-MEM",
+   "title": "Memory mesh arbitration",
+   "interface": "Tile requests, ring and HBM ports",
+   "data_flow": "Track request class and return destination through contention. Reserve enough return bandwidth for a full burst.",
+   "control_review": "For a 4 KiB return compare p99 against 600 attention cycles, 400 matrix cycles and 1,800 under peak ring contention.",
+   "reference": "docs/design/hbm.md",
+   "state": "draft",
+   "revision": "95a0294d0cead940eb075c46cc7ffb3334d6d9de7184da25601fc4400d0b5fee",
+   "type": "micro_architecture",
+   "title_en": "Memory mesh arbitration",
+   "summary_en": "Track request class and return destination through contention. Reserve enough return bandwidth for a full burst.",
+   "path": "wiki/microarchitecture/MA-MEM.md"
+  },
+  {
+   "id": "MA-MODEL-PERF",
+   "title": "Whole-step performance model",
+   "interface": "Model schedule and resource timings",
+   "data_flow": "Compose movement, compute and synchronization intervals for one step. Record hardware assumptions per run.",
+   "control_review": "Compare configurations with the same input and concurrency. Keep modeled throughput separate from silicon timing.",
+   "reference": "docs/design/step_model.md",
+   "state": "draft",
+   "revision": "2e215fb7157c75c47dd0b935a3b2ce6b8539b0ad3614d091ea58b6afdd04fbc8",
+   "type": "micro_architecture",
+   "title_en": "Whole-step performance model",
+   "summary_en": "Compose movement, compute and synchronization intervals for one step. Record hardware assumptions per run.",
+   "path": "wiki/microarchitecture/MA-MODEL-PERF.md"
+  },
+  {
+   "id": "MA-PROFILE",
+   "title": "HBF streaming profile",
+   "interface": "Partner advertisement and protocol selection",
+   "data_flow": "Select Streaming Format 6 only on mutual advertisement. Check each selected field against the HBF profile.",
+   "control_review": "Reject unsupported combinations before allowing payload traffic. Retain the negotiated values for diagnosis.",
+   "reference": "docs/design/ucie.md",
+   "state": "draft",
+   "revision": "780bbdab7c4dfbb5137761eb9bd86f85eaba557844afc0f1b60520577b5f4e8f",
+   "type": "micro_architecture",
+   "title_en": "HBF streaming profile",
+   "summary_en": "Select Streaming Format 6 only on mutual advertisement. Check each selected field against the HBF profile.",
+   "path": "wiki/microarchitecture/MA-PROFILE.md"
+  },
+  {
+   "id": "MA-PROPOSED-COMPLY",
+   "title": "Link compliance plan",
+   "interface": "Independent partner and package fixture",
+   "data_flow": "Define a supported configuration set and connect the adapter to a separate reference partner.",
+   "control_review": "Require negative negotiation cases and measured package limits before extending compliance claims.",
+   "reference": "",
+   "state": "proposed",
+   "revision": "9e71e7851ce16c2d75332aacc26b19aacc2ef56e427c4289edd9dd36b10cd138",
+   "type": "micro_architecture",
+   "title_en": "Link compliance plan",
+   "summary_en": "Define a supported configuration set and connect the adapter to a separate reference partner.",
+   "path": "wiki/microarchitecture/MA-PROPOSED-COMPLY.md"
+  },
+  {
+   "id": "MA-PROPOSED-IFACE",
+   "title": "UCIe boundary handshakes",
+   "interface": "FDI and RDI",
+   "data_flow": "Gate transfer on the corresponding endpoint being ready. Drop a cancelled flit before exposing AXI data.",
+   "control_review": "Exercise pause, resume and cancellation on the last beat.",
+   "reference": "",
+   "state": "proposed",
+   "revision": "d8f17db410c63cef3d4aaa769504f3cc5ed4a2d9e752759431b1a47878a95eb6",
+   "type": "micro_architecture",
+   "title_en": "UCIe boundary handshakes",
+   "summary_en": "Gate transfer on the corresponding endpoint being ready. Drop a cancelled flit before exposing AXI data.",
+   "path": "wiki/microarchitecture/MA-PROPOSED-IFACE.md"
+  },
+  {
+   "id": "MA-PROPOSED-LIFE",
+   "title": "NAND service life policy",
+   "interface": "Refresh schedule and health telemetry",
+   "data_flow": "Combine wear and temperature records with refresh work and map checkpoints. Report health to firmware.",
+   "control_review": "Interrupt a checkpoint and measure sustained bandwidth at the hot operating point.",
+   "reference": "",
+   "state": "proposed",
+   "revision": "672e32a7467d9a52448a741c595a8601170ba54807875bbde09f5215af278058",
+   "type": "micro_architecture",
+   "title_en": "NAND service life policy",
+   "summary_en": "Combine wear and temperature records with refresh work and map checkpoints. Report health to firmware.",
+   "path": "wiki/microarchitecture/MA-PROPOSED-LIFE.md"
+  },
+  {
+   "id": "MA-PROPOSED-LINKFW",
+   "title": "Link discovery and management",
+   "interface": "Management registers and firmware",
+   "data_flow": "Discover capabilities before issuing commands. Snapshot interrupt cause before clearing it and distinguish throttle from shutdown.",
+   "control_review": "Define absent optional controls and safe fallback when enumeration fails.",
+   "reference": "",
+   "state": "proposed",
+   "revision": "3ff160109f8bb54333d2224956c6d79d2f83bb8b3487d8f7d4da41678c823585",
+   "type": "micro_architecture",
+   "title_en": "Link discovery and management",
+   "summary_en": "Discover capabilities before issuing commands. Snapshot interrupt cause before clearing it and distinguish throttle from shutdown.",
+   "path": "wiki/microarchitecture/MA-PROPOSED-LINKFW.md"
+  },
+  {
+   "id": "MA-PROPOSED-MARGIN",
+   "title": "NAND correction margin",
+   "interface": "Page layout and correction engine",
+   "data_flow": "Budget spare bytes and compare candidate codes on identical errors. Retain page version throughout retry.",
+   "control_review": "Quantify BCH and LDPC correction, latency and area tradeoffs. Specify firmware actions on exhaustion.",
+   "reference": "",
+   "state": "proposed",
+   "revision": "cd8110a077fea8109f12c7ae040fb11cdb34e90a1b1d3ff794c70b237a2b61d4",
+   "type": "micro_architecture",
+   "title_en": "NAND correction margin",
+   "summary_en": "Budget spare bytes and compare candidate codes on identical errors. Retain page version throughout retry.",
+   "path": "wiki/microarchitecture/MA-PROPOSED-MARGIN.md"
+  },
+  {
+   "id": "MA-PROPOSED-ONFI",
+   "title": "NAND device bring-up",
+   "interface": "Parameter page and ready pin",
+   "data_flow": "Validate device features, select a common speed and train before enabling writes.",
+   "control_review": "Normalize bandwidth units and sweep ready timing at the selected boundary.",
+   "reference": "",
+   "state": "proposed",
+   "revision": "487bbc3ae79999930ee84811e26ee0956ec9126de71fa4ec0b36d6953c8bcfce",
+   "type": "micro_architecture",
+   "title_en": "NAND device bring-up",
+   "summary_en": "Validate device features, select a common speed and train before enabling writes.",
+   "path": "wiki/microarchitecture/MA-PROPOSED-ONFI.md"
+  },
+  {
+   "id": "MA-PROPOSED-PROFILE",
+   "title": "Candidate NAND devices",
+   "interface": "Device characterization and array model",
+   "data_flow": "Keep SLC, TLC, high-layer-count and low-latency device parameters separate in the array model.",
+   "control_review": "Compare read, program and erase behavior, energy and latency under common conditions before selecting a profile.",
+   "reference": "",
+   "state": "proposed",
+   "revision": "45ae1fe967880fdc98139b23a67d6196c22edf1c4e74dc4f07d3306fd812a3f8",
+   "type": "micro_architecture",
+   "title_en": "Candidate NAND devices",
+   "summary_en": "Keep SLC, TLC, high-layer-count and low-latency device parameters separate in the array model.",
+   "path": "wiki/microarchitecture/MA-PROPOSED-PROFILE.md"
+  },
+  {
+   "id": "MA-PROPOSED-REPLAY",
+   "title": "Flit replay design review",
+   "interface": "Retry window and sequence state",
+   "data_flow": "Check each half of the flit and track acknowledged sequence numbers independently of the type field.",
+   "control_review": "Exercise rollover, loss, duplication, parity and retraining with outstanding work. Require agreement on optional modes.",
+   "reference": "",
+   "state": "proposed",
+   "revision": "092ed0d1c455e1b4c735e04ece748852eea721fb136f845ba30a2f83d084dec8",
+   "type": "micro_architecture",
+   "title_en": "Flit replay design review",
+   "summary_en": "Check each half of the flit and track acknowledged sequence numbers independently of the type field.",
+   "path": "wiki/microarchitecture/MA-PROPOSED-REPLAY.md"
+  },
+  {
+   "id": "MA-PROPOSED-SB",
+   "title": "Sideband transaction control",
+   "interface": "Sideband parser and credit return",
+   "data_flow": "Validate the message and match a reply with its request before updating register state.",
+   "control_review": "Inject malformed messages during credit starvation and require forward progress.",
+   "reference": "",
+   "state": "proposed",
+   "revision": "909afcf68e06f2ce0fb7d406dfe0c9acbd8d31b77db8d5601b68ed6afa144c1d",
+   "type": "micro_architecture",
+   "title_en": "Sideband transaction control",
+   "summary_en": "Validate the message and match a reply with its request before updating register state.",
+   "path": "wiki/microarchitecture/MA-PROPOSED-SB.md"
+  },
+  {
+   "id": "MA-PROPOSED-SI",
+   "title": "Physical lane margins",
+   "interface": "x64 bumps, receiver and sideband",
+   "data_flow": "Align the two bump maps and specify receiver measurements for clock, data and sideband signals.",
+   "control_review": "Measure the eye and raw error rate at 32 GT/s, including the first and last transfers.",
+   "reference": "",
+   "state": "proposed",
+   "revision": "ef5bc22785f544bccf331c03db87bd4dc123ce1de11c27126214ea2bf3bc8cfe",
+   "type": "micro_architecture",
+   "title_en": "Physical lane margins",
+   "summary_en": "Align the two bump maps and specify receiver measurements for clock, data and sideband signals.",
+   "path": "wiki/microarchitecture/MA-PROPOSED-SI.md"
+  },
+  {
+   "id": "MA-PROPOSED-STREAM",
+   "title": "HBF stream startup",
+   "interface": "Streaming Format 6 and AXI mapping",
+   "data_flow": "Exchange profile synchronization before releasing AXI work. Keep byte placement, credits and IDs local to the selected link.",
+   "control_review": "Check conflicting advertisements and error messages on adjacent links.",
+   "reference": "",
+   "state": "proposed",
+   "revision": "2f7845d2146c537118b139b891bd8edb821ebf50cab31c92a75e6db063913dd8",
+   "type": "micro_architecture",
+   "title_en": "HBF stream startup",
+   "summary_en": "Exchange profile synchronization before releasing AXI work. Keep byte placement, credits and IDs local to the selected link.",
+   "path": "wiki/microarchitecture/MA-PROPOSED-STREAM.md"
+  },
+  {
+   "id": "MA-PROPOSED-SUPPLY",
+   "title": "Array throughput sizing",
+   "interface": "Independent planes and channel scheduler",
+   "data_flow": "Estimate usable plane concurrency from sense time, overlap and per-transfer overhead.",
+   "control_review": "Measure all 16 channels at the same time for each grade and compare against the sizing estimate.",
+   "reference": "",
+   "state": "proposed",
+   "revision": "7a5c36efab6f8c1b9faae01bda717f8f018d95355f68871907c392fe416b3d83",
+   "type": "micro_architecture",
+   "title_en": "Array throughput sizing",
+   "summary_en": "Estimate usable plane concurrency from sense time, overlap and per-transfer overhead.",
+   "path": "wiki/microarchitecture/MA-PROPOSED-SUPPLY.md"
+  },
+  {
+   "id": "MA-PROPOSED-TRAIN",
+   "title": "Lane training and repair",
+   "interface": "Sideband, lane map and calibrator",
+   "data_flow": "Establish sideband first and negotiate repair and timing before releasing the main link.",
+   "control_review": "Force a lane swap and recalibrate under load. Verify byte identity after recovery.",
+   "reference": "",
+   "state": "proposed",
+   "revision": "681cb93412c30ff304d1231a58956ae247698f75c736ea996fb4b650ac235765",
+   "type": "micro_architecture",
+   "title_en": "Lane training and repair",
+   "summary_en": "Establish sideband first and negotiate repair and timing before releasing the main link.",
+   "path": "wiki/microarchitecture/MA-PROPOSED-TRAIN.md"
+  },
+  {
+   "id": "MA-QUAL",
+   "title": "Production qualification",
+   "interface": "Package fixtures and test records",
+   "data_flow": "Map each production condition to a stimulus, a measured response and a device identifier.",
+   "control_review": "Record failing lots and environmental corners. Keep fixture results separate from logic simulation.",
+   "reference": "docs/design/hbf_test.md",
+   "state": "draft",
+   "revision": "8b57c5b545f7383baef3b0360f69d0e72571cd44d0c1c68c8dd1083ad7395303",
+   "type": "micro_architecture",
+   "title_en": "Production qualification",
+   "summary_en": "Map each production condition to a stimulus, a measured response and a device identifier.",
+   "path": "wiki/microarchitecture/MA-QUAL.md"
+  },
+  {
+   "id": "MA-RAILS",
+   "title": "Power sequencing",
+   "interface": "Supply monitors and reset release",
+   "data_flow": "Qualify rail status and reference stability in the always-on domain before enabling switchable logic.",
+   "control_review": "Exercise a brownout at every enable boundary. Specify the safe outputs until all required supplies recover.",
+   "reference": "docs/design/hbf_die.md",
+   "state": "draft",
+   "revision": "e826bc9e898492b78202bdbc8dc98deaebd3fc361a89e491ba988f6cc96b7b69",
+   "type": "micro_architecture",
+   "title_en": "Power sequencing",
+   "summary_en": "Qualify rail status and reference stability in the always-on domain before enabling switchable logic.",
+   "path": "wiki/microarchitecture/MA-RAILS.md"
+  },
+  {
+   "id": "MA-READ-AXI",
+   "title": "AXI read ingress",
+   "interface": "Read address and return channels",
+   "data_flow": "Validate aligned 64 B to 4 KiB bursts within one page. Queue legal work by ID, port and plane.",
+   "control_review": "Compare timer and batch release. Hold return ready low and check order and scratchpad bounds.",
+   "reference": "docs/design/hbf_read.md",
+   "state": "draft",
+   "revision": "e45496cec34566b0ea535417046a5376dd6caa77a8ef73a1104c7313fb53f18a",
+   "type": "micro_architecture",
+   "title_en": "AXI read ingress",
+   "summary_en": "Validate aligned 64 B to 4 KiB bursts within one page. Queue legal work by ID, port and plane.",
+   "path": "wiki/microarchitecture/MA-READ-AXI.md"
+  },
+  {
+   "id": "MA-READ-ECC",
+   "title": "Tagged ECC pipeline",
+   "interface": "Read plane, BCH decoder and R channel",
+   "data_flow": "Carry the tag with each 576-cell codeword. Return 512 payload bits with correction count, erased indication and uncorrectable status.",
+   "control_review": "Target one codeword per cycle. Verify tag latency, correction threshold, erased data and residual failure rate independently.",
+   "reference": "docs/design/ecc.md",
+   "state": "draft",
+   "revision": "2e44beb4bdb4928590df4fc77271c4c7d832fef810313b2bda982c0ce938f088",
+   "type": "micro_architecture",
+   "title_en": "Tagged ECC pipeline",
+   "summary_en": "Carry the tag with each 576-cell codeword. Return 512 payload bits with correction count, erased indication and uncorrectable status.",
+   "path": "wiki/microarchitecture/MA-READ-ECC.md"
+  },
+  {
+   "id": "MA-READ-RETRY",
+   "title": "Read retry and remap",
+   "interface": "Read plane and block lookup",
+   "data_flow": "Resolve the physical page for each attempt. Change sense level under a bounded retry policy while retaining the original request.",
+   "control_review": "Arbitrate host and device retries. Move the page between attempts and check the final copy, count and status.",
+   "reference": "docs/design/hbf_read.md",
+   "state": "draft",
+   "revision": "c61a9c07562c5e2e9e3845d3b0e19ad057de5e4ae35a309bf4ec5655a1ddce77",
+   "type": "micro_architecture",
+   "title_en": "Read retry and remap",
+   "summary_en": "Resolve the physical page for each attempt. Change sense level under a bounded retry policy while retaining the original request.",
+   "path": "wiki/microarchitecture/MA-READ-RETRY.md"
+  },
+  {
+   "id": "MA-READ-SENSE",
+   "title": "Sense and transfer overlap",
+   "interface": "NAND latches and read scheduler",
+   "data_flow": "Separate the latch receiving a new sense result from the one driving the current transfer.",
+   "control_review": "Stretch transfer backpressure across a sense completion. Confirm that the first payload stays intact.",
+   "reference": "docs/design/planes.md",
+   "state": "draft",
+   "revision": "786b7cfc004640f0e1b82e32b9c89188f082846ce0246b594f76c7594d6c0c76",
+   "type": "micro_architecture",
+   "title_en": "Sense and transfer overlap",
+   "summary_en": "Separate the latch receiving a new sense result from the one driving the current transfer.",
+   "path": "wiki/microarchitecture/MA-READ-SENSE.md"
+  },
+  {
+   "id": "MA-STA",
+   "title": "Clock and reset crossings",
+   "interface": "Clock constraints and synchronizers",
+   "data_flow": "Enumerate source and destination domains and constrain each crossing. Review reset release independently of data synchronization.",
+   "control_review": "Sweep phase shifts from 1,152 to 1,760 ps and a failing control case. Check 1.15 GHz blocks and 500 MHz controller pre-route.",
+   "reference": "docs/design/layout.md",
+   "state": "draft",
+   "revision": "cb7f843d01710ea9010b1ccccab7334d482997cb77e0f284f64e40de7bac93d8",
+   "type": "micro_architecture",
+   "title_en": "Clock and reset crossings",
+   "summary_en": "Enumerate source and destination domains and constrain each crossing. Review reset release independently of data synchronization.",
+   "path": "wiki/microarchitecture/MA-STA.md"
+  },
+  {
+   "id": "MA-START",
+   "title": "Boot and reset sequencing",
+   "interface": "Channel initialization and NAND boot",
+   "data_flow": "Hold normal traffic until die initialization and mapping restore finish. Sequence channel readiness independently.",
+   "control_review": "Interrupt startup at each boundary and compare external and software resets for data preservation.",
+   "reference": "docs/design/hbf_die.md",
+   "state": "draft",
+   "revision": "277e281d12e15b1bcedc145c2e49a74dda4eed3b8ed52d1c52a96a997c7957bb",
+   "type": "micro_architecture",
+   "title_en": "Boot and reset sequencing",
+   "summary_en": "Hold normal traffic until die initialization and mapping restore finish. Sequence channel readiness independently.",
+   "path": "wiki/microarchitecture/MA-START.md"
+  },
+  {
+   "id": "MA-TABLE",
+   "title": "Persistent boot map",
+   "interface": "Boot reader, metadata writer and map RAM",
+   "data_flow": "Validate geometry, generation and commit markers before selecting a metadata copy. Fall back to factory marks when needed.",
+   "control_review": "Interrupt the final write, wrap the generation counter and retry a failed read. Reject torn or foreign copies.",
+   "reference": "docs/design/planes.md",
+   "state": "draft",
+   "revision": "080cd4c6dcc3883a8f769ed171b4948f6784e0440adc86f252d8d4e5ec365593",
+   "type": "micro_architecture",
+   "title_en": "Persistent boot map",
+   "summary_en": "Validate geometry, generation and commit markers before selecting a metadata copy. Fall back to factory marks when needed.",
+   "path": "wiki/microarchitecture/MA-TABLE.md"
+  },
+  {
+   "id": "MA-TEST",
+   "title": "Test port selection",
+   "interface": "IEEE 1500 and direct access",
+   "data_flow": "Decode the selected channel and gate test controls before connecting them to functional signals.",
+   "control_review": "Verify isolation of all other channels during selection, exit and reset.",
+   "reference": "docs/design/hbf_test.md",
+   "state": "draft",
+   "revision": "31e58a3c88290658ae7e1c41185d0ffa6c0301e65e8cf692371d2018f9b4652b",
+   "type": "micro_architecture",
+   "title_en": "Test port selection",
+   "summary_en": "Decode the selected channel and gate test controls before connecting them to functional signals.",
+   "path": "wiki/microarchitecture/MA-TEST.md"
+  },
+  {
+   "id": "MA-THERM",
+   "title": "Thermal rate control",
+   "interface": "Temperature monitor and channel credits",
+   "data_flow": "Translate sampled temperature and programmed thresholds to channel limits. Preserve critical indications until safe to clear.",
+   "control_review": "Sweep heating and cooling thresholds and reset a channel while throttled. Measure response delay and redistributed limits.",
+   "reference": "docs/design/hbf_channel.md",
+   "state": "draft",
+   "revision": "061ed1642edea2431e40ff4cac6868a0606668aff3312b2144804c471890d0ef",
+   "type": "micro_architecture",
+   "title_en": "Thermal rate control",
+   "summary_en": "Translate sampled temperature and programmed thresholds to channel limits. Preserve critical indications until safe to clear.",
+   "path": "wiki/microarchitecture/MA-THERM.md"
+  },
+  {
+   "id": "MA-TRIP",
+   "title": "Emergency power shutdown",
+   "interface": "Sensor watchdog and power supervisor",
+   "data_flow": "Qualify freshness of the temperature samples and route critical or invalid input to the shutdown decision.",
+   "control_review": "Check a stale sample and a cooling failure while traffic is active. Record the time to safe outputs.",
+   "reference": "docs/design/hbf_die.md",
+   "state": "draft",
+   "revision": "c4862ca03b6b4d2d6b68c5667478dd9a1549619f22fab32b8d32e61f511044e2",
+   "type": "micro_architecture",
+   "title_en": "Emergency power shutdown",
+   "summary_en": "Qualify freshness of the temperature samples and route critical or invalid input to the shutdown decision.",
+   "path": "wiki/microarchitecture/MA-TRIP.md"
+  },
+  {
+   "id": "MA-TSV-ADMIN",
+   "title": "Repair command sequencer",
+   "interface": "Repair capability and result registers",
+   "data_flow": "Validate repair requests against capabilities. Publish completion and diagnostics for the same transaction.",
+   "control_review": "Read status during a busy operation and after reset. Compare the reported map with the applied selection.",
+   "reference": "docs/design/hbf_top.md",
+   "state": "draft",
+   "revision": "76151e216195628d8602dc696b17967d283f77a6670b6f76c90d47499fe8e941",
+   "type": "micro_architecture",
+   "title_en": "Repair command sequencer",
+   "summary_en": "Validate repair requests against capabilities. Publish completion and diagnostics for the same transaction.",
+   "path": "wiki/microarchitecture/MA-TSV-ADMIN.md"
+  },
+  {
+   "id": "MA-TSV-DATA",
+   "title": "Vertical data path",
+   "interface": "Base die and core die pins",
+   "data_flow": "Carry valid, payload and destination together through the die chain. Isolate reset by path.",
+   "control_review": "Stall a transfer at each hop and compare bit positions before and after a neighboring reset.",
+   "reference": "docs/design/hbf_die.md",
+   "state": "draft",
+   "revision": "ce21be9200e9867361ea185061db22320b232c8a93aba81a40c01644ee6dd675",
+   "type": "micro_architecture",
+   "title_en": "Vertical data path",
+   "summary_en": "Carry valid, payload and destination together through the die chain. Isolate reset by path.",
+   "path": "wiki/microarchitecture/MA-TSV-DATA.md"
+  },
+  {
+   "id": "MA-TSV-DIAG",
+   "title": "Vertical wire diagnostics",
+   "interface": "BIST patterns and die loopback",
+   "data_flow": "Drive complementary and neighbor patterns. Compare per-die loopback values to localize failing bit positions.",
+   "control_review": "Repeat intermittent, open, stuck and short cases. Confirm diagnostics remain reachable after a control fault.",
+   "reference": "docs/design/hbf_test.md",
+   "state": "draft",
+   "revision": "dfad245b0e7d6a8a9ae3b31094037bf3f06d0329c661bfd5e8d3281cc06e2f7f",
+   "type": "micro_architecture",
+   "title_en": "Vertical wire diagnostics",
+   "summary_en": "Drive complementary and neighbor patterns. Compare per-die loopback values to localize failing bit positions.",
+   "path": "wiki/microarchitecture/MA-TSV-DIAG.md"
+  },
+  {
+   "id": "MA-TSV-REPAIR",
+   "title": "Vertical spare selection",
+   "interface": "Spare muxes and persistent repair map",
+   "data_flow": "Assign distinct spares within each repair group and apply a consistent map at both ends before enabling traffic.",
+   "control_review": "Test one spare per 32 signals as a candidate. Interrupt map writes, exhaust a group and check rerouted timing.",
+   "reference": "docs/design/hbf_die.md",
+   "state": "draft",
+   "revision": "88c88d2ceab62e56d1b8e9ff1eb78ef3a1840408667a183ad5e614670426c2cd",
+   "type": "micro_architecture",
+   "title_en": "Vertical spare selection",
+   "summary_en": "Assign distinct spares within each repair group and apply a consistent map at both ends before enabling traffic.",
+   "path": "wiki/microarchitecture/MA-TSV-REPAIR.md"
+  },
+  {
+   "id": "MA-UPDATE",
+   "title": "Firmware and data protection",
+   "interface": "Image staging and storage policy",
+   "data_flow": "Validate an image before switching the active slot. Apply the chosen protection policy to persistent model data.",
+   "control_review": "Interrupt activation and check fallback. Confirm the intended protection after power removal.",
+   "reference": "docs/design/hbf_top.md",
+   "state": "draft",
+   "revision": "eb357fbdef04f3405803baeb890b5abbc89f274ee8d9daade31d08923c3d1d52",
+   "type": "micro_architecture",
+   "title_en": "Firmware and data protection",
+   "summary_en": "Validate an image before switching the active slot. Apply the chosen protection policy to persistent model data.",
+   "path": "wiki/microarchitecture/MA-UPDATE.md"
+  },
+  {
+   "id": "MA-VECTOR",
+   "title": "Vector score and block selection",
+   "interface": "Score lanes and top-k selector",
+   "data_flow": "Accumulate scores per block and maintain a ranked candidate list during one scan.",
+   "control_review": "Sweep stride, head count, dimensions and list size. Check ties and final ordering against the reference.",
+   "reference": "docs/design/vec.md",
+   "state": "draft",
+   "revision": "3328d541b4c7045e60f519207687eeae86a2908d60de428a755933320ef99372",
+   "type": "micro_architecture",
+   "title_en": "Vector score and block selection",
+   "summary_en": "Accumulate scores per block and maintain a ranked candidate list during one scan.",
+   "path": "wiki/microarchitecture/MA-VECTOR.md"
+  },
+  {
+   "id": "MA-WEAR",
+   "title": "Wear and refresh policy",
+   "interface": "Read counters, erase counts and zone map",
+   "data_flow": "Use per-block history to schedule refresh and wear balancing. Publish capacity and lifetime warnings to firmware.",
+   "control_review": "Change thresholds during a refresh and interrupt a zone exchange. Check both data identity and counters.",
+   "reference": "docs/design/planes.md",
+   "state": "draft",
+   "revision": "6eed76e9e25e4521a713abe69bbbe601e4361792dd87d8abd17950a7ea6be3ee",
+   "type": "micro_architecture",
+   "title_en": "Wear and refresh policy",
+   "summary_en": "Use per-block history to schedule refresh and wear balancing. Publish capacity and lifetime warnings to firmware.",
+   "path": "wiki/microarchitecture/MA-WEAR.md"
+  },
+  {
+   "id": "MA-WEIGHT",
+   "title": "Expert weight delivery",
+   "interface": "HBM ring and expert adapter",
+   "data_flow": "Schedule weight bursts into the next available expert buffer while the current tile consumes its input.",
+   "control_review": "Measure sustained feed under ring contention and compare the bytes consumed at each tile with the source.",
+   "reference": "docs/design/engine.md",
+   "state": "draft",
+   "revision": "03564e8261dba9e4b21a812273732b2ec928c1d79a3313cdd950d00fa8973857",
+   "type": "micro_architecture",
+   "title_en": "Expert weight delivery",
+   "summary_en": "Schedule weight bursts into the next available expert buffer while the current tile consumes its input.",
+   "path": "wiki/microarchitecture/MA-WEIGHT.md"
+  },
+  {
+   "id": "MA-WR-COLLECT",
+   "title": "Write fragment collection",
+   "interface": "Write ingress and pending-page directory",
+   "data_flow": "Validate 64 B to 4 KiB fragments, track coverage per page and issue exactly one program when complete.",
+   "control_review": "Return 0x4 on slot exhaustion and 0x5 on partial-page timeout. Check slot release and following pages.",
+   "reference": "docs/design/hbf_channel.md",
+   "state": "draft",
+   "revision": "c94812efbbe3a052e8451c72951e894baf8b8ccca23e699bceb129ea2dd13304",
+   "type": "micro_architecture",
+   "title_en": "Write fragment collection",
+   "summary_en": "Validate 64 B to 4 KiB fragments, track coverage per page and issue exactly one program when complete.",
+   "path": "wiki/microarchitecture/MA-WR-COLLECT.md"
+  },
+  {
+   "id": "MA-WR-PROG",
+   "title": "Page program ordering",
+   "interface": "Write plane and NAND interface",
+   "data_flow": "Validate the page sequence within the block, apply scrambling and issue program only to an eligible plane.",
+   "control_review": "Reverse the transformation on readback. Reject out-of-order pages and check program timing under contention.",
+   "reference": "docs/design/planes.md",
+   "state": "draft",
+   "revision": "7b589a58d65db87f1232b0689baa357b826a9b2216c6f821bdbe71f69b152e52",
+   "type": "micro_architecture",
+   "title_en": "Page program ordering",
+   "summary_en": "Validate the page sequence within the block, apply scrambling and issue program only to an eligible plane.",
+   "path": "wiki/microarchitecture/MA-WR-PROG.md"
+  },
+  {
+   "id": "MA-WR-RESP",
+   "title": "Write completion and recovery",
+   "interface": "Program status, replacement and AXI response",
+   "data_flow": "Keep the write pending until program status is known. On failure, coordinate replacement before the final response.",
+   "control_review": "Inject failure on the final spare. Verify response identity and that acknowledged data survives readback.",
+   "reference": "docs/design/hbf_channel.md",
+   "state": "draft",
+   "revision": "8d6b19aed87bd2e04dc500c9483fd47be0f5733c1e838f92d3feab21bd569dbc",
+   "type": "micro_architecture",
+   "title_en": "Write completion and recovery",
+   "summary_en": "Keep the write pending until program status is known. On failure, coordinate replacement before the final response.",
+   "path": "wiki/microarchitecture/MA-WR-RESP.md"
   }
  ],
  "edges": [
@@ -19899,6 +20809,1616 @@
    "IP-UCIE-SCOPE",
    "refines",
    "IP-hbf-phy"
+  ],
+  [
+   "IP-NAND-BW-01",
+   "planned_in",
+   "MA-PROPOSED-SUPPLY"
+  ],
+  [
+   "IP-NAND-BW-02",
+   "planned_in",
+   "MA-PROPOSED-SUPPLY"
+  ],
+  [
+   "IP-NAND-BW-03",
+   "planned_in",
+   "MA-PROPOSED-SUPPLY"
+  ],
+  [
+   "IP-NAND-BW-04",
+   "planned_in",
+   "MA-PROPOSED-SUPPLY"
+  ],
+  [
+   "IP-NAND-ECC-01",
+   "planned_in",
+   "MA-PROPOSED-MARGIN"
+  ],
+  [
+   "IP-NAND-ECC-02",
+   "planned_in",
+   "MA-PROPOSED-MARGIN"
+  ],
+  [
+   "IP-NAND-ECC-03",
+   "planned_in",
+   "MA-PROPOSED-MARGIN"
+  ],
+  [
+   "IP-NAND-ECC-04",
+   "planned_in",
+   "MA-PROPOSED-MARGIN"
+  ],
+  [
+   "IP-NAND-LIFE-01",
+   "planned_in",
+   "MA-PROPOSED-LIFE"
+  ],
+  [
+   "IP-NAND-LIFE-02",
+   "planned_in",
+   "MA-PROPOSED-LIFE"
+  ],
+  [
+   "IP-NAND-LIFE-03",
+   "planned_in",
+   "MA-PROPOSED-LIFE"
+  ],
+  [
+   "IP-NAND-LIFE-04",
+   "planned_in",
+   "MA-PROPOSED-LIFE"
+  ],
+  [
+   "IP-NAND-ONFI-01",
+   "planned_in",
+   "MA-PROPOSED-ONFI"
+  ],
+  [
+   "IP-NAND-ONFI-02",
+   "planned_in",
+   "MA-PROPOSED-ONFI"
+  ],
+  [
+   "IP-NAND-ONFI-03",
+   "planned_in",
+   "MA-PROPOSED-ONFI"
+  ],
+  [
+   "IP-NAND-ONFI-04",
+   "planned_in",
+   "MA-PROPOSED-ONFI"
+  ],
+  [
+   "IP-NAND-REF-01",
+   "planned_in",
+   "MA-PROPOSED-PROFILE"
+  ],
+  [
+   "IP-NAND-REF-02",
+   "planned_in",
+   "MA-PROPOSED-PROFILE"
+  ],
+  [
+   "IP-NAND-REF-03",
+   "planned_in",
+   "MA-PROPOSED-PROFILE"
+  ],
+  [
+   "IP-NAND-REF-04",
+   "planned_in",
+   "MA-PROPOSED-PROFILE"
+  ],
+  [
+   "IP-NAND-REF-05",
+   "planned_in",
+   "MA-PROPOSED-PROFILE"
+  ],
+  [
+   "IP-UCIE-AOU",
+   "planned_in",
+   "MA-PROPOSED-STREAM"
+  ],
+  [
+   "IP-UCIE-AOUERR",
+   "planned_in",
+   "MA-PROPOSED-STREAM"
+  ],
+  [
+   "IP-UCIE-AXI",
+   "planned_in",
+   "MA-PROPOSED-STREAM"
+  ],
+  [
+   "IP-UCIE-BER",
+   "planned_in",
+   "MA-PROPOSED-SI"
+  ],
+  [
+   "IP-UCIE-BUMP",
+   "planned_in",
+   "MA-PROPOSED-SI"
+  ],
+  [
+   "IP-UCIE-CANCEL",
+   "planned_in",
+   "MA-PROPOSED-IFACE"
+  ],
+  [
+   "IP-UCIE-CLOCK",
+   "planned_in",
+   "MA-PROPOSED-SI"
+  ],
+  [
+   "IP-UCIE-CRC",
+   "planned_in",
+   "MA-PROPOSED-REPLAY"
+  ],
+  [
+   "IP-UCIE-CSR",
+   "planned_in",
+   "MA-PROPOSED-LINKFW"
+  ],
+  [
+   "IP-UCIE-DISC",
+   "planned_in",
+   "MA-PROPOSED-LINKFW"
+  ],
+  [
+   "IP-UCIE-ENUM",
+   "planned_in",
+   "MA-PROPOSED-LINKFW"
+  ],
+  [
+   "IP-UCIE-FDI",
+   "planned_in",
+   "MA-PROPOSED-IFACE"
+  ],
+  [
+   "IP-UCIE-FORMAT",
+   "planned_in",
+   "MA-PROPOSED-STREAM"
+  ],
+  [
+   "IP-UCIE-GATE",
+   "planned_in",
+   "MA-PROPOSED-STREAM"
+  ],
+  [
+   "IP-UCIE-GOLD",
+   "planned_in",
+   "MA-PROPOSED-COMPLY"
+  ],
+  [
+   "IP-UCIE-HDR",
+   "planned_in",
+   "MA-PROPOSED-REPLAY"
+  ],
+  [
+   "IP-UCIE-LANE",
+   "planned_in",
+   "MA-PROPOSED-TRAIN"
+  ],
+  [
+   "IP-UCIE-LOG",
+   "planned_in",
+   "MA-PROPOSED-LINKFW"
+  ],
+  [
+   "IP-UCIE-LOSS",
+   "planned_in",
+   "MA-PROPOSED-REPLAY"
+  ],
+  [
+   "IP-UCIE-MGMT",
+   "planned_in",
+   "MA-PROPOSED-LINKFW"
+  ],
+  [
+   "IP-UCIE-NEG",
+   "planned_in",
+   "MA-PROPOSED-STREAM"
+  ],
+  [
+   "IP-UCIE-PARITY",
+   "planned_in",
+   "MA-PROPOSED-REPLAY"
+  ],
+  [
+   "IP-UCIE-PHYTEST",
+   "planned_in",
+   "MA-PROPOSED-COMPLY"
+  ],
+  [
+   "IP-UCIE-PM",
+   "planned_in",
+   "MA-PROPOSED-REPLAY"
+  ],
+  [
+   "IP-UCIE-POWER",
+   "planned_in",
+   "MA-PROPOSED-LINKFW"
+  ],
+  [
+   "IP-UCIE-RDI",
+   "planned_in",
+   "MA-PROPOSED-IFACE"
+  ],
+  [
+   "IP-UCIE-RECAL",
+   "planned_in",
+   "MA-PROPOSED-TRAIN"
+  ],
+  [
+   "IP-UCIE-REPAIR",
+   "planned_in",
+   "MA-PROPOSED-TRAIN"
+  ],
+  [
+   "IP-UCIE-REPLAY",
+   "planned_in",
+   "MA-PROPOSED-REPLAY"
+  ],
+  [
+   "IP-UCIE-SBCREDIT",
+   "planned_in",
+   "MA-PROPOSED-SB"
+  ],
+  [
+   "IP-UCIE-SBINIT",
+   "planned_in",
+   "MA-PROPOSED-TRAIN"
+  ],
+  [
+   "IP-UCIE-SBMSG",
+   "planned_in",
+   "MA-PROPOSED-SB"
+  ],
+  [
+   "IP-UCIE-SBPHY",
+   "planned_in",
+   "MA-PROPOSED-SI"
+  ],
+  [
+   "IP-UCIE-SBREG",
+   "planned_in",
+   "MA-PROPOSED-SB"
+  ],
+  [
+   "IP-UCIE-SCOPE",
+   "planned_in",
+   "MA-PROPOSED-COMPLY"
+  ],
+  [
+   "IP-UCIE-STALL",
+   "planned_in",
+   "MA-PROPOSED-IFACE"
+  ],
+  [
+   "IP-UCIE-STATE",
+   "planned_in",
+   "MA-PROPOSED-REPLAY"
+  ],
+  [
+   "IP-UCIE-TOP",
+   "planned_in",
+   "MA-PROPOSED-STREAM"
+  ],
+  [
+   "IP-UCIE-TRAIN",
+   "planned_in",
+   "MA-PROPOSED-TRAIN"
+  ],
+  [
+   "IP-UCIE-TXRX",
+   "planned_in",
+   "MA-PROPOSED-SI"
+  ],
+  [
+   "IP-UCIE-VENDOR",
+   "planned_in",
+   "MA-PROPOSED-REPLAY"
+  ],
+  [
+   "IP-nand-N01",
+   "planned_in",
+   "MA-COMMAND"
+  ],
+  [
+   "IP-nand-N01",
+   "planned_in",
+   "MA-READ-SENSE"
+  ],
+  [
+   "IP-nand-N02",
+   "planned_in",
+   "MA-COMMAND"
+  ],
+  [
+   "IP-nand-N02",
+   "planned_in",
+   "MA-TSV-DATA"
+  ],
+  [
+   "IP-nand-N02",
+   "planned_in",
+   "MA-WR-PROG"
+  ],
+  [
+   "IP-nand-N03",
+   "planned_in",
+   "MA-COMMAND"
+  ],
+  [
+   "IP-nand-N04",
+   "planned_in",
+   "MA-COMMAND"
+  ],
+  [
+   "IP-nand-N04",
+   "planned_in",
+   "MA-ER-AUTO"
+  ],
+  [
+   "IP-nand-N05",
+   "planned_in",
+   "MA-COMMAND"
+  ],
+  [
+   "IP-nand-N06",
+   "planned_in",
+   "MA-COMMAND"
+  ],
+  [
+   "IP-nand-N06",
+   "planned_in",
+   "MA-READ-SENSE"
+  ],
+  [
+   "IP-nand-N07",
+   "planned_in",
+   "MA-COMMAND"
+  ],
+  [
+   "IP-nand-N08",
+   "planned_in",
+   "MA-COMMAND"
+  ],
+  [
+   "IP-nand-N09",
+   "planned_in",
+   "MA-COMMAND"
+  ],
+  [
+   "IP-nand-N10",
+   "planned_in",
+   "MA-START"
+  ],
+  [
+   "IP-nand-N11",
+   "planned_in",
+   "MA-TABLE"
+  ],
+  [
+   "IP-nand-N12",
+   "planned_in",
+   "MA-TABLE"
+  ],
+  [
+   "IP-nand-N13",
+   "planned_in",
+   "MA-TABLE"
+  ],
+  [
+   "IP-nand-N14",
+   "planned_in",
+   "MA-TABLE"
+  ],
+  [
+   "IP-nand-N15",
+   "planned_in",
+   "MA-TABLE"
+  ],
+  [
+   "IP-nand-N16",
+   "planned_in",
+   "MA-TABLE"
+  ],
+  [
+   "IP-nand-N17",
+   "planned_in",
+   "MA-TABLE"
+  ],
+  [
+   "IP-nand-N18",
+   "planned_in",
+   "MA-TABLE"
+  ],
+  [
+   "IP-nand-N19",
+   "planned_in",
+   "MA-CORE"
+  ],
+  [
+   "IP-nand-N20",
+   "planned_in",
+   "MA-READ-SENSE"
+  ],
+  [
+   "IP-nand-N21",
+   "planned_in",
+   "MA-ER-AUTO"
+  ],
+  [
+   "IP-nand-N21",
+   "planned_in",
+   "MA-WR-PROG"
+  ],
+  [
+   "IP-nand-N22",
+   "planned_in",
+   "MA-ER-AUTO"
+  ],
+  [
+   "IP-nand-N22",
+   "planned_in",
+   "MA-WR-PROG"
+  ],
+  [
+   "IP-nand-N23",
+   "planned_in",
+   "MA-BLOCK"
+  ],
+  [
+   "IP-nand-N23",
+   "planned_in",
+   "MA-ER-AUTO"
+  ],
+  [
+   "IP-nand-N24",
+   "planned_in",
+   "MA-ER-AUTO"
+  ],
+  [
+   "IP-nand-N24",
+   "planned_in",
+   "MA-TABLE"
+  ],
+  [
+   "IP-nand-N24",
+   "planned_in",
+   "MA-WR-PROG"
+  ],
+  [
+   "IP-nand-N25",
+   "planned_in",
+   "MA-CORE"
+  ],
+  [
+   "IP-nand-N26",
+   "planned_in",
+   "MA-WR-PROG"
+  ],
+  [
+   "IP-nand-N27",
+   "planned_in",
+   "MA-CORE"
+  ],
+  [
+   "IP-nand-N28",
+   "planned_in",
+   "MA-MEDIA"
+  ],
+  [
+   "IP-nand-N28",
+   "planned_in",
+   "MA-READ-ECC"
+  ],
+  [
+   "IP-nand-N29",
+   "planned_in",
+   "MA-READ-RETRY"
+  ],
+  [
+   "IP-nand-N30",
+   "planned_in",
+   "MA-FAULT"
+  ],
+  [
+   "IP-nand-N30",
+   "planned_in",
+   "MA-READ-RETRY"
+  ],
+  [
+   "IP-nand-N31",
+   "planned_in",
+   "MA-READ-ECC"
+  ],
+  [
+   "IP-nand-N32",
+   "planned_in",
+   "MA-MEDIA"
+  ],
+  [
+   "IP-nand-N33",
+   "planned_in",
+   "MA-MEDIA"
+  ],
+  [
+   "IP-nand-N33",
+   "planned_in",
+   "MA-READ-ECC"
+  ],
+  [
+   "IP-nand-N34",
+   "planned_in",
+   "MA-WR-RESP"
+  ],
+  [
+   "IP-nand-N35",
+   "planned_in",
+   "MA-BLOCK"
+  ],
+  [
+   "IP-nand-N35",
+   "planned_in",
+   "MA-WR-RESP"
+  ],
+  [
+   "IP-nand-N36",
+   "planned_in",
+   "MA-BLOCK"
+  ],
+  [
+   "IP-nand-N36",
+   "planned_in",
+   "MA-WR-RESP"
+  ],
+  [
+   "IP-nand-N37",
+   "planned_in",
+   "MA-WEAR"
+  ],
+  [
+   "IP-nand-N38",
+   "planned_in",
+   "MA-WEAR"
+  ],
+  [
+   "IP-nand-N39",
+   "planned_in",
+   "MA-WEAR"
+  ],
+  [
+   "IP-nand-N40",
+   "planned_in",
+   "MA-MEDIA"
+  ],
+  [
+   "IP-nand-N41",
+   "planned_in",
+   "MA-MEDIA"
+  ],
+  [
+   "IP-nand-N42",
+   "planned_in",
+   "MA-WEAR"
+  ],
+  [
+   "IP-nand-N43",
+   "planned_in",
+   "MA-MEDIA"
+  ],
+  [
+   "IP-nand-N44",
+   "planned_in",
+   "MA-MEDIA"
+  ],
+  [
+   "IP-hbf-admin_bist",
+   "planned_in",
+   "MA-BIST"
+  ],
+  [
+   "IP-hbf-admin_bist",
+   "planned_in",
+   "MA-TSV-ADMIN"
+  ],
+  [
+   "IP-hbf-admin_erase",
+   "planned_in",
+   "MA-ER-SEC"
+  ],
+  [
+   "IP-hbf-admin_erase",
+   "planned_in",
+   "MA-UPDATE"
+  ],
+  [
+   "IP-hbf-admin_feature",
+   "planned_in",
+   "MA-ADMIN"
+  ],
+  [
+   "IP-hbf-admin_log",
+   "planned_in",
+   "MA-LOG"
+  ],
+  [
+   "IP-hbf-admin_reg",
+   "planned_in",
+   "MA-ADMIN"
+  ],
+  [
+   "IP-hbf-admin_reg",
+   "planned_in",
+   "MA-ER-SEC"
+  ],
+  [
+   "IP-hbf-admin_ucie",
+   "planned_in",
+   "MA-LOG"
+  ],
+  [
+   "IP-hbf-always_on",
+   "planned_in",
+   "MA-ADMIN"
+  ],
+  [
+   "IP-hbf-bad_blocks",
+   "planned_in",
+   "MA-BLOCK"
+  ],
+  [
+   "IP-hbf-bad_blocks",
+   "planned_in",
+   "MA-READ-RETRY"
+  ],
+  [
+   "IP-hbf-batch",
+   "planned_in",
+   "MA-READ-AXI"
+  ],
+  [
+   "IP-hbf-cattrip",
+   "planned_in",
+   "MA-THERM"
+  ],
+  [
+   "IP-hbf-cattrip",
+   "planned_in",
+   "MA-TRIP"
+  ],
+  [
+   "IP-hbf-channels",
+   "planned_in",
+   "MA-CHANNEL"
+  ],
+  [
+   "IP-hbf-collect",
+   "planned_in",
+   "MA-WR-COLLECT"
+  ],
+  [
+   "IP-hbf-ecc",
+   "planned_in",
+   "MA-READ-ECC"
+  ],
+  [
+   "IP-hbf-firmware",
+   "planned_in",
+   "MA-UPDATE"
+  ],
+  [
+   "IP-hbf-geometry",
+   "planned_in",
+   "MA-CHANNEL"
+  ],
+  [
+   "IP-hbf-grades",
+   "planned_in",
+   "MA-CHANNEL"
+  ],
+  [
+   "IP-hbf-heat",
+   "planned_in",
+   "MA-THERM"
+  ],
+  [
+   "IP-hbf-irq",
+   "planned_in",
+   "MA-LOG"
+  ],
+  [
+   "IP-hbf-mmio",
+   "planned_in",
+   "MA-ADMIN"
+  ],
+  [
+   "IP-hbf-nand_cmd",
+   "planned_in",
+   "MA-COMMAND"
+  ],
+  [
+   "IP-hbf-nand_init",
+   "planned_in",
+   "MA-START"
+  ],
+  [
+   "IP-hbf-outline",
+   "planned_in",
+   "MA-AREA"
+  ],
+  [
+   "IP-hbf-pending",
+   "planned_in",
+   "MA-WR-COLLECT"
+  ],
+  [
+   "IP-hbf-phy",
+   "planned_in",
+   "MA-LINK-STATE"
+  ],
+  [
+   "IP-hbf-power_up",
+   "planned_in",
+   "MA-LINK-STATE"
+  ],
+  [
+   "IP-hbf-power_up",
+   "planned_in",
+   "MA-RAILS"
+  ],
+  [
+   "IP-hbf-power_up",
+   "planned_in",
+   "MA-START"
+  ],
+  [
+   "IP-hbf-program_fail",
+   "planned_in",
+   "MA-WR-RESP"
+  ],
+  [
+   "IP-hbf-rate",
+   "planned_in",
+   "MA-CHANNEL"
+  ],
+  [
+   "IP-hbf-rate",
+   "planned_in",
+   "MA-WEIGHT"
+  ],
+  [
+   "IP-hbf-raw",
+   "planned_in",
+   "MA-COHERENCE"
+  ],
+  [
+   "IP-hbf-read_count",
+   "planned_in",
+   "MA-WEAR"
+  ],
+  [
+   "IP-hbf-read_order",
+   "planned_in",
+   "MA-ID"
+  ],
+  [
+   "IP-hbf-read_order",
+   "planned_in",
+   "MA-READ-AXI"
+  ],
+  [
+   "IP-hbf-read_sizes",
+   "planned_in",
+   "MA-READ-AXI"
+  ],
+  [
+   "IP-hbf-read_status",
+   "planned_in",
+   "MA-LOG"
+  ],
+  [
+   "IP-hbf-read_status",
+   "planned_in",
+   "MA-READ-ECC"
+  ],
+  [
+   "IP-hbf-reduced",
+   "planned_in",
+   "MA-BLOCK"
+  ],
+  [
+   "IP-hbf-refresh",
+   "planned_in",
+   "MA-WEAR"
+  ],
+  [
+   "IP-hbf-resets",
+   "planned_in",
+   "MA-CLK"
+  ],
+  [
+   "IP-hbf-resets",
+   "planned_in",
+   "MA-START"
+  ],
+  [
+   "IP-hbf-retry",
+   "planned_in",
+   "MA-READ-RETRY"
+  ],
+  [
+   "IP-hbf-scratchpad",
+   "planned_in",
+   "MA-READ-AXI"
+  ],
+  [
+   "IP-hbf-security",
+   "planned_in",
+   "MA-UPDATE"
+  ],
+  [
+   "IP-hbf-sideband",
+   "planned_in",
+   "MA-ADMIN"
+  ],
+  [
+   "IP-hbf-soft_reset",
+   "planned_in",
+   "MA-START"
+  ],
+  [
+   "IP-hbf-stop",
+   "planned_in",
+   "MA-TABLE"
+  ],
+  [
+   "IP-hbf-test_ports",
+   "planned_in",
+   "MA-ACCESS"
+  ],
+  [
+   "IP-hbf-test_ports",
+   "planned_in",
+   "MA-TEST"
+  ],
+  [
+   "IP-hbf-tsv",
+   "planned_in",
+   "MA-TSV-DIAG"
+  ],
+  [
+   "IP-hbf-tsv",
+   "planned_in",
+   "MA-TSV-REPAIR"
+  ],
+  [
+   "IP-hbf-types",
+   "planned_in",
+   "MA-ADMIN"
+  ],
+  [
+   "IP-hbf-types",
+   "planned_in",
+   "MA-CHANNEL"
+  ],
+  [
+   "IP-hbf-types",
+   "planned_in",
+   "MA-LINK-DATA"
+  ],
+  [
+   "IP-hbf-types",
+   "planned_in",
+   "MA-READ-AXI"
+  ],
+  [
+   "IP-hbf-types",
+   "planned_in",
+   "MA-WR-COLLECT"
+  ],
+  [
+   "IP-hbf-ucie",
+   "planned_in",
+   "MA-CHANNEL"
+  ],
+  [
+   "IP-hbf-ucie",
+   "planned_in",
+   "MA-LINK-DATA"
+  ],
+  [
+   "IP-hbf-wear",
+   "planned_in",
+   "MA-WEAR"
+  ],
+  [
+   "IP-hbf-write_answer",
+   "planned_in",
+   "MA-COHERENCE"
+  ],
+  [
+   "IP-hbf-write_answer",
+   "planned_in",
+   "MA-WR-RESP"
+  ],
+  [
+   "IP-hbf-write_order",
+   "planned_in",
+   "MA-ER-AUTO"
+  ],
+  [
+   "IP-hbf-write_order",
+   "planned_in",
+   "MA-WR-PROG"
+  ],
+  [
+   "IP-hbf-write_sizes",
+   "planned_in",
+   "MA-WR-COLLECT"
+  ],
+  [
+   "IP-hbf-zones",
+   "planned_in",
+   "MA-WEAR"
+  ],
+  [
+   "IP-npu-R1",
+   "planned_in",
+   "MA-WEIGHT"
+  ],
+  [
+   "IP-npu-R10",
+   "planned_in",
+   "MA-MEM"
+  ],
+  [
+   "IP-npu-R11",
+   "planned_in",
+   "MA-MEM"
+  ],
+  [
+   "IP-npu-R12",
+   "planned_in",
+   "MA-BRIDGE"
+  ],
+  [
+   "IP-npu-R13",
+   "planned_in",
+   "MA-BRIDGE"
+  ],
+  [
+   "IP-npu-R14",
+   "planned_in",
+   "MA-ISSUE"
+  ],
+  [
+   "IP-npu-R15",
+   "planned_in",
+   "MA-ISSUE"
+  ],
+  [
+   "IP-npu-R16",
+   "planned_in",
+   "MA-ISSUE"
+  ],
+  [
+   "IP-npu-R17",
+   "planned_in",
+   "MA-BRIDGE"
+  ],
+  [
+   "IP-npu-R17",
+   "planned_in",
+   "MA-STA"
+  ],
+  [
+   "IP-npu-R18",
+   "planned_in",
+   "MA-STA"
+  ],
+  [
+   "IP-npu-R19",
+   "planned_in",
+   "MA-FAULT"
+  ],
+  [
+   "IP-npu-R2",
+   "planned_in",
+   "MA-MEM"
+  ],
+  [
+   "IP-npu-R2",
+   "planned_in",
+   "MA-WEIGHT"
+  ],
+  [
+   "IP-npu-R20",
+   "planned_in",
+   "MA-AREA"
+  ],
+  [
+   "IP-npu-R21",
+   "planned_in",
+   "MA-HOST"
+  ],
+  [
+   "IP-npu-R21",
+   "planned_in",
+   "MA-WEAR"
+  ],
+  [
+   "IP-npu-R22",
+   "planned_in",
+   "MA-CONFIG"
+  ],
+  [
+   "IP-npu-R22",
+   "planned_in",
+   "MA-HOST"
+  ],
+  [
+   "IP-npu-R23",
+   "planned_in",
+   "MA-COHERENCE"
+  ],
+  [
+   "IP-npu-R3",
+   "planned_in",
+   "MA-CONFIG"
+  ],
+  [
+   "IP-npu-R3",
+   "planned_in",
+   "MA-EXPERT"
+  ],
+  [
+   "IP-npu-R4",
+   "planned_in",
+   "MA-EXPERT"
+  ],
+  [
+   "IP-npu-R5",
+   "planned_in",
+   "MA-ATTN"
+  ],
+  [
+   "IP-npu-R6",
+   "planned_in",
+   "MA-VECTOR"
+  ],
+  [
+   "IP-npu-R7",
+   "planned_in",
+   "MA-CONFIG"
+  ],
+  [
+   "IP-npu-R8",
+   "planned_in",
+   "MA-MODEL-PERF"
+  ],
+  [
+   "IP-npu-R9",
+   "planned_in",
+   "MA-MEM"
+  ],
+  [
+   "IP-sys-S01",
+   "planned_in",
+   "MA-RAILS"
+  ],
+  [
+   "IP-sys-S02",
+   "planned_in",
+   "MA-RAILS"
+  ],
+  [
+   "IP-sys-S03",
+   "planned_in",
+   "MA-RAILS"
+  ],
+  [
+   "IP-sys-S04",
+   "planned_in",
+   "MA-RAILS"
+  ],
+  [
+   "IP-sys-S05",
+   "planned_in",
+   "MA-CLK"
+  ],
+  [
+   "IP-sys-S05",
+   "planned_in",
+   "MA-STA"
+  ],
+  [
+   "IP-sys-S06",
+   "planned_in",
+   "MA-RAILS"
+  ],
+  [
+   "IP-sys-S07",
+   "planned_in",
+   "MA-CLK"
+  ],
+  [
+   "IP-sys-S08",
+   "planned_in",
+   "MA-THERM"
+  ],
+  [
+   "IP-sys-S09",
+   "planned_in",
+   "MA-THERM"
+  ],
+  [
+   "IP-sys-S10",
+   "planned_in",
+   "MA-THERM"
+  ],
+  [
+   "IP-sys-S11",
+   "planned_in",
+   "MA-THERM"
+  ],
+  [
+   "IP-sys-S12",
+   "planned_in",
+   "MA-THERM"
+  ],
+  [
+   "IP-sys-S13",
+   "planned_in",
+   "MA-TRIP"
+  ],
+  [
+   "IP-sys-S14",
+   "planned_in",
+   "MA-THERM"
+  ],
+  [
+   "IP-sys-S14",
+   "planned_in",
+   "MA-TRIP"
+  ],
+  [
+   "IP-sys-S15",
+   "planned_in",
+   "MA-TEST"
+  ],
+  [
+   "IP-sys-S16",
+   "planned_in",
+   "MA-ACCESS"
+  ],
+  [
+   "IP-sys-S16",
+   "planned_in",
+   "MA-TEST"
+  ],
+  [
+   "IP-sys-S17",
+   "planned_in",
+   "MA-ACCESS"
+  ],
+  [
+   "IP-sys-S18",
+   "planned_in",
+   "MA-BIST"
+  ],
+  [
+   "IP-sys-S19",
+   "planned_in",
+   "MA-BIST"
+  ],
+  [
+   "IP-sys-S20",
+   "planned_in",
+   "MA-BIST"
+  ],
+  [
+   "IP-sys-S21",
+   "planned_in",
+   "MA-BIST"
+  ],
+  [
+   "IP-sys-S22",
+   "planned_in",
+   "MA-UPDATE"
+  ],
+  [
+   "IP-sys-S23",
+   "planned_in",
+   "MA-ACCESS"
+  ],
+  [
+   "IP-sys-S24",
+   "planned_in",
+   "MA-UPDATE"
+  ],
+  [
+   "IP-sys-S25",
+   "planned_in",
+   "MA-QUAL"
+  ],
+  [
+   "IP-sys-S26",
+   "planned_in",
+   "MA-QUAL"
+  ],
+  [
+   "IP-sys-S27",
+   "planned_in",
+   "MA-QUAL"
+  ],
+  [
+   "IP-sys-S28",
+   "planned_in",
+   "MA-QUAL"
+  ],
+  [
+   "IP-sys-S29",
+   "planned_in",
+   "MA-QUAL"
+  ],
+  [
+   "IP-sys-S30",
+   "planned_in",
+   "MA-QUAL"
+  ],
+  [
+   "IP-sys-S31",
+   "planned_in",
+   "MA-DMA"
+  ],
+  [
+   "IP-sys-S31",
+   "planned_in",
+   "MA-FAULT"
+  ],
+  [
+   "IP-sys-S31",
+   "planned_in",
+   "MA-HOST"
+  ],
+  [
+   "IP-sys-S32",
+   "planned_in",
+   "MA-ID"
+  ],
+  [
+   "IP-sys-S32",
+   "planned_in",
+   "MA-ISSUE"
+  ],
+  [
+   "IP-sys-S33",
+   "planned_in",
+   "MA-ID"
+  ],
+  [
+   "IP-sys-S34",
+   "planned_in",
+   "MA-FAULT"
+  ],
+  [
+   "IP-sys-S35",
+   "planned_in",
+   "MA-FAULT"
+  ],
+  [
+   "IP-sys-S36",
+   "planned_in",
+   "MA-MEM"
+  ],
+  [
+   "IP-sys-S37",
+   "planned_in",
+   "MA-STA"
+  ],
+  [
+   "IP-sys-S38",
+   "planned_in",
+   "MA-QUAL"
+  ],
+  [
+   "IP-tsv-T01",
+   "planned_in",
+   "MA-CORE"
+  ],
+  [
+   "IP-tsv-T01",
+   "planned_in",
+   "MA-READ-SENSE"
+  ],
+  [
+   "IP-tsv-T01",
+   "planned_in",
+   "MA-TSV-DATA"
+  ],
+  [
+   "IP-tsv-T01",
+   "planned_in",
+   "MA-WR-PROG"
+  ],
+  [
+   "IP-tsv-T02",
+   "planned_in",
+   "MA-COMMAND"
+  ],
+  [
+   "IP-tsv-T02",
+   "planned_in",
+   "MA-TSV-DATA"
+  ],
+  [
+   "IP-tsv-T03",
+   "planned_in",
+   "MA-START"
+  ],
+  [
+   "IP-tsv-T03",
+   "planned_in",
+   "MA-TSV-DATA"
+  ],
+  [
+   "IP-tsv-T04",
+   "planned_in",
+   "MA-TSV-DIAG"
+  ],
+  [
+   "IP-tsv-T05",
+   "planned_in",
+   "MA-TSV-DIAG"
+  ],
+  [
+   "IP-tsv-T06",
+   "planned_in",
+   "MA-TSV-DIAG"
+  ],
+  [
+   "IP-tsv-T07",
+   "planned_in",
+   "MA-TSV-DIAG"
+  ],
+  [
+   "IP-tsv-T08",
+   "planned_in",
+   "MA-TSV-DIAG"
+  ],
+  [
+   "IP-tsv-T09",
+   "planned_in",
+   "MA-TSV-DIAG"
+  ],
+  [
+   "IP-tsv-T10",
+   "planned_in",
+   "MA-TSV-REPAIR"
+  ],
+  [
+   "IP-tsv-T11",
+   "planned_in",
+   "MA-BOND"
+  ],
+  [
+   "IP-tsv-T11",
+   "planned_in",
+   "MA-TSV-REPAIR"
+  ],
+  [
+   "IP-tsv-T12",
+   "planned_in",
+   "MA-TSV-REPAIR"
+  ],
+  [
+   "IP-tsv-T13",
+   "planned_in",
+   "MA-TSV-REPAIR"
+  ],
+  [
+   "IP-tsv-T14",
+   "planned_in",
+   "MA-TSV-REPAIR"
+  ],
+  [
+   "IP-tsv-T15",
+   "planned_in",
+   "MA-TSV-REPAIR"
+  ],
+  [
+   "IP-tsv-T16",
+   "planned_in",
+   "MA-TABLE"
+  ],
+  [
+   "IP-tsv-T16",
+   "planned_in",
+   "MA-TSV-REPAIR"
+  ],
+  [
+   "IP-tsv-T17",
+   "planned_in",
+   "MA-TSV-REPAIR"
+  ],
+  [
+   "IP-tsv-T18",
+   "planned_in",
+   "MA-TSV-REPAIR"
+  ],
+  [
+   "IP-tsv-T19",
+   "planned_in",
+   "MA-TSV-ADMIN"
+  ],
+  [
+   "IP-tsv-T20",
+   "planned_in",
+   "MA-TSV-ADMIN"
+  ],
+  [
+   "IP-tsv-T21",
+   "planned_in",
+   "MA-TSV-ADMIN"
+  ],
+  [
+   "IP-tsv-T22",
+   "planned_in",
+   "MA-BIST"
+  ],
+  [
+   "IP-tsv-T22",
+   "planned_in",
+   "MA-TSV-ADMIN"
+  ],
+  [
+   "IP-tsv-T22",
+   "planned_in",
+   "MA-TSV-DIAG"
+  ],
+  [
+   "IP-tsv-T23",
+   "planned_in",
+   "MA-BOND"
+  ],
+  [
+   "IP-tsv-T23",
+   "planned_in",
+   "MA-QUAL"
+  ],
+  [
+   "IP-tsv-T24",
+   "planned_in",
+   "MA-BOND"
+  ],
+  [
+   "IP-tsv-T25",
+   "planned_in",
+   "MA-BOND"
+  ],
+  [
+   "IP-tsv-T26",
+   "planned_in",
+   "MA-BOND"
+  ],
+  [
+   "IP-tsv-T27",
+   "planned_in",
+   "MA-BOND"
+  ],
+  [
+   "IP-tsv-T28",
+   "planned_in",
+   "MA-BOND"
+  ],
+  [
+   "IP-ucie-1004",
+   "planned_in",
+   "MA-LINK-STATE"
+  ],
+  [
+   "IP-ucie-1012",
+   "planned_in",
+   "MA-LINK-STATE"
+  ],
+  [
+   "IP-ucie-1014",
+   "planned_in",
+   "MA-LINK-DATA"
+  ],
+  [
+   "IP-ucie-1064",
+   "planned_in",
+   "MA-LINK-STATE"
+  ],
+  [
+   "IP-ucie-1064",
+   "planned_in",
+   "MA-START"
+  ],
+  [
+   "IP-ucie-1314",
+   "planned_in",
+   "MA-ID"
+  ],
+  [
+   "IP-ucie-1314",
+   "planned_in",
+   "MA-LINK-DATA"
+  ],
+  [
+   "IP-ucie-3357",
+   "planned_in",
+   "MA-LINK-DATA"
+  ],
+  [
+   "IP-ucie-3360",
+   "planned_in",
+   "MA-LINK-DATA"
+  ],
+  [
+   "IP-ucie-3366.1",
+   "planned_in",
+   "MA-PROFILE"
+  ],
+  [
+   "IP-ucie-3366.2",
+   "planned_in",
+   "MA-PROFILE"
+  ],
+  [
+   "IP-ucie-3366.3",
+   "planned_in",
+   "MA-PROFILE"
+  ],
+  [
+   "IP-ucie-3366.4",
+   "planned_in",
+   "MA-PROFILE"
+  ],
+  [
+   "IP-ucie-3366.5",
+   "planned_in",
+   "MA-PROFILE"
+  ],
+  [
+   "IP-ucie-971",
+   "planned_in",
+   "MA-FAULT"
+  ],
+  [
+   "IP-ucie-971",
+   "planned_in",
+   "MA-LINK-STATE"
+  ],
+  [
+   "IP-ucie-995",
+   "planned_in",
+   "MA-LINK-STATE"
+  ],
+  [
+   "IP-ucie-995",
+   "planned_in",
+   "MA-PROFILE"
+  ],
+  [
+   "IP-ucie-999",
+   "planned_in",
+   "MA-LINK-STATE"
+  ],
+  [
+   "IP-ucie-999_2",
+   "planned_in",
+   "MA-LINK-DATA"
+  ],
+  [
+   "IP-ucie-999_3",
+   "planned_in",
+   "MA-LINK-STATE"
   ]
  ]
 }

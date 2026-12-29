@@ -1,5 +1,7 @@
 # Repair independent groups in parallel
 
+**Micro Architecture Planning** · [MA-TSV-REPAIR · Vertical spare selection](../microarchitecture/MA-TSV-REPAIR.md)
+
 `IP-tsv-T14` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Inject one fault in each of several groups and check that the repairs leave other groups unchanged.

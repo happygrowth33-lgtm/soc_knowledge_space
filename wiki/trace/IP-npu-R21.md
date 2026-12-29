@@ -1,5 +1,7 @@
 # Run flash maintenance in the background
 
+**Micro Architecture Planning** · [MA-HOST · Host work and maintenance](../microarchitecture/MA-HOST.md) · [MA-WEAR · Wear and refresh policy](../microarchitecture/MA-WEAR.md)
+
 `IP-npu-R21` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Measure rewrite rates at full and thermally limited speeds while keeping the expert bandwidth loss at or below 1%.

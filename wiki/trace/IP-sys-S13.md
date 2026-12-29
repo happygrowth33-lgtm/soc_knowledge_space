@@ -1,5 +1,7 @@
 # Shut down safely if cooling fails
 
+**Micro Architecture Planning** · [MA-TRIP · Emergency power shutdown](../microarchitecture/MA-TRIP.md)
+
 `IP-sys-S13` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Remove cooling under load and record the order of throttling, alarms and shutdown.

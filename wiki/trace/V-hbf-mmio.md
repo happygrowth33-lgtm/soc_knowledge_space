@@ -1,5 +1,7 @@
 # Let firmware configure and inspect each channel
 
+**Micro Architecture Planning** · [MA-ADMIN · Management register file](../microarchitecture/MA-ADMIN.md)
+
 `V-hbf-mmio` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

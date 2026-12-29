@@ -1,5 +1,7 @@
 # Keep the flash busy across context lengths
 
+**Micro Architecture Planning** · [MA-MODEL-PERF · Whole-step performance model](../microarchitecture/MA-MODEL-PERF.md)
+
 `IP-npu-R8` · [Guide](../guide.md) · [Design status](../../index.html)
 
 For M4, check at least 92% utilization at 8K, 32K and 114K and 89% at 294K. For V4.1-Flash, check 73% at 8K and 69% at 114K.

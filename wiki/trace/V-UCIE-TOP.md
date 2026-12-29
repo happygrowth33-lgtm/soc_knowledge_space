@@ -1,5 +1,7 @@
 # Keep one link independent of the next
 
+**Micro Architecture Planning** · [MA-PROPOSED-STREAM · HBF stream startup](../microarchitecture/MA-PROPOSED-STREAM.md)
+
 `V-UCIE-TOP` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

@@ -1,5 +1,7 @@
 # Match the x64 bump map at both ends
 
+**Micro Architecture Planning** · [MA-PROPOSED-SI · Physical lane margins](../microarchitecture/MA-PROPOSED-SI.md)
+
 `IP-UCIE-BUMP` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Check the package connections for opens, shorts and alignment. Compare the extracted channel loss and crosstalk at 32 GT/s with Table 5-17.

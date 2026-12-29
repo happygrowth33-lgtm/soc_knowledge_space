@@ -1,5 +1,7 @@
 # Keep sideband traffic moving
 
+**Micro Architecture Planning** · [MA-PROPOSED-SB · Sideband transaction control](../microarchitecture/MA-PROPOSED-SB.md)
+
 `IP-UCIE-SBCREDIT` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Exhaust credits, stall the partner and resume traffic. Check for missing replies, negative credits and a link that never recovers.

@@ -1,5 +1,7 @@
 # Keep late responses away from reused IDs
 
+**Micro Architecture Planning** · [MA-ID · Transaction identity](../microarchitecture/MA-ID.md) · [MA-ISSUE · Tile issue schedule](../microarchitecture/MA-ISSUE.md)
+
 `IP-sys-S32` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Delay an old response until its ID is reused. The new transaction must never receive that response.

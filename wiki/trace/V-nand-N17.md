@@ -1,5 +1,7 @@
 # Retry a failed read of the boot table
 
+**Micro Architecture Planning** · [MA-TABLE · Persistent boot map](../microarchitecture/MA-TABLE.md)
+
 `V-nand-N17` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

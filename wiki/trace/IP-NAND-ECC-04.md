@@ -1,5 +1,7 @@
 # Tell firmware what to do after a read error
 
+**Micro Architecture Planning** · [MA-PROPOSED-MARGIN · NAND correction margin](../microarchitecture/MA-PROPOSED-MARGIN.md)
+
 `IP-NAND-ECC-04` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Distinguish a corrected read, a request to retry and lost data. Check that firmware treats read and write code 0x4 differently.

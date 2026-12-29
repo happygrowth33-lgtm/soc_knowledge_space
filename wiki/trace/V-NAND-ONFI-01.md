@@ -1,5 +1,7 @@
 # Check the device before enabling writes
 
+**Micro Architecture Planning** · [MA-PROPOSED-ONFI · NAND device bring-up](../microarchitecture/MA-PROPOSED-ONFI.md)
+
 `V-NAND-ONFI-01` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

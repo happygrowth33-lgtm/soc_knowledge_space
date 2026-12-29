@@ -1,5 +1,7 @@
 # Retain data at high temperature
 
+**Micro Architecture Planning** · [MA-MEDIA · Media reliability envelope](../microarchitecture/MA-MEDIA.md)
+
 `V-nand-N40` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

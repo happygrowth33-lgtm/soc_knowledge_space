@@ -11,10 +11,10 @@ import tomllib
 from urllib.parse import quote
 if __package__:
     from . import requirements as req
-    from . import architecture, retest
+    from . import architecture, retest, microarchitecture
 else:
     import requirements as req
-    import architecture, retest
+    import architecture, retest, microarchitecture
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
@@ -399,6 +399,7 @@ def compile_space():
         require(a in nodes and b in nodes, f"broken edge {a} → {b}")
         first, last = (pages[x + ".md"] for x in (a, b))
         require(f"]({b}.md)" in first and f"]({a}.md)" in last, f"missing backlink {a} ↔ {b}")
+    microarchitecture.attach(pages, nodes, edges)
     graph = {"design": review["design"], "review": review["review"], "nodes": list(nodes.values()), "edges": edges}
     pages["graph.json"] = json.dumps(graph, ensure_ascii=False, indent=1) + "\n"
     pages["trace.csv"] = flat.getvalue()
@@ -435,9 +436,19 @@ def trace(graph, key):
     key = aliases.get(key, key)
     if key not in ids:
         raise SystemExit("Unknown ID: " + key)
+    plans = defaultdict(list)
+    for a, relation, b in graph["edges"]:
+        if relation == "planned_in":
+            plans[a].append(b)
+    if ids[key]["type"] == "micro_architecture":
+        print(key, ids[key]["title_en"], ids[key]["path"])
+        for ip_id, members in plans.items():
+            if key in members:
+                trace(graph, ip_id)
+        return
     up, down = defaultdict(list), defaultdict(list)
     for a, relation, b in graph["edges"]:
-        if relation == "refines":
+        if relation in ("refines", "planned_in"):
             continue
         up[b].append(a)
         down[a].append(b)
@@ -455,7 +466,7 @@ def trace(graph, key):
             print(" → ".join(line))
             for node in map(ids.get, line):
                 if node["type"] == "ip":
-                    print(" ", node["criterion"], node["title_en"], "·", node["implementation"])
+                    print(" ", node["criterion"], node["title_en"], "→", ", ".join(plans[node["id"]]), "→ RTL ·", node["implementation"])
                 if node["type"] == "verification":
                     label = node["status"]
                     print(" ", RESULT_EN.get(label, "Model only" if label=="pass (모델)" else label), node.get("note_en",""))

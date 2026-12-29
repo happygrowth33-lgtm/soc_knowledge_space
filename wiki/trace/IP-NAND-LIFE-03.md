@@ -1,5 +1,7 @@
 # Measure bandwidth after the stack warms up
 
+**Micro Architecture Planning** · [MA-PROPOSED-LIFE · NAND service life policy](../microarchitecture/MA-PROPOSED-LIFE.md)
+
 `IP-NAND-LIFE-03` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Run error correction, refresh and retries together. Record temperature, power and useful throughput before and after the temperature settles.

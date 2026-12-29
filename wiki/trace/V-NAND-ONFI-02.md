@@ -1,5 +1,7 @@
 # Train at a speed both ends support
 
+**Micro Architecture Planning** · [MA-PROPOSED-ONFI · NAND device bring-up](../microarchitecture/MA-PROPOSED-ONFI.md)
+
 `V-NAND-ONFI-02` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

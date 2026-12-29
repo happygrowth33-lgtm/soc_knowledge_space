@@ -1,5 +1,7 @@
 # Build a full page from smaller writes
 
+**Micro Architecture Planning** · [MA-WR-COLLECT · Write fragment collection](../microarchitecture/MA-WR-COLLECT.md)
+
 `IP-hbf-write_sizes` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Assemble aligned 64-byte to 4 KiB fragments into a single page. Reject bad addresses, lengths and end markers without saving any of the rejected data.

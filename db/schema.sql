@@ -1,5 +1,5 @@
 PRAGMA foreign_keys = ON;
-PRAGMA user_version = 10;
+PRAGMA user_version = 11;
 CREATE TABLE metadata(key TEXT PRIMARY KEY, value TEXT NOT NULL);
 CREATE TABLE node(id TEXT PRIMARY KEY, kind TEXT, title TEXT, page TEXT);
 CREATE TABLE edge(parent TEXT REFERENCES node, relation TEXT, child TEXT REFERENCES node, PRIMARY KEY(parent,relation,child));
@@ -324,3 +324,38 @@ CREATE TABLE sync_difference(id TEXT REFERENCES sync_requirement, field TEXT, kn
 CREATE VIEW sync_pending AS SELECT * FROM sync_requirement WHERE pending <> '';
 CREATE VIEW sync_current AS SELECT * FROM sync_version v WHERE version=(
  SELECT max(version) FROM sync_version WHERE id=v.id AND repo=v.repo);
+
+-- Design decisions are independent of the four-level requirement hierarchy.
+CREATE TABLE micro_architecture(
+ id TEXT PRIMARY KEY REFERENCES node, title TEXT NOT NULL, interface TEXT NOT NULL,
+ data_flow TEXT NOT NULL, control_review TEXT NOT NULL, reference TEXT NOT NULL,
+ state TEXT NOT NULL CHECK(state IN ('draft','proposed')),
+ revision TEXT NOT NULL CHECK(length(revision)=64));
+CREATE TABLE ma_allocation(
+ requirement TEXT NOT NULL REFERENCES requirement, plan TEXT NOT NULL REFERENCES micro_architecture,
+ role TEXT NOT NULL CHECK(role IN ('primary','shared','proposed')), basis TEXT NOT NULL,
+ PRIMARY KEY(requirement,plan));
+CREATE UNIQUE INDEX ma_owner ON ma_allocation(requirement) WHERE role!='shared';
+CREATE INDEX ma_members ON ma_allocation(plan,requirement);
+
+-- The same plan may span IPs. Always retain the IP key on downstream facts.
+CREATE VIEW ma_rtl AS
+ SELECT a.plan,a.requirement,r.ip,s.path,s.line,s.url,r.implementation,r.verification
+ FROM ma_allocation a JOIN requirement r ON r.id=a.requirement
+ JOIN sdd_source s ON s.id=a.requirement AND s.kind='implementation' AND s.path GLOB 'rtl/*.sv';
+CREATE VIEW ma_evidence AS
+ SELECT a.plan,a.requirement,r.verification,e.condition_id,e.result,e.evaluated_under,
+        e.run,e.test,e.outcome,e.path,e.sha256
+ FROM ma_allocation a JOIN requirement r ON r.id=a.requirement JOIN sdd_evidence e ON e.id=r.id;
+CREATE VIEW ma_physical AS
+ SELECT a.plan,a.requirement,t.verification,t.physical_id,t.block,t.stage,t.historical_stage,
+        t.historical_run,t.report_url,t.physical_review,t.latest_layout
+ FROM ma_allocation a JOIN architecture_trace t ON t.id=a.requirement;
+CREATE VIEW ma_trace AS
+ SELECT r.ard,r.soc,r.subsystem,r.ip,a.requirement,a.plan,a.role,a.basis,m.state AS plan_state,
+        m.revision,r.implementation,
+        (SELECT count(*) FROM ma_rtl i WHERE i.plan=a.plan AND i.requirement=r.id) AS rtl_anchors,
+        r.verification,r.verification_status,s.passed,s.conditions,s.evidence_rows,v.state AS revalidation,
+        (SELECT count(*) FROM physical_link p WHERE p.requirement=r.id) AS physical_targets
+ FROM ma_allocation a JOIN micro_architecture m ON a.plan=m.id
+ JOIN requirement r ON r.id=a.requirement JOIN sdd_status s ON s.id=r.id JOIN v8_status v ON v.id=r.id;

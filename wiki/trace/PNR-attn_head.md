@@ -1,5 +1,7 @@
 # Attention control
 
+**Micro Architecture Planning** · [MA-ATTN · Attention tile and KV buffering](../microarchitecture/MA-ATTN.md)
+
 `PNR-attn_head` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Sequence the tile, buffer keys and values and manage division.

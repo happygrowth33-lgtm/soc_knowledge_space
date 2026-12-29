@@ -1,5 +1,7 @@
 # NPU read lane
 
+**Micro Architecture Planning** · [MA-FAULT · Package fault containment](../microarchitecture/MA-FAULT.md)
+
 `PNR-npu_rd_lane` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Buffer up to 256 KiB of page data on one of four read lanes.

@@ -1,5 +1,7 @@
 # Protect the flit header and both CRCs
 
+**Micro Architecture Planning** · [MA-LINK-DATA · UCIe flit data path](../microarchitecture/MA-LINK-DATA.md)
+
 `V-ucie-1014` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

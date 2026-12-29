@@ -1,5 +1,7 @@
 # Measure all 16 channels at once
 
+**Micro Architecture Planning** · [MA-PROPOSED-SUPPLY · Array throughput sizing](../microarchitecture/MA-PROPOSED-SUPPLY.md)
+
 `V-NAND-BW-03` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

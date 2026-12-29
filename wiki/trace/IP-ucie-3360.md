@@ -1,5 +1,7 @@
 # Preserve data across host bus widths
 
+**Micro Architecture Planning** · [MA-LINK-DATA · UCIe flit data path](../microarchitecture/MA-LINK-DATA.md)
+
 `IP-ucie-3360` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Convert traffic between supported widths and compare byte positions, masks, ordering and transaction boundaries.

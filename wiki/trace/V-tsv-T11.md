@@ -1,5 +1,7 @@
 # Evaluate one spare for every 32 signals
 
+**Micro Architecture Planning** · [MA-BOND · Stack connectivity](../microarchitecture/MA-BOND.md) · [MA-TSV-REPAIR · Vertical spare selection](../microarchitecture/MA-TSV-REPAIR.md)
+
 `V-tsv-T11` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

@@ -1,5 +1,7 @@
 # Select a supported link speed
 
+**Micro Architecture Planning** · [MA-CHANNEL · Channel partitioning](../microarchitecture/MA-CHANNEL.md)
+
 `V-hbf-grades` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

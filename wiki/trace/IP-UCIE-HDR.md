@@ -1,5 +1,7 @@
 # Keep acknowledgements out of the flit type
 
+**Micro Architecture Planning** · [MA-PROPOSED-REPLAY · Flit replay design review](../microarchitecture/MA-PROPOSED-REPLAY.md)
+
 `IP-UCIE-HDR` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Test all 255 sequence values with each of three header settings. Updating bits 13 and 12 must leave the flit type unchanged.

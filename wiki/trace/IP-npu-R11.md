@@ -1,5 +1,7 @@
 # Sustain simultaneous HBM reads and writes
 
+**Micro Architecture Planning** · [MA-MEM · Memory mesh arbitration](../microarchitecture/MA-MEM.md)
+
 `IP-npu-R11` · [Guide](../guide.md) · [Design status](../../index.html)
 
 In one interval, reach 200 GB/s of reads and 60 GB/s of writes through the 30-stage memory model.

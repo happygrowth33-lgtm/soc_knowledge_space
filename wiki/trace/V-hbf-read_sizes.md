@@ -1,5 +1,7 @@
 # Keep each read inside one page
 
+**Micro Architecture Planning** · [MA-READ-AXI · AXI read ingress](../microarchitecture/MA-READ-AXI.md)
+
 `V-hbf-read_sizes` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

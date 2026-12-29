@@ -1,5 +1,7 @@
 # Read back the features firmware selects
 
+**Micro Architecture Planning** · [MA-ADMIN · Management register file](../microarchitecture/MA-ADMIN.md)
+
 `IP-hbf-admin_feature` · [Guide](../guide.md) · [Design status](../../index.html)
 
 A supported setting must read back correctly. Reject unsupported values and preserve the previous setting.

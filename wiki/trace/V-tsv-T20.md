@@ -1,5 +1,7 @@
 # Run a self-repair request
 
+**Micro Architecture Planning** · [MA-TSV-ADMIN · Repair command sequencer](../microarchitecture/MA-TSV-ADMIN.md)
+
 `V-tsv-T20` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

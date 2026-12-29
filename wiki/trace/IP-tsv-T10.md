@@ -1,5 +1,7 @@
 # Match each broken wire to a spare
 
+**Micro Architecture Planning** · [MA-TSV-REPAIR · Vertical spare selection](../microarchitecture/MA-TSV-REPAIR.md)
+
 `IP-tsv-T10` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Check that the repair table assigns no spare twice and reports unmapped faults.

@@ -1,5 +1,7 @@
 # Advertise only the management features in use
 
+**Micro Architecture Planning** · [MA-PROPOSED-LINKFW · Link discovery and management](../microarchitecture/MA-PROPOSED-LINKFW.md)
+
 `V-UCIE-MGMT` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

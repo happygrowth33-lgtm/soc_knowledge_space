@@ -1,5 +1,7 @@
 # Prepare the flash before serving requests
 
+**Micro Architecture Planning** · [MA-START · Boot and reset sequencing](../microarchitecture/MA-START.md)
+
 `V-hbf-nand_init` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

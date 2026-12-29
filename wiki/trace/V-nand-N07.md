@@ -1,5 +1,7 @@
 # Hand control from startup to normal operation
 
+**Micro Architecture Planning** · [MA-COMMAND · NAND command arbiter](../microarchitecture/MA-COMMAND.md)
+
 `V-nand-N07` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

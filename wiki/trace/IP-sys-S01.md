@@ -1,5 +1,7 @@
 # Start each power rail in the right order
 
+**Micro Architecture Planning** · [MA-RAILS · Power sequencing](../microarchitecture/MA-RAILS.md)
+
 `IP-sys-S01` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Measure the start of every voltage ramp relative to the other rails and reset signals.

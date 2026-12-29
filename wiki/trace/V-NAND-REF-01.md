@@ -1,5 +1,7 @@
 # Check basic operations with SkyHigh SLC
 
+**Micro Architecture Planning** · [MA-PROPOSED-PROFILE · Candidate NAND devices](../microarchitecture/MA-PROPOSED-PROFILE.md)
+
 `V-NAND-REF-01` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

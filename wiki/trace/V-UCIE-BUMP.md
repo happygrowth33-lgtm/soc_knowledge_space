@@ -1,5 +1,7 @@
 # Match the x64 bump map at both ends
 
+**Micro Architecture Planning** · [MA-PROPOSED-SI · Physical lane margins](../microarchitecture/MA-PROPOSED-SI.md)
+
 `V-UCIE-BUMP` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

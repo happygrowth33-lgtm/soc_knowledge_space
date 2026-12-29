@@ -1,5 +1,7 @@
 # Reset one path without disturbing another
 
+**Micro Architecture Planning** · [MA-START · Boot and reset sequencing](../microarchitecture/MA-START.md) · [MA-TSV-DATA · Vertical data path](../microarchitecture/MA-TSV-DATA.md)
+
 `V-tsv-T03` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

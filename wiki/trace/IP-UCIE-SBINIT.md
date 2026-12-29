@@ -1,5 +1,7 @@
 # Start the sideband before the main link
 
+**Micro Architecture Planning** · [MA-PROPOSED-TRAIN · Lane training and repair](../microarchitecture/MA-PROPOSED-TRAIN.md)
+
 `IP-UCIE-SBINIT` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Delay or disconnect a partner during reset and sideband setup. The PHY must recover or report a training error within the allowed time.

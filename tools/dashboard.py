@@ -9,6 +9,7 @@ import re
 import sqlite3
 import sys
 
+import microarchitecture
 import sdd_portal
 import revalidation
 from status import ROOT, DB, check
@@ -64,7 +65,7 @@ def tag(state):
 
 def render(db):
     db.row_factory = sqlite3.Row
-    data = {k:[] for k in ("arch","req","retest","fpga","hbf","draft","spec","fw","fault","pnr","sdd")}
+    data = {k:[] for k in ("arch","req","retest","fpga","hbf","draft","spec","fw","fault","pnr","sdd","ma")}
 
     def query(sql,*args):
         return db.execute(sql,args).fetchall()
@@ -564,8 +565,29 @@ def render(db):
                                     verified=r["verification_status"]=="pass")
 
 
+    catalog = microarchitecture.catalog(db)
+    for mid, p in catalog["plans"].items():
+        ips = [catalog["ips"][k] for k in p["members"]]
+        terms = [p["interface"], p["data_flow"], p["control_review"]]
+        for r in ips:
+            terms.extend(r[f] for f in ("ip", "id", "title", "verification"))
+            terms.extend(x["path"] for x in r["rtl"])
+            terms.extend(x["physical_id"] for x in r["physical"])
+            terms.extend(x["test"] for x in r["tests"])
+        scope = " / ".join(sorted({r["domain"] for r in ips}))
+        add("ma", mid, p["title"], scope, p["state"].title(), "", " ".join(terms))
+    for view in ("req","draft","sdd","fpga"):
+        for row in data[view]:
+            for a in catalog["ips"][row["id"]]["plans"]:
+                p = catalog["plans"][a["plan"]]
+                row["search"] += " " + (p["id"] + " " + p["title"]).lower()
+    for row in data["pnr"]:
+        row["plans"] = [m for m, in query(
+            "select distinct plan from ma_physical where block=? order by plan", row["id"])]
+        row["search"] += " " + " ".join(row["plans"]).lower()
+
     date = query("select value from metadata where key='updated'")[0][0]
-    template = sync_view.template((ROOT / "tools/dashboard.html").read_text())
+    template = microarchitecture.template(sync_view.template((ROOT / "tools/dashboard.html").read_text()))
     current = query("select value from metadata where key='last_experiment'")[0][0]
     return template.replace("__DATE__", date).replace("__LATEST__",current).replace(
         "__DATA__",json.dumps(data,ensure_ascii=False,separators=(",",":")).replace("</",r"<\/"))

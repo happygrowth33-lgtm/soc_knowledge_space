@@ -1,5 +1,7 @@
 # Enforce the production debug policy
 
+**Micro Architecture Planning** · [MA-ACCESS · Access interlocks](../microarchitecture/MA-ACCESS.md)
+
 `V-sys-S23` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

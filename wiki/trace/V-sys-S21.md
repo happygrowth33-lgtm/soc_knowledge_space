@@ -1,5 +1,7 @@
 # Recover from a self-test that stops responding
 
+**Micro Architecture Planning** · [MA-BIST · Self-test sequencer](../microarchitecture/MA-BIST.md)
+
 `V-sys-S21` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

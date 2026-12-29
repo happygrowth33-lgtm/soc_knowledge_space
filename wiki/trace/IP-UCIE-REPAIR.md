@@ -1,5 +1,7 @@
 # Agree on the replacement lanes
 
+**Micro Architecture Planning** · [MA-PROPOSED-TRAIN · Lane training and repair](../microarchitecture/MA-PROPOSED-TRAIN.md)
+
 `IP-UCIE-REPAIR` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Break data, clock, track and valid wires. Both partners must choose the same replacements and report a fault when they run out of spares.

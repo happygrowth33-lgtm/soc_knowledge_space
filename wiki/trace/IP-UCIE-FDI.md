@@ -1,5 +1,7 @@
 # Wait for the protocol receiver to be ready
 
+**Micro Architecture Planning** · [MA-PROPOSED-IFACE · UCIe boundary handshakes](../microarchitecture/MA-PROPOSED-IFACE.md)
+
 `IP-UCIE-FDI` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Delay the receiver handshake during startup. Demonstrate that the first flit reaches the protocol layer once and only after it can accept data.

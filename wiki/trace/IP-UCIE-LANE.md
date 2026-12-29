@@ -1,5 +1,7 @@
 # Put every byte back on the right lane
 
+**Micro Architecture Planning** · [MA-PROPOSED-TRAIN · Lane training and repair](../microarchitecture/MA-PROPOSED-TRAIN.md)
+
 `IP-UCIE-LANE` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Drive each lane separately and in bursts. Compare the recovered bytes and valid signal on both normal and reversed connections.

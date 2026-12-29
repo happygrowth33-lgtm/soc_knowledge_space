@@ -1,5 +1,7 @@
 # Report erase counts and lifetime limits
 
+**Micro Architecture Planning** · [MA-WEAR · Wear and refresh policy](../microarchitecture/MA-WEAR.md)
+
 `V-nand-N38` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

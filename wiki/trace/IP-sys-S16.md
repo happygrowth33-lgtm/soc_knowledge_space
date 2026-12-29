@@ -1,5 +1,7 @@
 # Keep direct access locked
 
+**Micro Architecture Planning** · [MA-ACCESS · Access interlocks](../microarchitecture/MA-ACCESS.md) · [MA-TEST · Test port selection](../microarchitecture/MA-TEST.md)
+
 `IP-sys-S16` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Set the access lock and check that subsequent requests cannot clear it before the permitted reset.

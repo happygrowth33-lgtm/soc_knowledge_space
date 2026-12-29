@@ -1,5 +1,7 @@
 # Replay a step after losing a flash page
 
+**Micro Architecture Planning** · [MA-FAULT · Package fault containment](../microarchitecture/MA-FAULT.md)
+
 `V-npu-R19` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

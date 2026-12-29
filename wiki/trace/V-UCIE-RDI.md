@@ -1,5 +1,7 @@
 # Start transfers only when the PHY is ready
 
+**Micro Architecture Planning** · [MA-PROPOSED-IFACE · UCIe boundary handshakes](../microarchitecture/MA-PROPOSED-IFACE.md)
+
 `V-UCIE-RDI` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

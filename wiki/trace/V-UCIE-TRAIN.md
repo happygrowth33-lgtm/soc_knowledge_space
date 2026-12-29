@@ -1,5 +1,7 @@
 # Agree on signal timing and link speed
 
+**Micro Architecture Planning** · [MA-PROPOSED-TRAIN · Lane training and repair](../microarchitecture/MA-PROPOSED-TRAIN.md)
+
 `V-UCIE-TRAIN` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

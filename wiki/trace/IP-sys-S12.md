@@ -1,5 +1,7 @@
 # Rebalance traffic limits after a channel reset
 
+**Micro Architecture Planning** · [MA-THERM · Thermal rate control](../microarchitecture/MA-THERM.md)
+
 `IP-sys-S12` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Reset one channel under load and verify the new allowance across the remaining channels.

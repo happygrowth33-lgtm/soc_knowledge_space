@@ -1,5 +1,7 @@
 # Sustain 3.072 TB/s from one HBF stack
 
+**Micro Architecture Planning** · [MA-CHANNEL · Channel partitioning](../microarchitecture/MA-CHANNEL.md) · [MA-WEIGHT · Expert weight delivery](../microarchitecture/MA-WEIGHT.md)
+
 `V-hbf-rate` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

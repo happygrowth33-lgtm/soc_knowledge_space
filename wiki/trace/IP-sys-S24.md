@@ -1,5 +1,7 @@
 # Protect model data when power is removed
 
+**Micro Architecture Planning** · [MA-UPDATE · Firmware and data protection](../microarchitecture/MA-UPDATE.md)
+
 `IP-sys-S24` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Check the selected persistence and erase policy before the host can read from the device again.

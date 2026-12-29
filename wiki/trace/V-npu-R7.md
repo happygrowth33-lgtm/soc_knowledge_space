@@ -1,5 +1,7 @@
 # Run short and long requests together
 
+**Micro Architecture Planning** · [MA-CONFIG · Job table dispatch](../microarchitecture/MA-CONFIG.md)
+
 `V-npu-R7` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

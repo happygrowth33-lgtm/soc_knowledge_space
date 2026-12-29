@@ -1,5 +1,7 @@
 # Test the adapter against an independent partner
 
+**Micro Architecture Planning** · [MA-PROPOSED-COMPLY · Link compliance plan](../microarchitecture/MA-PROPOSED-COMPLY.md)
+
 `V-UCIE-GOLD` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

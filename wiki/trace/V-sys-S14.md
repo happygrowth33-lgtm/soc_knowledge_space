@@ -1,5 +1,7 @@
 # Handle a missing or stale temperature reading
 
+**Micro Architecture Planning** · [MA-THERM · Thermal rate control](../microarchitecture/MA-THERM.md) · [MA-TRIP · Emergency power shutdown](../microarchitecture/MA-TRIP.md)
+
 `V-sys-S14` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

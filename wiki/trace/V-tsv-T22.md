@@ -1,5 +1,7 @@
 # Keep diagnostic results consistent
 
+**Micro Architecture Planning** · [MA-BIST · Self-test sequencer](../microarchitecture/MA-BIST.md) · [MA-TSV-ADMIN · Repair command sequencer](../microarchitecture/MA-TSV-ADMIN.md) · [MA-TSV-DIAG · Vertical wire diagnostics](../microarchitecture/MA-TSV-DIAG.md)
+
 `V-tsv-T22` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

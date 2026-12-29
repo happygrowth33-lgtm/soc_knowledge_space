@@ -1,5 +1,7 @@
 # Limit the impact of a failed program operation
 
+**Micro Architecture Planning** · [MA-WR-RESP · Write completion and recovery](../microarchitecture/MA-WR-RESP.md)
+
 `IP-nand-N34` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Identify every page affected by a failed program. Check that unrelated data stays readable.

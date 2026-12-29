@@ -1,5 +1,7 @@
 # Complete base die channel
 
+**Micro Architecture Planning** · [MA-CHANNEL · Channel partitioning](../microarchitecture/MA-CHANNEL.md) · [MA-PROPOSED-SUPPLY · Array throughput sizing](../microarchitecture/MA-PROPOSED-SUPPLY.md) · [MA-WEIGHT · Expert weight delivery](../microarchitecture/MA-WEIGHT.md)
+
 `PNR-hbf_base_die_ch` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Combine the physical blocks for one HBF channel.

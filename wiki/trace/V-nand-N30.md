@@ -1,5 +1,7 @@
 # Read the right copy when a page moves
 
+**Micro Architecture Planning** · [MA-FAULT · Package fault containment](../microarchitecture/MA-FAULT.md) · [MA-READ-RETRY · Read retry and remap](../microarchitecture/MA-READ-RETRY.md)
+
 `V-nand-N30` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

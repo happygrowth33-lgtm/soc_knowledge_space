@@ -1,5 +1,7 @@
 # Discover optional PCIe control paths safely
 
+**Micro Architecture Planning** · [MA-PROPOSED-LINKFW · Link discovery and management](../microarchitecture/MA-PROPOSED-LINKFW.md)
+
 `V-UCIE-ENUM` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

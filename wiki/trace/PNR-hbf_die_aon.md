@@ -1,5 +1,7 @@
 # Always-on logic
 
+**Micro Architecture Planning** · [MA-ADMIN · Management register file](../microarchitecture/MA-ADMIN.md) · [MA-CLK · Reference and identity capture](../microarchitecture/MA-CLK.md) · [MA-LINK-STATE · UCIe link control](../microarchitecture/MA-LINK-STATE.md) · [MA-RAILS · Power sequencing](../microarchitecture/MA-RAILS.md) · [MA-START · Boot and reset sequencing](../microarchitecture/MA-START.md) · [MA-THERM · Thermal rate control](../microarchitecture/MA-THERM.md) · [MA-TRIP · Emergency power shutdown](../microarchitecture/MA-TRIP.md)
+
 `PNR-hbf_die_aon` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Run the reset logic and always-on registers from the reference clock.

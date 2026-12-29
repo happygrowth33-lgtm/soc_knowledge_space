@@ -1,5 +1,7 @@
 # Reuse group numbers only after a step ends
 
+**Micro Architecture Planning** · [MA-ID · Transaction identity](../microarchitecture/MA-ID.md)
+
 `IP-sys-S33` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Hold a response across a step boundary and check that it cannot complete work for the next group.

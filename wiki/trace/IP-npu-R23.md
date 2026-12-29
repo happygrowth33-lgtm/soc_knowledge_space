@@ -1,5 +1,7 @@
 # Return the same result regardless of timing
 
+**Micro Architecture Planning** · [MA-COHERENCE · Read-after-write ordering](../microarchitecture/MA-COHERENCE.md)
+
 `IP-npu-R23` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Read back the latest committed write and compare results while changing delays, phase and stalls independently.

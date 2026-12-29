@@ -1,5 +1,7 @@
 # Give firmware a clear health report
 
+**Micro Architecture Planning** · [MA-PROPOSED-LIFE · NAND service life policy](../microarchitecture/MA-PROPOSED-LIFE.md)
+
 `V-NAND-LIFE-04` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

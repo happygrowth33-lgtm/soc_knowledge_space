@@ -1,5 +1,7 @@
 # Check what a 321-layer TLC die can support
 
+**Micro Architecture Planning** · [MA-PROPOSED-PROFILE · Candidate NAND devices](../microarchitecture/MA-PROPOSED-PROFILE.md)
+
 `IP-NAND-REF-02` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Use the published 1 Tb capacity for the SK hynix TLC die. Wait for the part number, timing and error data before configuring a device. Keep QLC settings separate.

@@ -1,5 +1,7 @@
 # Keep each read inside one page
 
+**Micro Architecture Planning** · [MA-READ-AXI · AXI read ingress](../microarchitecture/MA-READ-AXI.md)
+
 `IP-hbf-read_sizes` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Accept aligned reads from 64 bytes to 4 KiB in 64-byte steps. Reject a burst that crosses a 4 KiB page boundary.

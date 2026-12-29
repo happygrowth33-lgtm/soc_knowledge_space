@@ -1,5 +1,7 @@
 # Catch faults that appear intermittently
 
+**Micro Architecture Planning** · [MA-TSV-DIAG · Vertical wire diagnostics](../microarchitecture/MA-TSV-DIAG.md)
+
 `IP-tsv-T07` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Vary the fault duration and frequency and measure the smallest event the test can detect.

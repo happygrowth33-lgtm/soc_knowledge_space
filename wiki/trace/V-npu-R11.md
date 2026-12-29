@@ -1,5 +1,7 @@
 # Sustain simultaneous HBM reads and writes
 
+**Micro Architecture Planning** · [MA-MEM · Memory mesh arbitration](../microarchitecture/MA-MEM.md)
+
 `V-npu-R11` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

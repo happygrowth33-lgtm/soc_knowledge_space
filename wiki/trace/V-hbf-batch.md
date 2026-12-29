@@ -1,5 +1,7 @@
 # Let a batch request release waiting reads
 
+**Micro Architecture Planning** · [MA-READ-AXI · AXI read ingress](../microarchitecture/MA-READ-AXI.md)
+
 `V-hbf-batch` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

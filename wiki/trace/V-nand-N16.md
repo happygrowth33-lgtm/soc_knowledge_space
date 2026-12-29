@@ -1,5 +1,7 @@
 # Handle a failed metadata write during boot
 
+**Micro Architecture Planning** · [MA-TABLE · Persistent boot map](../microarchitecture/MA-TABLE.md)
+
 `V-nand-N16` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

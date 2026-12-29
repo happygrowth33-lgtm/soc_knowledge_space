@@ -1,5 +1,7 @@
 # Check the physical page and block layout
 
+**Micro Architecture Planning** · [MA-CORE · NAND geometry adapter](../microarchitecture/MA-CORE.md)
+
 `IP-nand-N19` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Match the reported page, block and plane sizes to the device and to the address decoder.

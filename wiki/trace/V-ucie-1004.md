@@ -1,5 +1,7 @@
 # Handle a link partner that does not respond
 
+**Micro Architecture Planning** · [MA-LINK-STATE · UCIe link control](../microarchitecture/MA-LINK-STATE.md)
+
 `V-ucie-1004` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

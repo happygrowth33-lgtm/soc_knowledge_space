@@ -1,5 +1,7 @@
 # Agree on Streaming Format 6
 
+**Micro Architecture Planning** · [MA-PROPOSED-STREAM · HBF stream startup](../microarchitecture/MA-PROPOSED-STREAM.md)
+
 `V-UCIE-NEG` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

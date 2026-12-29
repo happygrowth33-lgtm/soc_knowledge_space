@@ -1,5 +1,7 @@
 # Keep accurate health and error logs
 
+**Micro Architecture Planning** · [MA-LOG · Channel event capture](../microarchitecture/MA-LOG.md)
+
 `V-hbf-admin_log` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

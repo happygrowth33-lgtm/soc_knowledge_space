@@ -1,5 +1,7 @@
 # Keep one link independent of the next
 
+**Micro Architecture Planning** · [MA-PROPOSED-STREAM · HBF stream startup](../microarchitecture/MA-PROPOSED-STREAM.md)
+
 `IP-UCIE-TOP` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Assign one x64 module and one FDI/RDI pair to each HBF channel. Reset any one of the 16 channels and check the other 15 keep working.

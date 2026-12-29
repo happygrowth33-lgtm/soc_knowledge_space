@@ -1,5 +1,7 @@
 # Keep outstanding requests safe during retraining
 
+**Micro Architecture Planning** · [MA-PROPOSED-REPLAY · Flit replay design review](../microarchitecture/MA-PROPOSED-REPLAY.md)
+
 `IP-UCIE-STATE` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Force retraining from either end during traffic. Complete each request once or report its failure. Reject stale responses after a new session starts.

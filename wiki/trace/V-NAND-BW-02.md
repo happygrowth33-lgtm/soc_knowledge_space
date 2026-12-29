@@ -1,5 +1,7 @@
 # Overlap reads across independent planes
 
+**Micro Architecture Planning** · [MA-PROPOSED-SUPPLY · Array throughput sizing](../microarchitecture/MA-PROPOSED-SUPPLY.md)
+
 `V-NAND-BW-02` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

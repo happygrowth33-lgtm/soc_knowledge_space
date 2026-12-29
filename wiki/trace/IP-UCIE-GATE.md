@@ -1,5 +1,7 @@
 # Hold the first request until the link is ready
 
+**Micro Architecture Planning** · [MA-PROPOSED-STREAM · HBF stream startup](../microarchitecture/MA-PROPOSED-STREAM.md)
+
 `IP-UCIE-GATE` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Delay each startup stage in turn. Check for early acceptance, missing responses and duplicate completions at the first transfer.

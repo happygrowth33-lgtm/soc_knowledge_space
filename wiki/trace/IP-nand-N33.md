@@ -1,5 +1,7 @@
 # Measure errors that remain after correction
 
+**Micro Architecture Planning** · [MA-MEDIA · Media reliability envelope](../microarchitecture/MA-MEDIA.md) · [MA-READ-ECC · Tagged ECC pipeline](../microarchitecture/MA-READ-ECC.md)
+
 `IP-nand-N33` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Report the observed error rate, sample size and confidence bound for the target workload.

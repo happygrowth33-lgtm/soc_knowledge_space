@@ -1,5 +1,7 @@
 # Detect and repair failed vertical connections
 
+**Micro Architecture Planning** · [MA-TSV-DIAG · Vertical wire diagnostics](../microarchitecture/MA-TSV-DIAG.md) · [MA-TSV-REPAIR · Vertical spare selection](../microarchitecture/MA-TSV-REPAIR.md)
+
 `IP-hbf-tsv` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Find open or shorted connections, switch both ends to the assigned spare and report any fault that cannot be repaired.

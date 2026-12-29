@@ -1,5 +1,7 @@
 # Change the wear-leveling policy safely
 
+**Micro Architecture Planning** · [MA-WEAR · Wear and refresh policy](../microarchitecture/MA-WEAR.md)
+
 `V-nand-N37` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

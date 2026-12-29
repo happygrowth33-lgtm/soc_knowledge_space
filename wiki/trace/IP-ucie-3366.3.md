@@ -1,5 +1,7 @@
 # Carry all nine USER bits
 
+**Micro Architecture Planning** · [MA-PROFILE · HBF streaming profile](../microarchitecture/MA-PROFILE.md)
+
 `IP-ucie-3366.3` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Change one USER bit at a time and check it on the receiving side for every applicable message.

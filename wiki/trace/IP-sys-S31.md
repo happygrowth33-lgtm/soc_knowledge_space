@@ -1,5 +1,7 @@
 # Resolve pending DMA transfers after link loss
 
+**Micro Architecture Planning** · [MA-DMA · Channel DMA recovery](../microarchitecture/MA-DMA.md) · [MA-FAULT · Package fault containment](../microarchitecture/MA-FAULT.md) · [MA-HOST · Host work and maintenance](../microarchitecture/MA-HOST.md)
+
 `IP-sys-S31` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Drop the link partway through a transfer and check that firmware can tell which data was committed.

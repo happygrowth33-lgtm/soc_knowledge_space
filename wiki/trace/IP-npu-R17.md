@@ -1,5 +1,7 @@
 # Allow for clock skew between tiles
 
+**Micro Architecture Planning** · [MA-BRIDGE · Compute die bridge](../microarchitecture/MA-BRIDGE.md) · [MA-STA · Clock and reset crossings](../microarchitecture/MA-STA.md)
+
 `IP-npu-R17` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Transfer data without errors across phase shifts of 1,152 to 1,760 ps. Check that the test can detect a violation outside the range.

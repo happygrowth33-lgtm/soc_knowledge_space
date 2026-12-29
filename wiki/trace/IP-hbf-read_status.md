@@ -1,5 +1,7 @@
 # Tell the host when read data is safe to use
 
+**Micro Architecture Planning** · [MA-LOG · Channel event capture](../microarchitecture/MA-LOG.md) · [MA-READ-ECC · Tagged ECC pipeline](../microarchitecture/MA-READ-ECC.md)
+
 `IP-hbf-read_status` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Distinguish a corrected read from lost data, a blocked request or an invalid address. Moving a page during a retry must never turn a good read into a loss report.

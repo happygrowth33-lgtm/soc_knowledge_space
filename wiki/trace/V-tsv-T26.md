@@ -1,5 +1,7 @@
 # Protect sensitive structures near the bonds
 
+**Micro Architecture Planning** · [MA-BOND · Stack connectivity](../microarchitecture/MA-BOND.md)
+
 `V-tsv-T26` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

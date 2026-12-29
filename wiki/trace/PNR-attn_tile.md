@@ -1,5 +1,7 @@
 # Complete attention tile
 
+**Micro Architecture Planning** · [MA-ATTN · Attention tile and KV buffering](../microarchitecture/MA-ATTN.md) · [MA-ISSUE · Tile issue schedule](../microarchitecture/MA-ISSUE.md) · [MA-STA · Clock and reset crossings](../microarchitecture/MA-STA.md)
+
 `PNR-attn_tile` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Combine 128 FP8 rows and their supporting blocks.

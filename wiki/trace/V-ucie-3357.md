@@ -1,5 +1,7 @@
 # Track flow control per channel
 
+**Micro Architecture Planning** · [MA-LINK-DATA · UCIe flit data path](../microarchitecture/MA-LINK-DATA.md)
+
 `V-ucie-3357` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

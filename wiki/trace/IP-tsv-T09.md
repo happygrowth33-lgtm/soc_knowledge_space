@@ -1,5 +1,7 @@
 # Test each core die with a loopback
 
+**Micro Architecture Planning** · [MA-TSV-DIAG · Vertical wire diagnostics](../microarchitecture/MA-TSV-DIAG.md)
+
 `IP-tsv-T09` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Route a known pattern back from the selected die and verify the returned data and identity.

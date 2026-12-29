@@ -1,5 +1,7 @@
 # Give firmware a clear health report
 
+**Micro Architecture Planning** · [MA-PROPOSED-LIFE · NAND service life policy](../microarchitecture/MA-PROPOSED-LIFE.md)
+
 `IP-NAND-LIFE-04` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Read the geometry, selected speed and error counters after each reset. Clear only serviced interrupt bits and preserve the separate temperature history.

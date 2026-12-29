@@ -1,5 +1,7 @@
 # Give the control CPU enough time to issue work
 
+**Micro Architecture Planning** · [MA-ISSUE · Tile issue schedule](../microarchitecture/MA-ISSUE.md)
+
 `IP-npu-R16` · [Guide](../guide.md) · [Design status](../../index.html)
 
 At a 2 ns clock, each record must take at most 150 cycles to send. CPU utilization must stay at or below 50% over the same interval.

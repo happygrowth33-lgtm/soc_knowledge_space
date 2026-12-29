@@ -1,5 +1,7 @@
 # Notify the host as the device wears out
 
+**Micro Architecture Planning** · [MA-WEAR · Wear and refresh policy](../microarchitecture/MA-WEAR.md)
+
 `IP-nand-N42` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Verify the life estimate and warnings near the endurance limit and document the end-of-life policy.

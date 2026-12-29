@@ -1,5 +1,7 @@
 # Generate stable clocks from the external reference
 
+**Micro Architecture Planning** · [MA-CLK · Reference and identity capture](../microarchitecture/MA-CLK.md) · [MA-STA · Clock and reset crossings](../microarchitecture/MA-STA.md)
+
 `IP-sys-S05` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Check the input frequency, internal clock conversion and startup behavior before releasing reset.

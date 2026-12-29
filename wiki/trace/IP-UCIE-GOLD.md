@@ -1,5 +1,7 @@
 # Test the adapter against an independent partner
 
+**Micro Architecture Planning** · [MA-PROPOSED-COMPLY · Link compliance plan](../microarchitecture/MA-PROPOSED-COMPLY.md)
+
 `IP-UCIE-GOLD` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Run normal, error and recovery traffic in both directions. Separate adapter compliance from the HBF protocol tests above it.

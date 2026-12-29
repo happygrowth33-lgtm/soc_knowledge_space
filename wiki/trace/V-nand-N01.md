@@ -1,5 +1,7 @@
 # Route commands to the correct core channel
 
+**Micro Architecture Planning** · [MA-COMMAND · NAND command arbiter](../microarchitecture/MA-COMMAND.md) · [MA-READ-SENSE · Sense and transfer overlap](../microarchitecture/MA-READ-SENSE.md)
+
 `V-nand-N01` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

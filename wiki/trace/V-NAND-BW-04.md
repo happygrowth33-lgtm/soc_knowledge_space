@@ -1,5 +1,7 @@
 # Check the supported speed grades
 
+**Micro Architecture Planning** · [MA-PROPOSED-SUPPLY · Array throughput sizing](../microarchitecture/MA-PROPOSED-SUPPLY.md)
+
 `V-NAND-BW-04` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

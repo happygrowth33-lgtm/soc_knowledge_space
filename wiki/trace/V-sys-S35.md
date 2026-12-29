@@ -1,5 +1,7 @@
 # Carry errors back from all 64 channels
 
+**Micro Architecture Planning** · [MA-FAULT · Package fault containment](../microarchitecture/MA-FAULT.md)
+
 `V-sys-S35` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

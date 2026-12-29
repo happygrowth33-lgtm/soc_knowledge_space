@@ -1,5 +1,7 @@
 # Keep the first and last transfers intact
 
+**Micro Architecture Planning** · [MA-PROPOSED-SI · Physical lane margins](../microarchitecture/MA-PROPOSED-SI.md)
+
 `IP-UCIE-CLOCK` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Check skew, supply noise and clock gating at the electrical limits. Compare data and valid signals as the link enters and leaves idle.

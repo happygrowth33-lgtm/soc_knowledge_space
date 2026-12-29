@@ -1,5 +1,7 @@
 # Keep all 16 channels independent
 
+**Micro Architecture Planning** · [MA-CHANNEL · Channel partitioning](../microarchitecture/MA-CHANNEL.md)
+
 `IP-hbf-channels` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Run all 16 channels together. Changing one clock or resetting one channel must leave the other channels’ data and state intact.

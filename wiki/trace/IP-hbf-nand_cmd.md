@@ -1,5 +1,7 @@
 # Schedule flash operations without collisions
 
+**Micro Architecture Planning** · [MA-COMMAND · NAND command arbiter](../microarchitecture/MA-COMMAND.md)
+
 `IP-hbf-nand_cmd` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Compete reads, programs and erases at the busy boundary. No command may run twice or claim a plane that is already in use.

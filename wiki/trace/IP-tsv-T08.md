@@ -1,5 +1,7 @@
 # Keep diagnostics available after a control fault
 
+**Micro Architecture Planning** · [MA-TSV-DIAG · Vertical wire diagnostics](../microarchitecture/MA-TSV-DIAG.md)
+
 `IP-tsv-T08` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Break a diagnostic control wire and confirm that the redundant path still works.

@@ -1,5 +1,7 @@
 # Warn when a read needs substantial correction
 
+**Micro Architecture Planning** · [MA-READ-ECC · Tagged ECC pipeline](../microarchitecture/MA-READ-ECC.md)
+
 `V-nand-N31` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

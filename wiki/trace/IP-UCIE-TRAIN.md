@@ -1,5 +1,7 @@
 # Agree on signal timing and link speed
 
+**Micro Architecture Planning** · [MA-PROPOSED-TRAIN · Lane training and repair](../microarchitecture/MA-PROPOSED-TRAIN.md)
+
 `IP-UCIE-TRAIN` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Exercise every training stage, including voltage, timing, deskew and speed selection. A failed stage must prevent the link from entering Active.

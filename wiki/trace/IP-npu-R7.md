@@ -1,5 +1,7 @@
 # Run short and long requests together
 
+**Micro Architecture Planning** · [MA-CONFIG · Job table dispatch](../microarchitecture/MA-CONFIG.md)
+
 `IP-npu-R7` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Mix 8K and 114K contexts in the same scheduling table and measure the cost of alignment and scheduling.

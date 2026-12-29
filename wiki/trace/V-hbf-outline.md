@@ -1,5 +1,7 @@
 # Fit the base die and link modules in the package
 
+**Micro Architecture Planning** · [MA-AREA · Floorplan envelopes](../microarchitecture/MA-AREA.md)
+
 `V-hbf-outline` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

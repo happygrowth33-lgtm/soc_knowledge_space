@@ -1,5 +1,7 @@
 # Start the HBF profile with a Sync message
 
+**Micro Architecture Planning** · [MA-PROPOSED-STREAM · HBF stream startup](../microarchitecture/MA-PROPOSED-STREAM.md)
+
 `V-UCIE-AOU` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

@@ -1,5 +1,7 @@
 # Transfer data both ways between compute dies
 
+**Micro Architecture Planning** · [MA-BRIDGE · Compute die bridge](../microarchitecture/MA-BRIDGE.md)
+
 `V-npu-R12` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

@@ -1,5 +1,7 @@
 # Carry errors back from all 64 channels
 
+**Micro Architecture Planning** · [MA-FAULT · Package fault containment](../microarchitecture/MA-FAULT.md)
+
 `IP-sys-S35` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Inject a fault on each channel and verify that the host receives the right source, address and status.

@@ -1,5 +1,7 @@
 # Keep factory-marked bad blocks out of service
 
+**Micro Architecture Planning** · [MA-BLOCK · Bad-block retirement](../microarchitecture/MA-BLOCK.md) · [MA-ER-AUTO · Automatic erase scheduling](../microarchitecture/MA-ER-AUTO.md)
+
 `IP-nand-N23` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Mark a block as defective before startup and check that normal requests never select it.

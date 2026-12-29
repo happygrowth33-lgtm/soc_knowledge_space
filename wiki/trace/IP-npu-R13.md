@@ -1,5 +1,7 @@
 # Deliver activations and partial sums on time
 
+**Micro Architecture Planning** · [MA-BRIDGE · Compute die bridge](../microarchitecture/MA-BRIDGE.md)
+
 `IP-npu-R13` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Check one 64 B packet per line per cycle, 128 activations per engine per cycle and 28 GB/s per stack to both dies.

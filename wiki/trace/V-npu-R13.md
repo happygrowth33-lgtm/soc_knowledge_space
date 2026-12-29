@@ -1,5 +1,7 @@
 # Deliver activations and partial sums on time
 
+**Micro Architecture Planning** · [MA-BRIDGE · Compute die bridge](../microarchitecture/MA-BRIDGE.md)
+
 `V-npu-R13` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

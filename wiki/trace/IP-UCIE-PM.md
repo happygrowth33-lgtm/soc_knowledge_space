@@ -1,5 +1,7 @@
 # Handle requests to save power
 
+**Micro Architecture Planning** · [MA-PROPOSED-REPLAY · Flit replay design review](../microarchitecture/MA-PROPOSED-REPLAY.md)
+
 `IP-UCIE-PM` · [Guide](../guide.md) · [Design status](../../index.html)
 
 The current adapter declines L1 and L2. Verify that the partner receives the refusal and outstanding traffic can continue.

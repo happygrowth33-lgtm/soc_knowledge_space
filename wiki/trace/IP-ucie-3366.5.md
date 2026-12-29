@@ -1,5 +1,7 @@
 # Agree on how to signal a link error
 
+**Micro Architecture Planning** · [MA-PROFILE · HBF streaming profile](../microarchitecture/MA-PROFILE.md)
+
 `IP-ucie-3366.5` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Confirm the HBF error encoding with an independent partner before assigning any reserved value.

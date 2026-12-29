@@ -1,5 +1,7 @@
 # Keep attention tiles busy between jobs
 
+**Micro Architecture Planning** · [MA-ISSUE · Tile issue schedule](../microarchitecture/MA-ISSUE.md)
+
 `V-npu-R15` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

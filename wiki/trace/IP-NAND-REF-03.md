@@ -1,5 +1,7 @@
 # Measure the power cost of a 375-layer die
 
+**Micro Architecture Planning** · [MA-PROPOSED-PROFILE · Candidate NAND devices](../microarchitecture/MA-PROPOSED-PROFILE.md)
+
 `IP-NAND-REF-03` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Use the SK hynix V10 announcement as a comparison point. Confirm energy per useful byte on matched workloads before assigning a power budget.

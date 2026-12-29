@@ -1,5 +1,7 @@
 # Detect shorts between neighboring wires
 
+**Micro Architecture Planning** · [MA-TSV-DIAG · Vertical wire diagnostics](../microarchitecture/MA-TSV-DIAG.md)
+
 `IP-tsv-T06` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Drive adjacent wires in opposite directions and check that the diagnostic identifies the affected pair.

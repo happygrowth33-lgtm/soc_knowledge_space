@@ -1,5 +1,7 @@
 # Measure how wear and heat affect cell errors
 
+**Micro Architecture Planning** · [MA-MEDIA · Media reliability envelope](../microarchitecture/MA-MEDIA.md)
+
 `IP-nand-N32` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Collect raw error distributions across temperature, retention time and erase cycles using real media.

@@ -1,5 +1,7 @@
 # Read the latest write to an address
 
+**Micro Architecture Planning** · [MA-COHERENCE · Read-after-write ordering](../microarchitecture/MA-COHERENCE.md)
+
 `IP-hbf-raw` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Return the new data or report a pending write with 0xA. Never return an older copy as a successful read.

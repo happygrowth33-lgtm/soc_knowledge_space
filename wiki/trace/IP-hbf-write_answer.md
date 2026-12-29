@@ -1,5 +1,7 @@
 # Acknowledge a write only when it finishes
 
+**Micro Architecture Planning** · [MA-COHERENCE · Read-after-write ordering](../microarchitecture/MA-COHERENCE.md) · [MA-WR-RESP · Write completion and recovery](../microarchitecture/MA-WR-RESP.md)
+
 `IP-hbf-write_answer` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Send one AXI write response after the data is stored or a final error is known. Check stalls and repeated IDs.

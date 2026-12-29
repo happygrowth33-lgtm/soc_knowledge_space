@@ -1,5 +1,7 @@
 # Protect data across external resets
 
+**Micro Architecture Planning** · [MA-CLK · Reference and identity capture](../microarchitecture/MA-CLK.md) · [MA-START · Boot and reset sequencing](../microarchitecture/MA-START.md)
+
 `IP-hbf-resets` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Exercise each reset while requests are in flight. Preserve persistent data and keep stale responses out of the next session.

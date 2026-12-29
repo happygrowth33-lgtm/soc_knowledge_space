@@ -1,5 +1,7 @@
 # Read directory
 
+**Micro Architecture Planning** · [MA-COHERENCE · Read-after-write ordering](../microarchitecture/MA-COHERENCE.md) · [MA-FAULT · Package fault containment](../microarchitecture/MA-FAULT.md) · [MA-PROPOSED-MARGIN · NAND correction margin](../microarchitecture/MA-PROPOSED-MARGIN.md) · [MA-PROPOSED-SUPPLY · Array throughput sizing](../microarchitecture/MA-PROPOSED-SUPPLY.md) · [MA-READ-RETRY · Read retry and remap](../microarchitecture/MA-READ-RETRY.md)
+
 `PNR-hbf_rd_dir` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Track reads for a quarter of the channel’s planes.

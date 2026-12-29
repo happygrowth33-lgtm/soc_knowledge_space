@@ -1,5 +1,7 @@
 # Check both halves of each flit
 
+**Micro Architecture Planning** · [MA-PROPOSED-REPLAY · Flit replay design review](../microarchitecture/MA-PROPOSED-REPLAY.md)
+
 `IP-UCIE-CRC` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Compare both CRCs with the reference circuit using 1,008 single-bit inputs, all zeros and a byte ramp. A bad half must never reach the host as valid data.

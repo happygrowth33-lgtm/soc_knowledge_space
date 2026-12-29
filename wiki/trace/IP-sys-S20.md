@@ -1,5 +1,7 @@
 # Run a read-only health check
 
+**Micro Architecture Planning** · [MA-BIST · Self-test sequencer](../microarchitecture/MA-BIST.md)
+
 `IP-sys-S20` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Confirm that a diagnostic read reports faults without changing stored data.

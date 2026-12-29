@@ -1,5 +1,7 @@
 # Limit the impact of a failed program operation
 
+**Micro Architecture Planning** · [MA-WR-RESP · Write completion and recovery](../microarchitecture/MA-WR-RESP.md)
+
 `V-nand-N34` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

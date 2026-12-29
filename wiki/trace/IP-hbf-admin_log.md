@@ -1,5 +1,7 @@
 # Keep accurate health and error logs
 
+**Micro Architecture Planning** · [MA-LOG · Channel event capture](../microarchitecture/MA-LOG.md)
+
 `IP-hbf-admin_log` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Compare event counts and timestamps with the injected events. Check saturation, snapshots and clearing while traffic continues.

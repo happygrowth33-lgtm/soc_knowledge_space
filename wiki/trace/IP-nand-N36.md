@@ -1,5 +1,7 @@
 # Warn when only one spare block remains
 
+**Micro Architecture Planning** · [MA-BLOCK · Bad-block retirement](../microarchitecture/MA-BLOCK.md) · [MA-WR-RESP · Write completion and recovery](../microarchitecture/MA-WR-RESP.md)
+
 `IP-nand-N36` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Drive the spare count through the threshold and check the host notification and recovery path.

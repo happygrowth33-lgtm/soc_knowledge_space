@@ -1,5 +1,7 @@
 # Train at a speed both ends support
 
+**Micro Architecture Planning** · [MA-PROPOSED-ONFI · NAND device bring-up](../microarchitecture/MA-PROPOSED-ONFI.md)
+
 `IP-NAND-ONFI-02` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Try up to 4,800 MT/s only on a compatible ONFI 6.0 device. For an 8-bit bus, 4.8 GB/s is the raw ceiling before overhead.

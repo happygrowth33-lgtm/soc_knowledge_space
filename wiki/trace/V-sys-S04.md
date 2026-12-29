@@ -1,5 +1,7 @@
 # Isolate the high-voltage monitor pins
 
+**Micro Architecture Planning** · [MA-RAILS · Power sequencing](../microarchitecture/MA-RAILS.md)
+
 `V-sys-S04` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

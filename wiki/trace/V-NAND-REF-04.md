@@ -1,5 +1,7 @@
 # Explore a 3 µs read with XL-FLASH
 
+**Micro Architecture Planning** · [MA-PROPOSED-PROFILE · Candidate NAND devices](../microarchitecture/MA-PROPOSED-PROFILE.md)
+
 `V-NAND-REF-04` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

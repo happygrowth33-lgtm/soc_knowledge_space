@@ -1,5 +1,7 @@
 # Wait for the protocol receiver to be ready
 
+**Micro Architecture Planning** · [MA-PROPOSED-IFACE · UCIe boundary handshakes](../microarchitecture/MA-PROPOSED-IFACE.md)
+
 `V-UCIE-FDI` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

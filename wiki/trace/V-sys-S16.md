@@ -1,5 +1,7 @@
 # Keep direct access locked
 
+**Micro Architecture Planning** · [MA-ACCESS · Access interlocks](../microarchitecture/MA-ACCESS.md) · [MA-TEST · Test port selection](../microarchitecture/MA-TEST.md)
+
 `V-sys-S16` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

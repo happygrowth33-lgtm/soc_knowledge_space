@@ -2,6 +2,7 @@
 import csv
 import json
 import sync_view
+import microarchitecture
 import re
 import sqlite3
 from pathlib import Path
@@ -50,7 +51,7 @@ def render(db):
              checks=[[i,result,english(t)] for i,result,t in data("select condition_id,result,statement from sdd_condition where id=? order by condition_id")]))
     meta = dict(db.execute("select key,value from metadata"))
     payload = json.dumps([stats,rows],ensure_ascii=False,separators=(",",":")).replace("<",r"\u003c")
-    return (sync_view.template(Path(__file__).with_suffix(".html").read_text())
+    return (microarchitecture.template(sync_view.template(Path(__file__).with_suffix(".html").read_text()))
              .replace("__V8__",json.dumps(v8,ensure_ascii=False,separators=(",",":")).replace("<",r"\u003c"))
             .replace("__DESIGN__",meta["design"][:7]).replace("__REVIEW__",meta["sdd_revision"][:8])
             .replace("__LAB__",meta["updated"]).replace("__DB__",payload))

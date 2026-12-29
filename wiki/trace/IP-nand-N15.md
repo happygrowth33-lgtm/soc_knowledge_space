@@ -1,5 +1,7 @@
 # Ignore an incomplete shutdown record
 
+**Micro Architecture Planning** · [MA-TABLE · Persistent boot map](../microarchitecture/MA-TABLE.md)
+
 `IP-nand-N15` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Interrupt the save at each step. On restart, use only a complete, valid copy.

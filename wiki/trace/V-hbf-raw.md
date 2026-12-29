@@ -1,5 +1,7 @@
 # Read the latest write to an address
 
+**Micro Architecture Planning** · [MA-COHERENCE · Read-after-write ordering](../microarchitecture/MA-COHERENCE.md)
+
 `V-hbf-raw` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

@@ -1,5 +1,7 @@
 # Run both models on the same hardware and firmware
 
+**Micro Architecture Planning** · [MA-CONFIG · Job table dispatch](../microarchitecture/MA-CONFIG.md) · [MA-EXPERT · Expert compute tile](../microarchitecture/MA-EXPERT.md)
+
 `V-npu-R3` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

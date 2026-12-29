@@ -1,5 +1,7 @@
 # Return each sensing result once
 
+**Micro Architecture Planning** · [MA-COMMAND · NAND command arbiter](../microarchitecture/MA-COMMAND.md) · [MA-READ-SENSE · Sense and transfer overlap](../microarchitecture/MA-READ-SENSE.md)
+
 `IP-nand-N06` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Hold a completed result while the receiver is busy. Deliver it once when the receiver resumes.

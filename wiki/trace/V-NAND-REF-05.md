@@ -1,5 +1,7 @@
 # Define what the HBF core die must deliver
 
+**Micro Architecture Planning** · [MA-PROPOSED-PROFILE · Candidate NAND devices](../microarchitecture/MA-PROPOSED-PROFILE.md)
+
 `V-NAND-REF-05` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

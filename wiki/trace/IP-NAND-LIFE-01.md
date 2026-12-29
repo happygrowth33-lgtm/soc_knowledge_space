@@ -1,5 +1,7 @@
 # Refresh data before wear affects reads
 
+**Micro Architecture Planning** · [MA-PROPOSED-LIFE · NAND service life policy](../microarchitecture/MA-PROPOSED-LIFE.md)
+
 `IP-NAND-LIFE-01` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Measure errors over temperature, erase cycles, age and repeated reads. Set a refresh point with margin for the worst supported conditions.

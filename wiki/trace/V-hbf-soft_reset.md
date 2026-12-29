@@ -1,5 +1,7 @@
 # Restart a channel from firmware
 
+**Micro Architecture Planning** · [MA-START · Boot and reset sequencing](../microarchitecture/MA-START.md)
+
 `V-hbf-soft_reset` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

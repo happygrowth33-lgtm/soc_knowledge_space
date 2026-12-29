@@ -1,5 +1,7 @@
 # Keep a stalled command intact
 
+**Micro Architecture Planning** · [MA-COMMAND · NAND command arbiter](../microarchitecture/MA-COMMAND.md) · [MA-TSV-DATA · Vertical data path](../microarchitecture/MA-TSV-DATA.md)
+
 `IP-tsv-T02` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Hold each request through a stall and verify that it reaches the selected die exactly once.

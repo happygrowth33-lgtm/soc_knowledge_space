@@ -1,5 +1,7 @@
 # Use the private retry extension only by agreement
 
+**Micro Architecture Planning** · [MA-PROPOSED-REPLAY · Flit replay design review](../microarchitecture/MA-PROPOSED-REPLAY.md)
+
 `IP-UCIE-VENDOR` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Test new, old and standard partners. Clear the private mode on restart and use it only when both ends support the same version.

@@ -1,5 +1,7 @@
 # Build the first map from factory bad-block marks
 
+**Micro Architecture Planning** · [MA-TABLE · Persistent boot map](../microarchitecture/MA-TABLE.md)
+
 `IP-nand-N11` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Read factory marks and confirm that the initial mapping never assigns a defective block.

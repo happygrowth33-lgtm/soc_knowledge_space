@@ -1,5 +1,7 @@
 # Test the worst combined operating conditions
 
+**Micro Architecture Planning** · [MA-QUAL · Production qualification](../microarchitecture/MA-QUAL.md)
+
 `IP-sys-S29` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Measure timing, voltage and temperature together under the most demanding supported workload.

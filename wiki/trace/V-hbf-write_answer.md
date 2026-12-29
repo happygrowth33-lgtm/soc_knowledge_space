@@ -1,5 +1,7 @@
 # Acknowledge a write only when it finishes
 
+**Micro Architecture Planning** · [MA-COHERENCE · Read-after-write ordering](../microarchitecture/MA-COHERENCE.md) · [MA-WR-RESP · Write completion and recovery](../microarchitecture/MA-WR-RESP.md)
+
 `V-hbf-write_answer` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

@@ -1,5 +1,7 @@
 # Cancel a damaged flit before AXI sees it
 
+**Micro Architecture Planning** · [MA-PROPOSED-IFACE · UCIe boundary handshakes](../microarchitecture/MA-PROPOSED-IFACE.md)
+
 `IP-UCIE-CANCEL` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Corrupt either half while the receiver is stalled. Check that the cancelled copy is discarded and the corrected replay completes exactly once.

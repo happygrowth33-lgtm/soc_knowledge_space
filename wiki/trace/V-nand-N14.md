@@ -1,5 +1,7 @@
 # Reject a map saved for another device layout
 
+**Micro Architecture Planning** · [MA-TABLE · Persistent boot map](../microarchitecture/MA-TABLE.md)
+
 `V-nand-N14` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

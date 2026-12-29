@@ -1,5 +1,7 @@
 # Select the right blocks in a single scan
 
+**Micro Architecture Planning** · [MA-VECTOR · Vector score and block selection](../microarchitecture/MA-VECTOR.md)
+
 `V-npu-R6` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

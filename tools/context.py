@@ -48,6 +48,7 @@ def collect(db, key, full=False):
     ids = rows("""select id from requirement where ?1 in (id, ip, verification, ard, soc, subsystem)
         union select r.id from requirement r join basis_link b on b.subject in (r.ard,r.subsystem,r.ip)
               where b.locator=?1
+        union select requirement from ma_allocation where plan=?1
         union select requirement from register_link where reg=upper(?1)
         union select requirement from response where name=upper(?1)
         union select requirement from hbf_check where id=?1
@@ -103,6 +104,10 @@ def collect(db, key, full=False):
         if ss not in context["subsystems"]:
             plan = rows("select * from subsystem_plan where subsystem=?",ss)[0]
             context["subsystems"][ss] = dict(plan,sources=citations(ss))
+        item["microarchitecture"] = rows("""select m.*,a.role,a.basis,n.page from ma_allocation a
+            join micro_architecture m on m.id=a.plan join node n on n.id=m.id
+            where a.requirement=? order by a.role,m.id""", k)
+        item["engineering_trace"] = rows("select * from ma_trace where requirement=? order by role,plan", k)
         item["sdd"] = design_context(k,item["domain"],item["ip"])
         item["sources"] = citations(item["ip"])
         v8 = rows("select * from v8_status where id=?",k)[0]

@@ -1,5 +1,7 @@
 # Run both models on the same hardware and firmware
 
+**Micro Architecture Planning** · [MA-CONFIG · Job table dispatch](../microarchitecture/MA-CONFIG.md) · [MA-EXPERT · Expert compute tile](../microarchitecture/MA-EXPERT.md)
+
 `IP-npu-R3` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Use one RTL configuration and firmware build. Compare each model’s output with its reference.

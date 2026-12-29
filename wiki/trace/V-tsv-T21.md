@@ -1,5 +1,7 @@
 # Report the result of each repair
 
+**Micro Architecture Planning** · [MA-TSV-ADMIN · Repair command sequencer](../microarchitecture/MA-TSV-ADMIN.md)
+
 `V-tsv-T21` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

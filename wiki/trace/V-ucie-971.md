@@ -1,5 +1,7 @@
 # Recover when either end of the link disconnects
 
+**Micro Architecture Planning** · [MA-FAULT · Package fault containment](../microarchitecture/MA-FAULT.md) · [MA-LINK-STATE · UCIe link control](../microarchitecture/MA-LINK-STATE.md)
+
 `V-ucie-971` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

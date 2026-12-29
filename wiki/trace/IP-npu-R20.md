@@ -1,5 +1,7 @@
 # Stay inside the die area and routing budgets
 
+**Micro Architecture Planning** · [MA-AREA · Floorplan envelopes](../microarchitecture/MA-AREA.md)
+
 `IP-npu-R20` · [Guide](../guide.md) · [Design status](../../index.html)
 
 On each 33 × 26 mm die, allow up to 60 mm² for added cells and RAM. Check each route against the 60% track-use limit.

@@ -1,5 +1,7 @@
 # Share memory bandwidth across tiles
 
+**Micro Architecture Planning** · [MA-MEM · Memory mesh arbitration](../microarchitecture/MA-MEM.md)
+
 `IP-npu-R9` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Measure all 32 tiles with and without ring traffic. Check 64 B per cycle and 95% utilization with no ring load.

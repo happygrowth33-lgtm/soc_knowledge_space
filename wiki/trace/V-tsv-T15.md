@@ -1,5 +1,7 @@
 # Load the repair map before normal traffic
 
+**Micro Architecture Planning** · [MA-TSV-REPAIR · Vertical spare selection](../microarchitecture/MA-TSV-REPAIR.md)
+
 `V-tsv-T15` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

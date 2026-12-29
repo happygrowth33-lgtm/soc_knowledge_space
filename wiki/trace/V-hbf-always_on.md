@@ -1,5 +1,7 @@
 # Keep essential registers available during power changes
 
+**Micro Architecture Planning** · [MA-ADMIN · Management register file](../microarchitecture/MA-ADMIN.md)
+
 `V-hbf-always_on` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

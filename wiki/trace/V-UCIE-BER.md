@@ -1,5 +1,7 @@
 # Measure the raw link error rate
 
+**Micro Architecture Planning** · [MA-PROPOSED-SI · Physical lane margins](../microarchitecture/MA-PROPOSED-SI.md)
+
 `V-UCIE-BER` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

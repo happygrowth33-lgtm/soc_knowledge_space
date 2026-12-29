@@ -1,5 +1,7 @@
 # Avoid idle cycles between expert layers
 
+**Micro Architecture Planning** · [MA-ISSUE · Tile issue schedule](../microarchitecture/MA-ISSUE.md)
+
 `V-npu-R14` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

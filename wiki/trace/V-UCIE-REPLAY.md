@@ -1,5 +1,7 @@
 # Replay each flit once, even at rollover
 
+**Micro Architecture Planning** · [MA-PROPOSED-REPLAY · Flit replay design review](../microarchitecture/MA-PROPOSED-REPLAY.md)
+
 `V-UCIE-REPLAY` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

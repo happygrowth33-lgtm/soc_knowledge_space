@@ -1,5 +1,7 @@
 # Tell firmware what to do after a read error
 
+**Micro Architecture Planning** · [MA-PROPOSED-MARGIN · NAND correction margin](../microarchitecture/MA-PROPOSED-MARGIN.md)
+
 `V-NAND-ECC-04` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

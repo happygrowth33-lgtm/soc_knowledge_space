@@ -1,5 +1,7 @@
 # Decline configurations this design does not support
 
+**Micro Architecture Planning** · [MA-PROPOSED-COMPLY · Link compliance plan](../microarchitecture/MA-PROPOSED-COMPLY.md)
+
 `V-UCIE-SCOPE` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

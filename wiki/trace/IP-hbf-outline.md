@@ -1,5 +1,7 @@
 # Fit the base die and link modules in the package
 
+**Micro Architecture Planning** · [MA-AREA · Floorplan envelopes](../microarchitecture/MA-AREA.md)
+
 `IP-hbf-outline` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Compare the 16 × 10.975 mm outline and four groups of four UCIe modules with the final placement and bump coordinates.

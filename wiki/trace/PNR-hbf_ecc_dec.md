@@ -1,5 +1,7 @@
 # Error correction decoder
 
+**Micro Architecture Planning** · [MA-MEDIA · Media reliability envelope](../microarchitecture/MA-MEDIA.md) · [MA-PROPOSED-MARGIN · NAND correction margin](../microarchitecture/MA-PROPOSED-MARGIN.md) · [MA-READ-ECC · Tagged ECC pipeline](../microarchitecture/MA-READ-ECC.md)
+
 `PNR-hbf_ecc_dec` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Correct up to six bad cells in each group of 576.

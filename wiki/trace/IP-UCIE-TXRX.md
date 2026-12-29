@@ -1,5 +1,7 @@
 # Measure signal margin at 32 GT/s
 
+**Micro Architecture Planning** · [MA-PROPOSED-SI · Physical lane margins](../microarchitecture/MA-PROPOSED-SI.md)
+
 `IP-UCIE-TXRX` · [Guide](../guide.md) · [Design status](../../index.html)
 
 At the specified minimum swing with equalization enabled, test each lane against the 40 mV by 0.65 UI eye mask across operating corners.

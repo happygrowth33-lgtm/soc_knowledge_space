@@ -1,5 +1,7 @@
 # Carry all nine USER bits
 
+**Micro Architecture Planning** · [MA-PROFILE · HBF streaming profile](../microarchitecture/MA-PROFILE.md)
+
 `V-ucie-3366.3` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

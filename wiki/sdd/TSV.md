@@ -10,6 +10,8 @@ The first path belongs to Knowledge Space. Concept to GDS allocations follow whe
 
 [ARD-05](../trace/ARD-05.md) → [SOC-05](../trace/SOC-05.md) → [SS-TSV](../trace/SS-TSV.md) → [IP-tsv-T01](../trace/IP-tsv-T01.md) → [V-tsv-T01](../trace/V-tsv-T01.md)
 
+**Micro Architecture Planning** · [MA-TSV-DATA](../microarchitecture/MA-TSV-DATA.md#ip-tsv-t01) (primary) · [MA-CORE](../microarchitecture/MA-CORE.md#ip-tsv-t01) (shared) · [MA-READ-SENSE](../microarchitecture/MA-READ-SENSE.md#ip-tsv-t01) (shared) · [MA-WR-PROG](../microarchitecture/MA-WR-PROG.md#ip-tsv-t01) (shared)
+
 **요구사항** 4단 디지털 체인에서 두 코어 경로의 송수신 1,152비트와 플레인·beat 태그가 정확한 방향과 순서로 전달된다.
 
 **Concept to GDS · primary** `ARD-STACK` 적층·전력·온도 → `SOC-TSV` 베이스·코어 수직 연결 → `SS-TSV-DATA` 수직 신호 전달 → `tsv/T01`
@@ -50,6 +52,8 @@ The first path belongs to Knowledge Space. Concept to GDS allocations follow whe
 
 [ARD-05](../trace/ARD-05.md) → [SOC-05](../trace/SOC-05.md) → [SS-TSV](../trace/SS-TSV.md) → [IP-tsv-T02](../trace/IP-tsv-T02.md) → [V-tsv-T02](../trace/V-tsv-T02.md)
 
+**Micro Architecture Planning** · [MA-TSV-DATA](../microarchitecture/MA-TSV-DATA.md#ip-tsv-t02) (primary) · [MA-COMMAND](../microarchitecture/MA-COMMAND.md#ip-tsv-t02) (shared)
+
 **요구사항** 각 코어 경로의 ready가 따로 정지해도 수락된 명령의 값·순서가 유지되며 해제 후 누락·중복이 없어야 한다.
 
 **Concept to GDS · primary** `ARD-STACK` 적층·전력·온도 → `SOC-TSV` 베이스·코어 수직 연결 → `SS-TSV-DATA` 수직 신호 전달 → `tsv/T02`
@@ -80,6 +84,8 @@ The first path belongs to Knowledge Space. Concept to GDS allocations follow whe
 
 [ARD-05](../trace/ARD-05.md) → [SOC-05](../trace/SOC-05.md) → [SS-TSV](../trace/SS-TSV.md) → [IP-tsv-T03](../trace/IP-tsv-T03.md) → [V-tsv-T03](../trace/V-tsv-T03.md)
 
+**Micro Architecture Planning** · [MA-TSV-DATA](../microarchitecture/MA-TSV-DATA.md#ip-tsv-t03) (primary) · [MA-START](../microarchitecture/MA-START.md#ip-tsv-t03) (shared)
+
 **요구사항** 코어 경로 0 리셋 중 해당 valid와 idle은 비활성이고 경로 1의 명령·플레인 상태·데이터에 오류가 없어야 한다.
 
 **Concept to GDS · primary** `ARD-STACK` 적층·전력·온도 → `SOC-TSV` 베이스·코어 수직 연결 → `SS-TSV-DATA` 수직 신호 전달 → `tsv/T03`
@@ -109,6 +115,8 @@ The first path belongs to Knowledge Space. Concept to GDS allocations follow whe
 
 [ARD-05](../trace/ARD-05.md) → [SOC-05](../trace/SOC-05.md) → [SS-TSV](../trace/SS-TSV.md) → [IP-tsv-T04](../trace/IP-tsv-T04.md) → [V-tsv-T04](../trace/V-tsv-T04.md)
 
+**Micro Architecture Planning** · [MA-TSV-DIAG](../microarchitecture/MA-TSV-DIAG.md#ip-tsv-t04) (primary)
+
 **요구사항** 필수 신호선의 단일 불량을 검출하고 스택·채널·방향·그룹·선 번호로 위치를 특정할 수 있어야 한다.
 
 **Concept to GDS · primary** `ARD-STACK` 적층·전력·온도 → `SOC-TSV` 베이스·코어 수직 연결 → `SS-TSV-DIAG` 불량 진단 → `tsv/T04`
@@ -132,6 +140,8 @@ The first path belongs to Knowledge Space. Concept to GDS allocations follow whe
 
 [ARD-05](../trace/ARD-05.md) → [SOC-05](../trace/SOC-05.md) → [SS-TSV](../trace/SS-TSV.md) → [IP-tsv-T05](../trace/IP-tsv-T05.md) → [V-tsv-T05](../trace/V-tsv-T05.md)
 
+**Micro Architecture Planning** · [MA-TSV-DIAG](../microarchitecture/MA-TSV-DIAG.md#ip-tsv-t05) (primary)
+
 **요구사항** 명령·주소·데이터·상태 각 선의 open, stuck-at-0, stuck-at-1을 지정 패턴으로 검출한다.
 
 **Concept to GDS · primary** `ARD-STACK` 적층·전력·온도 → `SOC-TSV` 베이스·코어 수직 연결 → `SS-TSV-DIAG` 불량 진단 → `tsv/T05`
@@ -151,6 +161,8 @@ The first path belongs to Knowledge Space. Concept to GDS allocations follow whe
 **[tsv/T06](../../index.html#sdd/tsv/T06) · Detect shorts between neighboring wires**
 
 [ARD-05](../trace/ARD-05.md) → [SOC-05](../trace/SOC-05.md) → [SS-TSV](../trace/SS-TSV.md) → [IP-tsv-T06](../trace/IP-tsv-T06.md) → [V-tsv-T06](../trace/V-tsv-T06.md)
+
+**Micro Architecture Planning** · [MA-TSV-DIAG](../microarchitecture/MA-TSV-DIAG.md#ip-tsv-t06) (primary)
 
 **요구사항** 인접선 단락 시 영향을 받은 두 선을 기록하고 정상으로 판정하지 않는다.
 
@@ -172,6 +184,8 @@ The first path belongs to Knowledge Space. Concept to GDS allocations follow whe
 
 [ARD-05](../trace/ARD-05.md) → [SOC-05](../trace/SOC-05.md) → [SS-TSV](../trace/SS-TSV.md) → [IP-tsv-T07](../trace/IP-tsv-T07.md) → [V-tsv-T07](../trace/V-tsv-T07.md)
 
+**Micro Architecture Planning** · [MA-TSV-DIAG](../microarchitecture/MA-TSV-DIAG.md#ip-tsv-t07) (primary)
+
 **요구사항** 1,000비트당 1비트 오류를 넣는 약한 선을 승인된 관찰 길이와 통계적 검출 확률 내에서 판별한다.
 
 **Concept to GDS · primary** `ARD-STACK` 적층·전력·온도 → `SOC-TSV` 베이스·코어 수직 연결 → `SS-TSV-DIAG` 불량 진단 → `tsv/T07`
@@ -191,6 +205,8 @@ The first path belongs to Knowledge Space. Concept to GDS allocations follow whe
 **[tsv/T08](../../index.html#sdd/tsv/T08) · Keep diagnostics available after a control fault**
 
 [ARD-05](../trace/ARD-05.md) → [SOC-05](../trace/SOC-05.md) → [SS-TSV](../trace/SS-TSV.md) → [IP-tsv-T08](../trace/IP-tsv-T08.md) → [V-tsv-T08](../trace/V-tsv-T08.md)
+
+**Micro Architecture Planning** · [MA-TSV-DIAG](../microarchitecture/MA-TSV-DIAG.md#ip-tsv-t08) (primary)
 
 **요구사항** 복제한 테스트 모드 제어선 중 한 선이 고장 나도 진단을 시작하거나 안전하게 오류 종료해야 한다.
 
@@ -212,6 +228,8 @@ The first path belongs to Knowledge Space. Concept to GDS allocations follow whe
 
 [ARD-05](../trace/ARD-05.md) → [SOC-05](../trace/SOC-05.md) → [SS-TSV](../trace/SS-TSV.md) → [IP-tsv-T09](../trace/IP-tsv-T09.md) → [V-tsv-T09](../trace/V-tsv-T09.md)
 
+**Micro Architecture Planning** · [MA-TSV-DIAG](../microarchitecture/MA-TSV-DIAG.md#ip-tsv-t09) (primary)
+
 **요구사항** 진단 모드에서 코어가 받은 패턴을 올바른 경로로 반환하며 정상 매체 동작을 유발하지 않는다.
 
 **Concept to GDS · primary** `ARD-STACK` 적층·전력·온도 → `SOC-TSV` 베이스·코어 수직 연결 → `SS-TSV-DIAG` 불량 진단 → `tsv/T09`
@@ -231,6 +249,8 @@ The first path belongs to Knowledge Space. Concept to GDS allocations follow whe
 **[tsv/T10](../../index.html#sdd/tsv/T10) · Match each broken wire to a spare**
 
 [ARD-05](../trace/ARD-05.md) → [SOC-05](../trace/SOC-05.md) → [SS-REPAIR](../trace/SS-REPAIR.md) → [IP-tsv-T10](../trace/IP-tsv-T10.md) → [V-tsv-T10](../trace/V-tsv-T10.md)
+
+**Micro Architecture Planning** · [MA-TSV-REPAIR](../microarchitecture/MA-TSV-REPAIR.md#ip-tsv-t10) (primary)
 
 **요구사항** 수리 가능 불량은 정상 예비 경로로 우회하며 활성 신호 간 중복 매핑과 누락이 없어야 한다.
 
@@ -253,6 +273,8 @@ The first path belongs to Knowledge Space. Concept to GDS allocations follow whe
 **[tsv/T11](../../index.html#sdd/tsv/T11) · Evaluate one spare for every 32 signals**
 
 [ARD-05](../trace/ARD-05.md) → [SOC-05](../trace/SOC-05.md) → [SS-REPAIR](../trace/SS-REPAIR.md) → [IP-tsv-T11](../trace/IP-tsv-T11.md) → [V-tsv-T11](../trace/V-tsv-T11.md)
+
+**Micro Architecture Planning** · [MA-TSV-REPAIR](../microarchitecture/MA-TSV-REPAIR.md#ip-tsv-t11) (primary) · [MA-BOND](../microarchitecture/MA-BOND.md#ip-tsv-t11) (shared)
 
 **요구사항** 내부 32+1 안을 채택하면 방향·코어 채널별 그룹과 마지막 불완전 그룹에 예비선이 하나씩 있어야 한다.
 
@@ -281,6 +303,8 @@ The first path belongs to Knowledge Space. Concept to GDS allocations follow whe
 
 [ARD-05](../trace/ARD-05.md) → [SOC-05](../trace/SOC-05.md) → [SS-REPAIR](../trace/SS-REPAIR.md) → [IP-tsv-T12](../trace/IP-tsv-T12.md) → [V-tsv-T12](../trace/V-tsv-T12.md)
 
+**Micro Architecture Planning** · [MA-TSV-REPAIR](../microarchitecture/MA-TSV-REPAIR.md#ip-tsv-t12) (primary)
+
 **요구사항** 결함 전의 선은 제자리를 사용하고 이후부터 하나씩 이동한다. 양단 복원 결과가 모든 비트에서 같아야 한다.
 
 **Concept to GDS · primary** `ARD-STACK` 적층·전력·온도 → `SOC-TSV` 베이스·코어 수직 연결 → `SS-TSV-REPAIR` 예비선 복구 → `tsv/T12`
@@ -300,6 +324,8 @@ The first path belongs to Knowledge Space. Concept to GDS allocations follow whe
 **[tsv/T13](../../index.html#sdd/tsv/T13) · Stop safely when a group runs out of spares**
 
 [ARD-05](../trace/ARD-05.md) → [SOC-05](../trace/SOC-05.md) → [SS-REPAIR](../trace/SS-REPAIR.md) → [IP-tsv-T13](../trace/IP-tsv-T13.md) → [V-tsv-T13](../trace/V-tsv-T13.md)
+
+**Micro Architecture Planning** · [MA-TSV-REPAIR](../microarchitecture/MA-TSV-REPAIR.md#ip-tsv-t13) (primary)
 
 **요구사항** 한 그룹의 가용 예비 수를 넘기면 복구 불가를 명시하고 대상 채널을 fatal로 격리한다.
 
@@ -321,6 +347,8 @@ The first path belongs to Knowledge Space. Concept to GDS allocations follow whe
 
 [ARD-05](../trace/ARD-05.md) → [SOC-05](../trace/SOC-05.md) → [SS-REPAIR](../trace/SS-REPAIR.md) → [IP-tsv-T14](../trace/IP-tsv-T14.md) → [V-tsv-T14](../trace/V-tsv-T14.md)
 
+**Micro Architecture Planning** · [MA-TSV-REPAIR](../microarchitecture/MA-TSV-REPAIR.md#ip-tsv-t14) (primary)
+
 **요구사항** 모든 그룹에 각각 한 개의 고장이 있어도 동시에 복구할 수 있고 정상 그룹의 매핑은 바뀌지 않는다.
 
 **Concept to GDS · primary** `ARD-STACK` 적층·전력·온도 → `SOC-TSV` 베이스·코어 수직 연결 → `SS-TSV-REPAIR` 예비선 복구 → `tsv/T14`
@@ -340,6 +368,8 @@ The first path belongs to Knowledge Space. Concept to GDS allocations follow whe
 **[tsv/T15](../../index.html#sdd/tsv/T15) · Load the repair map before normal traffic**
 
 [ARD-05](../trace/ARD-05.md) → [SOC-05](../trace/SOC-05.md) → [SS-REPAIR](../trace/SS-REPAIR.md) → [IP-tsv-T15](../trace/IP-tsv-T15.md) → [V-tsv-T15](../trace/V-tsv-T15.md)
+
+**Micro Architecture Planning** · [MA-TSV-REPAIR](../microarchitecture/MA-TSV-REPAIR.md#ip-tsv-t15) (primary)
 
 **요구사항** 기동 때마다 TSV 검사 및 복구 표 적용이 완료된 후에만 첫 OP_RESET과 NAND 접근을 허용한다.
 
@@ -362,6 +392,8 @@ The first path belongs to Knowledge Space. Concept to GDS allocations follow whe
 **[tsv/T16](../../index.html#sdd/tsv/T16) · Read the repair map even when a path has failed**
 
 [ARD-05](../trace/ARD-05.md) → [SOC-05](../trace/SOC-05.md) → [SS-REPAIR](../trace/SS-REPAIR.md) → [IP-tsv-T16](../trace/IP-tsv-T16.md) → [V-tsv-T16](../trace/V-tsv-T16.md)
+
+**Micro Architecture Planning** · [MA-TSV-REPAIR](../microarchitecture/MA-TSV-REPAIR.md#ip-tsv-t16) (primary) · [MA-TABLE](../microarchitecture/MA-TABLE.md#ip-tsv-t16) (shared)
 
 **요구사항** TSV가 망가져 일반 NAND 표를 읽지 못해도 복구 표를 확보하거나 안전하게 기동을 중지한다.
 
@@ -389,6 +421,8 @@ The first path belongs to Knowledge Space. Concept to GDS allocations follow whe
 
 [ARD-05](../trace/ARD-05.md) → [SOC-05](../trace/SOC-05.md) → [SS-REPAIR](../trace/SS-REPAIR.md) → [IP-tsv-T17](../trace/IP-tsv-T17.md) → [V-tsv-T17](../trace/V-tsv-T17.md)
 
+**Micro Architecture Planning** · [MA-TSV-REPAIR](../microarchitecture/MA-TSV-REPAIR.md#ip-tsv-t17) (primary)
+
 **요구사항** 양단 갱신 도중 리셋·전원 상실이 일어나면 동일 세대로 복귀하거나 채널을 차단한다.
 
 **Concept to GDS · primary** `ARD-STACK` 적층·전력·온도 → `SOC-TSV` 베이스·코어 수직 연결 → `SS-TSV-REPAIR` 예비선 복구 → `tsv/T17`
@@ -408,6 +442,8 @@ The first path belongs to Knowledge Space. Concept to GDS allocations follow whe
 **[tsv/T18](../../index.html#sdd/tsv/T18) · Meet timing after rerouting a damaged wire**
 
 [ARD-05](../trace/ARD-05.md) → [SOC-05](../trace/SOC-05.md) → [SS-REPAIR](../trace/SS-REPAIR.md) → [IP-tsv-T18](../trace/IP-tsv-T18.md) → [V-tsv-T18](../trace/V-tsv-T18.md)
+
+**Micro Architecture Planning** · [MA-TSV-REPAIR](../microarchitecture/MA-TSV-REPAIR.md#ip-tsv-t18) (primary)
 
 **요구사항** 내부 목표인 1 GHz에서 예비선 경로까지 타이밍을 만족하고 모든 그룹 단일 불량 조건에서 채널당 192 GB/s를 유지한다.
 
@@ -431,6 +467,8 @@ The first path belongs to Knowledge Space. Concept to GDS allocations follow whe
 
 [ARD-05](../trace/ARD-05.md) → [SOC-05](../trace/SOC-05.md) → [SS-REPAIR](../trace/SS-REPAIR.md) → [IP-tsv-T19](../trace/IP-tsv-T19.md) → [V-tsv-T19](../trace/V-tsv-T19.md)
 
+**Micro Architecture Planning** · [MA-TSV-ADMIN](../microarchitecture/MA-TSV-ADMIN.md#ip-tsv-t19) (primary)
+
 **요구사항** IEEE 1500 명령 0x19로 코어 TSV의 수리 자원 유무를 정확히 조회한다.
 
 **Concept to GDS · primary** `ARD-STACK` 적층·전력·온도 → `SOC-TSV` 베이스·코어 수직 연결 → `SS-TSV-ADMIN` 복구 관리 → `tsv/T19`
@@ -450,6 +488,8 @@ The first path belongs to Knowledge Space. Concept to GDS allocations follow whe
 **[tsv/T20](../../index.html#sdd/tsv/T20) · Run a self-repair request**
 
 [ARD-05](../trace/ARD-05.md) → [SOC-05](../trace/SOC-05.md) → [SS-REPAIR](../trace/SS-REPAIR.md) → [IP-tsv-T20](../trace/IP-tsv-T20.md) → [V-tsv-T20](../trace/V-tsv-T20.md)
+
+**Micro Architecture Planning** · [MA-TSV-ADMIN](../microarchitecture/MA-TSV-ADMIN.md#ip-tsv-t20) (primary)
 
 **요구사항** 0x1A 명령이 선택한 채널에만 TSV 자가 수리를 수행하며 정상 트래픽과 충돌하지 않아야 한다.
 
@@ -471,6 +511,8 @@ The first path belongs to Knowledge Space. Concept to GDS allocations follow whe
 
 [ARD-05](../trace/ARD-05.md) → [SOC-05](../trace/SOC-05.md) → [SS-REPAIR](../trace/SS-REPAIR.md) → [IP-tsv-T21](../trace/IP-tsv-T21.md) → [V-tsv-T21](../trace/V-tsv-T21.md)
 
+**Micro Architecture Planning** · [MA-TSV-ADMIN](../microarchitecture/MA-TSV-ADMIN.md#ip-tsv-t21) (primary)
+
 **요구사항** 0x1B 명령으로 직전 수리의 결과를 조회하고 성공·부분 실패·자원 부족을 구별한다.
 
 **Concept to GDS · primary** `ARD-STACK` 적층·전력·온도 → `SOC-TSV` 베이스·코어 수직 연결 → `SS-TSV-ADMIN` 복구 관리 → `tsv/T21`
@@ -490,6 +532,8 @@ The first path belongs to Knowledge Space. Concept to GDS allocations follow whe
 **[tsv/T22](../../index.html#sdd/tsv/T22) · Keep diagnostic results consistent**
 
 [ARD-05](../trace/ARD-05.md) → [SOC-05](../trace/SOC-05.md) → [SS-REPAIR](../trace/SS-REPAIR.md) → [IP-tsv-T22](../trace/IP-tsv-T22.md) → [V-tsv-T22](../trace/V-tsv-T22.md)
+
+**Micro Architecture Planning** · [MA-TSV-ADMIN](../microarchitecture/MA-TSV-ADMIN.md#ip-tsv-t22) (primary) · [MA-BIST](../microarchitecture/MA-BIST.md#ip-tsv-t22) (shared) · [MA-TSV-DIAG](../microarchitecture/MA-TSV-DIAG.md#ip-tsv-t22) (shared)
 
 **요구사항** 기동, BIST type 1과 SELF_REP가 같은 결함표에 대해 모순 없는 결과를 내며 동시에 두 엔진이 구동되지 않는다.
 
@@ -519,6 +563,8 @@ The first path belongs to Knowledge Space. Concept to GDS allocations follow whe
 
 [ARD-05](../trace/ARD-05.md) → [SOC-05](../trace/SOC-05.md) → [SS-PKG](../trace/SS-PKG.md) → [IP-tsv-T23](../trace/IP-tsv-T23.md) → [V-tsv-T23](../trace/V-tsv-T23.md)
 
+**Micro Architecture Planning** · [MA-BOND](../microarchitecture/MA-BOND.md#ip-tsv-t23) (primary) · [MA-QUAL](../microarchitecture/MA-QUAL.md#ip-tsv-t23) (shared)
+
 **요구사항** 모든 적층 경계의 좌표 변환 후 신호·전원·접지 연결이 양단 넷리스트와 일치하고 단락·단선이 없어야 한다.
 
 **Concept to GDS · primary** `ARD-RELEASE` 물리 구현과 출하 검사 → `SOC-PACKAGE` 조립과 신뢰성 → `SS-BOND` 적층 조립 → `tsv/T23`
@@ -545,6 +591,8 @@ The first path belongs to Knowledge Space. Concept to GDS allocations follow whe
 
 [ARD-05](../trace/ARD-05.md) → [SOC-05](../trace/SOC-05.md) → [SS-PKG](../trace/SS-PKG.md) → [IP-tsv-T24](../trace/IP-tsv-T24.md) → [V-tsv-T24](../trace/V-tsv-T24.md)
 
+**Micro Architecture Planning** · [MA-BOND](../microarchitecture/MA-BOND.md#ip-tsv-t24) (primary)
+
 **요구사항** 최악 적층 RC 및 동시 전환 조건에서 설정·유지 시간과 잡음 여유가 승인 한계를 만족해야 한다.
 
 **Concept to GDS · primary** `ARD-RELEASE` 물리 구현과 출하 검사 → `SOC-PACKAGE` 조립과 신뢰성 → `SS-BOND` 적층 조립 → `tsv/T24`
@@ -567,6 +615,8 @@ The first path belongs to Knowledge Space. Concept to GDS allocations follow whe
 
 [ARD-05](../trace/ARD-05.md) → [SOC-05](../trace/SOC-05.md) → [SS-PKG](../trace/SS-PKG.md) → [IP-tsv-T25](../trace/IP-tsv-T25.md) → [V-tsv-T25](../trace/V-tsv-T25.md)
 
+**Micro Architecture Planning** · [MA-BOND](../microarchitecture/MA-BOND.md#ip-tsv-t25) (primary)
+
 **요구사항** 최악 부하와 허용 결함에서 전원 강하, 귀환 전류, 각 접속부의 전류 밀도가 실제 공정 한계를 넘지 않는다.
 
 **Concept to GDS · primary** `ARD-RELEASE` 물리 구현과 출하 검사 → `SOC-PACKAGE` 조립과 신뢰성 → `SS-BOND` 적층 조립 → `tsv/T25`
@@ -586,6 +636,8 @@ The first path belongs to Knowledge Space. Concept to GDS allocations follow whe
 **[tsv/T26](../../index.html#sdd/tsv/T26) · Protect sensitive structures near the bonds**
 
 [ARD-05](../trace/ARD-05.md) → [SOC-05](../trace/SOC-05.md) → [SS-PKG](../trace/SS-PKG.md) → [IP-tsv-T26](../trace/IP-tsv-T26.md) → [V-tsv-T26](../trace/V-tsv-T26.md)
+
+**Micro Architecture Planning** · [MA-BOND](../microarchitecture/MA-BOND.md#ip-tsv-t26) (primary)
 
 **요구사항** 공정 지정 금지영역과 본딩 오차를 적용해도 모든 활성·예비 위치에서 이격·겹침 규칙을 만족한다.
 
@@ -607,6 +659,8 @@ The first path belongs to Knowledge Space. Concept to GDS allocations follow whe
 
 [ARD-05](../trace/ARD-05.md) → [SOC-05](../trace/SOC-05.md) → [SS-PKG](../trace/SS-PKG.md) → [IP-tsv-T27](../trace/IP-tsv-T27.md) → [V-tsv-T27](../trace/V-tsv-T27.md)
 
+**Micro Architecture Planning** · [MA-BOND](../microarchitecture/MA-BOND.md#ip-tsv-t27) (primary)
+
 **요구사항** 승인된 열·습도·수명 스트레스 후 층별 저항 변화와 신규 결함 수가 승인 한계 안이어야 한다.
 
 **Concept to GDS · primary** `ARD-RELEASE` 물리 구현과 출하 검사 → `SOC-PACKAGE` 조립과 신뢰성 → `SS-BOND` 적층 조립 → `tsv/T27`
@@ -626,6 +680,8 @@ The first path belongs to Knowledge Space. Concept to GDS allocations follow whe
 **[tsv/T28](../../index.html#sdd/tsv/T28) · Estimate how spare wires affect stack yield**
 
 [ARD-05](../trace/ARD-05.md) → [SOC-05](../trace/SOC-05.md) → [SS-PKG](../trace/SS-PKG.md) → [IP-tsv-T28](../trace/IP-tsv-T28.md) → [V-tsv-T28](../trace/V-tsv-T28.md)
+
+**Micro Architecture Planning** · [MA-BOND](../microarchitecture/MA-BOND.md#ip-tsv-t28) (primary)
 
 **요구사항** 측정된 군집 결함 분포를 반영한 적층 후 수리 가능 수율의 하한이 제품 목표를 충족한다.
 

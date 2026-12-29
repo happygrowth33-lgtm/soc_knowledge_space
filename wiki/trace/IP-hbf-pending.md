@@ -1,5 +1,7 @@
 # Limit the number of unfinished writes
 
+**Micro Architecture Planning** · [MA-WR-COLLECT · Write fragment collection](../microarchitecture/MA-WR-COLLECT.md)
+
 `IP-hbf-pending` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Fill the available slots, reject the next page with 0x4 and check that a completed page releases one slot.

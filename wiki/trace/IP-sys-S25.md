@@ -1,5 +1,7 @@
 # Use the correct ESD limits for each connection
 
+**Micro Architecture Planning** · [MA-QUAL · Production qualification](../microarchitecture/MA-QUAL.md)
+
 `IP-sys-S25` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Check external pins and connections between dies against the limits for their own package interfaces.

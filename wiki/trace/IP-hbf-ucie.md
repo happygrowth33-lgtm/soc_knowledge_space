@@ -1,5 +1,7 @@
 # Keep AXI traffic intact across UCIe
 
+**Micro Architecture Planning** · [MA-CHANNEL · Channel partitioning](../microarchitecture/MA-CHANNEL.md) · [MA-LINK-DATA · UCIe flit data path](../microarchitecture/MA-LINK-DATA.md)
+
 `IP-hbf-ucie` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Both ends must agree on the HBF profile, handle backpressure and recover from link errors without losing, duplicating or misrouting data.

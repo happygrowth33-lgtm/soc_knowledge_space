@@ -1,5 +1,7 @@
 # Distinguish throttling from emergency shutdown
 
+**Micro Architecture Planning** · [MA-PROPOSED-LINKFW · Link discovery and management](../microarchitecture/MA-PROPOSED-LINKFW.md)
+
 `V-UCIE-POWER` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

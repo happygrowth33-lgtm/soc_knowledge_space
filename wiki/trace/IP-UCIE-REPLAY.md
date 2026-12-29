@@ -1,5 +1,7 @@
 # Replay each flit once, even at rollover
 
+**Micro Architecture Planning** · [MA-PROPOSED-REPLAY · Flit replay design review](../microarchitecture/MA-PROPOSED-REPLAY.md)
+
 `IP-UCIE-REPLAY` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Exercise 254 → 255 → 1, late acknowledgements and a full retry buffer. The sender must keep every unacknowledged flit until it is safe to reuse its slot.

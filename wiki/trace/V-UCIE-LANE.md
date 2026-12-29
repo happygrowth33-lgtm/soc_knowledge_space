@@ -1,5 +1,7 @@
 # Put every byte back on the right lane
 
+**Micro Architecture Planning** · [MA-PROPOSED-TRAIN · Lane training and repair](../microarchitecture/MA-PROPOSED-TRAIN.md)
+
 `V-UCIE-LANE` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

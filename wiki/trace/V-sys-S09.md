@@ -1,5 +1,7 @@
 # Change the traffic rate at the right temperature
 
+**Micro Architecture Planning** · [MA-THERM · Thermal rate control](../microarchitecture/MA-THERM.md)
+
 `V-sys-S09` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

@@ -1,5 +1,7 @@
 # Isolate a failed stack
 
+**Micro Architecture Planning** · [MA-FAULT · Package fault containment](../microarchitecture/MA-FAULT.md)
+
 `V-sys-S34` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

@@ -1,5 +1,7 @@
 # Limit a write test to its selected range
 
+**Micro Architecture Planning** · [MA-BIST · Self-test sequencer](../microarchitecture/MA-BIST.md)
+
 `V-sys-S19` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

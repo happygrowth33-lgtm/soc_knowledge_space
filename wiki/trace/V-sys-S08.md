@@ -1,5 +1,7 @@
 # Measure junction temperature accurately
 
+**Micro Architecture Planning** · [MA-THERM · Thermal rate control](../microarchitecture/MA-THERM.md)
+
 `V-sys-S08` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

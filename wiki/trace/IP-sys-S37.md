@@ -1,5 +1,7 @@
 # Check every clock and reset crossing
 
+**Micro Architecture Planning** · [MA-STA · Clock and reset crossings](../microarchitecture/MA-STA.md)
+
 `IP-sys-S37` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Review each crossing and exercise reset release at different clock phases.

@@ -1,5 +1,7 @@
 # Recover from a self-test that stops responding
 
+**Micro Architecture Planning** · [MA-BIST · Self-test sequencer](../microarchitecture/MA-BIST.md)
+
 `IP-sys-S21` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Force a timeout, report the fault and verify that the channel can return to service safely.

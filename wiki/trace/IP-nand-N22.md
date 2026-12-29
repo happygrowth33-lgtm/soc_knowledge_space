@@ -1,5 +1,7 @@
 # Reject invalid page writes
 
+**Micro Architecture Planning** · [MA-ER-AUTO · Automatic erase scheduling](../microarchitecture/MA-ER-AUTO.md) · [MA-WR-PROG · Page program ordering](../microarchitecture/MA-WR-PROG.md)
+
 `IP-nand-N22` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Detect writes to an unerased page, an out-of-order page or an incomplete page.

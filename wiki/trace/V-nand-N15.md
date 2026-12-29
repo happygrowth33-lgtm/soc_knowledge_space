@@ -1,5 +1,7 @@
 # Ignore an incomplete shutdown record
 
+**Micro Architecture Planning** · [MA-TABLE · Persistent boot map](../microarchitecture/MA-TABLE.md)
+
 `V-nand-N15` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

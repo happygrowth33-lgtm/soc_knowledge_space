@@ -1,5 +1,7 @@
 # Give the control CPU enough time to issue work
 
+**Micro Architecture Planning** · [MA-ISSUE · Tile issue schedule](../microarchitecture/MA-ISSUE.md)
+
 `V-npu-R16` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

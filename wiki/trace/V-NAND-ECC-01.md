@@ -1,5 +1,7 @@
 # Make room for error correction
 
+**Micro Architecture Planning** · [MA-PROPOSED-MARGIN · NAND correction margin](../microarchitecture/MA-PROPOSED-MARGIN.md)
+
 `V-NAND-ECC-01` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

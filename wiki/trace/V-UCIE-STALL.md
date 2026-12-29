@@ -1,5 +1,7 @@
 # Pause transfers at a clean boundary
 
+**Micro Architecture Planning** · [MA-PROPOSED-IFACE · UCIe boundary handshakes](../microarchitecture/MA-PROPOSED-IFACE.md)
+
 `V-UCIE-STALL` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

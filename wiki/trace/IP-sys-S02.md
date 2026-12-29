@@ -1,5 +1,7 @@
 # Control how quickly voltage changes
 
+**Micro Architecture Planning** · [MA-RAILS · Power sequencing](../microarchitecture/MA-RAILS.md)
+
 `IP-sys-S02` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Measure the slope of each rail during startup and shutdown at the allowed load extremes.

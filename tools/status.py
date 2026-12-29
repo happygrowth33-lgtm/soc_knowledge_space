@@ -18,6 +18,7 @@ import retest
 import revalidation
 import sync_view
 import sdd
+import microarchitecture
 
 DB = ROOT / "db/soc.sqlite"
 SCHEMA = DB.with_name("schema.sql")
@@ -26,7 +27,7 @@ HEADER = ROOT / "include/hbf_regs.h"
 
 
 def digest():
-    files = [*sorted(DATA.iterdir()), SCHEMA, Path(__file__), ROOT / "tools/wiki.py", ROOT/"tools/requirements.py",
+    files = [*microarchitecture.INPUTS, ROOT / "tools/microarchitecture.py", *sorted(DATA.iterdir()), SCHEMA, Path(__file__), ROOT / "tools/wiki.py", ROOT/"tools/requirements.py",
              ROOT / "tools/hbf.py", ROOT / "tools/architecture.py", ROOT / "tools/retest.py", ROOT / "tools/sdd.py", ROOT / "tools/revalidation.py"]
     return hashlib.sha256(b"".join(p.read_bytes() for p in files if p.is_file() and not p.name.startswith("."))).hexdigest()
 
@@ -221,6 +222,7 @@ def prepare(db):
         insert(name,*row)
     for name,row in sync_view.tables():
         insert(name,*row)
+    microarchitecture.populate(db)
     db.commit()
 
 
@@ -274,11 +276,12 @@ def outputs(db):
              "근거 · " + " · ".join(f"[{path.split('/')[-1]}]({source}/{path}#L{ln})" for path,ln in
                     (("rtl/hbf/hbf_pkg.sv",14),("rtl/hbf/hbf_wr_pkg.sv",9),("rtl/hbf/hbf_sbreg_pkg.sv",29),
                      ("rtl/hbf/hbf_log.sv",102),("sw/ctl/flash.c",21)))]
-    return {**revalidation.outputs(db),**retest.outputs(ROOT,db,table),**sdd.outputs(db),**architecture.outputs(ROOT,db,table),**hbf.outputs(ROOT,db,table),FW/"registers.md": "\n\n".join(regs+sections)+"\n", FW/"hal.md": "\n\n".join(hal)+"\n",
+    return {**microarchitecture.outputs(db),**revalidation.outputs(db),**retest.outputs(ROOT,db,table),**sdd.outputs(db),**architecture.outputs(ROOT,db,table),**hbf.outputs(ROOT,db,table),FW/"registers.md": "\n\n".join(regs+sections)+"\n", FW/"hal.md": "\n\n".join(hal)+"\n",
             FW/"faults.md": "\n\n".join(codes)+"\n", HEADER:"\n".join(header)+"\n"}
 
 
 def check(db):
+    microarchitecture.check(db)
     sdd.check(db)
     revalidation.check(db)
     sync_view.check(db)
@@ -319,8 +322,11 @@ def main():
     with closing(sqlite3.connect(DB.as_uri() + "?mode=ro", uri=True)) as db:
         if args.action in ("check", "build"):
             check(db)
-            for f, text in outputs(db).items():
+            published = outputs(db)
+            for f, text in published.items():
                 require(f.read_text(encoding="utf8") == text, "stale output: "+str(f))
+            stale = set(microarchitecture.WIKI.glob("MA-*.md")) - set(published)
+            require(not stale, "retired plan pages still present: "+str(stale))
             print("SoC database, register map and C header verified")
             return
         if args.action not in ("status","hbf") and not args.key:
@@ -373,6 +379,12 @@ def main():
             show("""select r.id,e.title,r.verification_status,e.expectation from requirement r
                     join requirement_en e using(id) join profile_link l on l.requirement=r.id
                     where l.profile=? order by r.id""",(args.key,))
+        if args.action == "trace" and args.key.startswith("MA-"):
+            show("""select m.ip,m.plan,m.role,m.implementation,m.rtl_anchors,m.verification,
+                           m.verification_status,m.revalidation,p.physical_id,p.stage
+                    from ma_trace m join ma_physical p using(plan,requirement)
+                    where m.plan=? order by m.ip,p.physical_id""",(args.key,))
+            return
         if args.action == "trace":
             show("""select ard,soc,subsystem,ip,e.title,scope,verification_status,hbf_review,verification,
                     block,stage,historical_stage,l.note from trace t join layout_en l using(block)

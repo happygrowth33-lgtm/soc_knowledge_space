@@ -1,5 +1,7 @@
 # Report erase counts and lifetime limits
 
+**Micro Architecture Planning** · [MA-WEAR · Wear and refresh policy](../microarchitecture/MA-WEAR.md)
+
 `IP-nand-N38` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Compare the current, average and maximum program/erase counts against the reference counters.

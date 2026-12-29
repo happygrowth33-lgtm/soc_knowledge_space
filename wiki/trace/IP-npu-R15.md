@@ -1,5 +1,7 @@
 # Keep attention tiles busy between jobs
 
+**Micro Architecture Planning** · [MA-ISSUE · Tile issue schedule](../microarchitecture/MA-ISSUE.md)
+
 `IP-npu-R15` · [Guide](../guide.md) · [Design status](../../index.html)
 
 A record arriving 600 cycles early must allow a seamless handoff. Delays must never cause skipped or repeated jobs.

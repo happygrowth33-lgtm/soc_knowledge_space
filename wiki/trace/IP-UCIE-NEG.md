@@ -1,5 +1,7 @@
 # Agree on Streaming Format 6
 
+**Micro Architecture Planning** · [MA-PROPOSED-STREAM · HBF stream startup](../microarchitecture/MA-PROPOSED-STREAM.md)
+
 `IP-UCIE-NEG` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Both partners must select the same 256-byte format with optional bytes. Do not start traffic when the partners cannot agree.

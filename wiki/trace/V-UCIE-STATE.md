@@ -1,5 +1,7 @@
 # Keep outstanding requests safe during retraining
 
+**Micro Architecture Planning** · [MA-PROPOSED-REPLAY · Flit replay design review](../microarchitecture/MA-PROPOSED-REPLAY.md)
+
 `V-UCIE-STATE` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

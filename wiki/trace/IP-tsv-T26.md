@@ -1,5 +1,7 @@
 # Protect sensitive structures near the bonds
 
+**Micro Architecture Planning** · [MA-BOND · Stack connectivity](../microarchitecture/MA-BOND.md)
+
 `IP-tsv-T26` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Check stress keep-out areas and bond alignment against the assembly limits.

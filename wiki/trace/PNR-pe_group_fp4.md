@@ -1,5 +1,7 @@
 # FP4 row group
 
+**Micro Architecture Planning** · [MA-EXPERT · Expert compute tile](../microarchitecture/MA-EXPERT.md) · [MA-WEIGHT · Expert weight delivery](../microarchitecture/MA-WEIGHT.md)
+
 `PNR-pe_group_fp4` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Connect 32 compute rows.

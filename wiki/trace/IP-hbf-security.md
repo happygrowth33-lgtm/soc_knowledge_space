@@ -1,5 +1,7 @@
 # Apply the selected data protection features
 
+**Micro Architecture Planning** · [MA-UPDATE · Firmware and data protection](../microarchitecture/MA-UPDATE.md)
+
 `IP-hbf-security` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Check access to keys, startup erase and completion reporting for the features selected for this product.

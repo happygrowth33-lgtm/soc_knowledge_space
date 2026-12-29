@@ -1,5 +1,7 @@
 # Retry a failed read of the boot table
 
+**Micro Architecture Planning** · [MA-TABLE · Persistent boot map](../microarchitecture/MA-TABLE.md)
+
 `IP-nand-N17` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Try the allowed read levels in sequence and report failure when no valid copy can be recovered.

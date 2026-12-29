@@ -1,5 +1,7 @@
 # Identify incompatible hardware revisions
 
+**Micro Architecture Planning** · [MA-QUAL · Production qualification](../microarchitecture/MA-QUAL.md)
+
 `IP-sys-S38` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Mix supported and unsupported revisions. Confirm that firmware detects the interface version before enabling traffic.

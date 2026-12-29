@@ -1,5 +1,7 @@
 # Exchange the first HBF Sync message
 
+**Micro Architecture Planning** · [MA-PROFILE · HBF streaming profile](../microarchitecture/MA-PROFILE.md)
+
 `V-ucie-3366.1` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

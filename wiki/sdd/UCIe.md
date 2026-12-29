@@ -10,6 +10,8 @@ The first path belongs to Knowledge Space. Concept to GDS allocations follow whe
 
 [ARD-09](../trace/ARD-09.md) → [SOC-09](../trace/SOC-09.md) → [SS-STREAM](../trace/SS-STREAM.md) → [IP-UCIE-AOU](../trace/IP-UCIE-AOU.md) → [V-UCIE-AOU](../trace/V-UCIE-AOU.md)
 
+**Micro Architecture Planning** · [MA-PROPOSED-STREAM](../microarchitecture/MA-PROPOSED-STREAM.md#ip-ucie-aou) (proposed)
+
 **요구사항** ProfileID 1, Rev 0, Opt 0의 합의와 초기 Sync를 확인한다. Basic Profile 0을 HBF로 보고하지 않는다.
 
 **Knowledge Space 제안** blocked · 설계 기준선 미배정. 대상 `rtl/link/hbf_link_cfg.sv`. ID·Rev·Opt를 각각 불일치시키고 초기 Sync를 누락·중복·지연한다. 정상 합의 뒤에만 AXI를 통과시킨다.
@@ -19,6 +21,8 @@ The first path belongs to Knowledge Space. Concept to GDS allocations follow whe
 **[UCIE-AOUERR](../../index.html#sdd/UCIE-AOUERR) · Agree on the HBF error message**
 
 [ARD-09](../trace/ARD-09.md) → [SOC-09](../trace/SOC-09.md) → [SS-STREAM](../trace/SS-STREAM.md) → [IP-UCIE-AOUERR](../trace/IP-UCIE-AOUERR.md) → [V-UCIE-AOUERR](../trace/V-UCIE-AOUERR.md)
+
+**Micro Architecture Planning** · [MA-PROPOSED-STREAM](../microarchitecture/MA-PROPOSED-STREAM.md#ip-ucie-aouerr) (proposed)
 
 **요구사항** HBF가 요구하는 Error 메시지의 인코딩과 전달·로그·거래 종료 조건을 확정한다. 미정 예약 코드를 임의 할당하지 않는다.
 
@@ -30,6 +34,8 @@ The first path belongs to Knowledge Space. Concept to GDS allocations follow whe
 
 [ARD-09](../trace/ARD-09.md) → [SOC-09](../trace/SOC-09.md) → [SS-STREAM](../trace/SS-STREAM.md) → [IP-UCIE-AXI](../trace/IP-UCIE-AXI.md) → [V-UCIE-AXI](../trace/V-UCIE-AXI.md)
 
+**Micro Architecture Planning** · [MA-PROPOSED-STREAM](../microarchitecture/MA-PROPOSED-STREAM.md#ip-ucie-axi) (proposed)
+
 **요구사항** AoU HBF 표의 해당 메시지마다 SYNC 8비트, USER 9비트, ID 14비트와 응답 포트를 보존하고 크레딧을 초과하지 않는다.
 
 **Knowledge Space 제안** blocked · 설계 기준선 미배정. 대상 `rtl/link/hbf_link_rx.sv`. 각 비트 단독 전환, 같은 ID의 다른 포트, 폭 변환, 읽기·쓰기 동시 역압과 크레딧 0을 섞어 손실·중복·음수 크레딧 0건을 확인한다.
@@ -39,6 +45,8 @@ The first path belongs to Knowledge Space. Concept to GDS allocations follow whe
 **[UCIE-BER](../../index.html#sdd/UCIE-BER) · Measure the raw link error rate**
 
 [ARD-10](../trace/ARD-10.md) → [SOC-10](../trace/SOC-10.md) → [SS-SI](../trace/SS-SI.md) → [IP-UCIE-BER](../trace/IP-UCIE-BER.md) → [V-UCIE-BER](../trace/V-UCIE-BER.md)
+
+**Micro Architecture Planning** · [MA-PROPOSED-SI](../microarchitecture/MA-PROPOSED-SI.md#ip-ucie-ber) (proposed)
 
 **요구사항** UCIe-A 32 GT/s에서 표 5-32 원시 BER 한계 10⁻¹⁵를 적용한다. Format 6에서 Retry를 지원하고 합의 후 다음 링크 초기화 전까지 유지한다. 보호 능력이 없는 속도를 광고하지 않는다.
 
@@ -50,6 +58,8 @@ The first path belongs to Knowledge Space. Concept to GDS allocations follow whe
 
 [ARD-10](../trace/ARD-10.md) → [SOC-10](../trace/SOC-10.md) → [SS-SI](../trace/SS-SI.md) → [IP-UCIE-BUMP](../trace/IP-UCIE-BUMP.md) → [V-UCIE-BUMP](../trace/V-UCIE-BUMP.md)
 
+**Micro Architecture Planning** · [MA-PROPOSED-SI](../microarchitecture/MA-PROPOSED-SI.md#ip-ucie-bump) (proposed)
+
 **요구사항** 32 GT/s x64 모듈의 방향별 데이터·Valid·Clock·예비·측대역 범프와 전원 기준을 패키지 넷리스트에 대응시킨다.
 
 **Knowledge Space 제안** blocked · 설계 기준선 미배정. 대상 `rtl/ucie/ucie_logphy.sv`. 양단 net-to-bump 대조와 배선 추출로 미접속·쇼트·오정렬 0건과 표 5-17을 확인한다. 32 GT/s에서 L(fN) > −5 dB, XT(fN) < min(1.5 L(fN) − 19, −24) dB를 모두 만족한다.
@@ -59,6 +69,8 @@ The first path belongs to Knowledge Space. Concept to GDS allocations follow whe
 **[UCIE-CANCEL](../../index.html#sdd/UCIE-CANCEL) · Cancel a damaged flit before AXI sees it**
 
 [ARD-09](../trace/ARD-09.md) → [SOC-09](../trace/SOC-09.md) → [SS-IFACE](../trace/SS-IFACE.md) → [IP-UCIE-CANCEL](../trace/IP-UCIE-CANCEL.md) → [V-UCIE-CANCEL](../trace/V-UCIE-CANCEL.md)
+
+**Micro Architecture Planning** · [MA-PROPOSED-IFACE](../microarchitecture/MA-PROPOSED-IFACE.md#ip-ucie-cancel) (proposed)
 
 **요구사항** 첫 구간 또는 둘째 구간이 손상되면 취소된 데이터가 AXI에 정상 반영되지 않도록 한다.
 
@@ -70,6 +82,8 @@ The first path belongs to Knowledge Space. Concept to GDS allocations follow whe
 
 [ARD-10](../trace/ARD-10.md) → [SOC-10](../trace/SOC-10.md) → [SS-SI](../trace/SS-SI.md) → [IP-UCIE-CLOCK](../trace/IP-UCIE-CLOCK.md) → [V-UCIE-CLOCK](../trace/V-UCIE-CLOCK.md)
 
+**Micro Architecture Planning** · [MA-PROPOSED-SI](../microarchitecture/MA-PROPOSED-SI.md#ip-ucie-clock) (proposed)
+
 **요구사항** 허용 클록 모드별 게이팅과 재가동, 스큐·전원 잡음·Electrical Idle 전이를 점검한다.
 
 **Knowledge Space 제안** blocked · 설계 기준선 미배정. 대상 `rtl/ucie/ucie_logphy.sv`. 최악 전원·클록 조건에서 유휴 전후 첫/마지막 데이터와 Valid를 대조하고 선택한 표의 한계 위반을 기록한다.
@@ -79,6 +93,8 @@ The first path belongs to Knowledge Space. Concept to GDS allocations follow whe
 **[UCIE-CRC](../../index.html#sdd/UCIE-CRC) · Check both halves of each flit**
 
 [ARD-09](../trace/ARD-09.md) → [SOC-09](../trace/SOC-09.md) → [SS-REPLAY](../trace/SS-REPLAY.md) → [IP-UCIE-CRC](../trace/IP-UCIE-CRC.md) → [V-UCIE-CRC](../trace/V-UCIE-CRC.md)
+
+**Micro Architecture Planning** · [MA-PROPOSED-REPLAY](../microarchitecture/MA-PROPOSED-REPLAY.md#ip-ucie-crc) (proposed)
 
 **요구사항** 표준 경로는 각 구간의 126 B와 규격 패딩을 독립 계산한다. 프로젝트 전용 순번 패딩을 기본 경로에 사용하지 않는다.
 
@@ -90,6 +106,8 @@ The first path belongs to Knowledge Space. Concept to GDS allocations follow whe
 
 [ARD-10](../trace/ARD-10.md) → [SOC-10](../trace/SOC-10.md) → [SS-LINKFW](../trace/SS-LINKFW.md) → [IP-UCIE-CSR](../trace/IP-UCIE-CSR.md) → [V-UCIE-CSR](../trace/V-UCIE-CSR.md)
 
+**Micro Architecture Planning** · [MA-PROPOSED-LINKFW](../microarchitecture/MA-PROPOSED-LINKFW.md#ip-ucie-csr) (proposed)
+
 **요구사항** FW는 채널 기준 0x8000의 연결 상태와 0x8004의 Ready·Down·Error, 전용 모드, busy, 응답을 분리해서 해석한다.
 
 **Knowledge Space 제안** planned · 설계 기준선 미배정. 대상 `rtl/link/npu_link_csr.sv`. 기동 직후, reset, retrain, 장애 시 스냅샷을 RTL과 비교한다. 연결 이전의 미유효 읽기나 이미 진행 중인 명령을 새 성공으로 판단하면 실패다.
@@ -99,6 +117,8 @@ The first path belongs to Knowledge Space. Concept to GDS allocations follow whe
 **[UCIE-DISC](../../index.html#sdd/UCIE-DISC) · Find out what the link actually supports**
 
 [ARD-10](../trace/ARD-10.md) → [SOC-10](../trace/SOC-10.md) → [SS-LINKFW](../trace/SS-LINKFW.md) → [IP-UCIE-DISC](../trace/IP-UCIE-DISC.md) → [V-UCIE-DISC](../trace/V-UCIE-DISC.md)
+
+**Micro Architecture Planning** · [MA-PROPOSED-LINKFW](../microarchitecture/MA-PROPOSED-LINKFW.md#ip-ucie-disc) (proposed)
 
 **요구사항** FW는 Streaming 전용 주소 공간과 PCIe 열거를 구분한다. Link Capability의 지원 형식, 활성 형식과 양단 결과를 확인한다.
 
@@ -110,6 +130,8 @@ The first path belongs to Knowledge Space. Concept to GDS allocations follow whe
 
 [ARD-10](../trace/ARD-10.md) → [SOC-10](../trace/SOC-10.md) → [SS-LINKFW](../trace/SS-LINKFW.md) → [IP-UCIE-ENUM](../trace/IP-UCIE-ENUM.md) → [V-UCIE-ENUM](../trace/V-UCIE-ENUM.md)
 
+**Micro Architecture Planning** · [MA-PROPOSED-LINKFW](../microarchitecture/MA-PROPOSED-LINKFW.md#ip-ucie-enum) (proposed)
+
 **요구사항** PCIe 트리나 UEDT를 선택하면 해당 발견 정보, DVSEC 로케이터와 MSI 계열 인터럽트를 적용한 구성에서 검증한다.
 
 **Knowledge Space 제안** conditional · 설계 기준선 미배정. 대상 `rtl/link/npu_link_csr.sv`. 발견된 베이스와 길이가 실제 블록에 대응하는지 확인한다. 미채택 경로에서 FW가 가상 주소에 쓰는 경우 실패다.
@@ -119,6 +141,8 @@ The first path belongs to Knowledge Space. Concept to GDS allocations follow whe
 **[UCIE-FDI](../../index.html#sdd/UCIE-FDI) · Wait for the protocol receiver to be ready**
 
 [ARD-09](../trace/ARD-09.md) → [SOC-09](../trace/SOC-09.md) → [SS-IFACE](../trace/SS-IFACE.md) → [IP-UCIE-FDI](../trace/IP-UCIE-FDI.md) → [V-UCIE-FDI](../trace/V-UCIE-FDI.md)
+
+**Micro Architecture Planning** · [MA-PROPOSED-IFACE](../microarchitecture/MA-PROPOSED-IFACE.md#ip-ucie-fdi) (proposed)
 
 **요구사항** FDI 준비와 Rx_active 요청·상태가 성립하기 전에 프로토콜 데이터가 수신 완료되지 않게 한다.
 
@@ -130,6 +154,8 @@ The first path belongs to Knowledge Space. Concept to GDS allocations follow whe
 
 [ARD-09](../trace/ARD-09.md) → [SOC-09](../trace/SOC-09.md) → [SS-STREAM](../trace/SS-STREAM.md) → [IP-UCIE-FORMAT](../trace/IP-UCIE-FORMAT.md) → [V-UCIE-FORMAT](../trace/V-UCIE-FORMAT.md)
 
+**Micro Architecture Planning** · [MA-PROPOSED-STREAM](../microarchitecture/MA-PROPOSED-STREAM.md#ip-ucie-format) (proposed)
+
 **요구사항** FDI 256 B를 두 128 B 구간으로 대조한다. 어댑터 헤더 2 B와 구간별 CRC 2 B씩을 제외한 250 B의 프로토콜 영역을 보존한다.
 
 **Knowledge Space 제안** planned · 설계 기준선 미배정. 대상 `rtl/link/hbf_link_tx.sv`. 0~255 위치를 하나씩 바꾸고 양방향 바이트 지도를 대조한다. 예약 비트·선택 바이트와 실제 AXI 유효량을 따로 센다.
@@ -139,6 +165,8 @@ The first path belongs to Knowledge Space. Concept to GDS allocations follow whe
 **[UCIE-GATE](../../index.html#sdd/UCIE-GATE) · Hold the first request until the link is ready**
 
 [ARD-09](../trace/ARD-09.md) → [SOC-09](../trace/SOC-09.md) → [SS-STREAM](../trace/SS-STREAM.md) → [IP-UCIE-GATE](../trace/IP-UCIE-GATE.md) → [V-UCIE-GATE](../trace/V-UCIE-GATE.md)
+
+**Micro Architecture Planning** · [MA-PROPOSED-STREAM](../microarchitecture/MA-PROPOSED-STREAM.md#ip-ucie-gate) (proposed)
 
 **요구사항** 사이드밴드, PHY 훈련, 어댑터 교환과 프로토콜 준비의 선후관계를 지킨다. 양쪽 준비가 끝나기 전 첫 요청을 소비하지 않는다.
 
@@ -150,6 +178,8 @@ The first path belongs to Knowledge Space. Concept to GDS allocations follow whe
 
 [ARD-10](../trace/ARD-10.md) → [SOC-10](../trace/SOC-10.md) → [SS-COMPLY](../trace/SS-COMPLY.md) → [IP-UCIE-GOLD](../trace/IP-UCIE-GOLD.md) → [V-UCIE-GOLD](../trace/V-UCIE-GOLD.md)
 
+**Micro Architecture Planning** · [MA-PROPOSED-COMPLY](../microarchitecture/MA-PROPOSED-COMPLY.md#ip-ucie-gold) (proposed)
+
 **요구사항** DUT 설정과 독립 상대의 능력표를 고정하고 플릿·링크 상태·재전송 오류 주입 결과를 기록한다.
 
 **Knowledge Space 제안** blocked · 설계 기준선 미배정. 대상 `rtl/ucie/ucie_adapter_wrap.sv`. 지원 형식에서 양방향 정상·오류·복구를 대조한다. HBF 프로토콜 자체는 별도 AoU 시험으로 판정한다.
@@ -159,6 +189,8 @@ The first path belongs to Knowledge Space. Concept to GDS allocations follow whe
 **[UCIE-HDR](../../index.html#sdd/UCIE-HDR) · Keep acknowledgements out of the flit type**
 
 [ARD-09](../trace/ARD-09.md) → [SOC-09](../trace/SOC-09.md) → [SS-REPLAY](../trace/SS-REPLAY.md) → [IP-UCIE-HDR](../trace/IP-UCIE-HDR.md) → [V-UCIE-HDR](../trace/V-UCIE-HDR.md)
+
+**Micro Architecture Planning** · [MA-PROPOSED-REPLAY](../microarchitecture/MA-PROPOSED-REPLAY.md#ip-ucie-hdr) (proposed)
 
 **요구사항** Retry 사용 시 표 3-5의 Streaming 식별자와 ACK/NAK, 순번, 예약 필드를 구분한다. 플릿 비트 13:12를 바꿔도 유형이 변하지 않아야 한다.
 
@@ -170,6 +202,8 @@ The first path belongs to Knowledge Space. Concept to GDS allocations follow whe
 
 [ARD-10](../trace/ARD-10.md) → [SOC-10](../trace/SOC-10.md) → [SS-TRAIN](../trace/SS-TRAIN.md) → [IP-UCIE-LANE](../trace/IP-UCIE-LANE.md) → [V-UCIE-LANE](../trace/V-UCIE-LANE.md)
 
+**Micro Architecture Planning** · [MA-PROPOSED-TRAIN](../microarchitecture/MA-PROPOSED-TRAIN.md#ip-ucie-lane) (proposed)
+
 **요구사항** 양방향 x64에서 바이트 순서와 Valid 프레이밍을 보존하고 반전된 연결의 레인 순서를 복원한다.
 
 **Knowledge Space 제안** planned · 설계 기준선 미배정. 대상 `rtl/ucie/ucie_logphy_align.sv`. 각 바이트·레인의 단독 토글과 연속 플릿을 정상·반전 배선에 통과시킨다. 중복·순서 오류가 0건이어야 한다.
@@ -179,6 +213,8 @@ The first path belongs to Knowledge Space. Concept to GDS allocations follow whe
 **[UCIE-LOG](../../index.html#sdd/UCIE-LOG) · Save the cause before clearing an interrupt**
 
 [ARD-10](../trace/ARD-10.md) → [SOC-10](../trace/SOC-10.md) → [SS-LINKFW](../trace/SS-LINKFW.md) → [IP-UCIE-LOG](../trace/IP-UCIE-LOG.md) → [V-UCIE-LOG](../trace/V-UCIE-LOG.md)
+
+**Micro Architecture Planning** · [MA-PROPOSED-LINKFW](../microarchitecture/MA-PROPOSED-LINKFW.md#ip-ucie-log) (proposed)
 
 **요구사항** 정정·미정정 상태, 마스크, 심각도, 헤더와 PHY 오류 원인을 지우기 전에 채널·시간과 함께 보존한다.
 
@@ -190,6 +226,8 @@ The first path belongs to Knowledge Space. Concept to GDS allocations follow whe
 
 [ARD-09](../trace/ARD-09.md) → [SOC-09](../trace/SOC-09.md) → [SS-REPLAY](../trace/SS-REPLAY.md) → [IP-UCIE-LOSS](../trace/IP-UCIE-LOSS.md) → [V-UCIE-LOSS](../trace/V-UCIE-LOSS.md)
 
+**Micro Architecture Planning** · [MA-PROPOSED-REPLAY](../microarchitecture/MA-PROPOSED-REPLAY.md#ip-ucie-loss) (proposed)
+
 **요구사항** PHY 오류 표시가 없는 전체 플릿 유실·중복을 주입할 때 잘못된 데이터를 정상 완료하지 않는다. 보장 경계와 누락 감지 주체를 명시한다.
 
 **Knowledge Space 제안** blocked · 설계 기준선 미배정. 대상 `rtl/ucie/ucie_adapter_rx.sv`. 오류 표시 유무와 일반·전용 모드를 교차하고 원본 스트림과 FDI 완료를 대조한다. 오인도 0건 또는 거래 폐기와 명시적 오류가 필요하다.
@@ -199,6 +237,8 @@ The first path belongs to Knowledge Space. Concept to GDS allocations follow whe
 **[UCIE-MGMT](../../index.html#sdd/UCIE-MGMT) · Advertise only the management features in use**
 
 [ARD-10](../trace/ARD-10.md) → [SOC-10](../trace/SOC-10.md) → [SS-LINKFW](../trace/SS-LINKFW.md) → [IP-UCIE-MGMT](../trace/IP-UCIE-MGMT.md) → [V-UCIE-MGMT](../trace/V-UCIE-MGMT.md)
+
+**Micro Architecture Planning** · [MA-PROPOSED-LINKFW](../microarchitecture/MA-PROPOSED-LINKFW.md#ip-ucie-mgmt) (proposed)
 
 **요구사항** 관리 전송, MPM·MTP, UDA와 조기 FW 다운로드는 채택한 기능 목록을 별도로 광고한다. 미지원 메시지가 관리 상태를 바꾸지 않도록 한다.
 
@@ -210,6 +250,8 @@ The first path belongs to Knowledge Space. Concept to GDS allocations follow whe
 
 [ARD-09](../trace/ARD-09.md) → [SOC-09](../trace/SOC-09.md) → [SS-STREAM](../trace/SS-STREAM.md) → [IP-UCIE-NEG](../trace/IP-UCIE-NEG.md) → [V-UCIE-NEG](../trace/V-UCIE-NEG.md)
 
+**Micro Architecture Planning** · [MA-PROPOSED-STREAM](../microarchitecture/MA-PROPOSED-STREAM.md#ip-ucie-neg) (proposed)
+
 **요구사항** 두 상대가 독립적으로 Streaming과 선택 바이트를 사용하는 256 B Format 6을 광고한다. 공통 형식이 없으면 거래를 열지 않는다.
 
 **Knowledge Space 제안** planned · 설계 기준선 미배정. 대상 `rtl/ucie/ucie_adapter_sb.sv`. 정상·일방 미지원·광고 순서 반전·무응답·중복 응답을 시험하고 양단 최종 형식과 실패 사유를 대조한다.
@@ -219,6 +261,8 @@ The first path belongs to Knowledge Space. Concept to GDS allocations follow whe
 **[UCIE-PARITY](../../index.html#sdd/UCIE-PARITY) · Check optional parity testing under load**
 
 [ARD-09](../trace/ARD-09.md) → [SOC-09](../trace/SOC-09.md) → [SS-REPLAY](../trace/SS-REPLAY.md) → [IP-UCIE-PARITY](../trace/IP-UCIE-PARITY.md) → [V-UCIE-PARITY](../trace/V-UCIE-PARITY.md)
+
+**Micro Architecture Planning** · [MA-PROPOSED-REPLAY](../microarchitecture/MA-PROPOSED-REPLAY.md#ip-ucie-parity) (proposed)
 
 **요구사항** 가동 중 패리티 시험을 지원할 경우 양단의 설정 일치와 오류 로그를 확인한다. 미지원 요청은 정상 데이터 흐름을 깨지 않아야 한다.
 
@@ -230,6 +274,8 @@ The first path belongs to Knowledge Space. Concept to GDS allocations follow whe
 
 [ARD-10](../trace/ARD-10.md) → [SOC-10](../trace/SOC-10.md) → [SS-COMPLY](../trace/SS-COMPLY.md) → [IP-UCIE-PHYTEST](../trace/IP-UCIE-PHYTEST.md) → [V-UCIE-PHYTEST](../trace/V-UCIE-PHYTEST.md)
 
+**Micro Architecture Planning** · [MA-PROPOSED-COMPLY](../microarchitecture/MA-PROPOSED-COMPLY.md#ip-ucie-phytest) (proposed)
+
 **요구사항** 선택 패키지와 속도에서 PHY 시험 진입·패턴·오류 계수·종료를 독립 상대와 시험하고 정상 모드로 복구한다.
 
 **Knowledge Space 제안** blocked · 설계 기준선 미배정. 대상 `rtl/ucie/ucie_logphy.sv`. 속도·레인 조합별로 예상 주입 수와 계측값을 비교하고 시험 종료 후 첫 거래를 다시 확인한다.
@@ -239,6 +285,8 @@ The first path belongs to Knowledge Space. Concept to GDS allocations follow whe
 **[UCIE-PM](../../index.html#sdd/UCIE-PM) · Handle requests to save power**
 
 [ARD-09](../trace/ARD-09.md) → [SOC-09](../trace/SOC-09.md) → [SS-REPLAY](../trace/SS-REPLAY.md) → [IP-UCIE-PM](../trace/IP-UCIE-PM.md) → [V-UCIE-PM](../trace/V-UCIE-PM.md)
+
+**Micro Architecture Planning** · [MA-PROPOSED-REPLAY](../microarchitecture/MA-PROPOSED-REPLAY.md#ip-ucie-pm) (proposed)
 
 **요구사항** 지원하지 않는 전력 상태를 광고하지 않는다. 요청에 대한 거절과 정상 Active 복귀, 지원 시 진입·복귀를 각각 확인한다.
 
@@ -250,6 +298,8 @@ The first path belongs to Knowledge Space. Concept to GDS allocations follow whe
 
 [ARD-10](../trace/ARD-10.md) → [SOC-10](../trace/SOC-10.md) → [SS-LINKFW](../trace/SS-LINKFW.md) → [IP-UCIE-POWER](../trace/IP-UCIE-POWER.md) → [V-UCIE-POWER](../trace/V-UCIE-POWER.md)
 
+**Micro Architecture Planning** · [MA-PROPOSED-LINKFW](../microarchitecture/MA-PROPOSED-LINKFW.md#ip-ucie-power) (proposed)
+
 **요구사항** 관리 기능을 채택할 경우 Fast Throttle과 Emergency Shutdown을 구별하고 HBF 온도 제한·복구 정책과 연결한다.
 
 **Knowledge Space 제안** conditional · 설계 기준선 미배정. 대상 `rtl/hbf/hbf_therm.sv`. 과열·센서 고장·중복 알림에서 제한·정지·로그 순서를 확인한다. 보호 중 잘못된 정상 완료가 없어야 한다.
@@ -259,6 +309,8 @@ The first path belongs to Knowledge Space. Concept to GDS allocations follow whe
 **[UCIE-RDI](../../index.html#sdd/UCIE-RDI) · Start transfers only when the PHY is ready**
 
 [ARD-09](../trace/ARD-09.md) → [SOC-09](../trace/SOC-09.md) → [SS-IFACE](../trace/SS-IFACE.md) → [IP-UCIE-RDI](../trace/IP-UCIE-RDI.md) → [V-UCIE-RDI](../trace/V-UCIE-RDI.md)
+
+**Micro Architecture Planning** · [MA-PROPOSED-IFACE](../microarchitecture/MA-PROPOSED-IFACE.md#ip-ucie-rdi) (proposed)
 
 **요구사항** PHY 준비와 RDI 상태 전이 이후에만 메인밴드 전송을 승인한다. 클록 게이트 해제와 유효 신호의 순서를 보장한다.
 
@@ -270,6 +322,8 @@ The first path belongs to Knowledge Space. Concept to GDS allocations follow whe
 
 [ARD-10](../trace/ARD-10.md) → [SOC-10](../trace/SOC-10.md) → [SS-TRAIN](../trace/SS-TRAIN.md) → [IP-UCIE-RECAL](../trace/IP-UCIE-RECAL.md) → [V-UCIE-RECAL](../trace/V-UCIE-RECAL.md)
 
+**Micro Architecture Planning** · [MA-PROPOSED-TRAIN](../microarchitecture/MA-PROPOSED-TRAIN.md#ip-ucie-recal) (proposed)
+
 **요구사항** 재보정 기능을 사용할 경우 훈련과 트래픽 정지의 순서를 정의하고 실패 시 재훈련 또는 오류 격리를 수행한다.
 
 **Knowledge Space 제안** conditional · 설계 기준선 미배정. 대상 `rtl/ucie/ucie_logphy_ltsm.sv`. 온도·전압 변화 중 재보정 요청과 거래를 교차한다. 이전 거래 누출, 조기 Active, 영구 정지가 없어야 한다.
@@ -279,6 +333,8 @@ The first path belongs to Knowledge Space. Concept to GDS allocations follow whe
 **[UCIE-REPAIR](../../index.html#sdd/UCIE-REPAIR) · Agree on the replacement lanes**
 
 [ARD-10](../trace/ARD-10.md) → [SOC-10](../trace/SOC-10.md) → [SS-TRAIN](../trace/SS-TRAIN.md) → [IP-UCIE-REPAIR](../trace/IP-UCIE-REPAIR.md) → [V-UCIE-REPAIR](../trace/V-UCIE-REPAIR.md)
+
+**Micro Architecture Planning** · [MA-PROPOSED-TRAIN](../microarchitecture/MA-PROPOSED-TRAIN.md#ip-ucie-repair) (proposed)
 
 **요구사항** 양단 파라미터가 일치해야 한다. 데이터·Clock·Track·Valid 수리와 물리 반전을 반영한 매핑을 양단에서 대조한다.
 
@@ -290,6 +346,8 @@ The first path belongs to Knowledge Space. Concept to GDS allocations follow whe
 
 [ARD-09](../trace/ARD-09.md) → [SOC-09](../trace/SOC-09.md) → [SS-REPLAY](../trace/SS-REPLAY.md) → [IP-UCIE-REPLAY](../trace/IP-UCIE-REPLAY.md) → [V-UCIE-REPLAY](../trace/V-UCIE-REPLAY.md)
 
+**Micro Architecture Planning** · [MA-PROPOSED-REPLAY](../microarchitecture/MA-PROPOSED-REPLAY.md#ip-ucie-replay) (proposed)
+
 **요구사항** 프로젝트의 순번 1~255와 미확인 최대 127개 경계에서 재전송 데이터를 유지한다. 선택적 NAK를 사용하지 않는다.
 
 **Knowledge Space 제안** planned · 설계 기준선 미배정. 대상 `rtl/ucie/ucie_adapter_tx.sv`. 254→255→1 순환, 지연 ACK, NAK, 버퍼 포화와 반복 중 재훈련을 섞는다. 미확인 슬롯 덮어쓰기와 순서 역전은 0건이다.
@@ -299,6 +357,8 @@ The first path belongs to Knowledge Space. Concept to GDS allocations follow whe
 **[UCIE-SBCREDIT](../../index.html#sdd/UCIE-SBCREDIT) · Keep sideband traffic moving**
 
 [ARD-09](../trace/ARD-09.md) → [SOC-09](../trace/SOC-09.md) → [SS-SB](../trace/SS-SB.md) → [IP-UCIE-SBCREDIT](../trace/IP-UCIE-SBCREDIT.md) → [V-UCIE-SBCREDIT](../trace/V-UCIE-SBCREDIT.md)
+
+**Micro Architecture Planning** · [MA-PROPOSED-SB](../microarchitecture/MA-PROPOSED-SB.md#ip-ucie-sbcredit) (proposed)
 
 **요구사항** FDI·RDI와 다이 사이 각 구간의 흐름 제어, 무결성 확인, 요청과 응답의 진행 조건을 분리해 검사한다.
 
@@ -310,6 +370,8 @@ The first path belongs to Knowledge Space. Concept to GDS allocations follow whe
 
 [ARD-10](../trace/ARD-10.md) → [SOC-10](../trace/SOC-10.md) → [SS-TRAIN](../trace/SS-TRAIN.md) → [IP-UCIE-SBINIT](../trace/IP-UCIE-SBINIT.md) → [V-UCIE-SBINIT](../trace/V-UCIE-SBINIT.md)
 
+**Micro Architecture Planning** · [MA-PROPOSED-TRAIN](../microarchitecture/MA-PROPOSED-TRAIN.md#ip-ucie-sbinit) (proposed)
+
 **요구사항** RESET과 SBINIT의 응답·재요청·시간 한도를 확인한 뒤 MBINIT에 진입한다. 실패한 채널은 Ready로 노출하지 않는다.
 
 **Knowledge Space 제안** planned · 설계 기준선 미배정. 대상 `rtl/ucie/ucie_logphy_ltsm.sv`. 상대 기동 지연, 응답 유실과 영구 단절을 주입하고 제한 시간 안에 복구 또는 TRAINERROR를 확인한다.
@@ -319,6 +381,8 @@ The first path belongs to Knowledge Space. Concept to GDS allocations follow whe
 **[UCIE-SBMSG](../../index.html#sdd/UCIE-SBMSG) · Reject malformed sideband messages**
 
 [ARD-09](../trace/ARD-09.md) → [SOC-09](../trace/SOC-09.md) → [SS-SB](../trace/SS-SB.md) → [IP-UCIE-SBMSG](../trace/IP-UCIE-SBMSG.md) → [V-UCIE-SBMSG](../trace/V-UCIE-SBMSG.md)
+
+**Micro Architecture Planning** · [MA-PROPOSED-SB](../microarchitecture/MA-PROPOSED-SB.md#ip-ucie-sbmsg) (proposed)
 
 **요구사항** 초기화·협상·관리 메시지의 opcode·길이·송수신자와 응답을 패킷 종류별로 검증한다.
 
@@ -330,6 +394,8 @@ The first path belongs to Knowledge Space. Concept to GDS allocations follow whe
 
 [ARD-10](../trace/ARD-10.md) → [SOC-10](../trace/SOC-10.md) → [SS-SI](../trace/SS-SI.md) → [IP-UCIE-SBPHY](../trace/IP-UCIE-SBPHY.md) → [V-UCIE-SBPHY](../trace/V-UCIE-SBPHY.md)
 
+**Micro Architecture Planning** · [MA-PROPOSED-SI](../microarchitecture/MA-PROPOSED-SI.md#ip-ucie-sbphy) (proposed)
+
 **요구사항** 메인밴드 정지 중에도 지원되는 상태에서 측대역을 유지한다. 전기 파라미터와 채택한 오픈드레인 신호를 분리 검증한다.
 
 **Knowledge Space 제안** blocked · 설계 기준선 미배정. 대상 `rtl/ucie/ucie_sideband_tx.sv`. 800 MT/s SDR에서 수신 클록 하강 에지 기준 setup·hold 각각 최소 200 ps와 주 클록 정지 중 지원 명령 완료를 대조한다. 허용 범위 밖이면 기동하지 않는다.
@@ -339,6 +405,8 @@ The first path belongs to Knowledge Space. Concept to GDS allocations follow whe
 **[UCIE-SBREG](../../index.html#sdd/UCIE-SBREG) · Match each sideband reply to its request**
 
 [ARD-09](../trace/ARD-09.md) → [SOC-09](../trace/SOC-09.md) → [SS-SB](../trace/SS-SB.md) → [IP-UCIE-SBREG](../trace/IP-UCIE-SBREG.md) → [V-UCIE-SBREG](../trace/V-UCIE-SBREG.md)
+
+**Micro Architecture Planning** · [MA-PROPOSED-SB](../microarchitecture/MA-PROPOSED-SB.md#ip-ucie-sbreg) (proposed)
 
 **요구사항** 주소 공간, 32·64비트 폭과 읽기·쓰기를 보존한다. 응답 상태와 요청을 대응시키고 busy 중 두 번째 요청을 발행하지 않는다.
 
@@ -350,6 +418,8 @@ The first path belongs to Knowledge Space. Concept to GDS allocations follow whe
 
 [ARD-10](../trace/ARD-10.md) → [SOC-10](../trace/SOC-10.md) → [SS-COMPLY](../trace/SS-COMPLY.md) → [IP-UCIE-SCOPE](../trace/IP-UCIE-SCOPE.md) → [V-UCIE-SCOPE](../trace/V-UCIE-SCOPE.md)
 
+**Micro Architecture Planning** · [MA-PROPOSED-COMPLY](../microarchitecture/MA-PROPOSED-COMPLY.md#ip-ucie-scope) (proposed)
+
 **요구사항** 단일 x64 HBF 구성에서 멀티모듈·리타이머·별도 프로토콜·UCIe-3D·AIB를 암묵적으로 지원하지 않는다. 새 기능은 별도 프로파일에서 검토한다.
 
 **Knowledge Space 제안** planned · 설계 기준선 미배정. 대상 `rtl/ucie/ucie_adapter_sb.sv`. x32 전용 상대, PCIe·CXL.io DLLP 등 비채택 조합을 제시한다. 허위 광고·합의·잘못된 트래픽 개시가 0건인지 확인한다.
@@ -359,6 +429,8 @@ The first path belongs to Knowledge Space. Concept to GDS allocations follow whe
 **[UCIE-STALL](../../index.html#sdd/UCIE-STALL) · Pause transfers at a clean boundary**
 
 [ARD-09](../trace/ARD-09.md) → [SOC-09](../trace/SOC-09.md) → [SS-IFACE](../trace/SS-IFACE.md) → [IP-UCIE-STALL](../trace/IP-UCIE-STALL.md) → [V-UCIE-STALL](../trace/V-UCIE-STALL.md)
+
+**Micro Architecture Planning** · [MA-PROPOSED-IFACE](../microarchitecture/MA-PROPOSED-IFACE.md#ip-ucie-stall) (proposed)
 
 **요구사항** FDI·RDI, 모드·목적 상태별로 허용된 Stallreq/Ack 순서를 적용한다. 승인 중 lp_valid와 lp_irdy는 비활성으로 유지한다.
 
@@ -370,6 +442,8 @@ The first path belongs to Knowledge Space. Concept to GDS allocations follow whe
 
 [ARD-09](../trace/ARD-09.md) → [SOC-09](../trace/SOC-09.md) → [SS-REPLAY](../trace/SS-REPLAY.md) → [IP-UCIE-STATE](../trace/IP-UCIE-STATE.md) → [V-UCIE-STATE](../trace/V-UCIE-STATE.md)
 
+**Micro Architecture Planning** · [MA-PROPOSED-REPLAY](../microarchitecture/MA-PROPOSED-REPLAY.md#ip-ucie-state) (proposed)
+
 **요구사항** 재훈련 시 거래와 재전송 상태를 보존하고, 실제 링크 실패 시 정상 완료를 중지한 뒤 양단에 원인을 알린다.
 
 **Knowledge Space 제안** planned · 설계 기준선 미배정. 대상 `rtl/ucie/ucie_adapter_lsm.sv`. 어댑터·PHY·상대·속도 변경의 Retrain 요청을 교차하고 LinkError·LinkReset·Disabled 처리를 대조한다. 거래의 단일 완료 또는 명시적 실패, 복구 후 옛 응답 차단을 확인한다.
@@ -379,6 +453,8 @@ The first path belongs to Knowledge Space. Concept to GDS allocations follow whe
 **[UCIE-TOP](../../index.html#sdd/UCIE-TOP) · Keep one link independent of the next**
 
 [ARD-09](../trace/ARD-09.md) → [SOC-09](../trace/SOC-09.md) → [SS-STREAM](../trace/SS-STREAM.md) → [IP-UCIE-TOP](../trace/IP-UCIE-TOP.md) → [V-UCIE-TOP](../trace/V-UCIE-TOP.md)
+
+**Micro Architecture Planning** · [MA-PROPOSED-STREAM](../microarchitecture/MA-PROPOSED-STREAM.md#ip-ucie-top) (proposed)
 
 **요구사항** HBF 채널마다 x64 모듈 하나와 FDI·RDI 한 쌍을 배정한다. 다른 채널 기동이나 실패에 의존하지 않는다.
 
@@ -390,6 +466,8 @@ The first path belongs to Knowledge Space. Concept to GDS allocations follow whe
 
 [ARD-10](../trace/ARD-10.md) → [SOC-10](../trace/SOC-10.md) → [SS-TRAIN](../trace/SS-TRAIN.md) → [IP-UCIE-TRAIN](../trace/IP-UCIE-TRAIN.md) → [V-UCIE-TRAIN](../trace/V-UCIE-TRAIN.md)
 
+**Micro Architecture Planning** · [MA-PROPOSED-TRAIN](../microarchitecture/MA-PROPOSED-TRAIN.md#ip-ucie-train) (proposed)
+
 **요구사항** MBTRAIN에서 훈련 패턴, Vref, 타이밍 중심, deskew와 허용 속도를 확인한 뒤 LINKINIT과 ACTIVE로 진행한다.
 
 **Knowledge Space 제안** planned · 설계 기준선 미배정. 대상 `rtl/ucie/ucie_logphy_ltsm.sv`. Tx·Rx 주도 점검 및 눈 폭 스윕, 각 훈련 단계의 성공·거부·시간 초과를 주입한다. 최종 속도 불일치 및 훈련 실패 상태에서 Active 진입이 0건이어야 한다.
@@ -399,6 +477,8 @@ The first path belongs to Knowledge Space. Concept to GDS allocations follow whe
 **[UCIE-TXRX](../../index.html#sdd/UCIE-TXRX) · Measure signal margin at 32 GT/s**
 
 [ARD-10](../trace/ARD-10.md) → [SOC-10](../trace/SOC-10.md) → [SS-SI](../trace/SS-SI.md) → [IP-UCIE-TXRX](../trace/IP-UCIE-TXRX.md) → [V-UCIE-TXRX](../trace/V-UCIE-TXRX.md)
+
+**Micro Architecture Planning** · [MA-PROPOSED-SI](../microarchitecture/MA-PROPOSED-SI.md#ip-ucie-txrx) (proposed)
 
 **요구사항** 32 GT/s 속도 행에 맞는 Tx·Rx·종단·등화 한계를 PVT 코너별로 적용한다. 48·64 GT/s 설정을 겸용하지 않는다.
 
@@ -410,6 +490,8 @@ The first path belongs to Knowledge Space. Concept to GDS allocations follow whe
 
 [ARD-09](../trace/ARD-09.md) → [SOC-09](../trace/SOC-09.md) → [SS-REPLAY](../trace/SS-REPLAY.md) → [IP-UCIE-VENDOR](../trace/IP-UCIE-VENDOR.md) → [V-UCIE-VENDOR](../trace/V-UCIE-VENDOR.md)
 
+**Micro Architecture Planning** · [MA-PROPOSED-REPLAY](../microarchitecture/MA-PROPOSED-REPLAY.md#ip-ucie-vendor) (proposed)
+
 **요구사항** 양단이 동일한 확장을 확인한 경우에만 두 패딩 바이트의 순번 방식을 사용한다. 초기화마다 전용 상태를 무효화한다.
 
 **Knowledge Space 제안** conditional · 설계 기준선 미배정. 대상 `rtl/ucie/ucie_adapter_sb.sv`. 신·구·미지원 상대 조합에서 표준 모드 복귀와 오류 해석을 대조한다. 구버전과의 혼용으로 잘못된 완료가 발생하면 실패다.
@@ -419,6 +501,8 @@ The first path belongs to Knowledge Space. Concept to GDS allocations follow whe
 **[ucie/1004](../../index.html#sdd/ucie/1004) · Handle a link partner that does not respond**
 
 [ARD-02](../trace/ARD-02.md) → [SOC-02](../trace/SOC-02.md) → [SS-ADAPTER](../trace/SS-ADAPTER.md) → [IP-ucie-1004](../trace/IP-ucie-1004.md) → [V-ucie-1004](../trace/V-ucie-1004.md)
+
+**Micro Architecture Planning** · [MA-LINK-STATE](../microarchitecture/MA-LINK-STATE.md#ip-ucie-1004) (primary)
 
 **요구사항** 양쪽에서 독립 협상을 시작하고 손실·손상 메시지는 재시도하며 완전 무응답은 제한 시간 내 LinkError로 종료한다.
 
@@ -444,6 +528,8 @@ The first path belongs to Knowledge Space. Concept to GDS allocations follow whe
 
 [ARD-02](../trace/ARD-02.md) → [SOC-02](../trace/SOC-02.md) → [SS-ADAPTER](../trace/SS-ADAPTER.md) → [IP-ucie-1012](../trace/IP-ucie-1012.md) → [V-ucie-1012](../trace/V-ucie-1012.md)
 
+**Micro Architecture Planning** · [MA-LINK-STATE](../microarchitecture/MA-LINK-STATE.md#ip-ucie-1012) (primary)
+
 **요구사항** 링크 구성 레지스터의 Format 6 지원 비트를 실제 호스트 경로로 읽어 광고값과 일치시킨다.
 
 **Concept to GDS · primary** `ARD-FABRIC` 다이 간 데이터 전달 → `SOC-LINK` UCIe 호스트 연결 → `SS-LINK-STATE` UCIe 상태 제어 → `ucie/1012`
@@ -465,6 +551,8 @@ The first path belongs to Knowledge Space. Concept to GDS allocations follow whe
 **[ucie/1014](../../index.html#sdd/ucie/1014) · Protect the flit header and both CRCs**
 
 [ARD-02](../trace/ARD-02.md) → [SOC-02](../trace/SOC-02.md) → [SS-ADAPTER](../trace/SS-ADAPTER.md) → [IP-ucie-1014](../trace/IP-ucie-1014.md) → [V-ucie-1014](../trace/V-ucie-1014.md)
+
+**Micro Architecture Planning** · [MA-LINK-DATA](../microarchitecture/MA-LINK-DATA.md#ip-ucie-1014) (primary)
 
 **요구사항** 두 128 B 구간의 CRC와 헤더를 독립 계산해 비교한다. 정상 입력은 보존되고 각 비트 오류가 검출돼야 한다.
 
@@ -489,6 +577,8 @@ The first path belongs to Knowledge Space. Concept to GDS allocations follow whe
 **[ucie/1064](../../index.html#sdd/ucie/1064) · Wait until both ends are ready**
 
 [ARD-02](../trace/ARD-02.md) → [SOC-02](../trace/SOC-02.md) → [SS-ADAPTER](../trace/SS-ADAPTER.md) → [IP-ucie-1064](../trace/IP-ucie-1064.md) → [V-ucie-1064](../trace/V-ucie-1064.md)
+
+**Micro Architecture Planning** · [MA-LINK-STATE](../microarchitecture/MA-LINK-STATE.md#ip-ucie-1064) (primary) · [MA-START](../microarchitecture/MA-START.md#ip-ucie-1064) (shared)
 
 **요구사항** 양단 기동 순서를 바꾸어 준비 전 전송이 없고 선행 요청이 유실되지 않음을 확인한다. 지정된 재현 시험 전부로 결함을 닫는다.
 
@@ -524,6 +614,8 @@ The first path belongs to Knowledge Space. Concept to GDS allocations follow whe
 
 [ARD-02](../trace/ARD-02.md) → [SOC-02](../trace/SOC-02.md) → [SS-AOU](../trace/SS-AOU.md) → [IP-ucie-1314](../trace/IP-ucie-1314.md) → [V-ucie-1314](../trace/V-ucie-1314.md)
 
+**Micro Architecture Planning** · [MA-LINK-DATA](../microarchitecture/MA-LINK-DATA.md#ip-ucie-1314) (primary) · [MA-ID](../microarchitecture/MA-ID.md#ip-ucie-1314) (shared)
+
 **요구사항** 읽기와 쓰기 모두에서 ID, USER, 상태 및 마지막 beat를 송수신 대조한다. 같은 하위 ID의 동시 요청과 오류 응답을 포함한다.
 
 **Concept to GDS · primary** `ARD-FABRIC` 다이 간 데이터 전달 → `SOC-LINK` UCIe 호스트 연결 → `SS-LINK-DATA` UCIe 데이터 전송 → `ucie/1314`
@@ -555,6 +647,8 @@ The first path belongs to Knowledge Space. Concept to GDS allocations follow whe
 
 [ARD-02](../trace/ARD-02.md) → [SOC-02](../trace/SOC-02.md) → [SS-AOU](../trace/SS-AOU.md) → [IP-ucie-3357](../trace/IP-ucie-3357.md) → [V-ucie-3357](../trace/V-ucie-3357.md)
 
+**Micro Architecture Planning** · [MA-LINK-DATA](../microarchitecture/MA-LINK-DATA.md#ip-ucie-3357) (primary)
+
 **요구사항** AR·R·AW·W·B 각각에 정지를 주어 다른 채널·포트가 진행함을 확인한다. 크레딧 없는 전송은 0건이어야 한다.
 
 **Concept to GDS · primary** `ARD-FABRIC` 다이 간 데이터 전달 → `SOC-LINK` UCIe 호스트 연결 → `SS-LINK-DATA` UCIe 데이터 전송 → `ucie/3357`
@@ -579,6 +673,8 @@ The first path belongs to Knowledge Space. Concept to GDS allocations follow whe
 
 [ARD-02](../trace/ARD-02.md) → [SOC-02](../trace/SOC-02.md) → [SS-AOU](../trace/SS-AOU.md) → [IP-ucie-3360](../trace/IP-ucie-3360.md) → [V-ucie-3360](../trace/V-ucie-3360.md)
 
+**Micro Architecture Planning** · [MA-LINK-DATA](../microarchitecture/MA-LINK-DATA.md#ip-ucie-3360) (primary)
+
 **요구사항** 512비트 외의 호스트 폭으로 연결하여 버스트 주소·길이, 데이터 및 마지막 전송을 양방향으로 보존한다.
 
 **Concept to GDS · primary** `ARD-FABRIC` 다이 간 데이터 전달 → `SOC-LINK` UCIe 호스트 연결 → `SS-LINK-DATA` UCIe 데이터 전송 → `ucie/3360`
@@ -601,6 +697,8 @@ The first path belongs to Knowledge Space. Concept to GDS allocations follow whe
 **[ucie/3366.1](../../index.html#sdd/ucie/3366.1) · Exchange the first HBF Sync message**
 
 [ARD-02](../trace/ARD-02.md) → [SOC-02](../trace/SOC-02.md) → [SS-AOU](../trace/SS-AOU.md) → [IP-ucie-3366.1](../trace/IP-ucie-3366.1.md) → [V-ucie-3366.1](../trace/V-ucie-3366.1.md)
+
+**Micro Architecture Planning** · [MA-PROFILE](../microarchitecture/MA-PROFILE.md#ip-ucie-3366.1) (primary)
 
 **요구사항** HBF Profile 독립 상대와 협상하고 첫 Sync 메시지의 인코딩, 수신 처리, 누락 시 동작을 확인한다.
 
@@ -625,6 +723,8 @@ The first path belongs to Knowledge Space. Concept to GDS allocations follow whe
 
 [ARD-02](../trace/ARD-02.md) → [SOC-02](../trace/SOC-02.md) → [SS-AOU](../trace/SS-AOU.md) → [IP-ucie-3366.2](../trace/IP-ucie-3366.2.md) → [V-ucie-3366.2](../trace/V-ucie-3366.2.md)
 
+**Micro Architecture Planning** · [MA-PROFILE](../microarchitecture/MA-PROFILE.md#ip-ucie-3366.2) (primary)
+
 **요구사항** AoU 0.8 부록 D에서 요구하는 거래에 8비트 SYNC가 지정 위치와 값으로 들어가고 예외 거래에는 없어야 한다.
 
 **Concept to GDS · primary** `ARD-FABRIC` 다이 간 데이터 전달 → `SOC-LINK` UCIe 호스트 연결 → `SS-PROFILE` HBF 링크 프로파일 → `ucie/3366.2`
@@ -647,6 +747,8 @@ The first path belongs to Knowledge Space. Concept to GDS allocations follow whe
 **[ucie/3366.3](../../index.html#sdd/ucie/3366.3) · Carry all nine USER bits**
 
 [ARD-02](../trace/ARD-02.md) → [SOC-02](../trace/SOC-02.md) → [SS-AOU](../trace/SS-AOU.md) → [IP-ucie-3366.3](../trace/IP-ucie-3366.3.md) → [V-ucie-3366.3](../trace/V-ucie-3366.3.md)
+
+**Micro Architecture Planning** · [MA-PROFILE](../microarchitecture/MA-PROFILE.md#ip-ucie-3366.3) (primary)
 
 **요구사항** 표준 상대방이 9비트 USER의 각 비트를 정확한 위치에서 수신하고 양방향으로 보존해야 한다.
 
@@ -671,6 +773,8 @@ The first path belongs to Knowledge Space. Concept to GDS allocations follow whe
 
 [ARD-02](../trace/ARD-02.md) → [SOC-02](../trace/SOC-02.md) → [SS-AOU](../trace/SS-AOU.md) → [IP-ucie-3366.4](../trace/IP-ucie-3366.4.md) → [V-ucie-3366.4](../trace/V-ucie-3366.4.md)
 
+**Micro Architecture Planning** · [MA-PROFILE](../microarchitecture/MA-PROFILE.md#ip-ucie-3366.4) (primary)
+
 **요구사항** 표준 상대방과 하위 10비트가 같은 16가지 상위 ID를 교차하여 14비트 ID 보존과 응답 귀속을 확인한다.
 
 **Concept to GDS · primary** `ARD-FABRIC` 다이 간 데이터 전달 → `SOC-LINK` UCIe 호스트 연결 → `SS-PROFILE` HBF 링크 프로파일 → `ucie/3366.4`
@@ -694,6 +798,8 @@ The first path belongs to Knowledge Space. Concept to GDS allocations follow whe
 
 [ARD-02](../trace/ARD-02.md) → [SOC-02](../trace/SOC-02.md) → [SS-AOU](../trace/SS-AOU.md) → [IP-ucie-3366.5](../trace/IP-ucie-3366.5.md) → [V-ucie-3366.5](../trace/V-ucie-3366.5.md)
 
+**Micro Architecture Planning** · [MA-PROFILE](../microarchitecture/MA-PROFILE.md#ip-ucie-3366.5) (primary)
+
 **요구사항** 규격의 프로토콜 오류를 주입하고 상대방이 Error 메시지를 정확하게 해석하여 규정된 후속 조치를 수행해야 한다.
 
 **Concept to GDS · primary** `ARD-FABRIC` 다이 간 데이터 전달 → `SOC-LINK` UCIe 호스트 연결 → `SS-PROFILE` HBF 링크 프로파일 → `ucie/3366.5`
@@ -716,6 +822,8 @@ The first path belongs to Knowledge Space. Concept to GDS allocations follow whe
 **[ucie/971](../../index.html#sdd/ucie/971) · Recover when either end of the link disconnects**
 
 [ARD-02](../trace/ARD-02.md) → [SOC-02](../trace/SOC-02.md) → [SS-ADAPTER](../trace/SS-ADAPTER.md) → [IP-ucie-971](../trace/IP-ucie-971.md) → [V-ucie-971](../trace/V-ucie-971.md)
+
+**Micro Architecture Planning** · [MA-LINK-STATE](../microarchitecture/MA-LINK-STATE.md#ip-ucie-971) (primary) · [MA-FAULT](../microarchitecture/MA-FAULT.md#ip-ucie-971) (shared)
 
 **요구사항** 링크 강제 단절 시 양쪽에 오류가 유지되고 리셋 후 이전 세션의 데이터·응답 없이 복귀해야 한다.
 
@@ -750,6 +858,8 @@ The first path belongs to Knowledge Space. Concept to GDS allocations follow whe
 
 [ARD-02](../trace/ARD-02.md) → [SOC-02](../trace/SOC-02.md) → [SS-ADAPTER](../trace/SS-ADAPTER.md) → [IP-ucie-995](../trace/IP-ucie-995.md) → [V-ucie-995](../trace/V-ucie-995.md)
 
+**Micro Architecture Planning** · [MA-LINK-STATE](../microarchitecture/MA-LINK-STATE.md#ip-ucie-995) (primary) · [MA-PROFILE](../microarchitecture/MA-PROFILE.md#ip-ucie-995) (shared)
+
 **요구사항** 양단이 Streaming과 Format 6을 협상하고 필수 기능 없는 상대와는 LinkError로 종료해야 한다.
 
 **Concept to GDS · primary** `ARD-FABRIC` 다이 간 데이터 전달 → `SOC-LINK` UCIe 호스트 연결 → `SS-LINK-STATE` UCIe 상태 제어 → `ucie/995`
@@ -781,6 +891,8 @@ The first path belongs to Knowledge Space. Concept to GDS allocations follow whe
 
 [ARD-02](../trace/ARD-02.md) → [SOC-02](../trace/SOC-02.md) → [SS-ADAPTER](../trace/SS-ADAPTER.md) → [IP-ucie-999](../trace/IP-ucie-999.md) → [V-ucie-999](../trace/V-ucie-999.md)
 
+**Micro Architecture Planning** · [MA-LINK-STATE](../microarchitecture/MA-LINK-STATE.md#ip-ucie-999) (primary)
+
 **요구사항** 전송 중 재훈련을 주입해 세션을 유지하고 수락한 모든 명령을 유실·중복 없이 완료한다.
 
 **Concept to GDS · primary** `ARD-FABRIC` 다이 간 데이터 전달 → `SOC-LINK` UCIe 호스트 연결 → `SS-LINK-STATE` UCIe 상태 제어 → `ucie/999`
@@ -806,6 +918,8 @@ The first path belongs to Knowledge Space. Concept to GDS allocations follow whe
 
 [ARD-02](../trace/ARD-02.md) → [SOC-02](../trace/SOC-02.md) → [SS-ADAPTER](../trace/SS-ADAPTER.md) → [IP-ucie-999_2](../trace/IP-ucie-999_2.md) → [V-ucie-999_2](../trace/V-ucie-999_2.md)
 
+**Micro Architecture Planning** · [MA-LINK-DATA](../microarchitecture/MA-LINK-DATA.md#ip-ucie-999_2) (primary)
+
 **요구사항** 손상·유실·중복 플릿, ACK 유실과 연속 오류를 주입한다. 정상 데이터가 순서대로 한 번씩 전달되어야 한다.
 
 **Concept to GDS · primary** `ARD-FABRIC` 다이 간 데이터 전달 → `SOC-LINK` UCIe 호스트 연결 → `SS-LINK-DATA` UCIe 데이터 전송 → `ucie/999_2`
@@ -830,6 +944,8 @@ The first path belongs to Knowledge Space. Concept to GDS allocations follow whe
 **[ucie/999_3](../../index.html#sdd/ucie/999_3) · Enter or decline a low-power state safely**
 
 [ARD-02](../trace/ARD-02.md) → [SOC-02](../trace/SOC-02.md) → [SS-ADAPTER](../trace/SS-ADAPTER.md) → [IP-ucie-999_3](../trace/IP-ucie-999_3.md) → [V-ucie-999_3](../trace/V-ucie-999_3.md)
+
+**Micro Architecture Planning** · [MA-LINK-STATE](../microarchitecture/MA-LINK-STATE.md#ip-ucie-999_3) (primary)
 
 **요구사항** L1과 L2 각각에 대해 양단 진입·유휴·복귀 후 상태와 데이터가 보존돼야 한다.
 

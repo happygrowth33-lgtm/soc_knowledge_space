@@ -1,5 +1,7 @@
 # Expose only the scratchpad capacity that exists
 
+**Micro Architecture Planning** · [MA-READ-AXI · AXI read ingress](../microarchitecture/MA-READ-AXI.md)
+
 `V-hbf-scratchpad` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

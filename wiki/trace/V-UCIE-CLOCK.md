@@ -1,5 +1,7 @@
 # Keep the first and last transfers intact
 
+**Micro Architecture Planning** · [MA-PROPOSED-SI · Physical lane margins](../microarchitecture/MA-PROPOSED-SI.md)
+
 `V-UCIE-CLOCK` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

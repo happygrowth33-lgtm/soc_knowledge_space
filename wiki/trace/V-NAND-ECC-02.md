@@ -1,5 +1,7 @@
 # Compare BCH and LDPC on the same errors
 
+**Micro Architecture Planning** · [MA-PROPOSED-MARGIN · NAND correction margin](../microarchitecture/MA-PROPOSED-MARGIN.md)
+
 `V-NAND-ECC-02` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

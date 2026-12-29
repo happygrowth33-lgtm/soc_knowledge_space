@@ -1,5 +1,7 @@
 # Match the assembled package to the board
 
+**Micro Architecture Planning** · [MA-QUAL · Production qualification](../microarchitecture/MA-QUAL.md)
+
 `IP-sys-S30` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Compare the final pin assignment, orientation and electrical connections with the board design.

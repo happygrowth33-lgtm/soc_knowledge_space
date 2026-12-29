@@ -1,5 +1,7 @@
 # Check the supported speed grades
 
+**Micro Architecture Planning** · [MA-PROPOSED-SUPPLY · Array throughput sizing](../microarchitecture/MA-PROPOSED-SUPPLY.md)
+
 `IP-NAND-BW-04` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Verify the advertised stack height and link speed for each grade. The three peak targets are 384, 1,536 and 3,072 GB/s per stack.

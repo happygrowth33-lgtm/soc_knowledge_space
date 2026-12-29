@@ -1,5 +1,7 @@
 # Apply the selected data protection features
 
+**Micro Architecture Planning** · [MA-UPDATE · Firmware and data protection](../microarchitecture/MA-UPDATE.md)
+
 `V-hbf-security` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

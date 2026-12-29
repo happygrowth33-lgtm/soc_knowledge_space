@@ -88,6 +88,7 @@ dialog form{float:right}dialog form button{padding:4px 10px;font-size:14px}
 <button id="retest">Retests</button>
 <button id="fpga">FPGA</button>
 <button id="sdd">SDD trace</button>
+<button id="ma">Micro Architecture</button>
 <button id="req">Requirements</button><button id="hbf">HBF checks</button><button id="draft">Proposals</button><button id="spec">UCIe 3.0</button><button id="fw">Registers</button><button id="fault">Errors &amp; interrupts</button><button id="pnr">Place &amp; route</button>
 </div>
 <div class="stats" id="stats"></div>
@@ -137,12 +138,16 @@ dialog form{float:right}dialog form button{padding:4px 10px;font-size:14px}
 <p>The baseline covers 200 requirements. HBF checks describe a separate review of the RTL. Proposals have their own test plans. A good result on one test may leave other conditions open.</p>
 <a href="wiki/guide.md">Full walkthrough in Markdown</a> · <a href="include/hbf_regs.h">Register definitions</a>
 </dialog>
+__PLANNING__
 __SYNC__
 <script type="application/json" id="payload">__DATA__</script>
 <script>
 const $=id=>document.getElementById(id),data=JSON.parse($('payload').textContent);
+const maStates=new Map(data.sdd.map(r=>[r.id,r.v8]));
+const maView=makePlanning(maData,'wiki/',id=>maStates.get(id));
 const views={
  fpga:['FPGA verification','Find the requirements exercised on KV260 and see which conditions remain open. Vivado implementation and board tests have separate evidence.','Search by ID, K26-STRESS, K26-RETRY or subsystem','All domains','requirements'],
+ ma:['Micro Architecture Planning','Open a plan to review each IP, its RTL locations, verification results and PnR targets. All plans await review.','Try MA-READ-ECC, sys/S31, chan_dma.sv or PNR-hbf_dat','All domains','plans'],
  retest:['Retesting blocked requirements','Check the latest evidence for each original blocker. A passing scenario covers only the configuration tested.','Try nand/N30, UCIE-GATE or SS-ECC','Baseline and proposals','requirements'],
  sdd:['SDD trace','Follow an IP across Knowledge Space and Concept to GDS. Review HBF snapshot differences before changing a decision.','Try DMA_DONE, W15, SOC-RECOVER or finding/own.2','All areas','requirements'],
  arch:['Architecture reviews','Follow a design goal through subsystem tests, IP requirements and physical design.','Try ARD-01, SS-ECC or nand/N30','All levels','reviews'],
@@ -202,7 +207,20 @@ function select(id){
  for(const btn of $('list').children)btn.setAttribute('aria-pressed',btn.dataset.key===id);
  const item=data[mode].find(x=>x.id===id);
  $('detail').innerHTML=item?.html||'<h2>No matches</h2><p>Try another search or reset the filters to see every entry in this view.</p>';
- if(item&&['sdd','req','draft'].includes(mode))$('detail').insertAdjacentHTML('beforeend',syncStatus.detail(id));
+ if(item&&['sdd','req','draft','fpga'].includes(mode)){
+   $('detail').querySelector('h2').insertAdjacentHTML('afterend',maView.trace(id));
+   $('detail').insertAdjacentHTML('beforeend',syncStatus.detail(id));
+ }
+ if(item&&mode==='ma')$('detail').insertAdjacentHTML('beforeend',maView.plan(id));
+ if(item&&mode==='pnr'&&item.plans.length){
+   const box=document.createElement('div');
+   box.className='ma-actions';
+   for(const mid of item.plans){
+     const b=document.createElement('button');b.className='mini';b.dataset.maPlan=mid;
+     b.textContent=mid;box.append(b);
+   }
+   $('detail').querySelector('h2').after(box);
+ }
  const peer=$('detail').querySelector('.peer');
  if(!paired)return;
  const change=$('detail').querySelector('a[href^="sdd.html#"]');
@@ -255,6 +273,7 @@ function openLink(){
  let id;
  try{id=decodeURIComponent(key||'')}catch{}
  const item=Object.hasOwn(data,view)&&data[view].find(r=>r.id===id);
+ if(view==='ma'&&!id)return switchTo('ma');
  if(item)switchTo(view,id,view==='req'&&item.scope==='HBF'?'HBF':'');
  else switchTo('req','need/rate','HBF');
 }
@@ -288,6 +307,11 @@ for(const container of [$('detail'),...document.querySelectorAll('dialog')])cont
 };
 const paired=new URLSearchParams(location.search).get('paired')==='1';
 if(paired)$('sddPortal').href='sdd.html?paired=1';
+function maGo(mode,id){
+ navigate(mode,id);
+ if(innerWidth<840||$('detail').getBoundingClientRect().top<0)$('detail').scrollIntoView();
+}
+maView.bind($('detail'),id=>maGo('sdd',id),mid=>maGo('ma',mid));
 window.onpopstate=openLink;
 openLink();
 </script>

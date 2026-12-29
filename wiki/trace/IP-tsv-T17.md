@@ -1,5 +1,7 @@
 # Keep a valid repair map through an interrupted update
 
+**Micro Architecture Planning** · [MA-TSV-REPAIR · Vertical spare selection](../microarchitecture/MA-TSV-REPAIR.md)
+
 `IP-tsv-T17` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Cut power while saving the table. Recover a complete version on the next boot.

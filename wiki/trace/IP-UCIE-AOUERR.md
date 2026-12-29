@@ -1,5 +1,7 @@
 # Agree on the HBF error message
 
+**Micro Architecture Planning** · [MA-PROPOSED-STREAM · HBF stream startup](../microarchitecture/MA-PROPOSED-STREAM.md)
+
 `IP-UCIE-AOUERR` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Confirm the encoding with the other endpoint before assigning a reserved code. Each failed transaction must close exactly once.

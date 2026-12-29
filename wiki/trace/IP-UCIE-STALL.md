@@ -1,5 +1,7 @@
 # Pause transfers at a clean boundary
 
+**Micro Architecture Planning** · [MA-PROPOSED-IFACE · UCIe boundary handshakes](../microarchitecture/MA-PROPOSED-IFACE.md)
+
 `IP-UCIE-STALL` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Check the stall handshake on FDI and RDI for each transition. Keep valid and ready-to-send signals low while the upper layer acknowledges the stall.

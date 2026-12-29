@@ -1,5 +1,7 @@
 # Physical target pending
 
+**Micro Architecture Planning** · [MA-ACCESS · Access interlocks](../microarchitecture/MA-ACCESS.md) · [MA-BIST · Self-test sequencer](../microarchitecture/MA-BIST.md) · [MA-BOND · Stack connectivity](../microarchitecture/MA-BOND.md) · [MA-PROFILE · HBF streaming profile](../microarchitecture/MA-PROFILE.md) · [MA-PROPOSED-MARGIN · NAND correction margin](../microarchitecture/MA-PROPOSED-MARGIN.md) · [MA-PROPOSED-ONFI · NAND device bring-up](../microarchitecture/MA-PROPOSED-ONFI.md) · [MA-PROPOSED-STREAM · HBF stream startup](../microarchitecture/MA-PROPOSED-STREAM.md) · [MA-TABLE · Persistent boot map](../microarchitecture/MA-TABLE.md) · [MA-TEST · Test port selection](../microarchitecture/MA-TEST.md) · [MA-TSV-ADMIN · Repair command sequencer](../microarchitecture/MA-TSV-ADMIN.md) · [MA-TSV-DIAG · Vertical wire diagnostics](../microarchitecture/MA-TSV-DIAG.md) · [MA-TSV-REPAIR · Vertical spare selection](../microarchitecture/MA-TSV-REPAIR.md) · [MA-UPDATE · Firmware and data protection](../microarchitecture/MA-UPDATE.md)
+
 `PNR-missing` · [Guide](../guide.md) · [Design status](../../index.html)
 
 No physical block or routing result has been assigned yet.

@@ -1,5 +1,7 @@
 # Block alternate paths when direct access is off
 
+**Micro Architecture Planning** · [MA-ACCESS · Access interlocks](../microarchitecture/MA-ACCESS.md)
+
 `V-sys-S17` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

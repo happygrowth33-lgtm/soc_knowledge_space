@@ -1,5 +1,7 @@
 # Locate a failed vertical wire
 
+**Micro Architecture Planning** · [MA-TSV-DIAG · Vertical wire diagnostics](../microarchitecture/MA-TSV-DIAG.md)
+
 `V-tsv-T04` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

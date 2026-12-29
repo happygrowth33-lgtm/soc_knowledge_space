@@ -1,5 +1,7 @@
 # Handle an incomplete page write
 
+**Micro Architecture Planning** · [MA-WR-COLLECT · Write fragment collection](../microarchitecture/MA-WR-COLLECT.md)
+
 `IP-hbf-collect` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Program a complete page once. If the timer expires before the last fragment arrives, return 0x5 and handle later pages in the right order.

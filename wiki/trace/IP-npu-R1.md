@@ -1,5 +1,7 @@
 # Feed the expert engines at full speed
 
+**Micro Architecture Planning** · [MA-WEIGHT · Expert weight delivery](../microarchitecture/MA-WEIGHT.md)
+
 `IP-npu-R1` · [Guide](../guide.md) · [Design status](../../index.html)
 
 With four channels and 32 rows, compare bandwidth before and after the mesh. Each channel should reach 191.5 GB/s for M4 and 191.3 GB/s for V4.1-Flash.

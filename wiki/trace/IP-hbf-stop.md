@@ -1,5 +1,7 @@
 # Save the mapping before shutdown
 
+**Micro Architecture Planning** · [MA-TABLE · Persistent boot map](../microarchitecture/MA-TABLE.md)
+
 `IP-hbf-stop` · [Guide](../guide.md) · [Design status](../../index.html)
 
 Stop accepting work, finish pending operations and save the mapping. Verify the shutdown status and recovered data at the next boot.

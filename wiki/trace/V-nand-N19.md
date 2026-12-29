@@ -1,5 +1,7 @@
 # Check the physical page and block layout
 
+**Micro Architecture Planning** · [MA-CORE · NAND geometry adapter](../microarchitecture/MA-CORE.md)
+
 `V-nand-N19` · [Guide](../guide.md) · [Design status](../../index.html)
 
 ## Pass criterion

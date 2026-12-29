@@ -1,5 +1,7 @@
 # Explore a 3 µs read with XL-FLASH
 
+**Micro Architecture Planning** · [MA-PROPOSED-PROFILE · Candidate NAND devices](../microarchitecture/MA-PROPOSED-PROFILE.md)
+
 `IP-NAND-REF-04` · [Guide](../guide.md) · [Design status](../../index.html)
 
 KIOXIA reports a 3 µs average for the Gen3 prototype. Model that case separately until the page size, tail latency and independent plane count are known.

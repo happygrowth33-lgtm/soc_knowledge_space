@@ -10,6 +10,8 @@ The first path belongs to Knowledge Space. Concept to GDS allocations follow whe
 
 [ARD-06](../trace/ARD-06.md) → [SOC-06](../trace/SOC-06.md) → [SS-POWER](../trace/SS-POWER.md) → [IP-sys-S01](../trace/IP-sys-S01.md) → [V-sys-S01](../trace/V-sys-S01.md)
 
+**Micro Architecture Planning** · [MA-RAILS](../microarchitecture/MA-RAILS.md#ip-sys-s01) (primary)
+
 **요구사항** VCCE 안정화와 VCCT 최소 DC 도달 후 100 µs 조건을 충족한 뒤 VPPH·VPPL을 올리고 전원 준비 전 리셋을 해제하지 않는다.
 
 **Concept to GDS · primary** `ARD-STACK` 적층·전력·온도 → `SOC-POWER` 전원과 클록 → `SS-RAILS` 전원 시퀀스 → `sys/S01`
@@ -42,6 +44,8 @@ The first path belongs to Knowledge Space. Concept to GDS allocations follow whe
 
 [ARD-06](../trace/ARD-06.md) → [SOC-06](../trace/SOC-06.md) → [SS-POWER](../trace/SS-POWER.md) → [IP-sys-S02](../trace/IP-sys-S02.md) → [V-sys-S02](../trace/V-sys-S02.md)
 
+**Micro Architecture Planning** · [MA-RAILS](../microarchitecture/MA-RAILS.md#ip-sys-s02) (primary)
+
 **요구사항** 모든 전원 레일의 상승과 하강이 20 µs/V~20 ms/V 범위이고 램프 시간은 200 ms 미만이다.
 
 **Concept to GDS · primary** `ARD-STACK` 적층·전력·온도 → `SOC-POWER` 전원과 클록 → `SS-RAILS` 전원 시퀀스 → `sys/S02`
@@ -61,6 +65,8 @@ The first path belongs to Knowledge Space. Concept to GDS allocations follow whe
 **[sys/S03](../../index.html#sdd/sys/S03) · Keep the rails within their limits during shutdown**
 
 [ARD-06](../trace/ARD-06.md) → [SOC-06](../trace/SOC-06.md) → [SS-POWER](../trace/SS-POWER.md) → [IP-sys-S03](../trace/IP-sys-S03.md) → [V-sys-S03](../trace/V-sys-S03.md)
+
+**Micro Architecture Planning** · [MA-RAILS](../microarchitecture/MA-RAILS.md#ip-sys-s03) (primary)
 
 **요구사항** 구간별 전압 관계를 승인된 시퀀스와 대조한다. VCCE 하강 시 VPPH·VPPL은 완전 방전까지 VCCE보다 낮아야 한다.
 
@@ -82,6 +88,8 @@ The first path belongs to Knowledge Space. Concept to GDS allocations follow whe
 
 [ARD-06](../trace/ARD-06.md) → [SOC-06](../trace/SOC-06.md) → [SS-POWER](../trace/SS-POWER.md) → [IP-sys-S04](../trace/IP-sys-S04.md) → [V-sys-S04](../trace/V-sys-S04.md)
 
+**Micro Architecture Planning** · [MA-RAILS](../microarchitecture/MA-RAILS.md#ip-sys-s04) (primary)
+
 **요구사항** Vmon 경로는 12 V 한계를 지키고 베이스 다이는 통과 경로를, 코어 다이는 요구된 ESD 보호를 제공한다.
 
 **Concept to GDS · primary** `ARD-STACK` 적층·전력·온도 → `SOC-POWER` 전원과 클록 → `SS-RAILS` 전원 시퀀스 → `sys/S04`
@@ -101,6 +109,8 @@ The first path belongs to Knowledge Space. Concept to GDS allocations follow whe
 **[sys/S05](../../index.html#sdd/sys/S05) · Generate stable clocks from the external reference**
 
 [ARD-06](../trace/ARD-06.md) → [SOC-06](../trace/SOC-06.md) → [SS-POWER](../trace/SS-POWER.md) → [IP-sys-S05](../trace/IP-sys-S05.md) → [V-sys-S05](../trace/V-sys-S05.md)
+
+**Micro Architecture Planning** · [MA-CLK](../microarchitecture/MA-CLK.md#ip-sys-s05) (primary) · [MA-STA](../microarchitecture/MA-STA.md#ip-sys-s05) (shared)
 
 **요구사항** 100 MHz 외부 기준에서 필요한 내부 기준 및 800 MHz UCIe 사이드밴드 클록을 만들고 lock 이전에 사용하지 않는다.
 
@@ -128,6 +138,8 @@ The first path belongs to Knowledge Space. Concept to GDS allocations follow whe
 
 [ARD-06](../trace/ARD-06.md) → [SOC-06](../trace/SOC-06.md) → [SS-POWER](../trace/SS-POWER.md) → [IP-sys-S06](../trace/IP-sys-S06.md) → [V-sys-S06](../trace/V-sys-S06.md)
 
+**Micro Architecture Planning** · [MA-RAILS](../microarchitecture/MA-RAILS.md#ip-sys-s06) (primary)
+
 **요구사항** 일부 전원만 떨어져도 비인가 도메인에서 유효 명령이나 쓰기 응답이 생성되지 않고 복귀 후 오래된 거래가 남지 않는다.
 
 **Concept to GDS · primary** `ARD-STACK` 적층·전력·온도 → `SOC-POWER` 전원과 클록 → `SS-RAILS` 전원 시퀀스 → `sys/S06`
@@ -150,6 +162,8 @@ The first path belongs to Knowledge Space. Concept to GDS allocations follow whe
 **[sys/S07](../../index.html#sdd/sys/S07) · Read the boot settings and device identity**
 
 [ARD-06](../trace/ARD-06.md) → [SOC-06](../trace/SOC-06.md) → [SS-POWER](../trace/SS-POWER.md) → [IP-sys-S07](../trace/IP-sys-S07.md) → [V-sys-S07](../trace/V-sys-S07.md)
+
+**Micro Architecture Planning** · [MA-CLK](../microarchitecture/MA-CLK.md#ip-sys-s07) (primary)
 
 **요구사항** 지원 스트랩별 실제 기동 모드와 호스트가 읽은 장치 ID가 승인된 구성표에 일치한다.
 
@@ -174,6 +188,8 @@ The first path belongs to Knowledge Space. Concept to GDS allocations follow whe
 
 [ARD-06](../trace/ARD-06.md) → [SOC-06](../trace/SOC-06.md) → [SS-THERM](../trace/SS-THERM.md) → [IP-sys-S08](../trace/IP-sys-S08.md) → [V-sys-S08](../trace/V-sys-S08.md)
 
+**Micro Architecture Planning** · [MA-THERM](../microarchitecture/MA-THERM.md#ip-sys-s08) (primary)
+
 **요구사항** 0~105°C 동작 구간에서 베이스와 코어의 접합온도를 승인 오차 안에서 보고하고 IEEE 1500으로 읽을 수 있어야 한다.
 
 **Concept to GDS · primary** `ARD-STACK` 적층·전력·온도 → `SOC-HEAT` 열 보호 → `SS-THERM` 온도 관리 → `sys/S08`
@@ -196,6 +212,8 @@ The first path belongs to Knowledge Space. Concept to GDS allocations follow whe
 **[sys/S09](../../index.html#sdd/sys/S09) · Change the traffic rate at the right temperature**
 
 [ARD-06](../trace/ARD-06.md) → [SOC-06](../trace/SOC-06.md) → [SS-THERM](../trace/SS-THERM.md) → [IP-sys-S09](../trace/IP-sys-S09.md) → [V-sys-S09](../trace/V-sys-S09.md)
+
+**Micro Architecture Planning** · [MA-THERM](../microarchitecture/MA-THERM.md#ip-sys-s09) (primary)
 
 **요구사항** 정상·경량·심한 제한 상태가 온도 상승과 하강 문턱에 맞게 전환되고 모드별 허용 비트가 독립 동작한다.
 
@@ -226,6 +244,8 @@ The first path belongs to Knowledge Space. Concept to GDS allocations follow whe
 
 [ARD-06](../trace/ARD-06.md) → [SOC-06](../trace/SOC-06.md) → [SS-THERM](../trace/SS-THERM.md) → [IP-sys-S10](../trace/IP-sys-S10.md) → [V-sys-S10](../trace/V-sys-S10.md)
 
+**Micro Architecture Planning** · [MA-THERM](../microarchitecture/MA-THERM.md#ip-sys-s10) (primary)
+
 **요구사항** 짧은 CATTRIP도 TMON.CES에 기록하고 호스트가 해제하거나 전원을 내리기 전에는 리셋해도 보존한다.
 
 **Concept to GDS · primary** `ARD-STACK` 적층·전력·온도 → `SOC-HEAT` 열 보호 → `SS-THERM` 온도 관리 → `sys/S10`
@@ -253,6 +273,8 @@ The first path belongs to Knowledge Space. Concept to GDS allocations follow whe
 
 [ARD-06](../trace/ARD-06.md) → [SOC-06](../trace/SOC-06.md) → [SS-THERM](../trace/SS-THERM.md) → [IP-sys-S11](../trace/IP-sys-S11.md) → [V-sys-S11](../trace/V-sys-S11.md)
 
+**Micro Architecture Planning** · [MA-THERM](../microarchitecture/MA-THERM.md#ip-sys-s11) (primary)
+
 **요구사항** 온도 제한기의 누산·출력 비율이 기준 계산과 같고 제어 주기 변경 중 이중 갱신이 발생하지 않는다.
 
 **Concept to GDS · primary** `ARD-STACK` 적층·전력·온도 → `SOC-HEAT` 열 보호 → `SS-THERM` 온도 관리 → `sys/S11`
@@ -278,6 +300,8 @@ The first path belongs to Knowledge Space. Concept to GDS allocations follow whe
 
 [ARD-06](../trace/ARD-06.md) → [SOC-06](../trace/SOC-06.md) → [SS-THERM](../trace/SS-THERM.md) → [IP-sys-S12](../trace/IP-sys-S12.md) → [V-sys-S12](../trace/V-sys-S12.md)
 
+**Micro Architecture Planning** · [MA-THERM](../microarchitecture/MA-THERM.md#ip-sys-s12) (primary)
+
 **요구사항** 경량 제한 중 한 채널 리셋 후 벤치의 마지막 관찰 구간에서 최대·최소 할당 비율 차이가 0.02 미만이고 최고 온도가 100°C 미만이다.
 
 **Concept to GDS · primary** `ARD-STACK` 적층·전력·온도 → `SOC-HEAT` 열 보호 → `SS-THERM` 온도 관리 → `sys/S12`
@@ -300,6 +324,8 @@ The first path belongs to Knowledge Space. Concept to GDS allocations follow whe
 **[sys/S13](../../index.html#sdd/sys/S13) · Shut down safely if cooling fails**
 
 [ARD-06](../trace/ARD-06.md) → [SOC-06](../trace/SOC-06.md) → [SS-THERM](../trace/SS-THERM.md) → [IP-sys-S13](../trace/IP-sys-S13.md) → [V-sys-S13](../trace/V-sys-S13.md)
+
+**Micro Architecture Planning** · [MA-TRIP](../microarchitecture/MA-TRIP.md#ip-sys-s13) (primary)
 
 **요구사항** 과열 경보 뒤에도 온도가 상승하면 트래픽이 안전하게 종료되고 호스트에서 링크 오류와 종료 원인을 식별할 수 있어야 한다.
 
@@ -325,6 +351,8 @@ The first path belongs to Knowledge Space. Concept to GDS allocations follow whe
 **[sys/S14](../../index.html#sdd/sys/S14) · Handle a missing or stale temperature reading**
 
 [ARD-06](../trace/ARD-06.md) → [SOC-06](../trace/SOC-06.md) → [SS-THERM](../trace/SS-THERM.md) → [IP-sys-S14](../trace/IP-sys-S14.md) → [V-sys-S14](../trace/V-sys-S14.md)
+
+**Micro Architecture Planning** · [MA-TRIP](../microarchitecture/MA-TRIP.md#ip-sys-s14) (primary) · [MA-THERM](../microarchitecture/MA-THERM.md#ip-sys-s14) (shared)
 
 **요구사항** 센서 단선·고정·만료가 과열을 숨기지 않으며 최대 안전 시간 내에 보수적인 제한 상태로 전환한다.
 
@@ -355,6 +383,8 @@ The first path belongs to Knowledge Space. Concept to GDS allocations follow whe
 
 [ARD-06](../trace/ARD-06.md) → [SOC-06](../trace/SOC-06.md) → [SS-TEST](../trace/SS-TEST.md) → [IP-sys-S15](../trace/IP-sys-S15.md) → [V-sys-S15](../trace/V-sys-S15.md)
 
+**Micro Architecture Planning** · [MA-TEST](../microarchitecture/MA-TEST.md#ip-sys-s15) (primary)
+
 **요구사항** 14비트 WIR의 단일·절반·사분·전체 선택과 16개 WSO의 비트 순서가 표와 일치하고 비선택 채널에 부작용이 없어야 한다.
 
 **Concept to GDS · primary** `ARD-RELEASE` 물리 구현과 출하 검사 → `SOC-DFT` 생산 검사와 자가 진단 → `SS-TEST` 테스트 접근 → `sys/S15`
@@ -374,6 +404,8 @@ The first path belongs to Knowledge Space. Concept to GDS allocations follow whe
 **[sys/S16](../../index.html#sdd/sys/S16) · Keep direct access locked**
 
 [ARD-06](../trace/ARD-06.md) → [SOC-06](../trace/SOC-06.md) → [SS-TEST](../trace/SS-TEST.md) → [IP-sys-S16](../trace/IP-sys-S16.md) → [V-sys-S16](../trace/V-sys-S16.md)
+
+**Micro Architecture Planning** · [MA-ACCESS](../microarchitecture/MA-ACCESS.md#ip-sys-s16) (primary) · [MA-TEST](../microarchitecture/MA-TEST.md#ip-sys-s16) (shared)
 
 **요구사항** LOCKOUT을 1로 쓴 후 리셋으로 해제할 수 없고 전원 제거 후에만 초기화된다.
 
@@ -406,6 +438,8 @@ The first path belongs to Knowledge Space. Concept to GDS allocations follow whe
 
 [ARD-06](../trace/ARD-06.md) → [SOC-06](../trace/SOC-06.md) → [SS-TEST](../trace/SS-TEST.md) → [IP-sys-S17](../trace/IP-sys-S17.md) → [V-sys-S17](../trace/V-sys-S17.md)
 
+**Micro Architecture Planning** · [MA-ACCESS](../microarchitecture/MA-ACCESS.md#ip-sys-s17) (primary)
+
 **요구사항** DA[12]가 낮거나 LOCKOUT이 활성인 동안 DA를 통한 명령·데이터 관측 및 쓰기 효과가 없어야 한다.
 
 **Concept to GDS · primary** `ARD-RELEASE` 물리 구현과 출하 검사 → `SOC-TRUST` 현장 접근과 업데이트 → `SS-ACCESS` 현장 접근 → `sys/S17`
@@ -428,6 +462,8 @@ The first path belongs to Knowledge Space. Concept to GDS allocations follow whe
 
 [ARD-06](../trace/ARD-06.md) → [SOC-06](../trace/SOC-06.md) → [SS-TEST](../trace/SS-TEST.md) → [IP-sys-S18](../trace/IP-sys-S18.md) → [V-sys-S18](../trace/V-sys-S18.md)
 
+**Micro Architecture Planning** · [MA-BIST](../microarchitecture/MA-BIST.md#ip-sys-s18) (primary)
+
 **요구사항** 지원 BIST만 유휴 채널에서 시작한다. 일반 I/O가 진행 중이거나 다른 BIST가 실행 중이면 충돌 응답을 반환하고 데이터가 변경되지 않는다.
 
 **Concept to GDS · primary** `ARD-RELEASE` 물리 구현과 출하 검사 → `SOC-DFT` 생산 검사와 자가 진단 → `SS-BIST` 자가 진단 → `sys/S18`
@@ -447,6 +483,8 @@ The first path belongs to Knowledge Space. Concept to GDS allocations follow whe
 **[sys/S19](../../index.html#sdd/sys/S19) · Limit a write test to its selected range**
 
 [ARD-06](../trace/ARD-06.md) → [SOC-06](../trace/SOC-06.md) → [SS-TEST](../trace/SS-TEST.md) → [IP-sys-S19](../trace/IP-sys-S19.md) → [V-sys-S19](../trace/V-sys-S19.md)
+
+**Micro Architecture Planning** · [MA-BIST](../microarchitecture/MA-BIST.md#ip-sys-s19) (primary)
 
 **요구사항** 허용된 블록에만 패턴을 기록하고 정상 ECC·스크램블 경로를 거쳐 판독한 후 실패 주소와 오류 수를 보고한다.
 
@@ -468,6 +506,8 @@ The first path belongs to Knowledge Space. Concept to GDS allocations follow whe
 
 [ARD-06](../trace/ARD-06.md) → [SOC-06](../trace/SOC-06.md) → [SS-TEST](../trace/SS-TEST.md) → [IP-sys-S20](../trace/IP-sys-S20.md) → [V-sys-S20](../trace/V-sys-S20.md)
 
+**Micro Architecture Planning** · [MA-BIST](../microarchitecture/MA-BIST.md#ip-sys-s20) (primary)
+
 **요구사항** 읽기 검사 전후 매체 내용이 같고 64 B별 정정 셀 분포와 유실 페이지 수가 주입 내역과 일치한다.
 
 **Concept to GDS · primary** `ARD-RELEASE` 물리 구현과 출하 검사 → `SOC-DFT` 생산 검사와 자가 진단 → `SS-BIST` 자가 진단 → `sys/S20`
@@ -488,6 +528,8 @@ The first path belongs to Knowledge Space. Concept to GDS allocations follow whe
 
 [ARD-06](../trace/ARD-06.md) → [SOC-06](../trace/SOC-06.md) → [SS-TEST](../trace/SS-TEST.md) → [IP-sys-S21](../trace/IP-sys-S21.md) → [V-sys-S21](../trace/V-sys-S21.md)
 
+**Micro Architecture Planning** · [MA-BIST](../microarchitecture/MA-BIST.md#ip-sys-s21) (primary)
+
 **요구사항** tBIST_MAX 초과 시 호스트가 중단·리셋 절차를 수행하며 재기동 후 정상 운용 모드로 복귀해야 한다.
 
 **Concept to GDS · primary** `ARD-RELEASE` 물리 구현과 출하 검사 → `SOC-DFT` 생산 검사와 자가 진단 → `SS-BIST` 자가 진단 → `sys/S21`
@@ -507,6 +549,8 @@ The first path belongs to Knowledge Space. Concept to GDS allocations follow whe
 **[sys/S22](../../index.html#sdd/sys/S22) · Activate only a verified firmware image**
 
 [ARD-06](../trace/ARD-06.md) → [SOC-06](../trace/SOC-06.md) → [SS-TEST](../trace/SS-TEST.md) → [IP-sys-S22](../trace/IP-sys-S22.md) → [V-sys-S22](../trace/V-sys-S22.md)
+
+**Micro Architecture Planning** · [MA-UPDATE](../microarchitecture/MA-UPDATE.md#ip-sys-s22) (primary)
 
 **요구사항** 펌웨어 다운로드를 채택하면 손상·미확인 이미지나 전송 중단이 정상 이미지를 덮어쓰지 않아야 한다.
 
@@ -530,6 +574,8 @@ The first path belongs to Knowledge Space. Concept to GDS allocations follow whe
 
 [ARD-06](../trace/ARD-06.md) → [SOC-06](../trace/SOC-06.md) → [SS-TEST](../trace/SS-TEST.md) → [IP-sys-S23](../trace/IP-sys-S23.md) → [V-sys-S23](../trace/V-sys-S23.md)
 
+**Micro Architecture Planning** · [MA-ACCESS](../microarchitecture/MA-ACCESS.md#ip-sys-s23) (primary)
+
 **요구사항** 양산·고객·반품 상태의 허가표에서 금지한 DA·스캔·진단 접근은 민감 데이터를 노출하지 않아야 한다.
 
 **Concept to GDS · primary** `ARD-RELEASE` 물리 구현과 출하 검사 → `SOC-TRUST` 현장 접근과 업데이트 → `SS-ACCESS` 현장 접근 → `sys/S23`
@@ -549,6 +595,8 @@ The first path belongs to Knowledge Space. Concept to GDS allocations follow whe
 **[sys/S24](../../index.html#sdd/sys/S24) · Protect model data when power is removed**
 
 [ARD-06](../trace/ARD-06.md) → [SOC-06](../trace/SOC-06.md) → [SS-TEST](../trace/SS-TEST.md) → [IP-sys-S24](../trace/IP-sys-S24.md) → [V-sys-S24](../trace/V-sys-S24.md)
+
+**Micro Architecture Planning** · [MA-UPDATE](../microarchitecture/MA-UPDATE.md#ip-sys-s24) (primary)
 
 **요구사항** 제품의 잔류 데이터 보호 방식을 명시하고 폐기·반품·재할당 전에 이전 모델과 사용자 데이터가 허용되지 않은 경로에 남지 않아야 한다.
 
@@ -570,6 +618,8 @@ The first path belongs to Knowledge Space. Concept to GDS allocations follow whe
 
 [ARD-05](../trace/ARD-05.md) → [SOC-05](../trace/SOC-05.md) → [SS-PKG](../trace/SS-PKG.md) → [IP-sys-S25](../trace/IP-sys-S25.md) → [V-sys-S25](../trace/V-sys-S25.md)
 
+**Micro Architecture Planning** · [MA-QUAL](../microarchitecture/MA-QUAL.md#ip-sys-s25) (primary)
+
 **요구사항** 표 35에 따라 C2C는 인체모델 1,000 V와 소자대전모델 250 V, D2D는 소자대전모델 30 V의 지정 등급을 만족한다.
 
 **Concept to GDS · primary** `ARD-RELEASE` 물리 구현과 출하 검사 → `SOC-PACKAGE` 조립과 신뢰성 → `SS-QUAL` 양산 검증 → `sys/S25`
@@ -589,6 +639,8 @@ The first path belongs to Knowledge Space. Concept to GDS allocations follow whe
 **[sys/S26](../../index.html#sdd/sys/S26) · Protect power bumps at the package boundary**
 
 [ARD-05](../trace/ARD-05.md) → [SOC-05](../trace/SOC-05.md) → [SS-PKG](../trace/SS-PKG.md) → [IP-sys-S26](../trace/IP-sys-S26.md) → [V-sys-S26](../trace/V-sys-S26.md)
+
+**Micro Architecture Planning** · [MA-QUAL](../microarchitecture/MA-QUAL.md#ip-sys-s26) (primary)
 
 **요구사항** 제품 사양이 요구하는 전원 범프용 외부 보호 다이오드가 PCB 또는 인터포저에 연결돼야 한다.
 
@@ -610,6 +662,8 @@ The first path belongs to Knowledge Space. Concept to GDS allocations follow whe
 
 [ARD-05](../trace/ARD-05.md) → [SOC-05](../trace/SOC-05.md) → [SS-PKG](../trace/SS-PKG.md) → [IP-sys-S27](../trace/IP-sys-S27.md) → [V-sys-S27](../trace/V-sys-S27.md)
 
+**Micro Architecture Planning** · [MA-QUAL](../microarchitecture/MA-QUAL.md#ip-sys-s27) (primary)
+
 **요구사항** 표 33의 MTBF 2천만 시간과 AFR 0.04%에 대해 각 지표의 정의·반올림·관측 환경과 신뢰 한계를 문서화하여 충족을 입증한다.
 
 **Concept to GDS · primary** `ARD-RELEASE` 물리 구현과 출하 검사 → `SOC-PACKAGE` 조립과 신뢰성 → `SS-QUAL` 양산 검증 → `sys/S27`
@@ -629,6 +683,8 @@ The first path belongs to Knowledge Space. Concept to GDS allocations follow whe
 **[sys/S28](../../index.html#sdd/sys/S28) · Trace each die through assembly**
 
 [ARD-05](../trace/ARD-05.md) → [SOC-05](../trace/SOC-05.md) → [SS-PKG](../trace/SS-PKG.md) → [IP-sys-S28](../trace/IP-sys-S28.md) → [V-sys-S28](../trace/V-sys-S28.md)
+
+**Micro Architecture Planning** · [MA-QUAL](../microarchitecture/MA-QUAL.md#ip-sys-s28) (primary)
 
 **요구사항** 모든 출하 스택에서 각 다이의 로트·위치·리비전과 적층 전후 검사 및 수리 이력을 추적할 수 있다.
 
@@ -650,6 +706,8 @@ The first path belongs to Knowledge Space. Concept to GDS allocations follow whe
 
 [ARD-05](../trace/ARD-05.md) → [SOC-05](../trace/SOC-05.md) → [SS-PKG](../trace/SS-PKG.md) → [IP-sys-S29](../trace/IP-sys-S29.md) → [V-sys-S29](../trace/V-sys-S29.md)
 
+**Micro Architecture Planning** · [MA-QUAL](../microarchitecture/MA-QUAL.md#ip-sys-s29) (primary)
+
 **요구사항** 두 계산 다이와 네 스택을 동시에 동작시켰을 때 전원 강하·열·타이밍이 모두 승인된 코너 안에 있어야 한다.
 
 **Concept to GDS · primary** `ARD-RELEASE` 물리 구현과 출하 검사 → `SOC-PACKAGE` 조립과 신뢰성 → `SS-QUAL` 양산 검증 → `sys/S29`
@@ -670,6 +728,8 @@ The first path belongs to Knowledge Space. Concept to GDS allocations follow whe
 
 [ARD-05](../trace/ARD-05.md) → [SOC-05](../trace/SOC-05.md) → [SS-PKG](../trace/SS-PKG.md) → [IP-sys-S30](../trace/IP-sys-S30.md) → [V-sys-S30](../trace/V-sys-S30.md)
 
+**Micro Architecture Planning** · [MA-QUAL](../microarchitecture/MA-QUAL.md#ip-sys-s30) (primary)
+
 **요구사항** 모든 다이의 신호·전원·접지·미연결 핀에 대해 최종 레이아웃과 패키지 및 보드 넷리스트가 일치한다.
 
 **Concept to GDS · primary** `ARD-RELEASE` 물리 구현과 출하 검사 → `SOC-PACKAGE` 조립과 신뢰성 → `SS-QUAL` 양산 검증 → `sys/S30`
@@ -689,6 +749,8 @@ The first path belongs to Knowledge Space. Concept to GDS allocations follow whe
 **[sys/S31](../../index.html#sdd/sys/S31) · Resolve pending DMA transfers after link loss**
 
 [ARD-06](../trace/ARD-06.md) → [SOC-06](../trace/SOC-06.md) → [SS-QUAL](../trace/SS-QUAL.md) → [IP-sys-S31](../trace/IP-sys-S31.md) → [V-sys-S31](../trace/V-sys-S31.md)
+
+**Micro Architecture Planning** · [MA-DMA](../microarchitecture/MA-DMA.md#ip-sys-s31) (primary) · [MA-FAULT](../microarchitecture/MA-FAULT.md#ip-sys-s31) (shared) · [MA-HOST](../microarchitecture/MA-HOST.md#ip-sys-s31) (shared)
 
 **요구사항** HBM에서 NAND로 복사하는 도중 링크 손실이 발생해도 요청이 한 번만 완료되거나 명시적으로 실패한다. 부분 페이지가 정상으로 공개되지 않는다.
 
@@ -727,6 +789,8 @@ The first path belongs to Knowledge Space. Concept to GDS allocations follow whe
 
 [ARD-06](../trace/ARD-06.md) → [SOC-06](../trace/SOC-06.md) → [SS-QUAL](../trace/SS-QUAL.md) → [IP-sys-S32](../trace/IP-sys-S32.md) → [V-sys-S32](../trace/V-sys-S32.md)
 
+**Micro Architecture Planning** · [MA-ID](../microarchitecture/MA-ID.md#ip-sys-s32) (primary) · [MA-ISSUE](../microarchitecture/MA-ISSUE.md#ip-sys-s32) (shared)
+
 **요구사항** 타임아웃 뒤 도착한 응답이 다음 CPU 읽기의 응답으로 소비되지 않아야 한다.
 
 **Concept to GDS · primary** `ARD-DATA` 모델 데이터 무결성 → `SOC-ORDER` 읽기·쓰기 일관성 → `SS-ID` 거래 ID 관리 → `sys/S32`
@@ -758,6 +822,8 @@ The first path belongs to Knowledge Space. Concept to GDS allocations follow whe
 
 [ARD-06](../trace/ARD-06.md) → [SOC-06](../trace/SOC-06.md) → [SS-QUAL](../trace/SS-QUAL.md) → [IP-sys-S33](../trace/IP-sys-S33.md) → [V-sys-S33](../trace/V-sys-S33.md)
 
+**Micro Architecture Planning** · [MA-ID](../microarchitecture/MA-ID.md#ip-sys-s33) (primary)
+
 **요구사항** 이전 스텝의 그룹 읽기 반환과 다음 스텝에서 재사용한 번호의 데이터가 섞이지 않아야 한다.
 
 **Concept to GDS · primary** `ARD-DATA` 모델 데이터 무결성 → `SOC-ORDER` 읽기·쓰기 일관성 → `SS-ID` 거래 ID 관리 → `sys/S33`
@@ -780,6 +846,8 @@ The first path belongs to Knowledge Space. Concept to GDS allocations follow whe
 **[sys/S34](../../index.html#sdd/sys/S34) · Isolate a failed stack**
 
 [ARD-06](../trace/ARD-06.md) → [SOC-06](../trace/SOC-06.md) → [SS-QUAL](../trace/SS-QUAL.md) → [IP-sys-S34](../trace/IP-sys-S34.md) → [V-sys-S34](../trace/V-sys-S34.md)
+
+**Micro Architecture Planning** · [MA-FAULT](../microarchitecture/MA-FAULT.md#ip-sys-s34) (primary)
 
 **요구사항** 한 스택을 격리했을 때 정상 스택의 무관한 요청은 완료되고 손실된 주소에 대한 요청은 명시된 복구 또는 실패 경로를 따른다.
 
@@ -804,6 +872,8 @@ The first path belongs to Knowledge Space. Concept to GDS allocations follow whe
 
 [ARD-06](../trace/ARD-06.md) → [SOC-06](../trace/SOC-06.md) → [SS-QUAL](../trace/SS-QUAL.md) → [IP-sys-S35](../trace/IP-sys-S35.md) → [V-sys-S35](../trace/V-sys-S35.md)
 
+**Micro Architecture Planning** · [MA-FAULT](../microarchitecture/MA-FAULT.md#ip-sys-s35) (primary)
+
 **요구사항** 각 채널에서 복구 불가 페이지를 주입하면 정확한 스택·채널·주소가 기록되고 잘못된 추론 결과가 성공으로 공개되지 않는다.
 
 **Concept to GDS · primary** `ARD-CONTROL` 제어와 장애 처리 → `SOC-RECOVER` 전송 장애 처리 → `SS-FAULT` 패키지 장애 복구 → `sys/S35`
@@ -826,6 +896,8 @@ The first path belongs to Knowledge Space. Concept to GDS allocations follow whe
 **[sys/S36](../../index.html#sdd/sys/S36) · Keep every workload moving under mixed traffic**
 
 [ARD-06](../trace/ARD-06.md) → [SOC-06](../trace/SOC-06.md) → [SS-QUAL](../trace/SS-QUAL.md) → [IP-sys-S36](../trace/IP-sys-S36.md) → [V-sys-S36](../trace/V-sys-S36.md)
+
+**Micro Architecture Planning** · [MA-MEM](../microarchitecture/MA-MEM.md#ip-sys-s36) (primary)
 
 **요구사항** 정상 부하에서 CPU·DMA·계산 트래픽이 모두 승인된 꼬리 지연과 처리량 한계를 지키고 과부하에서도 영구 기아가 없어야 한다.
 
@@ -850,6 +922,8 @@ The first path belongs to Knowledge Space. Concept to GDS allocations follow whe
 
 [ARD-06](../trace/ARD-06.md) → [SOC-06](../trace/SOC-06.md) → [SS-QUAL](../trace/SS-QUAL.md) → [IP-sys-S37](../trace/IP-sys-S37.md) → [V-sys-S37](../trace/V-sys-S37.md)
 
+**Micro Architecture Planning** · [MA-STA](../microarchitecture/MA-STA.md#ip-sys-s37) (primary)
+
 **요구사항** 모든 비동기 경계의 데이터 일관성·리셋 해제·재수렴에 대해 미검토 위반이 없어야 한다.
 
 **Concept to GDS · primary** `ARD-RELEASE` 물리 구현과 출하 검사 → `SOC-PHYSICAL` 다이 구현과 타이밍 → `SS-STA` 클록·리셋 검증 → `sys/S37`
@@ -873,6 +947,8 @@ The first path belongs to Knowledge Space. Concept to GDS allocations follow whe
 **[sys/S38](../../index.html#sdd/sys/S38) · Identify incompatible hardware revisions**
 
 [ARD-06](../trace/ARD-06.md) → [SOC-06](../trace/SOC-06.md) → [SS-QUAL](../trace/SS-QUAL.md) → [IP-sys-S38](../trace/IP-sys-S38.md) → [V-sys-S38](../trace/V-sys-S38.md)
+
+**Micro Architecture Planning** · [MA-QUAL](../microarchitecture/MA-QUAL.md#ip-sys-s38) (primary)
 
 **요구사항** 지원하는 베이스·코어·계산 다이 리비전 조합만 기동하며 비호환 조합은 첫 쓰기 전에 진단 가능하게 중단한다.
 
