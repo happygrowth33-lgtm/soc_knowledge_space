@@ -17,6 +17,10 @@
 
 ## 추적과 실행
 
+[디렉터리 실험 목록](../data/experiments.json)에 명시된 로그는 각 시험에 연결한 요구사항에서만 집계한다. 예를 들어 `DIR-KV260`은 `nand/N29`, `need/retry`, `NAND-BW-02`에 해당한다. `nand/N30`의 이번 근거는 페이지 이동 시험인 `DIR-MOVE`다. 한 시험을 여러 요구사항에서 인용해도 시험 횟수는 늘어나지 않는다.
+
+수집기는 실행 폴더의 SHA-256 목록과 로그를 대조하고 보드 및 배선 후 결과가 XSim과 같은 상태 값을 반환했는지 검사한다. 기준 설계와 입력 해시가 다른 결과는 `variant`로 기록한다. `pass`는 해당 시험의 통과를 뜻하며 정식 설계 검증 판정은 별도로 관리한다. 배선 성공 여부와 setup, hold, slew 수치는 [물리 설계 보고서](../runs/2026-12-30-directory/README.md#physical-design) 또는 `physical_trial`에서 확인한다.
+
 ```sh
 make v8 DESIGN=../Anthropic_concept_to_gds
 make v8-check DESIGN=../Anthropic_concept_to_gds

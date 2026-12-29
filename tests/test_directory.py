@@ -7,6 +7,7 @@ import sqlite3
 import unittest
 
 from tools.context import collect
+from tools.v8 import directory_outcome
 
 ROOT = Path(__file__).resolve().parents[1]
 RUN = ROOT / "runs/2026-12-30-directory"
@@ -116,3 +117,27 @@ class Directory(unittest.TestCase):
         for link in re.findall(r"\]\(([^)]+)\)", read("README.md")):
             if not link.startswith("https://"):
                 self.assertTrue((RUN / link.split("#")[0]).exists(), link)
+
+    def test_v8_reads_each_measurement_only_for_its_declared_requirements(self):
+        links = {(r["requirement"], r["log"], r["id"])
+                 for r in self.db.execute("select * from requirement_run")}
+        rows = self.db.execute("select * from v8_result where run=?", (RUN.name,)).fetchall()
+        self.assertEqual(len(rows), len(links))
+        self.assertEqual({(r["id"], r["path"], r["test"].split(" · ")[0]) for r in rows}, links)
+        for r in rows:
+            self.assertEqual(r["outcome"], "pass")
+            self.assertIn(r["validity"], ("variant", "scenario"))
+            self.assertEqual(r["sha256"], hashlib.sha256((ROOT / r["path"]).read_bytes()).hexdigest())
+        self.assertFalse(self.db.execute(
+            "select 1 from v8_unmapped where path='data/experiments.json'").fetchone())
+
+    def test_v8_rejects_an_inconsistent_hardware_observation(self):
+        seed_words = re.findall(r"^DIR_CASE seed=(\w+) status=(\w+)", read("sim/xsim.log"), re.M)
+        ref = (("64", "4096", "12418"), seed_words)
+        probe = {"log":"fpga/board.log", "passed":4096, "total":4096}
+        log = read("fpga/board.log")
+        self.assertEqual(directory_outcome(probe, log, ref, True), "pass")
+        self.assertEqual(directory_outcome(probe, log, ref, False), "unknown")
+        wrong = log.replace(seed_words[0][1], "80200000", 1)
+        self.assertEqual(directory_outcome(probe, wrong, ref, True), "unknown")
+        self.assertEqual(directory_outcome(dict(probe, passed=4095), log, ref, True), "fail")

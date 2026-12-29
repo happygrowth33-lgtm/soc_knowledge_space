@@ -276,10 +276,43 @@ def lab_events(knowledge,design):
             yield key,prefix+p,lab["run"],state,name.split("/")[0],result,mismatch
 
 
+EXPERIMENTS = "data/experiments.json"
+
+
+def directory_outcome(sample, text, reference, consistent):
+    """Check a measured observation without upgrading it to a current SDD case."""
+    file = sample["log"]
+    total = sample["total"]
+    if not 0 <= sample["passed"] <= total or total <= 0:
+        raise ValueError("Invalid test count for " + file)
+    if sample["passed"] < total:
+        return "fail"
+    if file in ("sim/verilator.log", "sim/xsim.log"):
+        ok = consistent and int(reference[0][1]) == total
+    elif file == "fpga/board.log" or file.endswith("_gate.log"):
+        vectors = re.findall(r"^DIR_CASE seed=(\w+) status=(\w+)", text, re.M)
+        prefix = "BOARD" if file == "fpga/board.log" else "GATE"
+        cycles = sum(int(word, 16) & 0x7fff for _,word in vectors)
+        end = f"{prefix}_PASS seeds={len(vectors)} completions={total} cycles={cycles}"
+        ok = (consistent and vectors == reference[1] and int(reference[0][1]) == total
+              and end in text.splitlines())
+    elif file == "fpga/route.rpt":
+        counts = re.findall(r"# of (routable nets|fully routed nets|nets with routing errors)\.+\s*:\s*(\d+)", text)
+        ok = dict(counts) == {"routable nets":str(total), "fully routed nets":str(total),
+                              "nets with routing errors":"0"}
+    else:
+        groups = re.findall(r"TESTS=(\d+) PASS=(\d+) FAIL=(\d+) SKIP=(\d+)", text)
+        ok = sum(int(n) for n,_,_,_ in groups) == total and all(
+            n == passed and failed == skipped == "0" for n,passed,failed,skipped in groups)
+    return "pass" if ok else "unknown"
+
+
 def comparative_runs(knowledge, design):
     """Typed experiment bundles are observations. Never apply a patch or execute the contributing repo."""
     roots = sorted({p.rsplit("/",1)[0] for p in knowledge.changes if re.fullmatch(
         r"runs/[^/]+/SHA256SUMS",p) and knowledge.changes[p]!="D"})
+    ledger = (json.loads(knowledge.read(EXPERIMENTS))
+              if knowledge.changes.get(EXPERIMENTS) in ("A","M") else None)
     for root in roots:
         manifest={s[66:].removeprefix("./"):s[:64] for s in
                   knowledge.read(root+"/SHA256SUMS").decode().splitlines() if s}
@@ -287,12 +320,15 @@ def comparative_runs(knowledge, design):
         if not required.issubset(manifest):
             continue
         def checked(name):
+            if name not in manifest or ".." in Path(name).parts or Path(name).is_absolute():
+                raise ValueError("Unlisted experiment path "+name)
             raw=knowledge.read(root+"/"+name)
             if digest(raw)!=manifest[name]:
                 raise ValueError("Experiment checksum mismatch "+name)
             return raw.decode()
         targets=set(re.findall(r"wiki/trace/(IP-[\w.-]+)\.md",checked("README.md")))
-        if not targets:
+        explicit = ledger and root == "runs/" + ledger["run"]
+        if not targets and not explicit:
             continue
         hashes={row[66:]:row[:64] for row in checked("sim/sources.sha256").splitlines() if row}
         diff=[]
@@ -306,6 +342,22 @@ def comparative_runs(knowledge, design):
                    for text in logs]
         consistent=(summaries[0]==summaries[1] and len(summaries[0])==1 and cases[0]==cases[1]
                     and len(set(s for s,_ in cases[0]))==len(cases[0])==int(summaries[0][0][0])>0)
+        if explicit:
+            # In a mixed bundle, a page-move check and a directory probe have different targets.
+            reference = (summaries[0][0] if consistent else None, cases[0])
+            by_requirement = defaultdict(list)
+            for sample in ledger["checks"]:
+                file = sample["log"]
+                status = directory_outcome(sample, checked(file), reference, consistent)
+                label = (f"{sample['id']} · {sample['platform']} · "
+                         f"{sample['passed']}/{sample['total']} {sample['unit']}")
+                for key in sample["requirements"]:
+                    by_requirement[key].append((file,label,status))
+            if not by_requirement:
+                raise ValueError("No requirements in "+EXPERIMENTS)
+            for key,outcomes in by_requirement.items():
+                yield root,(),diff,outcomes,key
+            continue
         outcomes=[]
         for file in ("sim/verilator.log","sim/xsim.log"):
             label=Path(file).stem
@@ -318,7 +370,7 @@ def comparative_runs(knowledge, design):
                     passed=suite.get("passed",0)
                     status="fail" if suite.get("failed") else "pass" if passed>0 and suite.get("failed")==[] else "unknown"
                     outcomes.append((file,command+" · "+str(passed)+" passed",status))
-        yield root,targets,diff,outcomes
+        yield root,targets,diff,outcomes,None
 
 
 
@@ -358,17 +410,20 @@ def scan(knowledge,design):
         return bool(refs[path])
 
     handled=set()
-    for root,targets,diff,readings in comparative_runs(knowledge,design):
+    ledger_mapped=False
+    for root,targets,diff,readings,requirement in comparative_runs(knowledge,design):
         handled.add(root)
-        for target in targets:
-            k=by_ip.get(target)
-            if not k:
-                unresolved.add(("knowledge",root+"/README.md","unmapped experiment "+target))
+        ledger_mapped |= requirement is not None
+        source = EXPERIMENTS if requirement is not None else root+"/README.md"
+        for target in ([requirement] if requirement is not None else targets):
+            k=target if requirement is not None else by_ip.get(target)
+            if k not in requirements:
+                unresolved.add(("knowledge",source,"unmapped experiment "+target))
                 continue
             for name,test,status in readings:
                 path=root+"/"+name
                 record(k,knowledge,path,root.split("/")[-1],"experiment",test,status,"variant" if diff else "scenario")
-            impact(k,knowledge,root+"/README.md","variant" if diff else "scenario",", ".join(diff))
+            impact(k,knowledge,source,"variant" if diff else "scenario",", ".join(diff))
     tables={"data/architecture.toml","data/ard_details.toml","data/subsystems.tsv",
             "data/allocation.tsv","data/subsystem_acceptance.tsv",
             "data/extensions.tsv","data/design.json","data/hbf_checks.json",
@@ -380,6 +435,8 @@ def scan(knowledge,design):
             if path.startswith(MAP+"mapwork/") and path.endswith(("/dashboard.css","/dashboard.js")):
                 continue
             if repo is knowledge:
+                if path == EXPERIMENTS and ledger_mapped:
+                    continue
                 if any(path.startswith(root+"/") for root in handled):
                     continue
                 if path=="data/retests.json" and change=="D":

@@ -1,5 +1,9 @@
 # 변경 이력
 
+## 2026-12-30 · V8 measurement links
+
+The [V8 scanner](V8-guide.md) now reads each experiment's requirement list and checks its log against the run manifest. It links 11 measurements to 13 requirements through 42 references. The board, simulator and routed results share input vectors. Their entries retain the design mismatch for the patched directory and plane. The [revalidation queue](V8.md) reflects the committed evidence.
+
 ## 2026-12-30 · FPGA and OpenROAD results
 
 The [completed directory experiment](../runs/2026-12-30-directory/README.md) adds the physical board check, four read regression seeds, a reset testbench fix, three detailed routes, six corner analyses and three functional netlist replays. The board matched 64 simulated status words and returned to the original image. ASIC setup and slew remain open. The [database](../db/README.md) now links measurements to requirements through schema 9. Both dashboards and the context command use these links. The original review is unchanged.
