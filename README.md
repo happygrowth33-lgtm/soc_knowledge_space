@@ -1,5 +1,7 @@
 # SoC Knowledge Space
 
+**[Google Cloud · Read directory tests](wiki/cloud.md)** · 512 seeds per RTL variant · 32,768 completed reads per replay
+
 **[V8 · Retest queue](wiki/V8.md)** · [V8 dashboard (English)](sdd.html#nand/N30) · [Result collection rules (Korean)](wiki/V8-guide.md) · [CSV](wiki/v8.csv)
 
 Use the V8 filters to inspect changed requirements, see which design and test inputs differ and open the recorded results. The original acceptance decisions remain visible. Run `make v8` with both repositories checked out side by side to refresh the database and dashboards from committed Git inputs.

@@ -1,5 +1,9 @@
 # 변경 이력
 
+## 2026-12-30 · Cancellation and fill tests
+
+[Three RTL variants](cloud.md) passed the same XSim workload on Google Cloud. Fault injection detected both targeted errors. Physical implementation is tracked separately.
+
 ## 2026-12-30 · English SDD dashboard
 
 The [V8 tracker](../sdd.html) and [retest queue](V8.md) use English labels. The tracker reads titles and expectations from the English requirement table. [Display translations](../tools/en/sdd.tsv) follow the exact reviewed text for criteria, checks, actions and firmware side effects. A changed source phrase requires an updated entry. The published IDs and decisions still come from the database.
