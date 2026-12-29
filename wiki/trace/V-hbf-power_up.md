@@ -30,15 +30,15 @@ Integration test · [Power and reset](SS-POWER.md)
 
 [Run evidence](../../runs/2026-12-29-retry/README.md#startup) · [All follow-ups](../retests.md)
 
-## Read directory measurements · 2026-12-30
+## Read directory measurements
 
 Each row covers the stated stimulus. Some platforms replay the same vectors.
 
 | Platform | What ran | Result |
 | --- | --- | --- |
-| [Verilator](../../runs/2026-12-30-directory/sim/channel.log) | Exercise reset, link loss, page failures and reads during rewrites in a reduced channel. | 9/9 tests |
+| [DIR-CHANNEL](../../runs/2026-12-30-directory/sim/channel.log) · Verilator | Exercise reset, link loss, page failures and reads during rewrites in a reduced channel. | 9/9 tests |
 
-[RTL, configuration and limits](../../runs/2026-12-30-directory/README.md) · [Timing](PNR-hbf_rd_dir.md)
+[Grant probe](../../runs/2026-12-30-directory/README.md) · [Timing](PNR-hbf_rd_dir.md)
 
 ## 설계 기록 · 전원 인가와 READY 진입
 

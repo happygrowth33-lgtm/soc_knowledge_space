@@ -1,5 +1,9 @@
 # How to use the SoC knowledge base
 
+## Which requirements have run on the FPGA?
+
+Open [FPGA](../index.html#fpga/need/retry) in the local dashboard. The status filter shows the latest board run, earlier tests and IPs without a record. Select an IP and compare its measured behavior and remaining work. The [SDD tracker](../sdd.html#need/retry) also filters by KV260 evidence. The [FPGA matrix](FPGA.md) works directly on GitHub. A passing Vivado implementation alone does not count as a physical test.
+
 [Open the dashboard](../index.html) · [HBF requirements](HBF.md) · [SQLite database](../db/soc.sqlite) · [C register definitions](../include/hbf_regs.h)
 
 The dashboard opens on HBF. Choose **All areas** or **Reset** to see the full design. Use [Retests](../index.html#retest/nand/N30) for the latest measurements on the 28 originally blocked requirements. Each baseline and proposal retains its original review status.

@@ -16,15 +16,16 @@ Physical design · [hbf_rd_port](PNR-hbf_rd_port.md)
 
 Review the [subsystem test](SS-READ.md) and [Needs evidence](V-hbf-read_order.md) for this requirement.
 
-## Read directory measurements · 2026-12-30
+## Read directory measurements
 
 Each row covers the stated stimulus. Some platforms replay the same vectors.
 
 | Platform | What ran | Result |
 | --- | --- | --- |
-| [Verilator](../../runs/2026-12-30-directory/sim/read.log) | Run 30 read-path tests on 128 planes with the RTL BCH decoder for each of four seeds. | 120/120 tests |
+| [CLOUD-READ](../../runs/2026-12-30-cloud/sim/read.log) · Verilator | Run 30 read-path tests with the RTL BCH decoder on 128 planes for each of seeds 5–8. | 120/120 tests |
+| [DIR-READ](../../runs/2026-12-30-directory/sim/read.log) · Verilator | Run 30 read-path tests on 128 planes with the RTL BCH decoder for each of four seeds. | 120/120 tests |
 
-[RTL, configuration and limits](../../runs/2026-12-30-directory/README.md) · [Timing](PNR-hbf_rd_dir.md)
+[Grant probe](../../runs/2026-12-30-directory/README.md) · [Cancellation and retry](../../runs/2026-12-30-cloud/README.md) · [Timing](PNR-hbf_rd_dir.md)
 
 ## 설계 기록 · 동일 ID의 읽기 응답 순서
 

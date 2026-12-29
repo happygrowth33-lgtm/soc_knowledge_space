@@ -1,169 +1,603 @@
 {
-  "date": "2026-12-30",
-  "run": "2026-12-30-directory",
-  "checks": [
+  "runs": [
     {
-      "id": "DIR-XSIM",
-      "platform": "GCP XSim",
-      "summary": "Compare the previous and revised grant logic during stalls, queue drain and bypass.",
-      "passed": 4096,
-      "total": 4096,
-      "unit": "transfers",
-      "log": "sim/xsim.log",
-      "requirements": [
-        "nand/N29",
-        "need/retry",
-        "NAND-BW-02"
-      ]
+      "date": "2026-12-30",
+      "run": "2026-12-30-directory",
+      "checks": [
+        {
+          "id": "DIR-XSIM",
+          "platform": "GCP XSim",
+          "summary": "Compare the previous and revised grant logic during stalls, queue drain and bypass.",
+          "passed": 4096,
+          "total": 4096,
+          "unit": "transfers",
+          "log": "sim/xsim.log",
+          "requirements": [
+            "nand/N29",
+            "need/retry",
+            "NAND-BW-02"
+          ]
+        },
+        {
+          "id": "DIR-RTL",
+          "platform": "Verilator",
+          "summary": "Compare all grant payloads and active responses with the earlier directory on 64 seeds.",
+          "passed": 4096,
+          "total": 4096,
+          "unit": "transfers",
+          "log": "sim/verilator.log",
+          "requirements": [
+            "nand/N29",
+            "need/retry",
+            "NAND-BW-02"
+          ]
+        },
+        {
+          "id": "DIR-READ",
+          "platform": "Verilator",
+          "summary": "Run 30 read-path tests on 128 planes with the RTL BCH decoder for each of four seeds.",
+          "passed": 120,
+          "total": 120,
+          "unit": "tests",
+          "log": "sim/read.log",
+          "requirements": [
+            "need/retry",
+            "need/read_status",
+            "need/read_sizes",
+            "need/read_order",
+            "need/raw",
+            "need/ecc",
+            "need/batch",
+            "nand/N29",
+            "NAND-BW-02"
+          ]
+        },
+        {
+          "id": "DIR-MOVE",
+          "platform": "Verilator",
+          "summary": "Exercise page moves, verify the new payload and check both loss counters.",
+          "passed": 9,
+          "total": 9,
+          "unit": "tests",
+          "log": "sim/move.log",
+          "requirements": [
+            "need/retry",
+            "nand/N30",
+            "need/read_status",
+            "need/ecc",
+            "NAND-ECC-03"
+          ]
+        },
+        {
+          "id": "DIR-CHANNEL",
+          "platform": "Verilator",
+          "summary": "Exercise reset, link loss, page failures and reads during rewrites in a reduced channel.",
+          "passed": 9,
+          "total": 9,
+          "unit": "tests",
+          "log": "sim/channel.log",
+          "requirements": [
+            "need/power_up",
+            "need/soft_reset",
+            "need/ecc",
+            "need/read_status",
+            "need/raw"
+          ]
+        },
+        {
+          "id": "DIR-LATENCY",
+          "platform": "Verilator",
+          "summary": "At idle, a cold 4 KiB read completed in 149 ns after subtracting the modeled 2,000 ns sense time.",
+          "passed": 1,
+          "total": 1,
+          "unit": "suite",
+          "log": "sim/latency.log",
+          "requirements": [
+            "need/read_sizes",
+            "need/retry"
+          ]
+        },
+        {
+          "id": "DIR-FPGA",
+          "platform": "GCP Vivado",
+          "summary": "At 100 MHz the directory probe met setup and hold with zero route errors.",
+          "passed": 9493,
+          "total": 9493,
+          "unit": "routable nets",
+          "log": "fpga/route.rpt",
+          "requirements": [
+            "nand/N29",
+            "need/retry",
+            "NAND-BW-02"
+          ]
+        },
+        {
+          "id": "DIR-KV260",
+          "platform": "KV260 revB",
+          "summary": "Match the exact status and completion cycle of 64 seeds on physical hardware with synthetic flash responses.",
+          "passed": 4096,
+          "total": 4096,
+          "unit": "transfers",
+          "log": "fpga/board.log",
+          "requirements": [
+            "nand/N29",
+            "need/retry",
+            "NAND-BW-02"
+          ]
+        },
+        {
+          "id": "DIR-ONEHOT",
+          "platform": "Icarus Verilog",
+          "summary": "First selector route. Replay all XSim vectors on the routed netlist without SDF delays.",
+          "passed": 4096,
+          "total": 4096,
+          "unit": "transfers",
+          "log": "sim/onehot_gate.log",
+          "requirements": [
+            "nand/N29",
+            "need/retry",
+            "NAND-BW-02"
+          ]
+        },
+        {
+          "id": "DIR-ECO",
+          "platform": "Icarus Verilog",
+          "summary": "Global fanout repair. Replay all XSim vectors on the routed netlist without SDF delays.",
+          "passed": 4096,
+          "total": 4096,
+          "unit": "transfers",
+          "log": "sim/eco_gate.log",
+          "requirements": [
+            "nand/N29",
+            "need/retry",
+            "NAND-BW-02"
+          ]
+        },
+        {
+          "id": "DIR-FOCUS",
+          "platform": "Icarus Verilog",
+          "summary": "Targeted buffer repair. Replay all XSim vectors on the routed netlist without SDF delays.",
+          "passed": 4096,
+          "total": 4096,
+          "unit": "transfers",
+          "log": "sim/focus_gate.log",
+          "requirements": [
+            "nand/N29",
+            "need/retry",
+            "NAND-BW-02"
+          ]
+        }
+      ],
+      "title": "Grant probe"
     },
     {
-      "id": "DIR-RTL",
-      "platform": "Verilator",
-      "summary": "Compare all grant payloads and active responses with the earlier directory on 64 seeds.",
-      "passed": 4096,
-      "total": 4096,
-      "unit": "transfers",
-      "log": "sim/verilator.log",
-      "requirements": [
-        "nand/N29",
-        "need/retry",
-        "NAND-BW-02"
+      "run": "2026-12-30-cloud",
+      "date": "2026-12-30",
+      "title": "Cancellation and retry",
+      "checks": [
+        {
+          "id": "CLOUD-BOARD",
+          "platform": "KV260 revB",
+          "summary": "On hardware, compare all 512 result words and completion cycles for cancellation, first-fill failure and retry. Flash responses are synthetic.",
+          "passed": 32768,
+          "total": 32768,
+          "unit": "reads",
+          "log": "fpga/board.log",
+          "requirements": [
+            "need/retry",
+            "nand/N29",
+            "NAND-BW-02",
+            "need/read_status"
+          ]
+        },
+        {
+          "id": "CLOUD-BUILD",
+          "platform": "GCP Vivado",
+          "summary": "Implement the combined probe at 100 MHz and verify timing, connectivity and DRC.",
+          "passed": 10918,
+          "total": 10918,
+          "unit": "routable nets",
+          "log": "fpga/route.rpt",
+          "requirements": [
+            "need/retry",
+            "nand/N29",
+            "NAND-BW-02",
+            "need/read_status"
+          ]
+        },
+        {
+          "id": "CLOUD-XSIM",
+          "platform": "GCP XSim",
+          "summary": "Check the combined changes against the old directory and plane with stalls, invalidation, cancellation and retry.",
+          "passed": 32768,
+          "total": 32768,
+          "unit": "reads",
+          "log": "sim/xsim.log",
+          "requirements": [
+            "need/retry",
+            "nand/N29",
+            "NAND-BW-02",
+            "need/read_status"
+          ]
+        },
+        {
+          "id": "CLOUD-PREDECODE",
+          "platform": "GCP XSim",
+          "summary": "Repeat the stress test with only the request predecode change.",
+          "passed": 32768,
+          "total": 32768,
+          "unit": "reads",
+          "log": "sim/xsim_predecode.log",
+          "requirements": [
+            "need/retry",
+            "nand/N29",
+            "NAND-BW-02",
+            "need/read_status"
+          ],
+          "sources": "sim/predecode.sha256"
+        },
+        {
+          "id": "CLOUD-FILL",
+          "platform": "GCP XSim",
+          "summary": "Repeat the stress test with only the per-buffer fill comparison change.",
+          "passed": 32768,
+          "total": 32768,
+          "unit": "reads",
+          "log": "sim/xsim_fill.log",
+          "requirements": [
+            "need/retry",
+            "nand/N29",
+            "NAND-BW-02",
+            "need/read_status"
+          ],
+          "sources": "sim/fill.sha256"
+        },
+        {
+          "id": "CLOUD-RTL",
+          "platform": "Verilator",
+          "summary": "Check grants, retry levels, plane state and responses against the prior version for 512 seeds.",
+          "passed": 32768,
+          "total": 32768,
+          "unit": "reads",
+          "log": "sim/verilator.log",
+          "requirements": [
+            "need/retry",
+            "nand/N29",
+            "NAND-BW-02",
+            "need/read_status"
+          ]
+        },
+        {
+          "id": "CLOUD-READ",
+          "platform": "Verilator",
+          "summary": "Run 30 read-path tests with the RTL BCH decoder on 128 planes for each of seeds 5–8.",
+          "passed": 120,
+          "total": 120,
+          "unit": "tests",
+          "log": "sim/read.log",
+          "requirements": [
+            "need/retry",
+            "need/read_status",
+            "need/read_sizes",
+            "need/read_order",
+            "need/raw",
+            "need/ecc",
+            "need/batch",
+            "nand/N29",
+            "NAND-BW-02"
+          ]
+        },
+        {
+          "id": "CLOUD-LAT",
+          "platform": "Verilator",
+          "summary": "Measure idle read overhead at a 1 ns RTL clock, excluding modeled sense time.",
+          "passed": 1,
+          "total": 1,
+          "unit": "suite",
+          "log": "sim/lat.log",
+          "requirements": [
+            "need/retry",
+            "need/read_sizes"
+          ]
+        },
+        {
+          "id": "CLOUD-GL-PREDECODE",
+          "platform": "GCP Icarus",
+          "summary": "Replay all 512 stress vectors on the predecode routed netlist with zero delay.",
+          "passed": 32768,
+          "total": 32768,
+          "unit": "reads",
+          "log": "sim/predecode_gate.log",
+          "requirements": [
+            "need/retry",
+            "nand/N29",
+            "NAND-BW-02",
+            "need/read_status"
+          ],
+          "sources": "sim/predecode.sha256"
+        },
+        {
+          "id": "CLOUD-GL-FILL",
+          "platform": "GCP Icarus",
+          "summary": "Replay all 512 stress vectors on the fill routed netlist with zero delay.",
+          "passed": 32768,
+          "total": 32768,
+          "unit": "reads",
+          "log": "sim/fill_gate.log",
+          "requirements": [
+            "need/retry",
+            "nand/N29",
+            "NAND-BW-02",
+            "need/read_status"
+          ],
+          "sources": "sim/fill.sha256"
+        },
+        {
+          "id": "CLOUD-GL-BOTH",
+          "platform": "GCP Icarus",
+          "summary": "Replay all 512 stress vectors on the both routed netlist with zero delay.",
+          "passed": 32768,
+          "total": 32768,
+          "unit": "reads",
+          "log": "sim/both_gate.log",
+          "requirements": [
+            "need/retry",
+            "nand/N29",
+            "NAND-BW-02",
+            "need/read_status"
+          ]
+        },
+        {
+          "id": "CLOUD-GL-BOTH-TIMING",
+          "platform": "GCP Icarus",
+          "summary": "Replay all 512 stress vectors on the both_timing routed netlist with zero delay.",
+          "passed": 32768,
+          "total": 32768,
+          "unit": "reads",
+          "log": "sim/both_timing_gate.log",
+          "requirements": [
+            "need/retry",
+            "nand/N29",
+            "NAND-BW-02",
+            "need/read_status"
+          ]
+        },
+        {
+          "id": "CLOUD-GL-BOTH-CLUSTER",
+          "platform": "GCP Icarus",
+          "summary": "Replay all 512 stress vectors on the both_cluster routed netlist with zero delay.",
+          "passed": 32768,
+          "total": 32768,
+          "unit": "reads",
+          "log": "sim/both_cluster_gate.log",
+          "requirements": [
+            "need/retry",
+            "nand/N29",
+            "NAND-BW-02",
+            "need/read_status"
+          ]
+        },
+        {
+          "id": "CLOUD-GL-FILL-TIMING",
+          "platform": "GCP Icarus",
+          "summary": "Replay all 512 stress vectors on the fill_timing routed netlist with zero delay.",
+          "passed": 32768,
+          "total": 32768,
+          "unit": "reads",
+          "log": "sim/fill_timing_gate.log",
+          "requirements": [
+            "need/retry",
+            "nand/N29",
+            "NAND-BW-02",
+            "need/read_status"
+          ],
+          "sources": "sim/fill.sha256"
+        },
+        {
+          "id": "CLOUD-GL-PRE-TIMING",
+          "platform": "GCP Icarus",
+          "summary": "Replay all 512 stress vectors on the pre_timing routed netlist with zero delay.",
+          "passed": 32768,
+          "total": 32768,
+          "unit": "reads",
+          "log": "sim/pre_timing_gate.log",
+          "requirements": [
+            "need/retry",
+            "nand/N29",
+            "NAND-BW-02",
+            "need/read_status"
+          ],
+          "sources": "sim/predecode.sha256"
+        },
+        {
+          "id": "CLOUD-GL-ONEHOT-TIMING",
+          "platform": "GCP Icarus",
+          "summary": "Replay all 512 stress vectors on the onehot_timing routed netlist with zero delay.",
+          "passed": 32768,
+          "total": 32768,
+          "unit": "reads",
+          "log": "sim/onehot_timing_gate.log",
+          "requirements": [
+            "need/retry",
+            "nand/N29",
+            "NAND-BW-02",
+            "need/read_status"
+          ],
+          "sources": "sim/onehot.sha256"
+        },
+        {
+          "id": "CLOUD-GL-LOCAL-CLUSTER",
+          "platform": "GCP Icarus",
+          "summary": "Replay all 512 stress vectors on the local_cluster routed netlist with zero delay.",
+          "passed": 32768,
+          "total": 32768,
+          "unit": "reads",
+          "log": "sim/local_cluster_gate.log",
+          "requirements": [
+            "need/retry",
+            "nand/N29",
+            "NAND-BW-02",
+            "need/read_status"
+          ]
+        },
+        {
+          "id": "CLOUD-GL-LOCAL-FILL",
+          "platform": "GCP Icarus",
+          "summary": "Replay all 512 stress vectors on the local_fill routed netlist with zero delay.",
+          "passed": 32768,
+          "total": 32768,
+          "unit": "reads",
+          "log": "sim/local_fill_gate.log",
+          "requirements": [
+            "need/retry",
+            "nand/N29",
+            "NAND-BW-02",
+            "need/read_status"
+          ],
+          "sources": "sim/fill.sha256"
+        },
+        {
+          "id": "CLOUD-GL-LOCAL-BOTH",
+          "platform": "GCP Icarus",
+          "summary": "Replay all 512 stress vectors on the local_both routed netlist with zero delay.",
+          "passed": 32768,
+          "total": 32768,
+          "unit": "reads",
+          "log": "sim/local_both_gate.log",
+          "requirements": [
+            "need/retry",
+            "nand/N29",
+            "NAND-BW-02",
+            "need/read_status"
+          ]
+        },
+        {
+          "id": "CLOUD-GL-LOCAL-PRE",
+          "platform": "GCP Icarus",
+          "summary": "Replay all 512 stress vectors on the local_pre routed netlist with zero delay.",
+          "passed": 32768,
+          "total": 32768,
+          "unit": "reads",
+          "log": "sim/local_pre_gate.log",
+          "requirements": [
+            "need/retry",
+            "nand/N29",
+            "NAND-BW-02",
+            "need/read_status"
+          ],
+          "sources": "sim/predecode.sha256"
+        }
       ]
+    }
+  ],
+  "boards": [
+    {
+      "id": "K26-RETRY",
+      "title": "Retry state and Format 6",
+      "run": "2026-12-29-retry",
+      "setup_ns": 5.469,
+      "hold_ns": 0.02,
+      "bitstream": "ad5c3e47b15fd296703e0ff84b35500230d5bc01e84fc26068e4d526d594b231",
+      "checks": {
+        "nand/N29": [
+          "Scenario",
+          "16 synthetic plane outcomes and four host invalidations.",
+          "Verify the returned payload and terminal status at the host interface."
+        ],
+        "need/retry": [
+          "Scenario",
+          "Checked retry decisions in 16 controlled plane outcomes, including writer contention.",
+          "Measure voltage changes on a flash device and check returned bytes."
+        ],
+        "nand/N30": [
+          "Scenario",
+          "Checked the host retry state after four invalidations covering the same page, a neighbour, the same block and a different block.",
+          "The replacement payload was checked over 64 beats in simulation. Exercise a real move and compare the payload on hardware."
+        ],
+        "NAND-ECC-03": [
+          "Scenario",
+          "Exercised four page invalidation cases during host retry.",
+          "Page generation, data comparison, eviction and reset remain open on hardware."
+        ],
+        "need/read_status": [
+          "Component",
+          "Checked the plane's decision for 16 modeled outcomes.",
+          "Check host-visible status encoding, payload and error routing."
+        ],
+        "ucie/1014": [
+          "Component",
+          "Checked 765 header combinations and a 126-byte CRC input with 1,008 basis vectors, zeros and a ramp.",
+          "Test both flit halves, injected errors, receiver rejection and retry."
+        ],
+        "UCIE-CRC": [
+          "Component",
+          "Exercised the CRC function on 1,008 basis vectors plus all-zero and ramp patterns.",
+          "Validate both receiver halves and reject faulty traffic against an independent implementation."
+        ],
+        "need/ucie": [
+          "Component",
+          "Exercised the Format 6 header builder and CRC function in isolation.",
+          "Exercise negotiation, flow control, traffic recovery and a real peer."
+        ]
+      },
+      "board_pass": true
     },
     {
-      "id": "DIR-READ",
-      "platform": "Verilator",
-      "summary": "Run 30 read-path tests on 128 planes with the RTL BCH decoder for each of four seeds.",
-      "passed": 120,
-      "total": 120,
-      "unit": "tests",
-      "log": "sim/read.log",
-      "requirements": [
-        "need/retry",
-        "need/read_status",
-        "need/read_sizes",
-        "need/read_order",
-        "need/raw",
-        "need/ecc",
-        "need/batch",
-        "nand/N29",
-        "NAND-BW-02"
-      ]
+      "id": "K26-GRANT",
+      "title": "Directory grant and queue",
+      "run": "2026-12-30-directory",
+      "setup_ns": 4.1,
+      "hold_ns": 0.021,
+      "bitstream": "58eb240313295f23cb258b2881e1b9d51495885e06b18fb55e866fb4dbd5d06a",
+      "checks": {
+        "nand/N29": [
+          "Component",
+          "Checked the requested read level on 64 buffers under stalls.",
+          "This probe did not inject a bad fill or exhaust the retry limit."
+        ],
+        "need/retry": [
+          "Component",
+          "Checked stage propagation during 4,096 transfers.",
+          "Exercise retry decisions and physical voltage selection."
+        ],
+        "NAND-BW-02": [
+          "Component",
+          "Exercised 32 independent planes, queue drain and bypass for 64 seeds.",
+          "Test physical NAND units and bus ownership under a controlled long stall."
+        ]
+      },
+      "board_pass": true
     },
     {
-      "id": "DIR-MOVE",
-      "platform": "Verilator",
-      "summary": "Exercise page moves, verify the new payload and check both loss counters.",
-      "passed": 9,
-      "total": 9,
-      "unit": "tests",
-      "log": "sim/move.log",
-      "requirements": [
-        "need/retry",
-        "nand/N30",
-        "need/read_status",
-        "need/ecc",
-        "NAND-ECC-03"
-      ]
-    },
-    {
-      "id": "DIR-CHANNEL",
-      "platform": "Verilator",
-      "summary": "Exercise reset, link loss, page failures and reads during rewrites in a reduced channel.",
-      "passed": 9,
-      "total": 9,
-      "unit": "tests",
-      "log": "sim/channel.log",
-      "requirements": [
-        "need/power_up",
-        "need/soft_reset",
-        "need/ecc",
-        "need/read_status",
-        "need/raw"
-      ]
-    },
-    {
-      "id": "DIR-LATENCY",
-      "platform": "Verilator",
-      "summary": "At idle, a cold 4 KiB read completed in 149 ns after subtracting the modeled 2,000 ns sense time.",
-      "passed": 1,
-      "total": 1,
-      "unit": "suite",
-      "log": "sim/latency.log",
-      "requirements": [
-        "need/read_sizes",
-        "need/retry"
-      ]
-    },
-    {
-      "id": "DIR-FPGA",
-      "platform": "GCP Vivado",
-      "summary": "At 100 MHz the directory probe met setup and hold with zero route errors.",
-      "passed": 9493,
-      "total": 9493,
-      "unit": "routable nets",
-      "log": "fpga/route.rpt",
-      "requirements": [
-        "nand/N29",
-        "need/retry",
-        "NAND-BW-02"
-      ]
-    },
-    {
-      "id": "DIR-KV260",
-      "platform": "KV260 revB",
-      "summary": "Match the exact status and completion cycle of 64 seeds on physical hardware with synthetic flash responses.",
-      "passed": 4096,
-      "total": 4096,
-      "unit": "transfers",
-      "log": "fpga/board.log",
-      "requirements": [
-        "nand/N29",
-        "need/retry",
-        "NAND-BW-02"
-      ]
-    },
-    {
-      "id": "DIR-ONEHOT",
-      "platform": "Icarus Verilog",
-      "summary": "First selector route. Replay all XSim vectors on the routed netlist without SDF delays.",
-      "passed": 4096,
-      "total": 4096,
-      "unit": "transfers",
-      "log": "sim/onehot_gate.log",
-      "requirements": [
-        "nand/N29",
-        "need/retry",
-        "NAND-BW-02"
-      ]
-    },
-    {
-      "id": "DIR-ECO",
-      "platform": "Icarus Verilog",
-      "summary": "Global fanout repair. Replay all XSim vectors on the routed netlist without SDF delays.",
-      "passed": 4096,
-      "total": 4096,
-      "unit": "transfers",
-      "log": "sim/eco_gate.log",
-      "requirements": [
-        "nand/N29",
-        "need/retry",
-        "NAND-BW-02"
-      ]
-    },
-    {
-      "id": "DIR-FOCUS",
-      "platform": "Icarus Verilog",
-      "summary": "Targeted buffer repair. Replay all XSim vectors on the routed netlist without SDF delays.",
-      "passed": 4096,
-      "total": 4096,
-      "unit": "transfers",
-      "log": "sim/focus_gate.log",
-      "requirements": [
-        "nand/N29",
-        "need/retry",
-        "NAND-BW-02"
-      ]
+      "id": "K26-STRESS",
+      "title": "Cancellation and retry",
+      "run": "2026-12-30-cloud",
+      "setup_ns": 3.756,
+      "hold_ns": 0.02,
+      "bitstream": "cc9c67fd8f31b59c1a884ef80c772243b8496da1eaeacbecd992073015785f7a",
+      "checks": {
+        "need/retry": [
+          "Scenario",
+          "All 32,768 first fills failed as intended. The hardware checked a one-level increase and successful second fill on both buffers of all 32 planes.",
+          "The probe models the flash response. It does not measure physical voltage, payload integrity, host mode or retry exhaustion."
+        ],
+        "nand/N29": [
+          "Scenario",
+          "For 512 seeds the directory discarded cancelled offers, retried the right buffer once and stopped after success.",
+          "Check exhausted retries, host-directed levels, terminal errors and requester-visible data in the full path."
+        ],
+        "NAND-BW-02": [
+          "Component",
+          "The probe exercised 32 planes and checked stalled grant payloads through retry and transfer.",
+          "Measure bus ownership, independent physical LUN progress and sustained throughput with a stalled LUN."
+        ],
+        "need/read_status": [
+          "Component",
+          "After retry the directory returned the incremented level and zero error fields in g2_info on 32,768 reads.",
+          "This is the directory status. Check all final host response codes and data in the channel."
+        ]
+      },
+      "board_pass": true
     }
   ]
 }

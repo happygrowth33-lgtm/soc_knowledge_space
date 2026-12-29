@@ -20,6 +20,16 @@ Integration test · [Link retries](SS-REPLAY.md)
 
 [ucie_adapter_wrap](PNR-ucie_adapter_wrap.md) · Not run (previously clock tree) · review needed
 
+## FPGA evidence · KV260
+
+The scenarios below passed on the board. Product acceptance remains separate.
+
+| Board log | Scope | What passed | What remains |
+| --- | --- | --- | --- |
+| [K26-RETRY](../../runs/2026-12-29-retry/fpga/board.log) | Component | Exercised the CRC function on 1,008 basis vectors plus all-zero and ramp patterns. | Validate both receiver halves and reject faulty traffic against an independent implementation. |
+
+[Compare FPGA runs](../FPGA.md)
+
 ## 설계 기록 · 두 구간 CRC와 비트 순서
 
 [홈](../../README.md) · [전체 목록](index.md) · [판정 기준](../method.md) · [원문 목록](../../raw/README.md)

@@ -1,5 +1,7 @@
 # SoC knowledge space for LLMs
 
+For FPGA coverage, read [FPGA.md](FPGA.md) or query `fpga_status` and `fpga_evidence`. Use `python3 tools/context.py K26-STRESS --full` to inspect the latest probe. Report the IP ID, scope, board revision, measured behavior, remaining conditions and log path. Keep physical evidence separate from simulation, FPGA implementation, ASIC timing, formal acceptance and design freshness. Count distinct requirements once across overlapping runs.
+
 For cross-repository drift or new IDs, check [V8.1](V8.1.md). Report the versions from each source, the mapping method, pending changes and DB differences. A candidate mapping carries no acceptance credit.
 
 For changed inputs, read [V8](V8.md) and the `revalidation` object in `tools/context.py`. Report the source revision, result scope, input mismatch and remaining tests separately from `verification_status`. An unchanged item can still be blocked.

@@ -1,16 +1,20 @@
 # SoC Knowledge Space
 
-**[V8.1 · Sync Status](wiki/V8.1.md)** · [English dashboard](sdd.html#sys/S31) · [Version and mapping ledger](sync/state.json)
+**[FPGA verification by requirement](wiki/FPGA.md)** · [Interactive dashboard](index.html#fpga/need/retry) · [Google Cloud results](wiki/cloud.md) · [Physical KV260 log](runs/2026-12-30-cloud/fpga/board.log)
 
-**[Google Cloud · Read directory tests](wiki/cloud.md)** · 512 seeds per RTL variant · 32,768 completed reads per replay
+Four requirements have evidence from the latest KV260 run. Five more have evidence only from earlier probes. The other 253 have no recorded board test. Open a requirement to see the tested behavior, remaining work, board log and Vivado timing report.
+
+The [latest run](runs/2026-12-30-cloud/README.md) matched 512 seeds across simulation, the physical KV260 and twelve routed netlists. The selected OpenROAD layout passes hold, electrical and routing checks. Setup still misses 900 ps by 618.850 ps at SS and 158.997 ps at FF.
+
+**[V8.1 · Sync Status](wiki/V8.1.md)** · [English dashboard](sdd.html#sys/S31) · [Version and mapping ledger](sync/state.json)
 
 **[V8 · Retest queue](wiki/V8.md)** · [V8 dashboard (English)](sdd.html#nand/N30) · [Result collection rules (Korean)](wiki/V8-guide.md) · [CSV](wiki/v8.csv)
 
 Use the V8 filters to inspect changed requirements, see which design and test inputs differ and open the recorded results. The original acceptance decisions remain visible. Run `make v8` with both repositories checked out side by side to refresh the database and dashboards from committed Git inputs.
 
-**[30 December · Read directory experiment](runs/2026-12-30-directory/README.md)** · [RTL change](runs/2026-12-30-directory/directory.patch) · [KV260 results](runs/2026-12-30-directory/fpga/board.log) · [OpenROAD comparison](runs/2026-12-30-directory/README.md#physical-design)
+**[Earlier 64-seed directory experiment](runs/2026-12-30-directory/README.md)** · [RTL change](runs/2026-12-30-directory/directory.patch) · [KV260 results](runs/2026-12-30-directory/fpga/board.log) · [OpenROAD comparison](runs/2026-12-30-directory/README.md#physical-design)
 
-Google Cloud XSim, Verilator, a physical KV260 and three routed netlists matched all 64 status words for 4,096 directory transfers. The 128-plane RTL regression passed 120 of 120 tests. At 900 ps the selected OpenROAD layout passes hold and routing checks but misses setup by 712.413 ps at SS and 189.682 ps at FF. [Trace the results to the retry requirement](wiki/trace/IP-hbf-retry.md).
+Google Cloud XSim, Verilator, a physical KV260 and three routed netlists matched all 64 status words for 4,096 directory transfers. The 128-plane RTL regression passed 120 of 120 tests. At 900 ps the earlier OpenROAD layout passes hold and routing checks but misses setup by 712.413 ps at SS and 189.682 ps at FF. [Trace the results to the retry requirement](wiki/trace/IP-hbf-retry.md).
 
 **[Retests of the 28 blocked requirements](wiki/retests.md)** · [RTL changes and run report](runs/2026-12-29-retry/README.md) · [Filter by outcome](index.html#retest/nand/N30)
 

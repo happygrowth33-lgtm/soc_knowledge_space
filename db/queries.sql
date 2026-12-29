@@ -122,6 +122,20 @@ SELECT name,corner,period_ps,setup_ps,hold_ps,setup_tns_ps,area_um2,
        drc,electrical,result,selected,report
 FROM physical_trial WHERE block='hbf_rd_dir' ORDER BY corner DESC,setup_ps DESC;
 
+-- Count IPs once across all physical runs.
+SELECT fpga_status, COUNT(*) AS requirements
+FROM fpga_status GROUP BY fpga_status;
+
+-- Inspect physical observations and the corresponding review path.
+SELECT s.ard, s.subsystem, s.ip, s.verification, e.probe, e.coverage,
+       e.tested, e.remaining, e.board_log
+FROM fpga_status AS s JOIN fpga_evidence AS e ON e.requirement=s.id
+WHERE e.latest=1 ORDER BY s.id;
+
+-- Keep non-target periods separate from the 900 ps scorecard.
+SELECT routing_report, MIN(period_ps) AS first_passing_sample_ps
+FROM layout_window WHERE timing_met=1 GROUP BY routing_report;
+
 -- V8.1 publication, current versions and mapping decisions
 SELECT * FROM sync_snapshot;
 SELECT * FROM sync_source ORDER BY repo;

@@ -50,6 +50,26 @@
    "title_en": "Read from all channels at once",
    "summary_en": "Measure useful bytes across all 16 independent channels. Verify that the host can read 3.072 TB/s from one stack at speed grade 3.",
    "experiments": [
+    "CLOUD-BOARD",
+    "CLOUD-BUILD",
+    "CLOUD-FILL",
+    "CLOUD-GL-BOTH",
+    "CLOUD-GL-BOTH-CLUSTER",
+    "CLOUD-GL-BOTH-TIMING",
+    "CLOUD-GL-FILL",
+    "CLOUD-GL-FILL-TIMING",
+    "CLOUD-GL-LOCAL-BOTH",
+    "CLOUD-GL-LOCAL-CLUSTER",
+    "CLOUD-GL-LOCAL-FILL",
+    "CLOUD-GL-LOCAL-PRE",
+    "CLOUD-GL-ONEHOT-TIMING",
+    "CLOUD-GL-PRE-TIMING",
+    "CLOUD-GL-PREDECODE",
+    "CLOUD-LAT",
+    "CLOUD-PREDECODE",
+    "CLOUD-READ",
+    "CLOUD-RTL",
+    "CLOUD-XSIM",
     "DIR-CHANNEL",
     "DIR-LATENCY",
     "DIR-MOVE",
@@ -64,6 +84,26 @@
    "title_en": "Read from all channels at once",
    "summary_en": "Measure useful bytes across all 16 independent channels. Verify that the host can read 3.072 TB/s from one stack at speed grade 3.",
    "experiments": [
+    "CLOUD-BOARD",
+    "CLOUD-BUILD",
+    "CLOUD-FILL",
+    "CLOUD-GL-BOTH",
+    "CLOUD-GL-BOTH-CLUSTER",
+    "CLOUD-GL-BOTH-TIMING",
+    "CLOUD-GL-FILL",
+    "CLOUD-GL-FILL-TIMING",
+    "CLOUD-GL-LOCAL-BOTH",
+    "CLOUD-GL-LOCAL-CLUSTER",
+    "CLOUD-GL-LOCAL-FILL",
+    "CLOUD-GL-LOCAL-PRE",
+    "CLOUD-GL-ONEHOT-TIMING",
+    "CLOUD-GL-PRE-TIMING",
+    "CLOUD-GL-PREDECODE",
+    "CLOUD-LAT",
+    "CLOUD-PREDECODE",
+    "CLOUD-READ",
+    "CLOUD-RTL",
+    "CLOUD-XSIM",
     "DIR-CHANNEL",
     "DIR-LATENCY",
     "DIR-MOVE",
@@ -127,6 +167,26 @@
    "title_en": "Host reads",
    "summary_en": "Preserve response order for each ID and return the correct page data and status after writes.",
    "experiments": [
+    "CLOUD-BOARD",
+    "CLOUD-BUILD",
+    "CLOUD-FILL",
+    "CLOUD-GL-BOTH",
+    "CLOUD-GL-BOTH-CLUSTER",
+    "CLOUD-GL-BOTH-TIMING",
+    "CLOUD-GL-FILL",
+    "CLOUD-GL-FILL-TIMING",
+    "CLOUD-GL-LOCAL-BOTH",
+    "CLOUD-GL-LOCAL-CLUSTER",
+    "CLOUD-GL-LOCAL-FILL",
+    "CLOUD-GL-LOCAL-PRE",
+    "CLOUD-GL-ONEHOT-TIMING",
+    "CLOUD-GL-PRE-TIMING",
+    "CLOUD-GL-PREDECODE",
+    "CLOUD-LAT",
+    "CLOUD-PREDECODE",
+    "CLOUD-READ",
+    "CLOUD-RTL",
+    "CLOUD-XSIM",
     "DIR-CHANNEL",
     "DIR-LATENCY",
     "DIR-MOVE",
@@ -335,7 +395,7 @@
     "boundary": "Track the logical address, physical block, mapping generation and retry level independently. The project models 4 KiB pages. Real cell distributions and retention limits depend on the selected die.",
     "acceptance": "Move or rewrite a page between attempts and cut power on both sides of each mapping update. Require one complete mapping after restart. Reads must return the expected committed version or a defined error. No stale success, torn page or false loss is acceptable.",
     "firmware": "Save RDCFG, BLKCFG, COPY, the retry level and the faulting address. Record the original and replacement block before retrying. Preserve the last-spare warning and the retirement map.",
-    "open": "The earlier host rewrite returned a false 0x4 on one of 64 transfers. The revised read plane passed both rewrite tests across four seeds. Define page-version handling after tag eviction, reset and concurrent writes. The directory matched 4,096 simulated transfers on the KV260 with modeled flash. At a 900 ps period the selected directory route still misses setup by 712.413 ps at SS and 189.682 ps at FF. Resolve remaining slew violations before signoff.",
+    "open": "The earlier host rewrite returned a false 0x4 on one of 64 transfers. The revised read plane passed both rewrite tests across four seeds. Define page-version handling after tag eviction, reset and concurrent writes. The physical KV260 matched 512 simulated results across 32,768 reads using modeled flash. At 900 ps the revised directory misses setup by 618.850 ps at SS and 158.997 ps at FF. Hold, slew, capacitance and detailed routing passed on the selected layout. Close setup and validate host data with real flash.",
     "related": [
      "ARD-01",
      "ARD-06",
@@ -345,6 +405,26 @@
    "title_en": "Keep NAND data intact during recovery",
    "summary_en": "Return the correct version of each page across retries, block replacement and restarts. Tell the host when recovery fails.",
    "experiments": [
+    "CLOUD-BOARD",
+    "CLOUD-BUILD",
+    "CLOUD-FILL",
+    "CLOUD-GL-BOTH",
+    "CLOUD-GL-BOTH-CLUSTER",
+    "CLOUD-GL-BOTH-TIMING",
+    "CLOUD-GL-FILL",
+    "CLOUD-GL-FILL-TIMING",
+    "CLOUD-GL-LOCAL-BOTH",
+    "CLOUD-GL-LOCAL-CLUSTER",
+    "CLOUD-GL-LOCAL-FILL",
+    "CLOUD-GL-LOCAL-PRE",
+    "CLOUD-GL-ONEHOT-TIMING",
+    "CLOUD-GL-PRE-TIMING",
+    "CLOUD-GL-PREDECODE",
+    "CLOUD-LAT",
+    "CLOUD-PREDECODE",
+    "CLOUD-READ",
+    "CLOUD-RTL",
+    "CLOUD-XSIM",
     "DIR-CHANNEL",
     "DIR-ECO",
     "DIR-FOCUS",
@@ -366,6 +446,26 @@
    "title_en": "Keep NAND data intact during recovery",
    "summary_en": "Return the correct version of each page across retries, block replacement and restarts. Tell the host when recovery fails.",
    "experiments": [
+    "CLOUD-BOARD",
+    "CLOUD-BUILD",
+    "CLOUD-FILL",
+    "CLOUD-GL-BOTH",
+    "CLOUD-GL-BOTH-CLUSTER",
+    "CLOUD-GL-BOTH-TIMING",
+    "CLOUD-GL-FILL",
+    "CLOUD-GL-FILL-TIMING",
+    "CLOUD-GL-LOCAL-BOTH",
+    "CLOUD-GL-LOCAL-CLUSTER",
+    "CLOUD-GL-LOCAL-FILL",
+    "CLOUD-GL-LOCAL-PRE",
+    "CLOUD-GL-ONEHOT-TIMING",
+    "CLOUD-GL-PRE-TIMING",
+    "CLOUD-GL-PREDECODE",
+    "CLOUD-LAT",
+    "CLOUD-PREDECODE",
+    "CLOUD-READ",
+    "CLOUD-RTL",
+    "CLOUD-XSIM",
     "DIR-CHANNEL",
     "DIR-ECO",
     "DIR-FOCUS",
@@ -508,6 +608,26 @@
    "title_en": "Error correction and retry",
    "summary_en": "Keep the same page version when changing the read voltage. Report warnings and failures accurately.",
    "experiments": [
+    "CLOUD-BOARD",
+    "CLOUD-BUILD",
+    "CLOUD-FILL",
+    "CLOUD-GL-BOTH",
+    "CLOUD-GL-BOTH-CLUSTER",
+    "CLOUD-GL-BOTH-TIMING",
+    "CLOUD-GL-FILL",
+    "CLOUD-GL-FILL-TIMING",
+    "CLOUD-GL-LOCAL-BOTH",
+    "CLOUD-GL-LOCAL-CLUSTER",
+    "CLOUD-GL-LOCAL-FILL",
+    "CLOUD-GL-LOCAL-PRE",
+    "CLOUD-GL-ONEHOT-TIMING",
+    "CLOUD-GL-PRE-TIMING",
+    "CLOUD-GL-PREDECODE",
+    "CLOUD-LAT",
+    "CLOUD-PREDECODE",
+    "CLOUD-READ",
+    "CLOUD-RTL",
+    "CLOUD-XSIM",
     "DIR-CHANNEL",
     "DIR-ECO",
     "DIR-FOCUS",
@@ -1242,6 +1362,25 @@
    "title_en": "Keep NAND fast and reliable over time",
    "summary_en": "Measure how much data the flash can supply after retries, maintenance and thermal limits. Check how wear changes the result.",
    "experiments": [
+    "CLOUD-BOARD",
+    "CLOUD-BUILD",
+    "CLOUD-FILL",
+    "CLOUD-GL-BOTH",
+    "CLOUD-GL-BOTH-CLUSTER",
+    "CLOUD-GL-BOTH-TIMING",
+    "CLOUD-GL-FILL",
+    "CLOUD-GL-FILL-TIMING",
+    "CLOUD-GL-LOCAL-BOTH",
+    "CLOUD-GL-LOCAL-CLUSTER",
+    "CLOUD-GL-LOCAL-FILL",
+    "CLOUD-GL-LOCAL-PRE",
+    "CLOUD-GL-ONEHOT-TIMING",
+    "CLOUD-GL-PRE-TIMING",
+    "CLOUD-GL-PREDECODE",
+    "CLOUD-PREDECODE",
+    "CLOUD-READ",
+    "CLOUD-RTL",
+    "CLOUD-XSIM",
     "DIR-ECO",
     "DIR-FOCUS",
     "DIR-FPGA",
@@ -1261,6 +1400,25 @@
    "title_en": "Keep NAND fast and reliable over time",
    "summary_en": "Measure how much data the flash can supply after retries, maintenance and thermal limits. Check how wear changes the result.",
    "experiments": [
+    "CLOUD-BOARD",
+    "CLOUD-BUILD",
+    "CLOUD-FILL",
+    "CLOUD-GL-BOTH",
+    "CLOUD-GL-BOTH-CLUSTER",
+    "CLOUD-GL-BOTH-TIMING",
+    "CLOUD-GL-FILL",
+    "CLOUD-GL-FILL-TIMING",
+    "CLOUD-GL-LOCAL-BOTH",
+    "CLOUD-GL-LOCAL-CLUSTER",
+    "CLOUD-GL-LOCAL-FILL",
+    "CLOUD-GL-LOCAL-PRE",
+    "CLOUD-GL-ONEHOT-TIMING",
+    "CLOUD-GL-PRE-TIMING",
+    "CLOUD-GL-PREDECODE",
+    "CLOUD-PREDECODE",
+    "CLOUD-READ",
+    "CLOUD-RTL",
+    "CLOUD-XSIM",
     "DIR-ECO",
     "DIR-FOCUS",
     "DIR-FPGA",
@@ -1303,6 +1461,25 @@
    "title_en": "NAND bandwidth",
    "summary_en": "Compare the limits of planes, logical units, the scheduler and the bus with measured throughput.",
    "experiments": [
+    "CLOUD-BOARD",
+    "CLOUD-BUILD",
+    "CLOUD-FILL",
+    "CLOUD-GL-BOTH",
+    "CLOUD-GL-BOTH-CLUSTER",
+    "CLOUD-GL-BOTH-TIMING",
+    "CLOUD-GL-FILL",
+    "CLOUD-GL-FILL-TIMING",
+    "CLOUD-GL-LOCAL-BOTH",
+    "CLOUD-GL-LOCAL-CLUSTER",
+    "CLOUD-GL-LOCAL-FILL",
+    "CLOUD-GL-LOCAL-PRE",
+    "CLOUD-GL-ONEHOT-TIMING",
+    "CLOUD-GL-PRE-TIMING",
+    "CLOUD-GL-PREDECODE",
+    "CLOUD-PREDECODE",
+    "CLOUD-READ",
+    "CLOUD-RTL",
+    "CLOUD-XSIM",
     "DIR-ECO",
     "DIR-FOCUS",
     "DIR-FPGA",
@@ -2640,7 +2817,31 @@
    ],
    "title_en": "Coordinate retries between the host and device",
    "summary_en": "Check the read level and stopping rule for both retry modes. Report the final outcome to the right requester.",
+   "fpga_probes": [
+    "K26-RETRY",
+    "K26-GRANT",
+    "K26-STRESS"
+   ],
    "experiments": [
+    "CLOUD-BOARD",
+    "CLOUD-BUILD",
+    "CLOUD-XSIM",
+    "CLOUD-PREDECODE",
+    "CLOUD-FILL",
+    "CLOUD-RTL",
+    "CLOUD-READ",
+    "CLOUD-GL-PREDECODE",
+    "CLOUD-GL-FILL",
+    "CLOUD-GL-BOTH",
+    "CLOUD-GL-BOTH-TIMING",
+    "CLOUD-GL-BOTH-CLUSTER",
+    "CLOUD-GL-FILL-TIMING",
+    "CLOUD-GL-PRE-TIMING",
+    "CLOUD-GL-ONEHOT-TIMING",
+    "CLOUD-GL-LOCAL-CLUSTER",
+    "CLOUD-GL-LOCAL-FILL",
+    "CLOUD-GL-LOCAL-BOTH",
+    "CLOUD-GL-LOCAL-PRE",
     "DIR-XSIM",
     "DIR-RTL",
     "DIR-READ",
@@ -2660,7 +2861,31 @@
    "observation": null,
    "title_en": "Coordinate retries between the host and device",
    "summary_en": "Check the read level and stopping rule for both retry modes. Report the final outcome to the right requester.",
+   "fpga_probes": [
+    "K26-RETRY",
+    "K26-GRANT",
+    "K26-STRESS"
+   ],
    "experiments": [
+    "CLOUD-BOARD",
+    "CLOUD-BUILD",
+    "CLOUD-XSIM",
+    "CLOUD-PREDECODE",
+    "CLOUD-FILL",
+    "CLOUD-RTL",
+    "CLOUD-READ",
+    "CLOUD-GL-PREDECODE",
+    "CLOUD-GL-FILL",
+    "CLOUD-GL-BOTH",
+    "CLOUD-GL-BOTH-TIMING",
+    "CLOUD-GL-BOTH-CLUSTER",
+    "CLOUD-GL-FILL-TIMING",
+    "CLOUD-GL-PRE-TIMING",
+    "CLOUD-GL-ONEHOT-TIMING",
+    "CLOUD-GL-LOCAL-CLUSTER",
+    "CLOUD-GL-LOCAL-FILL",
+    "CLOUD-GL-LOCAL-BOTH",
+    "CLOUD-GL-LOCAL-PRE",
     "DIR-XSIM",
     "DIR-RTL",
     "DIR-READ",
@@ -2699,6 +2924,9 @@
     "remaining": "Firmware must restart at level 0 after a write, even if the tag has been evicted. Qualify concurrent callers and check the version after eviction.",
     "report": "runs/2026-12-29-retry/README.md#retry"
    },
+   "fpga_probes": [
+    "K26-RETRY"
+   ],
    "experiments": [
     "DIR-MOVE"
    ]
@@ -2719,6 +2947,9 @@
     "remaining": "Firmware must restart at level 0 after a write, even if the tag has been evicted. Qualify concurrent callers and check the version after eviction.",
     "report": "runs/2026-12-29-retry/README.md#retry"
    },
+   "fpga_probes": [
+    "K26-RETRY"
+   ],
    "experiments": [
     "DIR-MOVE"
    ]
@@ -3559,6 +3790,7 @@
    "title_en": "Let a batch request release waiting reads",
    "summary_en": "A batch hint should release pending reads across ports and planes without waiting for the timer. Without a hint, honor the configured delay.",
    "experiments": [
+    "CLOUD-READ",
     "DIR-READ"
    ]
   },
@@ -3572,6 +3804,7 @@
    "title_en": "Let a batch request release waiting reads",
    "summary_en": "A batch hint should release pending reads across ports and planes without waiting for the timer. Without a hint, honor the configured delay.",
    "experiments": [
+    "CLOUD-READ",
     "DIR-READ"
    ]
   },
@@ -3795,6 +4028,7 @@
     "report": "runs/2026-12-29-retry/README.md#retry"
    },
    "experiments": [
+    "CLOUD-READ",
     "DIR-READ",
     "DIR-MOVE",
     "DIR-CHANNEL"
@@ -3817,6 +4051,7 @@
     "report": "runs/2026-12-29-retry/README.md#retry"
    },
    "experiments": [
+    "CLOUD-READ",
     "DIR-READ",
     "DIR-MOVE",
     "DIR-CHANNEL"
@@ -4686,6 +4921,7 @@
    "title_en": "Read the latest write to an address",
    "summary_en": "Return the new data or report a pending write with 0xA. Never return an older copy as a successful read.",
    "experiments": [
+    "CLOUD-READ",
     "DIR-READ",
     "DIR-CHANNEL"
    ]
@@ -4700,6 +4936,7 @@
    "title_en": "Read the latest write to an address",
    "summary_en": "Return the new data or report a pending write with 0xA. Never return an older copy as a successful read.",
    "experiments": [
+    "CLOUD-READ",
     "DIR-READ",
     "DIR-CHANNEL"
    ]
@@ -4788,6 +5025,7 @@
    "title_en": "Return reads in order for each ID",
    "summary_en": "Keep the original order for requests that share an ID. Independent IDs may finish in a different order.",
    "experiments": [
+    "CLOUD-READ",
     "DIR-READ"
    ]
   },
@@ -4801,6 +5039,7 @@
    "title_en": "Return reads in order for each ID",
    "summary_en": "Keep the original order for requests that share an ID. Independent IDs may finish in a different order.",
    "experiments": [
+    "CLOUD-READ",
     "DIR-READ"
    ]
   },
@@ -4841,6 +5080,8 @@
    "title_en": "Keep each read inside one page",
    "summary_en": "Accept aligned reads from 64 bytes to 4 KiB in 64-byte steps. Reject a burst that crosses a 4 KiB page boundary.",
    "experiments": [
+    "CLOUD-READ",
+    "CLOUD-LAT",
     "DIR-READ",
     "DIR-LATENCY"
    ]
@@ -4855,6 +5096,8 @@
    "title_en": "Keep each read inside one page",
    "summary_en": "Accept aligned reads from 64 bytes to 4 KiB in 64-byte steps. Reject a burst that crosses a 4 KiB page boundary.",
    "experiments": [
+    "CLOUD-READ",
+    "CLOUD-LAT",
     "DIR-READ",
     "DIR-LATENCY"
    ]
@@ -4927,7 +5170,30 @@
     "remaining": "Repeat the complete status matrix under concurrent traffic, tag eviction and multiple channel configurations.",
     "report": "runs/2026-12-29-retry/README.md#retry"
    },
+   "fpga_probes": [
+    "K26-RETRY",
+    "K26-STRESS"
+   ],
    "experiments": [
+    "CLOUD-BOARD",
+    "CLOUD-BUILD",
+    "CLOUD-XSIM",
+    "CLOUD-PREDECODE",
+    "CLOUD-FILL",
+    "CLOUD-RTL",
+    "CLOUD-READ",
+    "CLOUD-GL-PREDECODE",
+    "CLOUD-GL-FILL",
+    "CLOUD-GL-BOTH",
+    "CLOUD-GL-BOTH-TIMING",
+    "CLOUD-GL-BOTH-CLUSTER",
+    "CLOUD-GL-FILL-TIMING",
+    "CLOUD-GL-PRE-TIMING",
+    "CLOUD-GL-ONEHOT-TIMING",
+    "CLOUD-GL-LOCAL-CLUSTER",
+    "CLOUD-GL-LOCAL-FILL",
+    "CLOUD-GL-LOCAL-BOTH",
+    "CLOUD-GL-LOCAL-PRE",
     "DIR-READ",
     "DIR-MOVE",
     "DIR-CHANNEL"
@@ -4949,7 +5215,30 @@
     "remaining": "Repeat the complete status matrix under concurrent traffic, tag eviction and multiple channel configurations.",
     "report": "runs/2026-12-29-retry/README.md#retry"
    },
+   "fpga_probes": [
+    "K26-RETRY",
+    "K26-STRESS"
+   ],
    "experiments": [
+    "CLOUD-BOARD",
+    "CLOUD-BUILD",
+    "CLOUD-XSIM",
+    "CLOUD-PREDECODE",
+    "CLOUD-FILL",
+    "CLOUD-RTL",
+    "CLOUD-READ",
+    "CLOUD-GL-PREDECODE",
+    "CLOUD-GL-FILL",
+    "CLOUD-GL-BOTH",
+    "CLOUD-GL-BOTH-TIMING",
+    "CLOUD-GL-BOTH-CLUSTER",
+    "CLOUD-GL-FILL-TIMING",
+    "CLOUD-GL-PRE-TIMING",
+    "CLOUD-GL-ONEHOT-TIMING",
+    "CLOUD-GL-LOCAL-CLUSTER",
+    "CLOUD-GL-LOCAL-FILL",
+    "CLOUD-GL-LOCAL-BOTH",
+    "CLOUD-GL-LOCAL-PRE",
     "DIR-READ",
     "DIR-MOVE",
     "DIR-CHANNEL"
@@ -5142,7 +5431,32 @@
    ],
    "title_en": "Retry a read at a different voltage",
    "summary_en": "Check both host and device retries. At every step, verify the requested level, retry limit, final status and returned data.",
+   "fpga_probes": [
+    "K26-RETRY",
+    "K26-GRANT",
+    "K26-STRESS"
+   ],
    "experiments": [
+    "CLOUD-BOARD",
+    "CLOUD-BUILD",
+    "CLOUD-XSIM",
+    "CLOUD-PREDECODE",
+    "CLOUD-FILL",
+    "CLOUD-RTL",
+    "CLOUD-READ",
+    "CLOUD-LAT",
+    "CLOUD-GL-PREDECODE",
+    "CLOUD-GL-FILL",
+    "CLOUD-GL-BOTH",
+    "CLOUD-GL-BOTH-TIMING",
+    "CLOUD-GL-BOTH-CLUSTER",
+    "CLOUD-GL-FILL-TIMING",
+    "CLOUD-GL-PRE-TIMING",
+    "CLOUD-GL-ONEHOT-TIMING",
+    "CLOUD-GL-LOCAL-CLUSTER",
+    "CLOUD-GL-LOCAL-FILL",
+    "CLOUD-GL-LOCAL-BOTH",
+    "CLOUD-GL-LOCAL-PRE",
     "DIR-XSIM",
     "DIR-RTL",
     "DIR-READ",
@@ -5164,7 +5478,32 @@
    "observation": null,
    "title_en": "Retry a read at a different voltage",
    "summary_en": "Check both host and device retries. At every step, verify the requested level, retry limit, final status and returned data.",
+   "fpga_probes": [
+    "K26-RETRY",
+    "K26-GRANT",
+    "K26-STRESS"
+   ],
    "experiments": [
+    "CLOUD-BOARD",
+    "CLOUD-BUILD",
+    "CLOUD-XSIM",
+    "CLOUD-PREDECODE",
+    "CLOUD-FILL",
+    "CLOUD-RTL",
+    "CLOUD-READ",
+    "CLOUD-LAT",
+    "CLOUD-GL-PREDECODE",
+    "CLOUD-GL-FILL",
+    "CLOUD-GL-BOTH",
+    "CLOUD-GL-BOTH-TIMING",
+    "CLOUD-GL-BOTH-CLUSTER",
+    "CLOUD-GL-FILL-TIMING",
+    "CLOUD-GL-PRE-TIMING",
+    "CLOUD-GL-ONEHOT-TIMING",
+    "CLOUD-GL-LOCAL-CLUSTER",
+    "CLOUD-GL-LOCAL-FILL",
+    "CLOUD-GL-LOCAL-BOTH",
+    "CLOUD-GL-LOCAL-PRE",
     "DIR-XSIM",
     "DIR-RTL",
     "DIR-READ",
@@ -5680,7 +6019,10 @@
     "summary": "Both RTL link configurations completed their startup trials, and the integrated channels recovered after reset. The isolated Format 6 checks passed on KV260.",
     "remaining": "Qualify the HBF profile, silent loss and duplication handling, and interoperability with an independent peer.",
     "report": "runs/2026-12-29-retry/README.md#startup"
-   }
+   },
+   "fpga_probes": [
+    "K26-RETRY"
+   ]
   },
   {
    "id": "V-hbf-ucie",
@@ -5697,7 +6039,10 @@
     "summary": "Both RTL link configurations completed their startup trials, and the integrated channels recovered after reset. The isolated Format 6 checks passed on KV260.",
     "remaining": "Qualify the HBF profile, silent loss and duplication handling, and interoperability with an independent peer.",
     "report": "runs/2026-12-29-retry/README.md#startup"
-   }
+   },
+   "fpga_probes": [
+    "K26-RETRY"
+   ]
   },
   {
    "id": "IP-hbf-wear",
@@ -8659,7 +9004,10 @@
    ],
    "title_en": "Protect the flit header and both CRCs",
    "summary_en": "Compare the header and each half of the flit against the reference encoding. Check the response to injected bit errors.",
-   "note_en": "The corrected CRC matched the reference on 1,008 single-bit inputs. The result covers the CRC unit. Link interoperability still needs a separate test."
+   "note_en": "The corrected CRC matched the reference on 1,008 single-bit inputs. The result covers the CRC unit. Link interoperability still needs a separate test.",
+   "fpga_probes": [
+    "K26-RETRY"
+   ]
   },
   {
    "id": "V-ucie-1014",
@@ -8670,7 +9018,10 @@
    "observation": "수정한 표준 모드 CRC와 참조 회로의 단위 벡터 1,008개가 일치했다. 링크 전체 적합성은 미판정이다.",
    "title_en": "Protect the flit header and both CRCs",
    "summary_en": "Compare the header and each half of the flit against the reference encoding. Check the response to injected bit errors.",
-   "note_en": "The corrected CRC matched the reference on 1,008 single-bit inputs. The result covers the CRC unit. Link interoperability still needs a separate test."
+   "note_en": "The corrected CRC matched the reference on 1,008 single-bit inputs. The result covers the CRC unit. Link interoperability still needs a separate test.",
+   "fpga_probes": [
+    "K26-RETRY"
+   ]
   },
   {
    "id": "IP-ucie-1064",
@@ -9511,7 +9862,30 @@
    ],
    "title_en": "Overlap reads across independent planes",
    "summary_en": "Stall one logical unit. Check that another unit can make progress while shared buses, buffers and busy planes have only one owner.",
+   "fpga_probes": [
+    "K26-GRANT",
+    "K26-STRESS"
+   ],
    "experiments": [
+    "CLOUD-BOARD",
+    "CLOUD-BUILD",
+    "CLOUD-XSIM",
+    "CLOUD-PREDECODE",
+    "CLOUD-FILL",
+    "CLOUD-RTL",
+    "CLOUD-READ",
+    "CLOUD-GL-PREDECODE",
+    "CLOUD-GL-FILL",
+    "CLOUD-GL-BOTH",
+    "CLOUD-GL-BOTH-TIMING",
+    "CLOUD-GL-BOTH-CLUSTER",
+    "CLOUD-GL-FILL-TIMING",
+    "CLOUD-GL-PRE-TIMING",
+    "CLOUD-GL-ONEHOT-TIMING",
+    "CLOUD-GL-LOCAL-CLUSTER",
+    "CLOUD-GL-LOCAL-FILL",
+    "CLOUD-GL-LOCAL-BOTH",
+    "CLOUD-GL-LOCAL-PRE",
     "DIR-XSIM",
     "DIR-RTL",
     "DIR-READ",
@@ -9532,7 +9906,30 @@
    "observation": null,
    "title_en": "Overlap reads across independent planes",
    "summary_en": "Stall one logical unit. Check that another unit can make progress while shared buses, buffers and busy planes have only one owner.",
+   "fpga_probes": [
+    "K26-GRANT",
+    "K26-STRESS"
+   ],
    "experiments": [
+    "CLOUD-BOARD",
+    "CLOUD-BUILD",
+    "CLOUD-XSIM",
+    "CLOUD-PREDECODE",
+    "CLOUD-FILL",
+    "CLOUD-RTL",
+    "CLOUD-READ",
+    "CLOUD-GL-PREDECODE",
+    "CLOUD-GL-FILL",
+    "CLOUD-GL-BOTH",
+    "CLOUD-GL-BOTH-TIMING",
+    "CLOUD-GL-BOTH-CLUSTER",
+    "CLOUD-GL-FILL-TIMING",
+    "CLOUD-GL-PRE-TIMING",
+    "CLOUD-GL-ONEHOT-TIMING",
+    "CLOUD-GL-LOCAL-CLUSTER",
+    "CLOUD-GL-LOCAL-FILL",
+    "CLOUD-GL-LOCAL-BOTH",
+    "CLOUD-GL-LOCAL-PRE",
     "DIR-XSIM",
     "DIR-RTL",
     "DIR-READ",
@@ -9724,6 +10121,9 @@
     "remaining": "Define a host-visible version contract. The resident tag cannot identify past rewrites after eviction or reset.",
     "report": "runs/2026-12-29-retry/README.md#retry"
    },
+   "fpga_probes": [
+    "K26-RETRY"
+   ],
    "experiments": [
     "DIR-MOVE"
    ]
@@ -9745,6 +10145,9 @@
     "remaining": "Define a host-visible version contract. The resident tag cannot identify past rewrites after eviction or reset.",
     "report": "runs/2026-12-29-retry/README.md#retry"
    },
+   "fpga_probes": [
+    "K26-RETRY"
+   ],
    "experiments": [
     "DIR-MOVE"
    ]
@@ -10500,7 +10903,10 @@
     }
    ],
    "title_en": "Check both halves of each flit",
-   "summary_en": "Compare both CRCs with the reference circuit using 1,008 single-bit inputs, all zeros and a byte ramp. A bad half must never reach the host as valid data."
+   "summary_en": "Compare both CRCs with the reference circuit using 1,008 single-bit inputs, all zeros and a byte ramp. A bad half must never reach the host as valid data.",
+   "fpga_probes": [
+    "K26-RETRY"
+   ]
   },
   {
    "id": "V-UCIE-CRC",
@@ -10511,7 +10917,10 @@
    "proposal": true,
    "observation": null,
    "title_en": "Check both halves of each flit",
-   "summary_en": "Compare both CRCs with the reference circuit using 1,008 single-bit inputs, all zeros and a byte ramp. A bad half must never reach the host as valid data."
+   "summary_en": "Compare both CRCs with the reference circuit using 1,008 single-bit inputs, all zeros and a byte ramp. A bad half must never reach the host as valid data.",
+   "fpga_probes": [
+    "K26-RETRY"
+   ]
   },
   {
    "id": "IP-UCIE-REPLAY",
@@ -13238,36 +13647,148 @@
      "setup_tns_ps": 0.0
     },
     {
-     "name": "focus_ss",
+     "name": "cloud_local_both_ss",
      "block": "hbf_rd_dir",
      "corner": "SS",
      "period_ps": 900,
-     "setup_ps": -712.413,
-     "hold_ps": 32.84,
+     "setup_ps": -618.85,
+     "hold_ps": 48.708,
      "drc": 0,
-     "electrical": 18,
+     "electrical": 0,
      "result": "Setup open",
      "selected": 1,
-     "report": "runs/2026-12-30-directory/asap7/focus_ss/route.log",
-     "routing_report": "runs/2026-12-30-directory/asap7/focus_ss/route.log",
-     "area_um2": 3529.0,
-     "setup_tns_ps": -1022018.188
+     "report": "runs/2026-12-30-cloud/asap7/local_both/ss/route.log",
+     "routing_report": "runs/2026-12-30-cloud/asap7/local_both/ss/route.log",
+     "area_um2": 3778.0,
+     "setup_tns_ps": -858046.25,
+     "samples": [
+      [
+       900,
+       -618.85,
+       48.708,
+       -858046.25
+      ],
+      [
+       4000,
+       393.081,
+       48.708,
+       0.0
+      ],
+      [
+       2450,
+       -29.85,
+       48.708,
+       -74.202
+      ],
+      [
+       3225,
+       207.081,
+       48.708,
+       0.0
+      ],
+      [
+       2825,
+       111.081,
+       48.708,
+       0.0
+      ],
+      [
+       2625,
+       36.65,
+       48.708,
+       0.0
+      ],
+      [
+       2525,
+       -1.35,
+       48.708,
+       -1.35
+      ],
+      [
+       2575,
+       17.65,
+       48.708,
+       0.0
+      ],
+      [
+       2550,
+       8.15,
+       48.708,
+       0.0
+      ]
+     ]
     },
     {
-     "name": "focus_ff",
+     "name": "cloud_local_both_ff",
      "block": "hbf_rd_dir",
      "corner": "FF",
      "period_ps": 900,
-     "setup_ps": -189.682,
-     "hold_ps": 8.127,
+     "setup_ps": -158.997,
+     "hold_ps": 14.454,
      "drc": 0,
-     "electrical": 14,
+     "electrical": 0,
      "result": "Setup open",
      "selected": 1,
-     "report": "runs/2026-12-30-directory/asap7/focus_ff/route.log",
-     "routing_report": "runs/2026-12-30-directory/asap7/focus_ss/route.log",
-     "area_um2": 3529.0,
-     "setup_tns_ps": -133406.609
+     "report": "runs/2026-12-30-cloud/asap7/local_both/ff/route.log",
+     "routing_report": "runs/2026-12-30-cloud/asap7/local_both/ss/route.log",
+     "area_um2": 3778.0,
+     "setup_tns_ps": -64044.562,
+     "samples": [
+      [
+       900,
+       -158.997,
+       14.454,
+       -64044.562
+      ],
+      [
+       4000,
+       659.14,
+       14.454,
+       0.0
+      ],
+      [
+       2450,
+       287.14,
+       14.454,
+       0.0
+      ],
+      [
+       3225,
+       473.14,
+       14.454,
+       0.0
+      ],
+      [
+       2825,
+       377.14,
+       14.454,
+       0.0
+      ],
+      [
+       2625,
+       329.14,
+       14.454,
+       0.0
+      ],
+      [
+       2525,
+       305.14,
+       14.454,
+       0.0
+      ],
+      [
+       2575,
+       317.14,
+       14.454,
+       0.0
+      ],
+      [
+       2550,
+       311.14,
+       14.454,
+       0.0
+      ]
+     ]
     }
    ]
   },

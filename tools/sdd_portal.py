@@ -39,6 +39,7 @@ def render(db):
              test_plan=english(r["test_plan"]) if r["link_state"]=="proposal" else plan,
              v8=items[k],followup=data("select retest_status,measurement,next_action,report from blocker_review where id=?"),
              experiments=data("select platform,passed,total,unit,report,id,log from requirement_run where requirement=? order by id"),
+             fpga=data("select probe,coverage,tested,remaining,board_log,timing_report,latest from fpga_evidence where requirement=? order by latest desc,probe"),
              paths=data("select ard,soc,subsystem,role from sdd_path where id=? order by role,subsystem"),
              steps=[[step,op,english(stage+" · "+check).replace(" | ", " · ", 1)]
                     for step,op,stage,check in data("select step,operation,stage,check_text from sdd_operation where id=? order by step")],

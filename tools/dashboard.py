@@ -55,7 +55,7 @@ def table(head, rows):
 
 
 def tag(state):
-    color = {"Scenario passed":"good","Partial":"warn","Awaiting evidence":"warn","Setup open":"stop",
+    color = {"Latest board run":"good","Earlier board run":"warn","Scenario passed":"good","Partial":"warn","Awaiting evidence":"warn","Setup open":"stop",
              "pass":"good","tested":"good","accepted":"good","대상":"good","gap":"warn",
              "blocked":"stop","older":"warn","weak":"warn","no test":"stop",
              "no result":"warn","검토":"warn"}.get(state,"")
@@ -64,7 +64,7 @@ def tag(state):
 
 def render(db):
     db.row_factory = sqlite3.Row
-    data = {k:[] for k in ("arch","req","retest","hbf","draft","spec","fw","fault","pnr","sdd")}
+    data = {k:[] for k in ("arch","req","retest","fpga","hbf","draft","spec","fw","fault","pnr","sdd")}
 
     def query(sql,*args):
         return db.execute(sql,args).fetchall()
@@ -189,6 +189,41 @@ def render(db):
             "p."+where+" "+s["topic"]+" "+" ".join(x[0] for x in items))
 
     outcomes = {r["id"]:r for r in query("select * from blocker_review order by report is null,scope,id")}
+    fpga = {r["id"]:r for r in query("""select * from fpga_status
+        order by case fpga_status when 'Latest board run' then 1 when 'Earlier board run' then 2
+        when 'Build only' then 3 else 4 end, strongest_coverage desc, id""")}
+    board = {}
+    for r in query("select * from fpga_evidence order by latest desc, probe"):
+        board.setdefault(r["requirement"], []).append(r)
+    def board_link(k):
+        row = fpga[k]
+        text = row["fpga_status"]
+        if row["board_runs"]:
+            text += " · "+row["strongest_coverage"].lower()+" passed"
+        return jump("fpga", k, "FPGA · "+text)
+    for k,row in fpga.items():
+        r = req[k]
+        body = f'<p class="lead">{e(r["expectation"])}</p>'
+        body += jump("draft" if r["scope"]=="proposal" else "req",k,"Requirement and pass criteria")
+        body += jump("sdd",k,"SDD and review")
+        if k not in board:
+            body += "<p>No physical KV260 evidence is linked to this requirement. Simulator and P&amp;R results are tracked separately.</p>"
+        for t in board.get(k, []):
+            body += f'<h3>{e(t["probe"])} · {e(t["title"])}</h3>'
+            if t["board_log"]:
+                body += (f'<p><b>KV260 · {e(t["coverage"].lower())} passed</b> · '
+                         f'<a href="{e(t["board_log"])}">Physical board log</a></p>'
+                         f'<p>{e(t["tested"])}</p><aside><b>Remaining work</b><p>{e(t["remaining"])}</p></aside>')
+            else:
+                body += '<p>Build only. No physical board run recorded.</p>'
+            body += (f'<p><a href="{e(t["timing_report"])}">Vivado timing</a> · 100 MHz · '
+                     f'Setup {t["setup_ns"]:+.3f} ns · Hold {t["hold_ns"]:+.3f} ns · '
+                     f'<a href="{e(t["route_report"])}">Route</a></p>'
+                     f'<small>Bitstream SHA-256 · {e(t["bitstream_sha256"][:16])}…</small>')
+        body += '<p><a href="wiki/FPGA.md">FPGA verification matrix</a> · '+link(r["verification"],"Verification record")+'</p>'
+        terms = [r["subsystem"],r["ard"],r["ip"],r["verification"]]
+        terms.extend(" ".join((t["probe"],t["tested"],t["coverage"])) for t in board.get(k,[]))
+        add("fpga",k,r["name"],r["domain"],row["fpga_status"],body," ".join(terms))
     runs = {}
     for row in query("select * from requirement_run order by run_date desc,id"):
         runs.setdefault(row["requirement"], []).append(row)
@@ -203,7 +238,8 @@ def render(db):
                 + table(["Platform","Measured scope","Passed"],(
                     (f'<a href="{e(t["log"])}">{e(t["id"])}</a><br>{e(t["platform"])}',e(t["summary"]),
                      f'{t["passed"]:,}/{t["total"]:,} {e(t["unit"])}') for t in records))
-                + f'<p><a href="{e(records[0]["report"])}">Configuration, RTL and remaining limits</a></p>')
+                + '<p>Run details · ' + ' · '.join(f'<a href="{e(url)}">{e(url.split("/")[1])}</a>'
+                    for url in dict.fromkeys(t["report"] for t in records)) + '</p>')
     for k, r in outcomes.items():
         original = req[k]
         scope = "Baseline" if r["scope"]=="baseline" else "Proposal"
@@ -215,7 +251,7 @@ def render(db):
         body += (f'<aside><b>Remaining work</b><p>{e(r["next_action"])}</p></aside>'
                  + '<h3>Original review · Blocked</h3>' + related([(k,)]) + jump("sdd",k,"SDD trace") + trace(original)
                  + '<p><a href="wiki/retests.md">All follow-ups</a></p>')
-        add("retest", k, original["name"], scope, r["retest_status"], body+measured_runs(k),
+        add("retest", k, original["name"], scope, r["retest_status"], board_link(k)+body+measured_runs(k),
             " ".join((r["subsystem"],r["ard"],measured,r["next_action"],run_terms(k))))
 
     for k, r in req.items():
@@ -224,6 +260,7 @@ def render(db):
         extra = [r["name"],r["title"],r["acceptance"],r["expectation"],r["source_ref"] or "",r["note"] or "",run_terms(k)]
         body = f'<p class="lead">{e(r["expectation"])}</p>'
         body += jump("sdd",k,"SDD · Concept to GDS" if not proposal else "SDD · Design allocation")
+        body += board_link(k)
         if k == "need/rate":
             body += ('<p><b>What the spec says</b> · HBF 0.7.0, page 16, Table 4 lists 3.072 TB/s as the '
                      'maximum user bandwidth for speed grade 3. Sustaining that rate is the project’s test target.</p>')
@@ -396,7 +433,18 @@ def render(db):
             worst = min(directory,key=lambda t:t["setup_ps"])
             state = worst["result"]
             trials = query("select * from physical_trial where block=? order by corner desc,setup_ps desc",title)
-            report = query("select report from experiment where id='DIR-KV260'")[0][0]
+            samples = query("select * from layout_window where routing_report=? order by period_ps",
+                            worst["routing_report"])
+            sweep = ""
+            if samples:
+                sweep = ('<details><summary>Fixed route at other clock periods</summary>'
+                         '<p>Each row shows the lower slack across SS and FF. The same SDC scales fractional '
+                         'I/O budgets with each period. Only the 900 ps row counts toward the requirement.</p>'
+                         + table(["Period (ps)","Setup (ps)","Hold (ps)","Both corners"],
+                                  ((s["period_ps"],s["setup_ps"],s["hold_ps"],
+                                    "Nonnegative" if s["timing_met"] else "Violation") for s in samples))
+                         + '</details>')
+            report = query("select report from experiment where id='CLOUD-XSIM'")[0][0]
             body = ('<h3>OpenROAD · 900 ps · Google Cloud</h3>'
                     f'<p>Selected directory layout · {e(worst["name"])}. Worst setup slack {worst["setup_ps"]} ps. '
                     'Each corner uses the same routing database. The plane was measured separately.</p>'
@@ -404,6 +452,7 @@ def render(db):
                             ((f'<a href="{e(t["report"])}">{e(t["block"])}</a>',t["corner"],t["setup_ps"],
                               t["hold_ps"],t["drc"],t["electrical"]) for t in latest))
                     + f'<p><a href="{e(report)}#physical-design">Implementation and critical paths</a></p>'
+                    + sweep
                     + '<details><summary>Compare directory runs</summary>'
                     + table(["Run","Corner","Setup (ps)","Hold (ps)","Setup TNS (ps)","Electrical violations","Area (µm²)"],
                             ((f'<a href="{e(t["report"])}">{e(t["name"])}</a>',t["corner"],t["setup_ps"],
@@ -508,7 +557,7 @@ def render(db):
         for block,hist in query("select block,historical_stage from trace where id=? order by block", k):
             terms.append(block)
             body += jump("pnr",block,block) if hist!="separate" else link("PNR-"+block,block)
-        add("sdd",k,r["title"],r["domain"],bucket,body," ".join(terms))
+        add("sdd",k,r["title"],r["domain"],bucket,board_link(k)+body," ".join(terms))
         data["sdd"][-1]["v8"] = decision
         if not proposal and r["implementation"]!="model":
             data["sdd"][-1].update(hardware=True, implemented=r["implementation"]=="full",

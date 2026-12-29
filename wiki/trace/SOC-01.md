@@ -38,19 +38,19 @@ These results cover the stated scenarios. The original review counts remain abov
 
 [Open the run report](../../runs/2026-12-29-retry/README.md) · [All follow-ups](../retests.md)
 
-## Read directory evidence · 2026-12-30
+## Read directory evidence
 
 Open a verification record to see what each test covers. Shared tests appear under each related requirement.
 
 | Requirement | Verification | Test logs |
 | --- | --- | --- |
-| [need/read_status](IP-hbf-read_status.md) | [Checks and limits](V-hbf-read_status.md) | [DIR-READ](../../runs/2026-12-30-directory/sim/read.log) · [DIR-MOVE](../../runs/2026-12-30-directory/sim/move.log) · [DIR-CHANNEL](../../runs/2026-12-30-directory/sim/channel.log) |
-| [need/read_sizes](IP-hbf-read_sizes.md) | [Checks and limits](V-hbf-read_sizes.md) | [DIR-READ](../../runs/2026-12-30-directory/sim/read.log) · [DIR-LATENCY](../../runs/2026-12-30-directory/sim/latency.log) |
-| [need/read_order](IP-hbf-read_order.md) | [Checks and limits](V-hbf-read_order.md) | [DIR-READ](../../runs/2026-12-30-directory/sim/read.log) |
-| [need/raw](IP-hbf-raw.md) | [Checks and limits](V-hbf-raw.md) | [DIR-READ](../../runs/2026-12-30-directory/sim/read.log) · [DIR-CHANNEL](../../runs/2026-12-30-directory/sim/channel.log) |
-| [need/batch](IP-hbf-batch.md) | [Checks and limits](V-hbf-batch.md) | [DIR-READ](../../runs/2026-12-30-directory/sim/read.log) |
+| [need/read_status](IP-hbf-read_status.md) | [Checks and limits](V-hbf-read_status.md) | [CLOUD-BOARD](../../runs/2026-12-30-cloud/fpga/board.log) · [CLOUD-BUILD](../../runs/2026-12-30-cloud/fpga/route.rpt) · [CLOUD-XSIM](../../runs/2026-12-30-cloud/sim/xsim.log) · [CLOUD-PREDECODE](../../runs/2026-12-30-cloud/sim/xsim_predecode.log) · [CLOUD-FILL](../../runs/2026-12-30-cloud/sim/xsim_fill.log) · [CLOUD-RTL](../../runs/2026-12-30-cloud/sim/verilator.log) · [CLOUD-READ](../../runs/2026-12-30-cloud/sim/read.log) · [CLOUD-GL-PREDECODE](../../runs/2026-12-30-cloud/sim/predecode_gate.log) · [CLOUD-GL-FILL](../../runs/2026-12-30-cloud/sim/fill_gate.log) · [CLOUD-GL-BOTH](../../runs/2026-12-30-cloud/sim/both_gate.log) · [CLOUD-GL-BOTH-TIMING](../../runs/2026-12-30-cloud/sim/both_timing_gate.log) · [CLOUD-GL-BOTH-CLUSTER](../../runs/2026-12-30-cloud/sim/both_cluster_gate.log) · [CLOUD-GL-FILL-TIMING](../../runs/2026-12-30-cloud/sim/fill_timing_gate.log) · [CLOUD-GL-PRE-TIMING](../../runs/2026-12-30-cloud/sim/pre_timing_gate.log) · [CLOUD-GL-ONEHOT-TIMING](../../runs/2026-12-30-cloud/sim/onehot_timing_gate.log) · [CLOUD-GL-LOCAL-CLUSTER](../../runs/2026-12-30-cloud/sim/local_cluster_gate.log) · [CLOUD-GL-LOCAL-FILL](../../runs/2026-12-30-cloud/sim/local_fill_gate.log) · [CLOUD-GL-LOCAL-BOTH](../../runs/2026-12-30-cloud/sim/local_both_gate.log) · [CLOUD-GL-LOCAL-PRE](../../runs/2026-12-30-cloud/sim/local_pre_gate.log) · [DIR-READ](../../runs/2026-12-30-directory/sim/read.log) · [DIR-MOVE](../../runs/2026-12-30-directory/sim/move.log) · [DIR-CHANNEL](../../runs/2026-12-30-directory/sim/channel.log) |
+| [need/read_sizes](IP-hbf-read_sizes.md) | [Checks and limits](V-hbf-read_sizes.md) | [CLOUD-READ](../../runs/2026-12-30-cloud/sim/read.log) · [CLOUD-LAT](../../runs/2026-12-30-cloud/sim/lat.log) · [DIR-READ](../../runs/2026-12-30-directory/sim/read.log) · [DIR-LATENCY](../../runs/2026-12-30-directory/sim/latency.log) |
+| [need/read_order](IP-hbf-read_order.md) | [Checks and limits](V-hbf-read_order.md) | [CLOUD-READ](../../runs/2026-12-30-cloud/sim/read.log) · [DIR-READ](../../runs/2026-12-30-directory/sim/read.log) |
+| [need/raw](IP-hbf-raw.md) | [Checks and limits](V-hbf-raw.md) | [CLOUD-READ](../../runs/2026-12-30-cloud/sim/read.log) · [DIR-READ](../../runs/2026-12-30-directory/sim/read.log) · [DIR-CHANNEL](../../runs/2026-12-30-directory/sim/channel.log) |
+| [need/batch](IP-hbf-batch.md) | [Checks and limits](V-hbf-batch.md) | [CLOUD-READ](../../runs/2026-12-30-cloud/sim/read.log) · [DIR-READ](../../runs/2026-12-30-directory/sim/read.log) |
 
-[Experiment and limitations](../../runs/2026-12-30-directory/README.md) · [Directory timing](PNR-hbf_rd_dir.md)
+[Experiments and limitations](../retests.md#read-directory-experiments) · [Directory timing](PNR-hbf_rd_dir.md)
 
 ## 설계 기록 · 스택 대역폭과 호스트 I/O
 

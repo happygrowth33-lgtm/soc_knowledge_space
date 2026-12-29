@@ -81,13 +81,13 @@ class Directory(unittest.TestCase):
             self.assertLess(max(row["last_beat_ns"]), 150)
 
     def test_trace_and_timing(self):
-        runs = self.db.execute("select * from experiment").fetchall()
+        runs = self.db.execute("select * from experiment where id like 'DIR-%'").fetchall()
         self.assertEqual(len(runs), 11)
         for run in runs:
             self.assertTrue((ROOT / run["log"]).is_file())
             self.assertEqual((ROOT / run["report"]).resolve(), RUN / "README.md")
             self.assertEqual(run["passed"], run["total"])
-        links = self.db.execute("select count(*),count(distinct requirement) from requirement_run").fetchone()
+        links = self.db.execute("select count(*),count(distinct requirement) from requirement_run where id like 'DIR-%'").fetchone()
         self.assertEqual(tuple(links), (42, 13))
         linked = collect(self.db, "DIR-KV260")["requirements"]
         self.assertEqual({r["id"] for r in linked}, {"nand/N29", "need/retry", "NAND-BW-02"})
@@ -96,14 +96,17 @@ class Directory(unittest.TestCase):
             self.assertEqual(check["passed"], 4096)
             self.assertEqual((ROOT / check["log"]).resolve(), RUN / "fpga/board.log")
             self.assertIn("fpga/board.log", (ROOT / "wiki/trace" / (req["verification"] + ".md")).read_text())
-            rows = [t for t in req["physical_trials"] if t["block"] == "hbf_rd_dir"]
+            rows = self.db.execute("""select * from linked_trial where requirement=?
+                                and name in ('focus_ss','focus_ff')""", (req["id"],)).fetchall()
             self.assertEqual({(t["name"], t["setup_ps"], t["hold_ps"], t["electrical"]) for t in rows},
                              {("focus_ss", -712.413, 32.840, 18), ("focus_ff", -189.682, 8.127, 14)})
             self.assertTrue(all(t["result"] == "Setup open" and t["drc"] == 0 for t in rows))
             trace, = self.db.execute("""select * from architecture_trace
                 where id=? and block='hbf_rd_dir'""", (req["id"],)).fetchall()
             self.assertIn("DIR-KV260", trace["experiment_ids"])
-            self.assertIn("focus_ss", trace["latest_layout"])
+            for t in req["physical_trials"]:
+                if t["block"] == "hbf_rd_dir":
+                    self.assertIn(t["name"], trace["latest_layout"])
         self.assertEqual(self.db.execute("select count(*) from architecture_trace").fetchone()[0], 425)
 
     def test_evidence(self):
@@ -120,7 +123,7 @@ class Directory(unittest.TestCase):
 
     def test_v8_reads_each_measurement_only_for_its_declared_requirements(self):
         links = {(r["requirement"], r["log"], r["id"])
-                 for r in self.db.execute("select * from requirement_run")}
+                 for r in self.db.execute("select * from requirement_run where id like 'DIR-%'")}
         rows = self.db.execute("select * from v8_result where run=?", (RUN.name,)).fetchall()
         self.assertEqual(len(rows), len(links))
         self.assertEqual({(r["id"], r["path"], r["test"].split(" · ")[0]) for r in rows}, links)

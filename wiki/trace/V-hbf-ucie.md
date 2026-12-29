@@ -30,6 +30,16 @@ Integration test · [UCIe adapter and PHY](SS-ADAPTER.md)
 
 [Run evidence](../../runs/2026-12-29-retry/README.md#startup) · [All follow-ups](../retests.md)
 
+## FPGA evidence · KV260
+
+The scenarios below passed on the board. Product acceptance remains separate.
+
+| Board log | Scope | What passed | What remains |
+| --- | --- | --- | --- |
+| [K26-RETRY](../../runs/2026-12-29-retry/fpga/board.log) | Component | Exercised the Format 6 header builder and CRC function in isolation. | Exercise negotiation, flow control, traffic recovery and a real peer. |
+
+[Compare FPGA runs](../FPGA.md)
+
 ## 설계 기록 · AXI 전송과 UCIe CRC·재시도
 
 [홈](../../README.md) · [전체 목록](index.md) · [판정 기준](../method.md) · [원문 목록](../../raw/README.md)

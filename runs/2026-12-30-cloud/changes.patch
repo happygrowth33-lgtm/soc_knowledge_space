@@ -1,0 +1,80 @@
+--- a/rtl/hbf/hbf_rd_plane.sv
++++ b/rtl/hbf/hbf_rd_plane.sv
+@@ -176,8 +176,13 @@
+         end
+ 
+     // ------------------------------------------------------------ life of the buffers
+-    logic fe_again;                             // the base die repeats the sense at the next stage
+-    assign fe_again = fe_valid && fe_last && fe_bad && !cfg_retry_host && lvl[fe_e] < cfg_max_lvl;
++    // Compute each retry decision at its own buffer. The late fill address
++    // selects a write enable, without also selecting the level to compare.
++    logic [1:0] fill_end, fe_again;
++    for (genvar i = 0; i < 2; i++) begin : fill
++        assign fill_end[i] = fe_valid && fe_last && fe_e == 1'(i);
++        assign fe_again[i] = fill_end[i] && fe_bad && !cfg_retry_host && lvl[i] < cfg_max_lvl;
++    end
+ 
+     // Events of one cycle never meet in the same buffer, except for cnt: a page is only
+     // replaced in state FULL, and in every other state one unit is in charge of it.
+@@ -194,7 +199,8 @@
+             invalidated <= '0;
+         end else begin
+             if (sn_ld)    retrying[sn_e] <= 1'b0;
+-            if (fe_again) retrying[fe_e] <= 1'b1;
++            for (int i = 0; i < 2; i++)
++                if (fe_again[i]) retrying[i] <= 1'b1;
+             more_q <= more;
+             done_q <= done;
+             if (go_all) held <= '0;
+@@ -205,9 +211,8 @@
+                 st[kr_e] <= kr_pend && kr_part ? S_COPY : kr_retired || kr_pend || kr_blank ? S_FULL : S_NEED;
+                 if (kr_retired || kr_pend || kr_blank) v[kr_e] <= 1'b0;         // answer who asked, then forget
+             end
+-            if (fe_valid && fe_last) st[fe_e] <= fe_again ? S_NEED : S_FULL;
+-
+             for (int i = 0; i < 2; i++) begin
++                if (fill_end[i]) st[i] <= fe_again[i] ? S_NEED : S_FULL;
+                 if (q_inv && same[i]) invalidated[i] <= cfg_retry_host;
+                 // Consume the old tag even when the other buffer is allocated.
+                 if (fresh && (eq[i] || e_old == 1'(i))) invalidated[i] <= 1'b0;
+@@ -238,8 +243,10 @@
+             over[kr_e] <= kr_pend ? kr_part : kr_over;
+             err[kr_e]  <= kr_retired ? 2'd1 : kr_pend ? 2'd2 : kr_blank ? 2'd3 : 2'd0;
+         end
+-        if (fe_valid && fe_last && fe_bad && !fe_again) bad[fe_e] <= 1'b1;
+-        if (fe_again) lvl[fe_e] <= lvl[fe_e] + 1'b1;
++        for (int i = 0; i < 2; i++) begin
++            if (fill_end[i] && fe_bad && !fe_again[i]) bad[i] <= 1'b1;
++            if (fe_again[i]) lvl[i] <= lvl[i] + 1'b1;
++        end
+         if (dd_valid) dead[dd_e] <= 1'b1;
+     end
+ 
+--- a/rtl/hbf/hbf_rd_dir.sv
++++ b/rtl/hbf/hbf_rd_dir.sv
+@@ -136,10 +136,24 @@
+         done[g1_b] = g1_valid && g1_last;
+     end
+     for (genvar p = 0; p < NP; p++) begin : pl
++        // Predecode the question locally. A late cancellation only masks a
++        // registered port request and cannot cancel a different plane.
++        logic [3:0] request;
++        wire plane_ask = |(request & ~lr_void);
++        always_ff @(posedge clk or negedge rst_n)
++            if (!rst_n) request <= '0;
++            else for (int i = 0; i < 4; i++)
++                request[i] <= l1_valid && l1_page[LP_LG-1:0] == lp_t'(p) && l1_port == 2'(i);
++`ifndef SYNTHESIS
++        /* verilator lint_off SYNCASYNCNET */
++        a_plane_ask: assert property (@(posedge clk) disable iff (!rst_n)
++            plane_ask == (ask && sel[p]));
++        /* verilator lint_on SYNCASYNCNET */
++`endif
+         hbf_rd_plane #(.ROW_W(ROW_W), .BLK_LG(BLK_LG), .CNT_W(CNT_W), .NP_Q(NP_Q)) u_plane (
+             .clk, .rst_n, .cfg_retry_host, .cfg_max_lvl, .cfg_gather, .go_all,
+             .n_row(l1_page[PAGE_W-3:LP_LG]), .n_blk(l1_blk), .n_stage(l1_stage),
+-            .q_ask(ask && sel[p]), .q_inv(l2_inv && sel[p]), .q_twin(l2_twin), .q_row(l2_row), .q_stage(l2_stage),
++            .q_ask(plane_ask), .q_inv(l2_inv && sel[p]), .q_twin(l2_twin), .q_row(l2_row), .q_stage(l2_stage),
+             .q_batch(l2_batch), .q_queued(queued), .a_hit(a_hit[p]), .a_yes(a_yes[p]), .a_room(a_room[p]), .a_e(a_e[p]),
+             .done(done[2*p +: 2]),
+             .np_idle(np_idle[p]), .np_data(np_data[p]), .wr_busy(wr_busy[p]), .rd_pend(pend[p]), .rd_lat(lat[p]),

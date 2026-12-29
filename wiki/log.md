@@ -1,5 +1,9 @@
 # 변경 이력
 
+## 2026-12-30 · Physical FPGA evidence by requirement
+
+[The FPGA matrix](FPGA.md) distinguishes four latest results, five earlier results and 253 IPs with no recorded KV260 check. The [32-vCPU run](cloud.md) added 20 checks, 24 OpenROAD corner reports and physical results for 32,768 reads. The current selection clears hold, electrical and routing checks. Setup remains open. See the [run report](../runs/2026-12-30-cloud/README.md) for the RTL patch, comparison with the prior design and reproduction steps.
+
 ## 2026-12-30 · V8.1 requirement sync
 
 Added [source versions, mapping and database comparison](V8.1.md) to the English dashboards and context API. The starting projections agree on 200 shared IPs. The 62 proposals have explicit references and retain their proposal status. GitHub Actions supports a peer dispatch on push and scheduled reconciliation. Cross-repository delivery requires the sending repository’s Actions secret.

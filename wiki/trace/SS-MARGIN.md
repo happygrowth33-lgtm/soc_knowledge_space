@@ -41,7 +41,7 @@ These results cover the stated scenarios. The original review counts remain abov
 
 [Open the run report](../../runs/2026-12-29-retry/README.md) · [All follow-ups](../retests.md)
 
-## Read directory evidence · 2026-12-30
+## Read directory evidence
 
 Open a verification record to see what each test covers. Shared tests appear under each related requirement.
 
@@ -49,7 +49,7 @@ Open a verification record to see what each test covers. Shared tests appear und
 | --- | --- | --- |
 | [NAND-ECC-03](IP-NAND-ECC-03.md) | [Checks and limits](V-NAND-ECC-03.md) | [DIR-MOVE](../../runs/2026-12-30-directory/sim/move.log) |
 
-[Experiment and limitations](../../runs/2026-12-30-directory/README.md) · [Directory timing](PNR-hbf_rd_dir.md)
+[Experiments and limitations](../retests.md#read-directory-experiments) · [Directory timing](PNR-hbf_rd_dir.md)
 
 ## 설계 기록 · 저장 형식과 판독 복구
 

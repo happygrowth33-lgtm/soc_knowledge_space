@@ -31,7 +31,7 @@ details{padding:11px 0;border-top:1px solid #e1e8ee;font-size:14px}summary{font-
 <div class="row" id="v8bar"></div><div id="unmapped"></div>
 <div class="filters"><input type="search" id="query" aria-label="Search requirements" placeholder="Search IDs, operations, registers or files · DMA_DONE, W15, need/ecc">
 <select id="area" aria-label="Domain"><option value="">All domains</option></select>
-<select id="filter" aria-label="Review status"><option value="">All statuses</option><option value="required">Retest required</option><option value="review">Review scope</option><option value="covered">Linked tests passed</option><option value="unchanged">No linked changes</option><option value="diff">HBF discrepancies</option><option value="blocked">Blocked</option><option value="gap">Evidence gap</option><option value="none">No criteria</option><option value="pass">Hardware verified</option><option value="proposal">Proposals</option></select><button id="reset">Reset</button></div>
+<select id="filter" aria-label="Review status"><option value="">All statuses</option><option value="kv260">FPGA · KV260 tested</option><option value="latestfpga">FPGA · Latest board run</option><option value="nofpga">FPGA · No board record</option><option value="required">Retest required</option><option value="review">Review scope</option><option value="covered">Linked tests passed</option><option value="unchanged">No linked changes</option><option value="diff">HBF discrepancies</option><option value="blocked">Blocked</option><option value="gap">Evidence gap</option><option value="none">No criteria</option><option value="pass">Hardware verified</option><option value="proposal">Proposals</option></select><button id="reset">Reset</button></div>
 <div class="layout"><section class="pane"><div class="head" id="count"></div><div class="items" id="items" aria-label="Requirements"></div></section>
 <article class="pane" id="detail"></article></div>
 <footer class="sub">Design baseline __DESIGN__ · Design review __REVIEW__ · Lab records __LAB__<br>
@@ -90,7 +90,7 @@ function show(r){
  const [followup]=r.followup;
  const measurements=r.experiments.length?'<div class="next"><strong>Read directory follow-up</strong><p>'+
     r.experiments.map(([name,n,total,unit,,id,log])=>link(id,root.replace('/wiki/','/')+log)+' · '+esc(name)+' · '+n+'/'+total+' '+esc(unit)).join('<br>')+
-    '</p>'+link('Implementation results and report',root.replace('/wiki/','/')+r.experiments[0][4])+'</div>':'';
+    '</p>'+[...new Set(r.experiments.map(x=>x[4]))].map(url=>link(url.split('/')[1],root.replace('/wiki/','/')+url)).join(' · ')+'</div>':'';
  const k=r.id,proposal=r.link_state==='proposal';
  const wiki=root+'sdd/'+r.domain+'.md#'+r.ip.toLowerCase();
  const main=paired?link('Knowledge Space','../soc_knowledge_space/index.html?paired=1#sdd/'+k):link('View in wiki',wiki);
@@ -107,6 +107,12 @@ function show(r){
  <h3>${grade} · Evidence records · ${r.evidence_rows}</h3>
  <p class="sub">Final approval · ${esc(r.approval||'No record')} ${r.proposed_owner?' · Proposed owner · '+esc(r.proposed_owner):''}</p>
  ${r.lab?`<p><b>HBF</b> &nbsp; Lab review <code>${esc(r.lab)}</code> · Design graph <code>${esc(r.design_graph)}</code> &nbsp; ${r.check_diffs?tag('diff',r.check_diffs+' discrepancies'):''}</p>`:''}
+ <h3>FPGA · KV260</h3>
+ ${r.fpga.length?r.fpga.map(([id,coverage,observed,remaining,log,timing,latest])=>
+    '<div class="next"><strong>'+esc(id)+' · '+(log?esc(coverage)+' passed':'Build only')+'</strong>'+
+    (log?'<p>'+esc(observed)+'</p><p><b>Still open</b> · '+esc(remaining)+'</p>'+link('Physical board log',root.replace('/wiki/','/')+log)+' · ':'')+
+    link('Vivado timing',root.replace('/wiki/','/')+timing)+'</div>').join(''):'<p>No KV260 board result is recorded for this requirement.</p>'}
+ ${link('All FPGA evidence',paired?'index.html?paired=1#fpga/'+r.id:root+'FPGA.md')}
  ${measurements}
  ${followup?`<div class="next"><strong>Follow-up · ${esc(followup[0])}</strong>
  ${followup[1]?`<p>${esc(followup[1])}</p>`:''}<p>${esc(followup[2])}</p>
@@ -128,9 +134,9 @@ function render(){
  const data=[['Linked requirements',sum('linked'),''],['Proposals',sum('proposed'),''],['Implemented',score('implemented'),sum('implemented')+'/'+hw],['Verified',score('verified'),sum('verified')+'/'+hw],['Blocked requirements',sum('blocked'),''],['Approvals',sum('approval_records'),'']];
  $('tiles').innerHTML=data.map(([label,n,units])=>`<div class="tile"><span>${label}</span><b>${n} <i>${units}</i></b></div>`).join('');
  v8counts(area,scope);
- const selected=records.filter(r=>(!area||r.domain===area)&&indexed.get(r.id).includes(q)&&(!scope||r.v8.state===scope||(scope==='diff'?r.check_diffs||r.feature_diff:scope==='proposal'?r.link_state==='proposal':r.link_state==='linked'&&(scope==='none'?!r.conditions:r.implementation!=='model'&&scope===r.verification_status))));
+ const selected=records.filter(r=>(!area||r.domain===area)&&indexed.get(r.id).includes(q)&&(!scope||(scope==='kv260'&&r.fpga.some(t=>t[4]))||(scope==='latestfpga'&&r.fpga.some(t=>t[4]&&t[6]))||(scope==='nofpga'&&!r.fpga.some(t=>t[4]))||r.v8.state===scope||(scope==='diff'?r.check_diffs||r.feature_diff:scope==='proposal'?r.link_state==='proposal':r.link_state==='linked'&&(scope==='none'?!r.conditions:r.implementation!=='model'&&scope===r.verification_status))));
  $('count').textContent=selected.length+' of '+sum('total')+' requirements';
- $('items').innerHTML=selected.map(r=>`<button data-id="${esc(r.id)}">${esc(r.title)}<div class="row"><code>${esc(r.id)}</code>${verdict(r)}${r.v8.state!=='unchanged'?tag(r.v8.state,states[r.v8.state]):''}${r.check_diffs?tag('diff','Discrepancy'):''}</div></button>`).join('');
+ $('items').innerHTML=selected.map(r=>`<button data-id="${esc(r.id)}">${esc(r.title)}<div class="row"><code>${esc(r.id)}</code>${verdict(r)}${r.fpga.some(t=>t[4])?tag('covered',r.fpga.some(t=>t[4]&&t[6])?'KV260 · latest':'KV260 · earlier'):''}${r.v8.state!=='unchanged'?tag(r.v8.state,states[r.v8.state]):''}${r.check_diffs?tag('diff','Discrepancy'):''}</div></button>`).join('');
  if(selected.length){
    show(selected.find(r=>r.id.toLowerCase()===q)||selected.find(r=>r.id===active)||selected[0]);
    const current=$('items').querySelector('[aria-pressed=true]');

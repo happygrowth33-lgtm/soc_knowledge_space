@@ -26,15 +26,25 @@ Review the [subsystem test](SS-MARGIN.md) and [Blocked](V-NAND-ECC-03.md) for th
 
 [Run evidence](../../runs/2026-12-29-retry/README.md#retry) · [All follow-ups](../retests.md)
 
-## Read directory measurements · 2026-12-30
+## FPGA evidence · KV260
+
+The scenarios below passed on the board. Product acceptance remains separate.
+
+| Board log | Scope | What passed | What remains |
+| --- | --- | --- | --- |
+| [K26-RETRY](../../runs/2026-12-29-retry/fpga/board.log) | Scenario | Exercised four page invalidation cases during host retry. | Page generation, data comparison, eviction and reset remain open on hardware. |
+
+[Compare FPGA runs](../FPGA.md)
+
+## Read directory measurements
 
 Each row covers the stated stimulus. Some platforms replay the same vectors.
 
 | Platform | What ran | Result |
 | --- | --- | --- |
-| [Verilator](../../runs/2026-12-30-directory/sim/move.log) | Exercise page moves, verify the new payload and check both loss counters. | 9/9 tests |
+| [DIR-MOVE](../../runs/2026-12-30-directory/sim/move.log) · Verilator | Exercise page moves, verify the new payload and check both loss counters. | 9/9 tests |
 
-[RTL, configuration and limits](../../runs/2026-12-30-directory/README.md) · [Timing](PNR-hbf_rd_dir.md)
+[Grant probe](../../runs/2026-12-30-directory/README.md) · [Timing](PNR-hbf_rd_dir.md)
 
 ## 설계 기록 · 적응형 읽기와 매핑 세대
 

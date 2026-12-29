@@ -30,13 +30,31 @@ def attach(pages,nodes,read,ip,subs,allocation,table,link,require):
                     "These results cover the stated scenarios. The original review counts remain above.",
                     table(["Check","Retest","What ran"],rows),
                     "[Open the run report](../../"+path+") · [All follow-ups](../retests.md)"])
-    evidence = json.loads(read("experiments.json"))
-    report = "runs/"+evidence["run"]+"/README.md"
+    ledger = json.loads(read("experiments.json"))
+    bundles = ledger["runs"]
+    board_cases = defaultdict(list)
+    for probe in reversed(ledger["boards"]):
+        for key,(scope,observed,remaining) in probe["checks"].items():
+            require(key in allocation and remaining and observed, "Bad KV260 case "+key)
+            if probe.get("board_pass"):
+                log = "../../runs/"+probe["run"]+"/fpga/board.log"
+                board_cases[key].append((f"[{probe['id']}]({log})",scope,observed,remaining))
+    for key in allocation:
+        ident=ip(key)
+        for code in (ident,"V-"+ident[3:]):
+            if key in board_cases:
+                nodes[code]["fpga_probes"] = [b["id"] for b in ledger["boards"] if b.get("board_pass") and key in b["checks"]]
+                add(code,["## FPGA evidence · KV260",
+                          "The scenarios below passed on the board. Product acceptance remains separate.",
+                          table(["Board log","Scope","What passed","What remains"],board_cases[key]),
+                          "[Compare FPGA runs](../FPGA.md)"])
+    report = "runs/"+bundles[-1]["run"]+"/README.md"
     checks = defaultdict(list)
-    for sample in evidence["checks"]:
-        for key in sample["requirements"]:
-            require(key in allocation and sample["total"]>=sample["passed"]>=0, "Bad experiment "+key)
-            checks[key].append(sample)
+    for bundle in reversed(bundles):
+        for sample in bundle["checks"]:
+            for key in sample["requirements"]:
+                require(key in allocation and sample["total"] >= sample["passed"] >= 0, "Bad experiment "+key)
+                checks[key].append(dict(sample, run=bundle["run"]))
     measured_parents = defaultdict(list)
     for key,items in checks.items():
         ident=ip(key)
@@ -46,21 +64,22 @@ def attach(pages,nodes,read,ip,subs,allocation,table,link,require):
             measured_parents[parent].append((key,items))
         for code in (ident,"V-"+ident[3:]):
             nodes[code]["experiments"] = [item["id"] for item in items]
-            add(code,["## Read directory measurements · "+evidence["date"],
+            add(code,["## Read directory measurements",
                 "Each row covers the stated stimulus. Some platforms replay the same vectors.",
                 table(["Platform","What ran","Result"],(
-                    (f"[{t['platform']}](../../runs/{evidence['run']}/{t['log']})",t["summary"],
+                    (f"[{t['id']}](../../runs/{t['run']}/{t['log']}) · {t['platform']}",t["summary"],
                      f"{t['passed']:,}/{t['total']:,} {t['unit']}") for t in items)),
-                f"[RTL, configuration and limits](../../{report}) · [Timing](PNR-hbf_rd_dir.md)"])
+                " · ".join(f"[{b['title']}](../../runs/{b['run']}/README.md)" for b in bundles
+                           if any(t['run']==b['run'] for t in items)) + " · [Timing](PNR-hbf_rd_dir.md)"])
     for parent, entries in measured_parents.items():
         nodes[parent]["experiments"] = sorted({r["id"] for _,items in entries for r in items})
-        add(parent,["## Read directory evidence · "+evidence["date"],
+        add(parent,["## Read directory evidence",
                     "Open a verification record to see what each test covers. Shared tests appear under each related requirement.",
                     table(["Requirement","Verification","Test logs"],(
                         (link(ip(key),key),link("V-"+ip(key)[3:],"Checks and limits"),
-                         " · ".join(f"[{r['id']}](../../runs/{evidence['run']}/{r['log']})" for r in items))
+                         " · ".join(f"[{r['id']}](../../runs/{r['run']}/{r['log']})" for r in items))
                         for key,items in entries)),
-                    f"[Experiment and limitations](../../{report}) · [Directory timing](PNR-hbf_rd_dir.md)"])
+                    "[Experiments and limitations](../retests.md#read-directory-experiments) · [Directory timing](PNR-hbf_rd_dir.md)"])
     chosen = [p for p in targets if p["selected"]]
     require({(p["block"],p["corner"]) for p in chosen} == {
         (b,c) for b in ("hbf_rd_dir","hbf_rd_plane") for c in ("SS","FF")
@@ -76,14 +95,23 @@ def attach(pages,nodes,read,ip,subs,allocation,table,link,require):
 
 def populate(insert,read):
     run=json.loads(read("retests.json"))
-    evidence=json.loads(read("experiments.json"))
-    directory="runs/"+evidence["run"]+"/"
-    insert("metadata","last_experiment",evidence["date"])
-    for sample in evidence["checks"]:
-        insert("experiment",sample["id"],evidence["date"],sample["platform"],sample["summary"],
-               sample["passed"],sample["total"],sample["unit"],directory+"README.md",directory+sample["log"])
-        for key in sample["requirements"]:
-            insert("experiment_link",sample["id"],key)
+    ledger = json.loads(read("experiments.json"))
+    bundles = ledger["runs"]
+    for i,probe in enumerate(ledger["boards"]):
+        folder="runs/"+probe["run"]+"/fpga/"
+        insert("fpga_run",probe["id"],probe["title"],probe["run"],probe["bitstream"],
+               probe["setup_ns"],probe["hold_ns"],folder+"route.rpt",folder+"timing.rpt",
+               folder+"board.log" if probe.get("board_pass",False) else None, int(i==len(ledger["boards"])-1))
+        for key,case in probe["checks"].items():
+            insert("fpga_case",key,probe["id"],*case)
+    insert("metadata","last_experiment",bundles[-1]["date"])
+    for evidence in reversed(bundles):
+        directory="runs/"+evidence["run"]+"/"
+        for sample in evidence["checks"]:
+            insert("experiment",sample["id"],evidence["date"],sample["platform"],sample["summary"],
+                   sample["passed"],sample["total"],sample["unit"],directory+"README.md",directory+sample["log"])
+            for key in sample["requirements"]:
+                insert("experiment_link",sample["id"],key)
     for block in ("hbf_rd_dir","hbf_rd_plane"):
         insert("trial_scope",block,"hbf_rd_dir")
     for key,(state,summary,remaining,anchor) in run["entries"].items():
@@ -91,6 +119,8 @@ def populate(insert,read):
     for p in json.loads(read("physical_trials.json")):
         insert("physical_trial",*(p[f] for f in ("name","block","corner","period_ps","setup_ps","hold_ps",
                  "drc","electrical","result","selected","report","routing_report","area_um2","setup_tns_ps")))
+        for sample in p.get("samples", []):
+            insert("clock_sample",p["name"],*sample)
 
 
 def outputs(root,db,table):
@@ -119,4 +149,22 @@ def outputs(root,db,table):
         table(["Requirement","Subsystem","Outstanding evidence"],(
             (f"[{key}](trace/{v}.md)",f"[{ss}](trace/{ss}.md)",reason)
             for key,v,ss,reason in db.execute("select id,verification,subsystem,next_action from blocker_review where report is null order by scope,id")))]
-    return {root/"wiki/retests.md":"\n\n".join(page)+"\n"}
+    counts = dict(db.execute("select fpga_status,count(*) from fpga_status group by fpga_status"))
+    board = ["# FPGA verification by requirement",
+             "[FPGA dashboard](../index.html#fpga/need/retry) · [SDD tracker](../sdd.html#need/retry) · [Database](../db/README.md)",
+             f"Of {sum(counts.values())} requirements, {counts.get('Latest board run',0)} have evidence from the latest physical test and {counts.get('Earlier board run',0)} more have evidence only from earlier tests. The other {counts.get('No board record',0)} have no recorded board test.",
+             "A **scenario** checks one defined behavior on a physical KV260. A **component** check covers part of a wider protocol or data path. Each row records the remaining acceptance conditions. Timing closure in Vivado alone gives no board credit.",
+             "## Implementation and board runs",
+             table(["Probe","Build at 100 MHz","Setup / hold (ns)","Physical log","Bitstream SHA-256 prefix"],(
+                 (f"[{key}](../runs/{folder}/README.md)",f"[{title}](../{timing})",f"{setup:+.3f} / {hold:+.3f}",
+                  (f"[KV260 pass](../{log})" if log else "Build only"),f"`{digest[:12]}`")
+                 for key,title,folder,setup,hold,timing,log,digest in db.execute(
+                 "select id,title,folder,setup_ns,hold_ns,timing_report,board_log,bitstream_sha256 from fpga_run order by rowid desc")))]
+    for key,title in db.execute("select id,title from fpga_run where board_log is not null order by rowid desc"):
+        board.extend([f"## {key} · {title}",
+                      table(["Requirement","Scope","Passed on KV260","Still unverified on this probe"],(
+                          (f"[{k}](trace/{check}.md)",scope,observed,remaining)
+                          for k,check,scope,observed,remaining in db.execute(
+                          """select r.id,r.verification,e.coverage,e.tested,e.remaining from fpga_case e
+                             join requirement r on r.id=e.requirement where e.probe=? order by e.coverage desc,r.id""",(key,))))])
+    return {root/"wiki/retests.md":"\n\n".join(page)+"\n", root/"wiki/FPGA.md":"\n\n".join(board)+"\n"}

@@ -30,15 +30,25 @@ Integration test · [Error correction and retry](SS-ECC.md)
 
 [Run evidence](../../runs/2026-12-29-retry/README.md#retry) · [All follow-ups](../retests.md)
 
-## Read directory measurements · 2026-12-30
+## FPGA evidence · KV260
+
+The scenarios below passed on the board. Product acceptance remains separate.
+
+| Board log | Scope | What passed | What remains |
+| --- | --- | --- | --- |
+| [K26-RETRY](../../runs/2026-12-29-retry/fpga/board.log) | Scenario | Checked the host retry state after four invalidations covering the same page, a neighbour, the same block and a different block. | The replacement payload was checked over 64 beats in simulation. Exercise a real move and compare the payload on hardware. |
+
+[Compare FPGA runs](../FPGA.md)
+
+## Read directory measurements
 
 Each row covers the stated stimulus. Some platforms replay the same vectors.
 
 | Platform | What ran | Result |
 | --- | --- | --- |
-| [Verilator](../../runs/2026-12-30-directory/sim/move.log) | Exercise page moves, verify the new payload and check both loss counters. | 9/9 tests |
+| [DIR-MOVE](../../runs/2026-12-30-directory/sim/move.log) · Verilator | Exercise page moves, verify the new payload and check both loss counters. | 9/9 tests |
 
-[RTL, configuration and limits](../../runs/2026-12-30-directory/README.md) · [Timing](PNR-hbf_rd_dir.md)
+[Grant probe](../../runs/2026-12-30-directory/README.md) · [Timing](PNR-hbf_rd_dir.md)
 
 ## 설계 기록 · 매핑 변경 중 재시도 데이터 일관성
 

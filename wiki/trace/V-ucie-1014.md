@@ -22,6 +22,16 @@ Integration test · [UCIe adapter and PHY](SS-ADAPTER.md)
 
 [ucie_adapter_wrap](PNR-ucie_adapter_wrap.md) · Clock tree · review needed
 
+## FPGA evidence · KV260
+
+The scenarios below passed on the board. Product acceptance remains separate.
+
+| Board log | Scope | What passed | What remains |
+| --- | --- | --- | --- |
+| [K26-RETRY](../../runs/2026-12-29-retry/fpga/board.log) | Component | Checked 765 header combinations and a 126-byte CRC input with 1,008 basis vectors, zeros and a ramp. | Test both flit halves, injected errors, receiver rejection and retry. |
+
+[Compare FPGA runs](../FPGA.md)
+
 ## 설계 기록 · 플릿 헤더와 CRC
 
 [홈](../../README.md) · [전체 목록](index.md) · [판정 기준](../method.md) · [원문 목록](../../raw/README.md)

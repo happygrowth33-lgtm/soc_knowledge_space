@@ -10,6 +10,26 @@ Several platforms replay the same vectors. Count each suite once. Open the exper
 
 | Experiment | Platform | What ran | Passed |
 | --- | --- | --- | --- |
+| [CLOUD-BOARD](../runs/2026-12-30-cloud/README.md) | [KV260 revB](../runs/2026-12-30-cloud/fpga/board.log) | On hardware, compare all 512 result words and completion cycles for cancellation, first-fill failure and retry. Flash responses are synthetic. | 32,768/32,768 reads |
+| [CLOUD-BUILD](../runs/2026-12-30-cloud/README.md) | [GCP Vivado](../runs/2026-12-30-cloud/fpga/route.rpt) | Implement the combined probe at 100 MHz and verify timing, connectivity and DRC. | 10,918/10,918 routable nets |
+| [CLOUD-XSIM](../runs/2026-12-30-cloud/README.md) | [GCP XSim](../runs/2026-12-30-cloud/sim/xsim.log) | Check the combined changes against the old directory and plane with stalls, invalidation, cancellation and retry. | 32,768/32,768 reads |
+| [CLOUD-PREDECODE](../runs/2026-12-30-cloud/README.md) | [GCP XSim](../runs/2026-12-30-cloud/sim/xsim_predecode.log) | Repeat the stress test with only the request predecode change. | 32,768/32,768 reads |
+| [CLOUD-FILL](../runs/2026-12-30-cloud/README.md) | [GCP XSim](../runs/2026-12-30-cloud/sim/xsim_fill.log) | Repeat the stress test with only the per-buffer fill comparison change. | 32,768/32,768 reads |
+| [CLOUD-RTL](../runs/2026-12-30-cloud/README.md) | [Verilator](../runs/2026-12-30-cloud/sim/verilator.log) | Check grants, retry levels, plane state and responses against the prior version for 512 seeds. | 32,768/32,768 reads |
+| [CLOUD-READ](../runs/2026-12-30-cloud/README.md) | [Verilator](../runs/2026-12-30-cloud/sim/read.log) | Run 30 read-path tests with the RTL BCH decoder on 128 planes for each of seeds 5–8. | 120/120 tests |
+| [CLOUD-LAT](../runs/2026-12-30-cloud/README.md) | [Verilator](../runs/2026-12-30-cloud/sim/lat.log) | Measure idle read overhead at a 1 ns RTL clock, excluding modeled sense time. | 1/1 suite |
+| [CLOUD-GL-PREDECODE](../runs/2026-12-30-cloud/README.md) | [GCP Icarus](../runs/2026-12-30-cloud/sim/predecode_gate.log) | Replay all 512 stress vectors on the predecode routed netlist with zero delay. | 32,768/32,768 reads |
+| [CLOUD-GL-FILL](../runs/2026-12-30-cloud/README.md) | [GCP Icarus](../runs/2026-12-30-cloud/sim/fill_gate.log) | Replay all 512 stress vectors on the fill routed netlist with zero delay. | 32,768/32,768 reads |
+| [CLOUD-GL-BOTH](../runs/2026-12-30-cloud/README.md) | [GCP Icarus](../runs/2026-12-30-cloud/sim/both_gate.log) | Replay all 512 stress vectors on the both routed netlist with zero delay. | 32,768/32,768 reads |
+| [CLOUD-GL-BOTH-TIMING](../runs/2026-12-30-cloud/README.md) | [GCP Icarus](../runs/2026-12-30-cloud/sim/both_timing_gate.log) | Replay all 512 stress vectors on the both_timing routed netlist with zero delay. | 32,768/32,768 reads |
+| [CLOUD-GL-BOTH-CLUSTER](../runs/2026-12-30-cloud/README.md) | [GCP Icarus](../runs/2026-12-30-cloud/sim/both_cluster_gate.log) | Replay all 512 stress vectors on the both_cluster routed netlist with zero delay. | 32,768/32,768 reads |
+| [CLOUD-GL-FILL-TIMING](../runs/2026-12-30-cloud/README.md) | [GCP Icarus](../runs/2026-12-30-cloud/sim/fill_timing_gate.log) | Replay all 512 stress vectors on the fill_timing routed netlist with zero delay. | 32,768/32,768 reads |
+| [CLOUD-GL-PRE-TIMING](../runs/2026-12-30-cloud/README.md) | [GCP Icarus](../runs/2026-12-30-cloud/sim/pre_timing_gate.log) | Replay all 512 stress vectors on the pre_timing routed netlist with zero delay. | 32,768/32,768 reads |
+| [CLOUD-GL-ONEHOT-TIMING](../runs/2026-12-30-cloud/README.md) | [GCP Icarus](../runs/2026-12-30-cloud/sim/onehot_timing_gate.log) | Replay all 512 stress vectors on the onehot_timing routed netlist with zero delay. | 32,768/32,768 reads |
+| [CLOUD-GL-LOCAL-CLUSTER](../runs/2026-12-30-cloud/README.md) | [GCP Icarus](../runs/2026-12-30-cloud/sim/local_cluster_gate.log) | Replay all 512 stress vectors on the local_cluster routed netlist with zero delay. | 32,768/32,768 reads |
+| [CLOUD-GL-LOCAL-FILL](../runs/2026-12-30-cloud/README.md) | [GCP Icarus](../runs/2026-12-30-cloud/sim/local_fill_gate.log) | Replay all 512 stress vectors on the local_fill routed netlist with zero delay. | 32,768/32,768 reads |
+| [CLOUD-GL-LOCAL-BOTH](../runs/2026-12-30-cloud/README.md) | [GCP Icarus](../runs/2026-12-30-cloud/sim/local_both_gate.log) | Replay all 512 stress vectors on the local_both routed netlist with zero delay. | 32,768/32,768 reads |
+| [CLOUD-GL-LOCAL-PRE](../runs/2026-12-30-cloud/README.md) | [GCP Icarus](../runs/2026-12-30-cloud/sim/local_pre_gate.log) | Replay all 512 stress vectors on the local_pre routed netlist with zero delay. | 32,768/32,768 reads |
 | [DIR-XSIM](../runs/2026-12-30-directory/README.md) | [GCP XSim](../runs/2026-12-30-directory/sim/xsim.log) | Compare the previous and revised grant logic during stalls, queue drain and bypass. | 4,096/4,096 transfers |
 | [DIR-RTL](../runs/2026-12-30-directory/README.md) | [Verilator](../runs/2026-12-30-directory/sim/verilator.log) | Compare all grant payloads and active responses with the earlier directory on 64 seeds. | 4,096/4,096 transfers |
 | [DIR-READ](../runs/2026-12-30-directory/README.md) | [Verilator](../runs/2026-12-30-directory/sim/read.log) | Run 30 read-path tests on 128 planes with the RTL BCH decoder for each of four seeds. | 120/120 tests |
@@ -42,8 +62,8 @@ Each row uses the same 900 ps period. The two selected designs have separate tim
 
 | Block | Run | Corner | Setup (ps) | Hold (ps) | Route violations | Electrical violations | Status |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| hbf_rd_dir | [focus_ss](../runs/2026-12-30-directory/asap7/focus_ss/route.log) | SS | -712.413 | 32.84 | 0 | 18 | Setup open |
-| hbf_rd_dir | [focus_ff](../runs/2026-12-30-directory/asap7/focus_ff/route.log) | FF | -189.682 | 8.127 | 0 | 14 | Setup open |
+| hbf_rd_dir | [cloud_local_both_ss](../runs/2026-12-30-cloud/asap7/local_both/ss/route.log) | SS | -618.85 | 48.708 | 0 | 0 | Setup open |
+| hbf_rd_dir | [cloud_local_both_ff](../runs/2026-12-30-cloud/asap7/local_both/ff/route.log) | FF | -158.997 | 14.454 | 0 | 0 | Setup open |
 | hbf_rd_plane | [plane_16_ss](../runs/2026-12-29-retry/asap7/plane_16_ss/route.log) | SS | 41.119 | 21.156 | 0 | 0 | Timing met |
 | hbf_rd_plane | [plane_16_ff](../runs/2026-12-29-retry/asap7/plane_16_ff/route.log) | FF | 287.715 | 6.744 | 0 | 0 | Timing met |
 

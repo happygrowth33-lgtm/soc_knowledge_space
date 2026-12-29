@@ -54,6 +54,7 @@ def collect(db, key, full=False):
         union select requirement from candidate_link where source_id=?1
         union select requirement from section_link where section=ltrim(?1,'§')
         union select requirement from requirement_run where ?1=id
+        union select requirement from fpga_evidence where ?1=probe
         union select requirement from linked_trial where ?1 in (block,name)
         union select id from trace where ?1 in (physical_id,block) order by id""",key)
     # Identical strings such as SS-QUAL can represent different subsystem allocations.
@@ -112,8 +113,13 @@ def collect(db, key, full=False):
         item["revalidation"] = v8
         item["followup"] = rows("select * from blocker_review where id=?",k)
         item["experiments"] = rows("select * from requirement_run where requirement=? order by run_date desc,id",k)
+        item["fpga"] = rows("select fpga_status,board_runs,builds,strongest_coverage from fpga_status where id=?",k)[0]
+        item["fpga"]["evidence"] = rows("select * from fpga_evidence where requirement=? order by latest desc,probe",k)
         item["physical_trials"] = rows("""select * from linked_trial where requirement=?
             and (selected or name=?) order by block,corner desc""",k,key)
+        for trial in item["physical_trials"]:
+            trial["period_samples"] = rows("""select period_ps,setup_ps,hold_ps,setup_tns_ps
+                from clock_sample where trial=? order by period_ps""", trial["name"])
         item["pages"] = [f"wiki/trace/{item[level]}.md" for level in ("ard","soc","subsystem","ip","verification")]
         item["physical_design"] = rows("""select t.physical_id,t.block,e.title,t.stage,t.historical_stage,
                 e.note as review_note,n.page,h.run as historical_run,h.frequency as historical_frequency,

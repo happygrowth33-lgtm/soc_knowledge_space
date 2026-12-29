@@ -51,7 +51,7 @@ class Retests(unittest.TestCase):
 
     def test_timing_reports(self):
         rows = self.db.execute("select * from physical_trial").fetchall()
-        self.assertEqual(len(rows),22)
+        self.assertEqual(len(rows),46)
         self.assertEqual(sum(r["selected"] for r in rows),4)
         for r in rows:
             with self.subTest(name=r["name"]):

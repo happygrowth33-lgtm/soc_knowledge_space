@@ -16,10 +16,10 @@ The earlier layout covers a different design. These measurements use the revised
 | --- | --- | --- | --- | --- | --- | --- |
 | [hbf_rd_plane](../../runs/2026-12-29-retry/asap7/plane_16_ff/route.log) | FF | 287.715 | 6.744 | 0 | 0 | Timing met |
 | [hbf_rd_plane](../../runs/2026-12-29-retry/asap7/plane_16_ss/route.log) | SS | 41.119 | 21.156 | 0 | 0 | Timing met |
-| [hbf_rd_dir](../../runs/2026-12-30-directory/asap7/focus_ss/route.log) | SS | -712.413 | 32.84 | 0 | 18 | Setup open |
-| [hbf_rd_dir](../../runs/2026-12-30-directory/asap7/focus_ff/route.log) | FF | -189.682 | 8.127 | 0 | 14 | Setup open |
+| [hbf_rd_dir](../../runs/2026-12-30-cloud/asap7/local_both/ss/route.log) | SS | -618.85 | 48.708 | 0 | 0 | Setup open |
+| [hbf_rd_dir](../../runs/2026-12-30-cloud/asap7/local_both/ff/route.log) | FF | -158.997 | 14.454 | 0 | 0 | Setup open |
 
-[Directory implementation](../../runs/2026-12-30-directory/README.md#physical-design) · [Earlier plane and directory](../../runs/2026-12-29-retry/README.md#physical-design)
+[Directory implementation](../../runs/2026-12-30-cloud/README.md#physical-design) · [Earlier plane and directory](../../runs/2026-12-29-retry/README.md#physical-design)
 
 ## 설계 기록 · hbf_rd_dir
 

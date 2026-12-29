@@ -287,8 +287,11 @@ def directory_outcome(sample, text, reference, consistent):
         raise ValueError("Invalid test count for " + file)
     if sample["passed"] < total:
         return "fail"
-    if file in ("sim/verilator.log", "sim/xsim.log"):
-        ok = consistent and int(reference[0][1]) == total
+    if file == "sim/verilator.log" or re.fullmatch(r"sim/xsim(?:_[a-z]+)?\.log", file):
+        vectors = re.findall(r"^DIR_CASE seed=(\w+) status=(\w+)", text, re.M)
+        totals = re.findall(r"^DIR_PASS seeds=(\d+) completions=(\d+) cycles=(\d+).*", text, re.M)
+        ok = (consistent and int(reference[0][1]) == total and
+              vectors == reference[1] and totals == [reference[0]])
     elif file == "fpga/board.log" or file.endswith("_gate.log"):
         vectors = re.findall(r"^DIR_CASE seed=(\w+) status=(\w+)", text, re.M)
         prefix = "BOARD" if file == "fpga/board.log" else "GATE"
@@ -311,13 +314,21 @@ def comparative_runs(knowledge, design):
     """Typed experiment bundles are observations. Never apply a patch or execute the contributing repo."""
     roots = sorted({p.rsplit("/",1)[0] for p in knowledge.changes if re.fullmatch(
         r"runs/[^/]+/SHA256SUMS",p) and knowledge.changes[p]!="D"})
-    ledger = (json.loads(knowledge.read(EXPERIMENTS))
-              if knowledge.changes.get(EXPERIMENTS) in ("A","M") else None)
+    ledgers = {}
+    if knowledge.changes.get(EXPERIMENTS) in ("A", "M"):
+        index = json.loads(knowledge.read(EXPERIMENTS))
+        for item in index.get("runs", [index]):
+            root = "runs/" + item["run"]
+            if root in ledgers or root not in roots:
+                raise ValueError("Duplicate or missing experiment bundle "+root)
+            ledgers[root] = item
     for root in roots:
         manifest={s[66:].removeprefix("./"):s[:64] for s in
                   knowledge.read(root+"/SHA256SUMS").decode().splitlines() if s}
         required={"README.md","sim/sources.sha256","sim/verilator.log","sim/xsim.log"}
         if not required.issubset(manifest):
+            if root in ledgers:
+                raise ValueError("Incomplete experiment manifest "+root)
             continue
         def checked(name):
             if name not in manifest or ".." in Path(name).parts or Path(name).is_absolute():
@@ -327,35 +338,43 @@ def comparative_runs(knowledge, design):
                 raise ValueError("Experiment checksum mismatch "+name)
             return raw.decode()
         targets=set(re.findall(r"wiki/trace/(IP-[\w.-]+)\.md",checked("README.md")))
-        explicit = ledger and root == "runs/" + ledger["run"]
-        if not targets and not explicit:
+        if not targets and root not in ledgers:
             continue
-        hashes={row[66:]:row[:64] for row in checked("sim/sources.sha256").splitlines() if row}
-        diff=[]
-        for path in design.git("ls-tree","-r","--name-only",design.head,"--","rtl").decode().splitlines():
-            base=path.rsplit("/",1)[-1]
-            if base in hashes and digest(design.read(path))!=hashes[base]:
-                diff.append(path)
+        rtl = design.git("ls-tree","-r","--name-only",design.head,"--","rtl").decode().splitlines()
+        comparisons = {}
+        def differences(source):
+            if source not in comparisons:
+                hashes = {r[66:]:r[:64] for r in checked(source).splitlines() if r}
+                if not {"hbf_rd_dir.sv", "hbf_rd_plane.sv"}.issubset(hashes):
+                    raise ValueError("Missing directory RTL hashes in "+source)
+                actual = {path: digest(design.read(path)) for path in rtl if Path(path).name in hashes}
+                changes = [path for path,value in actual.items() if hashes[Path(path).name] != value]
+                for name in ("hbf_rd_dir.sv", "hbf_rd_plane.sv"):
+                    if not any(Path(path).name == name for path in actual):
+                        changes.append(name+" missing")
+                comparisons[source] = tuple(changes)
+            return comparisons[source]
         logs=[checked(p) for p in ("sim/xsim.log","sim/verilator.log")]
         cases=[re.findall(r"^DIR_CASE seed=(\w+) status=(\w+)",text,re.M) for text in logs]
         summaries=[re.findall(r"^DIR_PASS seeds=(\d+) completions=(\d+) cycles=(\d+).*",text,re.M)
                    for text in logs]
         consistent=(summaries[0]==summaries[1] and len(summaries[0])==1 and cases[0]==cases[1]
                     and len(set(s for s,_ in cases[0]))==len(cases[0])==int(summaries[0][0][0])>0)
-        if explicit:
+        if root in ledgers:
             # In a mixed bundle, a page-move check and a directory probe have different targets.
             reference = (summaries[0][0] if consistent else None, cases[0])
             by_requirement = defaultdict(list)
-            for sample in ledger["checks"]:
+            for sample in ledgers[root]["checks"]:
                 file = sample["log"]
+                diff = differences(sample.get("sources", "sim/sources.sha256"))
                 status = directory_outcome(sample, checked(file), reference, consistent)
                 label = (f"{sample['id']} · {sample['platform']} · "
                          f"{sample['passed']}/{sample['total']} {sample['unit']}")
                 for key in sample["requirements"]:
-                    by_requirement[key].append((file,label,status))
+                    by_requirement[key,diff].append((file,label,status))
             if not by_requirement:
                 raise ValueError("No requirements in "+EXPERIMENTS)
-            for key,outcomes in by_requirement.items():
+            for (key,diff),outcomes in by_requirement.items():
                 yield root,(),diff,outcomes,key
             continue
         outcomes=[]
@@ -370,7 +389,7 @@ def comparative_runs(knowledge, design):
                     passed=suite.get("passed",0)
                     status="fail" if suite.get("failed") else "pass" if passed>0 and suite.get("failed")==[] else "unknown"
                     outcomes.append((file,command+" · "+str(passed)+" passed",status))
-        yield root,targets,diff,outcomes,None
+        yield root,targets,differences("sim/sources.sha256"),outcomes,None
 
 
 

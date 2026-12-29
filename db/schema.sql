@@ -1,5 +1,5 @@
 PRAGMA foreign_keys = ON;
-PRAGMA user_version = 9;
+PRAGMA user_version = 10;
 CREATE TABLE metadata(key TEXT PRIMARY KEY, value TEXT NOT NULL);
 CREATE TABLE node(id TEXT PRIMARY KEY, kind TEXT, title TEXT, page TEXT);
 CREATE TABLE edge(parent TEXT REFERENCES node, relation TEXT, child TEXT REFERENCES node, PRIMARY KEY(parent,relation,child));
@@ -136,6 +136,27 @@ CREATE TABLE experiment_link(
  PRIMARY KEY(experiment,requirement));
 CREATE VIEW requirement_run AS
  SELECT l.requirement,e.* FROM experiment e JOIN experiment_link l ON e.id=l.experiment;
+CREATE TABLE fpga_run(
+ id TEXT PRIMARY KEY, title TEXT NOT NULL, folder TEXT NOT NULL UNIQUE, bitstream_sha256 TEXT NOT NULL CHECK(length(bitstream_sha256)=64),
+ setup_ns REAL NOT NULL,hold_ns REAL NOT NULL, route_report TEXT NOT NULL, timing_report TEXT NOT NULL, board_log TEXT,
+ latest INTEGER NOT NULL CHECK(latest IN (0,1)));
+CREATE UNIQUE INDEX one_latest_probe ON fpga_run(latest) WHERE latest;
+CREATE TABLE fpga_case(
+ requirement TEXT REFERENCES requirement, probe TEXT REFERENCES fpga_run,
+ coverage TEXT NOT NULL CHECK(coverage IN ('Scenario','Component')),
+ tested TEXT NOT NULL, remaining TEXT NOT NULL, PRIMARY KEY(requirement,probe));
+CREATE VIEW fpga_evidence AS
+ SELECT c.*, f.title,f.folder,f.setup_ns,f.hold_ns,f.bitstream_sha256,f.latest,
+        f.route_report,f.timing_report,f.board_log FROM fpga_case c JOIN fpga_run f ON f.id=c.probe;
+CREATE VIEW fpga_status AS
+ SELECT r.id,r.ard,r.soc,r.subsystem,r.ip,r.verification,r.verification_status,
+        CASE WHEN max(CASE WHEN e.board_log IS NOT NULL THEN e.latest END)=1 THEN 'Latest board run'
+             WHEN count(e.board_log)>0 THEN 'Earlier board run'
+             WHEN count(e.probe)>0 THEN 'Build only' ELSE 'No board record' END AS fpga_status,
+        count(e.board_log) AS board_runs, count(e.probe) AS builds,
+        CASE WHEN max(e.board_log IS NOT NULL AND e.coverage='Scenario') THEN 'Scenario'
+             WHEN count(e.board_log)>0 THEN 'Component' END AS strongest_coverage
+ FROM requirement r LEFT JOIN fpga_evidence e ON e.requirement=r.id GROUP BY r.id;
 CREATE TABLE physical_trial(
  name TEXT PRIMARY KEY, block TEXT NOT NULL, corner TEXT NOT NULL CHECK(corner IN ('SS','FF')),
  period_ps INTEGER NOT NULL CHECK(period_ps>0), setup_ps REAL NOT NULL, hold_ps REAL NOT NULL,
@@ -144,6 +165,17 @@ CREATE TABLE physical_trial(
  report TEXT NOT NULL, routing_report TEXT NOT NULL,
  area_um2 REAL NOT NULL CHECK(area_um2>0), setup_tns_ps REAL NOT NULL CHECK(setup_tns_ps<=0));
 CREATE UNIQUE INDEX selected_corner ON physical_trial(block,corner) WHERE selected;
+-- Fixed detailed route with the original SDC reapplied at diagnostic periods.
+-- Never combine samples from different layouts or use them as target results.
+CREATE TABLE clock_sample(
+ trial TEXT NOT NULL REFERENCES physical_trial, period_ps INTEGER NOT NULL CHECK(period_ps>0),
+ setup_ps REAL NOT NULL, hold_ps REAL NOT NULL, setup_tns_ps REAL NOT NULL CHECK(setup_tns_ps<=0),
+ PRIMARY KEY(trial,period_ps));
+CREATE VIEW layout_window AS
+ SELECT p.routing_report,c.period_ps,min(c.setup_ps) AS setup_ps,min(c.hold_ps) AS hold_ps,
+        min(c.setup_ps)>=0 AND min(c.hold_ps)>=0 AS timing_met
+ FROM clock_sample c JOIN physical_trial p ON c.trial=p.name
+ GROUP BY p.routing_report,c.period_ps HAVING count(*)=2 AND count(distinct p.corner)=2;
 -- The read plane is a child experiment. Keep the parent layout status separate.
 CREATE TABLE trial_scope(block TEXT PRIMARY KEY, parent_block TEXT NOT NULL REFERENCES pnr(block));
 CREATE VIEW linked_trial AS
@@ -167,6 +199,7 @@ CREATE VIEW architecture_trace AS
         h.run AS historical_run,h.frequency AS historical_frequency,h.violations AS historical_violations,h.report_url,
         x.retest_status,x.measurement,x.next_action,x.report AS retest_report,
         (SELECT group_concat(id,' / ') FROM requirement_run t WHERE t.requirement=r.id) AS experiment_ids,
+        (SELECT fpga_status FROM fpga_status f WHERE f.id=r.id) AS fpga_status,
         (SELECT group_concat(t.corner || ' ' || t.result || ' (' || t.name || ')', ' / ')
            FROM physical_trial t WHERE t.selected AND t.block=r.block) AS latest_layout
  FROM trace r JOIN architecture_goal g ON g.ard=r.ard

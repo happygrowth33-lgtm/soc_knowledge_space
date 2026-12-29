@@ -86,6 +86,7 @@ dialog form{float:right}dialog form button{padding:4px 10px;font-size:14px}
 <div class="tabs" role="group" aria-label="Explore the design">
 <button id="arch">Architecture</button>
 <button id="retest">Retests</button>
+<button id="fpga">FPGA</button>
 <button id="sdd">SDD trace</button>
 <button id="req">Requirements</button><button id="hbf">HBF checks</button><button id="draft">Proposals</button><button id="spec">UCIe 3.0</button><button id="fw">Registers</button><button id="fault">Errors &amp; interrupts</button><button id="pnr">Place &amp; route</button>
 </div>
@@ -141,6 +142,7 @@ __SYNC__
 <script>
 const $=id=>document.getElementById(id),data=JSON.parse($('payload').textContent);
 const views={
+ fpga:['FPGA verification','Find the requirements exercised on KV260 and see which conditions remain open. Vivado implementation and board tests have separate evidence.','Search by ID, K26-STRESS, K26-RETRY or subsystem','All domains','requirements'],
  retest:['Retesting blocked requirements','Check the latest evidence for each original blocker. A passing scenario covers only the configuration tested.','Try nand/N30, UCIE-GATE or SS-ECC','Baseline and proposals','requirements'],
  sdd:['SDD trace','Follow an IP across Knowledge Space and Concept to GDS. Review HBF snapshot differences before changing a decision.','Try DMA_DONE, W15, SOC-RECOVER or finding/own.2','All areas','requirements'],
  arch:['Architecture reviews','Follow a design goal through subsystem tests, IP requirements and physical design.','Try ARD-01, SS-ECC or nand/N30','All levels','reviews'],
@@ -162,6 +164,11 @@ function summary(rows){
  $('stats').replaceChildren();
  const area=$('scope').value;
  add(rows.length,(mode==='req'&&area?area+' ':'')+views[mode][4]);
+ if(mode==='fpga'){
+   add(rows.filter(r=>r.state==='Latest board run').length,'latest board run','good');
+   add(rows.filter(r=>r.state==='Earlier board run').length,'earlier board only','warn');
+   add(rows.filter(r=>r.state==='No board record').length,'no board record');
+ }
  const plurals={'Needs evidence':'need evidence','Needs review':'need review','Needs a rerun':'need a rerun','Test planned':'planned tests','Proposed exclusion':'proposed exclusions','If selected':'conditional','No test yet':'without tests','No result yet':'without results','Limited evidence':'with limited evidence'};
  if(states)for(let state of states){
    const n=rows.filter(r=>r.state===state).length;

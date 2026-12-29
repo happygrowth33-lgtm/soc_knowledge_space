@@ -20,16 +20,18 @@ Integration test · [Host reads](SS-READ.md)
 
 [hbf_rd_port](PNR-hbf_rd_port.md) · Block accepted
 
-## Read directory measurements · 2026-12-30
+## Read directory measurements
 
 Each row covers the stated stimulus. Some platforms replay the same vectors.
 
 | Platform | What ran | Result |
 | --- | --- | --- |
-| [Verilator](../../runs/2026-12-30-directory/sim/read.log) | Run 30 read-path tests on 128 planes with the RTL BCH decoder for each of four seeds. | 120/120 tests |
-| [Verilator](../../runs/2026-12-30-directory/sim/latency.log) | At idle, a cold 4 KiB read completed in 149 ns after subtracting the modeled 2,000 ns sense time. | 1/1 suite |
+| [CLOUD-READ](../../runs/2026-12-30-cloud/sim/read.log) · Verilator | Run 30 read-path tests with the RTL BCH decoder on 128 planes for each of seeds 5–8. | 120/120 tests |
+| [CLOUD-LAT](../../runs/2026-12-30-cloud/sim/lat.log) · Verilator | Measure idle read overhead at a 1 ns RTL clock, excluding modeled sense time. | 1/1 suite |
+| [DIR-READ](../../runs/2026-12-30-directory/sim/read.log) · Verilator | Run 30 read-path tests on 128 planes with the RTL BCH decoder for each of four seeds. | 120/120 tests |
+| [DIR-LATENCY](../../runs/2026-12-30-directory/sim/latency.log) · Verilator | At idle, a cold 4 KiB read completed in 149 ns after subtracting the modeled 2,000 ns sense time. | 1/1 suite |
 
-[RTL, configuration and limits](../../runs/2026-12-30-directory/README.md) · [Timing](PNR-hbf_rd_dir.md)
+[Grant probe](../../runs/2026-12-30-directory/README.md) · [Cancellation and retry](../../runs/2026-12-30-cloud/README.md) · [Timing](PNR-hbf_rd_dir.md)
 
 ## 설계 기록 · 64 B 단위의 페이지 내 읽기
 
