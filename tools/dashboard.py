@@ -418,10 +418,6 @@ def render(db):
 
     # Both trees are meaningful in their own repository. Never infer a parent from the other tree.
     review = query("select value from metadata where key='sdd_revision'")[0][0]
-    activities = {"구현 보완":"Complete the implementation", "근거 확보":"Collect evidence",
-                  "모델 검토":"Review the model", "범위 결정":"Decide the scope",
-                  "설계 할당":"Allocate the design", "재검증":"Repeat verification",
-                  "차단 해소":"Resolve the blocker", "판정 검토":"Review the decision"}
     for r in query("select * from sdd_status order by id='sys/S31' desc,domain,id"):
         k = r["id"]
         proposal = r["link_state"]=="proposal"
@@ -438,7 +434,7 @@ def render(db):
             body += jump("retest",k,"Follow-up · "+outcomes[k]["retest_status"])
         decision = query("select state from v8_status where id=?",k)[0][0]
         label = revalidation.LABELS[decision]
-        body += f'<aside><b>V8 · {label}</b> · <a href="sdd.html#{e(k)}">Change details (KO)</a>'
+        body += f'<aside><b>V8 · {label}</b> · <a href="sdd.html#{e(k)}">Change details</a>'
         for path,kind,detail in query("select path,kind,detail from v8_impact where id=? order by path",k):
             body += f'<p>{e(kind)} · <code>{e(path)}</code> {e(detail)}</p>'
         for test,result,validity in query("select test,outcome,validity from v8_result where id=? order by test",k):
@@ -461,7 +457,7 @@ def render(db):
                          (e(r["implementation"]),tag(state_for(req[k])),
                           f'{r["passed"]} / {r["conditions"]}' if r["conditions"] else "No conditions",
                           e(r["approval"] or "None"))])
-                     +f'<p><b>Next step</b> · {activities[r["activity"]]}</p>')
+                     +f'<p><b>Next step</b> · {sdd_portal.ACTIVITIES[r["activity"]]}</p>')
             if req[k]["note"]:
                 body += f'<p>{e(req[k]["note"])}</p>'
             if r["lab"]:

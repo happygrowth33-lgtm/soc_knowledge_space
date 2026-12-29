@@ -78,7 +78,7 @@ dialog form{float:right}dialog form button{padding:4px 10px;font-size:14px}
 </style>
 <header><div>
 <span class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i></span><b>SoC Knowledge Space</b>
-<nav><a id="ko" href="sdd.html">SDD · KO</a><button data-guide="hbfGuide">HBF guide</button><button data-guide="help">How to use this</button><a href="wiki/hbf-requirements.csv" download>HBF CSV ↓</a><a href="db/soc.sqlite" download>SQLite ↓</a></nav>
+<nav><a id="sddPortal" href="sdd.html">SDD · V8</a><button data-guide="hbfGuide">HBF guide</button><button data-guide="help">How to use this</button><a href="wiki/hbf-requirements.csv" download>HBF CSV ↓</a><a href="db/soc.sqlite" download>SQLite ↓</a></nav>
 </div></header>
 <main>
 <div class="bar"><div><h1 id="heading">Design status</h1><p id="intro"></p></div><small>Review · __DATE__<br>Tests · __LATEST__</small></div>
@@ -194,7 +194,10 @@ function select(id){
  const item=data[mode].find(x=>x.id===id);
  $('detail').innerHTML=item?.html||'<h2>No matches</h2><p>Try another search or reset the filters to see every entry in this view.</p>';
  const peer=$('detail').querySelector('.peer');
- if(peer && new URLSearchParams(location.search).get('paired')==='1'){
+ if(!paired)return;
+ const change=$('detail').querySelector('a[href^="sdd.html#"]');
+ if(change)change.href='sdd.html?paired=1'+change.hash;
+ if(peer){
    const a=document.createElement('a');
    a.href='../Anthropic_concept_to_gds/ontology/mapping/index.html?paired=1#sdd/'+id;
    a.textContent='Open in Concept to GDS';
@@ -273,7 +276,8 @@ for(const container of [$('detail'),...document.querySelectorAll('dialog')])cont
   if(matchMedia('(max-width:840px)').matches||$('detail').getBoundingClientRect().top<0)$('detail').scrollIntoView({block:'start'});
  }
 };
-if(new URLSearchParams(location.search).get('paired')==='1')$('ko').href='sdd.html?paired=1';
+const paired=new URLSearchParams(location.search).get('paired')==='1';
+if(paired)$('sddPortal').href='sdd.html?paired=1';
 window.onpopstate=openLink;
 openLink();
 </script>

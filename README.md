@@ -1,6 +1,6 @@
 # SoC Knowledge Space
 
-**[V8 · 재검증 목록](wiki/V8.md)** · [한국어 대시보드](sdd.html#nand/N30) · [결과 수집 규칙](wiki/V8-guide.md) · [CSV](wiki/v8.csv)
+**[V8 · Retest queue](wiki/V8.md)** · [V8 dashboard (English)](sdd.html#nand/N30) · [Result collection rules (Korean)](wiki/V8-guide.md) · [CSV](wiki/v8.csv)
 
 Use the V8 filters to inspect changed requirements, see which design and test inputs differ and open the recorded results. The original acceptance decisions remain visible. Run `make v8` with both repositories checked out side by side to refresh the database and dashboards from committed Git inputs.
 
@@ -12,9 +12,9 @@ Google Cloud XSim, Verilator, a physical KV260 and three routed netlists matched
 
 The host retry fix returned all 64 replacement beats correctly. Five directed scenarios passed, four requirements have partial evidence and 19 still need new evidence. The KV260 diagnostic passed. In Google Cloud, the read plane met 900 ps in two ASAP7 corners. The read directory still misses setup. The original review remains available alongside these tests.
 
-**[한국어 SDD 대시보드](sdd.html)** · [SDD · Concept to GDS](wiki/SDD.md) · [Trace a DMA transfer](index.html#sdd/sys/S31) · [Download the crosswalk](wiki/sdd.csv) · [운영 가이드](wiki/SDD-workflow.md)
+**[SDD dashboard (English)](sdd.html)** · [SDD · Concept to GDS](wiki/SDD.md) · [Trace a DMA transfer](index.html#sdd/sys/S31) · [Download the crosswalk](wiki/sdd.csv) · [운영 가이드](wiki/SDD-workflow.md)
 
-Download [sdd.html](sdd.html) and open it locally for the Korean view. With both repositories checked out side by side, open `sdd.html?paired=1#sys/S31` to compare the same IP in both dashboards.
+Download [sdd.html](sdd.html) and open it locally for the English requirement tracker. With both repositories checked out side by side, open `sdd.html?paired=1#sys/S31` to compare the same IP in both dashboards.
 
 Search **SDD trace** for `DMA_DONE`, `W15` or `finding/own.2`. Compare the two allocation paths, source locations and test records for the same IP. Hardware totals count each reviewed IP once. The [HBF comparison](wiki/SDD.md#hbf-review-differences) flags the different lab and graph observations for review.
 

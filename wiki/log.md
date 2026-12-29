@@ -1,5 +1,9 @@
 # 변경 이력
 
+## 2026-12-30 · English SDD dashboard
+
+The [V8 tracker](../sdd.html) and [retest queue](V8.md) use English labels. The tracker reads titles and expectations from the English requirement table. [Display translations](../tools/en/sdd.tsv) follow the exact reviewed text for criteria, checks, actions and firmware side effects. A changed source phrase requires an updated entry. The published IDs and decisions still come from the database.
+
 ## 2026-12-30 · V8 measurement links
 
 The [V8 scanner](V8-guide.md) now reads each experiment's requirement list and checks its log against the run manifest. It links 11 measurements to 13 requirements through 42 references. The board, simulator and routed results share input vectors. Their entries retain the design mismatch for the patched directory and plane. The [revalidation queue](V8.md) reflects the committed evidence.

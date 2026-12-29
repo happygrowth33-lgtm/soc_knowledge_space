@@ -1,8 +1,8 @@
 # SDD 운영과 판정 기준
 
-[한국어 통합 화면](../sdd.html) · [현황](SDD.md) · [대시보드](../index.html#sdd/sys/S31) · [DB 조회](../db/queries.sql)
+[영문 통합 화면](../sdd.html) · [현황](SDD.md) · [대시보드](../index.html#sdd/sys/S31) · [DB 조회](../db/queries.sql)
 
-두 저장소를 같은 폴더에 받았다면 한국어 통합 화면의 연결 모드(`sdd.html?paired=1#sys/S31`)에서 Knowledge Space와 Concept to GDS를 차례로 연다. 단독 파일은 [sdd.html](../sdd.html)을 다운로드해 브라우저로 열면 된다. 필터는 아래 목록에 적용된다. 상단 수치는 선택한 영역의 전체 현황이다.
+두 저장소를 같은 폴더에 받았다면 영문 통합 화면의 연결 모드(`sdd.html?paired=1#sys/S31`)에서 Knowledge Space와 Concept to GDS를 차례로 연다. 단독 파일은 [sdd.html](../sdd.html)을 다운로드해 브라우저로 열면 된다. 필터는 아래 목록에 적용된다. 상단 수치는 선택한 영역의 전체 현황이다.
 
 개발자는 기존 환경에서 구현과 시험을 계속한다. 요구사항 담당자는 공통 IP ID를 기준으로 사양, 조건, 코드, 실행 결과와 남은 조치를 검토한다. 이번 연결은 고정된 두 검토본을 대조하는 방식이다. 자동 승인과 외부 업무 생성은 연결하지 않았다.
 

@@ -66,10 +66,14 @@ class SDDTests(unittest.TestCase):
             with self.assertRaises(sqlite3.IntegrityError):
                 db.execute("update sdd_operation set id='nand/N30' where step='W15'")
 
-    def test_korean_summary_matches_the_same_review(self):
+    def test_english_summary_matches_the_same_review(self):
         page = (ROOT/"sdd.html").read_text()
+        self.assertIn('<html lang="en">',page)
+        self.assertNotRegex(page,r'[가-힣]')
         metrics, items = json.loads(page.split('id="payload">',1)[1].split("</script>",1)[0])
         self.assertEqual({r["id"] for r in items},self.panels.keys())
+        self.assertEqual({r["id"]:(r["title"],r["acceptance"]) for r in items},
+                         {k:(title,text) for k,title,text in self.db.execute("select * from requirement_en")})
         self.assertEqual(sum(s["hardware"] for s in metrics),199)
         self.assertEqual(sum(len(r["checks"]) for r in items),578)
         self.assertEqual(sum(len(r["diffs"]) for r in items),76)
