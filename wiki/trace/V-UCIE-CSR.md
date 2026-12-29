@@ -2,13 +2,23 @@
 
 `V-UCIE-CSR` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 Check the channel connection at 0x8000. At 0x8004 distinguish ready, down, error, busy and the last response before using the data.
 
 **Proposal · Test planned** · [Open in the dashboard](../../index.html#draft/UCIE-CSR)
 
 [ARD-10](ARD-10.md) → [SOC-10](SOC-10.md) → [SS-LINKFW](SS-LINKFW.md) → [IP-UCIE-CSR](IP-UCIE-CSR.md) → V-UCIE-CSR
 
-Physical design · [npu_link_host](PNR-npu_link_host.md) · [software](PNR-software.md)
+## Source and evidence
+
+[UCIe 3.0 §9.5.1.5 · PDF p.468](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §9.5.3.23 · PDF p.493](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §9.5.3.24 · PDF p.495](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §9.5.5 · PDF p.518](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §9.6 · PDF p.519](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §10.3.3 · PDF p.564](https://www.uciexpress.org/3-0-spec-download)
+
+Integration test · [Link management](SS-LINKFW.md)
+
+### Physical targets
+
+[npu_link_host](PNR-npu_link_host.md) · Not run (previously clock tree)<br>[software](PNR-software.md) · Not applicable
 
 ## 설계 기록 · 링크 제어와 원인 캡처
 

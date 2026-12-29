@@ -2,13 +2,23 @@
 
 `V-hbf-geometry` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 Compare the reported die, plane, block and page counts with the address decoder. Probe the first and last addresses of each region.
 
 **Baseline · Needs evidence** · [Open in the dashboard](../../index.html#req/need/geometry)
 
 [ARD-01](ARD-01.md) → [SOC-01](SOC-01.md) → [SS-IO](SS-IO.md) → [IP-hbf-geometry](IP-hbf-geometry.md) → V-hbf-geometry
 
-Physical design · [hbf_mgt](PNR-hbf_mgt.md) · [hbf_link_dev](PNR-hbf_link_dev.md)
+## Source and evidence
+
+[hbf_requirements.toml L235](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/ontology/hbf_requirements.toml#L235) · [HBF 0.7.0 p.15](../../raw/hbf.pdf#page=15) · [HBF 0.7.0 p.16](../../raw/hbf.pdf#page=16) · [HBF 0.7.0 p.22](../../raw/hbf.pdf#page=22) · [HBF 0.7.0 p.23](../../raw/hbf.pdf#page=23) · [HBF 0.7.0 p.62](../../raw/hbf.pdf#page=62) · [HBF 0.7.0 p.63](../../raw/hbf.pdf#page=63) · [HBF 0.7.0 p.112](../../raw/hbf.pdf#page=112) · [HBF 0.7.0 p.113](../../raw/hbf.pdf#page=113) · [HBF 0.7.0 p.114](../../raw/hbf.pdf#page=114)
+
+Integration test · [Channel bandwidth](SS-IO.md)
+
+### Physical targets
+
+[hbf_mgt](PNR-hbf_mgt.md) · Block accepted<br>[hbf_link_dev](PNR-hbf_link_dev.md) · Block accepted
 
 ## 설계 기록 · 다이·플레인·페이지 구성 정보
 

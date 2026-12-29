@@ -10,6 +10,12 @@ Compare the 16 × 10.975 mm outline and four groups of four UCIe modules with th
 
 Physical design · [package](PNR-package.md)
 
+## Source and acceptance
+
+[hbf_requirements.toml L323](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/ontology/hbf_requirements.toml#L323) · [HBF 0.7.0 p.16](../../raw/hbf.pdf#page=16) · [HBF 0.7.0 p.110](../../raw/hbf.pdf#page=110) · [HBF 0.7.0 p.111](../../raw/hbf.pdf#page=111)
+
+Review the [subsystem test](SS-PKG.md) and [Needs evidence](V-hbf-outline.md) for this requirement.
+
 ## 설계 기록 · 베이스 다이 크기와 모듈 배치
 
 [홈](../../README.md) · [전체 목록](index.md) · [판정 기준](../method.md) · [원문 목록](../../raw/README.md)

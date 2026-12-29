@@ -2,13 +2,23 @@
 
 `V-nand-N18` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 Compare generations across rollover and reject ambiguous or incomplete copies.
 
 **Baseline · Needs evidence** · [Open in the dashboard](../../index.html#req/nand/N18)
 
 [ARD-03](ARD-03.md) → [SOC-03](SOC-03.md) → [SS-BOOT](SS-BOOT.md) → [IP-nand-N18](IP-nand-N18.md) → V-nand-N18
 
-Physical design · [hbf_boot](PNR-hbf_boot.md)
+## Source and evidence
+
+[hbf_boot.sv L16](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/rtl/hbf/hbf_boot.sv#L16) · [hbf_boot.sv L448](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/rtl/hbf/hbf_boot.sv#L448)
+
+Integration test · [Boot and recovery](SS-BOOT.md)
+
+### Physical targets
+
+[hbf_boot](PNR-hbf_boot.md) · Block accepted
 
 ## 설계 기록 · 사본 일련번호 순환과 세대 충돌
 

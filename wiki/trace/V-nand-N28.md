@@ -2,13 +2,23 @@
 
 `V-nand-N28` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 Inject faults below, at and above the correction limit and check both the data and the reported result.
 
 **Baseline · Passed** · [Open in the dashboard](../../index.html#req/nand/N28)
 
 [ARD-03](ARD-03.md) → [SOC-03](SOC-03.md) → [SS-ECC](SS-ECC.md) → [IP-nand-N28](IP-nand-N28.md) → V-nand-N28
 
-Physical design · [hbf_ecc_dec](PNR-hbf_ecc_dec.md) · [hbf_dat](PNR-hbf_dat.md)
+## Source and evidence
+
+[hbf_read.md L77](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/hbf_read.md#L77) · [HBF 0.7.0 p.19](../../raw/hbf.pdf#page=19)
+
+Integration test · [Error correction and retry](SS-ECC.md)
+
+### Physical targets
+
+[hbf_ecc_dec](PNR-hbf_ecc_dec.md) · Block accepted<br>[hbf_dat](PNR-hbf_dat.md) · Clock tree · review needed
 
 ## 설계 기록 · 코드워드의 오류 정정 경계
 

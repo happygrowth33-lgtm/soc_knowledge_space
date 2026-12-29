@@ -2,13 +2,23 @@
 
 `V-hbf-read_order` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 Keep the original order for requests that share an ID. Independent IDs may finish in a different order.
 
 **Baseline · Needs evidence** · [Open in the dashboard](../../index.html#req/need/read_order)
 
 [ARD-01](ARD-01.md) → [SOC-01](SOC-01.md) → [SS-READ](SS-READ.md) → [IP-hbf-read_order](IP-hbf-read_order.md) → V-hbf-read_order
 
-Physical design · [hbf_rd_port](PNR-hbf_rd_port.md)
+## Source and evidence
+
+[hbf_requirements.toml L78](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/ontology/hbf_requirements.toml#L78) · [HBF 0.7.0 p.16](../../raw/hbf.pdf#page=16) · [HBF 0.7.0 p.42](../../raw/hbf.pdf#page=42) · [HBF 0.7.0 p.57](../../raw/hbf.pdf#page=57) · [HBF 0.7.0 p.115](../../raw/hbf.pdf#page=115)
+
+Integration test · [Host reads](SS-READ.md)
+
+### Physical targets
+
+[hbf_rd_port](PNR-hbf_rd_port.md) · Block accepted
 
 ## 설계 기록 · 동일 ID의 읽기 응답 순서
 

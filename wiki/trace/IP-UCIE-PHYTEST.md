@@ -12,6 +12,12 @@ Compare injected faults with measured results across speeds and lanes. Exit test
 
 Physical design · [phy](PNR-phy.md) · [package](PNR-package.md)
 
+## Source and acceptance
+
+[UCIe 3.0 §9.5.3.36 · PDF p.501](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §9.5.3.37 · PDF p.503](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §9.5.4.3 · PDF p.508](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §9.5.4.5 · PDF p.514](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §9.5.4.5.1 · PDF p.514](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §9.5.4.5.2 · PDF p.516](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §9.5.4.5.3 · PDF p.517](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §9.5.4.5.4 · PDF p.518](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §9.5.4.5.5 · PDF p.518](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §11.3 · PDF p.581](https://www.uciexpress.org/3-0-spec-download)
+
+Review the [subsystem test](SS-COMPLY.md) and [Blocked](V-UCIE-PHYTEST.md) for this requirement.
+
 ## 설계 기록 · 독립 PHY 적합성 시험
 
 [홈](../../README.md) · [전체 목록](index.md) · [판정 기준](../method.md) · [원문 목록](../../raw/README.md)

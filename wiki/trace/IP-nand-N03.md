@@ -10,6 +10,12 @@ Measure the gap between accepted commands when the target is ready throughout th
 
 Physical design · [hbf_cmd](PNR-hbf_cmd.md) · [hbf_dat](PNR-hbf_dat.md)
 
+## Source and acceptance
+
+[hbf_die.md L87](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/hbf_die.md#L87) · [hbf_die.md L92](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/hbf_die.md#L92)
+
+Review the [subsystem test](SS-CMD.md) and [Passed](V-nand-N03.md) for this requirement.
+
 ## 설계 기록 · 무정체 명령 발행 간격
 
 [홈](../../README.md) · [전체 목록](index.md) · [판정 기준](../method.md) · [원문 목록](../../raw/README.md)

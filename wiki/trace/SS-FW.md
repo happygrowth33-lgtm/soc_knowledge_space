@@ -4,18 +4,36 @@
 
 Issue each layer on time, log data errors and compare the results of repeated runs.
 
-SoC requirement · [SOC-04](SOC-04.md)
+[ARD-04](ARD-04.md) → [SOC-04](SOC-04.md) → SS-FW · [Open this subsystem](../../index.html#arch/SS-FW)
 
-| Requirement | Review |
-| --- | --- |
-| [Run both models on the same hardware and firmware](IP-npu-R3.md) | [Blocked](V-npu-R3.md) |
-| [Avoid idle cycles between expert layers](IP-npu-R14.md) | [Needs evidence](V-npu-R14.md) |
-| [Give the control CPU enough time to issue work](IP-npu-R16.md) | [Needs evidence](V-npu-R16.md) |
-| [Run flash maintenance in the background](IP-npu-R21.md) | [Needs evidence](V-npu-R21.md) |
-| [Keep model outputs on the chip](IP-npu-R22.md) | [Needs evidence](V-npu-R22.md) |
-| [Keep attention tiles busy between jobs](IP-npu-R15.md) | [Needs evidence](V-npu-R15.md) |
-| [Replay a step after losing a flash page](IP-npu-R19.md) | [Needs evidence](V-npu-R19.md) |
-| [Return the same result regardless of timing](IP-npu-R23.md) | [Needs evidence](V-npu-R23.md) |
+## Sources and test procedure
+
+[soc.md L23](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/soc.md#L23) · [soc.md L33](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/soc.md#L33)
+
+**Test setup** · Run both models with one RTL configuration and the same controller binary. Measure the cost of issuing each record at a 2 ns CPU period.
+
+**Pass criterion** · Each issue takes at most 150 cycles and CPU utilization stays at or below 50% in the measured interval. No layer is skipped or repeated.
+
+**Save for review** · Firmware hash, engine table, layer trace, issue latency and CPU busy counters
+
+Example · [npu/R16](IP-npu-R16.md) → [Needs evidence](V-npu-R16.md) → [software](PNR-software.md) · Separate scope
+
+## Baseline review · 8 requirements
+
+1 blocked · 7 need evidence
+
+Each row shows the project’s acceptance condition and the recorded result. A proposed test cannot inherit the result of an older layout.
+
+| IP | Original source | Pass criterion | Verification | Place and route |
+| --- | --- | --- | --- | --- |
+| [npu/R3](IP-npu-R3.md) | [soc.md L23](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/soc.md#L23) | Use one RTL configuration and firmware build. Compare each model’s output with its reference. | [Blocked](V-npu-R3.md) | [software](PNR-software.md) · Separate scope |
+| [npu/R14](IP-npu-R14.md) | [soc.md L32](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/soc.md#L32) | When the next layer record arrives 8.5 µs early, the controller must keep the expert engines running without a gap. | [Needs evidence](V-npu-R14.md) | [software](PNR-software.md) · Separate scope |
+| [npu/R16](IP-npu-R16.md) | [soc.md L33](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/soc.md#L33) | At a 2 ns clock, each record must take at most 150 cycles to send. CPU utilization must stay at or below 50% over the same interval. | [Needs evidence](V-npu-R16.md) | [software](PNR-software.md) · Separate scope |
+| [npu/R21](IP-npu-R21.md) | [soc.md L38](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/soc.md#L38) · [HBF 0.7.0 p.118](../../raw/hbf.pdf#page=118) | Measure rewrite rates at full and thermally limited speeds while keeping the expert bandwidth loss at or below 1%. | [Needs evidence](V-npu-R21.md) | [software](PNR-software.md) · Separate scope |
+| [npu/R22](IP-npu-R22.md) | [soc.md L38](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/soc.md#L38) | Check the 64 B host command format and ensure that logits stay on the chip during normal work, failures and retries. | [Needs evidence](V-npu-R22.md) | [software](PNR-software.md) · Separate scope |
+| [npu/R15](IP-npu-R15.md) | [soc.md L32](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/soc.md#L32) | A record arriving 600 cycles early must allow a seamless handoff. Delays must never cause skipped or repeated jobs. | [Needs evidence](V-npu-R15.md) | [attn_tile](PNR-attn_tile.md) · Wires drawn<br>[software](PNR-software.md) · Separate scope |
+| [npu/R19](IP-npu-R19.md) | [soc.md L36](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/soc.md#L36) | Log the lost page, recover the data and replay the step. Compare the output bit for bit with the original run. | [Needs evidence](V-npu-R19.md) | [npu_rd_lane](PNR-npu_rd_lane.md) · Clock tree<br>[software](PNR-software.md) · Separate scope |
+| [npu/R23](IP-npu-R23.md) | [soc.md L39](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/soc.md#L39) | Read back the latest committed write and compare results while changing delays, phase and stalls independently. | [Needs evidence](V-npu-R23.md) | [system](PNR-system.md) · Separate scope<br>[software](PNR-software.md) · Separate scope |
 
 ## 설계 기록 · 실행 제어·펌웨어
 

@@ -2,13 +2,23 @@
 
 `V-npu-R6` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 Sweep the key spacing, dimensions, heads and selection count. Compare each ranked list with the reference.
 
 **Baseline · Needs evidence** · [Open in the dashboard](../../index.html#req/npu/R6)
 
 [ARD-04](ARD-04.md) → [SOC-04](SOC-04.md) → [SS-EXEC](SS-EXEC.md) → [IP-npu-R6](IP-npu-R6.md) → V-npu-R6
 
-Physical design · [block_topk](PNR-block_topk.md)
+## Source and evidence
+
+[soc.md L26](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/soc.md#L26)
+
+Integration test · [Expert and attention engines](SS-EXEC.md)
+
+### Physical targets
+
+[block_topk](PNR-block_topk.md) · Block accepted
 
 ## 설계 기록 · 인덱스 검색과 상위 블록 선택
 

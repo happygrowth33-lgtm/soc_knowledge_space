@@ -10,6 +10,12 @@ Request L1 and L2 under load. Check the response and verify that neither partner
 
 Physical design · [ucie_adapter_wrap](PNR-ucie_adapter_wrap.md)
 
+## Source and acceptance
+
+[HBF 0.7.0 p.26](../../raw/hbf.pdf#page=26)
+
+Review the [subsystem test](SS-ADAPTER.md) and [Needs evidence](V-ucie-999_3.md) for this requirement.
+
 ## 설계 기록 · 저전력 L1·L2
 
 [홈](../../README.md) · [전체 목록](index.md) · [판정 기준](../method.md) · [원문 목록](../../raw/README.md)

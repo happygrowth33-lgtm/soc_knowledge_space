@@ -2,13 +2,23 @@
 
 `V-sys-S26` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 Confirm that the external protection network covers each required power path.
 
 **Baseline · Needs evidence** · [Open in the dashboard](../../index.html#req/sys/S26)
 
 [ARD-05](ARD-05.md) → [SOC-05](SOC-05.md) → [SS-PKG](SS-PKG.md) → [IP-sys-S26](IP-sys-S26.md) → V-sys-S26
 
-Physical design · [package](PNR-package.md)
+## Source and evidence
+
+[HBF 0.7.0 p.109](../../raw/hbf.pdf#page=109)
+
+Integration test · [Die and package](SS-PKG.md)
+
+### Physical targets
+
+[package](PNR-package.md) · Separate scope
 
 ## 설계 기록 · 전원 범프의 외부 보호
 

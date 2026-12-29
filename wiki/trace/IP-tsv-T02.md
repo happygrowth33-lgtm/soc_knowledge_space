@@ -10,6 +10,12 @@ Hold each request through a stall and verify that it reaches the selected die ex
 
 Physical design · [hbf_die_pins](PNR-hbf_die_pins.md) · [hbf_cmd](PNR-hbf_cmd.md) · [package](PNR-package.md)
 
+## Source and acceptance
+
+[hbf_die.md L92](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/hbf_die.md#L92) · [HBF 0.7.0 p.18](../../raw/hbf.pdf#page=18)
+
+Review the [subsystem test](SS-TSV.md) and [Passed](V-tsv-T02.md) for this requirement.
+
 ## 설계 기록 · 정체 중 명령 무손실 전달
 
 [홈](../../README.md) · [전체 목록](index.md) · [판정 기준](../method.md) · [원문 목록](../../raw/README.md)

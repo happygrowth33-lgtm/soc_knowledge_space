@@ -10,6 +10,12 @@ Check the rate limits, temperature thresholds and recovery behavior as the stack
 
 Physical design · [hbf_mgt](PNR-hbf_mgt.md) · [hbf_die_aon](PNR-hbf_die_aon.md)
 
+## Source and acceptance
+
+[hbf_requirements.toml L291](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/ontology/hbf_requirements.toml#L291) · [HBF 0.7.0 p.15](../../raw/hbf.pdf#page=15) · [HBF 0.7.0 p.20](../../raw/hbf.pdf#page=20) · [HBF 0.7.0 p.21](../../raw/hbf.pdf#page=21) · [HBF 0.7.0 p.77](../../raw/hbf.pdf#page=77) · [HBF 0.7.0 p.106](../../raw/hbf.pdf#page=106) · [HBF 0.7.0 p.107](../../raw/hbf.pdf#page=107) · [HBF 0.7.0 p.108](../../raw/hbf.pdf#page=108)
+
+Review the [subsystem test](SS-THERM.md) and [Needs evidence](V-hbf-heat.md) for this requirement.
+
 ## 설계 기록 · 온도 단계별 제어
 
 [홈](../../README.md) · [전체 목록](index.md) · [판정 기준](../method.md) · [원문 목록](../../raw/README.md)

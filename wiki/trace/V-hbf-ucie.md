@@ -2,6 +2,8 @@
 
 `V-hbf-ucie` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 Both ends must agree on the HBF profile, handle backpressure and recover from link errors without losing, duplicating or misrouting data.
 
 **Review note** · A startup failure blocked the link review. Run the full sequence with both partners, including early requests and recovery.
@@ -10,7 +12,15 @@ Both ends must agree on the HBF profile, handle backpressure and recover from li
 
 [ARD-02](ARD-02.md) → [SOC-02](SOC-02.md) → [SS-ADAPTER](SS-ADAPTER.md) → [IP-hbf-ucie](IP-hbf-ucie.md) → V-hbf-ucie
 
-Physical design · [ucie_adapter_wrap](PNR-ucie_adapter_wrap.md) · [hbf_link_dev](PNR-hbf_link_dev.md)
+## Source and evidence
+
+[hbf_requirements.toml L52](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/ontology/hbf_requirements.toml#L52) · [HBF 0.7.0 p.15](../../raw/hbf.pdf#page=15) · [HBF 0.7.0 p.20](../../raw/hbf.pdf#page=20) · [HBF 0.7.0 p.25](../../raw/hbf.pdf#page=25) · [HBF 0.7.0 p.26](../../raw/hbf.pdf#page=26) · [HBF 0.7.0 p.27](../../raw/hbf.pdf#page=27) · [HBF 0.7.0 p.28](../../raw/hbf.pdf#page=28) · [HBF 0.7.0 p.38](../../raw/hbf.pdf#page=38) · [HBF 0.7.0 p.39](../../raw/hbf.pdf#page=39) · [HBF 0.7.0 p.40](../../raw/hbf.pdf#page=40) · [HBF 0.7.0 p.78](../../raw/hbf.pdf#page=78)
+
+Integration test · [UCIe adapter and PHY](SS-ADAPTER.md)
+
+### Physical targets
+
+[ucie_adapter_wrap](PNR-ucie_adapter_wrap.md) · Clock tree · review needed<br>[hbf_link_dev](PNR-hbf_link_dev.md) · Block accepted
 
 ## 설계 기록 · AXI 전송과 UCIe CRC·재시도
 

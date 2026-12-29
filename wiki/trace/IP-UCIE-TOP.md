@@ -10,6 +10,12 @@ Assign one x64 module and one FDI/RDI pair to each HBF channel. Reset any one of
 
 Physical design · [hbf_base_die_fdi](PNR-hbf_base_die_fdi.md) · [system](PNR-system.md)
 
+## Source and acceptance
+
+[UCIe 3.0 §1.0 · PDF p.38](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §1.1 · PDF p.42](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §1.1.1 · PDF p.42](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §1.1.2 · PDF p.43](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §1.1.3 · PDF p.43](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §1.1.4 · PDF p.44](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §1.2 · PDF p.44](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §1.2.1 · PDF p.44](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §1.4 · PDF p.49](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §1.5 · PDF p.50](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §10.0 · PDF p.521](https://www.uciexpress.org/3-0-spec-download) · [HBF 0.7.0 p.26](../../raw/hbf.pdf#page=26)
+
+Review the [subsystem test](SS-STREAM.md) and [Test planned](V-UCIE-TOP.md) for this requirement.
+
 ## 설계 기록 · 단일 모듈과 채널 독립성
 
 [홈](../../README.md) · [전체 목록](index.md) · [판정 기준](../method.md) · [원문 목록](../../raw/README.md)

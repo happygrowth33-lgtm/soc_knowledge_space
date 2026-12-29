@@ -2,13 +2,23 @@
 
 `V-UCIE-CRC` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 Compare both CRCs with the reference circuit using 1,008 single-bit inputs, all zeros and a byte ramp. A bad half must never reach the host as valid data.
 
 **Proposal · Test planned** · [Open in the dashboard](../../index.html#draft/UCIE-CRC)
 
 [ARD-09](ARD-09.md) → [SOC-09](SOC-09.md) → [SS-REPLAY](SS-REPLAY.md) → [IP-UCIE-CRC](IP-UCIE-CRC.md) → V-UCIE-CRC
 
-Physical design · [ucie_adapter_wrap](PNR-ucie_adapter_wrap.md)
+## Source and evidence
+
+[UCIe 3.0 §3.7 · PDF p.92](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §3.3.4 · PDF p.80](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §10.2.5 · PDF p.551](https://www.uciexpress.org/3-0-spec-download)
+
+Integration test · [Link retries](SS-REPLAY.md)
+
+### Physical targets
+
+[ucie_adapter_wrap](PNR-ucie_adapter_wrap.md) · Not run (previously clock tree) · review needed
 
 ## 설계 기록 · 두 구간 CRC와 비트 순서
 

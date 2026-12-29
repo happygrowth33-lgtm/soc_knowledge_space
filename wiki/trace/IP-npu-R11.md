@@ -10,6 +10,12 @@ In one interval, reach 200 GB/s of reads and 60 GB/s of writes through the 30-st
 
 Physical design · [system](PNR-system.md)
 
+## Source and acceptance
+
+[soc.md L30](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/soc.md#L30)
+
+Review the [subsystem test](SS-NOC.md) and [Needs evidence](V-npu-R11.md) for this requirement.
+
 ## 설계 기록 · 포트의 읽기·쓰기 동시 처리량
 
 [홈](../../README.md) · [전체 목록](index.md) · [판정 기준](../method.md) · [원문 목록](../../raw/README.md)

@@ -2,13 +2,23 @@
 
 `V-hbf-refresh` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 Trigger a rewrite at the read or retention limit. Verify data, counters and concurrent reads while the mapping changes.
 
 **Baseline · Needs evidence** · [Open in the dashboard](../../index.html#req/need/refresh)
 
 [ARD-03](ARD-03.md) → [SOC-03](SOC-03.md) → [SS-FTL](SS-FTL.md) → [IP-hbf-refresh](IP-hbf-refresh.md) → V-hbf-refresh
 
-Physical design · [hbf_blk](PNR-hbf_blk.md) · [hbf_dat](PNR-hbf_dat.md)
+## Source and evidence
+
+[hbf_requirements.toml L178](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/ontology/hbf_requirements.toml#L178) · [HBF 0.7.0 p.15](../../raw/hbf.pdf#page=15) · [HBF 0.7.0 p.106](../../raw/hbf.pdf#page=106) · [HBF 0.7.0 p.118](../../raw/hbf.pdf#page=118)
+
+Integration test · [Block management](SS-FTL.md)
+
+### Physical targets
+
+[hbf_blk](PNR-hbf_blk.md) · Block accepted<br>[hbf_dat](PNR-hbf_dat.md) · Clock tree · review needed
 
 ## 설계 기록 · 보존을 위한 데이터 재기록
 

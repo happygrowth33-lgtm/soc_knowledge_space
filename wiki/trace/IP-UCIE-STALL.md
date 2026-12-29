@@ -10,6 +10,12 @@ Check the stall handshake on FDI and RDI for each transition. Keep valid and rea
 
 Physical design · [ucie_adapter_wrap](PNR-ucie_adapter_wrap.md) · [hbf_base_die_fdi](PNR-hbf_base_die_fdi.md)
 
+## Source and acceptance
+
+[UCIe 3.0 §10.3 · PDF p.559](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §10.3.2 · PDF p.563](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §10.3.3 · PDF p.564](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §10.3.5 · PDF p.575](https://www.uciexpress.org/3-0-spec-download)
+
+Review the [subsystem test](SS-IFACE.md) and [Test planned](V-UCIE-STALL.md) for this requirement.
+
 ## 설계 기록 · Stall 요청·승인과 경계
 
 [홈](../../README.md) · [전체 목록](index.md) · [판정 기준](../method.md) · [원문 목록](../../raw/README.md)

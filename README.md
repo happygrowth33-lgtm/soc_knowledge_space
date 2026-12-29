@@ -1,5 +1,11 @@
 # SoC Knowledge Space
 
+**[10 architecture goals and 34 subsystem reviews](wiki/ARD.md)** · [Full trace CSV](wiki/architecture.csv) · [Architecture dashboard](index.html#arch/ARD-01)
+
+Follow [read integrity](wiki/trace/ARD-03.md) from the [SoC requirement](wiki/trace/SOC-03.md) to the [ECC test](wiki/trace/SS-ECC.md), [IP requirement](wiki/trace/IP-nand-N30.md), [failed retry case](wiki/trace/V-nand-N30.md) and [read directory layout](wiki/trace/PNR-hbf_rd_dir.md). Each review links to the specification or design decision behind the test.
+
+The 262 IP requirements lead to 425 paths because one test can involve several physical targets. Progress counts each IP once. A historical block result applies to its recorded configuration. New integration tests still need their own evidence.
+
 **[LLM wiki](wiki/LLM.md)** · [Knowledge graph](wiki/trace/graph.json) · [Requirement paths](wiki/trace/trace.csv)
 
 **[Open the dashboard](index.html) · [HBF requirements](wiki/HBF.md) · [Firmware walkthrough](wiki/guide.md) · [Download the database](db/soc.sqlite)**
@@ -10,7 +16,7 @@ The dashboard starts with **50 HBF requirements**. Eight passed the baseline rev
 
 | What do you need? | Where to look |
 | --- | --- |
-| A design decision and its verification history | [Architecture through place and route](wiki/guide.md) |
+| A design decision and its verification history | [All architecture reviews](wiki/ARD.md) · [Worked examples](wiki/guide.md) |
 | Test conditions and source pages | [50 HBF requirements](wiki/hbf-requirements.csv) · [326 checks](wiki/hbf-checks.csv) · [1,139 source entries](wiki/hbf-sources.csv) |
 | A register or error code | [RDCFG](index.html#fw/RDCFG) · [Read error 0x4](index.html#fault/ST_UECC) · [Register header](include/hbf_regs.h) |
 | A UCIe section and the proposed tests | [UCIe 3.0 section index](index.html#spec/§3.7) |

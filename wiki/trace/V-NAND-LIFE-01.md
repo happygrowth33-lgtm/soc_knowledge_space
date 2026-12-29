@@ -2,6 +2,8 @@
 
 `V-NAND-LIFE-01` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 Measure errors over temperature, erase cycles, age and repeated reads. Set a refresh point with margin for the worst supported conditions.
 
 **Review note** · Define the sample size, cell distributions and acceptable failure rate for each device.
@@ -10,7 +12,15 @@ Measure errors over temperature, erase cycles, age and repeated reads. Set a ref
 
 [ARD-08](ARD-08.md) → [SOC-08](SOC-08.md) → [SS-LIFE](SS-LIFE.md) → [IP-NAND-LIFE-01](IP-NAND-LIFE-01.md) → V-NAND-LIFE-01
 
-Physical design · [hbf_blk](PNR-hbf_blk.md) · [hbf_mgt](PNR-hbf_mgt.md) · [media](PNR-media.md)
+## Source and evidence
+
+[SkyHigh Rev. R p.1](https://www.skyhighmemory.com/download/ONFI_S34ML04G3_Page_4KB_002-19822.pdf?v=R#page=1) · [SG3 project model](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/hbf_sg3_plan.md)
+
+Integration test · [Device lifetime](SS-LIFE.md)
+
+### Physical targets
+
+[hbf_blk](PNR-hbf_blk.md) · Not run (previously block accepted)<br>[hbf_mgt](PNR-hbf_mgt.md) · Not run (previously block accepted)<br>[media](PNR-media.md) · External review
 
 ## 설계 기록 · 수명과 교란에 따른 판독 한계
 

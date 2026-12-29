@@ -12,6 +12,12 @@ Drop or duplicate a complete flit without a PHY warning. The earlier test delive
 
 Physical design · [ucie_adapter_wrap](PNR-ucie_adapter_wrap.md) · [phy](PNR-phy.md)
 
+## Source and acceptance
+
+[UCIe 3.0 §3.8 · PDF p.93](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §5.10 · PDF p.250](https://www.uciexpress.org/3-0-spec-download) · [HBF 0.7.0 p.26](../../raw/hbf.pdf#page=26)
+
+Review the [subsystem test](SS-REPLAY.md) and [Blocked](V-UCIE-LOSS.md) for this requirement.
+
 ## 설계 기록 · 무표시 유실·중복의 처리 계약
 
 [홈](../../README.md) · [전체 목록](index.md) · [판정 기준](../method.md) · [원문 목록](../../raw/README.md)

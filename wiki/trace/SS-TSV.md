@@ -4,19 +4,37 @@
 
 Keep data aligned with its tags and identify the type and location of a failed connection.
 
-SoC requirement · [SOC-05](SOC-05.md)
+[ARD-05](ARD-05.md) → [SOC-05](SOC-05.md) → SS-TSV · [Open this subsystem](../../index.html#arch/SS-TSV)
 
-| Requirement | Review |
-| --- | --- |
-| [Preserve bit order through the stack](IP-tsv-T01.md) | [Passed](V-tsv-T01.md) |
-| [Keep a stalled command intact](IP-tsv-T02.md) | [Passed](V-tsv-T02.md) |
-| [Reset one path without disturbing another](IP-tsv-T03.md) | [Passed](V-tsv-T03.md) |
-| [Locate a failed vertical wire](IP-tsv-T04.md) | [Needs evidence](V-tsv-T04.md) |
-| [Detect open and stuck wires](IP-tsv-T05.md) | [Needs evidence](V-tsv-T05.md) |
-| [Detect shorts between neighboring wires](IP-tsv-T06.md) | [Needs evidence](V-tsv-T06.md) |
-| [Catch faults that appear intermittently](IP-tsv-T07.md) | [Needs evidence](V-tsv-T07.md) |
-| [Keep diagnostics available after a control fault](IP-tsv-T08.md) | [Needs evidence](V-tsv-T08.md) |
-| [Test each core die with a loopback](IP-tsv-T09.md) | [Needs evidence](V-tsv-T09.md) |
+## Sources and test procedure
+
+[HBF 0.7.0 p.15](../../raw/hbf.pdf#page=15) · [HBF 0.7.0 p.19](../../raw/hbf.pdf#page=19) · [hbf_test.md L30](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/hbf_test.md#L30)
+
+**Test setup** · Send walking patterns in both directions and inject each single fault into a known vertical signal while unrelated planes transfer data.
+
+**Pass criterion** · Diagnostics identify the failed signal and location. Correct paths retain bit order and tags. A fault on one plane leaves unaffected traffic intact.
+
+**Save for review** · Expected pin map, injected location and fault type, returned diagnostic and captured data
+
+Example · [tsv/T04](IP-tsv-T04.md) → [Needs evidence](V-tsv-T04.md) → [missing](PNR-missing.md) · Separate scope
+
+## Baseline review · 9 requirements
+
+6 need evidence · 3 passed
+
+Each row shows the project’s acceptance condition and the recorded result. A proposed test cannot inherit the result of an older layout.
+
+| IP | Original source | Pass criterion | Verification | Place and route |
+| --- | --- | --- | --- | --- |
+| [tsv/T01](IP-tsv-T01.md) | [hbf_die.md L75](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/hbf_die.md#L75) · [HBF 0.7.0 p.18](../../raw/hbf.pdf#page=18) | Send known patterns in both directions and compare every bit at the receiving die. | [Passed](V-tsv-T01.md) | [hbf_die_pins](PNR-hbf_die_pins.md) · Block accepted<br>[hbf_cmd](PNR-hbf_cmd.md) · Block accepted<br>[package](PNR-package.md) · Separate scope |
+| [tsv/T02](IP-tsv-T02.md) | [hbf_die.md L92](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/hbf_die.md#L92) · [HBF 0.7.0 p.18](../../raw/hbf.pdf#page=18) | Hold each request through a stall and verify that it reaches the selected die exactly once. | [Passed](V-tsv-T02.md) | [hbf_die_pins](PNR-hbf_die_pins.md) · Block accepted<br>[hbf_cmd](PNR-hbf_cmd.md) · Block accepted<br>[package](PNR-package.md) · Separate scope |
+| [tsv/T03](IP-tsv-T03.md) | [hbf_die.md L76](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/hbf_die.md#L76) · [HBF 0.7.0 p.18](../../raw/hbf.pdf#page=18) | Reset each interface independently and verify that unrelated planes keep their state. | [Passed](V-tsv-T03.md) | [hbf_die_pins](PNR-hbf_die_pins.md) · Block accepted<br>[hbf_cmd](PNR-hbf_cmd.md) · Block accepted<br>[package](PNR-package.md) · Separate scope |
+| [tsv/T04](IP-tsv-T04.md) | [HBF 0.7.0 p.15](../../raw/hbf.pdf#page=15) · [HBF 0.7.0 p.19](../../raw/hbf.pdf#page=19) | Inject a fault between the base and core dies. The reported position must match the injected wire. | [Needs evidence](V-tsv-T04.md) | [missing](PNR-missing.md) · Separate scope |
+| [tsv/T05](IP-tsv-T05.md) | [hbf_test.md L30](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/hbf_test.md#L30) · [hbf_test.md L33](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/hbf_test.md#L33) | Exercise both signal values on every path and verify that the diagnostic identifies opens and stuck signals. | [Needs evidence](V-tsv-T05.md) | [missing](PNR-missing.md) · Separate scope |
+| [tsv/T06](IP-tsv-T06.md) | [hbf_test.md L30](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/hbf_test.md#L30) · [hbf_test.md L33](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/hbf_test.md#L33) | Drive adjacent wires in opposite directions and check that the diagnostic identifies the affected pair. | [Needs evidence](V-tsv-T06.md) | [missing](PNR-missing.md) · Separate scope |
+| [tsv/T07](IP-tsv-T07.md) | [hbf_test.md L33](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/hbf_test.md#L33) | Vary the fault duration and frequency and measure the smallest event the test can detect. | [Needs evidence](V-tsv-T07.md) | [missing](PNR-missing.md) · Separate scope |
+| [tsv/T08](IP-tsv-T08.md) | [hbf_test.md L30](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/hbf_test.md#L30) | Break a diagnostic control wire and confirm that the redundant path still works. | [Needs evidence](V-tsv-T08.md) | [missing](PNR-missing.md) · Separate scope |
+| [tsv/T09](IP-tsv-T09.md) | [hbf_test.md L30](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/hbf_test.md#L30) · [hbf_test.md L33](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/hbf_test.md#L33) | Route a known pattern back from the selected die and verify the returned data and identity. | [Needs evidence](V-tsv-T09.md) | [missing](PNR-missing.md) · Separate scope |
 
 ## 설계 기록 · 수직 연결과 진단
 

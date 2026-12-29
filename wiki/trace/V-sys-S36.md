@@ -2,13 +2,23 @@
 
 `V-sys-S36` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 Run competing workloads for an extended period and measure service latency and starvation.
 
 **Baseline · Needs evidence** · [Open in the dashboard](../../index.html#req/sys/S36)
 
 [ARD-06](ARD-06.md) → [SOC-06](SOC-06.md) → [SS-QUAL](SS-QUAL.md) → [IP-sys-S36](IP-sys-S36.md) → V-sys-S36
 
-Physical design · [system](PNR-system.md)
+## Source and evidence
+
+[soc.md L265](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/soc.md#L265) · [soc.md L270](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/soc.md#L270)
+
+Integration test · [Product qualification](SS-QUAL.md)
+
+### Physical targets
+
+[system](PNR-system.md) · Separate scope
 
 ## 설계 기록 · 혼합 부하 QoS와 장시간 진행
 

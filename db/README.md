@@ -2,6 +2,15 @@
 
 [Download SQLite](soc.sqlite) · [Example queries](queries.sql) · [HBF guide](../wiki/HBF.md) · [Dashboard](../index.html)
 
+## Trace a design decision
+
+Use `architecture_status` for counts across the [10 goals](../wiki/ARD.md). It counts each IP requirement once and separates model results. Use `architecture_trace` for the 425 paths from an architecture goal through a subsystem, IP, verification and physical target. An IP may have several paths. The [CSV](../wiki/architecture.csv) exports this view.
+
+- `architecture_goal` records the design rationale, operating conditions, acceptance criteria, firmware duties and unresolved questions.
+- `subsystem_plan` contains the stimulus, pass condition and evidence to save for each of the 34 subsystems. The anchor is one example. Join on `subsystem` for the full list.
+- `basis_link` maps each goal, subsystem and IP to its sources. Resolve local PDF links from the repository root. For publisher access pages, use the edition and locator in the label.
+- `layout_history` links each recorded run to its original report. Compare `stage`, `historical_stage` and `physical_review` in the trace. A separate review scope has no block run. `baseline_evidence_count` counts recorded baseline evidence rows only. Later observations can appear in `verification_note`.
+
 Use `hbf_requirements` for the 50 baseline features. Join `hbf_check.requirement` to `hbf_requirements.id` for the 326 checks in the separate RTL review. Use `hbf_inventory` for source coverage. The source rows can point to several design areas. A link indicates where to look for evidence.
 
 English names and instructions are in `architecture_en`, `requirement_en`, `review_en`, `register_en`, `response_en`, `irq_en`, `layout_en`, `profile_en` and `ucie_topic_en`. The original review text stays in the corresponding design tables. The database contains no PDF body text.

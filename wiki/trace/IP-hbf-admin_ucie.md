@@ -10,6 +10,12 @@ Inject flit errors, retries and retraining. Compare the hardware counters with t
 
 Physical design · [hbf_mgt](PNR-hbf_mgt.md) · [ucie_adapter_wrap](PNR-ucie_adapter_wrap.md)
 
+## Source and acceptance
+
+[hbf_requirements.toml L223](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/ontology/hbf_requirements.toml#L223) · [HBF 0.7.0 p.43](../../raw/hbf.pdf#page=43)
+
+Review the [subsystem test](SS-MGMT.md) and [Needs evidence](V-hbf-admin_ucie.md) for this requirement.
+
 ## 설계 기록 · UCIe 오류 카운터
 
 [홈](../../README.md) · [전체 목록](index.md) · [판정 기준](../method.md) · [원문 목록](../../raw/README.md)

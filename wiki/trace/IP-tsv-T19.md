@@ -10,6 +10,12 @@ Read HS_REP_CAP and compare the reported capabilities with the implemented repai
 
 Physical design · [missing](PNR-missing.md)
 
+## Source and acceptance
+
+[hbf_test.md L30](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/hbf_test.md#L30) · [HBF 0.7.0 p.100](../../raw/hbf.pdf#page=100)
+
+Review the [subsystem test](SS-REPAIR.md) and [Needs evidence](V-tsv-T19.md) for this requirement.
+
 ## 설계 기록 · HS_REP_CAP 능력 조회
 
 [홈](../../README.md) · [전체 목록](index.md) · [판정 기준](../method.md) · [원문 목록](../../raw/README.md)

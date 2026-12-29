@@ -2,13 +2,23 @@
 
 `V-hbf-write_order` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 Start at page zero. Report 0x2 for a page already written and 0x6 for a skipped page, with the correct detail code.
 
 **Baseline · Needs evidence** · [Open in the dashboard](../../index.html#req/need/write_order)
 
 [ARD-01](ARD-01.md) → [SOC-01](SOC-01.md) → [SS-WRITE](SS-WRITE.md) → [IP-hbf-write_order](IP-hbf-write_order.md) → V-hbf-write_order
 
-Physical design · [hbf_dat](PNR-hbf_dat.md) · [hbf_blk](PNR-hbf_blk.md)
+## Source and evidence
+
+[hbf_requirements.toml L116](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/ontology/hbf_requirements.toml#L116) · [HBF 0.7.0 p.58](../../raw/hbf.pdf#page=58) · [HBF 0.7.0 p.61](../../raw/hbf.pdf#page=61) · [HBF 0.7.0 p.115](../../raw/hbf.pdf#page=115) · [HBF 0.7.0 p.121](../../raw/hbf.pdf#page=121) · [HBF 0.7.0 p.122](../../raw/hbf.pdf#page=122)
+
+Integration test · [Host writes](SS-WRITE.md)
+
+### Physical targets
+
+[hbf_dat](PNR-hbf_dat.md) · Clock tree · review needed<br>[hbf_blk](PNR-hbf_blk.md) · Block accepted
 
 ## 설계 기록 · 블록 내 페이지 쓰기 순서
 

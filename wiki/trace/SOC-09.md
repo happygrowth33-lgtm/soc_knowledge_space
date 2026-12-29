@@ -13,6 +13,23 @@ Architecture goal · [ARD-09](ARD-09.md)
 | [FDI and RDI](SS-IFACE.md) | Vary reset, cancellation and backpressure timing on both interfaces. |
 | [Sideband traffic](SS-SB.md) | Route requests, track credits and complete transactions in order even after an error. |
 
+## How to verify this SoC requirement
+
+[HBF 0.7.0 p.26](../../raw/hbf.pdf#page=26) · [HBF 0.7.0 p.78](../../raw/hbf.pdf#page=78) · [UCIe 3.0 §3.3.4 · PDF p.80](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §3.7 · PDF p.92](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §3.8 · PDF p.93](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §7.1 · PDF p.268](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §10.3 · PDF p.559](https://www.uciexpress.org/3-0-spec-download) · [AoU 0.8 p.61](https://cdn.sanity.io/files/jpb4ed5r/production/25de1707769f21e4a3916103371d1fb419cadac0.pdf#page=61)
+
+Compare accepted and delivered transactions through stalls, corruption, sequence wrap, replay and retraining. Require one correct completion per accepted request, no delivery of rejected data and a defined recovery outcome for each injected fault.
+
+22 requirements across 4 subsystems · 5 blocked · 3 conditional · 14 planned
+
+| Subsystem | Basis | Example IP | Subsystem pass criterion | IP status | Physical targets |
+| --- | --- | --- | --- | --- | --- |
+| [SS-STREAM · AXI streaming](SS-STREAM.md) | [HBF 0.7.0 p.78](../../raw/hbf.pdf#page=78) · [UCIe 3.0 §2.4.4 · PDF p.57](https://www.uciexpress.org/3-0-spec-download) · [AoU 0.8 p.61](https://cdn.sanity.io/files/jpb4ed5r/production/25de1707769f21e4a3916103371d1fb419cadac0.pdf#page=61) | [UCIE-AOU](IP-UCIE-AOU.md) | For the selected draft profile, verify ID 1, revision 0 and options 0. No normal transfer precedes the required exchange. Reject an incompatible configuration explicitly. | [Blocked](V-UCIE-AOU.md) | [ucie_adapter_wrap](PNR-ucie_adapter_wrap.md) · Not run (previously clock tree) · review needed<br>[hbf_link_dev](PNR-hbf_link_dev.md) · Not run (previously block accepted)<br>[npu_link_host](PNR-npu_link_host.md) · Not run (previously clock tree) |
+| [SS-REPLAY · Link retries](SS-REPLAY.md) | [UCIe 3.0 §3.3.4 · PDF p.80](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §3.7 · PDF p.92](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §3.8 · PDF p.93](https://www.uciexpress.org/3-0-spec-download) | [UCIE-CRC](IP-UCIE-CRC.md) | Both CRCs match for every vector. A corrupted half never reaches the host as valid data. For the additional project integrity goal no missing or duplicate transfer may pass silently. | [Test planned](V-UCIE-CRC.md) | [ucie_adapter_wrap](PNR-ucie_adapter_wrap.md) · Not run (previously clock tree) · review needed |
+| [SS-IFACE · FDI and RDI](SS-IFACE.md) | [UCIe 3.0 §10.1 · PDF p.521](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §10.2 · PDF p.539](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §10.3.2 · PDF p.563](https://www.uciexpress.org/3-0-spec-download) | [UCIE-STALL](IP-UCIE-STALL.md) | Each handshake moves exactly one transfer. No payload is delivered during the acknowledged stall. Resume without a missing command or a duplicate completion. | [Test planned](V-UCIE-STALL.md) | [ucie_adapter_wrap](PNR-ucie_adapter_wrap.md) · Not run (previously clock tree) · review needed<br>[hbf_base_die_fdi](PNR-hbf_base_die_fdi.md) · Not run (previously block accepted) |
+| [SS-SB · Sideband traffic](SS-SB.md) | [HBF 0.7.0 p.27](../../raw/hbf.pdf#page=27) · [UCIe 3.0 §7.1.2.1 · PDF p.272](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §7.1.3 · PDF p.297](https://www.uciexpress.org/3-0-spec-download) | [UCIE-SBREG](IP-UCIE-SBREG.md) | Each accepted request receives one matching completion or a recorded timeout. Credits never go negative. A late response cannot complete the next mailbox request. | [Test planned](V-UCIE-SBREG.md) | [hbf_sbreg](PNR-hbf_sbreg.md) · Not run (previously block accepted)<br>[hbf_sbreg_host](PNR-hbf_sbreg_host.md) · Not run (previously block accepted)<br>[npu_link_host](PNR-npu_link_host.md) · Not run (previously clock tree) |
+
+Open question · The ordinary-mode diagnostic delivered incorrect data in all 20 unflagged drop trials and all 20 duplicate trials. Define the required detection mechanism and close the HBF profile and independent-partner tests.
+
 ## 설계 기록 · HBF 전송과 UCIe 3.0 데이터 무결성
 
 [홈](../../README.md) · [전체 목록](index.md) · [판정 기준](../method.md) · [원문 목록](../../raw/README.md)

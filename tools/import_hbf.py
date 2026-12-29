@@ -7,6 +7,7 @@ from hashlib import sha256
 import io
 import json
 from pathlib import Path
+import re
 import subprocess
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -64,7 +65,10 @@ def load(repo, reader=False):
             items.append(dict(id=key, statement=q["text"], line=q["line"], page=pages[q["line"]], state=q["state"]))
         features.append(dict(id=r["id"],reference=r["at"],checks=items))
     results=dict(review=design["review"],ledger=dict(counts),features=features)
+    lines = {int(n) for r in design["criteria"].values()
+             for n in re.findall(r"HBF v0\.7 · L(\d+)",r["source_ref"])}
     out = {DATA/"hbf_sources.tsv":metadata.getvalue(),
+           DATA/"hbf_line_pages.tsv":"line\tpage\n"+"".join(f"{n}\t{pages[n]}\n" for n in sorted(lines)),
            DATA/"hbf_checks.json":json.dumps(results,indent=1,ensure_ascii=False)+"\n"}
     if reader:
         if sha256((ROOT/"raw"/spec["pdf"]).read_bytes()).hexdigest() != spec["sha256"]:

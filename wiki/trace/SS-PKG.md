@@ -4,23 +4,41 @@
 
 Check the fit, timing, power and thermal limits of the assembled package.
 
-SoC requirement · [SOC-05](SOC-05.md)
+[ARD-05](ARD-05.md) → [SOC-05](SOC-05.md) → SS-PKG · [Open this subsystem](../../index.html#arch/SS-PKG)
 
-| Requirement | Review |
-| --- | --- |
-| [Fit the base die and link modules in the package](IP-hbf-outline.md) | [Needs evidence](V-hbf-outline.md) |
-| [Check die order and mirrored connections](IP-tsv-T23.md) | [Needs evidence](V-tsv-T23.md) |
-| [Meet the vertical link timing and noise limits](IP-tsv-T24.md) | [Needs evidence](V-tsv-T24.md) |
-| [Provide enough power and ground connections](IP-tsv-T25.md) | [Needs evidence](V-tsv-T25.md) |
-| [Protect sensitive structures near the bonds](IP-tsv-T26.md) | [Needs evidence](V-tsv-T26.md) |
-| [Keep connections intact through thermal cycling](IP-tsv-T27.md) | [Needs evidence](V-tsv-T27.md) |
-| [Estimate how spare wires affect stack yield](IP-tsv-T28.md) | [Needs evidence](V-tsv-T28.md) |
-| [Use the correct ESD limits for each connection](IP-sys-S25.md) | [Needs evidence](V-sys-S25.md) |
-| [Protect power bumps at the package boundary](IP-sys-S26.md) | [Needs evidence](V-sys-S26.md) |
-| [Support reliability estimates with measurements](IP-sys-S27.md) | [Needs evidence](V-sys-S27.md) |
-| [Trace each die through assembly](IP-sys-S28.md) | [Needs evidence](V-sys-S28.md) |
-| [Test the worst combined operating conditions](IP-sys-S29.md) | [Needs evidence](V-sys-S29.md) |
-| [Match the assembled package to the board](IP-sys-S30.md) | [Needs evidence](V-sys-S30.md) |
+## Sources and test procedure
+
+[HBF 0.7.0 p.18](../../raw/hbf.pdf#page=18) · [HBF 0.7.0 p.110](../../raw/hbf.pdf#page=110) · [hbf_test.md L34](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/hbf_test.md#L34)
+
+**Test setup** · Compare the assembled die order, mirrored connections and bump coordinates against the package netlist. Test continuity before and after thermal cycling.
+
+**Pass criterion** · Every required signal reaches its intended endpoint without a short or open. Record resistance change against the agreed assembly limits. Missing limits keep qualification open.
+
+**Save for review** · Assembly revision, coordinate comparison, continuity and resistance measurements, thermal cycle record
+
+Example · [tsv/T23](IP-tsv-T23.md) → [Needs evidence](V-tsv-T23.md) → [package](PNR-package.md) · Separate scope
+
+## Baseline review · 13 requirements
+
+13 need evidence
+
+Each row shows the project’s acceptance condition and the recorded result. A proposed test cannot inherit the result of an older layout.
+
+| IP | Original source | Pass criterion | Verification | Place and route |
+| --- | --- | --- | --- | --- |
+| [need/outline](IP-hbf-outline.md) | [hbf_requirements.toml L323](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/ontology/hbf_requirements.toml#L323) · [HBF 0.7.0 p.16](../../raw/hbf.pdf#page=16) · [HBF 0.7.0 p.110](../../raw/hbf.pdf#page=110) · [+1 more](IP-hbf-outline.md) | Compare the 16 × 10.975 mm outline and four groups of four UCIe modules with the final placement and bump coordinates. | [Needs evidence](V-hbf-outline.md) | [package](PNR-package.md) · Separate scope |
+| [tsv/T23](IP-tsv-T23.md) | [hbf_test.md L34](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/hbf_test.md#L34) · [HBF 0.7.0 p.18](../../raw/hbf.pdf#page=18) | Compare the assembled stack against its intended die order, orientation and signal map. | [Needs evidence](V-tsv-T23.md) | [package](PNR-package.md) · Separate scope |
+| [tsv/T24](IP-tsv-T24.md) | [hbf_test.md L34](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/hbf_test.md#L34) | Measure delay, crosstalk and skew on the extracted stack interconnect across operating corners. | [Needs evidence](V-tsv-T24.md) | [package](PNR-package.md) · Separate scope |
+| [tsv/T25](IP-tsv-T25.md) | [HBF 0.7.0 p.18](../../raw/hbf.pdf#page=18) | Check the current in power vias and the return path under simultaneous activity. | [Needs evidence](V-tsv-T25.md) | [package](PNR-package.md) · Separate scope |
+| [tsv/T26](IP-tsv-T26.md) | [hbf_test.md L34](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/hbf_test.md#L34) | Check stress keep-out areas and bond alignment against the assembly limits. | [Needs evidence](V-tsv-T26.md) | [package](PNR-package.md) · Separate scope |
+| [tsv/T27](IP-tsv-T27.md) | [HBF 0.7.0 p.106](../../raw/hbf.pdf#page=106) | Measure continuity and resistance before and after temperature cycling. | [Needs evidence](V-tsv-T27.md) | [package](PNR-package.md) · Separate scope |
+| [tsv/T28](IP-tsv-T28.md) | [hbf_test.md L35](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/hbf_test.md#L35) | Compare repair coverage and assembly yield for the proposed spare allocation using measured fault patterns. | [Needs evidence](V-tsv-T28.md) | [package](PNR-package.md) · Separate scope |
+| [sys/S25](IP-sys-S25.md) | [HBF 0.7.0 p.109](../../raw/hbf.pdf#page=109) | Check external pins and connections between dies against the limits for their own package interfaces. | [Needs evidence](V-sys-S25.md) | [package](PNR-package.md) · Separate scope |
+| [sys/S26](IP-sys-S26.md) | [HBF 0.7.0 p.109](../../raw/hbf.pdf#page=109) | Confirm that the external protection network covers each required power path. | [Needs evidence](V-sys-S26.md) | [package](PNR-package.md) · Separate scope |
+| [sys/S27](IP-sys-S27.md) | [HBF 0.7.0 p.106](../../raw/hbf.pdf#page=106) | Trace the failure-rate estimates to sample size, operating conditions and measured device life. | [Needs evidence](V-sys-S27.md) | [package](PNR-package.md) · Separate scope |
+| [sys/S28](IP-sys-S28.md) | [HBF 0.7.0 p.17](../../raw/hbf.pdf#page=17) | Record screening results, die identity and assembly stage so a failed stack can be traced to its components. | [Needs evidence](V-sys-S28.md) | [package](PNR-package.md) · Separate scope |
+| [sys/S29](IP-sys-S29.md) | [soc.md L295](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/soc.md#L295) · [soc.md L373](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/soc.md#L373) | Measure timing, voltage and temperature together under the most demanding supported workload. | [Needs evidence](V-sys-S29.md) | [package](PNR-package.md) · Separate scope |
+| [sys/S30](IP-sys-S30.md) | [hbf_die.md L162](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/hbf_die.md#L162) · [soc.md L295](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/soc.md#L295) | Compare the final pin assignment, orientation and electrical connections with the board design. | [Needs evidence](V-sys-S30.md) | [package](PNR-package.md) · Separate scope |
 
 ## 설계 기록 · 다이와 패키지
 

@@ -2,13 +2,23 @@
 
 `V-hbf-read_count` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 Count physical reads, check the warning threshold and verify how each counter changes after a refresh.
 
 **Baseline · Passed** · [Open in the dashboard](../../index.html#req/need/read_count)
 
 [ARD-03](ARD-03.md) → [SOC-03](SOC-03.md) → [SS-FTL](SS-FTL.md) → [IP-hbf-read_count](IP-hbf-read_count.md) → V-hbf-read_count
 
-Physical design · [hbf_blk](PNR-hbf_blk.md) · [hbf_mgt](PNR-hbf_mgt.md)
+## Source and evidence
+
+[hbf_requirements.toml L148](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/ontology/hbf_requirements.toml#L148) · [HBF 0.7.0 p.15](../../raw/hbf.pdf#page=15) · [HBF 0.7.0 p.19](../../raw/hbf.pdf#page=19) · [HBF 0.7.0 p.106](../../raw/hbf.pdf#page=106) · [HBF 0.7.0 p.118](../../raw/hbf.pdf#page=118)
+
+Integration test · [Block management](SS-FTL.md)
+
+### Physical targets
+
+[hbf_blk](PNR-hbf_blk.md) · Block accepted<br>[hbf_mgt](PNR-hbf_mgt.md) · Block accepted
 
 ## 설계 기록 · 블록별 읽기 횟수와 경고
 

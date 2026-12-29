@@ -2,13 +2,23 @@
 
 `V-nand-N40` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 Measure retention on powered devices at the specified temperature and wear level.
 
 **Baseline · Needs evidence** · [Open in the dashboard](../../index.html#req/nand/N40)
 
 [ARD-03](ARD-03.md) → [SOC-03](SOC-03.md) → [SS-FTL](SS-FTL.md) → [IP-nand-N40](IP-nand-N40.md) → V-nand-N40
 
-Physical design · [media](PNR-media.md)
+## Source and evidence
+
+[HBF 0.7.0 p.106](../../raw/hbf.pdf#page=106)
+
+Integration test · [Block management](SS-FTL.md)
+
+### Physical targets
+
+[media](PNR-media.md) · Separate scope
 
 ## 설계 기록 · 고온 대기 중 데이터 보존
 

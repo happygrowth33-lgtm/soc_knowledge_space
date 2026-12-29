@@ -2,13 +2,23 @@
 
 `V-NAND-REF-04` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 KIOXIA reports a 3 µs average for the Gen3 prototype. Model that case separately until the page size, tail latency and independent plane count are known.
 
 **Proposal · Test planned** · [Open in the dashboard](../../index.html#draft/NAND-REF-04)
 
 [ARD-07](ARD-07.md) → [SOC-07](SOC-07.md) → [SS-PROFILE](SS-PROFILE.md) → [IP-NAND-REF-04](IP-NAND-REF-04.md) → V-NAND-REF-04
 
-Physical design · [model](PNR-model.md) · [media](PNR-media.md)
+## Source and evidence
+
+[XL-FLASH](https://www.kioxia.com/en-jp/business/memory/xlflash.html) · [XL-FLASH Gen3](https://www.kioxia.com/en-jp/business/news/2026/20261125-1.html)
+
+Integration test · [NAND selection](SS-PROFILE.md)
+
+### Physical targets
+
+[model](PNR-model.md) · Not applicable<br>[media](PNR-media.md) · External review
 
 ## 설계 기록 · XL-FLASH Gen3 저지연 비교
 

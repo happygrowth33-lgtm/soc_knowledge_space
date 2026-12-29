@@ -2,13 +2,23 @@
 
 `V-npu-R13` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 Check one 64 B packet per line per cycle, 128 activations per engine per cycle and 28 GB/s per stack to both dies.
 
 **Baseline · Needs evidence** · [Open in the dashboard](../../index.html#req/npu/R13)
 
 [ARD-04](ARD-04.md) → [SOC-04](SOC-04.md) → [SS-NOC](SS-NOC.md) → [IP-npu-R13](IP-npu-R13.md) → V-npu-R13
 
-Physical design · [system](PNR-system.md)
+## Source and evidence
+
+[soc.md L31](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/soc.md#L31)
+
+Integration test · [Memory traffic](SS-NOC.md)
+
+### Physical targets
+
+[system](PNR-system.md) · Separate scope
 
 ## 설계 기록 · 두 번째 평면의 활성값과 합계 전송
 

@@ -4,24 +4,42 @@
 
 Check permissions for debug, tests and updates. Prevent conflicting operations.
 
-SoC requirement · [SOC-06](SOC-06.md)
+[ARD-06](ARD-06.md) → [SOC-06](SOC-06.md) → SS-TEST · [Open this subsystem](../../index.html#arch/SS-TEST)
 
-| Requirement | Review |
-| --- | --- |
-| [Run a built-in memory test](IP-hbf-admin_bist.md) | [Deferred](V-hbf-admin_bist.md) |
-| [Control access to the manufacturing test ports](IP-hbf-test_ports.md) | [Deferred](V-hbf-test_ports.md) |
-| [Update device firmware safely](IP-hbf-firmware.md) | [Deferred](V-hbf-firmware.md) |
-| [Apply the selected data protection features](IP-hbf-security.md) | [Deferred](V-hbf-security.md) |
-| [Select one channel through the IEEE 1500 port](IP-sys-S15.md) | [Needs evidence](V-sys-S15.md) |
-| [Keep direct access locked](IP-sys-S16.md) | [Passed](V-sys-S16.md) |
-| [Block alternate paths when direct access is off](IP-sys-S17.md) | [Needs evidence](V-sys-S17.md) |
-| [Prevent a destructive self-test during normal use](IP-sys-S18.md) | [Needs evidence](V-sys-S18.md) |
-| [Limit a write test to its selected range](IP-sys-S19.md) | [Needs evidence](V-sys-S19.md) |
-| [Run a read-only health check](IP-sys-S20.md) | [Needs evidence](V-sys-S20.md) |
-| [Recover from a self-test that stops responding](IP-sys-S21.md) | [Needs evidence](V-sys-S21.md) |
-| [Activate only a verified firmware image](IP-sys-S22.md) | [Needs evidence](V-sys-S22.md) |
-| [Enforce the production debug policy](IP-sys-S23.md) | [Needs evidence](V-sys-S23.md) |
-| [Protect model data when power is removed](IP-sys-S24.md) | [Needs evidence](V-sys-S24.md) |
+## Sources and test procedure
+
+[HBF 0.7.0 p.90](../../raw/hbf.pdf#page=90) · [HBF 0.7.0 p.98](../../raw/hbf.pdf#page=98) · [hbf_test.md L14](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/hbf_test.md#L14)
+
+**Test setup** · Select one channel through IEEE 1500 for each supported instruction. Attempt a conflicting mission-mode transaction and then exit test mode.
+
+**Pass criterion** · Only the chosen channel responds. Conflicting operations cannot corrupt live state. Normal operations resume after the documented exit sequence.
+
+**Save for review** · Instruction and channel selection log, test pin capture and post-test readback
+
+Example · [sys/S15](IP-sys-S15.md) → [Needs evidence](V-sys-S15.md) → [missing](PNR-missing.md) · Separate scope
+
+## Baseline review · 14 requirements
+
+4 deferred · 9 need evidence · 1 passed
+
+Each row shows the project’s acceptance condition and the recorded result. A proposed test cannot inherit the result of an older layout.
+
+| IP | Original source | Pass criterion | Verification | Place and route |
+| --- | --- | --- | --- | --- |
+| [need/admin_bist](IP-hbf-admin_bist.md) | [hbf_requirements.toml L216](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/ontology/hbf_requirements.toml#L216) · [HBF 0.7.0 p.43](../../raw/hbf.pdf#page=43) · [HBF 0.7.0 p.47](../../raw/hbf.pdf#page=47) · [+3 more](IP-hbf-admin_bist.md) | Check pattern writes, scanning, fault detection and reporting against the vendor test plan. Record the decision if the feature is omitted. | [Deferred](V-hbf-admin_bist.md) | [optional](PNR-optional.md) · Separate scope |
+| [need/test_ports](IP-hbf-test_ports.md) | [hbf_requirements.toml L305](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/ontology/hbf_requirements.toml#L305) · [HBF 0.7.0 p.16](../../raw/hbf.pdf#page=16) · [HBF 0.7.0 p.20](../../raw/hbf.pdf#page=20) · [+19 more](IP-hbf-test_ports.md) | Check IEEE 1500 and direct access for pin selection, channel isolation, locking, reset and timing in the chosen product configuration. | [Deferred](V-hbf-test_ports.md) | [optional](PNR-optional.md) · Separate scope |
+| [need/firmware](IP-hbf-firmware.md) | [hbf_requirements.toml L311](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/ontology/hbf_requirements.toml#L311) · [HBF 0.7.0 p.101](../../raw/hbf.pdf#page=101) · [HBF 0.7.0 p.102](../../raw/hbf.pdf#page=102) · [+1 more](IP-hbf-firmware.md) | If downloads are supported, check image transfer, activation and recovery after an interruption. Record the product’s support decision. | [Deferred](V-hbf-firmware.md) | [optional](PNR-optional.md) · Separate scope |
+| [need/security](IP-hbf-security.md) | [hbf_requirements.toml L317](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/ontology/hbf_requirements.toml#L317) · [HBF 0.7.0 p.124](../../raw/hbf.pdf#page=124) | Check access to keys, startup erase and completion reporting for the features selected for this product. | [Deferred](V-hbf-security.md) | [optional](PNR-optional.md) · Separate scope |
+| [sys/S15](IP-sys-S15.md) | [hbf_test.md L14](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/hbf_test.md#L14) · [HBF 0.7.0 p.19](../../raw/hbf.pdf#page=19) | Exercise each instruction and verify that only the addressed channel responds. | [Needs evidence](V-sys-S15.md) | [missing](PNR-missing.md) · Separate scope |
+| [sys/S16](IP-sys-S16.md) | [HBF 0.7.0 p.89](../../raw/hbf.pdf#page=89) | Set the access lock and check that subsequent requests cannot clear it before the permitted reset. | [Passed](V-sys-S16.md) | [missing](PNR-missing.md) · Separate scope |
+| [sys/S17](IP-sys-S17.md) | [HBF 0.7.0 p.88](../../raw/hbf.pdf#page=88) | Exercise all documented control paths and verify that a disabled test port remains inaccessible. | [Needs evidence](V-sys-S17.md) | [missing](PNR-missing.md) · Separate scope |
+| [sys/S18](IP-sys-S18.md) | [hbf_test.md L24](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/hbf_test.md#L24) · [HBF 0.7.0 p.47](../../raw/hbf.pdf#page=47) | Require explicit authorization and exclusive access before a test can modify stored data. | [Needs evidence](V-sys-S18.md) | [missing](PNR-missing.md) · Separate scope |
+| [sys/S19](IP-sys-S19.md) | [hbf_test.md L27](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/hbf_test.md#L27) | Write and read the selected test pattern and compare the data outside the test region before and after. | [Needs evidence](V-sys-S19.md) | [missing](PNR-missing.md) · Separate scope |
+| [sys/S20](IP-sys-S20.md) | [hbf_test.md L28](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/hbf_test.md#L28) | Confirm that a diagnostic read reports faults without changing stored data. | [Needs evidence](V-sys-S20.md) | [missing](PNR-missing.md) · Separate scope |
+| [sys/S21](IP-sys-S21.md) | [HBF 0.7.0 p.100](../../raw/hbf.pdf#page=100) · [HBF 0.7.0 p.104](../../raw/hbf.pdf#page=104) · [HBF 0.7.0 p.105](../../raw/hbf.pdf#page=105) | Force a timeout, report the fault and verify that the channel can return to service safely. | [Needs evidence](V-sys-S21.md) | [missing](PNR-missing.md) · Separate scope |
+| [sys/S22](IP-sys-S22.md) | [HBF 0.7.0 p.103](../../raw/hbf.pdf#page=103) | Check image validation and recovery when an update fails or power is interrupted. | [Needs evidence](V-sys-S22.md) | [missing](PNR-missing.md) · Separate scope |
+| [sys/S23](IP-sys-S23.md) | [HBF 0.7.0 p.88](../../raw/hbf.pdf#page=88) · [HBF 0.7.0 p.124](../../raw/hbf.pdf#page=124) | Check that a device leaving manufacturing exposes only the debug functions allowed for its lifecycle state. | [Needs evidence](V-sys-S23.md) | [missing](PNR-missing.md) · Separate scope |
+| [sys/S24](IP-sys-S24.md) | [HBF 0.7.0 p.124](../../raw/hbf.pdf#page=124) | Check the selected persistence and erase policy before the host can read from the device again. | [Needs evidence](V-sys-S24.md) | [missing](PNR-missing.md) · Separate scope |
 
 ## 설계 기록 · 자가시험과 접근 제어
 

@@ -2,6 +2,8 @@
 
 `V-NAND-ECC-03` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 Move the page between attempts. A host retry must restart or report the change if the version changes. One of 64 transfers still returned 0x4 in the earlier test.
 
 **Review note** · In the host retry test, 1 of 64 transfers returned 0x4 after a rewrite. Agree on how to identify the page version across commands.
@@ -10,7 +12,15 @@ Move the page between attempts. A host retry must restart or report the change i
 
 [ARD-08](ARD-08.md) → [SOC-08](SOC-08.md) → [SS-MARGIN](SS-MARGIN.md) → [IP-NAND-ECC-03](IP-NAND-ECC-03.md) → V-NAND-ECC-03
 
-Physical design · [hbf_rd_dir](PNR-hbf_rd_dir.md) · [hbf_wr_dir](PNR-hbf_wr_dir.md) · [hbf_dat](PNR-hbf_dat.md)
+## Source and evidence
+
+[HBF 0.7.0 p.41](../../raw/hbf.pdf#page=41) · [HBF 0.7.0 p.60](../../raw/hbf.pdf#page=60)
+
+Integration test · [Read recovery](SS-MARGIN.md)
+
+### Physical targets
+
+[hbf_rd_dir](PNR-hbf_rd_dir.md) · Not run (previously block accepted) · review needed<br>[hbf_wr_dir](PNR-hbf_wr_dir.md) · Not run (previously block accepted) · review needed<br>[hbf_dat](PNR-hbf_dat.md) · Not run (previously clock tree) · review needed
 
 ## 설계 기록 · 적응형 읽기와 매핑 세대
 

@@ -10,6 +10,12 @@ Measure timing, voltage and temperature together under the most demanding suppor
 
 Physical design · [package](PNR-package.md)
 
+## Source and acceptance
+
+[soc.md L295](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/soc.md#L295) · [soc.md L373](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/soc.md#L373)
+
+Review the [subsystem test](SS-PKG.md) and [Needs evidence](V-sys-S29.md) for this requirement.
+
 ## 설계 기록 · 전원·열·타이밍 동시 최악 조건
 
 [홈](../../README.md) · [전체 목록](index.md) · [판정 기준](../method.md) · [원문 목록](../../raw/README.md)

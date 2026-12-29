@@ -10,6 +10,12 @@ Clear stale work, restore ownership and verify the first new command completes c
 
 Physical design · [hbf_cmd](PNR-hbf_cmd.md) · [media](PNR-media.md)
 
+## Source and acceptance
+
+[hbf_die.md L76](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/hbf_die.md#L76)
+
+Review the [subsystem test](SS-CMD.md) and [Passed](V-nand-N08.md) for this requirement.
+
 ## 설계 기록 · 코어 리셋 후 명령 진행 복구
 
 [홈](../../README.md) · [전체 목록](index.md) · [판정 기준](../method.md) · [원문 목록](../../raw/README.md)

@@ -10,6 +10,12 @@ Check the voltage differences between rails as they fall and verify the shutdown
 
 Physical design · [package](PNR-package.md)
 
+## Source and acceptance
+
+[HBF 0.7.0 p.82](../../raw/hbf.pdf#page=82) · [HBF 0.7.0 p.85](../../raw/hbf.pdf#page=85)
+
+Review the [subsystem test](SS-POWER.md) and [Needs evidence](V-sys-S03.md) for this requirement.
+
 ## 설계 기록 · 전원 레일 관계와 종료 순서
 
 [홈](../../README.md) · [전체 목록](index.md) · [판정 기준](../method.md) · [원문 목록](../../raw/README.md)

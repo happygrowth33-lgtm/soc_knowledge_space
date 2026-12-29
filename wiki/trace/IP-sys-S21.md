@@ -10,6 +10,12 @@ Force a timeout, report the fault and verify that the channel can return to serv
 
 Physical design · [missing](PNR-missing.md)
 
+## Source and acceptance
+
+[HBF 0.7.0 p.100](../../raw/hbf.pdf#page=100) · [HBF 0.7.0 p.104](../../raw/hbf.pdf#page=104) · [HBF 0.7.0 p.105](../../raw/hbf.pdf#page=105)
+
+Review the [subsystem test](SS-TEST.md) and [Needs evidence](V-sys-S21.md) for this requirement.
+
 ## 설계 기록 · 자가시험 무응답 복구
 
 [홈](../../README.md) · [전체 목록](index.md) · [판정 기준](../method.md) · [원문 목록](../../raw/README.md)

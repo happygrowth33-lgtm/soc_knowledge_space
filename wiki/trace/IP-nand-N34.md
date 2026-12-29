@@ -10,6 +10,12 @@ Identify every page affected by a failed program. Check that unrelated data stay
 
 Physical design · [hbf_blk](PNR-hbf_blk.md) · [hbf_dat](PNR-hbf_dat.md)
 
+## Source and acceptance
+
+[hbf_die.md L50](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/hbf_die.md#L50) · [HBF 0.7.0 p.19](../../raw/hbf.pdf#page=19)
+
+Review the [subsystem test](SS-FTL.md) and [Passed](V-nand-N34.md) for this requirement.
+
 ## 설계 기록 · 프로그램 실패의 오류 범위
 
 [홈](../../README.md) · [전체 목록](index.md) · [판정 기준](../method.md) · [원문 목록](../../raw/README.md)

@@ -2,13 +2,23 @@
 
 `V-sys-S11` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 Compare the calculated traffic allowance and update interval with the programmed settings.
 
 **Baseline · Passed** · [Open in the dashboard](../../index.html#req/sys/S11)
 
 [ARD-06](ARD-06.md) → [SOC-06](SOC-06.md) → [SS-THERM](SS-THERM.md) → [IP-sys-S11](IP-sys-S11.md) → V-sys-S11
 
-Physical design · [hbf_mgt](PNR-hbf_mgt.md) · [hbf_die_aon](PNR-hbf_die_aon.md)
+## Source and evidence
+
+[hbf_die.md L151](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/hbf_die.md#L151)
+
+Integration test · [Thermal control](SS-THERM.md)
+
+### Physical targets
+
+[hbf_mgt](PNR-hbf_mgt.md) · Block accepted<br>[hbf_die_aon](PNR-hbf_die_aon.md) · Block accepted
 
 ## 설계 기록 · 제한 비율 계산과 제어 주기
 

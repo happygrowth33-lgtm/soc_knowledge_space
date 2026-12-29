@@ -12,6 +12,12 @@ Use the SK hynix V10 announcement as a comparison point. Confirm energy per usef
 
 Physical design · [media](PNR-media.md) · [package](PNR-package.md)
 
+## Source and acceptance
+
+[SK hynix V10](https://news.skhynix.com/en/hbf-at-fms-2026/)
+
+Review the [subsystem test](SS-PROFILE.md) and [Blocked](V-NAND-REF-03.md) for this requirement.
+
 ## 설계 기록 · V10 375단 전력 효율 비교
 
 [홈](../../README.md) · [전체 목록](index.md) · [판정 기준](../method.md) · [원문 목록](../../raw/README.md)

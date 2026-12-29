@@ -2,13 +2,23 @@
 
 `V-sys-S32` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 Delay an old response until its ID is reused. The new transaction must never receive that response.
 
 **Baseline · Needs evidence** · [Open in the dashboard](../../index.html#req/sys/S32)
 
 [ARD-06](ARD-06.md) → [SOC-06](SOC-06.md) → [SS-QUAL](SS-QUAL.md) → [IP-sys-S32](IP-sys-S32.md) → V-sys-S32
 
-Physical design · [system](PNR-system.md)
+## Source and evidence
+
+[soc.md L270](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/soc.md#L270) · [soc.md L290](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/soc.md#L290)
+
+Integration test · [Product qualification](SS-QUAL.md)
+
+### Physical targets
+
+[system](PNR-system.md) · Separate scope
 
 ## 설계 기록 · 늦은 응답과 재사용 ID 분리
 

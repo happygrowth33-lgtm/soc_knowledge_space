@@ -10,6 +10,12 @@ Check the busy interval, completion time and error status for each operation.
 
 Physical design · [media](PNR-media.md)
 
+## Source and acceptance
+
+[hbf_read.md L55](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/hbf_read.md#L55) · [hbf_read.md L58](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/hbf_read.md#L58)
+
+Review the [subsystem test](SS-MEDIA.md) and [Needs evidence](V-nand-N21.md) for this requirement.
+
 ## 설계 기록 · 프로그램·소거 타이밍과 상태
 
 [홈](../../README.md) · [전체 목록](index.md) · [판정 기준](../method.md) · [원문 목록](../../raw/README.md)

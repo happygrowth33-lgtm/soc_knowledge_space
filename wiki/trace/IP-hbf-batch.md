@@ -10,6 +10,12 @@ A batch hint should release pending reads across ports and planes without waitin
 
 Physical design · [hbf_rd_core](PNR-hbf_rd_core.md)
 
+## Source and acceptance
+
+[hbf_requirements.toml L72](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/ontology/hbf_requirements.toml#L72) · [HBF 0.7.0 p.41](../../raw/hbf.pdf#page=41) · [HBF 0.7.0 p.56](../../raw/hbf.pdf#page=56) · [HBF 0.7.0 p.57](../../raw/hbf.pdf#page=57)
+
+Review the [subsystem test](SS-READ.md) and [Needs evidence](V-hbf-batch.md) for this requirement.
+
 ## 설계 기록 · 같은 페이지의 읽기 묶음
 
 [홈](../../README.md) · [전체 목록](index.md) · [판정 기준](../method.md) · [원문 목록](../../raw/README.md)

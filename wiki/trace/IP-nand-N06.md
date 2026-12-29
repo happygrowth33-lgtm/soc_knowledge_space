@@ -10,6 +10,12 @@ Hold a completed result while the receiver is busy. Deliver it once when the rec
 
 Physical design · [hbf_cmd](PNR-hbf_cmd.md) · [hbf_dat](PNR-hbf_dat.md)
 
+## Source and acceptance
+
+[hbf_die.md L88](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/hbf_die.md#L88) · [HBF 0.7.0 p.19](../../raw/hbf.pdf#page=19)
+
+Review the [subsystem test](SS-CMD.md) and [Passed](V-nand-N06.md) for this requirement.
+
 ## 설계 기록 · 센스 보고 역압과 중복 방지
 
 [홈](../../README.md) · [전체 목록](index.md) · [판정 기준](../method.md) · [원문 목록](../../raw/README.md)

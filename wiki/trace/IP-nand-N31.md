@@ -10,6 +10,12 @@ Return valid corrected data and raise the configured warning when the correction
 
 Physical design · [hbf_ecc_dec](PNR-hbf_ecc_dec.md) · [hbf_dat](PNR-hbf_dat.md)
 
+## Source and acceptance
+
+[hbf_read.md L36](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/hbf_read.md#L36)
+
+Review the [subsystem test](SS-ECC.md) and [Passed](V-nand-N31.md) for this requirement.
+
 ## 설계 기록 · 고정정 워드 경고와 데이터 유효성
 
 [홈](../../README.md) · [전체 목록](index.md) · [판정 기준](../method.md) · [원문 목록](../../raw/README.md)

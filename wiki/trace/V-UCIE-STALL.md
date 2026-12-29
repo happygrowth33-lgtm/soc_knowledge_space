@@ -2,13 +2,23 @@
 
 `V-UCIE-STALL` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 Check the stall handshake on FDI and RDI for each transition. Keep valid and ready-to-send signals low while the upper layer acknowledges the stall.
 
 **Proposal · Test planned** · [Open in the dashboard](../../index.html#draft/UCIE-STALL)
 
 [ARD-09](ARD-09.md) → [SOC-09](SOC-09.md) → [SS-IFACE](SS-IFACE.md) → [IP-UCIE-STALL](IP-UCIE-STALL.md) → V-UCIE-STALL
 
-Physical design · [ucie_adapter_wrap](PNR-ucie_adapter_wrap.md) · [hbf_base_die_fdi](PNR-hbf_base_die_fdi.md)
+## Source and evidence
+
+[UCIe 3.0 §10.3 · PDF p.559](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §10.3.2 · PDF p.563](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §10.3.3 · PDF p.564](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §10.3.5 · PDF p.575](https://www.uciexpress.org/3-0-spec-download)
+
+Integration test · [FDI and RDI](SS-IFACE.md)
+
+### Physical targets
+
+[ucie_adapter_wrap](PNR-ucie_adapter_wrap.md) · Not run (previously clock tree) · review needed<br>[hbf_base_die_fdi](PNR-hbf_base_die_fdi.md) · Not run (previously block accepted)
 
 ## 설계 기록 · Stall 요청·승인과 경계
 

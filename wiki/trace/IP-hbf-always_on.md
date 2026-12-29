@@ -10,6 +10,12 @@ Read the always-on registers before and after power transitions. Check which val
 
 Physical design · [hbf_die_aon](PNR-hbf_die_aon.md)
 
+## Source and acceptance
+
+[hbf_requirements.toml L247](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/ontology/hbf_requirements.toml#L247) · [HBF 0.7.0 p.20](../../raw/hbf.pdf#page=20) · [HBF 0.7.0 p.42](../../raw/hbf.pdf#page=42) · [HBF 0.7.0 p.65](../../raw/hbf.pdf#page=65) · [HBF 0.7.0 p.66](../../raw/hbf.pdf#page=66) · [HBF 0.7.0 p.67](../../raw/hbf.pdf#page=67) · [HBF 0.7.0 p.68](../../raw/hbf.pdf#page=68) · [HBF 0.7.0 p.69](../../raw/hbf.pdf#page=69) · [HBF 0.7.0 p.80](../../raw/hbf.pdf#page=80) · [HBF 0.7.0 p.84](../../raw/hbf.pdf#page=84)
+
+Review the [subsystem test](SS-POWER.md) and [Needs evidence](V-hbf-always_on.md) for this requirement.
+
 ## 설계 기록 · 상시 전원 레지스터
 
 [홈](../../README.md) · [전체 목록](index.md) · [판정 기준](../method.md) · [원문 목록](../../raw/README.md)

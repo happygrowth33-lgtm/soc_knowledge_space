@@ -2,13 +2,23 @@
 
 `V-ucie-1314` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 Mix ports, IDs and traffic directions while stalling the receiver. Every response must return to the port that issued the request.
 
 **Baseline · Passed** · [Open in the dashboard](../../index.html#req/ucie/1314)
 
 [ARD-02](ARD-02.md) → [SOC-02](SOC-02.md) → [SS-AOU](SS-AOU.md) → [IP-ucie-1314](IP-ucie-1314.md) → V-ucie-1314
 
-Physical design · [hbf_link_dev](PNR-hbf_link_dev.md) · [npu_link_host](PNR-npu_link_host.md)
+## Source and evidence
+
+[HBF 0.7.0 p.39](../../raw/hbf.pdf#page=39)
+
+Integration test · [AXI over UCIe](SS-AOU.md)
+
+### Physical targets
+
+[hbf_link_dev](PNR-hbf_link_dev.md) · Block accepted<br>[npu_link_host](PNR-npu_link_host.md) · Clock tree
 
 ## 설계 기록 · AXI 응답 귀속
 

@@ -2,6 +2,8 @@
 
 `V-UCIE-PHYTEST` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 Compare injected faults with measured results across speeds and lanes. Exit test mode and verify the first normal transaction.
 
 **Review note** · We need a physical PHY, a reference die and calibrated instruments.
@@ -10,7 +12,15 @@ Compare injected faults with measured results across speeds and lanes. Exit test
 
 [ARD-10](ARD-10.md) → [SOC-10](SOC-10.md) → [SS-COMPLY](SS-COMPLY.md) → [IP-UCIE-PHYTEST](IP-UCIE-PHYTEST.md) → V-UCIE-PHYTEST
 
-Physical design · [phy](PNR-phy.md) · [package](PNR-package.md)
+## Source and evidence
+
+[UCIe 3.0 §9.5.3.36 · PDF p.501](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §9.5.3.37 · PDF p.503](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §9.5.4.3 · PDF p.508](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §9.5.4.5 · PDF p.514](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §9.5.4.5.1 · PDF p.514](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §9.5.4.5.2 · PDF p.516](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §9.5.4.5.3 · PDF p.517](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §9.5.4.5.4 · PDF p.518](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §9.5.4.5.5 · PDF p.518](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §11.3 · PDF p.581](https://www.uciexpress.org/3-0-spec-download)
+
+Integration test · [Compliance testing](SS-COMPLY.md)
+
+### Physical targets
+
+[phy](PNR-phy.md) · External review<br>[package](PNR-package.md) · External review
 
 ## 설계 기록 · 독립 PHY 적합성 시험
 

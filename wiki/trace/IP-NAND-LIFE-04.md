@@ -10,6 +10,12 @@ Read the geometry, selected speed and error counters after each reset. Clear onl
 
 Physical design · [hbf_mgt](PNR-hbf_mgt.md) · [software](PNR-software.md)
 
+## Source and acceptance
+
+[HBF 0.7.0 p.60](../../raw/hbf.pdf#page=60) · [SG3 project model](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/hbf_sg3_plan.md)
+
+Review the [subsystem test](SS-LIFE.md) and [Test planned](V-NAND-LIFE-04.md) for this requirement.
+
 ## 설계 기록 · FW 기동과 유지보수 상태
 
 [홈](../../README.md) · [전체 목록](index.md) · [판정 기준](../method.md) · [원문 목록](../../raw/README.md)

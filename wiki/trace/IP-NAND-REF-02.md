@@ -12,6 +12,12 @@ Use the published 1 Tb capacity for the SK hynix TLC die. Wait for the part numb
 
 Physical design · [media](PNR-media.md)
 
+## Source and acceptance
+
+[SK hynix TLC](https://news.skhynix.co.kr/mass-production-of-321-layer-nand/) · [SK hynix QLC](https://news.skhynix.co.kr/begin-supply-321-layer-qlc-nand-cssd/)
+
+Review the [subsystem test](SS-PROFILE.md) and [Blocked](V-NAND-REF-02.md) for this requirement.
+
 ## 설계 기록 · SK hynix 321단 1 Tb TLC
 
 [홈](../../README.md) · [전체 목록](index.md) · [판정 기준](../method.md) · [원문 목록](../../raw/README.md)

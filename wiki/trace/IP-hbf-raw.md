@@ -10,6 +10,12 @@ Return the new data or report a pending write with 0xA. Never return an older co
 
 Physical design · [hbf_rd_dir](PNR-hbf_rd_dir.md) · [hbf_route](PNR-hbf_route.md) · [hbf_wr_ctl](PNR-hbf_wr_ctl.md) · [hbf_dat](PNR-hbf_dat.md)
 
+## Source and acceptance
+
+[hbf_requirements.toml L96](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/ontology/hbf_requirements.toml#L96) · [HBF 0.7.0 p.58](../../raw/hbf.pdf#page=58) · [HBF 0.7.0 p.59](../../raw/hbf.pdf#page=59)
+
+Review the [subsystem test](SS-READ.md) and [Needs evidence](V-hbf-raw.md) for this requirement.
+
 ## 설계 기록 · 쓰기 후 읽기의 일관성
 
 [홈](../../README.md) · [전체 목록](index.md) · [판정 기준](../method.md) · [원문 목록](../../raw/README.md)

@@ -10,6 +10,12 @@ A 4 KiB page holds 64 codewords. Each needs eight extra bytes. Reject layouts wi
 
 Physical design · [hbf_ecc_dec](PNR-hbf_ecc_dec.md) · [hbf_dat](PNR-hbf_dat.md) · [media](PNR-media.md)
 
+## Source and acceptance
+
+[SkyHigh Rev. R p.17](https://www.skyhighmemory.com/download/ONFI_S34ML04G3_Page_4KB_002-19822.pdf?v=R#page=17) · [SG3 project model](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/hbf_sg3_plan.md)
+
+Review the [subsystem test](SS-MARGIN.md) and [Test planned](V-NAND-ECC-01.md) for this requirement.
+
 ## 설계 기록 · BCH 저장 공간 경계
 
 [홈](../../README.md) · [전체 목록](index.md) · [판정 기준](../method.md) · [원문 목록](../../raw/README.md)

@@ -10,6 +10,12 @@ Measure rewrite rates at full and thermally limited speeds while keeping the exp
 
 Physical design · [software](PNR-software.md)
 
+## Source and acceptance
+
+[soc.md L38](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/soc.md#L38) · [HBF 0.7.0 p.118](../../raw/hbf.pdf#page=118)
+
+Review the [subsystem test](SS-FW.md) and [Needs evidence](V-npu-R21.md) for this requirement.
+
 ## 설계 기록 · 백그라운드 플래시 관리
 
 [홈](../../README.md) · [전체 목록](index.md) · [판정 기준](../method.md) · [원문 목록](../../raw/README.md)

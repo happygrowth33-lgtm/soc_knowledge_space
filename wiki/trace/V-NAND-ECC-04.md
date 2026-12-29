@@ -2,13 +2,23 @@
 
 `V-NAND-ECC-04` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 Distinguish a corrected read, a request to retry and lost data. Check that firmware treats read and write code 0x4 differently.
 
 **Proposal · Test planned** · [Open in the dashboard](../../index.html#draft/NAND-ECC-04)
 
 [ARD-08](ARD-08.md) → [SOC-08](SOC-08.md) → [SS-MARGIN](SS-MARGIN.md) → [IP-NAND-ECC-04](IP-NAND-ECC-04.md) → V-NAND-ECC-04
 
-Physical design · [hbf_rd_port](PNR-hbf_rd_port.md) · [hbf_mgt](PNR-hbf_mgt.md) · [software](PNR-software.md)
+## Source and evidence
+
+[HBF 0.7.0 p.41](../../raw/hbf.pdf#page=41) · [HBF 0.7.0 p.60](../../raw/hbf.pdf#page=60)
+
+Integration test · [Read recovery](SS-MARGIN.md)
+
+### Physical targets
+
+[hbf_rd_port](PNR-hbf_rd_port.md) · Not run (previously block accepted)<br>[hbf_mgt](PNR-hbf_mgt.md) · Not run (previously block accepted)<br>[software](PNR-software.md) · Not applicable
 
 ## 설계 기록 · 오류 경계와 FW 반환
 

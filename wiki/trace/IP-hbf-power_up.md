@@ -12,6 +12,12 @@ Apply power, clocks and resets in order. Hold traffic until the channel and link
 
 Physical design · [hbf_die_aon](PNR-hbf_die_aon.md) · [hbf_boot](PNR-hbf_boot.md)
 
+## Source and acceptance
+
+[hbf_requirements.toml L279](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/ontology/hbf_requirements.toml#L279) · [HBF 0.7.0 p.19](../../raw/hbf.pdf#page=19) · [HBF 0.7.0 p.20](../../raw/hbf.pdf#page=20) · [HBF 0.7.0 p.26](../../raw/hbf.pdf#page=26) · [HBF 0.7.0 p.70](../../raw/hbf.pdf#page=70) · [HBF 0.7.0 p.80](../../raw/hbf.pdf#page=80) · [HBF 0.7.0 p.81](../../raw/hbf.pdf#page=81) · [HBF 0.7.0 p.82](../../raw/hbf.pdf#page=82) · [HBF 0.7.0 p.83](../../raw/hbf.pdf#page=83) · [HBF 0.7.0 p.84](../../raw/hbf.pdf#page=84) · [HBF 0.7.0 p.85](../../raw/hbf.pdf#page=85)
+
+Review the [subsystem test](SS-POWER.md) and [Blocked](V-hbf-power_up.md) for this requirement.
+
 ## 설계 기록 · 전원 인가와 READY 진입
 
 [홈](../../README.md) · [전체 목록](index.md) · [판정 기준](../method.md) · [원문 목록](../../raw/README.md)

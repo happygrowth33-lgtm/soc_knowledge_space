@@ -10,6 +10,12 @@ Change one USER bit at a time and check it on the receiving side for every appli
 
 Physical design · [hbf_link_dev](PNR-hbf_link_dev.md) · [npu_link_host](PNR-npu_link_host.md) · [missing](PNR-missing.md)
 
+## Source and acceptance
+
+[HBF 0.7.0 p.78](../../raw/hbf.pdf#page=78)
+
+Review the [subsystem test](SS-AOU.md) and [Needs evidence](V-ucie-3366.3.md) for this requirement.
+
 ## 설계 기록 · 9비트 USER
 
 [홈](../../README.md) · [전체 목록](index.md) · [판정 기준](../method.md) · [원문 목록](../../raw/README.md)

@@ -2,13 +2,23 @@
 
 `V-tsv-T03` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 Reset each interface independently and verify that unrelated planes keep their state.
 
 **Baseline · Passed** · [Open in the dashboard](../../index.html#req/tsv/T03)
 
 [ARD-05](ARD-05.md) → [SOC-05](SOC-05.md) → [SS-TSV](SS-TSV.md) → [IP-tsv-T03](IP-tsv-T03.md) → V-tsv-T03
 
-Physical design · [hbf_die_pins](PNR-hbf_die_pins.md) · [hbf_cmd](PNR-hbf_cmd.md) · [package](PNR-package.md)
+## Source and evidence
+
+[hbf_die.md L76](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/hbf_die.md#L76) · [HBF 0.7.0 p.18](../../raw/hbf.pdf#page=18)
+
+Integration test · [Vertical connections](SS-TSV.md)
+
+### Physical targets
+
+[hbf_die_pins](PNR-hbf_die_pins.md) · Block accepted<br>[hbf_cmd](PNR-hbf_cmd.md) · Block accepted<br>[package](PNR-package.md) · Separate scope
 
 ## 설계 기록 · 경로별 리셋과 플레인 상태 분리
 

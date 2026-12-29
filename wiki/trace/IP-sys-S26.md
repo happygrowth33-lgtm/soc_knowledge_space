@@ -10,6 +10,12 @@ Confirm that the external protection network covers each required power path.
 
 Physical design · [package](PNR-package.md)
 
+## Source and acceptance
+
+[HBF 0.7.0 p.109](../../raw/hbf.pdf#page=109)
+
+Review the [subsystem test](SS-PKG.md) and [Needs evidence](V-sys-S26.md) for this requirement.
+
 ## 설계 기록 · 전원 범프의 외부 보호
 
 [홈](../../README.md) · [전체 목록](index.md) · [판정 기준](../method.md) · [원문 목록](../../raw/README.md)

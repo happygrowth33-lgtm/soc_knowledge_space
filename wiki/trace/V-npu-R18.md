@@ -2,13 +2,23 @@
 
 `V-npu-R18` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 Check each required block at 1.15 GHz or above and the controller at 500 MHz or above under typical pre-route conditions.
 
 **Baseline · Needs evidence** · [Open in the dashboard](../../index.html#req/npu/R18)
 
 [ARD-04](ARD-04.md) → [SOC-04](SOC-04.md) → [SS-NOC](SS-NOC.md) → [IP-npu-R18](IP-npu-R18.md) → V-npu-R18
 
-Physical design · [attn_tile](PNR-attn_tile.md) · [system](PNR-system.md)
+## Source and evidence
+
+[soc.md L35](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/soc.md#L35)
+
+Integration test · [Memory traffic](SS-NOC.md)
+
+### Physical targets
+
+[attn_tile](PNR-attn_tile.md) · Wires drawn<br>[system](PNR-system.md) · Separate scope
 
 ## 설계 기록 · 합성 후 블록·컨트롤러 주파수
 

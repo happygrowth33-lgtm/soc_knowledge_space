@@ -10,6 +10,12 @@ Overheat the base and core dies separately. Check when the alarm rises, how long
 
 Physical design · [hbf_mgt](PNR-hbf_mgt.md) · [hbf_die_aon](PNR-hbf_die_aon.md)
 
+## Source and acceptance
+
+[hbf_requirements.toml L297](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/ontology/hbf_requirements.toml#L297) · [HBF 0.7.0 p.15](../../raw/hbf.pdf#page=15) · [HBF 0.7.0 p.20](../../raw/hbf.pdf#page=20) · [HBF 0.7.0 p.21](../../raw/hbf.pdf#page=21) · [HBF 0.7.0 p.73](../../raw/hbf.pdf#page=73) · [HBF 0.7.0 p.84](../../raw/hbf.pdf#page=84) · [HBF 0.7.0 p.106](../../raw/hbf.pdf#page=106)
+
+Review the [subsystem test](SS-THERM.md) and [Needs evidence](V-hbf-cattrip.md) for this requirement.
+
 ## 설계 기록 · 과열 경보와 상태 유지
 
 [홈](../../README.md) · [전체 목록](index.md) · [판정 기준](../method.md) · [원문 목록](../../raw/README.md)

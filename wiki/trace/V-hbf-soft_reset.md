@@ -2,6 +2,8 @@
 
 `V-hbf-soft_reset` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 Exercise each supported BUCR reset. Check pending requests, retained data, link recovery and the first operation after restart.
 
 **Review note** · The original startup test blocked reset verification. Repeat it with traffic in flight and check each channel after reset.
@@ -10,7 +12,15 @@ Exercise each supported BUCR reset. Check pending requests, retained data, link 
 
 [ARD-06](ARD-06.md) → [SOC-06](SOC-06.md) → [SS-POWER](SS-POWER.md) → [IP-hbf-soft_reset](IP-hbf-soft_reset.md) → V-hbf-soft_reset
 
-Physical design · [hbf_die_aon](PNR-hbf_die_aon.md)
+## Source and evidence
+
+[hbf_requirements.toml L273](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/ontology/hbf_requirements.toml#L273) · [HBF 0.7.0 p.73](../../raw/hbf.pdf#page=73)
+
+Integration test · [Power and reset](SS-POWER.md)
+
+### Physical targets
+
+[hbf_die_aon](PNR-hbf_die_aon.md) · Block accepted
 
 ## 설계 기록 · 레지스터를 통한 리셋
 

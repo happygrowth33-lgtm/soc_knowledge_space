@@ -2,6 +2,8 @@
 
 `V-hbf-ecc` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 Return the original data within the correction limit. Report an uncorrectable read reliably and back the residual error target with measurements.
 
 **Review note** · Moving a page during a retry caused the controller to report good data as lost. Verify the page version across retries.
@@ -10,7 +12,15 @@ Return the original data within the correction limit. Report an uncorrectable re
 
 [ARD-03](ARD-03.md) → [SOC-03](SOC-03.md) → [SS-ECC](SS-ECC.md) → [IP-hbf-ecc](IP-hbf-ecc.md) → V-hbf-ecc
 
-Physical design · [hbf_ecc_dec](PNR-hbf_ecc_dec.md) · [hbf_dat](PNR-hbf_dat.md)
+## Source and evidence
+
+[hbf_requirements.toml L136](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/ontology/hbf_requirements.toml#L136) · [HBF 0.7.0 p.19](../../raw/hbf.pdf#page=19) · [HBF 0.7.0 p.57](../../raw/hbf.pdf#page=57) · [HBF 0.7.0 p.59](../../raw/hbf.pdf#page=59) · [HBF 0.7.0 p.60](../../raw/hbf.pdf#page=60) · [HBF 0.7.0 p.106](../../raw/hbf.pdf#page=106)
+
+Integration test · [Error correction and retry](SS-ECC.md)
+
+### Physical targets
+
+[hbf_ecc_dec](PNR-hbf_ecc_dec.md) · Block accepted<br>[hbf_dat](PNR-hbf_dat.md) · Clock tree · review needed
 
 ## 설계 기록 · 오류 정정과 비트 손실률
 

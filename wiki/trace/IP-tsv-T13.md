@@ -10,6 +10,12 @@ Inject multiple faults into one repair group and check that the device reports t
 
 Physical design · [missing](PNR-missing.md)
 
+## Source and acceptance
+
+[hbf_test.md L35](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/hbf_test.md#L35)
+
+Review the [subsystem test](SS-REPAIR.md) and [Needs evidence](V-tsv-T13.md) for this requirement.
+
 ## 설계 기록 · 그룹 내 복수 불량 시 안전 정지
 
 [홈](../../README.md) · [전체 목록](index.md) · [판정 기준](../method.md) · [원문 목록](../../raw/README.md)

@@ -2,13 +2,23 @@
 
 `V-ucie-1004` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 Change which side advertises first, delay the reply and check the timeout and recovery behavior.
 
 **Baseline · Passed** · [Open in the dashboard](../../index.html#req/ucie/1004)
 
 [ARD-02](ARD-02.md) → [SOC-02](SOC-02.md) → [SS-ADAPTER](SS-ADAPTER.md) → [IP-ucie-1004](IP-ucie-1004.md) → V-ucie-1004
 
-Physical design · [ucie_adapter_wrap](PNR-ucie_adapter_wrap.md)
+## Source and evidence
+
+[HBF 0.7.0 p.26](../../raw/hbf.pdf#page=26)
+
+Integration test · [UCIe adapter and PHY](SS-ADAPTER.md)
+
+### Physical targets
+
+[ucie_adapter_wrap](PNR-ucie_adapter_wrap.md) · Clock tree · review needed
 
 ## 설계 기록 · 독립 협상과 무응답 처리
 

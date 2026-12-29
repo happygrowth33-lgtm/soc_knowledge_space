@@ -10,6 +10,12 @@ Check the UCIe-A interface on a physical link, including training, lane repair, 
 
 Physical design · [phy](PNR-phy.md)
 
+## Source and acceptance
+
+[hbf_requirements.toml L58](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/ontology/hbf_requirements.toml#L58) · [HBF 0.7.0 p.15](../../raw/hbf.pdf#page=15) · [HBF 0.7.0 p.16](../../raw/hbf.pdf#page=16) · [HBF 0.7.0 p.18](../../raw/hbf.pdf#page=18) · [HBF 0.7.0 p.19](../../raw/hbf.pdf#page=19) · [HBF 0.7.0 p.20](../../raw/hbf.pdf#page=20) · [HBF 0.7.0 p.21](../../raw/hbf.pdf#page=21) · [HBF 0.7.0 p.79](../../raw/hbf.pdf#page=79) · [HBF 0.7.0 p.80](../../raw/hbf.pdf#page=80) · [HBF 0.7.0 p.81](../../raw/hbf.pdf#page=81) · [HBF 0.7.0 p.84](../../raw/hbf.pdf#page=84)
+
+Review the [subsystem test](SS-ADAPTER.md) and [Deferred](V-hbf-phy.md) for this requirement.
+
 ## 설계 기록 · 64레인 UCIe PHY
 
 [홈](../../README.md) · [전체 목록](index.md) · [판정 기준](../method.md) · [원문 목록](../../raw/README.md)

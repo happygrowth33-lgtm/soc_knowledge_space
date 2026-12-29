@@ -2,6 +2,8 @@
 
 `V-UCIE-GOLD` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 Run normal, error and recovery traffic in both directions. Separate adapter compliance from the HBF protocol tests above it.
 
 **Review note** · Loopback and the KV260 exercise one implementation. The compliance test needs an independent reference die.
@@ -10,7 +12,15 @@ Run normal, error and recovery traffic in both directions. Separate adapter comp
 
 [ARD-10](ARD-10.md) → [SOC-10](SOC-10.md) → [SS-COMPLY](SS-COMPLY.md) → [IP-UCIE-GOLD](IP-UCIE-GOLD.md) → V-UCIE-GOLD
 
-Physical design · [ucie_adapter_wrap](PNR-ucie_adapter_wrap.md) · [system](PNR-system.md)
+## Source and evidence
+
+[UCIe 3.0 §9.5.4 · PDF p.507](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §9.5.4.1 · PDF p.507](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §9.5.4.2 · PDF p.508](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §9.5.4.4 · PDF p.509](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §9.5.4.4.1 · PDF p.509](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §9.5.4.4.2 · PDF p.509](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §9.5.4.4.3 · PDF p.511](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §9.5.4.4.4 · PDF p.512](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §9.5.4.4.6 · PDF p.513](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §11.0 · PDF p.579](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §11.1 · PDF p.580](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §11.2 · PDF p.580](https://www.uciexpress.org/3-0-spec-download)
+
+Integration test · [Compliance testing](SS-COMPLY.md)
+
+### Physical targets
+
+[ucie_adapter_wrap](PNR-ucie_adapter_wrap.md) · Not run (previously clock tree) · review needed<br>[system](PNR-system.md) · External review
 
 ## 설계 기록 · 독립 상대와 어댑터 준수 시험
 

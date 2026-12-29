@@ -2,13 +2,23 @@
 
 `V-npu-R20` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 On each 33 × 26 mm die, allow up to 60 mm² for added cells and RAM. Check each route against the 60% track-use limit.
 
 **Baseline · Needs evidence** · [Open in the dashboard](../../index.html#req/npu/R20)
 
 [ARD-04](ARD-04.md) → [SOC-04](SOC-04.md) → [SS-NOC](SS-NOC.md) → [IP-npu-R20](IP-npu-R20.md) → V-npu-R20
 
-Physical design · [package](PNR-package.md)
+## Source and evidence
+
+[soc.md L37](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/soc.md#L37)
+
+Integration test · [Memory traffic](SS-NOC.md)
+
+### Physical targets
+
+[package](PNR-package.md) · Separate scope
 
 ## 설계 기록 · 다이 면적과 배선 사용률
 

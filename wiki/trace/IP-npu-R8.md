@@ -10,6 +10,12 @@ For M4, check at least 92% utilization at 8K, 32K and 114K and 89% at 294K. For 
 
 Physical design · [model](PNR-model.md)
 
+## Source and acceptance
+
+[soc.md L28](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/soc.md#L28)
+
+Review the [subsystem test](SS-EXEC.md) and [Model only](V-npu-R8.md) for this requirement.
+
 ## 설계 기록 · 모델과 문맥 길이별 플래시 활용률
 
 [홈](../../README.md) · [전체 목록](index.md) · [판정 기준](../method.md) · [원문 목록](../../raw/README.md)

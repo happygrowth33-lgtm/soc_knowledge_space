@@ -4,19 +4,37 @@
 
 Match the chosen device’s layout, timing, pins and command rules. Record the assumptions behind the model.
 
-SoC requirement · [SOC-03](SOC-03.md)
+[ARD-03](ARD-03.md) → [SOC-03](SOC-03.md) → SS-MEDIA · [Open this subsystem](../../index.html#arch/SS-MEDIA)
 
-| Requirement | Review |
-| --- | --- |
-| [Check the physical page and block layout](IP-nand-N19.md) | [Needs evidence](V-nand-N19.md) |
-| [Overlap sensing and data transfer safely](IP-nand-N20.md) | [Needs evidence](V-nand-N20.md) |
-| [Honor program and erase timing](IP-nand-N21.md) | [Needs evidence](V-nand-N21.md) |
-| [Reject invalid page writes](IP-nand-N22.md) | [Needs evidence](V-nand-N22.md) |
-| [Keep factory-marked bad blocks out of service](IP-nand-N23.md) | [Passed](V-nand-N23.md) |
-| [Recover after power fails during a write or erase](IP-nand-N24.md) | [Needs evidence](V-nand-N24.md) |
-| [Reject addresses outside the flash array](IP-nand-N25.md) | [Needs evidence](V-nand-N25.md) |
-| [Keep both NAND models consistent at the pins](IP-nand-N27.md) | [Needs evidence](V-nand-N27.md) |
-| [Restore the original data after scrambling](IP-nand-N26.md) | [Needs evidence](V-nand-N26.md) |
+## Sources and test procedure
+
+[HBF 0.7.0 p.16](../../raw/hbf.pdf#page=16) · [HBF 0.7.0 p.62](../../raw/hbf.pdf#page=62) · [hbf_read.md L19](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/hbf_read.md#L19) · [hbf_die.md L43](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/hbf_die.md#L43)
+
+**Test setup** · Read the reported geometry and probe first and last addresses of each die, plane, block and page. Try one address beyond capacity.
+
+**Pass criterion** · Every legal address maps to the intended page without aliasing. The next address beyond capacity fails with 0x1. Model assumptions and device parameters remain distinguishable.
+
+**Save for review** · Device profile, geometry registers, address decoder dump and boundary test results
+
+Example · [nand/N19](IP-nand-N19.md) → [Needs evidence](V-nand-N19.md) → [media](PNR-media.md) · Separate scope
+
+## Baseline review · 9 requirements
+
+8 need evidence · 1 passed
+
+Each row shows the project’s acceptance condition and the recorded result. A proposed test cannot inherit the result of an older layout.
+
+| IP | Original source | Pass criterion | Verification | Place and route |
+| --- | --- | --- | --- | --- |
+| [nand/N19](IP-nand-N19.md) | [hbf_read.md L19](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/hbf_read.md#L19) · [hbf_die.md L43](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/hbf_die.md#L43) | Match the reported page, block and plane sizes to the device and to the address decoder. | [Needs evidence](V-nand-N19.md) | [media](PNR-media.md) · Separate scope |
+| [nand/N20](IP-nand-N20.md) | [hbf_read.md L54](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/hbf_read.md#L54) · [hbf_read.md L56](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/hbf_read.md#L56) | Check the read latency and the two data latches. A new sense must leave a transfer in progress intact. | [Needs evidence](V-nand-N20.md) | [media](PNR-media.md) · Separate scope |
+| [nand/N21](IP-nand-N21.md) | [hbf_read.md L55](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/hbf_read.md#L55) · [hbf_read.md L58](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/hbf_read.md#L58) | Check the busy interval, completion time and error status for each operation. | [Needs evidence](V-nand-N21.md) | [media](PNR-media.md) · Separate scope |
+| [nand/N22](IP-nand-N22.md) | [hbf_read.md L72](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/hbf_read.md#L72) | Detect writes to an unerased page, an out-of-order page or an incomplete page. | [Needs evidence](V-nand-N22.md) | [media](PNR-media.md) · Separate scope |
+| [nand/N23](IP-nand-N23.md) | [hbf_die.md L77](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/hbf_die.md#L77) · [hbf_die.md L78](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/hbf_die.md#L78) | Mark a block as defective before startup and check that normal requests never select it. | [Passed](V-nand-N23.md) | [media](PNR-media.md) · Separate scope |
+| [nand/N24](IP-nand-N24.md) | [hbf_die.md L76](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/hbf_die.md#L76) · [hbf_boot.sv L12](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/rtl/hbf/hbf_boot.sv#L12) | Cut power at several points in the operation. On restart, reject incomplete data and preserve unrelated blocks. | [Needs evidence](V-nand-N24.md) | [media](PNR-media.md) · Separate scope |
+| [nand/N25](IP-nand-N25.md) | [hbf_die.md L43](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/hbf_die.md#L43) · [hbf_read.md L72](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/hbf_read.md#L72) | Exercise the last valid block and the first invalid one. Invalid requests must never reach a real block. | [Needs evidence](V-nand-N25.md) | [media](PNR-media.md) · Separate scope |
+| [nand/N27](IP-nand-N27.md) | [hbf_read.md L54](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/hbf_read.md#L54) | Replay the same commands against the two models and compare the pin timing and responses. | [Needs evidence](V-nand-N27.md) | [media](PNR-media.md) · Separate scope |
+| [nand/N26](IP-nand-N26.md) | [hbf_read.md L66](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/hbf_read.md#L66) | Check the order of scrambling and error correction on both write and read paths. | [Needs evidence](V-nand-N26.md) | [hbf_dat](PNR-hbf_dat.md) · Clock tree · review needed<br>[hbf_rd_core](PNR-hbf_rd_core.md) · Clock tree · review needed |
 
 ## 설계 기록 · NAND 코어 모델과 장치
 

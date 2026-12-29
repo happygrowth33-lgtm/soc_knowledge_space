@@ -10,6 +10,12 @@ Test new, old and standard partners. Clear the private mode on restart and use i
 
 Physical design · [ucie_adapter_wrap](PNR-ucie_adapter_wrap.md)
 
+## Source and acceptance
+
+[UCIe 3.0 §3.2.1.2 · PDF p.63](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §3.7 · PDF p.92](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §7.1.2.2 · PDF p.275](https://www.uciexpress.org/3-0-spec-download) · [HBF 0.7.0 p.26](../../raw/hbf.pdf#page=26)
+
+Review the [subsystem test](SS-REPLAY.md) and [If selected](V-UCIE-VENDOR.md) for this requirement.
+
 ## 설계 기록 · 전용 순번 확장의 격리
 
 [홈](../../README.md) · [전체 목록](index.md) · [판정 기준](../method.md) · [원문 목록](../../raw/README.md)

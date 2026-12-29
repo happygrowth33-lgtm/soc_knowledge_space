@@ -2,13 +2,23 @@
 
 `V-npu-R9` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 Measure all 32 tiles with and without ring traffic. Check 64 B per cycle and 95% utilization with no ring load.
 
 **Baseline · Needs evidence** · [Open in the dashboard](../../index.html#req/npu/R9)
 
 [ARD-04](ARD-04.md) → [SOC-04](SOC-04.md) → [SS-NOC](SS-NOC.md) → [IP-npu-R9](IP-npu-R9.md) → V-npu-R9
 
-Physical design · [system](PNR-system.md)
+## Source and evidence
+
+[soc.md L29](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/soc.md#L29)
+
+Integration test · [Memory traffic](SS-NOC.md)
+
+### Physical targets
+
+[system](PNR-system.md) · Separate scope
 
 ## 설계 기록 · 메모리 평면의 동시 처리량
 

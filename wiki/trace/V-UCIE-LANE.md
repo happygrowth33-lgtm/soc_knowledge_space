@@ -2,13 +2,23 @@
 
 `V-UCIE-LANE` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 Drive each lane separately and in bursts. Compare the recovered bytes and valid signal on both normal and reversed connections.
 
 **Proposal · Test planned** · [Open in the dashboard](../../index.html#draft/UCIE-LANE)
 
 [ARD-10](ARD-10.md) → [SOC-10](SOC-10.md) → [SS-TRAIN](SS-TRAIN.md) → [IP-UCIE-LANE](IP-UCIE-LANE.md) → V-UCIE-LANE
 
-Physical design · [phy](PNR-phy.md) · [package](PNR-package.md)
+## Source and evidence
+
+[UCIe 3.0 §4.1 · PDF p.98](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §4.1.1 · PDF p.98](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §4.1.2 · PDF p.100](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §4.2 · PDF p.104](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §4.2.1 · PDF p.105](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §10.3.1 · PDF p.559](https://www.uciexpress.org/3-0-spec-download) · [HBF 0.7.0 p.27](../../raw/hbf.pdf#page=27)
+
+Integration test · [Link training](SS-TRAIN.md)
+
+### Physical targets
+
+[phy](PNR-phy.md) · External review<br>[package](PNR-package.md) · External review
 
 ## 설계 기록 · 바이트·레인·Valid 정렬
 

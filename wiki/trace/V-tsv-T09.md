@@ -2,13 +2,23 @@
 
 `V-tsv-T09` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 Route a known pattern back from the selected die and verify the returned data and identity.
 
 **Baseline · Needs evidence** · [Open in the dashboard](../../index.html#req/tsv/T09)
 
 [ARD-05](ARD-05.md) → [SOC-05](SOC-05.md) → [SS-TSV](SS-TSV.md) → [IP-tsv-T09](IP-tsv-T09.md) → V-tsv-T09
 
-Physical design · [missing](PNR-missing.md)
+## Source and evidence
+
+[hbf_test.md L30](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/hbf_test.md#L30) · [hbf_test.md L33](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/hbf_test.md#L33)
+
+Integration test · [Vertical connections](SS-TSV.md)
+
+### Physical targets
+
+[missing](PNR-missing.md) · Separate scope
 
 ## 설계 기록 · 코어 다이 루프백
 

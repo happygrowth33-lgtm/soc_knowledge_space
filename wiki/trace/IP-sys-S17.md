@@ -10,6 +10,12 @@ Exercise all documented control paths and verify that a disabled test port remai
 
 Physical design · [missing](PNR-missing.md)
 
+## Source and acceptance
+
+[HBF 0.7.0 p.88](../../raw/hbf.pdf#page=88)
+
+Review the [subsystem test](SS-TEST.md) and [Needs evidence](V-sys-S17.md) for this requirement.
+
 ## 설계 기록 · DA 비활성 조건에서 우회 접근 차단
 
 [홈](../../README.md) · [전체 목록](index.md) · [판정 기준](../method.md) · [원문 목록](../../raw/README.md)

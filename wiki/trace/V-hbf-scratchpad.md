@@ -2,13 +2,23 @@
 
 `V-hbf-scratchpad` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 If enabled, check capacity, priority and reset behavior. If omitted, report zero capacity and reject access as specified.
 
 **Baseline · Deferred** · [Open in the dashboard](../../index.html#req/need/scratchpad)
 
 [ARD-01](ARD-01.md) → [SOC-01](SOC-01.md) → [SS-IO](SS-IO.md) → [IP-hbf-scratchpad](IP-hbf-scratchpad.md) → V-hbf-scratchpad
 
-Physical design · [optional](PNR-optional.md)
+## Source and evidence
+
+[hbf_requirements.toml L64](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/ontology/hbf_requirements.toml#L64) · [HBF 0.7.0 p.16](../../raw/hbf.pdf#page=16) · [HBF 0.7.0 p.57](../../raw/hbf.pdf#page=57) · [HBF 0.7.0 p.58](../../raw/hbf.pdf#page=58) · [HBF 0.7.0 p.116](../../raw/hbf.pdf#page=116)
+
+Integration test · [Channel bandwidth](SS-IO.md)
+
+### Physical targets
+
+[optional](PNR-optional.md) · Separate scope
 
 ## 설계 기록 · 베이스 다이의 스크래치패드
 

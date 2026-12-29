@@ -2,13 +2,23 @@
 
 `V-ucie-3366.1` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 After profile negotiation, verify that both ends send and recognize Sync before normal traffic starts.
 
 **Baseline · Needs evidence** · [Open in the dashboard](../../index.html#req/ucie/3366.1)
 
 [ARD-02](ARD-02.md) → [SOC-02](SOC-02.md) → [SS-AOU](SS-AOU.md) → [IP-ucie-3366.1](IP-ucie-3366.1.md) → V-ucie-3366.1
 
-Physical design · [hbf_link_dev](PNR-hbf_link_dev.md) · [npu_link_host](PNR-npu_link_host.md) · [missing](PNR-missing.md)
+## Source and evidence
+
+[HBF 0.7.0 p.78](../../raw/hbf.pdf#page=78)
+
+Integration test · [AXI over UCIe](SS-AOU.md)
+
+### Physical targets
+
+[hbf_link_dev](PNR-hbf_link_dev.md) · Block accepted<br>[npu_link_host](PNR-npu_link_host.md) · Clock tree<br>[missing](PNR-missing.md) · Separate scope
 
 ## 설계 기록 · Sync 메시지
 

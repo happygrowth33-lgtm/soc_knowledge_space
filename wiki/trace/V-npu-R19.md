@@ -2,13 +2,23 @@
 
 `V-npu-R19` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 Log the lost page, recover the data and replay the step. Compare the output bit for bit with the original run.
 
 **Baseline · Needs evidence** · [Open in the dashboard](../../index.html#req/npu/R19)
 
 [ARD-04](ARD-04.md) → [SOC-04](SOC-04.md) → [SS-FW](SS-FW.md) → [IP-npu-R19](IP-npu-R19.md) → V-npu-R19
 
-Physical design · [npu_rd_lane](PNR-npu_rd_lane.md) · [software](PNR-software.md)
+## Source and evidence
+
+[soc.md L36](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/soc.md#L36)
+
+Integration test · [NPU firmware](SS-FW.md)
+
+### Physical targets
+
+[npu_rd_lane](PNR-npu_rd_lane.md) · Clock tree<br>[software](PNR-software.md) · Separate scope
 
 ## 설계 기록 · 플래시 페이지 유실 기록과 스텝 재실행
 

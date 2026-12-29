@@ -2,13 +2,23 @@
 
 `V-nand-N22` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 Detect writes to an unerased page, an out-of-order page or an incomplete page.
 
 **Baseline · Needs evidence** · [Open in the dashboard](../../index.html#req/nand/N22)
 
 [ARD-03](ARD-03.md) → [SOC-03](SOC-03.md) → [SS-MEDIA](SS-MEDIA.md) → [IP-nand-N22](IP-nand-N22.md) → V-nand-N22
 
-Physical design · [media](PNR-media.md)
+## Source and evidence
+
+[hbf_read.md L72](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/hbf_read.md#L72)
+
+Integration test · [NAND device model](SS-MEDIA.md)
+
+### Physical targets
+
+[media](PNR-media.md) · Separate scope
 
 ## 설계 기록 · 미소거·역순·불완전 페이지 기록 금지
 

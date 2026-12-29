@@ -2,13 +2,23 @@
 
 `V-npu-R17` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 Transfer data without errors across phase shifts of 1,152 to 1,760 ps. Check that the test can detect a violation outside the range.
 
 **Baseline · Needs evidence** · [Open in the dashboard](../../index.html#req/npu/R17)
 
 [ARD-04](ARD-04.md) → [SOC-04](SOC-04.md) → [SS-NOC](SS-NOC.md) → [IP-npu-R17](IP-npu-R17.md) → V-npu-R17
 
-Physical design · [system](PNR-system.md)
+## Source and evidence
+
+[soc.md L34](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/soc.md#L34)
+
+Integration test · [Memory traffic](SS-NOC.md)
+
+### Physical targets
+
+[system](PNR-system.md) · Separate scope
 
 ## 설계 기록 · 타일 간 클록 위상 여유
 

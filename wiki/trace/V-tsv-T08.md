@@ -2,13 +2,23 @@
 
 `V-tsv-T08` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 Break a diagnostic control wire and confirm that the redundant path still works.
 
 **Baseline · Needs evidence** · [Open in the dashboard](../../index.html#req/tsv/T08)
 
 [ARD-05](ARD-05.md) → [SOC-05](SOC-05.md) → [SS-TSV](SS-TSV.md) → [IP-tsv-T08](IP-tsv-T08.md) → V-tsv-T08
 
-Physical design · [missing](PNR-missing.md)
+## Source and evidence
+
+[hbf_test.md L30](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/hbf_test.md#L30)
+
+Integration test · [Vertical connections](SS-TSV.md)
+
+### Physical targets
+
+[missing](PNR-missing.md) · Separate scope
 
 ## 설계 기록 · 진단 제어선 이중화
 

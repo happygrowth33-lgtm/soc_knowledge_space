@@ -2,13 +2,23 @@
 
 `V-ucie-999_3` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 Request L1 and L2 under load. Check the response and verify that neither partner loses track of outstanding traffic.
 
 **Baseline · Needs evidence** · [Open in the dashboard](../../index.html#req/ucie/999_3)
 
 [ARD-02](ARD-02.md) → [SOC-02](SOC-02.md) → [SS-ADAPTER](SS-ADAPTER.md) → [IP-ucie-999_3](IP-ucie-999_3.md) → V-ucie-999_3
 
-Physical design · [ucie_adapter_wrap](PNR-ucie_adapter_wrap.md)
+## Source and evidence
+
+[HBF 0.7.0 p.26](../../raw/hbf.pdf#page=26)
+
+Integration test · [UCIe adapter and PHY](SS-ADAPTER.md)
+
+### Physical targets
+
+[ucie_adapter_wrap](PNR-ucie_adapter_wrap.md) · Clock tree · review needed
 
 ## 설계 기록 · 저전력 L1·L2
 

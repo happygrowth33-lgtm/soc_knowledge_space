@@ -4,18 +4,36 @@
 
 Check manufacturing records and isolate delayed responses and partial failures.
 
-SoC requirement · [SOC-06](SOC-06.md)
+[ARD-06](ARD-06.md) → [SOC-06](SOC-06.md) → SS-QUAL · [Open this subsystem](../../index.html#arch/SS-QUAL)
 
-| Requirement | Review |
-| --- | --- |
-| [Resolve pending DMA transfers after link loss](IP-sys-S31.md) | [Needs evidence](V-sys-S31.md) |
-| [Keep late responses away from reused IDs](IP-sys-S32.md) | [Needs evidence](V-sys-S32.md) |
-| [Reuse group numbers only after a step ends](IP-sys-S33.md) | [Needs evidence](V-sys-S33.md) |
-| [Isolate a failed stack](IP-sys-S34.md) | [Needs evidence](V-sys-S34.md) |
-| [Carry errors back from all 64 channels](IP-sys-S35.md) | [Needs evidence](V-sys-S35.md) |
-| [Keep every workload moving under mixed traffic](IP-sys-S36.md) | [Needs evidence](V-sys-S36.md) |
-| [Check every clock and reset crossing](IP-sys-S37.md) | [Needs evidence](V-sys-S37.md) |
-| [Identify incompatible hardware revisions](IP-sys-S38.md) | [Needs evidence](V-sys-S38.md) |
+## Sources and test procedure
+
+[soc.md L265](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/soc.md#L265) · [hbf_die.md L12](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/hbf_die.md#L12)
+
+**Test setup** · Remove one stack during DMA, delay a pending response past ID reuse and inject a fault on each of the 64 channels in turn.
+
+**Pass criterion** · The host identifies the failed stack and source channel, resolves committed work and isolates the fault. Late replies never satisfy a new request. Healthy stacks keep progressing.
+
+**Save for review** · DMA completion history, ID generations, error logs and progress counters per stack
+
+Example · [sys/S34](IP-sys-S34.md) → [Needs evidence](V-sys-S34.md) → [system](PNR-system.md) · Separate scope
+
+## Baseline review · 8 requirements
+
+8 need evidence
+
+Each row shows the project’s acceptance condition and the recorded result. A proposed test cannot inherit the result of an older layout.
+
+| IP | Original source | Pass criterion | Verification | Place and route |
+| --- | --- | --- | --- | --- |
+| [sys/S31](IP-sys-S31.md) | [soc.md L265](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/soc.md#L265) · [HBF 0.7.0 p.82](../../raw/hbf.pdf#page=82) | Drop the link partway through a transfer and check that firmware can tell which data was committed. | [Needs evidence](V-sys-S31.md) | [system](PNR-system.md) · Separate scope |
+| [sys/S32](IP-sys-S32.md) | [soc.md L270](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/soc.md#L270) · [soc.md L290](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/soc.md#L290) | Delay an old response until its ID is reused. The new transaction must never receive that response. | [Needs evidence](V-sys-S32.md) | [system](PNR-system.md) · Separate scope |
+| [sys/S33](IP-sys-S33.md) | [soc.md L270](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/soc.md#L270) · [soc.md L284](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/soc.md#L284) | Hold a response across a step boundary and check that it cannot complete work for the next group. | [Needs evidence](V-sys-S33.md) | [system](PNR-system.md) · Separate scope |
+| [sys/S34](IP-sys-S34.md) | [soc.md L265](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/soc.md#L265) · [hbf_die.md L12](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/hbf_die.md#L12) | Take one stack offline, report its state and measure which operations can still run on the remaining stacks. | [Needs evidence](V-sys-S34.md) | [system](PNR-system.md) · Separate scope |
+| [sys/S35](IP-sys-S35.md) | [soc.md L346](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/soc.md#L346) · [hbf_die.md L12](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/hbf_die.md#L12) | Inject a fault on each channel and verify that the host receives the right source, address and status. | [Needs evidence](V-sys-S35.md) | [system](PNR-system.md) · Separate scope |
+| [sys/S36](IP-sys-S36.md) | [soc.md L265](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/soc.md#L265) · [soc.md L270](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/soc.md#L270) | Run competing workloads for an extended period and measure service latency and starvation. | [Needs evidence](V-sys-S36.md) | [system](PNR-system.md) · Separate scope |
+| [sys/S37](IP-sys-S37.md) | [soc.md L290](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/soc.md#L290) · [hbf_test.md L20](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/hbf_test.md#L20) | Review each crossing and exercise reset release at different clock phases. | [Needs evidence](V-sys-S37.md) | [system](PNR-system.md) · Separate scope |
+| [sys/S38](IP-sys-S38.md) | [hbf_die.md L162](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/hbf_die.md#L162) · [soc.md L265](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/soc.md#L265) | Mix supported and unsupported revisions. Confirm that firmware detects the interface version before enabling traffic. | [Needs evidence](V-sys-S38.md) | [system](PNR-system.md) · Separate scope |
 
 ## 설계 기록 · 출하 조건과 장애 격리
 

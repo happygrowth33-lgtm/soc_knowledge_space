@@ -10,6 +10,12 @@ Power up with a known repair map and verify the first command uses the repaired 
 
 Physical design · [missing](PNR-missing.md)
 
+## Source and acceptance
+
+[hbf_test.md L30](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/hbf_test.md#L30)
+
+Review the [subsystem test](SS-REPAIR.md) and [Needs evidence](V-tsv-T15.md) for this requirement.
+
 ## 설계 기록 · 전원 인가 시 복구 표 선적용
 
 [홈](../../README.md) · [전체 목록](index.md) · [판정 기준](../method.md) · [원문 목록](../../raw/README.md)

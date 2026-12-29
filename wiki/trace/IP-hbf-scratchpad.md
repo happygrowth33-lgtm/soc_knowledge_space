@@ -10,6 +10,12 @@ If enabled, check capacity, priority and reset behavior. If omitted, report zero
 
 Physical design · [optional](PNR-optional.md)
 
+## Source and acceptance
+
+[hbf_requirements.toml L64](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/ontology/hbf_requirements.toml#L64) · [HBF 0.7.0 p.16](../../raw/hbf.pdf#page=16) · [HBF 0.7.0 p.57](../../raw/hbf.pdf#page=57) · [HBF 0.7.0 p.58](../../raw/hbf.pdf#page=58) · [HBF 0.7.0 p.116](../../raw/hbf.pdf#page=116)
+
+Review the [subsystem test](SS-IO.md) and [Deferred](V-hbf-scratchpad.md) for this requirement.
+
 ## 설계 기록 · 베이스 다이의 스크래치패드
 
 [홈](../../README.md) · [전체 목록](index.md) · [판정 기준](../method.md) · [원문 목록](../../raw/README.md)

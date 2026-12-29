@@ -2,13 +2,23 @@
 
 `V-hbf-admin_feature` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 A supported setting must read back correctly. Reject unsupported values and preserve the previous setting.
 
 **Baseline · Passed** · [Open in the dashboard](../../index.html#req/need/admin_feature)
 
 [ARD-06](ARD-06.md) → [SOC-06](SOC-06.md) → [SS-MGMT](SS-MGMT.md) → [IP-hbf-admin_feature](IP-hbf-admin_feature.md) → V-hbf-admin_feature
 
-Physical design · [hbf_mgt](PNR-hbf_mgt.md)
+## Source and evidence
+
+[hbf_requirements.toml L198](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/ontology/hbf_requirements.toml#L198) · [HBF 0.7.0 p.42](../../raw/hbf.pdf#page=42) · [HBF 0.7.0 p.43](../../raw/hbf.pdf#page=43) · [HBF 0.7.0 p.44](../../raw/hbf.pdf#page=44)
+
+Integration test · [Device management](SS-MGMT.md)
+
+### Physical targets
+
+[hbf_mgt](PNR-hbf_mgt.md) · Block accepted
 
 ## 설계 기록 · 기능 설정과 조회
 

@@ -2,13 +2,23 @@
 
 `V-nand-N12` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 Use the saved metadata to choose the correct recovery path when power returns.
 
 **Baseline · Passed** · [Open in the dashboard](../../index.html#req/nand/N12)
 
 [ARD-03](ARD-03.md) → [SOC-03](SOC-03.md) → [SS-BOOT](SS-BOOT.md) → [IP-nand-N12](IP-nand-N12.md) → V-nand-N12
 
-Physical design · [hbf_boot](PNR-hbf_boot.md)
+## Source and evidence
+
+[hbf_die.md L151](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/hbf_die.md#L151) · [hbf_boot.sv L11](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/rtl/hbf/hbf_boot.sv#L11)
+
+Integration test · [Boot and recovery](SS-BOOT.md)
+
+### Physical targets
+
+[hbf_boot](PNR-hbf_boot.md) · Block accepted
 
 ## 설계 기록 · 정상 종료와 서비스 중 전원 상실 구분
 

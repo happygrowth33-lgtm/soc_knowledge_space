@@ -12,6 +12,12 @@ At speed grade 3, all 16 channels must deliver at least 192 GB/s each. Measure t
 
 Physical design · [hbf_base_die_ch](PNR-hbf_base_die_ch.md) · [hbf_base_die_fdi](PNR-hbf_base_die_fdi.md) · [system](PNR-system.md)
 
+## Source and acceptance
+
+[hbf_requirements.toml L22](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/ontology/hbf_requirements.toml#L22) · [HBF 0.7.0 p.15](../../raw/hbf.pdf#page=15) · [HBF 0.7.0 p.16](../../raw/hbf.pdf#page=16)
+
+Review the [subsystem test](SS-IO.md) and [Needs evidence](V-hbf-rate.md) for this requirement.
+
 ## 설계 기록 · 스택당 3.072 TB/s 읽기 대역폭
 
 [홈](../../README.md) · [전체 목록](index.md) · [판정 기준](../method.md) · [원문 목록](../../raw/README.md)

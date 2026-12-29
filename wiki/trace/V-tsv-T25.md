@@ -2,13 +2,23 @@
 
 `V-tsv-T25` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 Check the current in power vias and the return path under simultaneous activity.
 
 **Baseline · Needs evidence** · [Open in the dashboard](../../index.html#req/tsv/T25)
 
 [ARD-05](ARD-05.md) → [SOC-05](SOC-05.md) → [SS-PKG](SS-PKG.md) → [IP-tsv-T25](IP-tsv-T25.md) → V-tsv-T25
 
-Physical design · [package](PNR-package.md)
+## Source and evidence
+
+[HBF 0.7.0 p.18](../../raw/hbf.pdf#page=18)
+
+Integration test · [Die and package](SS-PKG.md)
+
+### Physical targets
+
+[package](PNR-package.md) · Separate scope
 
 ## 설계 기록 · 전원 TSV 전류와 접지 귀환
 

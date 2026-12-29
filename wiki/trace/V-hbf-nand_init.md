@@ -2,13 +2,23 @@
 
 `V-hbf-nand_init` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 Initialize the core dies and rebuild the required mapping state. Keep user traffic out until the channel is ready.
 
 **Baseline · Needs evidence** · [Open in the dashboard](../../index.html#req/need/nand_init)
 
 [ARD-03](ARD-03.md) → [SOC-03](SOC-03.md) → [SS-BOOT](SS-BOOT.md) → [IP-hbf-nand_init](IP-hbf-nand_init.md) → V-hbf-nand_init
 
-Physical design · [hbf_boot](PNR-hbf_boot.md)
+## Source and evidence
+
+[hbf_requirements.toml L184](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/ontology/hbf_requirements.toml#L184) · [HBF 0.7.0 p.15](../../raw/hbf.pdf#page=15) · [HBF 0.7.0 p.19](../../raw/hbf.pdf#page=19) · [HBF 0.7.0 p.70](../../raw/hbf.pdf#page=70) · [HBF 0.7.0 p.72](../../raw/hbf.pdf#page=72) · [HBF 0.7.0 p.82](../../raw/hbf.pdf#page=82) · [HBF 0.7.0 p.84](../../raw/hbf.pdf#page=84) · [HBF 0.7.0 p.123](../../raw/hbf.pdf#page=123)
+
+Integration test · [Boot and recovery](SS-BOOT.md)
+
+### Physical targets
+
+[hbf_boot](PNR-hbf_boot.md) · Block accepted
 
 ## 설계 기록 · 전원 인가 후 NAND 초기화
 

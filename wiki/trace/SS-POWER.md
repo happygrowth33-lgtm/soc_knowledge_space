@@ -4,21 +4,39 @@
 
 Wait for stable power and clocks before startup. Preserve data across shutdown and reset.
 
-SoC requirement · [SOC-06](SOC-06.md)
+[ARD-06](ARD-06.md) → [SOC-06](SOC-06.md) → SS-POWER · [Open this subsystem](../../index.html#arch/SS-POWER)
 
-| Requirement | Review |
-| --- | --- |
-| [Keep essential registers available during power changes](IP-hbf-always_on.md) | [Needs evidence](V-hbf-always_on.md) |
-| [Protect data across external resets](IP-hbf-resets.md) | [Needs evidence](V-hbf-resets.md) |
-| [Restart a channel from firmware](IP-hbf-soft_reset.md) | [Blocked](V-hbf-soft_reset.md) |
-| [Bring each channel to Ready](IP-hbf-power_up.md) | [Blocked](V-hbf-power_up.md) |
-| [Start each power rail in the right order](IP-sys-S01.md) | [Needs evidence](V-sys-S01.md) |
-| [Control how quickly voltage changes](IP-sys-S02.md) | [Needs evidence](V-sys-S02.md) |
-| [Keep the rails within their limits during shutdown](IP-sys-S03.md) | [Needs evidence](V-sys-S03.md) |
-| [Isolate the high-voltage monitor pins](IP-sys-S04.md) | [Needs evidence](V-sys-S04.md) |
-| [Generate stable clocks from the external reference](IP-sys-S05.md) | [Needs evidence](V-sys-S05.md) |
-| [Handle a brief drop in supply voltage](IP-sys-S06.md) | [Needs evidence](V-sys-S06.md) |
-| [Read the boot settings and device identity](IP-sys-S07.md) | [Needs evidence](V-sys-S07.md) |
+## Sources and test procedure
+
+[HBF 0.7.0 p.70](../../raw/hbf.pdf#page=70) · [HBF 0.7.0 p.82](../../raw/hbf.pdf#page=82) · [HBF 0.7.0 p.85](../../raw/hbf.pdf#page=85)
+
+**Test setup** · Vary voltage confirmation and reset order, hold a channel unready, then cycle power and submit the first legal request.
+
+**Pass criterion** · No flash request is accepted early. A healthy channel meets BUCCAP.TO, 500 ms in this configuration. Failure on one channel leaves the others available.
+
+**Save for review** · Rail and clock traces, reset edges, READY, BUCSTS and timestamps of first traffic
+
+Example · [need/power_up](IP-hbf-power_up.md) → [Blocked](V-hbf-power_up.md) → [hbf_die_aon](PNR-hbf_die_aon.md) · Block accepted / [hbf_boot](PNR-hbf_boot.md) · Block accepted
+
+## Baseline review · 11 requirements
+
+2 blocked · 9 need evidence
+
+Each row shows the project’s acceptance condition and the recorded result. A proposed test cannot inherit the result of an older layout.
+
+| IP | Original source | Pass criterion | Verification | Place and route |
+| --- | --- | --- | --- | --- |
+| [need/always_on](IP-hbf-always_on.md) | [hbf_requirements.toml L247](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/ontology/hbf_requirements.toml#L247) · [HBF 0.7.0 p.20](../../raw/hbf.pdf#page=20) · [HBF 0.7.0 p.42](../../raw/hbf.pdf#page=42) · [+7 more](IP-hbf-always_on.md) | Read the always-on registers before and after power transitions. Check which values reset and which must survive. | [Needs evidence](V-hbf-always_on.md) | [hbf_die_aon](PNR-hbf_die_aon.md) · Block accepted |
+| [need/resets](IP-hbf-resets.md) | [hbf_requirements.toml L267](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/ontology/hbf_requirements.toml#L267) · [HBF 0.7.0 p.20](../../raw/hbf.pdf#page=20) · [HBF 0.7.0 p.82](../../raw/hbf.pdf#page=82) · [+1 more](IP-hbf-resets.md) | Exercise each reset while requests are in flight. Preserve persistent data and keep stale responses out of the next session. | [Needs evidence](V-hbf-resets.md) | [hbf_die_aon](PNR-hbf_die_aon.md) · Block accepted |
+| [need/soft_reset](IP-hbf-soft_reset.md) | [hbf_requirements.toml L273](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/ontology/hbf_requirements.toml#L273) · [HBF 0.7.0 p.73](../../raw/hbf.pdf#page=73) | Exercise each supported BUCR reset. Check pending requests, retained data, link recovery and the first operation after restart. | [Blocked](V-hbf-soft_reset.md) | [hbf_die_aon](PNR-hbf_die_aon.md) · Block accepted |
+| [need/power_up](IP-hbf-power_up.md) | [hbf_requirements.toml L279](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/ontology/hbf_requirements.toml#L279) · [HBF 0.7.0 p.19](../../raw/hbf.pdf#page=19) · [HBF 0.7.0 p.20](../../raw/hbf.pdf#page=20) · [+8 more](IP-hbf-power_up.md) | Apply power, clocks and resets in order. Hold traffic until the channel and link have both completed startup. | [Blocked](V-hbf-power_up.md) | [hbf_die_aon](PNR-hbf_die_aon.md) · Block accepted<br>[hbf_boot](PNR-hbf_boot.md) · Block accepted |
+| [sys/S01](IP-sys-S01.md) | [HBF 0.7.0 p.82](../../raw/hbf.pdf#page=82) | Measure the start of every voltage ramp relative to the other rails and reset signals. | [Needs evidence](V-sys-S01.md) | [package](PNR-package.md) · Separate scope |
+| [sys/S02](IP-sys-S02.md) | [HBF 0.7.0 p.82](../../raw/hbf.pdf#page=82) | Measure the slope of each rail during startup and shutdown at the allowed load extremes. | [Needs evidence](V-sys-S02.md) | [package](PNR-package.md) · Separate scope |
+| [sys/S03](IP-sys-S03.md) | [HBF 0.7.0 p.82](../../raw/hbf.pdf#page=82) · [HBF 0.7.0 p.85](../../raw/hbf.pdf#page=85) | Check the voltage differences between rails as they fall and verify the shutdown sequence. | [Needs evidence](V-sys-S03.md) | [package](PNR-package.md) · Separate scope |
+| [sys/S04](IP-sys-S04.md) | [HBF 0.7.0 p.20](../../raw/hbf.pdf#page=20) · [HBF 0.7.0 p.21](../../raw/hbf.pdf#page=21) | Verify the pin voltages and isolation while the associated power domains switch on and off. | [Needs evidence](V-sys-S04.md) | [package](PNR-package.md) · Separate scope |
+| [sys/S05](IP-sys-S05.md) | [hbf_die.md L163](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/hbf_die.md#L163) · [HBF 0.7.0 p.20](../../raw/hbf.pdf#page=20) · [HBF 0.7.0 p.80](../../raw/hbf.pdf#page=80) · [+1 more](IP-sys-S05.md) | Check the input frequency, internal clock conversion and startup behavior before releasing reset. | [Needs evidence](V-sys-S05.md) | [package](PNR-package.md) · Separate scope |
+| [sys/S06](IP-sys-S06.md) | [hbf_die.md L164](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/hbf_die.md#L164) · [HBF 0.7.0 p.82](../../raw/hbf.pdf#page=82) | Inject a brownout, block reverse current and verify a clean recovery without stale commands. | [Needs evidence](V-sys-S06.md) | [package](PNR-package.md) · Separate scope |
+| [sys/S07](IP-sys-S07.md) | [HBF 0.7.0 p.20](../../raw/hbf.pdf#page=20) · [HBF 0.7.0 p.21](../../raw/hbf.pdf#page=21) | Check each strap combination and compare the reported identity with the physical configuration. | [Needs evidence](V-sys-S07.md) | [hbf_die_aon](PNR-hbf_die_aon.md) · Block accepted<br>[package](PNR-package.md) · Separate scope |
 
 ## 설계 기록 · 전원·리셋
 

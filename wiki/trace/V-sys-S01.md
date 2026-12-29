@@ -2,13 +2,23 @@
 
 `V-sys-S01` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 Measure the start of every voltage ramp relative to the other rails and reset signals.
 
 **Baseline · Needs evidence** · [Open in the dashboard](../../index.html#req/sys/S01)
 
 [ARD-06](ARD-06.md) → [SOC-06](SOC-06.md) → [SS-POWER](SS-POWER.md) → [IP-sys-S01](IP-sys-S01.md) → V-sys-S01
 
-Physical design · [package](PNR-package.md)
+## Source and evidence
+
+[HBF 0.7.0 p.82](../../raw/hbf.pdf#page=82)
+
+Integration test · [Power and reset](SS-POWER.md)
+
+### Physical targets
+
+[package](PNR-package.md) · Separate scope
 
 ## 설계 기록 · 전원 인가 순서와 램프 시작
 

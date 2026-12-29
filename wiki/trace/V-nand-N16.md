@@ -2,13 +2,23 @@
 
 `V-nand-N16` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 Isolate the failed block and protect the last usable copy of the mapping.
 
 **Baseline · Passed** · [Open in the dashboard](../../index.html#req/nand/N16)
 
 [ARD-03](ARD-03.md) → [SOC-03](SOC-03.md) → [SS-BOOT](SS-BOOT.md) → [IP-nand-N16](IP-nand-N16.md) → V-nand-N16
 
-Physical design · [hbf_boot](PNR-hbf_boot.md)
+## Source and evidence
+
+[hbf_boot.sv L12](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/rtl/hbf/hbf_boot.sv#L12)
+
+Integration test · [Boot and recovery](SS-BOOT.md)
+
+### Physical targets
+
+[hbf_boot](PNR-hbf_boot.md) · Block accepted
 
 ## 설계 기록 · 부팅 표 기록 실패 블록 격리
 

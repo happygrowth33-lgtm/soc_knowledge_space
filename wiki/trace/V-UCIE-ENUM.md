@@ -2,13 +2,23 @@
 
 `V-UCIE-ENUM` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 Check the register locations and interrupts for the chosen enumeration scheme. Firmware must never write through a missing capability.
 
 **Proposal · If selected** · [Open in the dashboard](../../index.html#draft/UCIE-ENUM)
 
 [ARD-10](ARD-10.md) → [SOC-10](SOC-10.md) → [SS-LINKFW](SS-LINKFW.md) → [IP-UCIE-ENUM](IP-UCIE-ENUM.md) → V-UCIE-ENUM
 
-Physical design · [optional](PNR-optional.md) · [software](PNR-software.md)
+## Source and evidence
+
+[UCIe 3.0 §9.4 · PDF p.459](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §9.5.1 · PDF p.462](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §9.5.2 · PDF p.480](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §9.6 · PDF p.519](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §9.7 · PDF p.519](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §9.8 · PDF p.520](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §A.1 · PDF p.582](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §A.2 · PDF p.582](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §A.3 · PDF p.584](https://www.uciexpress.org/3-0-spec-download)
+
+Integration test · [Link management](SS-LINKFW.md)
+
+### Physical targets
+
+[optional](PNR-optional.md) · Unassigned<br>[software](PNR-software.md) · Not applicable
 
 ## 설계 기록 · 선택 열거·인터럽트와 UEDT
 

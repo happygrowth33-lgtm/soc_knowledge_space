@@ -10,6 +10,12 @@ Force retraining from either end during traffic. Complete each request once or r
 
 Physical design · [ucie_adapter_wrap](PNR-ucie_adapter_wrap.md) · [hbf_link_dev](PNR-hbf_link_dev.md)
 
+## Source and acceptance
+
+[UCIe 3.0 §3.5 · PDF p.89](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §3.8 · PDF p.93](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §4.5.3.7 · PDF p.168](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §4.5.3.7.1 · PDF p.170](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §4.5.3.7.2 · PDF p.170](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §4.5.3.7.3 · PDF p.171](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §4.5.3.7.4 · PDF p.171](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §10.3.3 · PDF p.564](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §10.3.3.1 · PDF p.565](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §10.3.3.2 · PDF p.566](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §10.3.3.4 · PDF p.566](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §10.3.3.5 · PDF p.567](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §10.3.3.6 · PDF p.568](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §10.3.3.7 · PDF p.568](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §10.3.3.8 · PDF p.569](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §10.3.5.1 · PDF p.575](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §10.3.5.2 · PDF p.576](https://www.uciexpress.org/3-0-spec-download)
+
+Review the [subsystem test](SS-REPLAY.md) and [Test planned](V-UCIE-STATE.md) for this requirement.
+
 ## 설계 기록 · 재훈련과 세션 보존
 
 [홈](../../README.md) · [전체 목록](index.md) · [판정 기준](../method.md) · [원문 목록](../../raw/README.md)

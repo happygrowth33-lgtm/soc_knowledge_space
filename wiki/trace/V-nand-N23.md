@@ -2,13 +2,23 @@
 
 `V-nand-N23` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 Mark a block as defective before startup and check that normal requests never select it.
 
 **Baseline · Passed** · [Open in the dashboard](../../index.html#req/nand/N23)
 
 [ARD-03](ARD-03.md) → [SOC-03](SOC-03.md) → [SS-MEDIA](SS-MEDIA.md) → [IP-nand-N23](IP-nand-N23.md) → V-nand-N23
 
-Physical design · [media](PNR-media.md)
+## Source and evidence
+
+[hbf_die.md L77](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/hbf_die.md#L77) · [hbf_die.md L78](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/hbf_die.md#L78)
+
+Integration test · [NAND device model](SS-MEDIA.md)
+
+### Physical targets
+
+[media](PNR-media.md) · Separate scope
 
 ## 설계 기록 · 공장 불량 블록 접근 차단
 

@@ -12,6 +12,22 @@ Architecture goal · [ARD-01](ARD-01.md)
 | [Host reads](SS-READ.md) | Preserve response order for each ID and return the correct page data and status after writes. |
 | [Host writes](SS-WRITE.md) | Assemble 4 KiB pages and wait for a final result before acknowledging each write. |
 
+## How to verify this SoC requirement
+
+[HBF 0.7.0 p.15](../../raw/hbf.pdf#page=15) · [HBF 0.7.0 p.16](../../raw/hbf.pdf#page=16) · [HBF 0.7.0 p.56](../../raw/hbf.pdf#page=56) · [HBF 0.7.0 p.58](../../raw/hbf.pdf#page=58) · [npu_hbf_design.md L9](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/npu_hbf_design.md#L9)
+
+Run 16 independent channels together. Count each verified payload byte once between common start and stop markers. Every channel must reach 192 GB/s and the sum must reach 3.072 TB/s in that interval. Also check response order, page boundaries and errors.
+
+16 requirements across 3 subsystems · 1 blocked · 1 deferred · 11 need evidence · 3 passed
+
+| Subsystem | Basis | Example IP | Subsystem pass criterion | IP status | Physical targets |
+| --- | --- | --- | --- | --- | --- |
+| [SS-IO · Channel bandwidth](SS-IO.md) | [HBF 0.7.0 p.16](../../raw/hbf.pdf#page=16) · [npu_hbf_design.md L9](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/npu_hbf_design.md#L9) | [need/rate](IP-hbf-rate.md) | Each channel reaches at least 192 GB/s and the stack reaches 3.072 TB/s. In the isolation run the other 15 channels keep their data and state. | [Needs evidence](V-hbf-rate.md) | [hbf_base_die_ch](PNR-hbf_base_die_ch.md) · Clock tree · review needed<br>[hbf_base_die_fdi](PNR-hbf_base_die_fdi.md) · Block accepted<br>[system](PNR-system.md) · Separate scope |
+| [SS-READ · Host reads](SS-READ.md) | [HBF 0.7.0 p.15](../../raw/hbf.pdf#page=15) · [HBF 0.7.0 p.56](../../raw/hbf.pdf#page=56) · [HBF 0.7.0 p.59](../../raw/hbf.pdf#page=59) | [need/read_sizes](IP-hbf-read_sizes.md) | A valid read returns the requested bytes once in ID order. An invalid range returns 0x3 without valid data. Only the last beat asserts RLAST. | [Passed](V-hbf-read_sizes.md) | [hbf_rd_port](PNR-hbf_rd_port.md) · Block accepted |
+| [SS-WRITE · Host writes](SS-WRITE.md) | [HBF 0.7.0 p.58](../../raw/hbf.pdf#page=58) · [HBF 0.7.0 p.60](../../raw/hbf.pdf#page=60) | [need/write_sizes](IP-hbf-write_sizes.md) | Program a valid page exactly once after the last fragment. Reject malformed writes without committing their data. Report an incomplete page with 0x5 when the configured timer expires. | [Needs evidence](V-hbf-write_sizes.md) | [hbf_wr_dir](PNR-hbf_wr_dir.md) · Block accepted · review needed<br>[hbf_wr_ctl](PNR-hbf_wr_ctl.md) · Block accepted · review needed |
+
+Open question · Agree on the measurement duration and cooling conditions. A one-channel simulation and a short cold run cannot establish the long-run rate. ARD-08 covers media and thermal limits.
+
 ## 설계 기록 · 스택 대역폭과 호스트 I/O
 
 [홈](../../README.md) · [전체 목록](index.md) · [판정 기준](../method.md) · [원문 목록](../../raw/README.md)

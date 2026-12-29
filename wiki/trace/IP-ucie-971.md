@@ -10,6 +10,12 @@ Drop each end in turn. Both partners must report the disconnect and resume witho
 
 Physical design · [ucie_adapter_wrap](PNR-ucie_adapter_wrap.md) · [hbf_link_dev](PNR-hbf_link_dev.md)
 
+## Source and acceptance
+
+[HBF 0.7.0 p.25](../../raw/hbf.pdf#page=25)
+
+Review the [subsystem test](SS-ADAPTER.md) and [Passed](V-ucie-971.md) for this requirement.
+
 ## 설계 기록 · 양단 단절 보고와 복구
 
 [홈](../../README.md) · [전체 목록](index.md) · [판정 기준](../method.md) · [원문 목록](../../raw/README.md)

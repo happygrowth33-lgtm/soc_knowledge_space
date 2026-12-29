@@ -2,13 +2,23 @@
 
 `V-NAND-ONFI-03` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 Keep ONFI, Toggle DDR and the HBF core bus separate. A pin transfer rate alone cannot tell us how long a cell read takes.
 
 **Proposal · Test planned** · [Open in the dashboard](../../index.html#draft/NAND-ONFI-03)
 
 [ARD-07](ARD-07.md) → [SOC-07](SOC-07.md) → [SS-ONFI](SS-ONFI.md) → [IP-NAND-ONFI-03](IP-NAND-ONFI-03.md) → V-NAND-ONFI-03
 
-Physical design · [model](PNR-model.md) · [missing](PNR-missing.md)
+## Source and evidence
+
+[Micron G9](https://www.micron.com/products/storage/nand-flash/g9-nand) · [Toggle DDR](https://apac.kioxia.com/en-apac/about/news/2026/20260804-2.html) · [ONFI 6.0](https://onfi.org/files/ONFI_6_0_Final.pdf) · [SG3 project model](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/hbf_sg3_plan.md)
+
+Integration test · [ONFI discovery](SS-ONFI.md)
+
+### Physical targets
+
+[model](PNR-model.md) · Not applicable<br>[missing](PNR-missing.md) · Unassigned
 
 ## 설계 기록 · 경로와 처리량 단위 분리
 

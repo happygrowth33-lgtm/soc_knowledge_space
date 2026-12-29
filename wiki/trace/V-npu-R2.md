@@ -2,13 +2,23 @@
 
 `V-npu-R2` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 Measure both directions together and verify readback. The controller configuration needs at least 110 GB/s in each direction.
 
 **Baseline · Needs evidence** · [Open in the dashboard](../../index.html#req/npu/R2)
 
 [ARD-04](ARD-04.md) → [SOC-04](SOC-04.md) → [SS-NOC](SS-NOC.md) → [IP-npu-R2](IP-npu-R2.md) → V-npu-R2
 
-Physical design · [hbm_ctrl_ram](PNR-hbm_ctrl_ram.md) · [system](PNR-system.md)
+## Source and evidence
+
+[soc.md L22](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/soc.md#L22)
+
+Integration test · [Memory traffic](SS-NOC.md)
+
+### Physical targets
+
+[hbm_ctrl_ram](PNR-hbm_ctrl_ram.md) · Clock tree<br>[system](PNR-system.md) · Separate scope
 
 ## 설계 기록 · HBM에 둔 가중치 링
 

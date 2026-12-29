@@ -2,13 +2,23 @@
 
 `V-UCIE-TRAIN` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 Exercise every training stage, including voltage, timing, deskew and speed selection. A failed stage must prevent the link from entering Active.
 
 **Proposal · Test planned** · [Open in the dashboard](../../index.html#draft/UCIE-TRAIN)
 
 [ARD-10](ARD-10.md) → [SOC-10](SOC-10.md) → [SS-TRAIN](SS-TRAIN.md) → [IP-UCIE-TRAIN](IP-UCIE-TRAIN.md) → V-UCIE-TRAIN
 
-Physical design · [phy](PNR-phy.md)
+## Source and evidence
+
+[UCIe 3.0 §4.4 · PDF p.119](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §4.4.1 · PDF p.120](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §4.5 · PDF p.124](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §4.5.1.1 · PDF p.125](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §4.5.1.2 · PDF p.127](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §4.5.1.3 · PDF p.128](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §4.5.1.4 · PDF p.129](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §4.5.3.4 · PDF p.155](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §4.5.3.4.1 · PDF p.156](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §4.5.3.4.2 · PDF p.157](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §4.5.3.4.3 · PDF p.158](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §4.5.3.4.4 · PDF p.158](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §4.5.3.4.5 · PDF p.158](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §4.5.3.4.6 · PDF p.159](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §4.5.3.4.7 · PDF p.160](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §4.5.3.4.8 · PDF p.161](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §4.5.3.4.9 · PDF p.161](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §4.5.3.4.10 · PDF p.162](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §4.5.3.4.11 · PDF p.164](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §4.5.3.4.12 · PDF p.164](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §4.5.3.4.13 · PDF p.167](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §4.5.3.5 · PDF p.168](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §4.5.3.6 · PDF p.168](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §9.5.3.25 · PDF p.496](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §9.5.3.26 · PDF p.497](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §9.5.3.27 · PDF p.497](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §9.5.3.28 · PDF p.498](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §9.5.3.29 · PDF p.498](https://www.uciexpress.org/3-0-spec-download)
+
+Integration test · [Link training](SS-TRAIN.md)
+
+### Physical targets
+
+[phy](PNR-phy.md) · External review
 
 ## 설계 기록 · 훈련 시퀀스와 속도 확정
 

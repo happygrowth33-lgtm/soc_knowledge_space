@@ -10,6 +10,12 @@ Check addresses, access width and response codes. At offset 0x8004, wait for bus
 
 Physical design · [hbf_sbreg](PNR-hbf_sbreg.md) · [hbf_sbreg_host](PNR-hbf_sbreg_host.md) · [npu_link_host](PNR-npu_link_host.md)
 
+## Source and acceptance
+
+[UCIe 3.0 §7.1.1 · PDF p.269](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §7.1.2.1 · PDF p.272](https://www.uciexpress.org/3-0-spec-download) · [HBF 0.7.0 p.27](../../raw/hbf.pdf#page=27)
+
+Review the [subsystem test](SS-SB.md) and [Test planned](V-UCIE-SBREG.md) for this requirement.
+
 ## 설계 기록 · 사이드밴드 레지스터 요청
 
 [홈](../../README.md) · [전체 목록](index.md) · [판정 기준](../method.md) · [원문 목록](../../raw/README.md)

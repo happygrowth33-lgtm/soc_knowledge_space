@@ -2,13 +2,23 @@
 
 `V-hbf-bad_blocks` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 Handle factory defects and failures during use. Assign each spare once and report retired addresses when spares run out.
 
 **Baseline · Needs evidence** · [Open in the dashboard](../../index.html#req/need/bad_blocks)
 
 [ARD-03](ARD-03.md) → [SOC-03](SOC-03.md) → [SS-FTL](SS-FTL.md) → [IP-hbf-bad_blocks](IP-hbf-bad_blocks.md) → V-hbf-bad_blocks
 
-Physical design · [hbf_blk](PNR-hbf_blk.md) · [hbf_mgt](PNR-hbf_mgt.md)
+## Source and evidence
+
+[hbf_requirements.toml L154](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/ontology/hbf_requirements.toml#L154) · [HBF 0.7.0 p.15](../../raw/hbf.pdf#page=15) · [HBF 0.7.0 p.61](../../raw/hbf.pdf#page=61) · [HBF 0.7.0 p.62](../../raw/hbf.pdf#page=62) · [HBF 0.7.0 p.120](../../raw/hbf.pdf#page=120) · [HBF 0.7.0 p.121](../../raw/hbf.pdf#page=121) · [HBF 0.7.0 p.123](../../raw/hbf.pdf#page=123)
+
+Integration test · [Block management](SS-FTL.md)
+
+### Physical targets
+
+[hbf_blk](PNR-hbf_blk.md) · Block accepted<br>[hbf_mgt](PNR-hbf_mgt.md) · Block accepted
 
 ## 설계 기록 · 불량 블록 교체와 퇴역
 

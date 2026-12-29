@@ -2,6 +2,8 @@
 
 `V-NAND-LIFE-03` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 Run error correction, refresh and retries together. Record temperature, power and useful throughput before and after the temperature settles.
 
 **Review note** · We need package thermal resistance, cooling conditions and a minimum sustained transfer rate.
@@ -10,7 +12,15 @@ Run error correction, refresh and retries together. Record temperature, power an
 
 [ARD-08](ARD-08.md) → [SOC-08](SOC-08.md) → [SS-LIFE](SS-LIFE.md) → [IP-NAND-LIFE-03](IP-NAND-LIFE-03.md) → V-NAND-LIFE-03
 
-Physical design · [hbf_mgt](PNR-hbf_mgt.md) · [package](PNR-package.md)
+## Source and evidence
+
+[SG3 project model](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/hbf_sg3_plan.md) · [SK hynix V10](https://news.skhynix.com/en/hbf-at-fms-2026/)
+
+Integration test · [Device lifetime](SS-LIFE.md)
+
+### Physical targets
+
+[hbf_mgt](PNR-hbf_mgt.md) · Not run (previously block accepted)<br>[package](PNR-package.md) · External review
 
 ## 설계 기록 · 열 평형과 지속 대역폭
 

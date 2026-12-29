@@ -2,13 +2,23 @@
 
 `V-UCIE-LOG` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 Capture the channel, timestamp, header and PHY error details. Check simultaneous interrupts, masked events and counter rollover.
 
 **Proposal · Test planned** · [Open in the dashboard](../../index.html#draft/UCIE-LOG)
 
 [ARD-10](ARD-10.md) → [SOC-10](SOC-10.md) → [SS-LINKFW](SS-LINKFW.md) → [IP-UCIE-LOG](IP-UCIE-LOG.md) → V-UCIE-LOG
 
-Physical design · [npu_link_host](PNR-npu_link_host.md) · [software](PNR-software.md)
+## Source and evidence
+
+[UCIe 3.0 §9.5.3.2 · PDF p.482](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §9.5.3.3 · PDF p.483](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §9.5.3.4 · PDF p.484](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §9.5.3.5 · PDF p.484](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §9.5.3.6 · PDF p.485](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §9.5.3.7 · PDF p.485](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §9.5.3.8 · PDF p.486](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §9.5.3.34 · PDF p.500](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §9.5.3.35 · PDF p.501](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §9.6 · PDF p.519](https://www.uciexpress.org/3-0-spec-download)
+
+Integration test · [Link management](SS-LINKFW.md)
+
+### Physical targets
+
+[npu_link_host](PNR-npu_link_host.md) · Not run (previously clock tree)<br>[software](PNR-software.md) · Not applicable
 
 ## 설계 기록 · 오류 분류·원인 보존과 IRQ
 

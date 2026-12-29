@@ -2,13 +2,23 @@
 
 `V-sys-S38` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 Mix supported and unsupported revisions. Confirm that firmware detects the interface version before enabling traffic.
 
 **Baseline · Needs evidence** · [Open in the dashboard](../../index.html#req/sys/S38)
 
 [ARD-06](ARD-06.md) → [SOC-06](SOC-06.md) → [SS-QUAL](SS-QUAL.md) → [IP-sys-S38](IP-sys-S38.md) → V-sys-S38
 
-Physical design · [system](PNR-system.md)
+## Source and evidence
+
+[hbf_die.md L162](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/hbf_die.md#L162) · [soc.md L265](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/soc.md#L265)
+
+Integration test · [Product qualification](SS-QUAL.md)
+
+### Physical targets
+
+[system](PNR-system.md) · Separate scope
 
 ## 설계 기록 · 생산 리비전 혼합과 인터페이스 식별
 

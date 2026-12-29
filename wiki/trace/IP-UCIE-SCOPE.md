@@ -10,6 +10,12 @@ Offer only incompatible modes such as x32 or PCIe-only traffic. The HBF link mus
 
 Physical design · [ucie_adapter_wrap](PNR-ucie_adapter_wrap.md) · [optional](PNR-optional.md)
 
+## Source and acceptance
+
+[UCIe 3.0 §1.2.2 · PDF p.45](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §1.2.3 · PDF p.46](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §1.3 · PDF p.47](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §2.1 · PDF p.53](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §2.2 · PDF p.54](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §2.3 · PDF p.55](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §3.1 · PDF p.59](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §4.5.2 · PDF p.130](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §4.7 · PDF p.175](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §5.7.2.4 · PDF p.228](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §6.0 · PDF p.258](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §10.2.4.1 · PDF p.550](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §A · PDF p.582](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §B · PDF p.585](https://www.uciexpress.org/3-0-spec-download)
+
+Review the [subsystem test](SS-COMPLY.md) and [Test planned](V-UCIE-SCOPE.md) for this requirement.
+
 ## 설계 기록 · 비채택 구성의 광고 차단
 
 [홈](../../README.md) · [전체 목록](index.md) · [판정 기준](../method.md) · [원문 목록](../../raw/README.md)

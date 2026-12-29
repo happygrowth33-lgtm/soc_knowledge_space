@@ -12,6 +12,12 @@ At 800 MT/s, check at least 200 ps of setup and hold around the falling edge. Ex
 
 Physical design · [phy](PNR-phy.md) · [package](PNR-package.md)
 
+## Source and acceptance
+
+[UCIe 3.0 §4.1.5 · PDF p.102](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §5.13 · PDF p.254](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §5.13.1 · PDF p.254](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §5.13.2 · PDF p.255](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §5.14 · PDF p.255](https://www.uciexpress.org/3-0-spec-download) · [HBF 0.7.0 p.27](../../raw/hbf.pdf#page=27)
+
+Review the [subsystem test](SS-SI.md) and [Blocked](V-UCIE-SBPHY.md) for this requirement.
+
 ## 설계 기록 · 사이드밴드 전기 경계
 
 [홈](../../README.md) · [전체 목록](index.md) · [판정 기준](../method.md) · [원문 목록](../../raw/README.md)

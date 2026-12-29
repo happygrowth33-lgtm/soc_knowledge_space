@@ -2,13 +2,23 @@
 
 `V-sys-S31` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 Drop the link partway through a transfer and check that firmware can tell which data was committed.
 
 **Baseline · Needs evidence** · [Open in the dashboard](../../index.html#req/sys/S31)
 
 [ARD-06](ARD-06.md) → [SOC-06](SOC-06.md) → [SS-QUAL](SS-QUAL.md) → [IP-sys-S31](IP-sys-S31.md) → V-sys-S31
 
-Physical design · [system](PNR-system.md)
+## Source and evidence
+
+[soc.md L265](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/soc.md#L265) · [HBF 0.7.0 p.82](../../raw/hbf.pdf#page=82)
+
+Integration test · [Product qualification](SS-QUAL.md)
+
+### Physical targets
+
+[system](PNR-system.md) · Separate scope
 
 ## 설계 기록 · 미완료 DMA와 링크 단절의 원자성
 

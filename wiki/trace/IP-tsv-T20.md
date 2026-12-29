@@ -10,6 +10,12 @@ Issue SELF_REP and check the selected channel, operation state and completion re
 
 Physical design · [missing](PNR-missing.md)
 
+## Source and acceptance
+
+[HBF 0.7.0 p.19](../../raw/hbf.pdf#page=19) · [HBF 0.7.0 p.100](../../raw/hbf.pdf#page=100)
+
+Review the [subsystem test](SS-REPAIR.md) and [Needs evidence](V-tsv-T20.md) for this requirement.
+
 ## 설계 기록 · SELF_REP 수리 실행
 
 [홈](../../README.md) · [전체 목록](index.md) · [판정 기준](../method.md) · [원문 목록](../../raw/README.md)

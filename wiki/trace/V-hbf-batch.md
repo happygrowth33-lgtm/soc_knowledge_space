@@ -2,13 +2,23 @@
 
 `V-hbf-batch` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 A batch hint should release pending reads across ports and planes without waiting for the timer. Without a hint, honor the configured delay.
 
 **Baseline · Needs evidence** · [Open in the dashboard](../../index.html#req/need/batch)
 
 [ARD-01](ARD-01.md) → [SOC-01](SOC-01.md) → [SS-READ](SS-READ.md) → [IP-hbf-batch](IP-hbf-batch.md) → V-hbf-batch
 
-Physical design · [hbf_rd_core](PNR-hbf_rd_core.md)
+## Source and evidence
+
+[hbf_requirements.toml L72](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/ontology/hbf_requirements.toml#L72) · [HBF 0.7.0 p.41](../../raw/hbf.pdf#page=41) · [HBF 0.7.0 p.56](../../raw/hbf.pdf#page=56) · [HBF 0.7.0 p.57](../../raw/hbf.pdf#page=57)
+
+Integration test · [Host reads](SS-READ.md)
+
+### Physical targets
+
+[hbf_rd_core](PNR-hbf_rd_core.md) · Clock tree · review needed
 
 ## 설계 기록 · 같은 페이지의 읽기 묶음
 

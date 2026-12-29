@@ -10,6 +10,12 @@ Assemble aligned 64-byte to 4 KiB fragments into a single page. Reject bad addre
 
 Physical design · [hbf_wr_dir](PNR-hbf_wr_dir.md) · [hbf_wr_ctl](PNR-hbf_wr_ctl.md)
 
+## Source and acceptance
+
+[hbf_requirements.toml L40](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/ontology/hbf_requirements.toml#L40) · [HBF 0.7.0 p.15](../../raw/hbf.pdf#page=15) · [HBF 0.7.0 p.16](../../raw/hbf.pdf#page=16) · [HBF 0.7.0 p.42](../../raw/hbf.pdf#page=42) · [HBF 0.7.0 p.58](../../raw/hbf.pdf#page=58) · [HBF 0.7.0 p.61](../../raw/hbf.pdf#page=61) · [HBF 0.7.0 p.112](../../raw/hbf.pdf#page=112) · [HBF 0.7.0 p.113](../../raw/hbf.pdf#page=113) · [HBF 0.7.0 p.114](../../raw/hbf.pdf#page=114)
+
+Review the [subsystem test](SS-WRITE.md) and [Needs evidence](V-hbf-write_sizes.md) for this requirement.
+
 ## 설계 기록 · 64 B 조각을 모아 4 KiB 쓰기
 
 [홈](../../README.md) · [전체 목록](index.md) · [판정 기준](../method.md) · [원문 목록](../../raw/README.md)

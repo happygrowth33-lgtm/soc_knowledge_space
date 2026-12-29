@@ -2,6 +2,8 @@
 
 `V-UCIE-GATE` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 Delay each startup stage in turn. Check for early acceptance, missing responses and duplicate completions at the first transfer.
 
 **Review note** · The baseline still has an early request issue. Repeat that scenario after the startup fix.
@@ -10,7 +12,15 @@ Delay each startup stage in turn. Check for early acceptance, missing responses 
 
 [ARD-09](ARD-09.md) → [SOC-09](SOC-09.md) → [SS-STREAM](SS-STREAM.md) → [IP-UCIE-GATE](IP-UCIE-GATE.md) → V-UCIE-GATE
 
-Physical design · [ucie_adapter_wrap](PNR-ucie_adapter_wrap.md) · [hbf_link_dev](PNR-hbf_link_dev.md) · [npu_link_host](PNR-npu_link_host.md)
+## Source and evidence
+
+[UCIe 3.0 §3.2 · PDF p.62](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §3.2.1.3 · PDF p.70](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §10.2.8 · PDF p.553](https://www.uciexpress.org/3-0-spec-download) · [HBF 0.7.0 p.28](../../raw/hbf.pdf#page=28)
+
+Integration test · [AXI streaming](SS-STREAM.md)
+
+### Physical targets
+
+[ucie_adapter_wrap](PNR-ucie_adapter_wrap.md) · Not run (previously clock tree) · review needed<br>[hbf_link_dev](PNR-hbf_link_dev.md) · Not run (previously block accepted)<br>[npu_link_host](PNR-npu_link_host.md) · Not run (previously clock tree)
 
 ## 설계 기록 · 링크 기동과 첫 거래 경계
 

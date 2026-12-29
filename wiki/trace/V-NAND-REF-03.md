@@ -2,6 +2,8 @@
 
 `V-NAND-REF-03` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 Use the SK hynix V10 announcement as a comparison point. Confirm energy per useful byte on matched workloads before assigning a power budget.
 
 **Review note** · The comparison sample and measurement conditions are still unknown.
@@ -10,7 +12,15 @@ Use the SK hynix V10 announcement as a comparison point. Confirm energy per usef
 
 [ARD-07](ARD-07.md) → [SOC-07](SOC-07.md) → [SS-PROFILE](SS-PROFILE.md) → [IP-NAND-REF-03](IP-NAND-REF-03.md) → V-NAND-REF-03
 
-Physical design · [media](PNR-media.md) · [package](PNR-package.md)
+## Source and evidence
+
+[SK hynix V10](https://news.skhynix.com/en/hbf-at-fms-2026/)
+
+Integration test · [NAND selection](SS-PROFILE.md)
+
+### Physical targets
+
+[media](PNR-media.md) · External review<br>[package](PNR-package.md) · External review
 
 ## 설계 기록 · V10 375단 전력 효율 비교
 

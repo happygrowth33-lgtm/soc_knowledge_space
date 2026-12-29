@@ -2,13 +2,23 @@
 
 `V-hbf-admin_reg` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 Compare mainband and sideband access to the same register. Test read-only fields, invalid addresses and the always-on region.
 
 **Baseline · Needs evidence** · [Open in the dashboard](../../index.html#req/need/admin_reg)
 
 [ARD-06](ARD-06.md) → [SOC-06](SOC-06.md) → [SS-MGMT](SS-MGMT.md) → [IP-hbf-admin_reg](IP-hbf-admin_reg.md) → V-hbf-admin_reg
 
-Physical design · [hbf_mgt](PNR-hbf_mgt.md)
+## Source and evidence
+
+[hbf_requirements.toml L229](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/ontology/hbf_requirements.toml#L229) · [HBF 0.7.0 p.43](../../raw/hbf.pdf#page=43) · [HBF 0.7.0 p.45](../../raw/hbf.pdf#page=45) · [HBF 0.7.0 p.51](../../raw/hbf.pdf#page=51) · [HBF 0.7.0 p.52](../../raw/hbf.pdf#page=52) · [HBF 0.7.0 p.53](../../raw/hbf.pdf#page=53) · [HBF 0.7.0 p.69](../../raw/hbf.pdf#page=69)
+
+Integration test · [Device management](SS-MGMT.md)
+
+### Physical targets
+
+[hbf_mgt](PNR-hbf_mgt.md) · Block accepted
 
 ## 설계 기록 · 메인밴드 레지스터 접근
 

@@ -10,6 +10,12 @@ Vary reset timing, wake requests and clock acknowledgements. Count one transfer 
 
 Physical design · [ucie_adapter_wrap](PNR-ucie_adapter_wrap.md) · [phy](PNR-phy.md)
 
+## Source and acceptance
+
+[UCIe 3.0 §10.1 · PDF p.521](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §10.1.1 · PDF p.529](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §10.1.2 · PDF p.529](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §10.1.3 · PDF p.530](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §10.1.3.1 · PDF p.530](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §10.1.3.2 · PDF p.530](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §10.1.4 · PDF p.532](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §10.1.5 · PDF p.533](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §10.1.6 · PDF p.534](https://www.uciexpress.org/3-0-spec-download)
+
+Review the [subsystem test](SS-IFACE.md) and [Test planned](V-UCIE-RDI.md) for this requirement.
+
 ## 설계 기록 · RDI 리셋·클록·데이터 전송
 
 [홈](../../README.md) · [전체 목록](index.md) · [판정 기준](../method.md) · [원문 목록](../../raw/README.md)

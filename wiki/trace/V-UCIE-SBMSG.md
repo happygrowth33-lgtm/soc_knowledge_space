@@ -2,13 +2,23 @@
 
 `V-UCIE-SBMSG` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 Vary the opcode, length, destination and payload. Invalid packets must leave control registers and link state unchanged.
 
 **Proposal · Test planned** · [Open in the dashboard](../../index.html#draft/UCIE-SBMSG)
 
 [ARD-09](ARD-09.md) → [SOC-09](SOC-09.md) → [SS-SB](SS-SB.md) → [IP-UCIE-SBMSG](IP-UCIE-SBMSG.md) → V-UCIE-SBMSG
 
-Physical design · [ucie_adapter_wrap](PNR-ucie_adapter_wrap.md) · [hbf_sbreg](PNR-hbf_sbreg.md)
+## Source and evidence
+
+[UCIe 3.0 §7.0 · PDF p.268](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §7.1 · PDF p.268](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §7.1.2 · PDF p.272](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §7.1.2.2 · PDF p.275](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §7.1.2.3 · PDF p.282](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §7.1.4 · PDF p.302](https://www.uciexpress.org/3-0-spec-download) · [HBF 0.7.0 p.27](../../raw/hbf.pdf#page=27)
+
+Integration test · [Sideband traffic](SS-SB.md)
+
+### Physical targets
+
+[ucie_adapter_wrap](PNR-ucie_adapter_wrap.md) · Not run (previously clock tree) · review needed<br>[hbf_sbreg](PNR-hbf_sbreg.md) · Not run (previously block accepted)
 
 ## 설계 기록 · 데이터 유무별 사이드밴드 메시지
 

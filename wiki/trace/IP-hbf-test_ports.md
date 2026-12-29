@@ -10,6 +10,12 @@ Check IEEE 1500 and direct access for pin selection, channel isolation, locking,
 
 Physical design · [optional](PNR-optional.md)
 
+## Source and acceptance
+
+[hbf_requirements.toml L305](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/ontology/hbf_requirements.toml#L305) · [HBF 0.7.0 p.16](../../raw/hbf.pdf#page=16) · [HBF 0.7.0 p.20](../../raw/hbf.pdf#page=20) · [HBF 0.7.0 p.21](../../raw/hbf.pdf#page=21) · [HBF 0.7.0 p.22](../../raw/hbf.pdf#page=22) · [HBF 0.7.0 p.86](../../raw/hbf.pdf#page=86) · [HBF 0.7.0 p.87](../../raw/hbf.pdf#page=87) · [HBF 0.7.0 p.88](../../raw/hbf.pdf#page=88) · [HBF 0.7.0 p.89](../../raw/hbf.pdf#page=89) · [HBF 0.7.0 p.90](../../raw/hbf.pdf#page=90) · [HBF 0.7.0 p.91](../../raw/hbf.pdf#page=91) · [HBF 0.7.0 p.92](../../raw/hbf.pdf#page=92) · [HBF 0.7.0 p.93](../../raw/hbf.pdf#page=93) · [HBF 0.7.0 p.94](../../raw/hbf.pdf#page=94) · [HBF 0.7.0 p.95](../../raw/hbf.pdf#page=95) · [HBF 0.7.0 p.96](../../raw/hbf.pdf#page=96) · [HBF 0.7.0 p.97](../../raw/hbf.pdf#page=97) · [HBF 0.7.0 p.98](../../raw/hbf.pdf#page=98) · [HBF 0.7.0 p.99](../../raw/hbf.pdf#page=99) · [HBF 0.7.0 p.100](../../raw/hbf.pdf#page=100) · [HBF 0.7.0 p.101](../../raw/hbf.pdf#page=101) · [HBF 0.7.0 p.106](../../raw/hbf.pdf#page=106)
+
+Review the [subsystem test](SS-TEST.md) and [Deferred](V-hbf-test_ports.md) for this requirement.
+
 ## 설계 기록 · IEEE 1500과 직접 접근 시험 포트
 
 [홈](../../README.md) · [전체 목록](index.md) · [판정 기준](../method.md) · [원문 목록](../../raw/README.md)

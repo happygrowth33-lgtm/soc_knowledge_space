@@ -2,13 +2,23 @@
 
 `V-UCIE-SCOPE` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 Offer only incompatible modes such as x32 or PCIe-only traffic. The HBF link must never advertise a false match or start a transfer.
 
 **Proposal · Test planned** · [Open in the dashboard](../../index.html#draft/UCIE-SCOPE)
 
 [ARD-10](ARD-10.md) → [SOC-10](SOC-10.md) → [SS-COMPLY](SS-COMPLY.md) → [IP-UCIE-SCOPE](IP-UCIE-SCOPE.md) → V-UCIE-SCOPE
 
-Physical design · [ucie_adapter_wrap](PNR-ucie_adapter_wrap.md) · [optional](PNR-optional.md)
+## Source and evidence
+
+[UCIe 3.0 §1.2.2 · PDF p.45](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §1.2.3 · PDF p.46](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §1.3 · PDF p.47](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §2.1 · PDF p.53](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §2.2 · PDF p.54](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §2.3 · PDF p.55](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §3.1 · PDF p.59](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §4.5.2 · PDF p.130](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §4.7 · PDF p.175](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §5.7.2.4 · PDF p.228](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §6.0 · PDF p.258](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §10.2.4.1 · PDF p.550](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §A · PDF p.582](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §B · PDF p.585](https://www.uciexpress.org/3-0-spec-download)
+
+Integration test · [Compliance testing](SS-COMPLY.md)
+
+### Physical targets
+
+[ucie_adapter_wrap](PNR-ucie_adapter_wrap.md) · Not run (previously clock tree) · review needed<br>[optional](PNR-optional.md) · Unassigned
 
 ## 설계 기록 · 비채택 구성의 광고 차단
 

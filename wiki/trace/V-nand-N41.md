@@ -2,13 +2,23 @@
 
 `V-nand-N41` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 Document the tested storage time and temperature the device can tolerate without power.
 
 **Baseline · Needs evidence** · [Open in the dashboard](../../index.html#req/nand/N41)
 
 [ARD-03](ARD-03.md) → [SOC-03](SOC-03.md) → [SS-FTL](SS-FTL.md) → [IP-nand-N41](IP-nand-N41.md) → V-nand-N41
 
-Physical design · [media](PNR-media.md)
+## Source and evidence
+
+[HBF 0.7.0 p.106](../../raw/hbf.pdf#page=106)
+
+Integration test · [Block management](SS-FTL.md)
+
+### Physical targets
+
+[media](PNR-media.md) · Separate scope
 
 ## 설계 기록 · 전원 차단 후 보존 한계 고지
 

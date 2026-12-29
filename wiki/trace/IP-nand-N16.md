@@ -10,6 +10,12 @@ Isolate the failed block and protect the last usable copy of the mapping.
 
 Physical design · [hbf_boot](PNR-hbf_boot.md)
 
+## Source and acceptance
+
+[hbf_boot.sv L12](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/rtl/hbf/hbf_boot.sv#L12)
+
+Review the [subsystem test](SS-BOOT.md) and [Passed](V-nand-N16.md) for this requirement.
+
 ## 설계 기록 · 부팅 표 기록 실패 블록 격리
 
 [홈](../../README.md) · [전체 목록](index.md) · [판정 기준](../method.md) · [원문 목록](../../raw/README.md)

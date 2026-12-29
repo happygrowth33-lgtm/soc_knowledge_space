@@ -2,13 +2,23 @@
 
 `V-tsv-T19` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 Read HS_REP_CAP and compare the reported capabilities with the implemented repair paths.
 
 **Baseline · Needs evidence** · [Open in the dashboard](../../index.html#req/tsv/T19)
 
 [ARD-05](ARD-05.md) → [SOC-05](SOC-05.md) → [SS-REPAIR](SS-REPAIR.md) → [IP-tsv-T19](IP-tsv-T19.md) → V-tsv-T19
 
-Physical design · [missing](PNR-missing.md)
+## Source and evidence
+
+[hbf_test.md L30](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/hbf_test.md#L30) · [HBF 0.7.0 p.100](../../raw/hbf.pdf#page=100)
+
+Integration test · [Lane repair](SS-REPAIR.md)
+
+### Physical targets
+
+[missing](PNR-missing.md) · Separate scope
 
 ## 설계 기록 · HS_REP_CAP 능력 조회
 

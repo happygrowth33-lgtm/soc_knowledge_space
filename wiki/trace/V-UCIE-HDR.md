@@ -2,13 +2,23 @@
 
 `V-UCIE-HDR` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 Test all 255 sequence values with each of three header settings. Updating bits 13 and 12 must leave the flit type unchanged.
 
 **Proposal · Test planned** · [Open in the dashboard](../../index.html#draft/UCIE-HDR)
 
 [ARD-09](ARD-09.md) → [SOC-09](SOC-09.md) → [SS-REPLAY](SS-REPLAY.md) → [IP-UCIE-HDR](IP-UCIE-HDR.md) → V-UCIE-HDR
 
-Physical design · [ucie_adapter_wrap](PNR-ucie_adapter_wrap.md)
+## Source and evidence
+
+[UCIe 3.0 §3.3.4 · PDF p.80](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §3.8 · PDF p.93](https://www.uciexpress.org/3-0-spec-download) · [HBF 0.7.0 p.27](../../raw/hbf.pdf#page=27)
+
+Integration test · [Link retries](SS-REPLAY.md)
+
+### Physical targets
+
+[ucie_adapter_wrap](PNR-ucie_adapter_wrap.md) · Not run (previously clock tree) · review needed
 
 ## 설계 기록 · 재시도 헤더와 NOP
 

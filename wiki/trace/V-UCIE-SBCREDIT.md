@@ -2,13 +2,23 @@
 
 `V-UCIE-SBCREDIT` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 Exhaust credits, stall the partner and resume traffic. Check for missing replies, negative credits and a link that never recovers.
 
 **Proposal · Test planned** · [Open in the dashboard](../../index.html#draft/UCIE-SBCREDIT)
 
 [ARD-09](ARD-09.md) → [SOC-09](SOC-09.md) → [SS-SB](SS-SB.md) → [IP-UCIE-SBCREDIT](IP-UCIE-SBCREDIT.md) → V-UCIE-SBCREDIT
 
-Physical design · [ucie_adapter_wrap](PNR-ucie_adapter_wrap.md) · [hbf_sbreg_host](PNR-hbf_sbreg_host.md)
+## Source and evidence
+
+[UCIe 3.0 §7.1.3 · PDF p.297](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §7.1.3.1 · PDF p.298](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §7.1.3.2 · PDF p.298](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §7.1.3.3 · PDF p.298](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §7.1.4 · PDF p.302](https://www.uciexpress.org/3-0-spec-download)
+
+Integration test · [Sideband traffic](SS-SB.md)
+
+### Physical targets
+
+[ucie_adapter_wrap](PNR-ucie_adapter_wrap.md) · Not run (previously clock tree) · review needed<br>[hbf_sbreg_host](PNR-hbf_sbreg_host.md) · Not run (previously block accepted)
 
 ## 설계 기록 · 사이드밴드 진행·무결성
 

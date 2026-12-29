@@ -2,13 +2,23 @@
 
 `V-hbf-retry` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 Check both host and device retries. At every step, verify the requested level, retry limit, final status and returned data.
 
 **Baseline · Needs evidence** · [Open in the dashboard](../../index.html#req/need/retry)
 
 [ARD-03](ARD-03.md) → [SOC-03](SOC-03.md) → [SS-ECC](SS-ECC.md) → [IP-hbf-retry](IP-hbf-retry.md) → V-hbf-retry
 
-Physical design · [hbf_rd_dir](PNR-hbf_rd_dir.md) · [hbf_rd_core](PNR-hbf_rd_core.md)
+## Source and evidence
+
+[hbf_requirements.toml L90](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/ontology/hbf_requirements.toml#L90) · [HBF 0.7.0 p.41](../../raw/hbf.pdf#page=41) · [HBF 0.7.0 p.57](../../raw/hbf.pdf#page=57) · [HBF 0.7.0 p.59](../../raw/hbf.pdf#page=59) · [HBF 0.7.0 p.60](../../raw/hbf.pdf#page=60) · [HBF 0.7.0 p.120](../../raw/hbf.pdf#page=120)
+
+Integration test · [Error correction and retry](SS-ECC.md)
+
+### Physical targets
+
+[hbf_rd_dir](PNR-hbf_rd_dir.md) · Block accepted · review needed<br>[hbf_rd_core](PNR-hbf_rd_core.md) · Clock tree · review needed
 
 ## 설계 기록 · 읽기 전압을 바꿔 재시도
 

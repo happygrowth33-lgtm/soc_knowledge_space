@@ -2,13 +2,23 @@
 
 `V-hbf-collect` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 Program a complete page once. If the timer expires before the last fragment arrives, return 0x5 and handle later pages in the right order.
 
 **Baseline · Passed** · [Open in the dashboard](../../index.html#req/need/collect)
 
 [ARD-01](ARD-01.md) → [SOC-01](SOC-01.md) → [SS-WRITE](SS-WRITE.md) → [IP-hbf-collect](IP-hbf-collect.md) → V-hbf-collect
 
-Physical design · [hbf_wr_dir](PNR-hbf_wr_dir.md) · [hbf_wr_ctl](PNR-hbf_wr_ctl.md)
+## Source and evidence
+
+[hbf_requirements.toml L104](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/ontology/hbf_requirements.toml#L104) · [HBF 0.7.0 p.58](../../raw/hbf.pdf#page=58) · [HBF 0.7.0 p.61](../../raw/hbf.pdf#page=61) · [HBF 0.7.0 p.122](../../raw/hbf.pdf#page=122)
+
+Integration test · [Host writes](SS-WRITE.md)
+
+### Physical targets
+
+[hbf_wr_dir](PNR-hbf_wr_dir.md) · Block accepted · review needed<br>[hbf_wr_ctl](PNR-hbf_wr_ctl.md) · Block accepted · review needed
 
 ## 설계 기록 · 쓰기 조각 수집과 시간 제한
 

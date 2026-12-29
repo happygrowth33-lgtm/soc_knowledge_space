@@ -10,6 +10,12 @@ Report the timeout, keep healthy planes working and verify recovery before using
 
 Physical design · [hbf_cmd](PNR-hbf_cmd.md) · [media](PNR-media.md)
 
+## Source and acceptance
+
+[hbf_die.md L77](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/hbf_die.md#L77) · [HBF 0.7.0 p.19](../../raw/hbf.pdf#page=19)
+
+Review the [subsystem test](SS-CMD.md) and [Needs evidence](V-nand-N09.md) for this requirement.
+
 ## 설계 기록 · 무응답 플레인 격리와 복귀
 
 [홈](../../README.md) · [전체 목록](index.md) · [판정 기준](../method.md) · [원문 목록](../../raw/README.md)

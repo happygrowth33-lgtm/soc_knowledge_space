@@ -2,13 +2,23 @@
 
 `V-hbf-raw` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 Return the new data or report a pending write with 0xA. Never return an older copy as a successful read.
 
 **Baseline · Needs evidence** · [Open in the dashboard](../../index.html#req/need/raw)
 
 [ARD-01](ARD-01.md) → [SOC-01](SOC-01.md) → [SS-READ](SS-READ.md) → [IP-hbf-raw](IP-hbf-raw.md) → V-hbf-raw
 
-Physical design · [hbf_rd_dir](PNR-hbf_rd_dir.md) · [hbf_route](PNR-hbf_route.md) · [hbf_wr_ctl](PNR-hbf_wr_ctl.md) · [hbf_dat](PNR-hbf_dat.md)
+## Source and evidence
+
+[hbf_requirements.toml L96](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/ontology/hbf_requirements.toml#L96) · [HBF 0.7.0 p.58](../../raw/hbf.pdf#page=58) · [HBF 0.7.0 p.59](../../raw/hbf.pdf#page=59)
+
+Integration test · [Host reads](SS-READ.md)
+
+### Physical targets
+
+[hbf_rd_dir](PNR-hbf_rd_dir.md) · Block accepted · review needed<br>[hbf_route](PNR-hbf_route.md) · Block accepted<br>[hbf_wr_ctl](PNR-hbf_wr_ctl.md) · Block accepted · review needed<br>[hbf_dat](PNR-hbf_dat.md) · Clock tree · review needed
 
 ## 설계 기록 · 쓰기 후 읽기의 일관성
 

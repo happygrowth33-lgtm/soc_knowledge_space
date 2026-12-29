@@ -10,6 +10,12 @@ For 192 GB/s with 4 KiB pages, a 2 µs read needs at least 94 independent planes
 
 Physical design · [model](PNR-model.md) · [hbf_rd_core](PNR-hbf_rd_core.md)
 
+## Source and acceptance
+
+[HBF 0.7.0 p.16](../../raw/hbf.pdf#page=16) · [SG3 project model](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/hbf_sg3_plan.md)
+
+Review the [subsystem test](SS-SUPPLY.md) and [Test planned](V-NAND-BW-01.md) for this requirement.
+
 ## 설계 기록 · 플레인 공급량 하한
 
 [홈](../../README.md) · [전체 목록](index.md) · [판정 기준](../method.md) · [원문 목록](../../raw/README.md)

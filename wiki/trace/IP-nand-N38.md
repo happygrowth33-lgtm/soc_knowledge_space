@@ -10,6 +10,12 @@ Compare the current, average and maximum program/erase counts against the refere
 
 Physical design · [hbf_blk](PNR-hbf_blk.md) · [hbf_mgt](PNR-hbf_mgt.md)
 
+## Source and acceptance
+
+[HBF 0.7.0 p.69](../../raw/hbf.pdf#page=69) · [HBF 0.7.0 p.106](../../raw/hbf.pdf#page=106)
+
+Review the [subsystem test](SS-FTL.md) and [Passed](V-nand-N38.md) for this requirement.
+
 ## 설계 기록 · 한계 및 평균 P/E 횟수 조회
 
 [홈](../../README.md) · [전체 목록](index.md) · [판정 기준](../method.md) · [원문 목록](../../raw/README.md)

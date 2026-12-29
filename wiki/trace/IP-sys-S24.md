@@ -10,6 +10,12 @@ Check the selected persistence and erase policy before the host can read from th
 
 Physical design · [missing](PNR-missing.md)
 
+## Source and acceptance
+
+[HBF 0.7.0 p.124](../../raw/hbf.pdf#page=124)
+
+Review the [subsystem test](SS-TEST.md) and [Needs evidence](V-sys-S24.md) for this requirement.
+
 ## 설계 기록 · 전원 차단 후 모델 데이터 보호
 
 [홈](../../README.md) · [전체 목록](index.md) · [판정 기준](../method.md) · [원문 목록](../../raw/README.md)

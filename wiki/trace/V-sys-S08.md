@@ -2,13 +2,23 @@
 
 `V-sys-S08` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 Compare sensor values with a calibrated reference across the supported operating range.
 
 **Baseline · Needs evidence** · [Open in the dashboard](../../index.html#req/sys/S08)
 
 [ARD-06](ARD-06.md) → [SOC-06](SOC-06.md) → [SS-THERM](SS-THERM.md) → [IP-sys-S08](IP-sys-S08.md) → V-sys-S08
 
-Physical design · [hbf_mgt](PNR-hbf_mgt.md) · [hbf_die_aon](PNR-hbf_die_aon.md)
+## Source and evidence
+
+[HBF 0.7.0 p.100](../../raw/hbf.pdf#page=100) · [HBF 0.7.0 p.106](../../raw/hbf.pdf#page=106)
+
+Integration test · [Thermal control](SS-THERM.md)
+
+### Physical targets
+
+[hbf_mgt](PNR-hbf_mgt.md) · Block accepted<br>[hbf_die_aon](PNR-hbf_die_aon.md) · Block accepted
 
 ## 설계 기록 · 동작 접합온도와 센서 판독
 

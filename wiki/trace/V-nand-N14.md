@@ -2,13 +2,23 @@
 
 `V-nand-N14` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 Change the geometry and confirm the boot path refuses the incompatible table.
 
 **Baseline · Passed** · [Open in the dashboard](../../index.html#req/nand/N14)
 
 [ARD-03](ARD-03.md) → [SOC-03](SOC-03.md) → [SS-BOOT](SS-BOOT.md) → [IP-nand-N14](IP-nand-N14.md) → V-nand-N14
 
-Physical design · [hbf_boot](PNR-hbf_boot.md)
+## Source and evidence
+
+[hbf_boot.sv L16](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/rtl/hbf/hbf_boot.sv#L16)
+
+Integration test · [Boot and recovery](SS-BOOT.md)
+
+### Physical targets
+
+[hbf_boot](PNR-hbf_boot.md) · Block accepted
 
 ## 설계 기록 · 다른 형상의 저장 표 거부
 

@@ -2,13 +2,23 @@
 
 `V-sys-S03` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 Check the voltage differences between rails as they fall and verify the shutdown sequence.
 
 **Baseline · Needs evidence** · [Open in the dashboard](../../index.html#req/sys/S03)
 
 [ARD-06](ARD-06.md) → [SOC-06](SOC-06.md) → [SS-POWER](SS-POWER.md) → [IP-sys-S03](IP-sys-S03.md) → V-sys-S03
 
-Physical design · [package](PNR-package.md)
+## Source and evidence
+
+[HBF 0.7.0 p.82](../../raw/hbf.pdf#page=82) · [HBF 0.7.0 p.85](../../raw/hbf.pdf#page=85)
+
+Integration test · [Power and reset](SS-POWER.md)
+
+### Physical targets
+
+[package](PNR-package.md) · Separate scope
 
 ## 설계 기록 · 전원 레일 관계와 종료 순서
 

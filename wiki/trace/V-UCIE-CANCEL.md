@@ -2,13 +2,23 @@
 
 `V-UCIE-CANCEL` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 Corrupt either half while the receiver is stalled. Check that the cancelled copy is discarded and the corrected replay completes exactly once.
 
 **Proposal · Test planned** · [Open in the dashboard](../../index.html#draft/UCIE-CANCEL)
 
 [ARD-09](ARD-09.md) → [SOC-09](SOC-09.md) → [SS-IFACE](SS-IFACE.md) → [IP-UCIE-CANCEL](IP-UCIE-CANCEL.md) → V-UCIE-CANCEL
 
-Physical design · [ucie_adapter_wrap](PNR-ucie_adapter_wrap.md) · [hbf_link_dev](PNR-hbf_link_dev.md)
+## Source and evidence
+
+[UCIe 3.0 §10.2.4 · PDF p.549](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §10.2.5 · PDF p.551](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §3.7 · PDF p.92](https://www.uciexpress.org/3-0-spec-download)
+
+Integration test · [FDI and RDI](SS-IFACE.md)
+
+### Physical targets
+
+[ucie_adapter_wrap](PNR-ucie_adapter_wrap.md) · Not run (previously clock tree) · review needed<br>[hbf_link_dev](PNR-hbf_link_dev.md) · Not run (previously block accepted)
 
 ## 설계 기록 · 저지연 플릿의 수신 취소
 

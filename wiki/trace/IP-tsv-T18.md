@@ -10,6 +10,12 @@ Measure delay and throughput along the repaired path at the worst supported oper
 
 Physical design · [missing](PNR-missing.md)
 
+## Source and acceptance
+
+[hbf_test.md L34](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/hbf_test.md#L34) · [hbf_test.md L35](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/hbf_test.md#L35)
+
+Review the [subsystem test](SS-REPAIR.md) and [Needs evidence](V-tsv-T18.md) for this requirement.
+
 ## 설계 기록 · 수리 후 처리량과 배선 지연
 
 [홈](../../README.md) · [전체 목록](index.md) · [판정 기준](../method.md) · [원문 목록](../../raw/README.md)

@@ -10,6 +10,12 @@ Compare sensor values with a calibrated reference across the supported operating
 
 Physical design · [hbf_mgt](PNR-hbf_mgt.md) · [hbf_die_aon](PNR-hbf_die_aon.md)
 
+## Source and acceptance
+
+[HBF 0.7.0 p.100](../../raw/hbf.pdf#page=100) · [HBF 0.7.0 p.106](../../raw/hbf.pdf#page=106)
+
+Review the [subsystem test](SS-THERM.md) and [Needs evidence](V-sys-S08.md) for this requirement.
+
 ## 설계 기록 · 동작 접합온도와 센서 판독
 
 [홈](../../README.md) · [전체 목록](index.md) · [판정 기준](../method.md) · [원문 목록](../../raw/README.md)

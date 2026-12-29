@@ -2,13 +2,23 @@
 
 `V-sys-S20` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 Confirm that a diagnostic read reports faults without changing stored data.
 
 **Baseline · Needs evidence** · [Open in the dashboard](../../index.html#req/sys/S20)
 
 [ARD-06](ARD-06.md) → [SOC-06](SOC-06.md) → [SS-TEST](SS-TEST.md) → [IP-sys-S20](IP-sys-S20.md) → V-sys-S20
 
-Physical design · [missing](PNR-missing.md)
+## Source and evidence
+
+[hbf_test.md L28](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/hbf_test.md#L28)
+
+Integration test · [Test and access control](SS-TEST.md)
+
+### Physical targets
+
+[missing](PNR-missing.md) · Separate scope
 
 ## 설계 기록 · 비파괴 읽기 상태 검사
 

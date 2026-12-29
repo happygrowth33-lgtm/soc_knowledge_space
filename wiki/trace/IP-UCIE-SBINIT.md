@@ -10,6 +10,12 @@ Delay or disconnect a partner during reset and sideband setup. The PHY must reco
 
 Physical design · [phy](PNR-phy.md)
 
+## Source and acceptance
+
+[UCIe 3.0 §4.0 · PDF p.98](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §4.1.5 · PDF p.102](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §4.5.1 · PDF p.125](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §4.5.3 · PDF p.131](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §4.5.3.1 · PDF p.132](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §4.5.3.2 · PDF p.133](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §4.5.3.8 · PDF p.171](https://www.uciexpress.org/3-0-spec-download) · [HBF 0.7.0 p.28](../../raw/hbf.pdf#page=28)
+
+Review the [subsystem test](SS-TRAIN.md) and [Test planned](V-UCIE-SBINIT.md) for this requirement.
+
 ## 설계 기록 · 측대역 초기화와 기동 실패
 
 [홈](../../README.md) · [전체 목록](index.md) · [판정 기준](../method.md) · [원문 목록](../../raw/README.md)

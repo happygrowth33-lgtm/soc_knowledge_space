@@ -2,6 +2,8 @@
 
 `V-NAND-REF-05` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 Start with a 4 KiB logical page, 128 independent planes per channel and a 2 µs sense time. Confirm the pins, timing and concurrency rules with the supplier.
 
 **Review note** · The core die is a project model. Confirm its interface with the supplier and test a physical sample.
@@ -10,7 +12,15 @@ Start with a 4 KiB logical page, 128 independent planes per channel and a 2 µs 
 
 [ARD-07](ARD-07.md) → [SOC-07](SOC-07.md) → [SS-PROFILE](SS-PROFILE.md) → [IP-NAND-REF-05](IP-NAND-REF-05.md) → V-NAND-REF-05
 
-Physical design · [hbf_cmd](PNR-hbf_cmd.md) · [hbf_dat](PNR-hbf_dat.md) · [media](PNR-media.md)
+## Source and evidence
+
+[HBF 0.7.0 p.16](../../raw/hbf.pdf#page=16) · [SG3 project model](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/hbf_sg3_plan.md)
+
+Integration test · [NAND selection](SS-PROFILE.md)
+
+### Physical targets
+
+[hbf_cmd](PNR-hbf_cmd.md) · Not run (previously block accepted)<br>[hbf_dat](PNR-hbf_dat.md) · Not run (previously clock tree) · review needed<br>[media](PNR-media.md) · External review
 
 ## 설계 기록 · HBF 내부 코어 계약
 

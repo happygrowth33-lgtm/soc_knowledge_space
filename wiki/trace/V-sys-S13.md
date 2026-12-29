@@ -2,13 +2,23 @@
 
 `V-sys-S13` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 Remove cooling under load and record the order of throttling, alarms and shutdown.
 
 **Baseline · Needs evidence** · [Open in the dashboard](../../index.html#req/sys/S13)
 
 [ARD-06](ARD-06.md) → [SOC-06](SOC-06.md) → [SS-THERM](SS-THERM.md) → [IP-sys-S13](IP-sys-S13.md) → V-sys-S13
 
-Physical design · [hbf_mgt](PNR-hbf_mgt.md) · [package](PNR-package.md)
+## Source and evidence
+
+[HBF 0.7.0 p.107](../../raw/hbf.pdf#page=107)
+
+Integration test · [Thermal control](SS-THERM.md)
+
+### Physical targets
+
+[hbf_mgt](PNR-hbf_mgt.md) · Block accepted<br>[package](PNR-package.md) · Separate scope
 
 ## 설계 기록 · 냉각 상실 시 패키지 안전 종료
 

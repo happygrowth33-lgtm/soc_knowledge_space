@@ -2,13 +2,23 @@
 
 `V-sys-S35` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 Inject a fault on each channel and verify that the host receives the right source, address and status.
 
 **Baseline · Needs evidence** · [Open in the dashboard](../../index.html#req/sys/S35)
 
 [ARD-06](ARD-06.md) → [SOC-06](SOC-06.md) → [SS-QUAL](SS-QUAL.md) → [IP-sys-S35](IP-sys-S35.md) → V-sys-S35
 
-Physical design · [system](PNR-system.md)
+## Source and evidence
+
+[soc.md L346](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/soc.md#L346) · [hbf_die.md L12](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/hbf_die.md#L12)
+
+Integration test · [Product qualification](SS-QUAL.md)
+
+### Physical targets
+
+[system](PNR-system.md) · Separate scope
 
 ## 설계 기록 · 64개 채널 전체의 데이터 오류 전파
 

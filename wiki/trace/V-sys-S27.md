@@ -2,13 +2,23 @@
 
 `V-sys-S27` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 Trace the failure-rate estimates to sample size, operating conditions and measured device life.
 
 **Baseline · Needs evidence** · [Open in the dashboard](../../index.html#req/sys/S27)
 
 [ARD-05](ARD-05.md) → [SOC-05](SOC-05.md) → [SS-PKG](SS-PKG.md) → [IP-sys-S27](IP-sys-S27.md) → V-sys-S27
 
-Physical design · [package](PNR-package.md)
+## Source and evidence
+
+[HBF 0.7.0 p.106](../../raw/hbf.pdf#page=106)
+
+Integration test · [Die and package](SS-PKG.md)
+
+### Physical targets
+
+[package](PNR-package.md) · Separate scope
 
 ## 설계 기록 · MTBF와 연간 고장률 근거
 

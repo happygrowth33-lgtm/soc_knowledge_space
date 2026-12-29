@@ -10,6 +10,12 @@ Document the tested storage time and temperature the device can tolerate without
 
 Physical design · [media](PNR-media.md)
 
+## Source and acceptance
+
+[HBF 0.7.0 p.106](../../raw/hbf.pdf#page=106)
+
+Review the [subsystem test](SS-FTL.md) and [Needs evidence](V-nand-N41.md) for this requirement.
+
 ## 설계 기록 · 전원 차단 후 보존 한계 고지
 
 [홈](../../README.md) · [전체 목록](index.md) · [판정 기준](../method.md) · [원문 목록](../../raw/README.md)

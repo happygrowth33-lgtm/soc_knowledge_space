@@ -4,21 +4,39 @@
 
 Agree on a mode, handle retries and retrain the link. Measure electrical limits on a physical link.
 
-SoC requirement · [SOC-02](SOC-02.md)
+[ARD-02](ARD-02.md) → [SOC-02](SOC-02.md) → SS-ADAPTER · [Open this subsystem](../../index.html#arch/SS-ADAPTER)
 
-| Requirement | Review |
-| --- | --- |
-| [Keep AXI traffic intact across UCIe](IP-hbf-ucie.md) | [Blocked](V-hbf-ucie.md) |
-| [Recover when either end of the link disconnects](IP-ucie-971.md) | [Passed](V-ucie-971.md) |
-| [Wait until both ends are ready](IP-ucie-1064.md) | [Blocked](V-ucie-1064.md) |
-| [Verify the physical 64-lane link](IP-hbf-phy.md) | [Deferred](V-hbf-phy.md) |
-| [Agree on the same streaming format](IP-ucie-995.md) | [Passed](V-ucie-995.md) |
-| [Keep a session intact during retraining](IP-ucie-999.md) | [Passed](V-ucie-999.md) |
-| [Replay damaged traffic in order](IP-ucie-999_2.md) | [Passed](V-ucie-999_2.md) |
-| [Enter or decline a low-power state safely](IP-ucie-999_3.md) | [Needs evidence](V-ucie-999_3.md) |
-| [Handle a link partner that does not respond](IP-ucie-1004.md) | [Passed](V-ucie-1004.md) |
-| [Read the link capabilities](IP-ucie-1012.md) | [Needs evidence](V-ucie-1012.md) |
-| [Protect the flit header and both CRCs](IP-ucie-1014.md) | [Passed](V-ucie-1014.md) |
+## Sources and test procedure
+
+[HBF 0.7.0 p.26](../../raw/hbf.pdf#page=26) · [UCIe 3.0 §2.4.4 · PDF p.57](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §3.8 · PDF p.93](https://www.uciexpress.org/3-0-spec-download)
+
+**Test setup** · Delay startup at one end, issue an early request, retrain under load and repeat with a partner that lacks Format 6.
+
+**Pass criterion** · No data moves before both ends are active. Every accepted request completes exactly once. An incompatible partner cannot start normal traffic.
+
+**Save for review** · Negotiation transcript, first request timestamps, retry counters and independent receive log
+
+Example · [ucie/1064](IP-ucie-1064.md) → [Blocked](V-ucie-1064.md) → [ucie_adapter_wrap](PNR-ucie_adapter_wrap.md) · Clock tree · review needed / [hbf_link_dev](PNR-hbf_link_dev.md) · Block accepted
+
+## Baseline review · 11 requirements
+
+2 blocked · 1 deferred · 2 need evidence · 6 passed
+
+Each row shows the project’s acceptance condition and the recorded result. A proposed test cannot inherit the result of an older layout.
+
+| IP | Original source | Pass criterion | Verification | Place and route |
+| --- | --- | --- | --- | --- |
+| [need/ucie](IP-hbf-ucie.md) | [hbf_requirements.toml L52](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/ontology/hbf_requirements.toml#L52) · [HBF 0.7.0 p.15](../../raw/hbf.pdf#page=15) · [HBF 0.7.0 p.20](../../raw/hbf.pdf#page=20) · [+8 more](IP-hbf-ucie.md) | Both ends must agree on the HBF profile, handle backpressure and recover from link errors without losing, duplicating or misrouting data. | [Blocked](V-hbf-ucie.md) | [ucie_adapter_wrap](PNR-ucie_adapter_wrap.md) · Clock tree · review needed<br>[hbf_link_dev](PNR-hbf_link_dev.md) · Block accepted |
+| [ucie/971](IP-ucie-971.md) | [HBF 0.7.0 p.25](../../raw/hbf.pdf#page=25) | Drop each end in turn. Both partners must report the disconnect and resume without accepting stale data. | [Passed](V-ucie-971.md) | [ucie_adapter_wrap](PNR-ucie_adapter_wrap.md) · Clock tree · review needed<br>[hbf_link_dev](PNR-hbf_link_dev.md) · Block accepted |
+| [ucie/1064](IP-ucie-1064.md) | [HBF 0.7.0 p.28](../../raw/hbf.pdf#page=28) | Hold one partner in startup and send an early request. The link must neither accept it too soon nor leave it waiting forever. | [Blocked](V-ucie-1064.md) | [ucie_adapter_wrap](PNR-ucie_adapter_wrap.md) · Clock tree · review needed<br>[hbf_link_dev](PNR-hbf_link_dev.md) · Block accepted |
+| [need/phy](IP-hbf-phy.md) | [hbf_requirements.toml L58](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/ontology/hbf_requirements.toml#L58) · [HBF 0.7.0 p.15](../../raw/hbf.pdf#page=15) · [HBF 0.7.0 p.16](../../raw/hbf.pdf#page=16) · [+8 more](IP-hbf-phy.md) | Check the UCIe-A interface on a physical link, including training, lane repair, signaling and electrical limits. | [Deferred](V-hbf-phy.md) | [phy](PNR-phy.md) · Separate scope |
+| [ucie/995](IP-ucie-995.md) | [HBF 0.7.0 p.26](../../raw/hbf.pdf#page=26) | Both partners must advertise and select Streaming Format 6 before exchanging HBF traffic. | [Passed](V-ucie-995.md) | [ucie_adapter_wrap](PNR-ucie_adapter_wrap.md) · Clock tree · review needed |
+| [ucie/999](IP-ucie-999.md) | [HBF 0.7.0 p.26](../../raw/hbf.pdf#page=26) | Start retraining with traffic in flight. Check that each outstanding transaction completes once or reports an explicit failure. | [Passed](V-ucie-999.md) | [ucie_adapter_wrap](PNR-ucie_adapter_wrap.md) · Clock tree · review needed |
+| [ucie/999_2](IP-ucie-999_2.md) | [HBF 0.7.0 p.26](../../raw/hbf.pdf#page=26) | Drop, repeat and corrupt flits. Compare the delivered data with the original stream and flag every missing or duplicated transfer. | [Passed](V-ucie-999_2.md) | [ucie_adapter_wrap](PNR-ucie_adapter_wrap.md) · Clock tree · review needed |
+| [ucie/999_3](IP-ucie-999_3.md) | [HBF 0.7.0 p.26](../../raw/hbf.pdf#page=26) | Request L1 and L2 under load. Check the response and verify that neither partner loses track of outstanding traffic. | [Needs evidence](V-ucie-999_3.md) | [ucie_adapter_wrap](PNR-ucie_adapter_wrap.md) · Clock tree · review needed |
+| [ucie/1004](IP-ucie-1004.md) | [HBF 0.7.0 p.26](../../raw/hbf.pdf#page=26) | Change which side advertises first, delay the reply and check the timeout and recovery behavior. | [Passed](V-ucie-1004.md) | [ucie_adapter_wrap](PNR-ucie_adapter_wrap.md) · Clock tree · review needed |
+| [ucie/1012](IP-ucie-1012.md) | [HBF 0.7.0 p.26](../../raw/hbf.pdf#page=26) | Compare the link’s advertised capabilities with the configuration that firmware discovers and the mode the endpoints select. | [Needs evidence](V-ucie-1012.md) | [ucie_adapter_wrap](PNR-ucie_adapter_wrap.md) · Clock tree · review needed |
+| [ucie/1014](IP-ucie-1014.md) | [HBF 0.7.0 p.26](../../raw/hbf.pdf#page=26) | Compare the header and each half of the flit against the reference encoding. Check the response to injected bit errors. | [Passed](V-ucie-1014.md) | [ucie_adapter_wrap](PNR-ucie_adapter_wrap.md) · Clock tree · review needed |
 
 ## 설계 기록 · UCIe 어댑터와 PHY
 

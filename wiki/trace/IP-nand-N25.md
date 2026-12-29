@@ -10,6 +10,12 @@ Exercise the last valid block and the first invalid one. Invalid requests must n
 
 Physical design · [media](PNR-media.md)
 
+## Source and acceptance
+
+[hbf_die.md L43](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/hbf_die.md#L43) · [hbf_read.md L72](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/hbf_read.md#L72)
+
+Review the [subsystem test](SS-MEDIA.md) and [Needs evidence](V-nand-N25.md) for this requirement.
+
 ## 설계 기록 · 존재하지 않는 물리 블록 주소
 
 [홈](../../README.md) · [전체 목록](index.md) · [판정 기준](../method.md) · [원문 목록](../../raw/README.md)

@@ -10,6 +10,12 @@ Test all 255 sequence values with each of three header settings. Updating bits 1
 
 Physical design · [ucie_adapter_wrap](PNR-ucie_adapter_wrap.md)
 
+## Source and acceptance
+
+[UCIe 3.0 §3.3.4 · PDF p.80](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §3.8 · PDF p.93](https://www.uciexpress.org/3-0-spec-download) · [HBF 0.7.0 p.27](../../raw/hbf.pdf#page=27)
+
+Review the [subsystem test](SS-REPLAY.md) and [Test planned](V-UCIE-HDR.md) for this requirement.
+
 ## 설계 기록 · 재시도 헤더와 NOP
 
 [홈](../../README.md) · [전체 목록](index.md) · [판정 기준](../method.md) · [원문 목록](../../raw/README.md)

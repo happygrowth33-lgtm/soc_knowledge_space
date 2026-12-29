@@ -10,6 +10,12 @@ Exercise 254 → 255 → 1, late acknowledgements and a full retry buffer. The s
 
 Physical design · [ucie_adapter_wrap](PNR-ucie_adapter_wrap.md)
 
+## Source and acceptance
+
+[UCIe 3.0 §3.8 · PDF p.93](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §3.5 · PDF p.89](https://www.uciexpress.org/3-0-spec-download)
+
+Review the [subsystem test](SS-REPLAY.md) and [Test planned](V-UCIE-REPLAY.md) for this requirement.
+
 ## 설계 기록 · ACK·NAK와 순번 순환
 
 [홈](../../README.md) · [전체 목록](index.md) · [판정 기준](../method.md) · [원문 목록](../../raw/README.md)

@@ -2,13 +2,23 @@
 
 `V-sys-S24` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 Check the selected persistence and erase policy before the host can read from the device again.
 
 **Baseline · Needs evidence** · [Open in the dashboard](../../index.html#req/sys/S24)
 
 [ARD-06](ARD-06.md) → [SOC-06](SOC-06.md) → [SS-TEST](SS-TEST.md) → [IP-sys-S24](IP-sys-S24.md) → V-sys-S24
 
-Physical design · [missing](PNR-missing.md)
+## Source and evidence
+
+[HBF 0.7.0 p.124](../../raw/hbf.pdf#page=124)
+
+Integration test · [Test and access control](SS-TEST.md)
+
+### Physical targets
+
+[missing](PNR-missing.md) · Separate scope
 
 ## 설계 기록 · 전원 차단 후 모델 데이터 보호
 

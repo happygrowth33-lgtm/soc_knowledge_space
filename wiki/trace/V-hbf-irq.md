@@ -2,13 +2,23 @@
 
 `V-hbf-irq` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 Trigger each interrupt source alone and in combination. Check masking, clearing and events that arrive while firmware services the interrupt.
 
 **Baseline · Needs evidence** · [Open in the dashboard](../../index.html#req/need/irq)
 
 [ARD-06](ARD-06.md) → [SOC-06](SOC-06.md) → [SS-MGMT](SS-MGMT.md) → [IP-hbf-irq](IP-hbf-irq.md) → V-hbf-irq
 
-Physical design · [hbf_mgt](PNR-hbf_mgt.md)
+## Source and evidence
+
+[hbf_requirements.toml L259](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/ontology/hbf_requirements.toml#L259) · [HBF 0.7.0 p.55](../../raw/hbf.pdf#page=55)
+
+Integration test · [Device management](SS-MGMT.md)
+
+### Physical targets
+
+[hbf_mgt](PNR-hbf_mgt.md) · Block accepted
 
 ## 설계 기록 · 호스트 인터럽트
 

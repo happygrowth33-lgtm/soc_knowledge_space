@@ -10,6 +10,12 @@ Keep the command and its payload unchanged until the receiving side accepts it.
 
 Physical design · [hbf_cmd](PNR-hbf_cmd.md) · [hbf_dat](PNR-hbf_dat.md)
 
+## Source and acceptance
+
+[hbf_die.md L92](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/hbf_die.md#L92) · [HBF 0.7.0 p.19](../../raw/hbf.pdf#page=19)
+
+Review the [subsystem test](SS-CMD.md) and [Passed](V-nand-N02.md) for this requirement.
+
 ## 설계 기록 · 명령 정체 중 페이로드 유지
 
 [홈](../../README.md) · [전체 목록](index.md) · [판정 기준](../method.md) · [원문 목록](../../raw/README.md)

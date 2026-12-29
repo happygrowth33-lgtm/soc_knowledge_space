@@ -10,6 +10,12 @@ Measure retention on powered devices at the specified temperature and wear level
 
 Physical design · [media](PNR-media.md)
 
+## Source and acceptance
+
+[HBF 0.7.0 p.106](../../raw/hbf.pdf#page=106)
+
+Review the [subsystem test](SS-FTL.md) and [Needs evidence](V-nand-N40.md) for this requirement.
+
 ## 설계 기록 · 고온 대기 중 데이터 보존
 
 [홈](../../README.md) · [전체 목록](index.md) · [판정 기준](../method.md) · [원문 목록](../../raw/README.md)

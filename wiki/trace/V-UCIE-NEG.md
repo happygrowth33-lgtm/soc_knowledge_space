@@ -2,13 +2,23 @@
 
 `V-UCIE-NEG` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 Both partners must select the same 256-byte format with optional bytes. Do not start traffic when the partners cannot agree.
 
 **Proposal · Test planned** · [Open in the dashboard](../../index.html#draft/UCIE-NEG)
 
 [ARD-09](ARD-09.md) → [SOC-09](SOC-09.md) → [SS-STREAM](SS-STREAM.md) → [IP-UCIE-NEG](IP-UCIE-NEG.md) → V-UCIE-NEG
 
-Physical design · [ucie_adapter_wrap](PNR-ucie_adapter_wrap.md) · [hbf_link_dev](PNR-hbf_link_dev.md) · [npu_link_host](PNR-npu_link_host.md)
+## Source and evidence
+
+[UCIe 3.0 §2.0 · PDF p.51](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §2.4 · PDF p.56](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §2.4.4 · PDF p.57](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §3.0 · PDF p.58](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §3.2.1 · PDF p.62](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §3.2.1.1 · PDF p.62](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §3.2.1.2 · PDF p.63](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §3.4 · PDF p.85](https://www.uciexpress.org/3-0-spec-download) · [HBF 0.7.0 p.26](../../raw/hbf.pdf#page=26)
+
+Integration test · [AXI streaming](SS-STREAM.md)
+
+### Physical targets
+
+[ucie_adapter_wrap](PNR-ucie_adapter_wrap.md) · Not run (previously clock tree) · review needed<br>[hbf_link_dev](PNR-hbf_link_dev.md) · Not run (previously block accepted)<br>[npu_link_host](PNR-npu_link_host.md) · Not run (previously clock tree)
 
 ## 설계 기록 · Streaming과 Format 6의 양단 협상
 

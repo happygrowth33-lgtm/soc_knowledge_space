@@ -2,13 +2,23 @@
 
 `V-nand-N19` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 Match the reported page, block and plane sizes to the device and to the address decoder.
 
 **Baseline · Needs evidence** · [Open in the dashboard](../../index.html#req/nand/N19)
 
 [ARD-03](ARD-03.md) → [SOC-03](SOC-03.md) → [SS-MEDIA](SS-MEDIA.md) → [IP-nand-N19](IP-nand-N19.md) → V-nand-N19
 
-Physical design · [media](PNR-media.md)
+## Source and evidence
+
+[hbf_read.md L19](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/hbf_read.md#L19) · [hbf_die.md L43](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/hbf_die.md#L43)
+
+Integration test · [NAND device model](SS-MEDIA.md)
+
+### Physical targets
+
+[media](PNR-media.md) · Separate scope
 
 ## 설계 기록 · 페이지·블록·플레인 형상 일치
 

@@ -10,6 +10,12 @@ Check which management, debug and early download paths are present. Unsupported 
 
 Physical design · [optional](PNR-optional.md) · [software](PNR-software.md)
 
+## Source and acceptance
+
+[UCIe 3.0 §2.5 · PDF p.57](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §4.8 · PDF p.182](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §7.1.2.4 · PDF p.291](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §7.1.2.5 · PDF p.293](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §7.1.2.6 · PDF p.297](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §8.1 · PDF p.303](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §8.2 · PDF p.361](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §8.3 · PDF p.391](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §8.4.1 · PDF p.412](https://www.uciexpress.org/3-0-spec-download)
+
+Review the [subsystem test](SS-LINKFW.md) and [If selected](V-UCIE-MGMT.md) for this requirement.
+
 ## 설계 기록 · 관리 프로토콜과 UDA 선택
 
 [홈](../../README.md) · [전체 목록](index.md) · [판정 기준](../method.md) · [원문 목록](../../raw/README.md)

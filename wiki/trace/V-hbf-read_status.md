@@ -2,6 +2,8 @@
 
 `V-hbf-read_status` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 Distinguish a corrected read from lost data, a blocked request or an invalid address. Moving a page during a retry must never turn a good read into a loss report.
 
 **Review note** · A read could report data loss during a page move. Repeat the test with a host rewrite between attempts.
@@ -10,7 +12,15 @@ Distinguish a corrected read from lost data, a blocked request or an invalid add
 
 [ARD-01](ARD-01.md) → [SOC-01](SOC-01.md) → [SS-READ](SS-READ.md) → [IP-hbf-read_status](IP-hbf-read_status.md) → V-hbf-read_status
 
-Physical design · [hbf_rd_port](PNR-hbf_rd_port.md) · [hbf_blk](PNR-hbf_blk.md) · [hbf_mgt](PNR-hbf_mgt.md)
+## Source and evidence
+
+[hbf_requirements.toml L84](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/ontology/hbf_requirements.toml#L84) · [HBF 0.7.0 p.19](../../raw/hbf.pdf#page=19) · [HBF 0.7.0 p.42](../../raw/hbf.pdf#page=42) · [HBF 0.7.0 p.57](../../raw/hbf.pdf#page=57) · [HBF 0.7.0 p.59](../../raw/hbf.pdf#page=59) · [HBF 0.7.0 p.60](../../raw/hbf.pdf#page=60) · [HBF 0.7.0 p.118](../../raw/hbf.pdf#page=118) · [HBF 0.7.0 p.119](../../raw/hbf.pdf#page=119) · [HBF 0.7.0 p.120](../../raw/hbf.pdf#page=120) · [HBF 0.7.0 p.121](../../raw/hbf.pdf#page=121)
+
+Integration test · [Host reads](SS-READ.md)
+
+### Physical targets
+
+[hbf_rd_port](PNR-hbf_rd_port.md) · Block accepted<br>[hbf_blk](PNR-hbf_blk.md) · Block accepted<br>[hbf_mgt](PNR-hbf_mgt.md) · Block accepted
 
 ## 설계 기록 · 읽기 상태 코드와 오류 보고
 

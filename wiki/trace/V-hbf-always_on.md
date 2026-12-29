@@ -2,13 +2,23 @@
 
 `V-hbf-always_on` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 Read the always-on registers before and after power transitions. Check which values reset and which must survive.
 
 **Baseline · Needs evidence** · [Open in the dashboard](../../index.html#req/need/always_on)
 
 [ARD-06](ARD-06.md) → [SOC-06](SOC-06.md) → [SS-POWER](SS-POWER.md) → [IP-hbf-always_on](IP-hbf-always_on.md) → V-hbf-always_on
 
-Physical design · [hbf_die_aon](PNR-hbf_die_aon.md)
+## Source and evidence
+
+[hbf_requirements.toml L247](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/ontology/hbf_requirements.toml#L247) · [HBF 0.7.0 p.20](../../raw/hbf.pdf#page=20) · [HBF 0.7.0 p.42](../../raw/hbf.pdf#page=42) · [HBF 0.7.0 p.65](../../raw/hbf.pdf#page=65) · [HBF 0.7.0 p.66](../../raw/hbf.pdf#page=66) · [HBF 0.7.0 p.67](../../raw/hbf.pdf#page=67) · [HBF 0.7.0 p.68](../../raw/hbf.pdf#page=68) · [HBF 0.7.0 p.69](../../raw/hbf.pdf#page=69) · [HBF 0.7.0 p.80](../../raw/hbf.pdf#page=80) · [HBF 0.7.0 p.84](../../raw/hbf.pdf#page=84)
+
+Integration test · [Power and reset](SS-POWER.md)
+
+### Physical targets
+
+[hbf_die_aon](PNR-hbf_die_aon.md) · Block accepted
 
 ## 설계 기록 · 상시 전원 레지스터
 

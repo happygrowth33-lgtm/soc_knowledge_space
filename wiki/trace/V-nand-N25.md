@@ -2,13 +2,23 @@
 
 `V-nand-N25` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 Exercise the last valid block and the first invalid one. Invalid requests must never reach a real block.
 
 **Baseline · Needs evidence** · [Open in the dashboard](../../index.html#req/nand/N25)
 
 [ARD-03](ARD-03.md) → [SOC-03](SOC-03.md) → [SS-MEDIA](SS-MEDIA.md) → [IP-nand-N25](IP-nand-N25.md) → V-nand-N25
 
-Physical design · [media](PNR-media.md)
+## Source and evidence
+
+[hbf_die.md L43](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/hbf_die.md#L43) · [hbf_read.md L72](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/hbf_read.md#L72)
+
+Integration test · [NAND device model](SS-MEDIA.md)
+
+### Physical targets
+
+[media](PNR-media.md) · Separate scope
 
 ## 설계 기록 · 존재하지 않는 물리 블록 주소
 

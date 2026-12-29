@@ -2,13 +2,23 @@
 
 `V-hbf-program_fail` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 Report the failure, isolate the affected data and verify that unrelated pages remain readable.
 
 **Baseline · Passed** · [Open in the dashboard](../../index.html#req/need/program_fail)
 
 [ARD-01](ARD-01.md) → [SOC-01](SOC-01.md) → [SS-WRITE](SS-WRITE.md) → [IP-hbf-program_fail](IP-hbf-program_fail.md) → V-hbf-program_fail
 
-Physical design · [hbf_dat](PNR-hbf_dat.md) · [hbf_blk](PNR-hbf_blk.md)
+## Source and evidence
+
+[hbf_requirements.toml L122](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/ontology/hbf_requirements.toml#L122) · [HBF 0.7.0 p.62](../../raw/hbf.pdf#page=62) · [HBF 0.7.0 p.122](../../raw/hbf.pdf#page=122)
+
+Integration test · [Host writes](SS-WRITE.md)
+
+### Physical targets
+
+[hbf_dat](PNR-hbf_dat.md) · Clock tree · review needed<br>[hbf_blk](PNR-hbf_blk.md) · Block accepted
 
 ## 설계 기록 · 프로그램 실패 후 복구
 

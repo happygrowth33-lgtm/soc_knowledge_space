@@ -10,6 +10,12 @@ Keep a safety margin between the warning threshold and the measured disturbance 
 
 Physical design · [media](PNR-media.md)
 
+## Source and acceptance
+
+[HBF 0.7.0 p.106](../../raw/hbf.pdf#page=106) · [HBF 0.7.0 p.118](../../raw/hbf.pdf#page=118)
+
+Review the [subsystem test](SS-FTL.md) and [Needs evidence](V-nand-N43.md) for this requirement.
+
 ## 설계 기록 · 읽기 교란 한계와 리프레시 여유
 
 [홈](../../README.md) · [전체 목록](index.md) · [판정 기준](../method.md) · [원문 목록](../../raw/README.md)

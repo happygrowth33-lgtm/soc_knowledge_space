@@ -2,13 +2,23 @@
 
 `V-nand-N31` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 Return valid corrected data and raise the configured warning when the correction threshold is reached.
 
 **Baseline · Passed** · [Open in the dashboard](../../index.html#req/nand/N31)
 
 [ARD-03](ARD-03.md) → [SOC-03](SOC-03.md) → [SS-ECC](SS-ECC.md) → [IP-nand-N31](IP-nand-N31.md) → V-nand-N31
 
-Physical design · [hbf_ecc_dec](PNR-hbf_ecc_dec.md) · [hbf_dat](PNR-hbf_dat.md)
+## Source and evidence
+
+[hbf_read.md L36](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/hbf_read.md#L36)
+
+Integration test · [Error correction and retry](SS-ECC.md)
+
+### Physical targets
+
+[hbf_ecc_dec](PNR-hbf_ecc_dec.md) · Block accepted<br>[hbf_dat](PNR-hbf_dat.md) · Clock tree · review needed
 
 ## 설계 기록 · 고정정 워드 경고와 데이터 유효성
 

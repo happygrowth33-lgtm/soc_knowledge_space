@@ -2,13 +2,23 @@
 
 `V-UCIE-PARITY` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 Enable and disable the test, inject a fault and try an unsupported partner. Compare counters and make sure normal traffic stays intact.
 
 **Proposal · If selected** · [Open in the dashboard](../../index.html#draft/UCIE-PARITY)
 
 [ARD-09](ARD-09.md) → [SOC-09](SOC-09.md) → [SS-REPLAY](SS-REPLAY.md) → [IP-UCIE-PARITY](IP-UCIE-PARITY.md) → V-UCIE-PARITY
 
-Physical design · [ucie_adapter_wrap](PNR-ucie_adapter_wrap.md)
+## Source and evidence
+
+[UCIe 3.0 §3.9 · PDF p.95](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §9.5.3.9 · PDF p.488](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §9.5.3.10 · PDF p.489](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §9.5.3.11 · PDF p.489](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §9.5.3.12 · PDF p.489](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §9.5.3.13 · PDF p.489](https://www.uciexpress.org/3-0-spec-download)
+
+Integration test · [Link retries](SS-REPLAY.md)
+
+### Physical targets
+
+[ucie_adapter_wrap](PNR-ucie_adapter_wrap.md) · Not run (previously clock tree) · review needed
 
 ## 설계 기록 · 실시간 패리티 시험
 

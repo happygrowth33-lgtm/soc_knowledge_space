@@ -10,6 +10,12 @@ Sweep expert count, activation width and token count. Reject a configuration tha
 
 Physical design · [npu_disp](PNR-npu_disp.md) · [pe_group_fp4](PNR-pe_group_fp4.md) · [system](PNR-system.md)
 
+## Source and acceptance
+
+[soc.md L24](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/soc.md#L24)
+
+Review the [subsystem test](SS-EXEC.md) and [Needs evidence](V-npu-R4.md) for this requirement.
+
 ## 설계 기록 · 전문가 형상·선택 수·활성값 폭
 
 [홈](../../README.md) · [전체 목록](index.md) · [판정 기준](../method.md) · [원문 목록](../../raw/README.md)

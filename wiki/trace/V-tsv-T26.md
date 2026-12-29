@@ -2,13 +2,23 @@
 
 `V-tsv-T26` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 Check stress keep-out areas and bond alignment against the assembly limits.
 
 **Baseline · Needs evidence** · [Open in the dashboard](../../index.html#req/tsv/T26)
 
 [ARD-05](ARD-05.md) → [SOC-05](SOC-05.md) → [SS-PKG](SS-PKG.md) → [IP-tsv-T26](IP-tsv-T26.md) → V-tsv-T26
 
-Physical design · [package](PNR-package.md)
+## Source and evidence
+
+[hbf_test.md L34](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/hbf_test.md#L34)
+
+Integration test · [Die and package](SS-PKG.md)
+
+### Physical targets
+
+[package](PNR-package.md) · Separate scope
 
 ## 설계 기록 · 응력 금지영역과 본딩 정렬
 

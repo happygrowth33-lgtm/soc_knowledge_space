@@ -2,13 +2,23 @@
 
 `V-tsv-T27` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 Measure continuity and resistance before and after temperature cycling.
 
 **Baseline · Needs evidence** · [Open in the dashboard](../../index.html#req/tsv/T27)
 
 [ARD-05](ARD-05.md) → [SOC-05](SOC-05.md) → [SS-PKG](SS-PKG.md) → [IP-tsv-T27](IP-tsv-T27.md) → V-tsv-T27
 
-Physical design · [package](PNR-package.md)
+## Source and evidence
+
+[HBF 0.7.0 p.106](../../raw/hbf.pdf#page=106)
+
+Integration test · [Die and package](SS-PKG.md)
+
+### Physical targets
+
+[package](PNR-package.md) · Separate scope
 
 ## 설계 기록 · 열 사이클 후 접속 신뢰성
 

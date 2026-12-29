@@ -12,6 +12,12 @@ Check skew, supply noise and clock gating at the electrical limits. Compare data
 
 Physical design · [phy](PNR-phy.md) · [package](PNR-package.md)
 
+## Source and acceptance
+
+[UCIe 3.0 §4.1.3 · PDF p.101](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §4.1.4 · PDF p.101](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §5.1.2 · PDF p.185](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §5.5 · PDF p.201](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §5.5.1 · PDF p.202](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §5.6 · PDF p.205](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §5.11 · PDF p.251](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §5.12 · PDF p.253](https://www.uciexpress.org/3-0-spec-download)
+
+Review the [subsystem test](SS-SI.md) and [Blocked](V-UCIE-CLOCK.md) for this requirement.
+
 ## 설계 기록 · 클록·전원·유휴 상태
 
 [홈](../../README.md) · [전체 목록](index.md) · [판정 기준](../method.md) · [원문 목록](../../raw/README.md)

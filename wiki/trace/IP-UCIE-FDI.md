@@ -10,6 +10,12 @@ Delay the receiver handshake during startup. Demonstrate that the first flit rea
 
 Physical design · [ucie_adapter_wrap](PNR-ucie_adapter_wrap.md) · [hbf_base_die_fdi](PNR-hbf_base_die_fdi.md)
 
+## Source and acceptance
+
+[UCIe 3.0 §10.2 · PDF p.539](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §10.2.1 · PDF p.547](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §10.2.2 · PDF p.547](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §10.2.3 · PDF p.547](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §10.2.3.1 · PDF p.547](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §10.2.3.2 · PDF p.548](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §10.2.4 · PDF p.549](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §10.2.6 · PDF p.552](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §10.2.7 · PDF p.552](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §10.2.8 · PDF p.553](https://www.uciexpress.org/3-0-spec-download)
+
+Review the [subsystem test](SS-IFACE.md) and [Test planned](V-UCIE-FDI.md) for this requirement.
+
 ## 설계 기록 · FDI 기동과 수신 활성화
 
 [홈](../../README.md) · [전체 목록](index.md) · [판정 기준](../method.md) · [원문 목록](../../raw/README.md)

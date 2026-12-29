@@ -10,6 +10,12 @@ Measure the start of every voltage ramp relative to the other rails and reset si
 
 Physical design · [package](PNR-package.md)
 
+## Source and acceptance
+
+[HBF 0.7.0 p.82](../../raw/hbf.pdf#page=82)
+
+Review the [subsystem test](SS-POWER.md) and [Needs evidence](V-sys-S01.md) for this requirement.
+
 ## 설계 기록 · 전원 인가 순서와 램프 시작
 
 [홈](../../README.md) · [전체 목록](index.md) · [판정 기준](../method.md) · [원문 목록](../../raw/README.md)

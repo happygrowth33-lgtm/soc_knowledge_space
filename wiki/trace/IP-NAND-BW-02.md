@@ -10,6 +10,12 @@ Stall one logical unit. Check that another unit can make progress while shared b
 
 Physical design · [hbf_cmd](PNR-hbf_cmd.md) · [hbf_dat](PNR-hbf_dat.md) · [hbf_rd_dir](PNR-hbf_rd_dir.md)
 
+## Source and acceptance
+
+[SG3 project model](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/hbf_sg3_plan.md) · [HBF 0.7.0 p.16](../../raw/hbf.pdf#page=16)
+
+Review the [subsystem test](SS-SUPPLY.md) and [Test planned](V-NAND-BW-02.md) for this requirement.
+
 ## 설계 기록 · 다중 플레인·LUN 중첩
 
 [홈](../../README.md) · [전체 목록](index.md) · [판정 기준](../method.md) · [원문 목록](../../raw/README.md)

@@ -2,6 +2,8 @@
 
 `V-UCIE-DISC` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 Compare the reported link capability with the format both ends selected. Confirm how firmware reaches the standard registers from the local address map.
 
 **Review note** · Map the project registers to the standard Link Capability fields.
@@ -10,7 +12,15 @@ Compare the reported link capability with the format both ends selected. Confirm
 
 [ARD-10](ARD-10.md) → [SOC-10](SOC-10.md) → [SS-LINKFW](SS-LINKFW.md) → [IP-UCIE-DISC](IP-UCIE-DISC.md) → V-UCIE-DISC
 
-Physical design · [npu_link_host](PNR-npu_link_host.md) · [software](PNR-software.md)
+## Source and evidence
+
+[UCIe 3.0 §9.0 · PDF p.456](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §9.1 · PDF p.456](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §9.2 · PDF p.457](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §9.3 · PDF p.457](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §9.5 · PDF p.462](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §9.5.1.4 · PDF p.466](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §9.5.1.6 · PDF p.470](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §9.5.3 · PDF p.482](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §9.5.3.1 · PDF p.482](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §9.5.3.14 · PDF p.490](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §9.5.3.15 · PDF p.490](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §9.5.3.22 · PDF p.492](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §9.6 · PDF p.519](https://www.uciexpress.org/3-0-spec-download) · [HBF 0.7.0 p.26](../../raw/hbf.pdf#page=26)
+
+Integration test · [Link management](SS-LINKFW.md)
+
+### Physical targets
+
+[npu_link_host](PNR-npu_link_host.md) · Not run (previously clock tree)<br>[software](PNR-software.md) · Not applicable
 
 ## 설계 기록 · Streaming 소프트웨어 발견 경로
 

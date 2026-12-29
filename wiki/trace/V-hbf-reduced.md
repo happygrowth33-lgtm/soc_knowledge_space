@@ -2,13 +2,23 @@
 
 `V-hbf-reduced` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 Check the retirement map and usable capacity before and after a restart. Reject every access to a retired address.
 
 **Baseline · Needs evidence** · [Open in the dashboard](../../index.html#req/need/reduced)
 
 [ARD-03](ARD-03.md) → [SOC-03](SOC-03.md) → [SS-FTL](SS-FTL.md) → [IP-hbf-reduced](IP-hbf-reduced.md) → V-hbf-reduced
 
-Physical design · [hbf_blk](PNR-hbf_blk.md) · [hbf_mgt](PNR-hbf_mgt.md)
+## Source and evidence
+
+[hbf_requirements.toml L160](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/ontology/hbf_requirements.toml#L160) · [HBF 0.7.0 p.43](../../raw/hbf.pdf#page=43) · [HBF 0.7.0 p.50](../../raw/hbf.pdf#page=50) · [HBF 0.7.0 p.51](../../raw/hbf.pdf#page=51) · [HBF 0.7.0 p.62](../../raw/hbf.pdf#page=62) · [HBF 0.7.0 p.76](../../raw/hbf.pdf#page=76) · [HBF 0.7.0 p.120](../../raw/hbf.pdf#page=120) · [HBF 0.7.0 p.121](../../raw/hbf.pdf#page=121)
+
+Integration test · [Block management](SS-FTL.md)
+
+### Physical targets
+
+[hbf_blk](PNR-hbf_blk.md) · Block accepted<br>[hbf_mgt](PNR-hbf_mgt.md) · Block accepted
 
 ## 설계 기록 · 퇴역 블록 지도 유지
 

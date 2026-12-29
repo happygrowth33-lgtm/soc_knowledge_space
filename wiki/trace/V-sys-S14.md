@@ -2,13 +2,23 @@
 
 `V-sys-S14` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 Stop a sensor or delay its updates and verify that the controller enters the specified safe state.
 
 **Baseline · Needs evidence** · [Open in the dashboard](../../index.html#req/sys/S14)
 
 [ARD-06](ARD-06.md) → [SOC-06](SOC-06.md) → [SS-THERM](SS-THERM.md) → [IP-sys-S14](IP-sys-S14.md) → V-sys-S14
 
-Physical design · [hbf_mgt](PNR-hbf_mgt.md) · [package](PNR-package.md)
+## Source and evidence
+
+[HBF 0.7.0 p.21](../../raw/hbf.pdf#page=21)
+
+Integration test · [Thermal control](SS-THERM.md)
+
+### Physical targets
+
+[hbf_mgt](PNR-hbf_mgt.md) · Block accepted<br>[package](PNR-package.md) · Separate scope
 
 ## 설계 기록 · 센서 고장과 갱신 지연 대응
 

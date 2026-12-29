@@ -2,6 +2,8 @@
 
 `V-UCIE-SBPHY` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 At 800 MT/s, check at least 200 ps of setup and hold around the falling edge. Exercise permitted requests while the main clock is stopped.
 
 **Review note** · Confirm the package load and I/O cell specifications.
@@ -10,7 +12,15 @@ At 800 MT/s, check at least 200 ps of setup and hold around the falling edge. Ex
 
 [ARD-10](ARD-10.md) → [SOC-10](SOC-10.md) → [SS-SI](SS-SI.md) → [IP-UCIE-SBPHY](IP-UCIE-SBPHY.md) → V-UCIE-SBPHY
 
-Physical design · [phy](PNR-phy.md) · [package](PNR-package.md)
+## Source and evidence
+
+[UCIe 3.0 §4.1.5 · PDF p.102](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §5.13 · PDF p.254](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §5.13.1 · PDF p.254](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §5.13.2 · PDF p.255](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §5.14 · PDF p.255](https://www.uciexpress.org/3-0-spec-download) · [HBF 0.7.0 p.27](../../raw/hbf.pdf#page=27)
+
+Integration test · [Signal integrity](SS-SI.md)
+
+### Physical targets
+
+[phy](PNR-phy.md) · External review<br>[package](PNR-package.md) · External review
 
 ## 설계 기록 · 사이드밴드 전기 경계
 

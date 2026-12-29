@@ -2,13 +2,23 @@
 
 `V-NAND-BW-02` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 Stall one logical unit. Check that another unit can make progress while shared buses, buffers and busy planes have only one owner.
 
 **Proposal · Test planned** · [Open in the dashboard](../../index.html#draft/NAND-BW-02)
 
 [ARD-08](ARD-08.md) → [SOC-08](SOC-08.md) → [SS-SUPPLY](SS-SUPPLY.md) → [IP-NAND-BW-02](IP-NAND-BW-02.md) → V-NAND-BW-02
 
-Physical design · [hbf_cmd](PNR-hbf_cmd.md) · [hbf_dat](PNR-hbf_dat.md) · [hbf_rd_dir](PNR-hbf_rd_dir.md)
+## Source and evidence
+
+[SG3 project model](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/hbf_sg3_plan.md) · [HBF 0.7.0 p.16](../../raw/hbf.pdf#page=16)
+
+Integration test · [NAND bandwidth](SS-SUPPLY.md)
+
+### Physical targets
+
+[hbf_cmd](PNR-hbf_cmd.md) · Not run (previously block accepted)<br>[hbf_dat](PNR-hbf_dat.md) · Not run (previously clock tree) · review needed<br>[hbf_rd_dir](PNR-hbf_rd_dir.md) · Not run (previously block accepted) · review needed
 
 ## 설계 기록 · 다중 플레인·LUN 중첩
 

@@ -2,13 +2,23 @@
 
 `V-nand-N38` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 Compare the current, average and maximum program/erase counts against the reference counters.
 
 **Baseline · Passed** · [Open in the dashboard](../../index.html#req/nand/N38)
 
 [ARD-03](ARD-03.md) → [SOC-03](SOC-03.md) → [SS-FTL](SS-FTL.md) → [IP-nand-N38](IP-nand-N38.md) → V-nand-N38
 
-Physical design · [hbf_blk](PNR-hbf_blk.md) · [hbf_mgt](PNR-hbf_mgt.md)
+## Source and evidence
+
+[HBF 0.7.0 p.69](../../raw/hbf.pdf#page=69) · [HBF 0.7.0 p.106](../../raw/hbf.pdf#page=106)
+
+Integration test · [Block management](SS-FTL.md)
+
+### Physical targets
+
+[hbf_blk](PNR-hbf_blk.md) · Block accepted<br>[hbf_mgt](PNR-hbf_mgt.md) · Block accepted
 
 ## 설계 기록 · 한계 및 평균 P/E 횟수 조회
 

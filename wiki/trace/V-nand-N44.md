@@ -2,13 +2,23 @@
 
 `V-nand-N44` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 Check neighboring pages after a write, a failed program and an interrupted program.
 
 **Baseline · Needs evidence** · [Open in the dashboard](../../index.html#req/nand/N44)
 
 [ARD-03](ARD-03.md) → [SOC-03](SOC-03.md) → [SS-FTL](SS-FTL.md) → [IP-nand-N44](IP-nand-N44.md) → V-nand-N44
 
-Physical design · [media](PNR-media.md)
+## Source and evidence
+
+[HBF 0.7.0 p.106](../../raw/hbf.pdf#page=106)
+
+Integration test · [Block management](SS-FTL.md)
+
+### Physical targets
+
+[media](PNR-media.md) · Separate scope
 
 ## 설계 기록 · 인접 셀 프로그램 교란과 부분 손상
 

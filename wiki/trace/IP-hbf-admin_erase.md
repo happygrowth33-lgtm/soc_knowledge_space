@@ -10,6 +10,12 @@ Remove old data from the selected channel or zone. Check concurrent reads and ve
 
 Physical design · [hbf_mgt](PNR-hbf_mgt.md)
 
+## Source and acceptance
+
+[hbf_requirements.toml L204](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/ontology/hbf_requirements.toml#L204) · [HBF 0.7.0 p.43](../../raw/hbf.pdf#page=43) · [HBF 0.7.0 p.45](../../raw/hbf.pdf#page=45) · [HBF 0.7.0 p.46](../../raw/hbf.pdf#page=46) · [HBF 0.7.0 p.124](../../raw/hbf.pdf#page=124)
+
+Review the [subsystem test](SS-MGMT.md) and [Passed](V-hbf-admin_erase.md) for this requirement.
+
 ## 설계 기록 · 보안 소거
 
 [홈](../../README.md) · [전체 목록](index.md) · [판정 기준](../method.md) · [원문 목록](../../raw/README.md)

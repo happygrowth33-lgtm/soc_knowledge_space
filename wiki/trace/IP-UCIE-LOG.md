@@ -10,6 +10,12 @@ Capture the channel, timestamp, header and PHY error details. Check simultaneous
 
 Physical design · [npu_link_host](PNR-npu_link_host.md) · [software](PNR-software.md)
 
+## Source and acceptance
+
+[UCIe 3.0 §9.5.3.2 · PDF p.482](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §9.5.3.3 · PDF p.483](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §9.5.3.4 · PDF p.484](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §9.5.3.5 · PDF p.484](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §9.5.3.6 · PDF p.485](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §9.5.3.7 · PDF p.485](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §9.5.3.8 · PDF p.486](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §9.5.3.34 · PDF p.500](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §9.5.3.35 · PDF p.501](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §9.6 · PDF p.519](https://www.uciexpress.org/3-0-spec-download)
+
+Review the [subsystem test](SS-LINKFW.md) and [Test planned](V-UCIE-LOG.md) for this requirement.
+
 ## 설계 기록 · 오류 분류·원인 보존과 IRQ
 
 [홈](../../README.md) · [전체 목록](index.md) · [판정 기준](../method.md) · [원문 목록](../../raw/README.md)

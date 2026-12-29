@@ -10,6 +10,12 @@ Mix 8K and 114K contexts in the same scheduling table and measure the cost of al
 
 Physical design · [model](PNR-model.md)
 
+## Source and acceptance
+
+[soc.md L27](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/soc.md#L27)
+
+Review the [subsystem test](SS-EXEC.md) and [Needs evidence](V-npu-R7.md) for this requirement.
+
 ## 설계 기록 · 길이가 다른 요청의 동시 실행
 
 [홈](../../README.md) · [전체 목록](index.md) · [판정 기준](../method.md) · [원문 목록](../../raw/README.md)

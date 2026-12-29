@@ -2,13 +2,23 @@
 
 `V-sys-S17` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 Exercise all documented control paths and verify that a disabled test port remains inaccessible.
 
 **Baseline · Needs evidence** · [Open in the dashboard](../../index.html#req/sys/S17)
 
 [ARD-06](ARD-06.md) → [SOC-06](SOC-06.md) → [SS-TEST](SS-TEST.md) → [IP-sys-S17](IP-sys-S17.md) → V-sys-S17
 
-Physical design · [missing](PNR-missing.md)
+## Source and evidence
+
+[HBF 0.7.0 p.88](../../raw/hbf.pdf#page=88)
+
+Integration test · [Test and access control](SS-TEST.md)
+
+### Physical targets
+
+[missing](PNR-missing.md) · Separate scope
 
 ## 설계 기록 · DA 비활성 조건에서 우회 접근 차단
 

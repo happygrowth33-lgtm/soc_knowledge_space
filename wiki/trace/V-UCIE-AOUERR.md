@@ -2,6 +2,8 @@
 
 `V-UCIE-AOUERR` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 Confirm the encoding with the other endpoint before assigning a reserved code. Each failed transaction must close exactly once.
 
 **Review note** · Appendix D of AoU 0.8 leaves the separate Error encoding unclear. Confirm the encoding before implementing it.
@@ -10,7 +12,15 @@ Confirm the encoding with the other endpoint before assigning a reserved code. E
 
 [ARD-09](ARD-09.md) → [SOC-09](SOC-09.md) → [SS-STREAM](SS-STREAM.md) → [IP-UCIE-AOUERR](IP-UCIE-AOUERR.md) → V-UCIE-AOUERR
 
-Physical design · [hbf_link_dev](PNR-hbf_link_dev.md) · [npu_link_host](PNR-npu_link_host.md) · [missing](PNR-missing.md)
+## Source and evidence
+
+[UCIe 3.0 §2.4 · PDF p.56](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §11.1 · PDF p.580](https://www.uciexpress.org/3-0-spec-download) · [HBF 0.7.0 p.78](../../raw/hbf.pdf#page=78) · [AoU 0.8 p.61](https://cdn.sanity.io/files/jpb4ed5r/production/25de1707769f21e4a3916103371d1fb419cadac0.pdf#page=61) · [AoU 0.8 p.67](https://cdn.sanity.io/files/jpb4ed5r/production/25de1707769f21e4a3916103371d1fb419cadac0.pdf#page=67)
+
+Integration test · [AXI streaming](SS-STREAM.md)
+
+### Physical targets
+
+[hbf_link_dev](PNR-hbf_link_dev.md) · Not run (previously block accepted)<br>[npu_link_host](PNR-npu_link_host.md) · Not run (previously clock tree)<br>[missing](PNR-missing.md) · Unassigned
 
 ## 설계 기록 · AoU 오류 메시지 책임
 

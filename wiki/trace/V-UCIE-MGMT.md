@@ -2,13 +2,23 @@
 
 `V-UCIE-MGMT` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 Check which management, debug and early download paths are present. Unsupported requests must leave the link and device state unchanged.
 
 **Proposal · If selected** · [Open in the dashboard](../../index.html#draft/UCIE-MGMT)
 
 [ARD-10](ARD-10.md) → [SOC-10](SOC-10.md) → [SS-LINKFW](SS-LINKFW.md) → [IP-UCIE-MGMT](IP-UCIE-MGMT.md) → V-UCIE-MGMT
 
-Physical design · [optional](PNR-optional.md) · [software](PNR-software.md)
+## Source and evidence
+
+[UCIe 3.0 §2.5 · PDF p.57](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §4.8 · PDF p.182](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §7.1.2.4 · PDF p.291](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §7.1.2.5 · PDF p.293](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §7.1.2.6 · PDF p.297](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §8.1 · PDF p.303](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §8.2 · PDF p.361](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §8.3 · PDF p.391](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §8.4.1 · PDF p.412](https://www.uciexpress.org/3-0-spec-download)
+
+Integration test · [Link management](SS-LINKFW.md)
+
+### Physical targets
+
+[optional](PNR-optional.md) · Unassigned<br>[software](PNR-software.md) · Not applicable
 
 ## 설계 기록 · 관리 프로토콜과 UDA 선택
 

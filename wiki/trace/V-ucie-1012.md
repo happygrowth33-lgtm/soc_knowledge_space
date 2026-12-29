@@ -2,13 +2,23 @@
 
 `V-ucie-1012` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 Compare the link’s advertised capabilities with the configuration that firmware discovers and the mode the endpoints select.
 
 **Baseline · Needs evidence** · [Open in the dashboard](../../index.html#req/ucie/1012)
 
 [ARD-02](ARD-02.md) → [SOC-02](SOC-02.md) → [SS-ADAPTER](SS-ADAPTER.md) → [IP-ucie-1012](IP-ucie-1012.md) → V-ucie-1012
 
-Physical design · [ucie_adapter_wrap](PNR-ucie_adapter_wrap.md)
+## Source and evidence
+
+[HBF 0.7.0 p.26](../../raw/hbf.pdf#page=26)
+
+Integration test · [UCIe adapter and PHY](SS-ADAPTER.md)
+
+### Physical targets
+
+[ucie_adapter_wrap](PNR-ucie_adapter_wrap.md) · Clock tree · review needed
 
 ## 설계 기록 · Link Capability 조회
 

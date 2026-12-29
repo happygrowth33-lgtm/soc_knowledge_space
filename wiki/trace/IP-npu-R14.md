@@ -10,6 +10,12 @@ When the next layer record arrives 8.5 µs early, the controller must keep the e
 
 Physical design · [software](PNR-software.md)
 
+## Source and acceptance
+
+[soc.md L32](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/soc.md#L32)
+
+Review the [subsystem test](SS-FW.md) and [Needs evidence](V-npu-R14.md) for this requirement.
+
 ## 설계 기록 · 전문가 엔진의 제어 대기 방지
 
 [홈](../../README.md) · [전체 목록](index.md) · [판정 기준](../method.md) · [원문 목록](../../raw/README.md)

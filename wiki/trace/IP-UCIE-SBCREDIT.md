@@ -10,6 +10,12 @@ Exhaust credits, stall the partner and resume traffic. Check for missing replies
 
 Physical design · [ucie_adapter_wrap](PNR-ucie_adapter_wrap.md) · [hbf_sbreg_host](PNR-hbf_sbreg_host.md)
 
+## Source and acceptance
+
+[UCIe 3.0 §7.1.3 · PDF p.297](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §7.1.3.1 · PDF p.298](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §7.1.3.2 · PDF p.298](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §7.1.3.3 · PDF p.298](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §7.1.4 · PDF p.302](https://www.uciexpress.org/3-0-spec-download)
+
+Review the [subsystem test](SS-SB.md) and [Test planned](V-UCIE-SBCREDIT.md) for this requirement.
+
 ## 설계 기록 · 사이드밴드 진행·무결성
 
 [홈](../../README.md) · [전체 목록](index.md) · [판정 기준](../method.md) · [원문 목록](../../raw/README.md)

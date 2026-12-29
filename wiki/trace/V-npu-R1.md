@@ -2,13 +2,23 @@
 
 `V-npu-R1` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 With four channels and 32 rows, compare bandwidth before and after the mesh. Each channel should reach 191.5 GB/s for M4 and 191.3 GB/s for V4.1-Flash.
 
 **Baseline · Needs evidence** · [Open in the dashboard](../../index.html#req/npu/R1)
 
 [ARD-04](ARD-04.md) → [SOC-04](SOC-04.md) → [SS-EXEC](SS-EXEC.md) → [IP-npu-R1](IP-npu-R1.md) → V-npu-R1
 
-Physical design · [npu_disp](PNR-npu_disp.md) · [pe_group_fp4](PNR-pe_group_fp4.md) · [system](PNR-system.md)
+## Source and evidence
+
+[soc.md L21](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/soc.md#L21)
+
+Integration test · [Expert and attention engines](SS-EXEC.md)
+
+### Physical targets
+
+[npu_disp](PNR-npu_disp.md) · Block accepted<br>[pe_group_fp4](PNR-pe_group_fp4.md) · Block accepted<br>[system](PNR-system.md) · Separate scope
 
 ## 설계 기록 · 전문가 가중치 공급 대역폭
 

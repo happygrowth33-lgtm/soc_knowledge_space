@@ -2,13 +2,23 @@
 
 `V-sys-S09` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 Cross each threshold in both directions and verify the selected thermal state and recovery point.
 
 **Baseline · Passed** · [Open in the dashboard](../../index.html#req/sys/S09)
 
 [ARD-06](ARD-06.md) → [SOC-06](SOC-06.md) → [SS-THERM](SS-THERM.md) → [IP-sys-S09](IP-sys-S09.md) → V-sys-S09
 
-Physical design · [hbf_mgt](PNR-hbf_mgt.md) · [hbf_die_aon](PNR-hbf_die_aon.md)
+## Source and evidence
+
+[HBF 0.7.0 p.107](../../raw/hbf.pdf#page=107) · [HBF 0.7.0 p.108](../../raw/hbf.pdf#page=108)
+
+Integration test · [Thermal control](SS-THERM.md)
+
+### Physical targets
+
+[hbf_mgt](PNR-hbf_mgt.md) · Block accepted<br>[hbf_die_aon](PNR-hbf_die_aon.md) · Block accepted
 
 ## 설계 기록 · 온도 경계의 스로틀 상태 전이
 

@@ -12,6 +12,12 @@ Use the 10⁻¹⁵ limit for the 32 GT/s advanced package. Report bits tested, e
 
 Physical design · [ucie_adapter_wrap](PNR-ucie_adapter_wrap.md) · [phy](PNR-phy.md)
 
+## Source and acceptance
+
+[UCIe 3.0 §3.8 · PDF p.93](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §5.10 · PDF p.250](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §3.2.1.2 · PDF p.63](https://www.uciexpress.org/3-0-spec-download)
+
+Review the [subsystem test](SS-SI.md) and [Blocked](V-UCIE-BER.md) for this requirement.
+
 ## 설계 기록 · BER 경계와 재전송 능력
 
 [홈](../../README.md) · [전체 목록](index.md) · [판정 기준](../method.md) · [원문 목록](../../raw/README.md)

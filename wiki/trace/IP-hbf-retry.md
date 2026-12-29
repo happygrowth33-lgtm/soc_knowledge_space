@@ -10,6 +10,12 @@ Check both host and device retries. At every step, verify the requested level, r
 
 Physical design · [hbf_rd_dir](PNR-hbf_rd_dir.md) · [hbf_rd_core](PNR-hbf_rd_core.md)
 
+## Source and acceptance
+
+[hbf_requirements.toml L90](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/ontology/hbf_requirements.toml#L90) · [HBF 0.7.0 p.41](../../raw/hbf.pdf#page=41) · [HBF 0.7.0 p.57](../../raw/hbf.pdf#page=57) · [HBF 0.7.0 p.59](../../raw/hbf.pdf#page=59) · [HBF 0.7.0 p.60](../../raw/hbf.pdf#page=60) · [HBF 0.7.0 p.120](../../raw/hbf.pdf#page=120)
+
+Review the [subsystem test](SS-ECC.md) and [Needs evidence](V-hbf-retry.md) for this requirement.
+
 ## 설계 기록 · 읽기 전압을 바꿔 재시도
 
 [홈](../../README.md) · [전체 목록](index.md) · [판정 기준](../method.md) · [원문 목록](../../raw/README.md)

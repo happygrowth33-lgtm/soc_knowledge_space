@@ -10,6 +10,12 @@ Check that the repair table assigns no spare twice and reports unmapped faults.
 
 Physical design · [missing](PNR-missing.md)
 
+## Source and acceptance
+
+[HBF 0.7.0 p.15](../../raw/hbf.pdf#page=15) · [HBF 0.7.0 p.19](../../raw/hbf.pdf#page=19)
+
+Review the [subsystem test](SS-REPAIR.md) and [Needs evidence](V-tsv-T10.md) for this requirement.
+
 ## 설계 기록 · 불량선과 예비선의 대응표
 
 [홈](../../README.md) · [전체 목록](index.md) · [판정 기준](../method.md) · [원문 목록](../../raw/README.md)

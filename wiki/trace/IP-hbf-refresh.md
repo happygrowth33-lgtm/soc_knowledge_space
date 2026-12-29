@@ -10,6 +10,12 @@ Trigger a rewrite at the read or retention limit. Verify data, counters and conc
 
 Physical design · [hbf_blk](PNR-hbf_blk.md) · [hbf_dat](PNR-hbf_dat.md)
 
+## Source and acceptance
+
+[hbf_requirements.toml L178](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/ontology/hbf_requirements.toml#L178) · [HBF 0.7.0 p.15](../../raw/hbf.pdf#page=15) · [HBF 0.7.0 p.106](../../raw/hbf.pdf#page=106) · [HBF 0.7.0 p.118](../../raw/hbf.pdf#page=118)
+
+Review the [subsystem test](SS-FTL.md) and [Needs evidence](V-hbf-refresh.md) for this requirement.
+
 ## 설계 기록 · 보존을 위한 데이터 재기록
 
 [홈](../../README.md) · [전체 목록](index.md) · [판정 기준](../method.md) · [원문 목록](../../raw/README.md)

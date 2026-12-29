@@ -2,6 +2,8 @@
 
 `V-hbf-power_up` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 Apply power, clocks and resets in order. Hold traffic until the channel and link have both completed startup.
 
 **Review note** · A startup test stopped before the link was ready. Later startup tests covered a narrower setup. Repeat the original sequence across the stack.
@@ -10,7 +12,15 @@ Apply power, clocks and resets in order. Hold traffic until the channel and link
 
 [ARD-06](ARD-06.md) → [SOC-06](SOC-06.md) → [SS-POWER](SS-POWER.md) → [IP-hbf-power_up](IP-hbf-power_up.md) → V-hbf-power_up
 
-Physical design · [hbf_die_aon](PNR-hbf_die_aon.md) · [hbf_boot](PNR-hbf_boot.md)
+## Source and evidence
+
+[hbf_requirements.toml L279](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/ontology/hbf_requirements.toml#L279) · [HBF 0.7.0 p.19](../../raw/hbf.pdf#page=19) · [HBF 0.7.0 p.20](../../raw/hbf.pdf#page=20) · [HBF 0.7.0 p.26](../../raw/hbf.pdf#page=26) · [HBF 0.7.0 p.70](../../raw/hbf.pdf#page=70) · [HBF 0.7.0 p.80](../../raw/hbf.pdf#page=80) · [HBF 0.7.0 p.81](../../raw/hbf.pdf#page=81) · [HBF 0.7.0 p.82](../../raw/hbf.pdf#page=82) · [HBF 0.7.0 p.83](../../raw/hbf.pdf#page=83) · [HBF 0.7.0 p.84](../../raw/hbf.pdf#page=84) · [HBF 0.7.0 p.85](../../raw/hbf.pdf#page=85)
+
+Integration test · [Power and reset](SS-POWER.md)
+
+### Physical targets
+
+[hbf_die_aon](PNR-hbf_die_aon.md) · Block accepted<br>[hbf_boot](PNR-hbf_boot.md) · Block accepted
 
 ## 설계 기록 · 전원 인가와 READY 진입
 

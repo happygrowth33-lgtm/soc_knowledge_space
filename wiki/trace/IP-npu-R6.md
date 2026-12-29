@@ -10,6 +10,12 @@ Sweep the key spacing, dimensions, heads and selection count. Compare each ranke
 
 Physical design · [block_topk](PNR-block_topk.md)
 
+## Source and acceptance
+
+[soc.md L26](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/soc.md#L26)
+
+Review the [subsystem test](SS-EXEC.md) and [Needs evidence](V-npu-R6.md) for this requirement.
+
 ## 설계 기록 · 인덱스 검색과 상위 블록 선택
 
 [홈](../../README.md) · [전체 목록](index.md) · [판정 기준](../method.md) · [원문 목록](../../raw/README.md)

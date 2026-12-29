@@ -2,13 +2,23 @@
 
 `V-npu-R10` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 For a 4 KiB return, the 99th percentile may take up to 600 cycles for attention, 400 for matrix work and 1,800 at peak ring contention.
 
 **Baseline · Needs evidence** · [Open in the dashboard](../../index.html#req/npu/R10)
 
 [ARD-04](ARD-04.md) → [SOC-04](SOC-04.md) → [SS-NOC](SS-NOC.md) → [IP-npu-R10](IP-npu-R10.md) → V-npu-R10
 
-Physical design · [system](PNR-system.md)
+## Source and evidence
+
+[soc.md L29](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/soc.md#L29)
+
+Integration test · [Memory traffic](SS-NOC.md)
+
+### Physical targets
+
+[system](PNR-system.md) · Separate scope
 
 ## 설계 기록 · 블록 반환 지연의 99백분위수
 

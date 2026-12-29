@@ -1,0 +1,100 @@
+# Project review plans, distinct from vendor requirements and recorded test outcomes.
+[ARD-01]
+question = "Can one HBF stack feed the host at speed grade 3?"
+basis = "HBF@15 HBF@16 HBF@56 HBF@58 MODEL@9"
+rationale = "The compute dies need a predictable stream of expert weights. A fast channel can hide a bottleneck in the shared path, so the stack has to be measured as a whole."
+boundary = "Table 2 gives 64 lanes × 32 GT/s ÷ 8 = 256 GB/s raw per channel. At 75% efficiency this is 192 GB/s per channel. Table 4 gives 3.072 TB/s as the SG3 maximum. We use decimal units here. Page 15 uses TiB/s."
+acceptance = "Run 16 independent channels together. Count each verified payload byte once between common start and stop markers. Every channel must reach 192 GB/s and the sum must reach 3.072 TB/s in that interval. Also check response order, page boundaries and errors."
+firmware = "Capture the negotiated grade, port count, start and stop times, completed bytes, retries and thermal state for every channel. Report the minimum channel rate as well as the total."
+open = "Agree on the measurement duration and cooling conditions. A one-channel simulation and a short cold run cannot establish the long-run rate. ARD-08 covers media and thermal limits."
+related = ["ARD-04","ARD-06","ARD-08"]
+
+[ARD-02]
+question = "Can an independent host exchange HBF traffic without losing a request?"
+basis = "HBF@26 HBF@55 HBF@78 UCIE@2.4.4 UCIE@3.7 UCIE@3.8 AOU@61"
+rationale = "A link can start successfully and still use the wrong message format. The host must recognize the flash profile, route every response to its requester and recover after an error."
+boundary = "Use Streaming Format 6 and the candidate AoU HBF profile. Appendix D of AoU 0.8 is a draft. The project currently selects the Basic Profile. Keep private retry extensions disabled for the interoperability run."
+acceptance = "Start both ends in either order, delay Sync and request retraining while traffic is in flight. Compare all accepted transactions against an independent model. Require zero premature transfers, missing replies, duplicates, altered payloads or wrong IDs."
+firmware = "Record both advertised profiles, the negotiated mode, startup events, retry counters and the first failing transaction. Preserve the trace before resetting either partner."
+open = "Resolve the early-request failure and agree on the draft Error message encoding. The CRC unit check and the KV260 diagnostic do not close the partner test."
+related = ["ARD-01","ARD-09","ARD-10"]
+
+[ARD-03]
+question = "Can the host trust a page after a retry, remap or restart?"
+basis = "HBF@19 HBF@59 HBF@60 HBF@72 HBF@85 READ@38 DIE@151"
+rationale = "A flash page can move while a read is being retried. An older physical address can return plausible bytes from a different version or cause a false data-loss report."
+boundary = "Track the logical address, physical block, mapping generation and retry level independently. The project models 4 KiB pages. Real cell distributions and retention limits depend on the selected die."
+acceptance = "Move or rewrite a page between attempts and cut power on both sides of each mapping update. Require one complete mapping after restart. Reads must return the expected committed version or a defined error. No stale success, torn page or false loss is acceptable."
+firmware = "Save RDCFG, BLKCFG, COPY, the retry level and the faulting address. Record the original and replacement block before retrying. Preserve the last-spare warning and the retirement map."
+open = "Automatic retry fixes passed three earlier cases. One of 64 transfers still returned 0x4 when the host rewrote the page between commands. Define version handling across distinct host requests and repeat that test."
+related = ["ARD-01","ARD-06","ARD-08"]
+
+[ARD-04]
+question = "Can one NPU configuration run both target models correctly and on time?"
+basis = "SOC@21 SOC@23 SOC@28 SOC@29 SOC@33 MODEL@9"
+rationale = "A model change should require new weights and settings without rebuilding the chip or the controller firmware. Each engine and memory path must keep up when traffic overlaps."
+boundary = "Use MiniMax M4 and DeepSeek-V4.1-Flash. Compare the same RTL parameters and firmware binary, with distinct model inputs. Treat chain-model utilization, bench throughput and a complete inference run as separate results."
+acceptance = "Run both models against versioned references. Check layer outputs, issue deadlines and the 99th percentile of memory latency under contention. Replay a step after a recoverable page fault and require a bit-for-bit match with the clean run."
+firmware = "Log the firmware digest, model descriptor, engine settings, layer issue cycles, busy time and step identifier. Pair each result with its reference run and the same input batch."
+open = "Populate the missing engine settings in the M4 and V4.1 run tables. The two reduced workloads and the R8 chain-model result leave the full workload review open."
+related = ["ARD-01","ARD-03","ARD-06"]
+
+[ARD-05]
+question = "Can the assembled stack detect, repair and isolate damaged connections?"
+basis = "HBF@15 HBF@19 HBF@86 HBF@110 TEST@30 TEST@34"
+rationale = "A wiring error between dies can corrupt every page on an otherwise functional channel. The test must locate a fault and prove that both ends use the same replacement."
+boundary = "The HBF specification calls for defect detection and redundancy mapping. One spare for 32 signals is a project proposal. Its coverage, area and yield require separate evidence."
+acceptance = "Inject every single-wire fault in a repair group. Read the map at both ends, restart and verify the first transfer. When faults exceed spare capacity, prevent use of the bad path and report which group failed. Check the assembled pin map against package data."
+firmware = "Capture repair capabilities, the requested channel, the map before and after repair, the result code and the first post-reset read. Keep diagnostic access available while a path is faulty."
+open = "Obtain the assembly netlist, measured vertical interconnect behavior and thermal cycling results. Block routing cannot establish continuity or yield in the finished package."
+related = ["ARD-03","ARD-06","ARD-10"]
+
+[ARD-06]
+question = "Can firmware start, monitor and recover a partially failed device?"
+basis = "HBF@65 HBF@72 HBF@82 HBF@85 HBF@90 HBF@106 SOC@265"
+rationale = "The controller must keep a healthy stack usable while another channel starts, throttles or fails. Firmware needs a reliable way to distinguish a slow request from a failed operation."
+boundary = "Observe reset, supply and clock sequencing, readiness, management registers, interrupts, temperature limits and test modes. Treat the 500 ms channel timeout in the reviewed configuration separately from the controller’s own polling deadlines."
+acceptance = "Vary reset and power timing, inject a thermal event and fail a stack under load. Reject traffic before readiness, preserve acknowledged data after orderly shutdown and keep healthy channels making progress. No stale response may complete a reused ID."
+firmware = "Snapshot BUCSTS, ISTAT, IMASK and TMON before clearing causes. Write one to clear handled ISTAT bits. Write zero to clear TMON.CES. Preserve the reset cause and the first transaction after recovery."
+open = "Close the power-up and soft-reset blockers. Resolve optional self-test and security scope, then qualify the recovery sequence against the physical power and temperature limits."
+related = ["ARD-02","ARD-03","ARD-05","ARD-10"]
+
+[ARD-07]
+question = "Which NAND devices can we configure without guessing their capabilities?"
+basis = "ONFI@107 ONFI@124 SLC@17 SLC@34 HBF@16"
+rationale = "A public production announcement, a prototype measurement and a device data sheet answer different questions. Firmware needs an explicit profile before enabling operations that change the medium."
+boundary = "Track five profiles separately. SkyHigh SLC is a discovery reference. The two SK hynix entries represent different generations. KIOXIA provides a prototype comparison. The custom HBF core is a design model. The captured interface document is ONFI 2.2."
+acceptance = "Validate identification and redundant parameter pages. Reject inconsistent geometry, unsupported timing and unknown commands before enabling program or erase. Replace the profile and repeat discovery with no stale settings carried forward."
+firmware = "Log device ID, revision, source of each geometry value, checksum results and selected mode. Leave unpublished values unknown. Keep the internal core bus separate from raw ONFI transfers."
+open = "Obtain the exact supplier part, timing limits, spare bytes, LUN concurrency and error model. A generation name alone cannot select a production profile."
+related = ["ARD-03","ARD-08"]
+
+[ARD-08]
+question = "How much bandwidth can the NAND sustain after heat, retries and wear?"
+basis = "HBF@16 HBF@41 HBF@60 HBF@106 HBF@118 MODEL@9 MODEL@10"
+rationale = "The link can reach its peak rate only while the flash can supply valid pages. Cell read time, retries, maintenance and cooling all reduce useful throughput."
+boundary = "At 192 GB/s and 4,096 bytes per page, the ideal lower bound is ceil(rate × read time ÷ page size). A 2 µs read needs 94 planes. A 3 µs read needs 141. The project assumes 128 independently active planes per channel and 2 µs per read."
+acceptance = "Measure verified payload across all channels with ECC, correction retries, mapping maintenance and throttling enabled. Record the cold peak, time to first throttle and steady-state throughput separately. Check data integrity, spare capacity and recovery throughout the run."
+firmware = "Sample TEMP, TMON, correction counts, retry levels, read limits, erase counts and spare usage against the same time base as throughput. Keep clean and aged media results separate."
+open = "At 3 µs the ideal 128-plane ceiling is only 174.76 GB/s per channel. The design’s thermal study also projects about 0.6 TB/s per stack over hours at 8 pJ/bit. Both figures are estimates. Set the product floor only after measuring actual devices and cooling."
+related = ["ARD-01","ARD-03","ARD-06","ARD-07"]
+
+[ARD-09]
+question = "Does the UCIe data path preserve every accepted transaction?"
+basis = "HBF@26 HBF@78 UCIE@3.3.4 UCIE@3.7 UCIE@3.8 UCIE@7.1 UCIE@10.3 AOU@61"
+rationale = "A valid CRC can accompany a replayed or missing transaction. Check the sequence and ownership of each response as well as the bits in each flit."
+boundary = "Start with a single UCIe-A module using Streaming Format 6. Exercise the host, adapter, FDI, RDI and sideband paths. Keep the project’s additional silent-loss objective distinct from the protocol’s specified error model."
+acceptance = "Compare accepted and delivered transactions through stalls, corruption, sequence wrap, replay and retraining. Require one correct completion per accepted request, no delivery of rejected data and a defined recovery outcome for each injected fault."
+firmware = "Record the active format, sequence number, ACK or NAK, retry count, error source and transaction identifier. Keep the ordinary mode and negotiated vendor mode in different runs."
+open = "The ordinary-mode diagnostic delivered incorrect data in all 20 unflagged drop trials and all 20 duplicate trials. Define the required detection mechanism and close the HBF profile and independent-partner tests."
+related = ["ARD-02","ARD-10"]
+
+[ARD-10]
+question = "Will the packaged UCIe link train, recover and interoperate in the field?"
+basis = "HBF@16 HBF@79 UCIE@4.5 UCIE@5.10 UCIE@9.5 UCIE@11.2 UCIE@11.3"
+rationale = "Digital loopback can hide wiring errors, marginal clocks and incompatible capability registers. The final package must work with an independent link partner."
+boundary = "Review the advanced-package x64 link at 32 GT/s. Keep the vertical flash stack distinct from UCIe-3D. Treat higher speeds, alternate widths and optional management modes according to the selected product profile."
+acceptance = "Verify lane order, training, repair and recovery under the selected package conditions. Measure signal margin and raw bit errors with calibrated equipment. Compare advertised features with actual behavior on the independent partner."
+firmware = "Capture the negotiated speed and width, training state, repaired lanes, error counters, link logs and recovery timestamps. Check that unsupported options never appear enabled."
+open = "Package extraction, analog measurements, an independent reference die and agreed statistical confidence for BER are outstanding. A successful KV260 diagnostic does not qualify the physical link."
+related = ["ARD-02","ARD-05","ARD-06","ARD-09"]

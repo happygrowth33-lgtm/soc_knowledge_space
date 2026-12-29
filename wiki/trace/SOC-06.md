@@ -14,6 +14,24 @@ Architecture goal · [ARD-06](ARD-06.md)
 | [Test and access control](SS-TEST.md) | Check permissions for debug, tests and updates. Prevent conflicting operations. |
 | [Product qualification](SS-QUAL.md) | Check manufacturing records and isolate delayed responses and partial failures. |
 
+## How to verify this SoC requirement
+
+[HBF 0.7.0 p.65](../../raw/hbf.pdf#page=65) · [HBF 0.7.0 p.72](../../raw/hbf.pdf#page=72) · [HBF 0.7.0 p.82](../../raw/hbf.pdf#page=82) · [HBF 0.7.0 p.85](../../raw/hbf.pdf#page=85) · [HBF 0.7.0 p.90](../../raw/hbf.pdf#page=90) · [HBF 0.7.0 p.106](../../raw/hbf.pdf#page=106) · [soc.md L265](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/soc.md#L265)
+
+Vary reset and power timing, inject a thermal event and fail a stack under load. Reject traffic before readiness, preserve acknowledged data after orderly shutdown and keep healthy channels making progress. No stale response may complete a reused ID.
+
+50 requirements across 5 subsystems · 2 blocked · 4 deferred · 36 need evidence · 8 passed
+
+| Subsystem | Basis | Example IP | Subsystem pass criterion | IP status | Physical targets |
+| --- | --- | --- | --- | --- | --- |
+| [SS-MGMT · Device management](SS-MGMT.md) | [HBF 0.7.0 p.65](../../raw/hbf.pdf#page=65) · [HBF 0.7.0 p.69](../../raw/hbf.pdf#page=69) · [HBF 0.7.0 p.72](../../raw/hbf.pdf#page=72) | [need/mmio](IP-hbf-mmio.md) | Every supported access matches the field definition. Writing one clears only handled ISTAT causes. Writing zero clears TMON.CES. A concurrent cause is retained. | [Passed](V-hbf-mmio.md) | [hbf_mgt](PNR-hbf_mgt.md) · Block accepted |
+| [SS-POWER · Power and reset](SS-POWER.md) | [HBF 0.7.0 p.70](../../raw/hbf.pdf#page=70) · [HBF 0.7.0 p.82](../../raw/hbf.pdf#page=82) · [HBF 0.7.0 p.85](../../raw/hbf.pdf#page=85) | [need/power_up](IP-hbf-power_up.md) | No flash request is accepted early. A healthy channel meets BUCCAP.TO, 500 ms in this configuration. Failure on one channel leaves the others available. | [Blocked](V-hbf-power_up.md) | [hbf_die_aon](PNR-hbf_die_aon.md) · Block accepted<br>[hbf_boot](PNR-hbf_boot.md) · Block accepted |
+| [SS-THERM · Thermal control](SS-THERM.md) | [HBF 0.7.0 p.106](../../raw/hbf.pdf#page=106) · [HBF 0.7.0 p.107](../../raw/hbf.pdf#page=107) | [need/heat](IP-hbf-heat.md) | The reported state and rate limits match the configured thresholds. Sideband access remains available in severe throttling. Traffic resumes only under the defined recovery conditions. | [Needs evidence](V-hbf-heat.md) | [hbf_mgt](PNR-hbf_mgt.md) · Block accepted<br>[hbf_die_aon](PNR-hbf_die_aon.md) · Block accepted |
+| [SS-TEST · Test and access control](SS-TEST.md) | [HBF 0.7.0 p.90](../../raw/hbf.pdf#page=90) · [HBF 0.7.0 p.98](../../raw/hbf.pdf#page=98) · [hbf_test.md L14](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/hbf_test.md#L14) | [sys/S15](IP-sys-S15.md) | Only the chosen channel responds. Conflicting operations cannot corrupt live state. Normal operations resume after the documented exit sequence. | [Needs evidence](V-sys-S15.md) | [missing](PNR-missing.md) · Separate scope |
+| [SS-QUAL · Product qualification](SS-QUAL.md) | [soc.md L265](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/soc.md#L265) · [hbf_die.md L12](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/hbf_die.md#L12) | [sys/S34](IP-sys-S34.md) | The host identifies the failed stack and source channel, resolves committed work and isolates the fault. Late replies never satisfy a new request. Healthy stacks keep progressing. | [Needs evidence](V-sys-S34.md) | [system](PNR-system.md) · Separate scope |
+
+Open question · Close the power-up and soft-reset blockers. Resolve optional self-test and security scope, then qualify the recovery sequence against the physical power and temperature limits.
+
 ## 설계 기록 · 기동, 운영, 시험과 출하
 
 [홈](../../README.md) · [전체 목록](index.md) · [판정 기준](../method.md) · [원문 목록](../../raw/README.md)

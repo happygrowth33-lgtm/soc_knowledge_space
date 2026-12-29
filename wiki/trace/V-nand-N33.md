@@ -2,13 +2,23 @@
 
 `V-nand-N33` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 Report the observed error rate, sample size and confidence bound for the target workload.
 
 **Baseline · Needs evidence** · [Open in the dashboard](../../index.html#req/nand/N33)
 
 [ARD-03](ARD-03.md) → [SOC-03](SOC-03.md) → [SS-ECC](SS-ECC.md) → [IP-nand-N33](IP-nand-N33.md) → V-nand-N33
 
-Physical design · [media](PNR-media.md)
+## Source and evidence
+
+[HBF 0.7.0 p.106](../../raw/hbf.pdf#page=106)
+
+Integration test · [Error correction and retry](SS-ECC.md)
+
+### Physical targets
+
+[media](PNR-media.md) · Separate scope
 
 ## 설계 기록 · 정정 후 비트 오류율 한계
 

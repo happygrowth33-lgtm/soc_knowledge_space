@@ -10,6 +10,12 @@ Check neighboring pages after a write, a failed program and an interrupted progr
 
 Physical design · [media](PNR-media.md)
 
+## Source and acceptance
+
+[HBF 0.7.0 p.106](../../raw/hbf.pdf#page=106)
+
+Review the [subsystem test](SS-FTL.md) and [Needs evidence](V-nand-N44.md) for this requirement.
+
 ## 설계 기록 · 인접 셀 프로그램 교란과 부분 손상
 
 [홈](../../README.md) · [전체 목록](index.md) · [판정 기준](../method.md) · [원문 목록](../../raw/README.md)

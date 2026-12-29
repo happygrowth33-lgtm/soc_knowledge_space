@@ -11,6 +11,21 @@ Architecture goal · [ARD-02](ARD-02.md)
 | [UCIe adapter and PHY](SS-ADAPTER.md) | Agree on a mode, handle retries and retrain the link. Measure electrical limits on a physical link. |
 | [AXI over UCIe](SS-AOU.md) | Check field widths, flow control and HBF messages against an independent implementation. |
 
+## How to verify this SoC requirement
+
+[HBF 0.7.0 p.26](../../raw/hbf.pdf#page=26) · [HBF 0.7.0 p.55](../../raw/hbf.pdf#page=55) · [HBF 0.7.0 p.78](../../raw/hbf.pdf#page=78) · [UCIe 3.0 §2.4.4 · PDF p.57](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §3.7 · PDF p.92](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §3.8 · PDF p.93](https://www.uciexpress.org/3-0-spec-download) · [AoU 0.8 p.61](https://cdn.sanity.io/files/jpb4ed5r/production/25de1707769f21e4a3916103371d1fb419cadac0.pdf#page=61)
+
+Start both ends in either order, delay Sync and request retraining while traffic is in flight. Compare all accepted transactions against an independent model. Require zero premature transfers, missing replies, duplicates, altered payloads or wrong IDs.
+
+20 requirements across 2 subsystems · 2 blocked · 1 deferred · 9 need evidence · 8 passed
+
+| Subsystem | Basis | Example IP | Subsystem pass criterion | IP status | Physical targets |
+| --- | --- | --- | --- | --- | --- |
+| [SS-ADAPTER · UCIe adapter and PHY](SS-ADAPTER.md) | [HBF 0.7.0 p.26](../../raw/hbf.pdf#page=26) · [UCIe 3.0 §2.4.4 · PDF p.57](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §3.8 · PDF p.93](https://www.uciexpress.org/3-0-spec-download) | [ucie/1064](IP-ucie-1064.md) | No data moves before both ends are active. Every accepted request completes exactly once. An incompatible partner cannot start normal traffic. | [Blocked](V-ucie-1064.md) | [ucie_adapter_wrap](PNR-ucie_adapter_wrap.md) · Clock tree · review needed<br>[hbf_link_dev](PNR-hbf_link_dev.md) · Block accepted |
+| [SS-AOU · AXI over UCIe](SS-AOU.md) | [HBF 0.7.0 p.55](../../raw/hbf.pdf#page=55) · [HBF 0.7.0 p.78](../../raw/hbf.pdf#page=78) · [AoU 0.8 p.61](https://cdn.sanity.io/files/jpb4ed5r/production/25de1707769f21e4a3916103371d1fb419cadac0.pdf#page=61) | [ucie/3366.1](IP-ucie-3366.1.md) | The expected profile and Sync exchange precede HBF traffic. All fields round-trip unchanged. A Basic Profile session cannot count as an HBF pass. | [Needs evidence](V-ucie-3366.1.md) | [hbf_link_dev](PNR-hbf_link_dev.md) · Block accepted<br>[npu_link_host](PNR-npu_link_host.md) · Clock tree<br>[missing](PNR-missing.md) · Separate scope |
+
+Open question · Resolve the early-request failure and agree on the draft Error message encoding. The CRC unit check and the KV260 diagnostic do not close the partner test.
+
 ## 설계 기록 · 다이 간 상호운용
 
 [홈](../../README.md) · [전체 목록](index.md) · [판정 기준](../method.md) · [원문 목록](../../raw/README.md)

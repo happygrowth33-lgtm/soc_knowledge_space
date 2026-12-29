@@ -2,13 +2,23 @@
 
 `V-UCIE-POWER` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 If enabled, trigger each response and check how firmware records, limits and restores traffic during a thermal event.
 
 **Proposal · If selected** · [Open in the dashboard](../../index.html#draft/UCIE-POWER)
 
 [ARD-10](ARD-10.md) → [SOC-10](SOC-10.md) → [SS-LINKFW](SS-LINKFW.md) → [IP-UCIE-POWER](IP-UCIE-POWER.md) → V-UCIE-POWER
 
-Physical design · [hbf_mgt](PNR-hbf_mgt.md) · [optional](PNR-optional.md)
+## Source and evidence
+
+[UCIe 3.0 §8.4 · PDF p.412](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §8.4.2.1 · PDF p.418](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §8.4.2.2 · PDF p.437](https://www.uciexpress.org/3-0-spec-download)
+
+Integration test · [Link management](SS-LINKFW.md)
+
+### Physical targets
+
+[hbf_mgt](PNR-hbf_mgt.md) · Not run (previously block accepted)<br>[optional](PNR-optional.md) · Unassigned
 
 ## 설계 기록 · 고속 제한과 비상 종료 선택
 

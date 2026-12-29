@@ -10,6 +10,12 @@ Vary the opcode, length, destination and payload. Invalid packets must leave con
 
 Physical design · [ucie_adapter_wrap](PNR-ucie_adapter_wrap.md) · [hbf_sbreg](PNR-hbf_sbreg.md)
 
+## Source and acceptance
+
+[UCIe 3.0 §7.0 · PDF p.268](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §7.1 · PDF p.268](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §7.1.2 · PDF p.272](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §7.1.2.2 · PDF p.275](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §7.1.2.3 · PDF p.282](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §7.1.4 · PDF p.302](https://www.uciexpress.org/3-0-spec-download) · [HBF 0.7.0 p.27](../../raw/hbf.pdf#page=27)
+
+Review the [subsystem test](SS-SB.md) and [Test planned](V-UCIE-SBMSG.md) for this requirement.
+
 ## 설계 기록 · 데이터 유무별 사이드밴드 메시지
 
 [홈](../../README.md) · [전체 목록](index.md) · [판정 기준](../method.md) · [원문 목록](../../raw/README.md)

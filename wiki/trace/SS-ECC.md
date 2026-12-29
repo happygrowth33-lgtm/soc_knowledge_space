@@ -4,18 +4,36 @@
 
 Keep the same page version when changing the read voltage. Report warnings and failures accurately.
 
-SoC requirement · [SOC-03](SOC-03.md)
+[ARD-03](ARD-03.md) → [SOC-03](SOC-03.md) → SS-ECC · [Open this subsystem](../../index.html#arch/SS-ECC)
 
-| Requirement | Review |
-| --- | --- |
-| [Correct recoverable errors and report lost data](IP-hbf-ecc.md) | [Blocked](V-hbf-ecc.md) |
-| [Find the limit of error correction](IP-nand-N28.md) | [Passed](V-nand-N28.md) |
-| [Warn when a read needs substantial correction](IP-nand-N31.md) | [Passed](V-nand-N31.md) |
-| [Retry a read at a different voltage](IP-hbf-retry.md) | [Needs evidence](V-hbf-retry.md) |
-| [Coordinate retries between the host and device](IP-nand-N29.md) | [Passed](V-nand-N29.md) |
-| [Read the right copy when a page moves](IP-nand-N30.md) | [Blocked](V-nand-N30.md) |
-| [Measure how wear and heat affect cell errors](IP-nand-N32.md) | [Needs evidence](V-nand-N32.md) |
-| [Measure errors that remain after correction](IP-nand-N33.md) | [Needs evidence](V-nand-N33.md) |
+## Sources and test procedure
+
+[HBF 0.7.0 p.19](../../raw/hbf.pdf#page=19) · [HBF 0.7.0 p.59](../../raw/hbf.pdf#page=59) · [hbf_read.md L38](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/hbf_read.md#L38) · [hbf_read.md L77](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/hbf_read.md#L77)
+
+**Test setup** · Inject recoverable and uncorrectable errors. Move a page between retry levels, then repeat with a host rewrite between separate retry commands.
+
+**Pass criterion** · Return the expected page version or a defined recovery indication. No healthy page may be reported lost. Withhold uncorrectable data and distinguish a corrected warning from a failed read.
+
+**Save for review** · Generation numbers, physical addresses, retry voltages, expected bytes, correction count and response per beat
+
+Example · [nand/N30](IP-nand-N30.md) → [Blocked](V-nand-N30.md) → [hbf_rd_dir](PNR-hbf_rd_dir.md) · Block accepted · review needed / [hbf_wr_dir](PNR-hbf_wr_dir.md) · Block accepted · review needed / [hbf_wr_ctl](PNR-hbf_wr_ctl.md) · Block accepted · review needed / [hbf_dat](PNR-hbf_dat.md) · Clock tree · review needed
+
+## Baseline review · 8 requirements
+
+2 blocked · 3 need evidence · 3 passed
+
+Each row shows the project’s acceptance condition and the recorded result. A proposed test cannot inherit the result of an older layout.
+
+| IP | Original source | Pass criterion | Verification | Place and route |
+| --- | --- | --- | --- | --- |
+| [need/ecc](IP-hbf-ecc.md) | [hbf_requirements.toml L136](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/ontology/hbf_requirements.toml#L136) · [HBF 0.7.0 p.19](../../raw/hbf.pdf#page=19) · [HBF 0.7.0 p.57](../../raw/hbf.pdf#page=57) · [+3 more](IP-hbf-ecc.md) | Return the original data within the correction limit. Report an uncorrectable read reliably and back the residual error target with measurements. | [Blocked](V-hbf-ecc.md) | [hbf_ecc_dec](PNR-hbf_ecc_dec.md) · Block accepted<br>[hbf_dat](PNR-hbf_dat.md) · Clock tree · review needed |
+| [nand/N28](IP-nand-N28.md) | [hbf_read.md L77](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/hbf_read.md#L77) · [HBF 0.7.0 p.19](../../raw/hbf.pdf#page=19) | Inject faults below, at and above the correction limit and check both the data and the reported result. | [Passed](V-nand-N28.md) | [hbf_ecc_dec](PNR-hbf_ecc_dec.md) · Block accepted<br>[hbf_dat](PNR-hbf_dat.md) · Clock tree · review needed |
+| [nand/N31](IP-nand-N31.md) | [hbf_read.md L36](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/hbf_read.md#L36) | Return valid corrected data and raise the configured warning when the correction threshold is reached. | [Passed](V-nand-N31.md) | [hbf_ecc_dec](PNR-hbf_ecc_dec.md) · Block accepted<br>[hbf_dat](PNR-hbf_dat.md) · Clock tree · review needed |
+| [need/retry](IP-hbf-retry.md) | [hbf_requirements.toml L90](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/ontology/hbf_requirements.toml#L90) · [HBF 0.7.0 p.41](../../raw/hbf.pdf#page=41) · [HBF 0.7.0 p.57](../../raw/hbf.pdf#page=57) · [+3 more](IP-hbf-retry.md) | Check both host and device retries. At every step, verify the requested level, retry limit, final status and returned data. | [Needs evidence](V-hbf-retry.md) | [hbf_rd_dir](PNR-hbf_rd_dir.md) · Block accepted · review needed<br>[hbf_rd_core](PNR-hbf_rd_core.md) · Clock tree · review needed |
+| [nand/N29](IP-nand-N29.md) | [hbf_read.md L38](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/hbf_read.md#L38) | Check the read level and stopping rule for both retry modes. Report the final outcome to the right requester. | [Passed](V-nand-N29.md) | [hbf_rd_dir](PNR-hbf_rd_dir.md) · Block accepted · review needed<br>[hbf_rd_core](PNR-hbf_rd_core.md) · Clock tree · review needed |
+| [nand/N30](IP-nand-N30.md) | [hbf_read.md L38](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/hbf_read.md#L38) · [HBF 0.7.0 p.19](../../raw/hbf.pdf#page=19) | If a page moves during a retry, keep reading the same version or restart safely. Never report a healthy page as lost or return data from another version. | [Blocked](V-nand-N30.md) | [hbf_rd_dir](PNR-hbf_rd_dir.md) · Block accepted · review needed<br>[hbf_wr_dir](PNR-hbf_wr_dir.md) · Block accepted · review needed<br>[hbf_wr_ctl](PNR-hbf_wr_ctl.md) · Block accepted · review needed<br>[hbf_dat](PNR-hbf_dat.md) · Clock tree · review needed |
+| [nand/N32](IP-nand-N32.md) | [hbf_read.md L66](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/hbf_read.md#L66) · [HBF 0.7.0 p.106](../../raw/hbf.pdf#page=106) | Collect raw error distributions across temperature, retention time and erase cycles using real media. | [Needs evidence](V-nand-N32.md) | [media](PNR-media.md) · Separate scope |
+| [nand/N33](IP-nand-N33.md) | [HBF 0.7.0 p.106](../../raw/hbf.pdf#page=106) | Report the observed error rate, sample size and confidence bound for the target workload. | [Needs evidence](V-nand-N33.md) | [media](PNR-media.md) · Separate scope |
 
 ## 설계 기록 · 오류 정정과 읽기 재시도
 

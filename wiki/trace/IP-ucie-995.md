@@ -10,6 +10,12 @@ Both partners must advertise and select Streaming Format 6 before exchanging HBF
 
 Physical design · [ucie_adapter_wrap](PNR-ucie_adapter_wrap.md)
 
+## Source and acceptance
+
+[HBF 0.7.0 p.26](../../raw/hbf.pdf#page=26)
+
+Review the [subsystem test](SS-ADAPTER.md) and [Passed](V-ucie-995.md) for this requirement.
+
 ## 설계 기록 · Streaming·Format 6 협상
 
 [홈](../../README.md) · [전체 목록](index.md) · [판정 기준](../method.md) · [원문 목록](../../raw/README.md)

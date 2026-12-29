@@ -2,13 +2,23 @@
 
 `V-npu-R8` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 For M4, check at least 92% utilization at 8K, 32K and 114K and 89% at 294K. For V4.1-Flash, check 73% at 8K and 69% at 114K.
 
 **Baseline · Model only** · [Open in the dashboard](../../index.html#req/npu/R8)
 
 [ARD-04](ARD-04.md) → [SOC-04](SOC-04.md) → [SS-EXEC](SS-EXEC.md) → [IP-npu-R8](IP-npu-R8.md) → V-npu-R8
 
-Physical design · [model](PNR-model.md)
+## Source and evidence
+
+[soc.md L28](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/soc.md#L28)
+
+Integration test · [Expert and attention engines](SS-EXEC.md)
+
+### Physical targets
+
+[model](PNR-model.md) · Separate scope
 
 ## 설계 기록 · 모델과 문맥 길이별 플래시 활용률
 

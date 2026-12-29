@@ -2,6 +2,8 @@
 
 `V-UCIE-LOSS` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 Drop or duplicate a complete flit without a PHY warning. The earlier test delivered incorrect data in all 20 trials of each fault. Define how both ends detect and report it.
 
 **Review note** · With no error signal from the partner, plain mode delivered bad data in all 20 drop trials and all 20 duplicate trials.
@@ -10,7 +12,15 @@ Drop or duplicate a complete flit without a PHY warning. The earlier test delive
 
 [ARD-09](ARD-09.md) → [SOC-09](SOC-09.md) → [SS-REPLAY](SS-REPLAY.md) → [IP-UCIE-LOSS](IP-UCIE-LOSS.md) → V-UCIE-LOSS
 
-Physical design · [ucie_adapter_wrap](PNR-ucie_adapter_wrap.md) · [phy](PNR-phy.md)
+## Source and evidence
+
+[UCIe 3.0 §3.8 · PDF p.93](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §5.10 · PDF p.250](https://www.uciexpress.org/3-0-spec-download) · [HBF 0.7.0 p.26](../../raw/hbf.pdf#page=26)
+
+Integration test · [Link retries](SS-REPLAY.md)
+
+### Physical targets
+
+[ucie_adapter_wrap](PNR-ucie_adapter_wrap.md) · Not run (previously clock tree) · review needed<br>[phy](PNR-phy.md) · External review
 
 ## 설계 기록 · 무표시 유실·중복의 처리 계약
 

@@ -2,13 +2,23 @@
 
 `V-hbf-heat` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 Check the rate limits, temperature thresholds and recovery behavior as the stack warms up and cools down.
 
 **Baseline · Needs evidence** · [Open in the dashboard](../../index.html#req/need/heat)
 
 [ARD-06](ARD-06.md) → [SOC-06](SOC-06.md) → [SS-THERM](SS-THERM.md) → [IP-hbf-heat](IP-hbf-heat.md) → V-hbf-heat
 
-Physical design · [hbf_mgt](PNR-hbf_mgt.md) · [hbf_die_aon](PNR-hbf_die_aon.md)
+## Source and evidence
+
+[hbf_requirements.toml L291](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/ontology/hbf_requirements.toml#L291) · [HBF 0.7.0 p.15](../../raw/hbf.pdf#page=15) · [HBF 0.7.0 p.20](../../raw/hbf.pdf#page=20) · [HBF 0.7.0 p.21](../../raw/hbf.pdf#page=21) · [HBF 0.7.0 p.77](../../raw/hbf.pdf#page=77) · [HBF 0.7.0 p.106](../../raw/hbf.pdf#page=106) · [HBF 0.7.0 p.107](../../raw/hbf.pdf#page=107) · [HBF 0.7.0 p.108](../../raw/hbf.pdf#page=108)
+
+Integration test · [Thermal control](SS-THERM.md)
+
+### Physical targets
+
+[hbf_mgt](PNR-hbf_mgt.md) · Block accepted<br>[hbf_die_aon](PNR-hbf_die_aon.md) · Block accepted
 
 ## 설계 기록 · 온도 단계별 제어
 

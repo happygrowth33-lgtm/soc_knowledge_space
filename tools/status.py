@@ -13,6 +13,7 @@ import tempfile
 from wiki import ROOT, DATA, OUT, table, records, read, require, ip, compile_space
 import requirements as req
 import hbf
+import architecture
 
 DB = ROOT / "db/soc.sqlite"
 SCHEMA = DB.with_name("schema.sql")
@@ -22,7 +23,7 @@ HEADER = ROOT / "include/hbf_regs.h"
 
 def digest():
     files = [*sorted(DATA.iterdir()), SCHEMA, Path(__file__), ROOT / "tools/wiki.py", ROOT/"tools/requirements.py",
-             ROOT / "tools/hbf.py"]
+             ROOT / "tools/hbf.py", ROOT / "tools/architecture.py"]
     return hashlib.sha256(b"".join(p.read_bytes() for p in files if p.is_file() and not p.name.startswith("."))).hexdigest()
 
 
@@ -38,7 +39,7 @@ def prepare(db):
     lab = json.loads(read("lab.json"))
     require(design["review"] == fw["revision"] == lab["baseline"], "mixed reference revisions")
     _, graph = compile_space()
-    for k, val in [("review", design["review"]), ("design", design["design"]),
+    for k, val in [("review", design["review"]), ("design", design["design"]), ("repository",design["repository"]),
                    ("updated", lab["snapshot_date"]), ("input_sha256", digest())]:
         insert("metadata", k, val)
     for key, doc in json.loads(read("sources.json")).items():
@@ -100,6 +101,16 @@ def prepare(db):
         insert("requirement_en",key,entry["title"],entry["expectation"])
     for key, entry in records("architecture_en.tsv","id").items():
         insert("architecture_en", key, entry["title"], entry["expectation"])
+    for ident, node in nodes.items():
+        for ref in node.get("sources_en",[]):
+            insert("basis_link",ident,ref["locator"],ref["label"],ref["url"])
+        if node["type"]=="ard":
+            fields=node["review_en"]
+            insert("architecture_goal",ident,*(fields[k] for k in
+                   ("question","rationale","boundary","acceptance","firmware","open"))," ".join(fields["related"]))
+        elif node["type"]=="subsystem":
+            fields=node["review_en"]
+            insert("subsystem_plan",ident,*(fields[k] for k in ("anchor","scenario","pass_rule","evidence")))
     for key, entry in records("review_en.tsv","id").items():
         insert("review_en", key, entry["note"])
     require(not db.execute("""select id from requirement where verification_status='blocked'
@@ -253,7 +264,7 @@ def outputs(db):
              "근거 · " + " · ".join(f"[{path.split('/')[-1]}]({source}/{path}#L{ln})" for path,ln in
                     (("rtl/hbf/hbf_pkg.sv",14),("rtl/hbf/hbf_wr_pkg.sv",9),("rtl/hbf/hbf_sbreg_pkg.sv",29),
                      ("rtl/hbf/hbf_log.sv",102),("sw/ctl/flash.c",21)))]
-    return {**hbf.outputs(ROOT,db,table),FW/"registers.md": "\n\n".join(regs+sections)+"\n", FW/"hal.md": "\n\n".join(hal)+"\n",
+    return {**architecture.outputs(ROOT,db,table),**hbf.outputs(ROOT,db,table),FW/"registers.md": "\n\n".join(regs+sections)+"\n", FW/"hal.md": "\n\n".join(hal)+"\n",
             FW/"faults.md": "\n\n".join(codes)+"\n", HEADER:"\n".join(header)+"\n"}
 
 
@@ -266,6 +277,8 @@ def check(db):
                                  ("register",57),("field",124),("irq",15),("evidence",658),("source_line",336)):
         require(db.execute(f"select count(*) from {table_name}").fetchone()[0] == expected, "count mismatch: " + table_name)
     require(db.execute("select count(distinct id) from trace").fetchone()[0] == total, "unfinished paths")
+    require(db.execute("select count(*) from trace").fetchone()==db.execute("select count(*) from architecture_trace").fetchone(),
+            "incomplete or duplicated architecture trace")
     require(db.execute("select count(distinct reg) from fw_status").fetchone()[0] == 57, "unlinked register")
     require(db.execute("select count(*) from hbf_source").fetchone()[0] == 1139, "HBF source count")
     require(db.execute("select count(*) from hbf_requirements").fetchone()[0] == 50, "HBF feature count")

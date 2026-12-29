@@ -55,6 +55,8 @@ table{width:100%;border-collapse:collapse;font-size:13px;line-height:1.45}
 td,th{text-align:left;padding:8px;border-bottom:1px solid var(--line)}th{background:#f4f7fa}td{min-width:54px}.scroll{overflow:auto;margin-top:6px}
 details{margin:18px 0 0;font-size:14px}summary{cursor:pointer;color:var(--teal);font-weight:600}details p{color:#415a6d}
 .trail{line-height:2.1}.mini{color:var(--teal);text-align:left;font-size:14px;padding:5px 9px;margin:3px 5px 3px 0}
+.testcase{border-top:1px solid #d8e3ea;margin-top:16px;padding-top:13px}
+.testcase .meta{margin-top:6px}.references{font-size:14px;line-height:1.9;overflow-wrap:anywhere}
 footer{margin-bottom:24px}footer a{white-space:nowrap}
 nav button{border:0;padding:0;background:transparent}
 dialog{color:var(--ink);max-width:min(610px,94vw);border:0;border-radius:12px;padding:clamp(18px,4vw,32px);box-shadow:0 14px 50px #0b2c4455}
@@ -81,6 +83,7 @@ dialog form{float:right}dialog form button{padding:4px 10px;font-size:14px}
 <main>
 <div class="bar"><div><h1 id="heading">Design status</h1><p id="intro"></p></div><small>Snapshot · __DATE__</small></div>
 <div class="tabs" role="group" aria-label="Explore the design">
+<button id="arch">Architecture</button>
 <button id="req">Requirements</button><button id="hbf">HBF checks</button><button id="draft">Proposals</button><button id="spec">UCIe 3.0</button><button id="fw">Registers</button><button id="fault">Errors &amp; interrupts</button><button id="pnr">Place &amp; route</button>
 </div>
 <div class="stats" id="stats"></div>
@@ -93,6 +96,7 @@ dialog form{float:right}dialog form button{padding:4px 10px;font-size:14px}
 <article id="detail" class="panel" aria-live="polite"></article>
 </div>
 <footer>Results reflect the recorded test setup. Physical design records cover individual blocks on ASAP7.
+<a href="wiki/ARD.md">Architecture reviews</a> · <a href="wiki/architecture.csv" download>Trace CSV</a> ·
 <a href="wiki/LLM.md">LLM wiki</a> · <a href="wiki/hbf-checks.csv">HBF checks</a> · <a href="wiki/hbf-sources.csv">Source links</a> · <a href="wiki/lab.md">Lab notes in Korean</a></footer>
 </main>
 <dialog id="hbfGuide" aria-labelledby="guideTitle">
@@ -116,6 +120,9 @@ dialog form{float:right}dialog form button{padding:4px 10px;font-size:14px}
 <h2 id="helpTitle">Find your way around</h2>
 <p>Choose <b>All areas</b> to see the full design. Search for a topic, a register or an ID such as <code>ARD-03</code>. Select a result to see the expected behavior and available evidence.</p>
 <h3>Follow a design decision</h3>
+<p>In <b>Architecture</b>, choose a goal to see its sources and acceptance criteria. Select a subsystem for the test procedure, evidence to save and current status of each IP and block.</p>
+<button class="mini" data-mode="arch" data-id="ARD-03">Trace read integrity</button>
+<button class="mini" data-mode="arch" data-id="SS-ECC">Inspect retry tests</button>
 <p>Open <b>From architecture to verification</b> on a requirement to trace the goal, SoC, subsystem and IP. Under <b>Physical design</b>, choose a block to see its last run. The linked engineering notes retain their original Korean text.</p>
 <h3>Investigate an error</h3>
 <p>A value like <code>0x4</code> means different things for reads, writes and sideband requests. Choose the request type first, then follow the link to its requirement.</p>
@@ -130,6 +137,7 @@ dialog form{float:right}dialog form button{padding:4px 10px;font-size:14px}
 <script>
 const $=id=>document.getElementById(id),data=JSON.parse($('payload').textContent);
 const views={
+ arch:['Architecture reviews','Follow a design goal through subsystem tests, IP requirements and physical design.','Try ARD-01, SS-ECC or nand/N30','All levels','reviews'],
  req:['Design requirements','See what each part must do, what passed and what still needs work.','Search by topic, ID, register or block','All areas','requirements'],
  hbf:['HBF checks','Follow a specific check back to the HBF requirement and the page that describes it.','Search by behavior, page number or check ID','All requirements','checks'],
  draft:['Proposed requirements','These NAND and UCIe tests are planned separately from the baseline review.','Search by device, requirement ID or test','All areas','proposals'],
@@ -155,6 +163,10 @@ function summary(rows){
    if(n)add(n,label,['Passed','Tested','In scope'].includes(state)?'good':['Blocked','No test yet'].includes(state)?'stop':['Needs evidence','Needs a rerun','Limited evidence','Needs review'].includes(state)?'warn':'');
  }
  if(mode==='pnr')add(rows.filter(r=>r.scope==='Needs review').length,'need another review','warn');
+ if(mode==='arch')for(const group of ['Goals','Subsystems']){
+   const n=rows.filter(r=>r.scope===group).length;
+   if(n)add(n,group.toLowerCase());
+ }
  if(mode==='fault')for(let state of ['Response','IRQ']){
    const n=rows.filter(r=>r.state===state).length;
    if(n)add(n,state==='IRQ'?'interrupts':'response codes');

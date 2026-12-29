@@ -12,6 +12,12 @@ Check 8, 16 and 32 GT/s and the supported combinations of one, two or four AXI p
 
 Physical design · [hbf_mgt](PNR-hbf_mgt.md) · [hbf_link_dev](PNR-hbf_link_dev.md)
 
+## Source and acceptance
+
+[hbf_requirements.toml L28](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/ontology/hbf_requirements.toml#L28) · [HBF 0.7.0 p.16](../../raw/hbf.pdf#page=16) · [HBF 0.7.0 p.29](../../raw/hbf.pdf#page=29) · [HBF 0.7.0 p.30](../../raw/hbf.pdf#page=30) · [HBF 0.7.0 p.32](../../raw/hbf.pdf#page=32) · [HBF 0.7.0 p.35](../../raw/hbf.pdf#page=35) · [HBF 0.7.0 p.54](../../raw/hbf.pdf#page=54) · [HBF 0.7.0 p.55](../../raw/hbf.pdf#page=55) · [HBF 0.7.0 p.56](../../raw/hbf.pdf#page=56) · [HBF 0.7.0 p.67](../../raw/hbf.pdf#page=67) · [HBF 0.7.0 p.70](../../raw/hbf.pdf#page=70)
+
+Review the [subsystem test](SS-IO.md) and [Needs evidence](V-hbf-grades.md) for this requirement.
+
 ## 설계 기록 · 속도 등급과 채널별 AXI 포트
 
 [홈](../../README.md) · [전체 목록](index.md) · [판정 기준](../method.md) · [원문 목록](../../raw/README.md)

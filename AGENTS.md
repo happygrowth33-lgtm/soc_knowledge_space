@@ -4,6 +4,8 @@ Start with the [LLM wiki](wiki/LLM.md). Retrieve evidence for a source ID, requi
 
 For the English dashboard, keep the existing IDs. Edit the English titles and expectations in `data/english.tsv` and `data/architecture_en.tsv`. The other English tables contain test titles, firmware instructions, review notes and UCIe topics. Run `make` to regenerate the database, dashboard and guides.
 
+Edit goal decisions in `data/ard_details.toml` and subsystem tests in `data/subsystem_acceptance.tsv`. Use `tools/architecture.py` for source locators and rendering. Regenerate `wiki/ARD.md`, `wiki/architecture.csv` and the trace pages with `make`. Verify the source links and review the output of `python3 tools/context.py SS-ECC --full`. Keep project acceptance criteria separate from test outcomes and previous layout runs.
+
 For a source refresh, run `python3 tools/import_hbf.py /path/to/Anthropic_Concept_To_GDS --check` first. The source ledger uses the pinned Git revision. The project checks come from the design workspace’s reviewed `ontology/graph.json`. Check the differences and update both snapshots together when needed. The generated CSV files and [HBF guide](wiki/HBF.md) come from `tools/hbf.py`. Keep full-text exports local. Check the distributed PDF list in [the source catalog](raw/README.md) against the recorded hashes.
 
 먼저 [색인](README.md)과 [판정 기준](wiki/method.md)을 읽는다. 질문에 답할 때 원래 요구사항 ID, 소스 판본과 페이지, 시험 구성과 판정 시점을 함께 제시한다. 불확실한 내용은 미확인으로 남긴다.

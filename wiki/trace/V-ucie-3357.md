@@ -2,13 +2,23 @@
 
 `V-ucie-3357` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 Exhaust credits on one channel and ensure the others continue to make progress without overspending their own credits.
 
 **Baseline · Passed** · [Open in the dashboard](../../index.html#req/ucie/3357)
 
 [ARD-02](ARD-02.md) → [SOC-02](SOC-02.md) → [SS-AOU](SS-AOU.md) → [IP-ucie-3357](IP-ucie-3357.md) → V-ucie-3357
 
-Physical design · [hbf_link_dev](PNR-hbf_link_dev.md) · [npu_link_host](PNR-npu_link_host.md)
+## Source and evidence
+
+[HBF 0.7.0 p.78](../../raw/hbf.pdf#page=78)
+
+Integration test · [AXI over UCIe](SS-AOU.md)
+
+### Physical targets
+
+[hbf_link_dev](PNR-hbf_link_dev.md) · Block accepted<br>[npu_link_host](PNR-npu_link_host.md) · Clock tree
 
 ## 설계 기록 · 채널별 흐름 제어
 

@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Build the offline English dashboard from the same records used by the wiki."""
 from contextlib import closing
+from collections import Counter, defaultdict
 from html import escape
 import json
 import re
@@ -9,6 +10,7 @@ import sys
 
 from status import ROOT, DB, check
 from hbf import RESULTS, STATES, reference
+from architecture import STAGES
 
 LABEL = {**RESULTS, **STATES, "model":"Model only", "planned":"Test planned",
          "conditional":"If selected", "not_applicable":"Not applicable", "external":"Separate test",
@@ -58,7 +60,7 @@ def tag(state):
 
 def render(db):
     db.row_factory = sqlite3.Row
-    data = {k:[] for k in ("req","hbf","draft","spec","fw","fault","pnr")}
+    data = {k:[] for k in ("arch","req","hbf","draft","spec","fw","fault","pnr")}
 
     def query(sql,*args):
         return db.execute(sql,args).fetchall()
@@ -80,6 +82,17 @@ def render(db):
     codes = query("""select r.*,e.title,e.action as advice from response r
                      join response_en e using(name) order by r.space,r.code,r.info""")
     features = {r["id"]:r for r in query("select * from hbf_requirements")}
+    basis = defaultdict(list)
+    for subject, label, url in query("select subject,label,url from basis_link order by rowid"):
+        basis[subject].append(f'<a href="{e(url)}" target="_blank" rel="noopener noreferrer">{e(label)}</a>')
+
+    def source_links(subject):
+        return '<p class="references">'+" · ".join(basis[subject])+"</p>"
+
+    def state_for(r):
+        if r["implementation"]=="model" and r["baseline"]=="pass":
+            return "model"
+        return r["verification_status"]
 
     def related(rows):
         return "".join(jump("draft" if req[k]["scope"]=="proposal" else "req", k,
@@ -90,8 +103,67 @@ def render(db):
         return ('<details><summary>From architecture to verification</summary>'
                 f'<h4>{e(r["ard"])} · {e(soc["title"])}</h4><p>{e(r["soc"])} · {e(soc["expectation"])}</p>'
                 f'<h4>{e(r["subsystem"])} · {e(sub["title"])}</h4><p>{e(sub["expectation"])}</p>'
-                '<p class="trail">'+" → ".join(link(r[n]) for n in ("ard","soc","subsystem","ip","verification"))
-                +'</p><small>Open any step for an English summary and the original Korean notes.</small></details>')
+                '<p class="trail">'+jump("arch",r["ard"],r["ard"])+" → "+link(r["soc"])
+                +" → "+jump("arch",r["subsystem"],r["subsystem"])+" → "+link(r["ip"])+" → "+link(r["verification"])
+                +'</p><small>Open a goal or subsystem to review the test plan and its sources.</small></details>')
+
+    plans = {p["subsystem"]:p for p in query("""select p.*,r.ard,r.soc
+             from subsystem_plan p join requirement r on p.anchor=r.id order by p.rowid""")}
+    def counts(rows):
+        numbers = Counter(state_for(r) for r in rows)
+        return " · ".join(f"{LABEL[state]} ({n})" for state,n in numbers.items())
+
+    for goal in query("select * from architecture_goal order by ard"):
+        ident = goal["ard"]
+        soc = ident.replace("ARD-","SOC-")
+        children = [ss for ss,p in plans.items() if p["ard"]==ident]
+        rows = [r for r in req.values() if r["ard"]==ident]
+        scope = "Baseline" if rows[0]["scope"]=="baseline" else "Proposal"
+        body = (f'<p class="lead">{e(goal["rationale"])}</p>'
+                f'<aside><b>{len(rows)} requirements · {len(children)} subsystems</b><p>{counts(rows)}</p></aside>'
+                f'<h3>{link(soc)} · {e(arch[soc]["title"])}</h3><p>{e(arch[soc]["expectation"])}</p>'
+                f'<h3>What must pass</h3><p>{e(goal["acceptance"])}</p>'
+                '<h3>Subsystems and tests</h3>')
+        for ss in children:
+            subrows = [r for r in rows if r["subsystem"]==ss]
+            body += (jump("arch",ss,ss+" · "+arch[ss]["title"])+
+                     f'<div><small>{counts(subrows)}</small></div>')
+        blocked = [(r["id"],) for r in rows if r["verification_status"]=="blocked"]
+        if blocked:
+            body += "<h3>Blocked requirements</h3>"+related(blocked)
+        body += (f'<h3>What remains open</h3><p>{e(goal["open"])}</p>'
+                 f'<h3>What firmware should record</h3><p>{e(goal["firmware"])}</p>'
+                 f'<h3>Operating conditions and sources</h3><p>{e(goal["boundary"])}</p>'+source_links(ident)
+                 +'<h3>Related goals</h3>'+"".join(jump("arch",g,g) for g in goal["related"].split())
+                 +'<p>'+link(ident,"Full review in Markdown")+' · <a href="wiki/architecture.csv" download>Trace CSV</a></p>')
+        add("arch",ident,goal["question"],"Goals",scope,body,
+            " ".join([soc,arch[soc]["title"],*children,*[r["id"] for r in rows],*goal]))
+
+    for ss,plan in plans.items():
+        rows = [r for r in req.values() if r["subsystem"]==ss]
+        scope = "Baseline" if rows[0]["scope"]=="baseline" else "Proposal"
+        body = (jump("arch",plan["ard"],plan["ard"])+" → "+link(plan["soc"])+" → "+e(ss)
+                +f'<p class="lead">{e(arch[ss]["expectation"])}</p><h3>Sources</h3>'+source_links(ss)
+                +f'<h3>How to run the test</h3><p>{e(plan["scenario"])}</p>'
+                f'<aside><b>Pass criterion</b><p>{e(plan["pass_rule"])}</p></aside>'
+                f'<h3>Evidence to save</h3><p>{e(plan["evidence"])}</p>'
+                f'<h3>IP requirements and physical targets</h3><small>{counts(rows)}</small>')
+        for r in rows:
+            mode="req" if r["scope"]=="baseline" else "draft"
+            k=r["id"]
+            targets=query("""select block,stage,impact,historical_stage,physical_id
+                             from trace where id=? order by block""",k)
+            paths=[]
+            for b,st,note,hist,pid in targets:
+                target = jump("pnr",b,b) if hist!="separate" else link(pid,b)
+                text = STAGES[st] + (" · Needs review" if note else "")
+                paths.append(target+f' <small>{e(text)}</small>')
+            body += ('<section class="testcase">'+jump(mode,k,k+" · "+r["name"])+
+                     f'<div class="meta">{tag(state_for(r))} {link(r["ip"])} → {link(r["verification"])}</div>'
+                     f'<p>{e(r["expectation"])}</p>'+"<br>".join(paths)+"</section>")
+        body += '<p>'+link(ss,"Full subsystem review")+'</p>'
+        add("arch",ss,arch[ss]["title"],"Subsystems",scope,body,
+            " ".join([*plan,*[r["id"] for r in rows],*[r["name"] for r in rows]]))
 
     for s in query("""select u.*,en.title from ucie_section u join ucie_topic_en en
                       on en.prefix=u.source_prefix order by u.rowid"""):
@@ -114,7 +186,7 @@ def render(db):
 
     for k, r in req.items():
         proposal = r["scope"]=="proposal"
-        state = "model" if r["implementation"]=="model" and r["baseline"]=="pass" else r["verification_status"]
+        state = state_for(r)
         extra = [r["name"],r["title"],r["acceptance"],r["expectation"],r["source_ref"] or "",r["note"] or ""]
         body = f'<p class="lead">{e(r["expectation"])}</p>'
         if k == "need/rate":
@@ -178,6 +250,7 @@ def render(db):
         refs = query("""select distinct s.id,s.page from hbf_source s join candidate_link c on s.id=c.source_id
                         where c.requirement=? order by s.page,s.id""",k)
         body += '<details><summary>Sources and review notes</summary>'
+        body += source_links(r["ip"])
         if proposal:
             body += f'<p>Start the code review in <code>{e(r["target"])}</code>. This proposed test has no new result yet.</p>'
         else:

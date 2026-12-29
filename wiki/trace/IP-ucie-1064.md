@@ -12,6 +12,12 @@ Hold one partner in startup and send an early request. The link must neither acc
 
 Physical design · [ucie_adapter_wrap](PNR-ucie_adapter_wrap.md) · [hbf_link_dev](PNR-hbf_link_dev.md)
 
+## Source and acceptance
+
+[HBF 0.7.0 p.28](../../raw/hbf.pdf#page=28)
+
+Review the [subsystem test](SS-ADAPTER.md) and [Blocked](V-ucie-1064.md) for this requirement.
+
 ## 설계 기록 · 기동 순서와 조기 요청
 
 [홈](../../README.md) · [전체 목록](index.md) · [판정 기준](../method.md) · [원문 목록](../../raw/README.md)

@@ -2,13 +2,23 @@
 
 `V-hbf-tsv` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 Find open or shorted connections, switch both ends to the assigned spare and report any fault that cannot be repaired.
 
 **Baseline · Deferred** · [Open in the dashboard](../../index.html#req/need/tsv)
 
 [ARD-05](ARD-05.md) → [SOC-05](SOC-05.md) → [SS-REPAIR](SS-REPAIR.md) → [IP-hbf-tsv](IP-hbf-tsv.md) → V-hbf-tsv
 
-Physical design · [missing](PNR-missing.md)
+## Source and evidence
+
+[hbf_requirements.toml L190](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/ontology/hbf_requirements.toml#L190) · [HBF 0.7.0 p.15](../../raw/hbf.pdf#page=15)
+
+Integration test · [Lane repair](SS-REPAIR.md)
+
+### Physical targets
+
+[missing](PNR-missing.md) · Separate scope
 
 ## 설계 기록 · 불량 수직 연결 검출과 예비선 전환
 

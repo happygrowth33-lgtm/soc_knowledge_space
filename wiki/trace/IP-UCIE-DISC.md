@@ -12,6 +12,12 @@ Compare the reported link capability with the format both ends selected. Confirm
 
 Physical design · [npu_link_host](PNR-npu_link_host.md) · [software](PNR-software.md)
 
+## Source and acceptance
+
+[UCIe 3.0 §9.0 · PDF p.456](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §9.1 · PDF p.456](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §9.2 · PDF p.457](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §9.3 · PDF p.457](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §9.5 · PDF p.462](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §9.5.1.4 · PDF p.466](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §9.5.1.6 · PDF p.470](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §9.5.3 · PDF p.482](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §9.5.3.1 · PDF p.482](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §9.5.3.14 · PDF p.490](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §9.5.3.15 · PDF p.490](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §9.5.3.22 · PDF p.492](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §9.6 · PDF p.519](https://www.uciexpress.org/3-0-spec-download) · [HBF 0.7.0 p.26](../../raw/hbf.pdf#page=26)
+
+Review the [subsystem test](SS-LINKFW.md) and [Blocked](V-UCIE-DISC.md) for this requirement.
+
 ## 설계 기록 · Streaming 소프트웨어 발견 경로
 
 [홈](../../README.md) · [전체 목록](index.md) · [판정 기준](../method.md) · [원문 목록](../../raw/README.md)

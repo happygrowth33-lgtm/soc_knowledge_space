@@ -2,13 +2,23 @@
 
 `V-tsv-T04` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 Inject a fault between the base and core dies. The reported position must match the injected wire.
 
 **Baseline · Needs evidence** · [Open in the dashboard](../../index.html#req/tsv/T04)
 
 [ARD-05](ARD-05.md) → [SOC-05](SOC-05.md) → [SS-TSV](SS-TSV.md) → [IP-tsv-T04](IP-tsv-T04.md) → V-tsv-T04
 
-Physical design · [missing](PNR-missing.md)
+## Source and evidence
+
+[HBF 0.7.0 p.15](../../raw/hbf.pdf#page=15) · [HBF 0.7.0 p.19](../../raw/hbf.pdf#page=19)
+
+Integration test · [Vertical connections](SS-TSV.md)
+
+### Physical targets
+
+[missing](PNR-missing.md) · Separate scope
 
 ## 설계 기록 · 베이스·코어 사이 불량 TSV 위치 검출
 

@@ -10,6 +10,12 @@ Compare mainband and sideband access to the same register. Test read-only fields
 
 Physical design · [hbf_mgt](PNR-hbf_mgt.md)
 
+## Source and acceptance
+
+[hbf_requirements.toml L229](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/ontology/hbf_requirements.toml#L229) · [HBF 0.7.0 p.43](../../raw/hbf.pdf#page=43) · [HBF 0.7.0 p.45](../../raw/hbf.pdf#page=45) · [HBF 0.7.0 p.51](../../raw/hbf.pdf#page=51) · [HBF 0.7.0 p.52](../../raw/hbf.pdf#page=52) · [HBF 0.7.0 p.53](../../raw/hbf.pdf#page=53) · [HBF 0.7.0 p.69](../../raw/hbf.pdf#page=69)
+
+Review the [subsystem test](SS-MGMT.md) and [Needs evidence](V-hbf-admin_reg.md) for this requirement.
+
 ## 설계 기록 · 메인밴드 레지스터 접근
 
 [홈](../../README.md) · [전체 목록](index.md) · [판정 기준](../method.md) · [원문 목록](../../raw/README.md)

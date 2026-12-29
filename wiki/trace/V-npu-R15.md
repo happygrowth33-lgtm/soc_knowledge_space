@@ -2,13 +2,23 @@
 
 `V-npu-R15` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 A record arriving 600 cycles early must allow a seamless handoff. Delays must never cause skipped or repeated jobs.
 
 **Baseline · Needs evidence** · [Open in the dashboard](../../index.html#req/npu/R15)
 
 [ARD-04](ARD-04.md) → [SOC-04](SOC-04.md) → [SS-FW](SS-FW.md) → [IP-npu-R15](IP-npu-R15.md) → V-npu-R15
 
-Physical design · [attn_tile](PNR-attn_tile.md) · [software](PNR-software.md)
+## Source and evidence
+
+[soc.md L32](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/soc.md#L32)
+
+Integration test · [NPU firmware](SS-FW.md)
+
+### Physical targets
+
+[attn_tile](PNR-attn_tile.md) · Wires drawn<br>[software](PNR-software.md) · Separate scope
 
 ## 설계 기록 · 어텐션 타일의 제어 대기 방지
 

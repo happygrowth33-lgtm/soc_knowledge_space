@@ -10,6 +10,12 @@ Measure both directions together and verify readback. The controller configurati
 
 Physical design · [hbm_ctrl_ram](PNR-hbm_ctrl_ram.md) · [system](PNR-system.md)
 
+## Source and acceptance
+
+[soc.md L22](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/soc.md#L22)
+
+Review the [subsystem test](SS-NOC.md) and [Needs evidence](V-npu-R2.md) for this requirement.
+
 ## 설계 기록 · HBM에 둔 가중치 링
 
 [홈](../../README.md) · [전체 목록](index.md) · [판정 기준](../method.md) · [원문 목록](../../raw/README.md)

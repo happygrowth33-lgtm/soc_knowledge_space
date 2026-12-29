@@ -10,6 +10,12 @@ Check each strap combination and compare the reported identity with the physical
 
 Physical design · [hbf_die_aon](PNR-hbf_die_aon.md) · [package](PNR-package.md)
 
+## Source and acceptance
+
+[HBF 0.7.0 p.20](../../raw/hbf.pdf#page=20) · [HBF 0.7.0 p.21](../../raw/hbf.pdf#page=21)
+
+Review the [subsystem test](SS-POWER.md) and [Needs evidence](V-sys-S07.md) for this requirement.
+
 ## 설계 기록 · 기동 스트랩과 장치 식별
 
 [홈](../../README.md) · [전체 목록](index.md) · [판정 기준](../method.md) · [원문 목록](../../raw/README.md)

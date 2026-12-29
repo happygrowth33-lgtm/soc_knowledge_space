@@ -2,6 +2,16 @@
 
 Use this page to find evidence for a design question. The [dashboard](../index.html) shows the same snapshot. The working notes preserve the original Korean text, and each of the 639 linked design pages starts with an English summary.
 
+## What should I retrieve for an architecture review?
+
+Start with the [10 architecture goals and 34 subsystems](ARD.md). Pick the question, then read its operating assumptions, firmware responsibilities and open decisions. The [trace CSV](architecture.csv) has one row for each IP and physical target pair. Use the [database](../db/README.md) for counts by goal.
+
+Run `python3 tools/context.py SS-ECC --full` to retrieve every retry and correction requirement in this subsystem. The JSON groups common context under `goals` and `subsystems`. Each requirement includes its own sources, IP pass criterion in `expectation`, verification status and physical targets. The full view also returns RTL locations and test records where available.
+
+When answering, distinguish a published limit from the project's target and a proposed test from a recorded result. Cite the edition, page or line, requirement ID and test setup. For a layout, give the recorded stage, run and review note. A missing run or an unresolved operating condition must stay open.
+
+To work backwards, try `python3 tools/context.py HBF@16` or `python3 tools/context.py UCIE@3.7`. The `citation_matches` array identifies the goals, subsystems and IPs that cite that page or section directly. The requirements list also includes their allocated children. Use a source entry such as `HBF07.p016.t01.r09` to narrow the search to one table row.
+
 ## Does one HBF stack sustain 3.072 TB/s?
 
 **The target is still open.** The adapter has test evidence for the raw data rate. Two channel checks need another run, and the full-stack check has limited evidence. The team still needs to measure useful bytes on all 16 channels during the same interval.

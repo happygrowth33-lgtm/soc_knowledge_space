@@ -2,13 +2,23 @@
 
 `V-nand-N29` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 Check the read level and stopping rule for both retry modes. Report the final outcome to the right requester.
 
 **Baseline · Passed** · [Open in the dashboard](../../index.html#req/nand/N29)
 
 [ARD-03](ARD-03.md) → [SOC-03](SOC-03.md) → [SS-ECC](SS-ECC.md) → [IP-nand-N29](IP-nand-N29.md) → V-nand-N29
 
-Physical design · [hbf_rd_dir](PNR-hbf_rd_dir.md) · [hbf_rd_core](PNR-hbf_rd_core.md)
+## Source and evidence
+
+[hbf_read.md L38](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/hbf_read.md#L38)
+
+Integration test · [Error correction and retry](SS-ECC.md)
+
+### Physical targets
+
+[hbf_rd_dir](PNR-hbf_rd_dir.md) · Block accepted · review needed<br>[hbf_rd_core](PNR-hbf_rd_core.md) · Clock tree · review needed
 
 ## 설계 기록 · 호스트·자동 판독 재시도
 

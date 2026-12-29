@@ -10,6 +10,12 @@ Cut power at several points in the operation. On restart, reject incomplete data
 
 Physical design · [media](PNR-media.md)
 
+## Source and acceptance
+
+[hbf_die.md L76](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/hbf_die.md#L76) · [hbf_boot.sv L12](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/rtl/hbf/hbf_boot.sv#L12)
+
+Review the [subsystem test](SS-MEDIA.md) and [Needs evidence](V-nand-N24.md) for this requirement.
+
 ## 설계 기록 · 프로그램·소거 도중의 전원 차단 내성
 
 [홈](../../README.md) · [전체 목록](index.md) · [판정 기준](../method.md) · [원문 목록](../../raw/README.md)

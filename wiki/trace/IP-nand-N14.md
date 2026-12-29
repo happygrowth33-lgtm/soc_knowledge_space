@@ -10,6 +10,12 @@ Change the geometry and confirm the boot path refuses the incompatible table.
 
 Physical design · [hbf_boot](PNR-hbf_boot.md)
 
+## Source and acceptance
+
+[hbf_boot.sv L16](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/rtl/hbf/hbf_boot.sv#L16)
+
+Review the [subsystem test](SS-BOOT.md) and [Passed](V-nand-N14.md) for this requirement.
+
 ## 설계 기록 · 다른 형상의 저장 표 거부
 
 [홈](../../README.md) · [전체 목록](index.md) · [판정 기준](../method.md) · [원문 목록](../../raw/README.md)

@@ -10,6 +10,12 @@ Use the 4 Gb S34ML04G3 as a reference for device discovery. A 4 KiB page has 256
 
 Physical design · [model](PNR-model.md) · [media](PNR-media.md)
 
+## Source and acceptance
+
+[SkyHigh Rev. R p.1](https://www.skyhighmemory.com/download/ONFI_S34ML04G3_Page_4KB_002-19822.pdf?v=R#page=1) · [SkyHigh Rev. R p.17](https://www.skyhighmemory.com/download/ONFI_S34ML04G3_Page_4KB_002-19822.pdf?v=R#page=17) · [SkyHigh Rev. R p.34](https://www.skyhighmemory.com/download/ONFI_S34ML04G3_Page_4KB_002-19822.pdf?v=R#page=34)
+
+Review the [subsystem test](SS-PROFILE.md) and [Test planned](V-NAND-REF-01.md) for this requirement.
+
 ## 설계 기록 · 4 Gb SLC 기능 기준
 
 [홈](../../README.md) · [전체 목록](index.md) · [판정 기준](../method.md) · [원문 목록](../../raw/README.md)

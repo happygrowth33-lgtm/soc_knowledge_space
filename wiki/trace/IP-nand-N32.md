@@ -10,6 +10,12 @@ Collect raw error distributions across temperature, retention time and erase cyc
 
 Physical design · [media](PNR-media.md)
 
+## Source and acceptance
+
+[hbf_read.md L66](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/hbf_read.md#L66) · [HBF 0.7.0 p.106](../../raw/hbf.pdf#page=106)
+
+Review the [subsystem test](SS-ECC.md) and [Needs evidence](V-nand-N32.md) for this requirement.
+
 ## 설계 기록 · 수명·온도별 원시 셀 오류 분포
 
 [홈](../../README.md) · [전체 목록](index.md) · [판정 기준](../method.md) · [원문 목록](../../raw/README.md)

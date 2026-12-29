@@ -12,6 +12,12 @@ Exercise each supported BUCR reset. Check pending requests, retained data, link 
 
 Physical design · [hbf_die_aon](PNR-hbf_die_aon.md)
 
+## Source and acceptance
+
+[hbf_requirements.toml L273](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/ontology/hbf_requirements.toml#L273) · [HBF 0.7.0 p.73](../../raw/hbf.pdf#page=73)
+
+Review the [subsystem test](SS-POWER.md) and [Blocked](V-hbf-soft_reset.md) for this requirement.
+
 ## 설계 기록 · 레지스터를 통한 리셋
 
 [홈](../../README.md) · [전체 목록](index.md) · [판정 기준](../method.md) · [원문 목록](../../raw/README.md)

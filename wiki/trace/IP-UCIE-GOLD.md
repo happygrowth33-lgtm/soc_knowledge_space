@@ -12,6 +12,12 @@ Run normal, error and recovery traffic in both directions. Separate adapter comp
 
 Physical design · [ucie_adapter_wrap](PNR-ucie_adapter_wrap.md) · [system](PNR-system.md)
 
+## Source and acceptance
+
+[UCIe 3.0 §9.5.4 · PDF p.507](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §9.5.4.1 · PDF p.507](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §9.5.4.2 · PDF p.508](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §9.5.4.4 · PDF p.509](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §9.5.4.4.1 · PDF p.509](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §9.5.4.4.2 · PDF p.509](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §9.5.4.4.3 · PDF p.511](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §9.5.4.4.4 · PDF p.512](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §9.5.4.4.6 · PDF p.513](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §11.0 · PDF p.579](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §11.1 · PDF p.580](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §11.2 · PDF p.580](https://www.uciexpress.org/3-0-spec-download)
+
+Review the [subsystem test](SS-COMPLY.md) and [Blocked](V-UCIE-GOLD.md) for this requirement.
+
 ## 설계 기록 · 독립 상대와 어댑터 준수 시험
 
 [홈](../../README.md) · [전체 목록](index.md) · [판정 기준](../method.md) · [원문 목록](../../raw/README.md)

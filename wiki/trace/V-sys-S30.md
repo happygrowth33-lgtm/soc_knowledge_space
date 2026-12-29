@@ -2,13 +2,23 @@
 
 `V-sys-S30` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 Compare the final pin assignment, orientation and electrical connections with the board design.
 
 **Baseline · Needs evidence** · [Open in the dashboard](../../index.html#req/sys/S30)
 
 [ARD-05](ARD-05.md) → [SOC-05](SOC-05.md) → [SS-PKG](SS-PKG.md) → [IP-sys-S30](IP-sys-S30.md) → V-sys-S30
 
-Physical design · [package](PNR-package.md)
+## Source and evidence
+
+[hbf_die.md L162](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/hbf_die.md#L162) · [soc.md L295](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/soc.md#L295)
+
+Integration test · [Die and package](SS-PKG.md)
+
+### Physical targets
+
+[package](PNR-package.md) · Separate scope
 
 ## 설계 기록 · 조립·보드 연결 최종 일치
 

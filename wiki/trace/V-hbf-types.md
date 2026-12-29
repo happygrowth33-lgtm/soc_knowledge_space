@@ -2,13 +2,23 @@
 
 `V-hbf-types` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 Use AxUSER to distinguish flash, scratchpad and management requests. Return the correct type and report unsupported values.
 
 **Baseline · Needs evidence** · [Open in the dashboard](../../index.html#req/need/types)
 
 [ARD-02](ARD-02.md) → [SOC-02](SOC-02.md) → [SS-AOU](SS-AOU.md) → [IP-hbf-types](IP-hbf-types.md) → V-hbf-types
 
-Physical design · [hbf_route](PNR-hbf_route.md) · [hbf_wr_ctl](PNR-hbf_wr_ctl.md)
+## Source and evidence
+
+[hbf_requirements.toml L46](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/ontology/hbf_requirements.toml#L46) · [HBF 0.7.0 p.41](../../raw/hbf.pdf#page=41) · [HBF 0.7.0 p.42](../../raw/hbf.pdf#page=42) · [HBF 0.7.0 p.43](../../raw/hbf.pdf#page=43) · [HBF 0.7.0 p.61](../../raw/hbf.pdf#page=61)
+
+Integration test · [AXI over UCIe](SS-AOU.md)
+
+### Physical targets
+
+[hbf_route](PNR-hbf_route.md) · Block accepted<br>[hbf_wr_ctl](PNR-hbf_wr_ctl.md) · Block accepted · review needed
 
 ## 설계 기록 · AxUSER의 명령 종류 구분
 

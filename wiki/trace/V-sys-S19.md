@@ -2,13 +2,23 @@
 
 `V-sys-S19` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 Write and read the selected test pattern and compare the data outside the test region before and after.
 
 **Baseline · Needs evidence** · [Open in the dashboard](../../index.html#req/sys/S19)
 
 [ARD-06](ARD-06.md) → [SOC-06](SOC-06.md) → [SS-TEST](SS-TEST.md) → [IP-sys-S19](IP-sys-S19.md) → V-sys-S19
 
-Physical design · [missing](PNR-missing.md)
+## Source and evidence
+
+[hbf_test.md L27](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/hbf_test.md#L27)
+
+Integration test · [Test and access control](SS-TEST.md)
+
+### Physical targets
+
+[missing](PNR-missing.md) · Separate scope
 
 ## 설계 기록 · 범위 지정 기록·판독 자가시험
 

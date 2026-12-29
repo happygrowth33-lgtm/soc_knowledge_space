@@ -10,6 +10,12 @@ Check register addresses, reset values, read and write permissions, reserved bit
 
 Physical design · [hbf_mgt](PNR-hbf_mgt.md)
 
+## Source and acceptance
+
+[hbf_requirements.toml L241](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/ontology/hbf_requirements.toml#L241) · [HBF 0.7.0 p.42](../../raw/hbf.pdf#page=42) · [HBF 0.7.0 p.65](../../raw/hbf.pdf#page=65) · [HBF 0.7.0 p.68](../../raw/hbf.pdf#page=68) · [HBF 0.7.0 p.69](../../raw/hbf.pdf#page=69) · [HBF 0.7.0 p.70](../../raw/hbf.pdf#page=70) · [HBF 0.7.0 p.71](../../raw/hbf.pdf#page=71) · [HBF 0.7.0 p.72](../../raw/hbf.pdf#page=72) · [HBF 0.7.0 p.73](../../raw/hbf.pdf#page=73) · [HBF 0.7.0 p.74](../../raw/hbf.pdf#page=74) · [HBF 0.7.0 p.75](../../raw/hbf.pdf#page=75) · [HBF 0.7.0 p.76](../../raw/hbf.pdf#page=76) · [HBF 0.7.0 p.77](../../raw/hbf.pdf#page=77) · [HBF 0.7.0 p.89](../../raw/hbf.pdf#page=89) · [HBF 0.7.0 p.106](../../raw/hbf.pdf#page=106) · [HBF 0.7.0 p.122](../../raw/hbf.pdf#page=122)
+
+Review the [subsystem test](SS-MGMT.md) and [Passed](V-hbf-mmio.md) for this requirement.
+
 ## 설계 기록 · 채널 제어와 상태 레지스터
 
 [홈](../../README.md) · [전체 목록](index.md) · [판정 기준](../method.md) · [원문 목록](../../raw/README.md)

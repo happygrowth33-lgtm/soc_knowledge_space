@@ -10,6 +10,12 @@ Validate the ONFI signature, revision and checksum on each parameter page. Block
 
 Physical design · [hbf_boot](PNR-hbf_boot.md) · [missing](PNR-missing.md)
 
+## Source and acceptance
+
+[ONFI 2.2 p.107](https://web.eecs.umich.edu/~prabal/teaching/eecs373-f11/readings/ONFI_OpenNandFlashInterface_v%202.2.pdf#page=107) · [ONFI 2.2 p.124](https://web.eecs.umich.edu/~prabal/teaching/eecs373-f11/readings/ONFI_OpenNandFlashInterface_v%202.2.pdf#page=124) · [SkyHigh Rev. R p.17](https://www.skyhighmemory.com/download/ONFI_S34ML04G3_Page_4KB_002-19822.pdf?v=R#page=17)
+
+Review the [subsystem test](SS-ONFI.md) and [Test planned](V-NAND-ONFI-01.md) for this requirement.
+
 ## 설계 기록 · 부팅 시 장치 식별
 
 [홈](../../README.md) · [전체 목록](index.md) · [판정 기준](../method.md) · [원문 목록](../../raw/README.md)

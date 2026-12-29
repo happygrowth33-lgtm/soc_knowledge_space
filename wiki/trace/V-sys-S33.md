@@ -2,13 +2,23 @@
 
 `V-sys-S33` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 Hold a response across a step boundary and check that it cannot complete work for the next group.
 
 **Baseline · Needs evidence** · [Open in the dashboard](../../index.html#req/sys/S33)
 
 [ARD-06](ARD-06.md) → [SOC-06](SOC-06.md) → [SS-QUAL](SS-QUAL.md) → [IP-sys-S33](IP-sys-S33.md) → V-sys-S33
 
-Physical design · [system](PNR-system.md)
+## Source and evidence
+
+[soc.md L270](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/soc.md#L270) · [soc.md L284](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/soc.md#L284)
+
+Integration test · [Product qualification](SS-QUAL.md)
+
+### Physical targets
+
+[system](PNR-system.md) · Separate scope
 
 ## 설계 기록 · 스텝 경계의 그룹 번호 재사용
 

@@ -2,13 +2,23 @@
 
 `V-npu-R22` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 Check the 64 B host command format and ensure that logits stay on the chip during normal work, failures and retries.
 
 **Baseline · Needs evidence** · [Open in the dashboard](../../index.html#req/npu/R22)
 
 [ARD-04](ARD-04.md) → [SOC-04](SOC-04.md) → [SS-FW](SS-FW.md) → [IP-npu-R22](IP-npu-R22.md) → V-npu-R22
 
-Physical design · [software](PNR-software.md)
+## Source and evidence
+
+[soc.md L38](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/soc.md#L38)
+
+Integration test · [NPU firmware](SS-FW.md)
+
+### Physical targets
+
+[software](PNR-software.md) · Separate scope
 
 ## 설계 기록 · 호스트 명령 크기와 로짓 보존
 

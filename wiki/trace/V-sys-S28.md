@@ -2,13 +2,23 @@
 
 `V-sys-S28` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 Record screening results, die identity and assembly stage so a failed stack can be traced to its components.
 
 **Baseline · Needs evidence** · [Open in the dashboard](../../index.html#req/sys/S28)
 
 [ARD-05](ARD-05.md) → [SOC-05](SOC-05.md) → [SS-PKG](SS-PKG.md) → [IP-sys-S28](IP-sys-S28.md) → V-sys-S28
 
-Physical design · [package](PNR-package.md)
+## Source and evidence
+
+[HBF 0.7.0 p.17](../../raw/hbf.pdf#page=17)
+
+Integration test · [Die and package](SS-PKG.md)
+
+### Physical targets
+
+[package](PNR-package.md) · Separate scope
 
 ## 설계 기록 · 다이별 선별과 적층 단계별 추적
 

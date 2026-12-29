@@ -12,6 +12,12 @@ Move the page between attempts. A host retry must restart or report the change i
 
 Physical design · [hbf_rd_dir](PNR-hbf_rd_dir.md) · [hbf_wr_dir](PNR-hbf_wr_dir.md) · [hbf_dat](PNR-hbf_dat.md)
 
+## Source and acceptance
+
+[HBF 0.7.0 p.41](../../raw/hbf.pdf#page=41) · [HBF 0.7.0 p.60](../../raw/hbf.pdf#page=60)
+
+Review the [subsystem test](SS-MARGIN.md) and [Blocked](V-NAND-ECC-03.md) for this requirement.
+
 ## 설계 기록 · 적응형 읽기와 매핑 세대
 
 [홈](../../README.md) · [전체 목록](index.md) · [판정 기준](../method.md) · [원문 목록](../../raw/README.md)

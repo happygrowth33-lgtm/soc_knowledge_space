@@ -4,24 +4,42 @@
 
 Apply the same repair map at both ends and check it again after a restart.
 
-SoC requirement · [SOC-05](SOC-05.md)
+[ARD-05](ARD-05.md) → [SOC-05](SOC-05.md) → SS-REPAIR · [Open this subsystem](../../index.html#arch/SS-REPAIR)
 
-| Requirement | Review |
-| --- | --- |
-| [Detect and repair failed vertical connections](IP-hbf-tsv.md) | [Deferred](V-hbf-tsv.md) |
-| [Match each broken wire to a spare](IP-tsv-T10.md) | [Needs evidence](V-tsv-T10.md) |
-| [Evaluate one spare for every 32 signals](IP-tsv-T11.md) | [Needs evidence](V-tsv-T11.md) |
-| [Apply the same repair at both ends](IP-tsv-T12.md) | [Needs evidence](V-tsv-T12.md) |
-| [Stop safely when a group runs out of spares](IP-tsv-T13.md) | [Needs evidence](V-tsv-T13.md) |
-| [Repair independent groups in parallel](IP-tsv-T14.md) | [Needs evidence](V-tsv-T14.md) |
-| [Load the repair map before normal traffic](IP-tsv-T15.md) | [Needs evidence](V-tsv-T15.md) |
-| [Read the repair map even when a path has failed](IP-tsv-T16.md) | [Needs evidence](V-tsv-T16.md) |
-| [Keep a valid repair map through an interrupted update](IP-tsv-T17.md) | [Needs evidence](V-tsv-T17.md) |
-| [Meet timing after rerouting a damaged wire](IP-tsv-T18.md) | [Needs evidence](V-tsv-T18.md) |
-| [Report which repairs the hardware supports](IP-tsv-T19.md) | [Needs evidence](V-tsv-T19.md) |
-| [Run a self-repair request](IP-tsv-T20.md) | [Needs evidence](V-tsv-T20.md) |
-| [Report the result of each repair](IP-tsv-T21.md) | [Needs evidence](V-tsv-T21.md) |
-| [Keep diagnostic results consistent](IP-tsv-T22.md) | [Needs evidence](V-tsv-T22.md) |
+## Sources and test procedure
+
+[HBF 0.7.0 p.15](../../raw/hbf.pdf#page=15) · [hbf_test.md L30](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/hbf_test.md#L30) · [hbf_test.md L34](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/hbf_test.md#L34)
+
+**Test setup** · For the proposed group of 32 signals and one spare, fail each position, restart and read through the repair. Then inject two faults in one group.
+
+**Pass criterion** · One fault maps to exactly one spare at both ends before traffic starts. Multiple faults beyond capacity raise an explicit failure and block the damaged path.
+
+**Save for review** · Repair table at both ends, reported spare count, restart trace and first returned data
+
+Example · [tsv/T11](IP-tsv-T11.md) → [Needs evidence](V-tsv-T11.md) → [missing](PNR-missing.md) · Separate scope
+
+## Baseline review · 14 requirements
+
+1 deferred · 13 need evidence
+
+Each row shows the project’s acceptance condition and the recorded result. A proposed test cannot inherit the result of an older layout.
+
+| IP | Original source | Pass criterion | Verification | Place and route |
+| --- | --- | --- | --- | --- |
+| [need/tsv](IP-hbf-tsv.md) | [hbf_requirements.toml L190](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/ontology/hbf_requirements.toml#L190) · [HBF 0.7.0 p.15](../../raw/hbf.pdf#page=15) | Find open or shorted connections, switch both ends to the assigned spare and report any fault that cannot be repaired. | [Deferred](V-hbf-tsv.md) | [missing](PNR-missing.md) · Separate scope |
+| [tsv/T10](IP-tsv-T10.md) | [HBF 0.7.0 p.15](../../raw/hbf.pdf#page=15) · [HBF 0.7.0 p.19](../../raw/hbf.pdf#page=19) | Check that the repair table assigns no spare twice and reports unmapped faults. | [Needs evidence](V-tsv-T10.md) | [missing](PNR-missing.md) · Separate scope |
+| [tsv/T11](IP-tsv-T11.md) | [hbf_test.md L30](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/hbf_test.md#L30) · [hbf_test.md L34](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/hbf_test.md#L34) | Test every single failure in each proposed group and record the cost of the extra wires. | [Needs evidence](V-tsv-T11.md) | [missing](PNR-missing.md) · Separate scope |
+| [tsv/T12](IP-tsv-T12.md) | [hbf_test.md L30](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/hbf_test.md#L30) | Compare the shift mapping on both dies and repeat the data test after repair. | [Needs evidence](V-tsv-T12.md) | [missing](PNR-missing.md) · Separate scope |
+| [tsv/T13](IP-tsv-T13.md) | [hbf_test.md L35](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/hbf_test.md#L35) | Inject multiple faults into one repair group and check that the device reports the failure before using the damaged path. | [Needs evidence](V-tsv-T13.md) | [missing](PNR-missing.md) · Separate scope |
+| [tsv/T14](IP-tsv-T14.md) | [hbf_test.md L35](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/hbf_test.md#L35) | Inject one fault in each of several groups and check that the repairs leave other groups unchanged. | [Needs evidence](V-tsv-T14.md) | [missing](PNR-missing.md) · Separate scope |
+| [tsv/T15](IP-tsv-T15.md) | [hbf_test.md L30](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/hbf_test.md#L30) | Power up with a known repair map and verify the first command uses the repaired lanes. | [Needs evidence](V-tsv-T15.md) | [missing](PNR-missing.md) · Separate scope |
+| [tsv/T16](IP-tsv-T16.md) | [hbf_boot.sv L5](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/rtl/hbf/hbf_boot.sv#L5) · [hbf_test.md L30](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/hbf_test.md#L30) | Check that the device can reach the map before it has applied the repairs described in that map. | [Needs evidence](V-tsv-T16.md) | [missing](PNR-missing.md) · Separate scope |
+| [tsv/T17](IP-tsv-T17.md) | [hbf_test.md L30](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/hbf_test.md#L30) | Cut power while saving the table. Recover a complete version on the next boot. | [Needs evidence](V-tsv-T17.md) | [missing](PNR-missing.md) · Separate scope |
+| [tsv/T18](IP-tsv-T18.md) | [hbf_test.md L34](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/hbf_test.md#L34) · [hbf_test.md L35](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/hbf_test.md#L35) | Measure delay and throughput along the repaired path at the worst supported operating conditions. | [Needs evidence](V-tsv-T18.md) | [missing](PNR-missing.md) · Separate scope |
+| [tsv/T19](IP-tsv-T19.md) | [hbf_test.md L30](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/hbf_test.md#L30) · [HBF 0.7.0 p.100](../../raw/hbf.pdf#page=100) | Read HS_REP_CAP and compare the reported capabilities with the implemented repair paths. | [Needs evidence](V-tsv-T19.md) | [missing](PNR-missing.md) · Separate scope |
+| [tsv/T20](IP-tsv-T20.md) | [HBF 0.7.0 p.19](../../raw/hbf.pdf#page=19) · [HBF 0.7.0 p.100](../../raw/hbf.pdf#page=100) | Issue SELF_REP and check the selected channel, operation state and completion response. | [Needs evidence](V-tsv-T20.md) | [missing](PNR-missing.md) · Separate scope |
+| [tsv/T21](IP-tsv-T21.md) | [hbf_test.md L30](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/hbf_test.md#L30) · [HBF 0.7.0 p.100](../../raw/hbf.pdf#page=100) | Compare SELF_REP_RESULTS with the injected faults and the mapping actually used on the next transfer. | [Needs evidence](V-tsv-T21.md) | [missing](PNR-missing.md) · Separate scope |
+| [tsv/T22](IP-tsv-T22.md) | [hbf_test.md L30](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/hbf_test.md#L30) · [hbf_test.md L24](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/hbf_test.md#L24) | Repeat the same fault at boot, through a management command and through self-repair. Compare the reported locations. | [Needs evidence](V-tsv-T22.md) | [missing](PNR-missing.md) · Separate scope |
 
 ## 설계 기록 · TSV 수리
 

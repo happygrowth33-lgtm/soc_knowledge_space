@@ -10,6 +10,12 @@ Check pattern writes, scanning, fault detection and reporting against the vendor
 
 Physical design · [optional](PNR-optional.md)
 
+## Source and acceptance
+
+[hbf_requirements.toml L216](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/ontology/hbf_requirements.toml#L216) · [HBF 0.7.0 p.43](../../raw/hbf.pdf#page=43) · [HBF 0.7.0 p.47](../../raw/hbf.pdf#page=47) · [HBF 0.7.0 p.48](../../raw/hbf.pdf#page=48) · [HBF 0.7.0 p.104](../../raw/hbf.pdf#page=104) · [HBF 0.7.0 p.105](../../raw/hbf.pdf#page=105)
+
+Review the [subsystem test](SS-TEST.md) and [Deferred](V-hbf-admin_bist.md) for this requirement.
+
 ## 설계 기록 · 내장 자가 시험
 
 [홈](../../README.md) · [전체 목록](index.md) · [판정 기준](../method.md) · [원문 목록](../../raw/README.md)

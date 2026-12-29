@@ -10,6 +10,12 @@ Check addresses, data and erase counts after a swap. Reject an invalid swap with
 
 Physical design · [hbf_blk](PNR-hbf_blk.md) · [hbf_mgt](PNR-hbf_mgt.md)
 
+## Source and acceptance
+
+[hbf_requirements.toml L172](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/ontology/hbf_requirements.toml#L172) · [HBF 0.7.0 p.43](../../raw/hbf.pdf#page=43) · [HBF 0.7.0 p.48](../../raw/hbf.pdf#page=48) · [HBF 0.7.0 p.49](../../raw/hbf.pdf#page=49) · [HBF 0.7.0 p.117](../../raw/hbf.pdf#page=117) · [HBF 0.7.0 p.118](../../raw/hbf.pdf#page=118)
+
+Review the [subsystem test](SS-FTL.md) and [Passed](V-hbf-zones.md) for this requirement.
+
 ## 설계 기록 · 영역 교환과 소거 횟수
 
 [홈](../../README.md) · [전체 목록](index.md) · [판정 기준](../method.md) · [원문 목록](../../raw/README.md)

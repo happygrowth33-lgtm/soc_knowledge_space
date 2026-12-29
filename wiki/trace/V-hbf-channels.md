@@ -2,13 +2,23 @@
 
 `V-hbf-channels` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 Run all 16 channels together. Changing one clock or resetting one channel must leave the other channels’ data and state intact.
 
 **Baseline · Needs evidence** · [Open in the dashboard](../../index.html#req/need/channels)
 
 [ARD-01](ARD-01.md) → [SOC-01](SOC-01.md) → [SS-IO](SS-IO.md) → [IP-hbf-channels](IP-hbf-channels.md) → V-hbf-channels
 
-Physical design · [hbf_base_die_ch](PNR-hbf_base_die_ch.md) · [hbf_base_die_fdi](PNR-hbf_base_die_fdi.md) · [system](PNR-system.md)
+## Source and evidence
+
+[hbf_requirements.toml L16](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/ontology/hbf_requirements.toml#L16) · [HBF 0.7.0 p.15](../../raw/hbf.pdf#page=15) · [HBF 0.7.0 p.16](../../raw/hbf.pdf#page=16) · [HBF 0.7.0 p.17](../../raw/hbf.pdf#page=17) · [HBF 0.7.0 p.18](../../raw/hbf.pdf#page=18) · [HBF 0.7.0 p.19](../../raw/hbf.pdf#page=19) · [HBF 0.7.0 p.26](../../raw/hbf.pdf#page=26) · [HBF 0.7.0 p.65](../../raw/hbf.pdf#page=65) · [HBF 0.7.0 p.112](../../raw/hbf.pdf#page=112) · [HBF 0.7.0 p.115](../../raw/hbf.pdf#page=115)
+
+Integration test · [Channel bandwidth](SS-IO.md)
+
+### Physical targets
+
+[hbf_base_die_ch](PNR-hbf_base_die_ch.md) · Clock tree · review needed<br>[hbf_base_die_fdi](PNR-hbf_base_die_fdi.md) · Block accepted<br>[system](PNR-system.md) · Separate scope
 
 ## 설계 기록 · 독립 클록으로 동작하는 16개 채널
 

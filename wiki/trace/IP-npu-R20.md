@@ -10,6 +10,12 @@ On each 33 × 26 mm die, allow up to 60 mm² for added cells and RAM. Check each
 
 Physical design · [package](PNR-package.md)
 
+## Source and acceptance
+
+[soc.md L37](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/soc.md#L37)
+
+Review the [subsystem test](SS-NOC.md) and [Needs evidence](V-npu-R20.md) for this requirement.
+
 ## 설계 기록 · 다이 면적과 배선 사용률
 
 [홈](../../README.md) · [전체 목록](index.md) · [판정 기준](../method.md) · [원문 목록](../../raw/README.md)

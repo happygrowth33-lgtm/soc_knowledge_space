@@ -13,6 +13,23 @@ Architecture goal · [ARD-10](ARD-10.md)
 | [Link management](SS-LINKFW.md) | Identify standard and local registers. Test discovery, setup and recovery through firmware. |
 | [Compliance testing](SS-COMPLY.md) | Record the independent partner, test equipment, protocols and options covered by each result. |
 
+## How to verify this SoC requirement
+
+[HBF 0.7.0 p.16](../../raw/hbf.pdf#page=16) · [HBF 0.7.0 p.79](../../raw/hbf.pdf#page=79) · [UCIe 3.0 §4.5 · PDF p.124](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §5.10 · PDF p.250](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §9.5 · PDF p.462](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §11.2 · PDF p.580](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §11.3 · PDF p.581](https://www.uciexpress.org/3-0-spec-download)
+
+Verify lane order, training, repair and recovery under the selected package conditions. Measure signal margin and raw bit errors with calibrated equipment. Compare advertised features with actual behavior on the independent partner.
+
+19 requirements across 4 subsystems · 8 blocked · 4 conditional · 7 planned
+
+| Subsystem | Basis | Example IP | Subsystem pass criterion | IP status | Physical targets |
+| --- | --- | --- | --- | --- | --- |
+| [SS-TRAIN · Link training](SS-TRAIN.md) | [HBF 0.7.0 p.28](../../raw/hbf.pdf#page=28) · [UCIe 3.0 §4.5 · PDF p.124](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §4.5.3 · PDF p.131](https://www.uciexpress.org/3-0-spec-download) | [UCIE-TRAIN](IP-UCIE-TRAIN.md) | The two ends agree on the active configuration and lane map. A failed stage cannot enter Active. Timeout and retry outcomes match the selected state transition. | [Test planned](V-UCIE-TRAIN.md) | [phy](PNR-phy.md) · External review |
+| [SS-SI · Signal integrity](SS-SI.md) | [HBF 0.7.0 p.79](../../raw/hbf.pdf#page=79) · [UCIe 3.0 §5.7.2 · PDF p.209](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §5.10 · PDF p.250](https://www.uciexpress.org/3-0-spec-download) | [UCIE-BER](IP-UCIE-BER.md) | Meet the applicable channel masks and justify the selected raw BER limit of 10⁻¹⁵ at the agreed confidence. A short test with no errors leaves this target open. | [Blocked](V-UCIE-BER.md) | [ucie_adapter_wrap](PNR-ucie_adapter_wrap.md) · Not run (previously clock tree) · review needed<br>[phy](PNR-phy.md) · External review |
+| [SS-LINKFW · Link management](SS-LINKFW.md) | [UCIe 3.0 §9.5 · PDF p.462](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §9.5.3 · PDF p.482](https://www.uciexpress.org/3-0-spec-download) · [HBF 0.7.0 p.65](../../raw/hbf.pdf#page=65) | [UCIE-LOG](IP-UCIE-LOG.md) | Firmware identifies the channel, event order and affected operation. It clears only handled events, reports lost entries and exposes only supported features. | [Test planned](V-UCIE-LOG.md) | [npu_link_host](PNR-npu_link_host.md) · Not run (previously clock tree)<br>[software](PNR-software.md) · Not applicable |
+| [SS-COMPLY · Compliance testing](SS-COMPLY.md) | [UCIe 3.0 §9.5.4 · PDF p.507](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §11.2 · PDF p.580](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §11.3 · PDF p.581](https://www.uciexpress.org/3-0-spec-download) | [UCIE-GOLD](IP-UCIE-GOLD.md) | Pass each applicable test in the agreed profile with no unresolved mismatch. Record why each excluded option is outside scope. Keep PHY, adapter and HBF results separate. | [Blocked](V-UCIE-GOLD.md) | [ucie_adapter_wrap](PNR-ucie_adapter_wrap.md) · Not run (previously clock tree) · review needed<br>[system](PNR-system.md) · External review |
+
+Open question · Package extraction, analog measurements, an independent reference die and agreed statistical confidence for BER are outstanding. A successful KV260 diagnostic does not qualify the physical link.
+
 ## 설계 기록 · UCIe 물리 링크와 운영·준수 시험
 
 [홈](../../README.md) · [전체 목록](index.md) · [판정 기준](../method.md) · [원문 목록](../../raw/README.md)

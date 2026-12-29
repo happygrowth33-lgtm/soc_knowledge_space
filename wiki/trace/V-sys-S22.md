@@ -2,13 +2,23 @@
 
 `V-sys-S22` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 Check image validation and recovery when an update fails or power is interrupted.
 
 **Baseline · Needs evidence** · [Open in the dashboard](../../index.html#req/sys/S22)
 
 [ARD-06](ARD-06.md) → [SOC-06](SOC-06.md) → [SS-TEST](SS-TEST.md) → [IP-sys-S22](IP-sys-S22.md) → V-sys-S22
 
-Physical design · [missing](PNR-missing.md)
+## Source and evidence
+
+[HBF 0.7.0 p.103](../../raw/hbf.pdf#page=103)
+
+Integration test · [Test and access control](SS-TEST.md)
+
+### Physical targets
+
+[missing](PNR-missing.md) · Separate scope
 
 ## 설계 기록 · 검증되지 않은 펌웨어의 활성화 방지
 

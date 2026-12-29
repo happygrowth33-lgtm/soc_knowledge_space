@@ -1,5 +1,5 @@
 PRAGMA foreign_keys = ON;
-PRAGMA user_version = 3;
+PRAGMA user_version = 4;
 CREATE TABLE metadata(key TEXT PRIMARY KEY, value TEXT NOT NULL);
 CREATE TABLE node(id TEXT PRIMARY KEY, kind TEXT, title TEXT, page TEXT);
 CREATE TABLE edge(parent TEXT REFERENCES node, relation TEXT, child TEXT REFERENCES node, PRIMARY KEY(parent,relation,child));
@@ -24,6 +24,12 @@ CREATE TABLE candidate_link(requirement TEXT REFERENCES requirement, source_id T
 CREATE INDEX candidate_source_idx ON candidate_link(source_id);
 CREATE TABLE requirement_en(id TEXT PRIMARY KEY REFERENCES requirement,title TEXT NOT NULL,expectation TEXT NOT NULL);
 CREATE TABLE architecture_en(id TEXT PRIMARY KEY REFERENCES node,title TEXT NOT NULL,expectation TEXT NOT NULL);
+CREATE TABLE architecture_goal(ard TEXT PRIMARY KEY REFERENCES node, question TEXT NOT NULL, rationale TEXT NOT NULL,
+ boundary TEXT NOT NULL, acceptance TEXT NOT NULL, firmware TEXT NOT NULL, open TEXT NOT NULL, related TEXT NOT NULL);
+CREATE TABLE subsystem_plan(subsystem TEXT PRIMARY KEY REFERENCES node, anchor TEXT NOT NULL UNIQUE REFERENCES requirement,
+ scenario TEXT NOT NULL, pass_rule TEXT NOT NULL, evidence TEXT NOT NULL);
+CREATE TABLE basis_link(subject TEXT NOT NULL REFERENCES node,locator TEXT NOT NULL,label TEXT NOT NULL,url TEXT NOT NULL,
+ PRIMARY KEY(subject,locator));
 CREATE TABLE review_en(id TEXT PRIMARY KEY REFERENCES requirement,note TEXT NOT NULL);
 CREATE TABLE layout_en(block TEXT PRIMARY KEY REFERENCES pnr(block), title TEXT NOT NULL, summary TEXT NOT NULL, note TEXT);
 CREATE TABLE hbf_feature(requirement TEXT PRIMARY KEY REFERENCES requirement,reference TEXT NOT NULL);
@@ -95,3 +101,40 @@ CREATE VIEW open_items AS
 CREATE VIEW pnr_review AS
  SELECT p.id,p.block,p.stage,p.impact,group_concat(l.requirement) AS requirements
  FROM pnr p LEFT JOIN physical_link l ON l.pnr=p.id WHERE p.impact IS NOT NULL GROUP BY p.id;
+
+-- Count requirements once, independent of the number of layout targets.
+CREATE VIEW architecture_status AS
+ SELECT g.ard,r.soc,g.question,r.scope,count(*) AS total,
+        sum(r.verification_status='pass' AND r.implementation!='model') AS passed,
+        sum(r.verification_status='pass' AND r.implementation='model') AS model_only,
+        sum(r.verification_status='gap') AS needs_evidence,
+        sum(r.verification_status='blocked') AS blocked,
+        sum(r.verification_status='deferred') AS deferred,
+        sum(r.verification_status='planned') AS planned,
+        sum(r.verification_status='conditional') AS conditional
+ FROM architecture_goal g JOIN requirement r ON r.ard=g.ard GROUP BY g.ard,r.soc,r.scope;
+CREATE VIEW architecture_basis AS
+ SELECT subject,group_concat(label,' / ') AS labels,group_concat(url,' ') AS urls
+ FROM (SELECT subject,label,url FROM basis_link ORDER BY rowid) GROUP BY subject;
+CREATE VIEW layout_history AS
+ SELECT p.id,p.run,p.frequency,p.violations,p.report_line,
+        (SELECT value FROM metadata WHERE key='repository') || '/blob/' ||
+        (SELECT value FROM metadata WHERE key='review') || '/docs/layout_state.md#L' ||
+        p.report_line AS report_url
+ FROM pnr p;
+CREATE VIEW architecture_trace AS
+ SELECT r.ard,g.question,a.labels AS architecture_sources,a.urls AS architecture_links,g.acceptance AS architecture_pass_rule,
+        r.soc,s.expectation AS soc_requirement,r.subsystem,u.title AS subsystem_name,
+        u.expectation AS subsystem_requirement,b.labels AS subsystem_sources,b.urls AS subsystem_links,
+        p.scenario,p.pass_rule AS subsystem_pass_rule,p.evidence AS evidence_to_save,
+        r.id,r.ip,e.title AS ip_requirement,r.source_ref,f.labels AS ip_sources,f.urls AS source_links,
+        r.verification,e.expectation AS ip_pass_rule,r.scope,r.verification_status,r.implementation,n.note AS verification_note,
+        (SELECT count(*) FROM evidence v WHERE v.requirement=r.id) AS baseline_evidence_count,
+        r.physical_id,r.block,r.stage,r.historical_stage,l.note AS physical_review,
+        h.run AS historical_run,h.frequency AS historical_frequency,h.violations AS historical_violations,h.report_url
+ FROM trace r JOIN architecture_goal g ON g.ard=r.ard
+ JOIN architecture_en s ON s.id=r.soc JOIN architecture_en u ON u.id=r.subsystem
+ JOIN subsystem_plan p ON p.subsystem=r.subsystem JOIN requirement_en e ON e.id=r.id
+ JOIN architecture_basis a ON a.subject=r.ard JOIN architecture_basis b ON b.subject=r.subsystem
+ JOIN architecture_basis f ON f.subject=r.ip JOIN layout_en l ON l.block=r.block
+ JOIN layout_history h ON h.id=r.physical_id LEFT JOIN review_en n ON n.id=r.id;

@@ -2,6 +2,8 @@
 
 `V-ucie-1014` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 Compare the header and each half of the flit against the reference encoding. Check the response to injected bit errors.
 
 **Review note** · The corrected CRC matched the reference on 1,008 single-bit inputs. The result covers the CRC unit. Link interoperability still needs a separate test.
@@ -10,7 +12,15 @@ Compare the header and each half of the flit against the reference encoding. Che
 
 [ARD-02](ARD-02.md) → [SOC-02](SOC-02.md) → [SS-ADAPTER](SS-ADAPTER.md) → [IP-ucie-1014](IP-ucie-1014.md) → V-ucie-1014
 
-Physical design · [ucie_adapter_wrap](PNR-ucie_adapter_wrap.md)
+## Source and evidence
+
+[HBF 0.7.0 p.26](../../raw/hbf.pdf#page=26)
+
+Integration test · [UCIe adapter and PHY](SS-ADAPTER.md)
+
+### Physical targets
+
+[ucie_adapter_wrap](PNR-ucie_adapter_wrap.md) · Clock tree · review needed
 
 ## 설계 기록 · 플릿 헤더와 CRC
 

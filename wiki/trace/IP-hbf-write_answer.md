@@ -10,6 +10,12 @@ Send one AXI write response after the data is stored or a final error is known. 
 
 Physical design · [hbf_dat](PNR-hbf_dat.md) · [hbf_wr_ctl](PNR-hbf_wr_ctl.md)
 
+## Source and acceptance
+
+[hbf_requirements.toml L128](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/ontology/hbf_requirements.toml#L128) · [HBF 0.7.0 p.16](../../raw/hbf.pdf#page=16) · [HBF 0.7.0 p.42](../../raw/hbf.pdf#page=42) · [HBF 0.7.0 p.58](../../raw/hbf.pdf#page=58) · [HBF 0.7.0 p.61](../../raw/hbf.pdf#page=61) · [HBF 0.7.0 p.62](../../raw/hbf.pdf#page=62)
+
+Review the [subsystem test](SS-WRITE.md) and [Needs evidence](V-hbf-write_answer.md) for this requirement.
+
 ## 설계 기록 · 플래시 저장 후 쓰기 응답
 
 [홈](../../README.md) · [전체 목록](index.md) · [판정 기준](../method.md) · [원문 목록](../../raw/README.md)

@@ -2,6 +2,8 @@
 
 `V-UCIE-TXRX` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 At the specified minimum swing with equalization enabled, test each lane against the 40 mV by 0.65 UI eye mask across operating corners.
 
 **Review note** · We need an analog PHY model and physical measurements.
@@ -10,7 +12,15 @@ At the specified minimum swing with equalization enabled, test each lane against
 
 [ARD-10](ARD-10.md) → [SOC-10](SOC-10.md) → [SS-SI](SS-SI.md) → [IP-UCIE-TXRX](IP-UCIE-TXRX.md) → V-UCIE-TXRX
 
-Physical design · [phy](PNR-phy.md) · [package](PNR-package.md)
+## Source and evidence
+
+[UCIe 3.0 §5.1.1 · PDF p.184](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §5.3 · PDF p.190](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §5.3.1 · PDF p.191](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §5.3.2 · PDF p.191](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §5.3.3 · PDF p.193](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §5.4 · PDF p.195](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §5.4.1 · PDF p.196](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §5.4.3 · PDF p.197](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §5.4.4 · PDF p.200](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §5.7 · PDF p.205](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §5.7.2 · PDF p.209](https://www.uciexpress.org/3-0-spec-download) · [HBF 0.7.0 p.27](../../raw/hbf.pdf#page=27)
+
+Integration test · [Signal integrity](SS-SI.md)
+
+### Physical targets
+
+[phy](PNR-phy.md) · External review<br>[package](PNR-package.md) · External review
 
 ## 설계 기록 · 전기 송수신과 등화
 

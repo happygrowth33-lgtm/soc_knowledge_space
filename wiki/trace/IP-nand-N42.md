@@ -10,6 +10,12 @@ Verify the life estimate and warnings near the endurance limit and document the 
 
 Physical design · [hbf_mgt](PNR-hbf_mgt.md) · [system](PNR-system.md)
 
+## Source and acceptance
+
+[HBF 0.7.0 p.106](../../raw/hbf.pdf#page=106)
+
+Review the [subsystem test](SS-FTL.md) and [Needs evidence](V-nand-N42.md) for this requirement.
+
 ## 설계 기록 · 수명 종료와 호스트 경보 정책
 
 [홈](../../README.md) · [전체 목록](index.md) · [판정 기준](../method.md) · [원문 목록](../../raw/README.md)

@@ -10,6 +10,12 @@ Detect writes to an unerased page, an out-of-order page or an incomplete page.
 
 Physical design · [media](PNR-media.md)
 
+## Source and acceptance
+
+[hbf_read.md L72](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/hbf_read.md#L72)
+
+Review the [subsystem test](SS-MEDIA.md) and [Needs evidence](V-nand-N22.md) for this requirement.
+
 ## 설계 기록 · 미소거·역순·불완전 페이지 기록 금지
 
 [홈](../../README.md) · [전체 목록](index.md) · [판정 기준](../method.md) · [원문 목록](../../raw/README.md)

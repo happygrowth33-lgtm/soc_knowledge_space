@@ -2,13 +2,23 @@
 
 `V-hbf-admin_bist` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 Check pattern writes, scanning, fault detection and reporting against the vendor test plan. Record the decision if the feature is omitted.
 
 **Baseline · Deferred** · [Open in the dashboard](../../index.html#req/need/admin_bist)
 
 [ARD-06](ARD-06.md) → [SOC-06](SOC-06.md) → [SS-TEST](SS-TEST.md) → [IP-hbf-admin_bist](IP-hbf-admin_bist.md) → V-hbf-admin_bist
 
-Physical design · [optional](PNR-optional.md)
+## Source and evidence
+
+[hbf_requirements.toml L216](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/ontology/hbf_requirements.toml#L216) · [HBF 0.7.0 p.43](../../raw/hbf.pdf#page=43) · [HBF 0.7.0 p.47](../../raw/hbf.pdf#page=47) · [HBF 0.7.0 p.48](../../raw/hbf.pdf#page=48) · [HBF 0.7.0 p.104](../../raw/hbf.pdf#page=104) · [HBF 0.7.0 p.105](../../raw/hbf.pdf#page=105)
+
+Integration test · [Test and access control](SS-TEST.md)
+
+### Physical targets
+
+[optional](PNR-optional.md) · Separate scope
 
 ## 설계 기록 · 내장 자가 시험
 

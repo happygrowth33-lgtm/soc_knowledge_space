@@ -12,6 +12,12 @@ At the specified minimum swing with equalization enabled, test each lane against
 
 Physical design · [phy](PNR-phy.md) · [package](PNR-package.md)
 
+## Source and acceptance
+
+[UCIe 3.0 §5.1.1 · PDF p.184](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §5.3 · PDF p.190](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §5.3.1 · PDF p.191](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §5.3.2 · PDF p.191](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §5.3.3 · PDF p.193](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §5.4 · PDF p.195](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §5.4.1 · PDF p.196](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §5.4.3 · PDF p.197](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §5.4.4 · PDF p.200](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §5.7 · PDF p.205](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §5.7.2 · PDF p.209](https://www.uciexpress.org/3-0-spec-download) · [HBF 0.7.0 p.27](../../raw/hbf.pdf#page=27)
+
+Review the [subsystem test](SS-SI.md) and [Blocked](V-UCIE-TXRX.md) for this requirement.
+
 ## 설계 기록 · 전기 송수신과 등화
 
 [홈](../../README.md) · [전체 목록](index.md) · [판정 기준](../method.md) · [원문 목록](../../raw/README.md)

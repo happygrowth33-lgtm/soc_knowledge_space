@@ -2,13 +2,23 @@
 
 `V-UCIE-STATE` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 Force retraining from either end during traffic. Complete each request once or report its failure. Reject stale responses after a new session starts.
 
 **Proposal · Test planned** · [Open in the dashboard](../../index.html#draft/UCIE-STATE)
 
 [ARD-09](ARD-09.md) → [SOC-09](SOC-09.md) → [SS-REPLAY](SS-REPLAY.md) → [IP-UCIE-STATE](IP-UCIE-STATE.md) → V-UCIE-STATE
 
-Physical design · [ucie_adapter_wrap](PNR-ucie_adapter_wrap.md) · [hbf_link_dev](PNR-hbf_link_dev.md)
+## Source and evidence
+
+[UCIe 3.0 §3.5 · PDF p.89](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §3.8 · PDF p.93](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §4.5.3.7 · PDF p.168](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §4.5.3.7.1 · PDF p.170](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §4.5.3.7.2 · PDF p.170](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §4.5.3.7.3 · PDF p.171](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §4.5.3.7.4 · PDF p.171](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §10.3.3 · PDF p.564](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §10.3.3.1 · PDF p.565](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §10.3.3.2 · PDF p.566](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §10.3.3.4 · PDF p.566](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §10.3.3.5 · PDF p.567](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §10.3.3.6 · PDF p.568](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §10.3.3.7 · PDF p.568](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §10.3.3.8 · PDF p.569](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §10.3.5.1 · PDF p.575](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §10.3.5.2 · PDF p.576](https://www.uciexpress.org/3-0-spec-download)
+
+Integration test · [Link retries](SS-REPLAY.md)
+
+### Physical targets
+
+[ucie_adapter_wrap](PNR-ucie_adapter_wrap.md) · Not run (previously clock tree) · review needed<br>[hbf_link_dev](PNR-hbf_link_dev.md) · Not run (previously block accepted)
 
 ## 설계 기록 · 재훈련과 세션 보존
 

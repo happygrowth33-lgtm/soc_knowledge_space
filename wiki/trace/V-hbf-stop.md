@@ -2,13 +2,23 @@
 
 `V-hbf-stop` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 Stop accepting work, finish pending operations and save the mapping. Verify the shutdown status and recovered data at the next boot.
 
 **Baseline · Needs evidence** · [Open in the dashboard](../../index.html#req/need/stop)
 
 [ARD-03](ARD-03.md) → [SOC-03](SOC-03.md) → [SS-BOOT](SS-BOOT.md) → [IP-hbf-stop](IP-hbf-stop.md) → V-hbf-stop
 
-Physical design · [hbf_boot](PNR-hbf_boot.md)
+## Source and evidence
+
+[hbf_requirements.toml L285](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/ontology/hbf_requirements.toml#L285) · [HBF 0.7.0 p.70](../../raw/hbf.pdf#page=70) · [HBF 0.7.0 p.72](../../raw/hbf.pdf#page=72) · [HBF 0.7.0 p.85](../../raw/hbf.pdf#page=85)
+
+Integration test · [Boot and recovery](SS-BOOT.md)
+
+### Physical targets
+
+[hbf_boot](PNR-hbf_boot.md) · Block accepted
 
 ## 설계 기록 · 정상 종료와 테이블 보존
 

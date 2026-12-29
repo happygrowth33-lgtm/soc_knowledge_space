@@ -2,13 +2,23 @@
 
 `V-ucie-3366.3` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 Change one USER bit at a time and check it on the receiving side for every applicable message.
 
 **Baseline · Needs evidence** · [Open in the dashboard](../../index.html#req/ucie/3366.3)
 
 [ARD-02](ARD-02.md) → [SOC-02](SOC-02.md) → [SS-AOU](SS-AOU.md) → [IP-ucie-3366.3](IP-ucie-3366.3.md) → V-ucie-3366.3
 
-Physical design · [hbf_link_dev](PNR-hbf_link_dev.md) · [npu_link_host](PNR-npu_link_host.md) · [missing](PNR-missing.md)
+## Source and evidence
+
+[HBF 0.7.0 p.78](../../raw/hbf.pdf#page=78)
+
+Integration test · [AXI over UCIe](SS-AOU.md)
+
+### Physical targets
+
+[hbf_link_dev](PNR-hbf_link_dev.md) · Block accepted<br>[npu_link_host](PNR-npu_link_host.md) · Clock tree<br>[missing](PNR-missing.md) · Separate scope
 
 ## 설계 기록 · 9비트 USER
 

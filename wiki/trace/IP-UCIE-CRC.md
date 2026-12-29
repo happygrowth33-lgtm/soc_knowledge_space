@@ -10,6 +10,12 @@ Compare both CRCs with the reference circuit using 1,008 single-bit inputs, all 
 
 Physical design · [ucie_adapter_wrap](PNR-ucie_adapter_wrap.md)
 
+## Source and acceptance
+
+[UCIe 3.0 §3.7 · PDF p.92](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §3.3.4 · PDF p.80](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §10.2.5 · PDF p.551](https://www.uciexpress.org/3-0-spec-download)
+
+Review the [subsystem test](SS-REPLAY.md) and [Test planned](V-UCIE-CRC.md) for this requirement.
+
 ## 설계 기록 · 두 구간 CRC와 비트 순서
 
 [홈](../../README.md) · [전체 목록](index.md) · [판정 기준](../method.md) · [원문 목록](../../raw/README.md)

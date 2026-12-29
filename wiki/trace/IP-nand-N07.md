@@ -10,6 +10,12 @@ Let the boot engine finish its last command before the normal scheduler takes ov
 
 Physical design · [hbf_cmd](PNR-hbf_cmd.md) · [hbf_boot](PNR-hbf_boot.md)
 
+## Source and acceptance
+
+[hbf_die.md L86](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/hbf_die.md#L86)
+
+Review the [subsystem test](SS-CMD.md) and [Passed](V-nand-N07.md) for this requirement.
+
 ## 설계 기록 · 부팅 엔진과 일반 경로 소유권 전환
 
 [홈](../../README.md) · [전체 목록](index.md) · [판정 기준](../method.md) · [원문 목록](../../raw/README.md)

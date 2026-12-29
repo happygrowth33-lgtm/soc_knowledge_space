@@ -2,13 +2,23 @@
 
 `V-sys-S07` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 Check each strap combination and compare the reported identity with the physical configuration.
 
 **Baseline · Needs evidence** · [Open in the dashboard](../../index.html#req/sys/S07)
 
 [ARD-06](ARD-06.md) → [SOC-06](SOC-06.md) → [SS-POWER](SS-POWER.md) → [IP-sys-S07](IP-sys-S07.md) → V-sys-S07
 
-Physical design · [hbf_die_aon](PNR-hbf_die_aon.md) · [package](PNR-package.md)
+## Source and evidence
+
+[HBF 0.7.0 p.20](../../raw/hbf.pdf#page=20) · [HBF 0.7.0 p.21](../../raw/hbf.pdf#page=21)
+
+Integration test · [Power and reset](SS-POWER.md)
+
+### Physical targets
+
+[hbf_die_aon](PNR-hbf_die_aon.md) · Block accepted<br>[package](PNR-package.md) · Separate scope
 
 ## 설계 기록 · 기동 스트랩과 장치 식별
 

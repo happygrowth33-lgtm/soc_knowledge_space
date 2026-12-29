@@ -2,13 +2,23 @@
 
 `V-NAND-LIFE-04` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 Read the geometry, selected speed and error counters after each reset. Clear only serviced interrupt bits and preserve the separate temperature history.
 
 **Proposal · Test planned** · [Open in the dashboard](../../index.html#draft/NAND-LIFE-04)
 
 [ARD-08](ARD-08.md) → [SOC-08](SOC-08.md) → [SS-LIFE](SS-LIFE.md) → [IP-NAND-LIFE-04](IP-NAND-LIFE-04.md) → V-NAND-LIFE-04
 
-Physical design · [hbf_mgt](PNR-hbf_mgt.md) · [software](PNR-software.md)
+## Source and evidence
+
+[HBF 0.7.0 p.60](../../raw/hbf.pdf#page=60) · [SG3 project model](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/hbf_sg3_plan.md)
+
+Integration test · [Device lifetime](SS-LIFE.md)
+
+### Physical targets
+
+[hbf_mgt](PNR-hbf_mgt.md) · Not run (previously block accepted)<br>[software](PNR-software.md) · Not applicable
 
 ## 설계 기록 · FW 기동과 유지보수 상태
 

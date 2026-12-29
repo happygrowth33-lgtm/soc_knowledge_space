@@ -2,13 +2,23 @@
 
 `V-hbf-read_sizes` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 Accept aligned reads from 64 bytes to 4 KiB in 64-byte steps. Reject a burst that crosses a 4 KiB page boundary.
 
 **Baseline · Passed** · [Open in the dashboard](../../index.html#req/need/read_sizes)
 
 [ARD-01](ARD-01.md) → [SOC-01](SOC-01.md) → [SS-READ](SS-READ.md) → [IP-hbf-read_sizes](IP-hbf-read_sizes.md) → V-hbf-read_sizes
 
-Physical design · [hbf_rd_port](PNR-hbf_rd_port.md)
+## Source and evidence
+
+[hbf_requirements.toml L34](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/ontology/hbf_requirements.toml#L34) · [HBF 0.7.0 p.15](../../raw/hbf.pdf#page=15) · [HBF 0.7.0 p.16](../../raw/hbf.pdf#page=16) · [HBF 0.7.0 p.42](../../raw/hbf.pdf#page=42) · [HBF 0.7.0 p.56](../../raw/hbf.pdf#page=56)
+
+Integration test · [Host reads](SS-READ.md)
+
+### Physical targets
+
+[hbf_rd_port](PNR-hbf_rd_port.md) · Block accepted
 
 ## 설계 기록 · 64 B 단위의 페이지 내 읽기
 

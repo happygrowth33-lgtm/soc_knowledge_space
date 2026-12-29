@@ -2,13 +2,23 @@
 
 `V-tsv-T13` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 Inject multiple faults into one repair group and check that the device reports the failure before using the damaged path.
 
 **Baseline · Needs evidence** · [Open in the dashboard](../../index.html#req/tsv/T13)
 
 [ARD-05](ARD-05.md) → [SOC-05](SOC-05.md) → [SS-REPAIR](SS-REPAIR.md) → [IP-tsv-T13](IP-tsv-T13.md) → V-tsv-T13
 
-Physical design · [missing](PNR-missing.md)
+## Source and evidence
+
+[hbf_test.md L35](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/hbf_test.md#L35)
+
+Integration test · [Lane repair](SS-REPAIR.md)
+
+### Physical targets
+
+[missing](PNR-missing.md) · Separate scope
 
 ## 설계 기록 · 그룹 내 복수 불량 시 안전 정지
 

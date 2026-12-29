@@ -4,14 +4,32 @@
 
 Compare the limits of planes, logical units, the scheduler and the bus with measured throughput.
 
-SoC requirement · [SOC-08](SOC-08.md)
+[ARD-08](ARD-08.md) → [SOC-08](SOC-08.md) → SS-SUPPLY · [Open this subsystem](../../index.html#arch/SS-SUPPLY)
 
-| Requirement | Review |
-| --- | --- |
-| [How many planes can feed one channel?](IP-NAND-BW-01.md) | [Test planned](V-NAND-BW-01.md) |
-| [Overlap reads across independent planes](IP-NAND-BW-02.md) | [Test planned](V-NAND-BW-02.md) |
-| [Measure all 16 channels at once](IP-NAND-BW-03.md) | [Blocked](V-NAND-BW-03.md) |
-| [Check the supported speed grades](IP-NAND-BW-04.md) | [Test planned](V-NAND-BW-04.md) |
+## Sources and test procedure
+
+[HBF 0.7.0 p.16](../../raw/hbf.pdf#page=16) · [hbf_read.md L19](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/hbf_read.md#L19) · [npu_hbf_design.md L9](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/npu_hbf_design.md#L9)
+
+**Test setup** · Sweep independent planes, read time and bus stalls for 4 KiB pages. Compare the analytic ceiling with completed bytes during the same window on all channels.
+
+**Pass criterion** · The ideal calculation yields 94 planes at 2 µs and 141 at 3 µs. Flag the infeasible 128-plane case at 3 µs. Only an actual simultaneous run can close the bandwidth target.
+
+**Save for review** · Plane activity, stall breakdown, per-channel payload counters and the assumptions used in the calculation
+
+Example · [NAND-BW-01](IP-NAND-BW-01.md) → [Test planned](V-NAND-BW-01.md) → [model](PNR-model.md) · Not applicable / [hbf_rd_core](PNR-hbf_rd_core.md) · Not run (previously clock tree) · review needed
+
+## Proposed tests · 4 requirements
+
+1 blocked · 3 planned
+
+Each row shows the project’s acceptance condition and the recorded result. A proposed test cannot inherit the result of an older layout.
+
+| IP | Original source | Pass criterion | Verification | Place and route |
+| --- | --- | --- | --- | --- |
+| [NAND-BW-01](IP-NAND-BW-01.md) | [HBF 0.7.0 p.16](../../raw/hbf.pdf#page=16) · [SG3 project model](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/hbf_sg3_plan.md) | For 192 GB/s with 4 KiB pages, a 2 µs read needs at least 94 independent planes. At 3 µs it needs 141. A channel with 128 planes falls short in the second case. | [Test planned](V-NAND-BW-01.md) | [model](PNR-model.md) · Not applicable<br>[hbf_rd_core](PNR-hbf_rd_core.md) · Not run (previously clock tree) · review needed |
+| [NAND-BW-02](IP-NAND-BW-02.md) | [SG3 project model](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/hbf_sg3_plan.md) · [HBF 0.7.0 p.16](../../raw/hbf.pdf#page=16) | Stall one logical unit. Check that another unit can make progress while shared buses, buffers and busy planes have only one owner. | [Test planned](V-NAND-BW-02.md) | [hbf_cmd](PNR-hbf_cmd.md) · Not run (previously block accepted)<br>[hbf_dat](PNR-hbf_dat.md) · Not run (previously clock tree) · review needed<br>[hbf_rd_dir](PNR-hbf_rd_dir.md) · Not run (previously block accepted) · review needed |
+| [NAND-BW-03](IP-NAND-BW-03.md) | [HBF 0.7.0 p.16](../../raw/hbf.pdf#page=16) · [SG3 project model](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/hbf_sg3_plan.md) | Count useful completed bytes over the same interval. Each channel must sustain 192 GB/s for a total of 3,072 GB/s. Exclude retries, headers and padding. | [Blocked](V-NAND-BW-03.md) | [hbf_base_die_ch](PNR-hbf_base_die_ch.md) · Not run (previously clock tree) · review needed<br>[hbf_base_die_fdi](PNR-hbf_base_die_fdi.md) · Not run (previously block accepted)<br>[system](PNR-system.md) · External review |
+| [NAND-BW-04](IP-NAND-BW-04.md) | [HBF 0.7.0 p.16](../../raw/hbf.pdf#page=16) | Verify the advertised stack height and link speed for each grade. The three peak targets are 384, 1,536 and 3,072 GB/s per stack. | [Test planned](V-NAND-BW-04.md) | [hbf_mgt](PNR-hbf_mgt.md) · Not run (previously block accepted)<br>[hbf_link_dev](PNR-hbf_link_dev.md) · Not run (previously block accepted) |
 
 ## 설계 기록 · NAND 병렬성과 유효 공급량
 

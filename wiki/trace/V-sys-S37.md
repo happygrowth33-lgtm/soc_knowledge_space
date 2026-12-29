@@ -2,13 +2,23 @@
 
 `V-sys-S37` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 Review each crossing and exercise reset release at different clock phases.
 
 **Baseline · Needs evidence** · [Open in the dashboard](../../index.html#req/sys/S37)
 
 [ARD-06](ARD-06.md) → [SOC-06](SOC-06.md) → [SS-QUAL](SS-QUAL.md) → [IP-sys-S37](IP-sys-S37.md) → V-sys-S37
 
-Physical design · [system](PNR-system.md)
+## Source and evidence
+
+[soc.md L290](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/soc.md#L290) · [hbf_test.md L20](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/hbf_test.md#L20)
+
+Integration test · [Product qualification](SS-QUAL.md)
+
+### Physical targets
+
+[system](PNR-system.md) · Separate scope
 
 ## 설계 기록 · 클록·리셋 도메인 경계 전수 점검
 

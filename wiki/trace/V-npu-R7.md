@@ -2,13 +2,23 @@
 
 `V-npu-R7` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 Mix 8K and 114K contexts in the same scheduling table and measure the cost of alignment and scheduling.
 
 **Baseline · Needs evidence** · [Open in the dashboard](../../index.html#req/npu/R7)
 
 [ARD-04](ARD-04.md) → [SOC-04](SOC-04.md) → [SS-EXEC](SS-EXEC.md) → [IP-npu-R7](IP-npu-R7.md) → V-npu-R7
 
-Physical design · [model](PNR-model.md)
+## Source and evidence
+
+[soc.md L27](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/soc.md#L27)
+
+Integration test · [Expert and attention engines](SS-EXEC.md)
+
+### Physical targets
+
+[model](PNR-model.md) · Separate scope
 
 ## 설계 기록 · 길이가 다른 요청의 동시 실행
 

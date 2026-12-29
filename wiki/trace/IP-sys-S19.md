@@ -10,6 +10,12 @@ Write and read the selected test pattern and compare the data outside the test r
 
 Physical design · [missing](PNR-missing.md)
 
+## Source and acceptance
+
+[hbf_test.md L27](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/hbf_test.md#L27)
+
+Review the [subsystem test](SS-TEST.md) and [Needs evidence](V-sys-S19.md) for this requirement.
+
 ## 설계 기록 · 범위 지정 기록·판독 자가시험
 
 [홈](../../README.md) · [전체 목록](index.md) · [판정 기준](../method.md) · [원문 목록](../../raw/README.md)

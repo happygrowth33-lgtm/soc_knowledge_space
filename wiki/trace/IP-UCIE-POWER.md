@@ -10,6 +10,12 @@ If enabled, trigger each response and check how firmware records, limits and res
 
 Physical design · [hbf_mgt](PNR-hbf_mgt.md) · [optional](PNR-optional.md)
 
+## Source and acceptance
+
+[UCIe 3.0 §8.4 · PDF p.412](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §8.4.2.1 · PDF p.418](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §8.4.2.2 · PDF p.437](https://www.uciexpress.org/3-0-spec-download)
+
+Review the [subsystem test](SS-LINKFW.md) and [If selected](V-UCIE-POWER.md) for this requirement.
+
 ## 설계 기록 · 고속 제한과 비상 종료 선택
 
 [홈](../../README.md) · [전체 목록](index.md) · [판정 기준](../method.md) · [원문 목록](../../raw/README.md)

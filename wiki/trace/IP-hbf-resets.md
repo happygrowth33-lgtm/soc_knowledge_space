@@ -10,6 +10,12 @@ Exercise each reset while requests are in flight. Preserve persistent data and k
 
 Physical design · [hbf_die_aon](PNR-hbf_die_aon.md)
 
+## Source and acceptance
+
+[hbf_requirements.toml L267](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/ontology/hbf_requirements.toml#L267) · [HBF 0.7.0 p.20](../../raw/hbf.pdf#page=20) · [HBF 0.7.0 p.82](../../raw/hbf.pdf#page=82) · [HBF 0.7.0 p.89](../../raw/hbf.pdf#page=89)
+
+Review the [subsystem test](SS-POWER.md) and [Needs evidence](V-hbf-resets.md) for this requirement.
+
 ## 설계 기록 · 외부 리셋과 데이터 보존
 
 [홈](../../README.md) · [전체 목록](index.md) · [판정 기준](../method.md) · [원문 목록](../../raw/README.md)

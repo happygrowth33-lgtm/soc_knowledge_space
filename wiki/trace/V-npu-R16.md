@@ -2,13 +2,23 @@
 
 `V-npu-R16` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 At a 2 ns clock, each record must take at most 150 cycles to send. CPU utilization must stay at or below 50% over the same interval.
 
 **Baseline · Needs evidence** · [Open in the dashboard](../../index.html#req/npu/R16)
 
 [ARD-04](ARD-04.md) → [SOC-04](SOC-04.md) → [SS-FW](SS-FW.md) → [IP-npu-R16](IP-npu-R16.md) → V-npu-R16
 
-Physical design · [software](PNR-software.md)
+## Source and evidence
+
+[soc.md L33](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/soc.md#L33)
+
+Integration test · [NPU firmware](SS-FW.md)
+
+### Physical targets
+
+[software](PNR-software.md) · Separate scope
 
 ## 설계 기록 · 제어 CPU의 발행 시간과 점유율
 

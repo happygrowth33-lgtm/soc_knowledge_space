@@ -10,6 +10,12 @@ Change temperature and voltage during a recalibration request. Check that the li
 
 Physical design · [phy](PNR-phy.md)
 
+## Source and acceptance
+
+[UCIe 3.0 §4.6 · PDF p.173](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §4.5.3.7 · PDF p.168](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §4.5.3.8 · PDF p.171](https://www.uciexpress.org/3-0-spec-download)
+
+Review the [subsystem test](SS-TRAIN.md) and [If selected](V-UCIE-RECAL.md) for this requirement.
+
 ## 설계 기록 · 운영 중 재보정과 오류 경로
 
 [홈](../../README.md) · [전체 목록](index.md) · [판정 기준](../method.md) · [원문 목록](../../raw/README.md)

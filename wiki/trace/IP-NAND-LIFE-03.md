@@ -12,6 +12,12 @@ Run error correction, refresh and retries together. Record temperature, power an
 
 Physical design · [hbf_mgt](PNR-hbf_mgt.md) · [package](PNR-package.md)
 
+## Source and acceptance
+
+[SG3 project model](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/hbf_sg3_plan.md) · [SK hynix V10](https://news.skhynix.com/en/hbf-at-fms-2026/)
+
+Review the [subsystem test](SS-LIFE.md) and [Blocked](V-NAND-LIFE-03.md) for this requirement.
+
 ## 설계 기록 · 열 평형과 지속 대역폭
 
 [홈](../../README.md) · [전체 목록](index.md) · [판정 기준](../method.md) · [원문 목록](../../raw/README.md)

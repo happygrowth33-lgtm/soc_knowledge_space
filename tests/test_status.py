@@ -57,7 +57,7 @@ class PublishedDataTests(unittest.TestCase):
     def test_dashboard_all_destinations(self):
         html = (ROOT / "index.html").read_text(encoding="utf-8")
         data = json.loads(html.split('id="payload">', 1)[1].split("</script>", 1)[0])
-        self.assertEqual({k: len(v) for k,v in data.items()}, {"req":200, "hbf":326, "draft":62, "spec":508, "fw":57, "fault":41, "pnr":53})
+        self.assertEqual({k: len(v) for k,v in data.items()}, {"arch":44, "req":200, "hbf":326, "draft":62, "spec":508, "fw":57, "fault":41, "pnr":53})
         links = Links()
         links.feed(html)
         destinations = set()
@@ -69,5 +69,6 @@ class PublishedDataTests(unittest.TestCase):
         self.assertEqual(len(destinations), sum(map(len, data.values())))
         self.assertFalse(links.jumps - destinations)
         self.assertGreater(len(links.links), 400)
-        for link in links.links:
+        external = {r[0] for r in self.db.execute("select url from basis_link where url like 'https://%'")}
+        for link in links.links - external:
             self.assertTrue((ROOT / link.split("#")[0]).is_file(), link)

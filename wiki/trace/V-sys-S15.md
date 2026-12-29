@@ -2,13 +2,23 @@
 
 `V-sys-S15` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 Exercise each instruction and verify that only the addressed channel responds.
 
 **Baseline · Needs evidence** · [Open in the dashboard](../../index.html#req/sys/S15)
 
 [ARD-06](ARD-06.md) → [SOC-06](SOC-06.md) → [SS-TEST](SS-TEST.md) → [IP-sys-S15](IP-sys-S15.md) → V-sys-S15
 
-Physical design · [missing](PNR-missing.md)
+## Source and evidence
+
+[hbf_test.md L14](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/hbf_test.md#L14) · [HBF 0.7.0 p.19](../../raw/hbf.pdf#page=19)
+
+Integration test · [Test and access control](SS-TEST.md)
+
+### Physical targets
+
+[missing](PNR-missing.md) · Separate scope
 
 ## 설계 기록 · IEEE 1500 명령 선택과 채널 격리
 

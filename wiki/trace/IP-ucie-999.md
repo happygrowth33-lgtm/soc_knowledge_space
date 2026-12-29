@@ -10,6 +10,12 @@ Start retraining with traffic in flight. Check that each outstanding transaction
 
 Physical design · [ucie_adapter_wrap](PNR-ucie_adapter_wrap.md)
 
+## Source and acceptance
+
+[HBF 0.7.0 p.26](../../raw/hbf.pdf#page=26)
+
+Review the [subsystem test](SS-ADAPTER.md) and [Passed](V-ucie-999.md) for this requirement.
+
 ## 설계 기록 · 재훈련 중 세션 유지
 
 [홈](../../README.md) · [전체 목록](index.md) · [판정 기준](../method.md) · [원문 목록](../../raw/README.md)

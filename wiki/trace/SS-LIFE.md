@@ -4,14 +4,32 @@
 
 Measure the effects of wear, heat, read disturb and power loss. Check the warnings firmware receives.
 
-SoC requirement · [SOC-08](SOC-08.md)
+[ARD-08](ARD-08.md) → [SOC-08](SOC-08.md) → SS-LIFE · [Open this subsystem](../../index.html#arch/SS-LIFE)
 
-| Requirement | Review |
-| --- | --- |
-| [Refresh data before wear affects reads](IP-NAND-LIFE-01.md) | [Blocked](V-NAND-LIFE-01.md) |
-| [Preserve the map through power loss](IP-NAND-LIFE-02.md) | [Test planned](V-NAND-LIFE-02.md) |
-| [Measure bandwidth after the stack warms up](IP-NAND-LIFE-03.md) | [Blocked](V-NAND-LIFE-03.md) |
-| [Give firmware a clear health report](IP-NAND-LIFE-04.md) | [Test planned](V-NAND-LIFE-04.md) |
+## Sources and test procedure
+
+[HBF 0.7.0 p.106](../../raw/hbf.pdf#page=106) · [HBF 0.7.0 p.118](../../raw/hbf.pdf#page=118) · [npu_hbf_design.md L10](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/npu_hbf_design.md#L10)
+
+**Test setup** · Test fresh and worn media at matched temperature and load. Track refresh, error correction and thermal throttling over an extended read run.
+
+**Pass criterion** · Data and counters remain consistent through refresh and restart. Report steady-state throughput and error distribution. Qualification stays open until the supplier limits and cooling envelope are agreed.
+
+**Save for review** · Wear history, measured power per useful byte, temperature trace, corrected and lost data counts and throughput
+
+Example · [NAND-LIFE-03](IP-NAND-LIFE-03.md) → [Blocked](V-NAND-LIFE-03.md) → [hbf_mgt](PNR-hbf_mgt.md) · Not run (previously block accepted) / [package](PNR-package.md) · External review
+
+## Proposed tests · 4 requirements
+
+2 blocked · 2 planned
+
+Each row shows the project’s acceptance condition and the recorded result. A proposed test cannot inherit the result of an older layout.
+
+| IP | Original source | Pass criterion | Verification | Place and route |
+| --- | --- | --- | --- | --- |
+| [NAND-LIFE-01](IP-NAND-LIFE-01.md) | [SkyHigh Rev. R p.1](https://www.skyhighmemory.com/download/ONFI_S34ML04G3_Page_4KB_002-19822.pdf?v=R#page=1) · [SG3 project model](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/hbf_sg3_plan.md) | Measure errors over temperature, erase cycles, age and repeated reads. Set a refresh point with margin for the worst supported conditions. | [Blocked](V-NAND-LIFE-01.md) | [hbf_blk](PNR-hbf_blk.md) · Not run (previously block accepted)<br>[hbf_mgt](PNR-hbf_mgt.md) · Not run (previously block accepted)<br>[media](PNR-media.md) · External review |
+| [NAND-LIFE-02](IP-NAND-LIFE-02.md) | [HBF 0.7.0 p.60](../../raw/hbf.pdf#page=60) · [SG3 project model](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/hbf_sg3_plan.md) | Interrupt the move before each commit point. Reboot with one complete mapping and verify that firmware receives the last-spare warning. | [Test planned](V-NAND-LIFE-02.md) | [hbf_boot](PNR-hbf_boot.md) · Not run (previously block accepted)<br>[hbf_blk](PNR-hbf_blk.md) · Not run (previously block accepted)<br>[hbf_wr_ctl](PNR-hbf_wr_ctl.md) · Not run (previously block accepted) · review needed |
+| [NAND-LIFE-03](IP-NAND-LIFE-03.md) | [SG3 project model](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/hbf_sg3_plan.md) · [SK hynix V10](https://news.skhynix.com/en/hbf-at-fms-2026/) | Run error correction, refresh and retries together. Record temperature, power and useful throughput before and after the temperature settles. | [Blocked](V-NAND-LIFE-03.md) | [hbf_mgt](PNR-hbf_mgt.md) · Not run (previously block accepted)<br>[package](PNR-package.md) · External review |
+| [NAND-LIFE-04](IP-NAND-LIFE-04.md) | [HBF 0.7.0 p.60](../../raw/hbf.pdf#page=60) · [SG3 project model](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/hbf_sg3_plan.md) | Read the geometry, selected speed and error counters after each reset. Clear only serviced interrupt bits and preserve the separate temperature history. | [Test planned](V-NAND-LIFE-04.md) | [hbf_mgt](PNR-hbf_mgt.md) · Not run (previously block accepted)<br>[software](PNR-software.md) · Not applicable |
 
 ## 설계 기록 · 열·내구성·FTL 운영
 

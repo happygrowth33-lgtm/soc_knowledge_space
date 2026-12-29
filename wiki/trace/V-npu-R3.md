@@ -2,6 +2,8 @@
 
 `V-npu-R3` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 Use one RTL configuration and firmware build. Compare each model’s output with its reference.
 
 **Review note** · The M4 and V4.1 run tables lack engine settings. Only two smaller models have run.
@@ -10,7 +12,15 @@ Use one RTL configuration and firmware build. Compare each model’s output with
 
 [ARD-04](ARD-04.md) → [SOC-04](SOC-04.md) → [SS-FW](SS-FW.md) → [IP-npu-R3](IP-npu-R3.md) → V-npu-R3
 
-Physical design · [software](PNR-software.md)
+## Source and evidence
+
+[soc.md L23](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/soc.md#L23)
+
+Integration test · [NPU firmware](SS-FW.md)
+
+### Physical targets
+
+[software](PNR-software.md) · Separate scope
 
 ## 설계 기록 · 한 회로와 펌웨어로 여러 모델 실행
 

@@ -2,6 +2,8 @@
 
 `V-ucie-1064` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 Hold one partner in startup and send an early request. The link must neither accept it too soon nor leave it waiting forever.
 
 **Review note** · Startup sequencing blocked the original test. Repeat the early request with both partners and check that the request eventually completes.
@@ -10,7 +12,15 @@ Hold one partner in startup and send an early request. The link must neither acc
 
 [ARD-02](ARD-02.md) → [SOC-02](SOC-02.md) → [SS-ADAPTER](SS-ADAPTER.md) → [IP-ucie-1064](IP-ucie-1064.md) → V-ucie-1064
 
-Physical design · [ucie_adapter_wrap](PNR-ucie_adapter_wrap.md) · [hbf_link_dev](PNR-hbf_link_dev.md)
+## Source and evidence
+
+[HBF 0.7.0 p.28](../../raw/hbf.pdf#page=28)
+
+Integration test · [UCIe adapter and PHY](SS-ADAPTER.md)
+
+### Physical targets
+
+[ucie_adapter_wrap](PNR-ucie_adapter_wrap.md) · Clock tree · review needed<br>[hbf_link_dev](PNR-hbf_link_dev.md) · Block accepted
 
 ## 설계 기록 · 기동 순서와 조기 요청
 

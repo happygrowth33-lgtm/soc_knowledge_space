@@ -10,6 +10,12 @@ Inject a fault on each channel and verify that the host receives the right sourc
 
 Physical design · [system](PNR-system.md)
 
+## Source and acceptance
+
+[soc.md L346](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/soc.md#L346) · [hbf_die.md L12](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/hbf_die.md#L12)
+
+Review the [subsystem test](SS-QUAL.md) and [Needs evidence](V-sys-S35.md) for this requirement.
+
 ## 설계 기록 · 64개 채널 전체의 데이터 오류 전파
 
 [홈](../../README.md) · [전체 목록](index.md) · [판정 기준](../method.md) · [원문 목록](../../raw/README.md)

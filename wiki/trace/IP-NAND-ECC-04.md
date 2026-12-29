@@ -10,6 +10,12 @@ Distinguish a corrected read, a request to retry and lost data. Check that firmw
 
 Physical design · [hbf_rd_port](PNR-hbf_rd_port.md) · [hbf_mgt](PNR-hbf_mgt.md) · [software](PNR-software.md)
 
+## Source and acceptance
+
+[HBF 0.7.0 p.41](../../raw/hbf.pdf#page=41) · [HBF 0.7.0 p.60](../../raw/hbf.pdf#page=60)
+
+Review the [subsystem test](SS-MARGIN.md) and [Test planned](V-NAND-ECC-04.md) for this requirement.
+
 ## 설계 기록 · 오류 경계와 FW 반환
 
 [홈](../../README.md) · [전체 목록](index.md) · [판정 기준](../method.md) · [원문 목록](../../raw/README.md)

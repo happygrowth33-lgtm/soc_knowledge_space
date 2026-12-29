@@ -2,6 +2,8 @@
 
 `V-NAND-BW-03` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 Count useful completed bytes over the same interval. Each channel must sustain 192 GB/s for a total of 3,072 GB/s. Exclude retries, headers and padding.
 
 **Review note** · We need a physical multichannel setup and measurements for the PHY, yield and thermal limits.
@@ -10,7 +12,15 @@ Count useful completed bytes over the same interval. Each channel must sustain 1
 
 [ARD-08](ARD-08.md) → [SOC-08](SOC-08.md) → [SS-SUPPLY](SS-SUPPLY.md) → [IP-NAND-BW-03](IP-NAND-BW-03.md) → V-NAND-BW-03
 
-Physical design · [hbf_base_die_ch](PNR-hbf_base_die_ch.md) · [hbf_base_die_fdi](PNR-hbf_base_die_fdi.md) · [system](PNR-system.md)
+## Source and evidence
+
+[HBF 0.7.0 p.16](../../raw/hbf.pdf#page=16) · [SG3 project model](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/hbf_sg3_plan.md)
+
+Integration test · [NAND bandwidth](SS-SUPPLY.md)
+
+### Physical targets
+
+[hbf_base_die_ch](PNR-hbf_base_die_ch.md) · Not run (previously clock tree) · review needed<br>[hbf_base_die_fdi](PNR-hbf_base_die_fdi.md) · Not run (previously block accepted)<br>[system](PNR-system.md) · External review
 
 ## 설계 기록 · 전 채널 SG3 유효 대역폭
 

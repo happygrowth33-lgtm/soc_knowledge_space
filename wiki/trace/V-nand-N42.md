@@ -2,13 +2,23 @@
 
 `V-nand-N42` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 Verify the life estimate and warnings near the endurance limit and document the end-of-life policy.
 
 **Baseline · Needs evidence** · [Open in the dashboard](../../index.html#req/nand/N42)
 
 [ARD-03](ARD-03.md) → [SOC-03](SOC-03.md) → [SS-FTL](SS-FTL.md) → [IP-nand-N42](IP-nand-N42.md) → V-nand-N42
 
-Physical design · [hbf_mgt](PNR-hbf_mgt.md) · [system](PNR-system.md)
+## Source and evidence
+
+[HBF 0.7.0 p.106](../../raw/hbf.pdf#page=106)
+
+Integration test · [Block management](SS-FTL.md)
+
+### Physical targets
+
+[hbf_mgt](PNR-hbf_mgt.md) · Block accepted<br>[system](PNR-system.md) · Separate scope
 
 ## 설계 기록 · 수명 종료와 호스트 경보 정책
 

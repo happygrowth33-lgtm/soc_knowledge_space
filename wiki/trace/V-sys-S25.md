@@ -2,13 +2,23 @@
 
 `V-sys-S25` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 Check external pins and connections between dies against the limits for their own package interfaces.
 
 **Baseline · Needs evidence** · [Open in the dashboard](../../index.html#req/sys/S25)
 
 [ARD-05](ARD-05.md) → [SOC-05](SOC-05.md) → [SS-PKG](SS-PKG.md) → [IP-sys-S25](IP-sys-S25.md) → V-sys-S25
 
-Physical design · [package](PNR-package.md)
+## Source and evidence
+
+[HBF 0.7.0 p.109](../../raw/hbf.pdf#page=109)
+
+Integration test · [Die and package](SS-PKG.md)
+
+### Physical targets
+
+[package](PNR-package.md) · Separate scope
 
 ## 설계 기록 · 외부·다이 간 범프 ESD 등급 구분
 

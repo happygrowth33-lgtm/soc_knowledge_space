@@ -4,14 +4,32 @@
 
 Verify the stored layout, correction limits and the version returned after a retry.
 
-SoC requirement · [SOC-08](SOC-08.md)
+[ARD-08](ARD-08.md) → [SOC-08](SOC-08.md) → SS-MARGIN · [Open this subsystem](../../index.html#arch/SS-MARGIN)
 
-| Requirement | Review |
-| --- | --- |
-| [Make room for error correction](IP-NAND-ECC-01.md) | [Test planned](V-NAND-ECC-01.md) |
-| [Compare BCH and LDPC on the same errors](IP-NAND-ECC-02.md) | [If selected](V-NAND-ECC-02.md) |
-| [Keep retries on the same page version](IP-NAND-ECC-03.md) | [Blocked](V-NAND-ECC-03.md) |
-| [Tell firmware what to do after a read error](IP-NAND-ECC-04.md) | [Test planned](V-NAND-ECC-04.md) |
+## Sources and test procedure
+
+[HBF 0.7.0 p.41](../../raw/hbf.pdf#page=41) · [HBF 0.7.0 p.59](../../raw/hbf.pdf#page=59) · [hbf_read.md L38](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/hbf_read.md#L38) · [hbf_read.md L77](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/hbf_read.md#L77)
+
+**Test setup** · Sweep ECC capacity and retry levels, then move a page between host retry commands. Check every 64-byte result against a versioned reference.
+
+**Pass criterion** · A 4 KiB page needs 512 ECC bytes under the chosen code, plus metadata. Reject an undersized layout. Never mix page generations or report a false loss after relocation.
+
+**Save for review** · Codeword and spare layout, error injection pattern, retry trace, page generation and returned status
+
+Example · [NAND-ECC-03](IP-NAND-ECC-03.md) → [Blocked](V-NAND-ECC-03.md) → [hbf_rd_dir](PNR-hbf_rd_dir.md) · Not run (previously block accepted) · review needed / [hbf_wr_dir](PNR-hbf_wr_dir.md) · Not run (previously block accepted) · review needed / [hbf_dat](PNR-hbf_dat.md) · Not run (previously clock tree) · review needed
+
+## Proposed tests · 4 requirements
+
+1 blocked · 1 if selected · 2 planned
+
+Each row shows the project’s acceptance condition and the recorded result. A proposed test cannot inherit the result of an older layout.
+
+| IP | Original source | Pass criterion | Verification | Place and route |
+| --- | --- | --- | --- | --- |
+| [NAND-ECC-01](IP-NAND-ECC-01.md) | [SkyHigh Rev. R p.17](https://www.skyhighmemory.com/download/ONFI_S34ML04G3_Page_4KB_002-19822.pdf?v=R#page=17) · [SG3 project model](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/hbf_sg3_plan.md) | A 4 KiB page holds 64 codewords. Each needs eight extra bytes. Reject layouts with less than 512 spare bytes plus any required metadata. | [Test planned](V-NAND-ECC-01.md) | [hbf_ecc_dec](PNR-hbf_ecc_dec.md) · Not run (previously block accepted)<br>[hbf_dat](PNR-hbf_dat.md) · Not run (previously clock tree) · review needed<br>[media](PNR-media.md) · External review |
+| [NAND-ECC-02](IP-NAND-ECC-02.md) | [SG3 project model](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/hbf_sg3_plan.md) | Measure the remaining error rate, read overhead, area, energy and latency on identical error traces before choosing a code. | [If selected](V-NAND-ECC-02.md) | [hbf_ecc_dec](PNR-hbf_ecc_dec.md) · Not run (previously block accepted)<br>[missing](PNR-missing.md) · Unassigned |
+| [NAND-ECC-03](IP-NAND-ECC-03.md) | [HBF 0.7.0 p.41](../../raw/hbf.pdf#page=41) · [HBF 0.7.0 p.60](../../raw/hbf.pdf#page=60) | Move the page between attempts. A host retry must restart or report the change if the version changes. One of 64 transfers still returned 0x4 in the earlier test. | [Blocked](V-NAND-ECC-03.md) | [hbf_rd_dir](PNR-hbf_rd_dir.md) · Not run (previously block accepted) · review needed<br>[hbf_wr_dir](PNR-hbf_wr_dir.md) · Not run (previously block accepted) · review needed<br>[hbf_dat](PNR-hbf_dat.md) · Not run (previously clock tree) · review needed |
+| [NAND-ECC-04](IP-NAND-ECC-04.md) | [HBF 0.7.0 p.41](../../raw/hbf.pdf#page=41) · [HBF 0.7.0 p.60](../../raw/hbf.pdf#page=60) | Distinguish a corrected read, a request to retry and lost data. Check that firmware treats read and write code 0x4 differently. | [Test planned](V-NAND-ECC-04.md) | [hbf_rd_port](PNR-hbf_rd_port.md) · Not run (previously block accepted)<br>[hbf_mgt](PNR-hbf_mgt.md) · Not run (previously block accepted)<br>[software](PNR-software.md) · Not applicable |
 
 ## 설계 기록 · 저장 형식과 판독 복구
 

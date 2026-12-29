@@ -2,13 +2,23 @@
 
 `V-ucie-971` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 Drop each end in turn. Both partners must report the disconnect and resume without accepting stale data.
 
 **Baseline · Passed** · [Open in the dashboard](../../index.html#req/ucie/971)
 
 [ARD-02](ARD-02.md) → [SOC-02](SOC-02.md) → [SS-ADAPTER](SS-ADAPTER.md) → [IP-ucie-971](IP-ucie-971.md) → V-ucie-971
 
-Physical design · [ucie_adapter_wrap](PNR-ucie_adapter_wrap.md) · [hbf_link_dev](PNR-hbf_link_dev.md)
+## Source and evidence
+
+[HBF 0.7.0 p.25](../../raw/hbf.pdf#page=25)
+
+Integration test · [UCIe adapter and PHY](SS-ADAPTER.md)
+
+### Physical targets
+
+[ucie_adapter_wrap](PNR-ucie_adapter_wrap.md) · Clock tree · review needed<br>[hbf_link_dev](PNR-hbf_link_dev.md) · Block accepted
 
 ## 설계 기록 · 양단 단절 보고와 복구
 

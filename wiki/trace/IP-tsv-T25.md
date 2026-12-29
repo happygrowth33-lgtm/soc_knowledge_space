@@ -10,6 +10,12 @@ Check the current in power vias and the return path under simultaneous activity.
 
 Physical design · [package](PNR-package.md)
 
+## Source and acceptance
+
+[HBF 0.7.0 p.18](../../raw/hbf.pdf#page=18)
+
+Review the [subsystem test](SS-PKG.md) and [Needs evidence](V-tsv-T25.md) for this requirement.
+
 ## 설계 기록 · 전원 TSV 전류와 접지 귀환
 
 [홈](../../README.md) · [전체 목록](index.md) · [판정 기준](../method.md) · [원문 목록](../../raw/README.md)

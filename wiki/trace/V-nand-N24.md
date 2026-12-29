@@ -2,13 +2,23 @@
 
 `V-nand-N24` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 Cut power at several points in the operation. On restart, reject incomplete data and preserve unrelated blocks.
 
 **Baseline · Needs evidence** · [Open in the dashboard](../../index.html#req/nand/N24)
 
 [ARD-03](ARD-03.md) → [SOC-03](SOC-03.md) → [SS-MEDIA](SS-MEDIA.md) → [IP-nand-N24](IP-nand-N24.md) → V-nand-N24
 
-Physical design · [media](PNR-media.md)
+## Source and evidence
+
+[hbf_die.md L76](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/hbf_die.md#L76) · [hbf_boot.sv L12](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/rtl/hbf/hbf_boot.sv#L12)
+
+Integration test · [NAND device model](SS-MEDIA.md)
+
+### Physical targets
+
+[media](PNR-media.md) · Separate scope
 
 ## 설계 기록 · 프로그램·소거 도중의 전원 차단 내성
 

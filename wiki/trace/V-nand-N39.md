@@ -2,13 +2,23 @@
 
 `V-nand-N39` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 Track reads per physical block and verify that a refresh starts before the safe limit.
 
 **Baseline · Passed** · [Open in the dashboard](../../index.html#req/nand/N39)
 
 [ARD-03](ARD-03.md) → [SOC-03](SOC-03.md) → [SS-FTL](SS-FTL.md) → [IP-nand-N39](IP-nand-N39.md) → V-nand-N39
 
-Physical design · [hbf_blk](PNR-hbf_blk.md) · [hbf_mgt](PNR-hbf_mgt.md)
+## Source and evidence
+
+[HBF 0.7.0 p.19](../../raw/hbf.pdf#page=19)
+
+Integration test · [Block management](SS-FTL.md)
+
+### Physical targets
+
+[hbf_blk](PNR-hbf_blk.md) · Block accepted<br>[hbf_mgt](PNR-hbf_mgt.md) · Block accepted
 
 ## 설계 기록 · 리프레시용 물리 블록 읽기 횟수
 

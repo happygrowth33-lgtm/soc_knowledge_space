@@ -2,13 +2,23 @@
 
 `V-UCIE-SBINIT` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 Delay or disconnect a partner during reset and sideband setup. The PHY must recover or report a training error within the allowed time.
 
 **Proposal · Test planned** · [Open in the dashboard](../../index.html#draft/UCIE-SBINIT)
 
 [ARD-10](ARD-10.md) → [SOC-10](SOC-10.md) → [SS-TRAIN](SS-TRAIN.md) → [IP-UCIE-SBINIT](IP-UCIE-SBINIT.md) → V-UCIE-SBINIT
 
-Physical design · [phy](PNR-phy.md)
+## Source and evidence
+
+[UCIe 3.0 §4.0 · PDF p.98](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §4.1.5 · PDF p.102](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §4.5.1 · PDF p.125](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §4.5.3 · PDF p.131](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §4.5.3.1 · PDF p.132](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §4.5.3.2 · PDF p.133](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §4.5.3.8 · PDF p.171](https://www.uciexpress.org/3-0-spec-download) · [HBF 0.7.0 p.28](../../raw/hbf.pdf#page=28)
+
+Integration test · [Link training](SS-TRAIN.md)
+
+### Physical targets
+
+[phy](PNR-phy.md) · External review
 
 ## 설계 기록 · 측대역 초기화와 기동 실패
 

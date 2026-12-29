@@ -10,6 +10,12 @@ Verify the advertised stack height and link speed for each grade. The three peak
 
 Physical design · [hbf_mgt](PNR-hbf_mgt.md) · [hbf_link_dev](PNR-hbf_link_dev.md)
 
+## Source and acceptance
+
+[HBF 0.7.0 p.16](../../raw/hbf.pdf#page=16)
+
+Review the [subsystem test](SS-SUPPLY.md) and [Test planned](V-NAND-BW-04.md) for this requirement.
+
 ## 설계 기록 · 속도 등급과 스택 구성
 
 [홈](../../README.md) · [전체 목록](index.md) · [판정 기준](../method.md) · [원문 목록](../../raw/README.md)

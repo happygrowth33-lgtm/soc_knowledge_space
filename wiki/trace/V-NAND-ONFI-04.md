@@ -2,13 +2,23 @@
 
 `V-NAND-ONFI-04` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 Try reads, programs, erases and resets just before and after each timing limit. Reject early completions and unintended repeats.
 
 **Proposal · Test planned** · [Open in the dashboard](../../index.html#draft/NAND-ONFI-04)
 
 [ARD-07](ARD-07.md) → [SOC-07](SOC-07.md) → [SS-ONFI](SS-ONFI.md) → [IP-NAND-ONFI-04](IP-NAND-ONFI-04.md) → V-NAND-ONFI-04
 
-Physical design · [hbf_cmd](PNR-hbf_cmd.md) · [hbf_wr_ctl](PNR-hbf_wr_ctl.md) · [media](PNR-media.md)
+## Source and evidence
+
+[SkyHigh Rev. R p.34](https://www.skyhighmemory.com/download/ONFI_S34ML04G3_Page_4KB_002-19822.pdf?v=R#page=34) · [ONFI 2.2 p.107](https://web.eecs.umich.edu/~prabal/teaching/eecs373-f11/readings/ONFI_OpenNandFlashInterface_v%202.2.pdf#page=107)
+
+Integration test · [ONFI discovery](SS-ONFI.md)
+
+### Physical targets
+
+[hbf_cmd](PNR-hbf_cmd.md) · Not run (previously block accepted)<br>[hbf_wr_ctl](PNR-hbf_wr_ctl.md) · Not run (previously block accepted) · review needed<br>[media](PNR-media.md) · External review
 
 ## 설계 기록 · 타이밍·순서·장애 복구
 

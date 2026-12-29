@@ -2,6 +2,8 @@
 
 `V-ucie-999_2` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 Drop, repeat and corrupt flits. Compare the delivered data with the original stream and flag every missing or duplicated transfer.
 
 **Review note** · A later test found a problem. With no error signal from the partner, plain mode delivered bad data in all 20 drop trials and all 20 duplicate trials.
@@ -10,7 +12,15 @@ Drop, repeat and corrupt flits. Compare the delivered data with the original str
 
 [ARD-02](ARD-02.md) → [SOC-02](SOC-02.md) → [SS-ADAPTER](SS-ADAPTER.md) → [IP-ucie-999_2](IP-ucie-999_2.md) → V-ucie-999_2
 
-Physical design · [ucie_adapter_wrap](PNR-ucie_adapter_wrap.md)
+## Source and evidence
+
+[HBF 0.7.0 p.26](../../raw/hbf.pdf#page=26)
+
+Integration test · [UCIe adapter and PHY](SS-ADAPTER.md)
+
+### Physical targets
+
+[ucie_adapter_wrap](PNR-ucie_adapter_wrap.md) · Clock tree · review needed
 
 ## 설계 기록 · 플릿 재전송과 순서 보존
 

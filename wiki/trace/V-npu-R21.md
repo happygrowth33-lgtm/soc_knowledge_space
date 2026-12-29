@@ -2,13 +2,23 @@
 
 `V-npu-R21` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 Measure rewrite rates at full and thermally limited speeds while keeping the expert bandwidth loss at or below 1%.
 
 **Baseline · Needs evidence** · [Open in the dashboard](../../index.html#req/npu/R21)
 
 [ARD-04](ARD-04.md) → [SOC-04](SOC-04.md) → [SS-FW](SS-FW.md) → [IP-npu-R21](IP-npu-R21.md) → V-npu-R21
 
-Physical design · [software](PNR-software.md)
+## Source and evidence
+
+[soc.md L38](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/soc.md#L38) · [HBF 0.7.0 p.118](../../raw/hbf.pdf#page=118)
+
+Integration test · [NPU firmware](SS-FW.md)
+
+### Physical targets
+
+[software](PNR-software.md) · Separate scope
 
 ## 설계 기록 · 백그라운드 플래시 관리
 

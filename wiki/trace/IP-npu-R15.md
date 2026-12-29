@@ -10,6 +10,12 @@ A record arriving 600 cycles early must allow a seamless handoff. Delays must ne
 
 Physical design · [attn_tile](PNR-attn_tile.md) · [software](PNR-software.md)
 
+## Source and acceptance
+
+[soc.md L32](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/soc.md#L32)
+
+Review the [subsystem test](SS-FW.md) and [Needs evidence](V-npu-R15.md) for this requirement.
+
 ## 설계 기록 · 어텐션 타일의 제어 대기 방지
 
 [홈](../../README.md) · [전체 목록](index.md) · [판정 기준](../method.md) · [원문 목록](../../raw/README.md)

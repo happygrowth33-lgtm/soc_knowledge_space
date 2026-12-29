@@ -2,6 +2,8 @@
 
 `V-NAND-REF-02` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 Use the published 1 Tb capacity for the SK hynix TLC die. Wait for the part number, timing and error data before configuring a device. Keep QLC settings separate.
 
 **Review note** · We need the exact part number, core die data sheet and measured cell distributions.
@@ -10,7 +12,15 @@ Use the published 1 Tb capacity for the SK hynix TLC die. Wait for the part numb
 
 [ARD-07](ARD-07.md) → [SOC-07](SOC-07.md) → [SS-PROFILE](SS-PROFILE.md) → [IP-NAND-REF-02](IP-NAND-REF-02.md) → V-NAND-REF-02
 
-Physical design · [media](PNR-media.md)
+## Source and evidence
+
+[SK hynix TLC](https://news.skhynix.co.kr/mass-production-of-321-layer-nand/) · [SK hynix QLC](https://news.skhynix.co.kr/begin-supply-321-layer-qlc-nand-cssd/)
+
+Integration test · [NAND selection](SS-PROFILE.md)
+
+### Physical targets
+
+[media](PNR-media.md) · External review
 
 ## 설계 기록 · SK hynix 321단 1 Tb TLC
 

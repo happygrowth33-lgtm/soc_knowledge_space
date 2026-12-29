@@ -10,6 +10,12 @@ KIOXIA reports a 3 µs average for the Gen3 prototype. Model that case separatel
 
 Physical design · [model](PNR-model.md) · [media](PNR-media.md)
 
+## Source and acceptance
+
+[XL-FLASH](https://www.kioxia.com/en-jp/business/memory/xlflash.html) · [XL-FLASH Gen3](https://www.kioxia.com/en-jp/business/news/2026/20261125-1.html)
+
+Review the [subsystem test](SS-PROFILE.md) and [Test planned](V-NAND-REF-04.md) for this requirement.
+
 ## 설계 기록 · XL-FLASH Gen3 저지연 비교
 
 [홈](../../README.md) · [전체 목록](index.md) · [판정 기준](../method.md) · [원문 목록](../../raw/README.md)

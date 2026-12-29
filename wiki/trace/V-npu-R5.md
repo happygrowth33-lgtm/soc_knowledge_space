@@ -2,13 +2,23 @@
 
 `V-npu-R5` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 Compare keys, values, head counts and block sizes at their limits against the reference attention calculation.
 
 **Baseline · Needs evidence** · [Open in the dashboard](../../index.html#req/npu/R5)
 
 [ARD-04](ARD-04.md) → [SOC-04](SOC-04.md) → [SS-EXEC](SS-EXEC.md) → [IP-npu-R5](IP-npu-R5.md) → V-npu-R5
 
-Physical design · [attn_tile](PNR-attn_tile.md) · [attn_head](PNR-attn_head.md)
+## Source and evidence
+
+[soc.md L25](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/soc.md#L25)
+
+Integration test · [Expert and attention engines](SS-EXEC.md)
+
+### Physical targets
+
+[attn_tile](PNR-attn_tile.md) · Wires drawn<br>[attn_head](PNR-attn_head.md) · Block accepted
 
 ## 설계 기록 · 어텐션의 키·값·헤드·블록 형상
 

@@ -10,6 +10,12 @@ Track reads per physical block and verify that a refresh starts before the safe 
 
 Physical design · [hbf_blk](PNR-hbf_blk.md) · [hbf_mgt](PNR-hbf_mgt.md)
 
+## Source and acceptance
+
+[HBF 0.7.0 p.19](../../raw/hbf.pdf#page=19)
+
+Review the [subsystem test](SS-FTL.md) and [Passed](V-nand-N39.md) for this requirement.
+
 ## 설계 기록 · 리프레시용 물리 블록 읽기 횟수
 
 [홈](../../README.md) · [전체 목록](index.md) · [판정 기준](../method.md) · [원문 목록](../../raw/README.md)

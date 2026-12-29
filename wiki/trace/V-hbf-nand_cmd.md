@@ -2,13 +2,23 @@
 
 `V-hbf-nand_cmd` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 Compete reads, programs and erases at the busy boundary. No command may run twice or claim a plane that is already in use.
 
 **Baseline · Needs evidence** · [Open in the dashboard](../../index.html#req/need/nand_cmd)
 
 [ARD-03](ARD-03.md) → [SOC-03](SOC-03.md) → [SS-CMD](SS-CMD.md) → [IP-hbf-nand_cmd](IP-hbf-nand_cmd.md) → V-hbf-nand_cmd
 
-Physical design · [hbf_cmd](PNR-hbf_cmd.md) · [hbf_dat](PNR-hbf_dat.md)
+## Source and evidence
+
+[hbf_requirements.toml L142](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/ontology/hbf_requirements.toml#L142) · [HBF 0.7.0 p.19](../../raw/hbf.pdf#page=19) · [HBF 0.7.0 p.58](../../raw/hbf.pdf#page=58) · [HBF 0.7.0 p.61](../../raw/hbf.pdf#page=61)
+
+Integration test · [NAND scheduling](SS-CMD.md)
+
+### Physical targets
+
+[hbf_cmd](PNR-hbf_cmd.md) · Block accepted<br>[hbf_dat](PNR-hbf_dat.md) · Clock tree · review needed
 
 ## 설계 기록 · NAND 명령과 스케줄링
 

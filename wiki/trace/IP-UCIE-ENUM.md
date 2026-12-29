@@ -10,6 +10,12 @@ Check the register locations and interrupts for the chosen enumeration scheme. F
 
 Physical design · [optional](PNR-optional.md) · [software](PNR-software.md)
 
+## Source and acceptance
+
+[UCIe 3.0 §9.4 · PDF p.459](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §9.5.1 · PDF p.462](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §9.5.2 · PDF p.480](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §9.6 · PDF p.519](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §9.7 · PDF p.519](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §9.8 · PDF p.520](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §A.1 · PDF p.582](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §A.2 · PDF p.582](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §A.3 · PDF p.584](https://www.uciexpress.org/3-0-spec-download)
+
+Review the [subsystem test](SS-LINKFW.md) and [If selected](V-UCIE-ENUM.md) for this requirement.
+
 ## 설계 기록 · 선택 열거·인터럽트와 UEDT
 
 [홈](../../README.md) · [전체 목록](index.md) · [판정 기준](../method.md) · [원문 목록](../../raw/README.md)

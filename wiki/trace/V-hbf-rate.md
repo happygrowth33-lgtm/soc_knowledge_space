@@ -2,6 +2,8 @@
 
 `V-hbf-rate` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 At speed grade 3, all 16 channels must deliver at least 192 GB/s each. Measure them over the same interval and count each completed byte once.
 
 **Review note** · The adapter moved raw data at the target rate. We still need to measure useful reads on all 16 channels at once.
@@ -10,7 +12,15 @@ At speed grade 3, all 16 channels must deliver at least 192 GB/s each. Measure t
 
 [ARD-01](ARD-01.md) → [SOC-01](SOC-01.md) → [SS-IO](SS-IO.md) → [IP-hbf-rate](IP-hbf-rate.md) → V-hbf-rate
 
-Physical design · [hbf_base_die_ch](PNR-hbf_base_die_ch.md) · [hbf_base_die_fdi](PNR-hbf_base_die_fdi.md) · [system](PNR-system.md)
+## Source and evidence
+
+[hbf_requirements.toml L22](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/ontology/hbf_requirements.toml#L22) · [HBF 0.7.0 p.15](../../raw/hbf.pdf#page=15) · [HBF 0.7.0 p.16](../../raw/hbf.pdf#page=16)
+
+Integration test · [Channel bandwidth](SS-IO.md)
+
+### Physical targets
+
+[hbf_base_die_ch](PNR-hbf_base_die_ch.md) · Clock tree · review needed<br>[hbf_base_die_fdi](PNR-hbf_base_die_fdi.md) · Block accepted<br>[system](PNR-system.md) · Separate scope
 
 ## 설계 기록 · 스택당 3.072 TB/s 읽기 대역폭
 

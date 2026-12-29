@@ -2,13 +2,23 @@
 
 `V-nand-N15` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 Interrupt the save at each step. On restart, use only a complete, valid copy.
 
 **Baseline · Passed** · [Open in the dashboard](../../index.html#req/nand/N15)
 
 [ARD-03](ARD-03.md) → [SOC-03](SOC-03.md) → [SS-BOOT](SS-BOOT.md) → [IP-nand-N15](IP-nand-N15.md) → V-nand-N15
 
-Physical design · [hbf_boot](PNR-hbf_boot.md)
+## Source and evidence
+
+[hbf_boot.sv L10](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/rtl/hbf/hbf_boot.sv#L10) · [hbf_boot.sv L16](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/rtl/hbf/hbf_boot.sv#L16)
+
+Integration test · [Boot and recovery](SS-BOOT.md)
+
+### Physical targets
+
+[hbf_boot](PNR-hbf_boot.md) · Block accepted
 
 ## 설계 기록 · 불완전한 안전 종료 사본 배제
 

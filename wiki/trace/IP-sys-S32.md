@@ -10,6 +10,12 @@ Delay an old response until its ID is reused. The new transaction must never rec
 
 Physical design · [system](PNR-system.md)
 
+## Source and acceptance
+
+[soc.md L270](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/soc.md#L270) · [soc.md L290](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/soc.md#L290)
+
+Review the [subsystem test](SS-QUAL.md) and [Needs evidence](V-sys-S32.md) for this requirement.
+
 ## 설계 기록 · 늦은 응답과 재사용 ID 분리
 
 [홈](../../README.md) · [전체 목록](index.md) · [판정 기준](../method.md) · [원문 목록](../../raw/README.md)

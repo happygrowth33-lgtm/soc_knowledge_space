@@ -10,6 +10,12 @@ A supported setting must read back correctly. Reject unsupported values and pres
 
 Physical design · [hbf_mgt](PNR-hbf_mgt.md)
 
+## Source and acceptance
+
+[hbf_requirements.toml L198](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/ontology/hbf_requirements.toml#L198) · [HBF 0.7.0 p.42](../../raw/hbf.pdf#page=42) · [HBF 0.7.0 p.43](../../raw/hbf.pdf#page=43) · [HBF 0.7.0 p.44](../../raw/hbf.pdf#page=44)
+
+Review the [subsystem test](SS-MGMT.md) and [Passed](V-hbf-admin_feature.md) for this requirement.
+
 ## 설계 기록 · 기능 설정과 조회
 
 [홈](../../README.md) · [전체 목록](index.md) · [판정 기준](../method.md) · [원문 목록](../../raw/README.md)

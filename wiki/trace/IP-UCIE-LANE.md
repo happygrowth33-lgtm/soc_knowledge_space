@@ -10,6 +10,12 @@ Drive each lane separately and in bursts. Compare the recovered bytes and valid 
 
 Physical design · [phy](PNR-phy.md) · [package](PNR-package.md)
 
+## Source and acceptance
+
+[UCIe 3.0 §4.1 · PDF p.98](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §4.1.1 · PDF p.98](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §4.1.2 · PDF p.100](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §4.2 · PDF p.104](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §4.2.1 · PDF p.105](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §10.3.1 · PDF p.559](https://www.uciexpress.org/3-0-spec-download) · [HBF 0.7.0 p.27](../../raw/hbf.pdf#page=27)
+
+Review the [subsystem test](SS-TRAIN.md) and [Test planned](V-UCIE-LANE.md) for this requirement.
+
 ## 설계 기록 · 바이트·레인·Valid 정렬
 
 [홈](../../README.md) · [전체 목록](index.md) · [판정 기준](../method.md) · [원문 목록](../../raw/README.md)

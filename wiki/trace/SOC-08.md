@@ -12,6 +12,22 @@ Architecture goal · [ARD-08](ARD-08.md)
 | [Read recovery](SS-MARGIN.md) | Verify the stored layout, correction limits and the version returned after a retry. |
 | [Device lifetime](SS-LIFE.md) | Measure the effects of wear, heat, read disturb and power loss. Check the warnings firmware receives. |
 
+## How to verify this SoC requirement
+
+[HBF 0.7.0 p.16](../../raw/hbf.pdf#page=16) · [HBF 0.7.0 p.41](../../raw/hbf.pdf#page=41) · [HBF 0.7.0 p.60](../../raw/hbf.pdf#page=60) · [HBF 0.7.0 p.106](../../raw/hbf.pdf#page=106) · [HBF 0.7.0 p.118](../../raw/hbf.pdf#page=118) · [npu_hbf_design.md L9](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/npu_hbf_design.md#L9) · [npu_hbf_design.md L10](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/npu_hbf_design.md#L10)
+
+Measure verified payload across all channels with ECC, correction retries, mapping maintenance and throttling enabled. Record the cold peak, time to first throttle and steady-state throughput separately. Check data integrity, spare capacity and recovery throughout the run.
+
+12 requirements across 3 subsystems · 4 blocked · 1 if selected · 7 planned
+
+| Subsystem | Basis | Example IP | Subsystem pass criterion | IP status | Physical targets |
+| --- | --- | --- | --- | --- | --- |
+| [SS-SUPPLY · NAND bandwidth](SS-SUPPLY.md) | [HBF 0.7.0 p.16](../../raw/hbf.pdf#page=16) · [hbf_read.md L19](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/hbf_read.md#L19) · [npu_hbf_design.md L9](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/npu_hbf_design.md#L9) | [NAND-BW-01](IP-NAND-BW-01.md) | The ideal calculation yields 94 planes at 2 µs and 141 at 3 µs. Flag the infeasible 128-plane case at 3 µs. Only an actual simultaneous run can close the bandwidth target. | [Test planned](V-NAND-BW-01.md) | [model](PNR-model.md) · Not applicable<br>[hbf_rd_core](PNR-hbf_rd_core.md) · Not run (previously clock tree) · review needed |
+| [SS-MARGIN · Read recovery](SS-MARGIN.md) | [HBF 0.7.0 p.41](../../raw/hbf.pdf#page=41) · [HBF 0.7.0 p.59](../../raw/hbf.pdf#page=59) · [hbf_read.md L38](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/hbf_read.md#L38) · [hbf_read.md L77](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/hbf_read.md#L77) | [NAND-ECC-03](IP-NAND-ECC-03.md) | A 4 KiB page needs 512 ECC bytes under the chosen code, plus metadata. Reject an undersized layout. Never mix page generations or report a false loss after relocation. | [Blocked](V-NAND-ECC-03.md) | [hbf_rd_dir](PNR-hbf_rd_dir.md) · Not run (previously block accepted) · review needed<br>[hbf_wr_dir](PNR-hbf_wr_dir.md) · Not run (previously block accepted) · review needed<br>[hbf_dat](PNR-hbf_dat.md) · Not run (previously clock tree) · review needed |
+| [SS-LIFE · Device lifetime](SS-LIFE.md) | [HBF 0.7.0 p.106](../../raw/hbf.pdf#page=106) · [HBF 0.7.0 p.118](../../raw/hbf.pdf#page=118) · [npu_hbf_design.md L10](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/npu_hbf_design.md#L10) | [NAND-LIFE-03](IP-NAND-LIFE-03.md) | Data and counters remain consistent through refresh and restart. Report steady-state throughput and error distribution. Qualification stays open until the supplier limits and cooling envelope are agreed. | [Blocked](V-NAND-LIFE-03.md) | [hbf_mgt](PNR-hbf_mgt.md) · Not run (previously block accepted)<br>[package](PNR-package.md) · External review |
+
+Open question · At 3 µs the ideal 128-plane ceiling is only 174.76 GB/s per channel. The design’s thermal study also projects about 0.6 TB/s per stack over hours at 8 pJ/bit. Both figures are estimates. Set the product floor only after measuring actual devices and cooling.
+
 ## 설계 기록 · HBF용 NAND의 공급량과 수명
 
 [홈](../../README.md) · [전체 목록](index.md) · [판정 기준](../method.md) · [원문 목록](../../raw/README.md)

@@ -10,6 +10,12 @@ Try reads, programs, erases and resets just before and after each timing limit. 
 
 Physical design · [hbf_cmd](PNR-hbf_cmd.md) · [hbf_wr_ctl](PNR-hbf_wr_ctl.md) · [media](PNR-media.md)
 
+## Source and acceptance
+
+[SkyHigh Rev. R p.34](https://www.skyhighmemory.com/download/ONFI_S34ML04G3_Page_4KB_002-19822.pdf?v=R#page=34) · [ONFI 2.2 p.107](https://web.eecs.umich.edu/~prabal/teaching/eecs373-f11/readings/ONFI_OpenNandFlashInterface_v%202.2.pdf#page=107)
+
+Review the [subsystem test](SS-ONFI.md) and [Test planned](V-NAND-ONFI-04.md) for this requirement.
+
 ## 설계 기록 · 타이밍·순서·장애 복구
 
 [홈](../../README.md) · [전체 목록](index.md) · [판정 기준](../method.md) · [원문 목록](../../raw/README.md)

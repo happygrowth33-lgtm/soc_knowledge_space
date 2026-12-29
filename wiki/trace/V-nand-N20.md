@@ -2,13 +2,23 @@
 
 `V-nand-N20` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 Check the read latency and the two data latches. A new sense must leave a transfer in progress intact.
 
 **Baseline · Needs evidence** · [Open in the dashboard](../../index.html#req/nand/N20)
 
 [ARD-03](ARD-03.md) → [SOC-03](SOC-03.md) → [SS-MEDIA](SS-MEDIA.md) → [IP-nand-N20](IP-nand-N20.md) → V-nand-N20
 
-Physical design · [media](PNR-media.md)
+## Source and evidence
+
+[hbf_read.md L54](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/hbf_read.md#L54) · [hbf_read.md L56](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/hbf_read.md#L56)
+
+Integration test · [NAND device model](SS-MEDIA.md)
+
+### Physical targets
+
+[media](PNR-media.md) · Separate scope
 
 ## 설계 기록 · 센스 지연과 이중 래치
 

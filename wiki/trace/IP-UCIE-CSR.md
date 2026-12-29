@@ -10,6 +10,12 @@ Check the channel connection at 0x8000. At 0x8004 distinguish ready, down, error
 
 Physical design · [npu_link_host](PNR-npu_link_host.md) · [software](PNR-software.md)
 
+## Source and acceptance
+
+[UCIe 3.0 §9.5.1.5 · PDF p.468](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §9.5.3.23 · PDF p.493](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §9.5.3.24 · PDF p.495](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §9.5.5 · PDF p.518](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §9.6 · PDF p.519](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §10.3.3 · PDF p.564](https://www.uciexpress.org/3-0-spec-download)
+
+Review the [subsystem test](SS-LINKFW.md) and [Test planned](V-UCIE-CSR.md) for this requirement.
+
 ## 설계 기록 · 링크 제어와 원인 캡처
 
 [홈](../../README.md) · [전체 목록](index.md) · [판정 기준](../method.md) · [원문 목록](../../raw/README.md)

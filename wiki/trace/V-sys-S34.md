@@ -2,13 +2,23 @@
 
 `V-sys-S34` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 Take one stack offline, report its state and measure which operations can still run on the remaining stacks.
 
 **Baseline · Needs evidence** · [Open in the dashboard](../../index.html#req/sys/S34)
 
 [ARD-06](ARD-06.md) → [SOC-06](SOC-06.md) → [SS-QUAL](SS-QUAL.md) → [IP-sys-S34](IP-sys-S34.md) → V-sys-S34
 
-Physical design · [system](PNR-system.md)
+## Source and evidence
+
+[soc.md L265](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/soc.md#L265) · [hbf_die.md L12](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/hbf_die.md#L12)
+
+Integration test · [Product qualification](SS-QUAL.md)
+
+### Physical targets
+
+[system](PNR-system.md) · Separate scope
 
 ## 설계 기록 · 한 스택의 장애 격리와 부분 운전
 

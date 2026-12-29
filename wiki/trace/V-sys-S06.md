@@ -2,13 +2,23 @@
 
 `V-sys-S06` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 Inject a brownout, block reverse current and verify a clean recovery without stale commands.
 
 **Baseline · Needs evidence** · [Open in the dashboard](../../index.html#req/sys/S06)
 
 [ARD-06](ARD-06.md) → [SOC-06](SOC-06.md) → [SS-POWER](SS-POWER.md) → [IP-sys-S06](IP-sys-S06.md) → V-sys-S06
 
-Physical design · [package](PNR-package.md)
+## Source and evidence
+
+[hbf_die.md L164](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/hbf_die.md#L164) · [HBF 0.7.0 p.82](../../raw/hbf.pdf#page=82)
+
+Integration test · [Power and reset](SS-POWER.md)
+
+### Physical targets
+
+[package](PNR-package.md) · Separate scope
 
 ## 설계 기록 · 순간 저전압과 역급전 차단
 

@@ -10,6 +10,12 @@ Check image validation and recovery when an update fails or power is interrupted
 
 Physical design · [missing](PNR-missing.md)
 
+## Source and acceptance
+
+[HBF 0.7.0 p.103](../../raw/hbf.pdf#page=103)
+
+Review the [subsystem test](SS-TEST.md) and [Needs evidence](V-sys-S22.md) for this requirement.
+
 ## 설계 기록 · 검증되지 않은 펌웨어의 활성화 방지
 
 [홈](../../README.md) · [전체 목록](index.md) · [판정 기준](../method.md) · [원문 목록](../../raw/README.md)

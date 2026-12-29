@@ -2,13 +2,23 @@
 
 `V-nand-N43` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 Keep a safety margin between the warning threshold and the measured disturbance limit.
 
 **Baseline · Needs evidence** · [Open in the dashboard](../../index.html#req/nand/N43)
 
 [ARD-03](ARD-03.md) → [SOC-03](SOC-03.md) → [SS-FTL](SS-FTL.md) → [IP-nand-N43](IP-nand-N43.md) → V-nand-N43
 
-Physical design · [media](PNR-media.md)
+## Source and evidence
+
+[HBF 0.7.0 p.106](../../raw/hbf.pdf#page=106) · [HBF 0.7.0 p.118](../../raw/hbf.pdf#page=118)
+
+Integration test · [Block management](SS-FTL.md)
+
+### Physical targets
+
+[media](PNR-media.md) · Separate scope
 
 ## 설계 기록 · 읽기 교란 한계와 리프레시 여유
 

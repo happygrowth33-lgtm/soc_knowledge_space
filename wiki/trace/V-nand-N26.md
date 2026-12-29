@@ -2,13 +2,23 @@
 
 `V-nand-N26` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 Check the order of scrambling and error correction on both write and read paths.
 
 **Baseline · Needs evidence** · [Open in the dashboard](../../index.html#req/nand/N26)
 
 [ARD-03](ARD-03.md) → [SOC-03](SOC-03.md) → [SS-MEDIA](SS-MEDIA.md) → [IP-nand-N26](IP-nand-N26.md) → V-nand-N26
 
-Physical design · [hbf_dat](PNR-hbf_dat.md) · [hbf_rd_core](PNR-hbf_rd_core.md)
+## Source and evidence
+
+[hbf_read.md L66](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/hbf_read.md#L66)
+
+Integration test · [NAND device model](SS-MEDIA.md)
+
+### Physical targets
+
+[hbf_dat](PNR-hbf_dat.md) · Clock tree · review needed<br>[hbf_rd_core](PNR-hbf_rd_core.md) · Clock tree · review needed
 
 ## 설계 기록 · NAND 데이터 스크램블 순서
 

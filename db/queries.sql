@@ -63,3 +63,15 @@ FROM ucie_trace WHERE requirement IS NULL GROUP BY chapter,scope;
 -- 해당 CSR과 연결된 신규 요구만 확인한다.
 SELECT reg,requirement,title,verification_status,page FROM fw_status
 WHERE scope='proposal' AND reg='RDCFG';
+
+-- Count each IP once for each goal. A model result has its own column.
+SELECT * FROM architecture_status ORDER BY ard;
+
+-- Read the subsystem acceptance test and each connected block's review.
+SELECT ard,soc,subsystem,subsystem_pass_rule,ip,verification,ip_pass_rule,
+       verification_status,block,stage,historical_stage,physical_review
+FROM architecture_trace WHERE id='nand/N30' ORDER BY block;
+
+-- Look up each original reference for one complete path.
+SELECT subject,label,url FROM basis_link
+WHERE subject IN ('ARD-03','SS-ECC','IP-nand-N30') ORDER BY subject,rowid;

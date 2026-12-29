@@ -2,13 +2,23 @@
 
 `V-tsv-T23` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 Compare the assembled stack against its intended die order, orientation and signal map.
 
 **Baseline · Needs evidence** · [Open in the dashboard](../../index.html#req/tsv/T23)
 
 [ARD-05](ARD-05.md) → [SOC-05](SOC-05.md) → [SS-PKG](SS-PKG.md) → [IP-tsv-T23](IP-tsv-T23.md) → V-tsv-T23
 
-Physical design · [package](PNR-package.md)
+## Source and evidence
+
+[hbf_test.md L34](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/hbf_test.md#L34) · [HBF 0.7.0 p.18](../../raw/hbf.pdf#page=18)
+
+Integration test · [Die and package](SS-PKG.md)
+
+### Physical targets
+
+[package](PNR-package.md) · Separate scope
 
 ## 설계 기록 · 적층 순서와 미러링 연결성
 

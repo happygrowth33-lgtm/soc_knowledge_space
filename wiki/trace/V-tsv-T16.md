@@ -2,13 +2,23 @@
 
 `V-tsv-T16` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 Check that the device can reach the map before it has applied the repairs described in that map.
 
 **Baseline · Needs evidence** · [Open in the dashboard](../../index.html#req/tsv/T16)
 
 [ARD-05](ARD-05.md) → [SOC-05](SOC-05.md) → [SS-REPAIR](SS-REPAIR.md) → [IP-tsv-T16](IP-tsv-T16.md) → V-tsv-T16
 
-Physical design · [missing](PNR-missing.md)
+## Source and evidence
+
+[hbf_boot.sv L5](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/rtl/hbf/hbf_boot.sv#L5) · [hbf_test.md L30](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/hbf_test.md#L30)
+
+Integration test · [Lane repair](SS-REPAIR.md)
+
+### Physical targets
+
+[missing](PNR-missing.md) · Separate scope
 
 ## 설계 기록 · 복구 표 자체의 부팅 의존성
 

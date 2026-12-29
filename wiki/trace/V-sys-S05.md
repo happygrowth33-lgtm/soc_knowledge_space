@@ -2,13 +2,23 @@
 
 `V-sys-S05` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 Check the input frequency, internal clock conversion and startup behavior before releasing reset.
 
 **Baseline · Needs evidence** · [Open in the dashboard](../../index.html#req/sys/S05)
 
 [ARD-06](ARD-06.md) → [SOC-06](SOC-06.md) → [SS-POWER](SS-POWER.md) → [IP-sys-S05](IP-sys-S05.md) → V-sys-S05
 
-Physical design · [package](PNR-package.md)
+## Source and evidence
+
+[hbf_die.md L163](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/hbf_die.md#L163) · [HBF 0.7.0 p.20](../../raw/hbf.pdf#page=20) · [HBF 0.7.0 p.80](../../raw/hbf.pdf#page=80) · [HBF 0.7.0 p.84](../../raw/hbf.pdf#page=84)
+
+Integration test · [Power and reset](SS-POWER.md)
+
+### Physical targets
+
+[package](PNR-package.md) · Separate scope
 
 ## 설계 기록 · 외부 기준 클록과 내부 변환
 

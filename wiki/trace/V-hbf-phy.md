@@ -2,13 +2,23 @@
 
 `V-hbf-phy` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 Check the UCIe-A interface on a physical link, including training, lane repair, signaling and electrical limits.
 
 **Baseline · Deferred** · [Open in the dashboard](../../index.html#req/need/phy)
 
 [ARD-02](ARD-02.md) → [SOC-02](SOC-02.md) → [SS-ADAPTER](SS-ADAPTER.md) → [IP-hbf-phy](IP-hbf-phy.md) → V-hbf-phy
 
-Physical design · [phy](PNR-phy.md)
+## Source and evidence
+
+[hbf_requirements.toml L58](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/ontology/hbf_requirements.toml#L58) · [HBF 0.7.0 p.15](../../raw/hbf.pdf#page=15) · [HBF 0.7.0 p.16](../../raw/hbf.pdf#page=16) · [HBF 0.7.0 p.18](../../raw/hbf.pdf#page=18) · [HBF 0.7.0 p.19](../../raw/hbf.pdf#page=19) · [HBF 0.7.0 p.20](../../raw/hbf.pdf#page=20) · [HBF 0.7.0 p.21](../../raw/hbf.pdf#page=21) · [HBF 0.7.0 p.79](../../raw/hbf.pdf#page=79) · [HBF 0.7.0 p.80](../../raw/hbf.pdf#page=80) · [HBF 0.7.0 p.81](../../raw/hbf.pdf#page=81) · [HBF 0.7.0 p.84](../../raw/hbf.pdf#page=84)
+
+Integration test · [UCIe adapter and PHY](SS-ADAPTER.md)
+
+### Physical targets
+
+[phy](PNR-phy.md) · Separate scope
 
 ## 설계 기록 · 64레인 UCIe PHY
 

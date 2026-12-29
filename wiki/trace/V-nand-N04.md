@@ -2,13 +2,23 @@
 
 `V-nand-N04` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 A continuous stream of reads must still leave opportunities to program and erase blocks.
 
 **Baseline · Passed** · [Open in the dashboard](../../index.html#req/nand/N04)
 
 [ARD-03](ARD-03.md) → [SOC-03](SOC-03.md) → [SS-CMD](SS-CMD.md) → [IP-nand-N04](IP-nand-N04.md) → V-nand-N04
 
-Physical design · [hbf_cmd](PNR-hbf_cmd.md) · [hbf_dat](PNR-hbf_dat.md)
+## Source and evidence
+
+[hbf_die.md L92](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/hbf_die.md#L92) · [HBF 0.7.0 p.19](../../raw/hbf.pdf#page=19)
+
+Integration test · [NAND scheduling](SS-CMD.md)
+
+### Physical targets
+
+[hbf_cmd](PNR-hbf_cmd.md) · Block accepted<br>[hbf_dat](PNR-hbf_dat.md) · Clock tree · review needed
 
 ## 설계 기록 · 쓰기·소거 기아 방지
 

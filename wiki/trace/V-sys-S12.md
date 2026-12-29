@@ -2,13 +2,23 @@
 
 `V-sys-S12` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 Reset one channel under load and verify the new allowance across the remaining channels.
 
 **Baseline · Passed** · [Open in the dashboard](../../index.html#req/sys/S12)
 
 [ARD-06](ARD-06.md) → [SOC-06](SOC-06.md) → [SS-THERM](SS-THERM.md) → [IP-sys-S12](IP-sys-S12.md) → V-sys-S12
 
-Physical design · [hbf_mgt](PNR-hbf_mgt.md) · [hbf_die_aon](PNR-hbf_die_aon.md)
+## Source and evidence
+
+[hbf_die.md L151](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/hbf_die.md#L151)
+
+Integration test · [Thermal control](SS-THERM.md)
+
+### Physical targets
+
+[hbf_mgt](PNR-hbf_mgt.md) · Block accepted<br>[hbf_die_aon](PNR-hbf_die_aon.md) · Block accepted
 
 ## 설계 기록 · 채널 리셋 후 제한 비율 재균형
 

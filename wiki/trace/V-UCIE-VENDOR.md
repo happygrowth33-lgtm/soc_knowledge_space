@@ -2,13 +2,23 @@
 
 `V-UCIE-VENDOR` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 Test new, old and standard partners. Clear the private mode on restart and use it only when both ends support the same version.
 
 **Proposal · If selected** · [Open in the dashboard](../../index.html#draft/UCIE-VENDOR)
 
 [ARD-09](ARD-09.md) → [SOC-09](SOC-09.md) → [SS-REPLAY](SS-REPLAY.md) → [IP-UCIE-VENDOR](IP-UCIE-VENDOR.md) → V-UCIE-VENDOR
 
-Physical design · [ucie_adapter_wrap](PNR-ucie_adapter_wrap.md)
+## Source and evidence
+
+[UCIe 3.0 §3.2.1.2 · PDF p.63](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §3.7 · PDF p.92](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §7.1.2.2 · PDF p.275](https://www.uciexpress.org/3-0-spec-download) · [HBF 0.7.0 p.26](../../raw/hbf.pdf#page=26)
+
+Integration test · [Link retries](SS-REPLAY.md)
+
+### Physical targets
+
+[ucie_adapter_wrap](PNR-ucie_adapter_wrap.md) · Not run (previously clock tree) · review needed
 
 ## 설계 기록 · 전용 순번 확장의 격리
 

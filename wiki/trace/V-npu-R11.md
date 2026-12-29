@@ -2,13 +2,23 @@
 
 `V-npu-R11` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 In one interval, reach 200 GB/s of reads and 60 GB/s of writes through the 30-stage memory model.
 
 **Baseline · Needs evidence** · [Open in the dashboard](../../index.html#req/npu/R11)
 
 [ARD-04](ARD-04.md) → [SOC-04](SOC-04.md) → [SS-NOC](SS-NOC.md) → [IP-npu-R11](IP-npu-R11.md) → V-npu-R11
 
-Physical design · [system](PNR-system.md)
+## Source and evidence
+
+[soc.md L30](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/soc.md#L30)
+
+Integration test · [Memory traffic](SS-NOC.md)
+
+### Physical targets
+
+[system](PNR-system.md) · Separate scope
 
 ## 설계 기록 · 포트의 읽기·쓰기 동시 처리량
 

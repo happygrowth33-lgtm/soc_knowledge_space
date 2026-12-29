@@ -2,13 +2,23 @@
 
 `V-sys-S23` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 Check that a device leaving manufacturing exposes only the debug functions allowed for its lifecycle state.
 
 **Baseline · Needs evidence** · [Open in the dashboard](../../index.html#req/sys/S23)
 
 [ARD-06](ARD-06.md) → [SOC-06](SOC-06.md) → [SS-TEST](SS-TEST.md) → [IP-sys-S23](IP-sys-S23.md) → V-sys-S23
 
-Physical design · [missing](PNR-missing.md)
+## Source and evidence
+
+[HBF 0.7.0 p.88](../../raw/hbf.pdf#page=88) · [HBF 0.7.0 p.124](../../raw/hbf.pdf#page=124)
+
+Integration test · [Test and access control](SS-TEST.md)
+
+### Physical targets
+
+[missing](PNR-missing.md) · Separate scope
 
 ## 설계 기록 · 출하 후 디버그 권한 전환
 

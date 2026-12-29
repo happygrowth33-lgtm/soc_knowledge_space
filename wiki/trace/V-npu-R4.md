@@ -2,13 +2,23 @@
 
 `V-npu-R4` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 Sweep expert count, activation width and token count. Reject a configuration that exceeds the 75.5 Mbit budget.
 
 **Baseline · Needs evidence** · [Open in the dashboard](../../index.html#req/npu/R4)
 
 [ARD-04](ARD-04.md) → [SOC-04](SOC-04.md) → [SS-EXEC](SS-EXEC.md) → [IP-npu-R4](IP-npu-R4.md) → V-npu-R4
 
-Physical design · [npu_disp](PNR-npu_disp.md) · [pe_group_fp4](PNR-pe_group_fp4.md) · [system](PNR-system.md)
+## Source and evidence
+
+[soc.md L24](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/soc.md#L24)
+
+Integration test · [Expert and attention engines](SS-EXEC.md)
+
+### Physical targets
+
+[npu_disp](PNR-npu_disp.md) · Block accepted<br>[pe_group_fp4](PNR-pe_group_fp4.md) · Block accepted<br>[system](PNR-system.md) · Separate scope
 
 ## 설계 기록 · 전문가 형상·선택 수·활성값 폭
 

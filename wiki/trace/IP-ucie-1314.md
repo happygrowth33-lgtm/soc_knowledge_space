@@ -10,6 +10,12 @@ Mix ports, IDs and traffic directions while stalling the receiver. Every respons
 
 Physical design · [hbf_link_dev](PNR-hbf_link_dev.md) · [npu_link_host](PNR-npu_link_host.md)
 
+## Source and acceptance
+
+[HBF 0.7.0 p.39](../../raw/hbf.pdf#page=39)
+
+Review the [subsystem test](SS-AOU.md) and [Passed](V-ucie-1314.md) for this requirement.
+
 ## 설계 기록 · AXI 응답 귀속
 
 [홈](../../README.md) · [전체 목록](index.md) · [판정 기준](../method.md) · [원문 목록](../../raw/README.md)

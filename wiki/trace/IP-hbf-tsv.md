@@ -10,6 +10,12 @@ Find open or shorted connections, switch both ends to the assigned spare and rep
 
 Physical design · [missing](PNR-missing.md)
 
+## Source and acceptance
+
+[hbf_requirements.toml L190](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/ontology/hbf_requirements.toml#L190) · [HBF 0.7.0 p.15](../../raw/hbf.pdf#page=15)
+
+Review the [subsystem test](SS-REPAIR.md) and [Deferred](V-hbf-tsv.md) for this requirement.
+
 ## 설계 기록 · 불량 수직 연결 검출과 예비선 전환
 
 [홈](../../README.md) · [전체 목록](index.md) · [판정 기준](../method.md) · [원문 목록](../../raw/README.md)

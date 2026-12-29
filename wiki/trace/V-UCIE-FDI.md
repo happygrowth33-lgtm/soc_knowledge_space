@@ -2,13 +2,23 @@
 
 `V-UCIE-FDI` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 Delay the receiver handshake during startup. Demonstrate that the first flit reaches the protocol layer once and only after it can accept data.
 
 **Proposal · Test planned** · [Open in the dashboard](../../index.html#draft/UCIE-FDI)
 
 [ARD-09](ARD-09.md) → [SOC-09](SOC-09.md) → [SS-IFACE](SS-IFACE.md) → [IP-UCIE-FDI](IP-UCIE-FDI.md) → V-UCIE-FDI
 
-Physical design · [ucie_adapter_wrap](PNR-ucie_adapter_wrap.md) · [hbf_base_die_fdi](PNR-hbf_base_die_fdi.md)
+## Source and evidence
+
+[UCIe 3.0 §10.2 · PDF p.539](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §10.2.1 · PDF p.547](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §10.2.2 · PDF p.547](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §10.2.3 · PDF p.547](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §10.2.3.1 · PDF p.547](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §10.2.3.2 · PDF p.548](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §10.2.4 · PDF p.549](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §10.2.6 · PDF p.552](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §10.2.7 · PDF p.552](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §10.2.8 · PDF p.553](https://www.uciexpress.org/3-0-spec-download)
+
+Integration test · [FDI and RDI](SS-IFACE.md)
+
+### Physical targets
+
+[ucie_adapter_wrap](PNR-ucie_adapter_wrap.md) · Not run (previously clock tree) · review needed<br>[hbf_base_die_fdi](PNR-hbf_base_die_fdi.md) · Not run (previously block accepted)
 
 ## 설계 기록 · FDI 기동과 수신 활성화
 

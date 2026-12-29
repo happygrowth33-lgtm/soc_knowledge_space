@@ -2,13 +2,23 @@
 
 `V-hbf-admin_erase` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 Remove old data from the selected channel or zone. Check concurrent reads and verify that other regions remain unchanged.
 
 **Baseline · Passed** · [Open in the dashboard](../../index.html#req/need/admin_erase)
 
 [ARD-06](ARD-06.md) → [SOC-06](SOC-06.md) → [SS-MGMT](SS-MGMT.md) → [IP-hbf-admin_erase](IP-hbf-admin_erase.md) → V-hbf-admin_erase
 
-Physical design · [hbf_mgt](PNR-hbf_mgt.md)
+## Source and evidence
+
+[hbf_requirements.toml L204](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/ontology/hbf_requirements.toml#L204) · [HBF 0.7.0 p.43](../../raw/hbf.pdf#page=43) · [HBF 0.7.0 p.45](../../raw/hbf.pdf#page=45) · [HBF 0.7.0 p.46](../../raw/hbf.pdf#page=46) · [HBF 0.7.0 p.124](../../raw/hbf.pdf#page=124)
+
+Integration test · [Device management](SS-MGMT.md)
+
+### Physical targets
+
+[hbf_mgt](PNR-hbf_mgt.md) · Block accepted
 
 ## 설계 기록 · 보안 소거
 

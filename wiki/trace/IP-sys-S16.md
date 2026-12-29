@@ -10,6 +10,12 @@ Set the access lock and check that subsequent requests cannot clear it before th
 
 Physical design · [missing](PNR-missing.md)
 
+## Source and acceptance
+
+[HBF 0.7.0 p.89](../../raw/hbf.pdf#page=89)
+
+Review the [subsystem test](SS-TEST.md) and [Passed](V-sys-S16.md) for this requirement.
+
 ## 설계 기록 · DA 접근 잠금 유지
 
 [홈](../../README.md) · [전체 목록](index.md) · [판정 기준](../method.md) · [원문 목록](../../raw/README.md)

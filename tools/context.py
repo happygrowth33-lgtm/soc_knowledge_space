@@ -16,7 +16,12 @@ def collect(db, key, full=False):
     def rows(sql, *args):
         return [dict(r) for r in cursor.execute(sql,args)]
 
+    def citations(subject):
+        return rows("select locator,label,url from basis_link where subject=? order by rowid",subject)
+
     ids = rows("""select id from requirement where ?1 in (id, ip, verification, ard, soc, subsystem)
+        union select r.id from requirement r join basis_link b on b.subject in (r.ard,r.subsystem,r.ip)
+              where b.locator=?1
         union select requirement from register_link where reg=upper(?1)
         union select requirement from response where name=upper(?1)
         union select requirement from hbf_check where id=?1
@@ -27,7 +32,8 @@ def collect(db, key, full=False):
     if not ids and not entries:
         raise ValueError("No matches for "+key)
     context = {"query":key, "snapshot":dict(db.execute("select key,value from metadata")),
-               "source_match":entries, "requirements":[]}
+               "citation_matches":rows("select * from basis_link where locator=? order by subject",key),
+               "source_match":entries, "goals":{}, "subsystems":{}, "requirements":[]}
     for match in ids:
         k = match["id"]
         item = rows("""select r.id,r.domain,e.title,e.expectation,r.scope,r.implementation,
@@ -37,10 +43,20 @@ def collect(db, key, full=False):
             left join hbf_feature f on f.requirement=r.id where r.id=?""",k)[0]
         item["architecture"] = rows("""select id,title,expectation from architecture_en
             where id in (?,?) order by id""",item["soc"],item["subsystem"])
+        ard, ss = item["ard"], item["subsystem"]
+        if ard not in context["goals"]:
+            goal = rows("select * from architecture_goal where ard=?",ard)[0]
+            context["goals"][ard] = dict(goal,sources=citations(ard))
+        if ss not in context["subsystems"]:
+            plan = rows("select * from subsystem_plan where subsystem=?",ss)[0]
+            context["subsystems"][ss] = dict(plan,sources=citations(ss))
+        item["sources"] = citations(item["ip"])
         item["pages"] = [f"wiki/trace/{item[level]}.md" for level in ("ard","soc","subsystem","ip","verification")]
         item["physical_design"] = rows("""select t.physical_id,t.block,e.title,t.stage,t.historical_stage,
-                e.note as review_note,n.page from trace t join layout_en e using(block)
-                join node n on n.id=t.physical_id where t.id=? order by t.block""",k)
+                e.note as review_note,n.page,h.run as historical_run,h.frequency as historical_frequency,
+                h.violations as historical_violations,h.report_url from trace t join layout_en e using(block)
+                join node n on n.id=t.physical_id join layout_history h on h.id=t.physical_id
+                where t.id=? order by t.block""",k)
         item["firmware_registers"] = rows("""select l.reg,printf('0x%03X',g.byte_offset) as offset,e.summary
                 from register_link l join register g on g.name=l.reg join register_en e on e.name=l.reg
                 where l.requirement=? order by g.byte_offset""",k)

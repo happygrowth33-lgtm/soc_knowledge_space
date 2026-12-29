@@ -10,6 +10,12 @@ If downloads are supported, check image transfer, activation and recovery after 
 
 Physical design · [optional](PNR-optional.md)
 
+## Source and acceptance
+
+[hbf_requirements.toml L311](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/ontology/hbf_requirements.toml#L311) · [HBF 0.7.0 p.101](../../raw/hbf.pdf#page=101) · [HBF 0.7.0 p.102](../../raw/hbf.pdf#page=102) · [HBF 0.7.0 p.103](../../raw/hbf.pdf#page=103)
+
+Review the [subsystem test](SS-TEST.md) and [Deferred](V-hbf-firmware.md) for this requirement.
+
 ## 설계 기록 · 펌웨어 다운로드
 
 [홈](../../README.md) · [전체 목록](index.md) · [판정 기준](../method.md) · [원문 목록](../../raw/README.md)

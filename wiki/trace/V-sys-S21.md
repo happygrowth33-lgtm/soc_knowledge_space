@@ -2,13 +2,23 @@
 
 `V-sys-S21` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 Force a timeout, report the fault and verify that the channel can return to service safely.
 
 **Baseline · Needs evidence** · [Open in the dashboard](../../index.html#req/sys/S21)
 
 [ARD-06](ARD-06.md) → [SOC-06](SOC-06.md) → [SS-TEST](SS-TEST.md) → [IP-sys-S21](IP-sys-S21.md) → V-sys-S21
 
-Physical design · [missing](PNR-missing.md)
+## Source and evidence
+
+[HBF 0.7.0 p.100](../../raw/hbf.pdf#page=100) · [HBF 0.7.0 p.104](../../raw/hbf.pdf#page=104) · [HBF 0.7.0 p.105](../../raw/hbf.pdf#page=105)
+
+Integration test · [Test and access control](SS-TEST.md)
+
+### Physical targets
+
+[missing](PNR-missing.md) · Separate scope
 
 ## 설계 기록 · 자가시험 무응답 복구
 

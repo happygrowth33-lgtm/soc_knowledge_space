@@ -2,13 +2,23 @@
 
 `V-NAND-BW-04` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 Verify the advertised stack height and link speed for each grade. The three peak targets are 384, 1,536 and 3,072 GB/s per stack.
 
 **Proposal · Test planned** · [Open in the dashboard](../../index.html#draft/NAND-BW-04)
 
 [ARD-08](ARD-08.md) → [SOC-08](SOC-08.md) → [SS-SUPPLY](SS-SUPPLY.md) → [IP-NAND-BW-04](IP-NAND-BW-04.md) → V-NAND-BW-04
 
-Physical design · [hbf_mgt](PNR-hbf_mgt.md) · [hbf_link_dev](PNR-hbf_link_dev.md)
+## Source and evidence
+
+[HBF 0.7.0 p.16](../../raw/hbf.pdf#page=16)
+
+Integration test · [NAND bandwidth](SS-SUPPLY.md)
+
+### Physical targets
+
+[hbf_mgt](PNR-hbf_mgt.md) · Not run (previously block accepted)<br>[hbf_link_dev](PNR-hbf_link_dev.md) · Not run (previously block accepted)
 
 ## 설계 기록 · 속도 등급과 스택 구성
 

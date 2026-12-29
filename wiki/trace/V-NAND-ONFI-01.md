@@ -2,13 +2,23 @@
 
 `V-NAND-ONFI-01` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 Validate the ONFI signature, revision and checksum on each parameter page. Block writes and erases if no trustworthy copy remains.
 
 **Proposal · Test planned** · [Open in the dashboard](../../index.html#draft/NAND-ONFI-01)
 
 [ARD-07](ARD-07.md) → [SOC-07](SOC-07.md) → [SS-ONFI](SS-ONFI.md) → [IP-NAND-ONFI-01](IP-NAND-ONFI-01.md) → V-NAND-ONFI-01
 
-Physical design · [hbf_boot](PNR-hbf_boot.md) · [missing](PNR-missing.md)
+## Source and evidence
+
+[ONFI 2.2 p.107](https://web.eecs.umich.edu/~prabal/teaching/eecs373-f11/readings/ONFI_OpenNandFlashInterface_v%202.2.pdf#page=107) · [ONFI 2.2 p.124](https://web.eecs.umich.edu/~prabal/teaching/eecs373-f11/readings/ONFI_OpenNandFlashInterface_v%202.2.pdf#page=124) · [SkyHigh Rev. R p.17](https://www.skyhighmemory.com/download/ONFI_S34ML04G3_Page_4KB_002-19822.pdf?v=R#page=17)
+
+Integration test · [ONFI discovery](SS-ONFI.md)
+
+### Physical targets
+
+[hbf_boot](PNR-hbf_boot.md) · Not run (previously block accepted)<br>[missing](PNR-missing.md) · Unassigned
 
 ## 설계 기록 · 부팅 시 장치 식별
 

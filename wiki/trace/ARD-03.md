@@ -6,6 +6,67 @@ Return the correct version of each page across retries, block replacement and re
 
 SoC requirement · [SOC-03](SOC-03.md)
 
+## Can the host trust a page after a retry, remap or restart?
+
+A flash page can move while a read is being retried. An older physical address can return plausible bytes from a different version or cause a false data-loss report.
+
+**Source references** · [HBF 0.7.0 p.19](../../raw/hbf.pdf#page=19) · [HBF 0.7.0 p.59](../../raw/hbf.pdf#page=59) · [HBF 0.7.0 p.60](../../raw/hbf.pdf#page=60) · [HBF 0.7.0 p.72](../../raw/hbf.pdf#page=72) · [HBF 0.7.0 p.85](../../raw/hbf.pdf#page=85) · [hbf_read.md L38](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/hbf_read.md#L38) · [hbf_die.md L151](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/hbf_die.md#L151)
+
+### Operating conditions
+
+Track the logical address, physical block, mapping generation and retry level independently. The project models 4 KiB pages. Real cell distributions and retention limits depend on the selected die.
+
+### What must pass
+
+Move or rewrite a page between attempts and cut power on both sides of each mapping update. Require one complete mapping after restart. Reads must return the expected committed version or a defined error. No stale success, torn page or false loss is acceptable.
+
+### Firmware responsibilities
+
+Save RDCFG, BLKCFG, COPY, the retry level and the faulting address. Record the original and replacement block before retrying. Preserve the last-spare warning and the retirement map.
+
+### What remains open
+
+Automatic retry fixes passed three earlier cases. One of 64 transfers still returned 0x4 when the host rewrote the page between commands. Define version handling across distinct host requests and repeat that test.
+
+## From the SoC to the physical blocks
+
+55 requirements across 5 subsystems · 2 blocked · 26 need evidence · 27 passed
+
+**Blocked reviews** · [need/ecc](V-hbf-ecc.md) · [nand/N30](V-nand-N30.md)
+
+Each subsystem has one example below. Open it for its full IP list, test evidence and layout history.
+
+| Subsystem | Basis | Example IP | Subsystem pass criterion | IP status | Physical targets |
+| --- | --- | --- | --- | --- | --- |
+| [SS-CMD · NAND scheduling](SS-CMD.md) | [HBF 0.7.0 p.19](../../raw/hbf.pdf#page=19) · [hbf_die.md L92](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/hbf_die.md#L92) | [nand/N05](IP-nand-N05.md) | Only one command owns a busy plane. A different free plane continues to make progress. No command or payload moves to the wrong plane. | [Passed](V-nand-N05.md) | [hbf_cmd](PNR-hbf_cmd.md) · Block accepted<br>[hbf_dat](PNR-hbf_dat.md) · Clock tree · review needed |
+| [SS-BOOT · Boot and recovery](SS-BOOT.md) | [HBF 0.7.0 p.72](../../raw/hbf.pdf#page=72) · [HBF 0.7.0 p.85](../../raw/hbf.pdf#page=85) · [hbf_die.md L151](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/hbf_die.md#L151) | [nand/N12](IP-nand-N12.md) | A clean restart restores all acknowledged pages. After interruption the controller selects a complete valid copy or reports recovery failure. A partial table never becomes active. | [Passed](V-nand-N12.md) | [hbf_boot](PNR-hbf_boot.md) · Block accepted |
+| [SS-MEDIA · NAND device model](SS-MEDIA.md) | [HBF 0.7.0 p.16](../../raw/hbf.pdf#page=16) · [HBF 0.7.0 p.62](../../raw/hbf.pdf#page=62) · [hbf_read.md L19](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/hbf_read.md#L19) · [hbf_die.md L43](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/hbf_die.md#L43) | [nand/N19](IP-nand-N19.md) | Every legal address maps to the intended page without aliasing. The next address beyond capacity fails with 0x1. Model assumptions and device parameters remain distinguishable. | [Needs evidence](V-nand-N19.md) | [media](PNR-media.md) · Separate scope |
+| [SS-ECC · Error correction and retry](SS-ECC.md) | [HBF 0.7.0 p.19](../../raw/hbf.pdf#page=19) · [HBF 0.7.0 p.59](../../raw/hbf.pdf#page=59) · [hbf_read.md L38](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/hbf_read.md#L38) · [hbf_read.md L77](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/hbf_read.md#L77) | [nand/N30](IP-nand-N30.md) | Return the expected page version or a defined recovery indication. No healthy page may be reported lost. Withhold uncorrectable data and distinguish a corrected warning from a failed read. | [Blocked](V-nand-N30.md) | [hbf_rd_dir](PNR-hbf_rd_dir.md) · Block accepted · review needed<br>[hbf_wr_dir](PNR-hbf_wr_dir.md) · Block accepted · review needed<br>[hbf_wr_ctl](PNR-hbf_wr_ctl.md) · Block accepted · review needed<br>[hbf_dat](PNR-hbf_dat.md) · Clock tree · review needed |
+| [SS-FTL · Block management](SS-FTL.md) | [HBF 0.7.0 p.19](../../raw/hbf.pdf#page=19) · [HBF 0.7.0 p.106](../../raw/hbf.pdf#page=106) · [HBF 0.7.0 p.118](../../raw/hbf.pdf#page=118) | [nand/N39](IP-nand-N39.md) | The model reports the exceeded limit within 64 further reads. No spare is allocated twice. The retained map and remaining capacity agree after restart. | [Passed](V-nand-N39.md) | [hbf_blk](PNR-hbf_blk.md) · Block accepted<br>[hbf_mgt](PNR-hbf_mgt.md) · Block accepted |
+
+### All physical targets
+
+An IP can use several targets. The recorded stage applies to the reviewed block configuration. Open a target for the original report or the scope of its separate review.
+
+| Target | Place and route | Linked IPs | Reason to review again |
+| --- | --- | --- | --- |
+| [media](PNR-media.md) | Separate scope | 16 | — |
+| [system](PNR-system.md) | Separate scope | 1 | — |
+| [hbf_blk](PNR-hbf_blk.md) | Block accepted | 12 | — |
+| [hbf_boot](PNR-hbf_boot.md) | Block accepted | 12 | — |
+| [hbf_cmd](PNR-hbf_cmd.md) | Block accepted | 10 | — |
+| [hbf_dat](PNR-hbf_dat.md) | Clock tree | 14 | The write plane now handles ownership and preemption differently. |
+| [hbf_ecc_dec](PNR-hbf_ecc_dec.md) | Block accepted | 3 | — |
+| [hbf_mgt](PNR-hbf_mgt.md) | Block accepted | 11 | — |
+| [hbf_rd_core](PNR-hbf_rd_core.md) | Clock tree | 3 | Check timing again for the read directory. |
+| [hbf_rd_dir](PNR-hbf_rd_dir.md) | Block accepted | 3 | The read plane now handles retries and read ownership differently. |
+| [hbf_wr_ctl](PNR-hbf_wr_ctl.md) | Block accepted | 1 | Check the write directory connections and timing. |
+| [hbf_wr_dir](PNR-hbf_wr_dir.md) | Block accepted | 1 | The signal that confirms a mapping update has changed. |
+
+Related goals · [ARD-01](ARD-01.md) · [ARD-06](ARD-06.md) · [ARD-08](ARD-08.md)
+
+[All architecture goals](../ARD.md) · [Dashboard](../../index.html#arch/ARD-03)
+
 ## 설계 기록 · NAND 데이터 무결성과 복구
 
 [홈](../../README.md) · [전체 목록](index.md) · [판정 기준](../method.md) · [원문 목록](../../raw/README.md)

@@ -2,13 +2,23 @@
 
 `V-sys-S16` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 Set the access lock and check that subsequent requests cannot clear it before the permitted reset.
 
 **Baseline · Passed** · [Open in the dashboard](../../index.html#req/sys/S16)
 
 [ARD-06](ARD-06.md) → [SOC-06](SOC-06.md) → [SS-TEST](SS-TEST.md) → [IP-sys-S16](IP-sys-S16.md) → V-sys-S16
 
-Physical design · [missing](PNR-missing.md)
+## Source and evidence
+
+[HBF 0.7.0 p.89](../../raw/hbf.pdf#page=89)
+
+Integration test · [Test and access control](SS-TEST.md)
+
+### Physical targets
+
+[missing](PNR-missing.md) · Separate scope
 
 ## 설계 기록 · DA 접근 잠금 유지
 

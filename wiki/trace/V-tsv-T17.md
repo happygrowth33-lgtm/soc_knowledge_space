@@ -2,13 +2,23 @@
 
 `V-tsv-T17` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 Cut power while saving the table. Recover a complete version on the next boot.
 
 **Baseline · Needs evidence** · [Open in the dashboard](../../index.html#req/tsv/T17)
 
 [ARD-05](ARD-05.md) → [SOC-05](SOC-05.md) → [SS-REPAIR](SS-REPAIR.md) → [IP-tsv-T17](IP-tsv-T17.md) → V-tsv-T17
 
-Physical design · [missing](PNR-missing.md)
+## Source and evidence
+
+[hbf_test.md L30](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/hbf_test.md#L30)
+
+Integration test · [Lane repair](SS-REPAIR.md)
+
+### Physical targets
+
+[missing](PNR-missing.md) · Separate scope
 
 ## 설계 기록 · 복구 표 갱신의 원자성
 

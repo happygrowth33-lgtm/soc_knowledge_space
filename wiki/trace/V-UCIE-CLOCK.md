@@ -2,6 +2,8 @@
 
 `V-UCIE-CLOCK` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 Check skew, supply noise and clock gating at the electrical limits. Compare data and valid signals as the link enters and leaves idle.
 
 **Review note** · We need power and clock models plus measurements on the target package.
@@ -10,7 +12,15 @@ Check skew, supply noise and clock gating at the electrical limits. Compare data
 
 [ARD-10](ARD-10.md) → [SOC-10](SOC-10.md) → [SS-SI](SS-SI.md) → [IP-UCIE-CLOCK](IP-UCIE-CLOCK.md) → V-UCIE-CLOCK
 
-Physical design · [phy](PNR-phy.md) · [package](PNR-package.md)
+## Source and evidence
+
+[UCIe 3.0 §4.1.3 · PDF p.101](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §4.1.4 · PDF p.101](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §5.1.2 · PDF p.185](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §5.5 · PDF p.201](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §5.5.1 · PDF p.202](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §5.6 · PDF p.205](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §5.11 · PDF p.251](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §5.12 · PDF p.253](https://www.uciexpress.org/3-0-spec-download)
+
+Integration test · [Signal integrity](SS-SI.md)
+
+### Physical targets
+
+[phy](PNR-phy.md) · External review<br>[package](PNR-package.md) · External review
 
 ## 설계 기록 · 클록·전원·유휴 상태
 

@@ -2,13 +2,23 @@
 
 `V-nand-N10` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 Check the reset and initialization sequence for every die before the first data access.
 
 **Baseline · Passed** · [Open in the dashboard](../../index.html#req/nand/N10)
 
 [ARD-03](ARD-03.md) → [SOC-03](SOC-03.md) → [SS-BOOT](SS-BOOT.md) → [IP-nand-N10](IP-nand-N10.md) → V-nand-N10
 
-Physical design · [hbf_boot](PNR-hbf_boot.md)
+## Source and evidence
+
+[hbf_die.md L77](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/hbf_die.md#L77) · [HBF 0.7.0 p.19](../../raw/hbf.pdf#page=19)
+
+Integration test · [Boot and recovery](SS-BOOT.md)
+
+### Physical targets
+
+[hbf_boot](PNR-hbf_boot.md) · Block accepted
 
 ## 설계 기록 · NAND 전원 인가 초기화
 

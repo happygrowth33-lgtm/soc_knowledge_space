@@ -2,13 +2,23 @@
 
 `V-npu-R14` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 When the next layer record arrives 8.5 µs early, the controller must keep the expert engines running without a gap.
 
 **Baseline · Needs evidence** · [Open in the dashboard](../../index.html#req/npu/R14)
 
 [ARD-04](ARD-04.md) → [SOC-04](SOC-04.md) → [SS-FW](SS-FW.md) → [IP-npu-R14](IP-npu-R14.md) → V-npu-R14
 
-Physical design · [software](PNR-software.md)
+## Source and evidence
+
+[soc.md L32](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/soc.md#L32)
+
+Integration test · [NPU firmware](SS-FW.md)
+
+### Physical targets
+
+[software](PNR-software.md) · Separate scope
 
 ## 설계 기록 · 전문가 엔진의 제어 대기 방지
 

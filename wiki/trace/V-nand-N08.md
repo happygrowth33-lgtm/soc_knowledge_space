@@ -2,13 +2,23 @@
 
 `V-nand-N08` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 Clear stale work, restore ownership and verify the first new command completes correctly.
 
 **Baseline · Passed** · [Open in the dashboard](../../index.html#req/nand/N08)
 
 [ARD-03](ARD-03.md) → [SOC-03](SOC-03.md) → [SS-CMD](SS-CMD.md) → [IP-nand-N08](IP-nand-N08.md) → V-nand-N08
 
-Physical design · [hbf_cmd](PNR-hbf_cmd.md) · [media](PNR-media.md)
+## Source and evidence
+
+[hbf_die.md L76](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/hbf_die.md#L76)
+
+Integration test · [NAND scheduling](SS-CMD.md)
+
+### Physical targets
+
+[hbf_cmd](PNR-hbf_cmd.md) · Block accepted<br>[media](PNR-media.md) · Separate scope
 
 ## 설계 기록 · 코어 리셋 후 명령 진행 복구
 

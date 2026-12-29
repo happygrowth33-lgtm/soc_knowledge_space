@@ -2,13 +2,23 @@
 
 `V-nand-N37` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 Switch modes while the device is active. Check that only permitted moves occur and data remains intact.
 
 **Baseline · Passed** · [Open in the dashboard](../../index.html#req/nand/N37)
 
 [ARD-03](ARD-03.md) → [SOC-03](SOC-03.md) → [SS-FTL](SS-FTL.md) → [IP-nand-N37](IP-nand-N37.md) → V-nand-N37
 
-Physical design · [hbf_blk](PNR-hbf_blk.md) · [hbf_mgt](PNR-hbf_mgt.md)
+## Source and evidence
+
+[hbf_die.md L52](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/hbf_die.md#L52)
+
+Integration test · [Block management](SS-FTL.md)
+
+### Physical targets
+
+[hbf_blk](PNR-hbf_blk.md) · Block accepted<br>[hbf_mgt](PNR-hbf_mgt.md) · Block accepted
 
 ## 설계 기록 · 마모 분산 모드 전환
 

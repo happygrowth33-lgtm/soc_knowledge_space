@@ -2,13 +2,23 @@
 
 `V-NAND-LIFE-02` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 Interrupt the move before each commit point. Reboot with one complete mapping and verify that firmware receives the last-spare warning.
 
 **Proposal · Test planned** · [Open in the dashboard](../../index.html#draft/NAND-LIFE-02)
 
 [ARD-08](ARD-08.md) → [SOC-08](SOC-08.md) → [SS-LIFE](SS-LIFE.md) → [IP-NAND-LIFE-02](IP-NAND-LIFE-02.md) → V-NAND-LIFE-02
 
-Physical design · [hbf_boot](PNR-hbf_boot.md) · [hbf_blk](PNR-hbf_blk.md) · [hbf_wr_ctl](PNR-hbf_wr_ctl.md)
+## Source and evidence
+
+[HBF 0.7.0 p.60](../../raw/hbf.pdf#page=60) · [SG3 project model](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/hbf_sg3_plan.md)
+
+Integration test · [Device lifetime](SS-LIFE.md)
+
+### Physical targets
+
+[hbf_boot](PNR-hbf_boot.md) · Not run (previously block accepted)<br>[hbf_blk](PNR-hbf_blk.md) · Not run (previously block accepted)<br>[hbf_wr_ctl](PNR-hbf_wr_ctl.md) · Not run (previously block accepted) · review needed
 
 ## 설계 기록 · FTL 원자성·퇴역·예비 소진
 

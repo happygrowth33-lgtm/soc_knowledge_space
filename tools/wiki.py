@@ -11,8 +11,10 @@ import tomllib
 from urllib.parse import quote
 if __package__:
     from . import requirements as req
+    from . import architecture
 else:
     import requirements as req
+    import architecture
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
@@ -94,9 +96,6 @@ def english_overview(pages, nodes, criteria, layouts, allocation, groups, subs, 
     def result(k):
         return "Model only" if verdict(criteria[k]) == "pass (모델)" else RESULT_EN[criteria[k]["verification_state"]]
 
-    def child(k):
-        return link(ip(k),english[k]["title"]),link("V-"+ip(k)[3:],result(k))
-
     for code,n in nodes.items():
         mode = n["type"]
         detail, note = [], None
@@ -111,8 +110,9 @@ def english_overview(pages, nodes, criteria, layouts, allocation, groups, subs, 
             soc = subs[ss]["soc"]
             path = [soc.replace("SOC-","ARD-"),soc,ss,ip(k),"V-"+ip(k)[3:]]
             detail.append(" → ".join(link(step) if step!=code else step for step in path))
-            detail.append("Physical design · "+" · ".join(link("PNR-"+b.lstrip("@"),b.lstrip("@"))
-                                                          for b in allocation[k]["pnr"].split()))
+            if mode=="ip":
+                detail.append("Physical design · "+" · ".join(link("PNR-"+b.lstrip("@"),b.lstrip("@"))
+                                                              for b in allocation[k]["pnr"].split()))
         elif mode=="pnr":
             block = code.removeprefix("PNR-")
             title, summary = blocks[block]["title"],blocks[block]["summary"]
@@ -130,17 +130,16 @@ def english_overview(pages, nodes, criteria, layouts, allocation, groups, subs, 
                 detail.append("Architecture goal · "+link(code.replace("SOC-","ARD-")))
                 detail.append(table(["Subsystem","What it must do"],
                     ((link(ss,arch[ss]["title"]),arch[ss]["expectation"]) for ss,r in subs.items() if r["soc"]==code)))
-            else:
-                detail.append("SoC requirement · "+link(subs[code]["soc"]))
-                detail.append(table(["Requirement","Review"],(child(k) for k in groups[code])))
         n.update(title_en=title,summary_en=summary)
         if note:
             detail.insert(0,"**Review note** · "+note)
             n["note_en"] = note
         body = pages[code+".md"].split("\n\n",1)[1]
-        intro = [f"# {title}", f"`{code}` · [Guide](../guide.md) · [Design status](../../index.html)",summary,
+        first = ["## Pass criterion",summary] if mode=="verification" else [summary]
+        intro = [f"# {title}", f"`{code}` · [Guide](../guide.md) · [Design status](../../index.html)",*first,
                  *detail, "## 설계 기록 · "+n["title"]]
         pages[code+".md"] = "\n\n".join(intro)+"\n\n"+body
+    architecture.enrich(pages,nodes,criteria,groups,subs,allocation,ip,link,table,req.physical_status,result)
 
 
 def compile_space():
@@ -393,6 +392,7 @@ def compile_space():
     pages["pnr.md"] = "\n\n".join(physical) + "\n"
     req.indexes(pages, ext, profiles, sections, table, link)
 
+    architecture.load(read,records,require,nodes,(review,criteria,subs,allocation,sources,sections,ext),ip)
     english_overview(pages,nodes,criteria,layouts,allocation,groups,subs,impact)
     for a, relation, b in edges:
         require(a in nodes and b in nodes, f"broken edge {a} → {b}")

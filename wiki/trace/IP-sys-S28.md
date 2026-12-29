@@ -10,6 +10,12 @@ Record screening results, die identity and assembly stage so a failed stack can 
 
 Physical design · [package](PNR-package.md)
 
+## Source and acceptance
+
+[HBF 0.7.0 p.17](../../raw/hbf.pdf#page=17)
+
+Review the [subsystem test](SS-PKG.md) and [Needs evidence](V-sys-S28.md) for this requirement.
+
 ## 설계 기록 · 다이별 선별과 적층 단계별 추적
 
 [홈](../../README.md) · [전체 목록](index.md) · [판정 기준](../method.md) · [원문 목록](../../raw/README.md)

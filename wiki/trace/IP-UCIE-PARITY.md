@@ -10,6 +10,12 @@ Enable and disable the test, inject a fault and try an unsupported partner. Comp
 
 Physical design · [ucie_adapter_wrap](PNR-ucie_adapter_wrap.md)
 
+## Source and acceptance
+
+[UCIe 3.0 §3.9 · PDF p.95](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §9.5.3.9 · PDF p.488](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §9.5.3.10 · PDF p.489](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §9.5.3.11 · PDF p.489](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §9.5.3.12 · PDF p.489](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §9.5.3.13 · PDF p.489](https://www.uciexpress.org/3-0-spec-download)
+
+Review the [subsystem test](SS-REPLAY.md) and [If selected](V-UCIE-PARITY.md) for this requirement.
+
 ## 설계 기록 · 실시간 패리티 시험
 
 [홈](../../README.md) · [전체 목록](index.md) · [판정 기준](../method.md) · [원문 목록](../../raw/README.md)

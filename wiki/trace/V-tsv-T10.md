@@ -2,13 +2,23 @@
 
 `V-tsv-T10` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 Check that the repair table assigns no spare twice and reports unmapped faults.
 
 **Baseline · Needs evidence** · [Open in the dashboard](../../index.html#req/tsv/T10)
 
 [ARD-05](ARD-05.md) → [SOC-05](SOC-05.md) → [SS-REPAIR](SS-REPAIR.md) → [IP-tsv-T10](IP-tsv-T10.md) → V-tsv-T10
 
-Physical design · [missing](PNR-missing.md)
+## Source and evidence
+
+[HBF 0.7.0 p.15](../../raw/hbf.pdf#page=15) · [HBF 0.7.0 p.19](../../raw/hbf.pdf#page=19)
+
+Integration test · [Lane repair](SS-REPAIR.md)
+
+### Physical targets
+
+[missing](PNR-missing.md) · Separate scope
 
 ## 설계 기록 · 불량선과 예비선의 대응표
 

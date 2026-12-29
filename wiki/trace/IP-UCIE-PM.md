@@ -10,6 +10,12 @@ The current adapter declines L1 and L2. Verify that the partner receives the ref
 
 Physical design · [ucie_adapter_wrap](PNR-ucie_adapter_wrap.md)
 
+## Source and acceptance
+
+[UCIe 3.0 §3.6 · PDF p.90](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §4.5.3.9 · PDF p.172](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §10.1.7 · PDF p.535](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §10.2.9 · PDF p.555](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §10.3.3.3 · PDF p.566](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §10.3.5.3 · PDF p.577](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §10.3.5.4 · PDF p.578](https://www.uciexpress.org/3-0-spec-download)
+
+Review the [subsystem test](SS-REPLAY.md) and [If selected](V-UCIE-PM.md) for this requirement.
+
 ## 설계 기록 · L1·L2 진입과 거절
 
 [홈](../../README.md) · [전체 목록](index.md) · [판정 기준](../method.md) · [원문 목록](../../raw/README.md)

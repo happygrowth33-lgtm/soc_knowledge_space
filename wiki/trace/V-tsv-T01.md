@@ -2,13 +2,23 @@
 
 `V-tsv-T01` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 Send known patterns in both directions and compare every bit at the receiving die.
 
 **Baseline · Passed** · [Open in the dashboard](../../index.html#req/tsv/T01)
 
 [ARD-05](ARD-05.md) → [SOC-05](SOC-05.md) → [SS-TSV](SS-TSV.md) → [IP-tsv-T01](IP-tsv-T01.md) → V-tsv-T01
 
-Physical design · [hbf_die_pins](PNR-hbf_die_pins.md) · [hbf_cmd](PNR-hbf_cmd.md) · [package](PNR-package.md)
+## Source and evidence
+
+[hbf_die.md L75](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/hbf_die.md#L75) · [HBF 0.7.0 p.18](../../raw/hbf.pdf#page=18)
+
+Integration test · [Vertical connections](SS-TSV.md)
+
+### Physical targets
+
+[hbf_die_pins](PNR-hbf_die_pins.md) · Block accepted<br>[hbf_cmd](PNR-hbf_cmd.md) · Block accepted<br>[package](PNR-package.md) · Separate scope
 
 ## 설계 기록 · 양방향 데이터와 비트 순서
 

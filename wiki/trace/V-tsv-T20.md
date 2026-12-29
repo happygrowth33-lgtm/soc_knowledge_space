@@ -2,13 +2,23 @@
 
 `V-tsv-T20` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 Issue SELF_REP and check the selected channel, operation state and completion response.
 
 **Baseline · Needs evidence** · [Open in the dashboard](../../index.html#req/tsv/T20)
 
 [ARD-05](ARD-05.md) → [SOC-05](SOC-05.md) → [SS-REPAIR](SS-REPAIR.md) → [IP-tsv-T20](IP-tsv-T20.md) → V-tsv-T20
 
-Physical design · [missing](PNR-missing.md)
+## Source and evidence
+
+[HBF 0.7.0 p.19](../../raw/hbf.pdf#page=19) · [HBF 0.7.0 p.100](../../raw/hbf.pdf#page=100)
+
+Integration test · [Lane repair](SS-REPAIR.md)
+
+### Physical targets
+
+[missing](PNR-missing.md) · Separate scope
 
 ## 설계 기록 · SELF_REP 수리 실행
 

@@ -10,6 +10,12 @@ Check external pins and connections between dies against the limits for their ow
 
 Physical design · [package](PNR-package.md)
 
+## Source and acceptance
+
+[HBF 0.7.0 p.109](../../raw/hbf.pdf#page=109)
+
+Review the [subsystem test](SS-PKG.md) and [Needs evidence](V-sys-S25.md) for this requirement.
+
 ## 설계 기록 · 외부·다이 간 범프 ESD 등급 구분
 
 [홈](../../README.md) · [전체 목록](index.md) · [판정 기준](../method.md) · [원문 목록](../../raw/README.md)

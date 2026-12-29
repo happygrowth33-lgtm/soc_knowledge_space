@@ -2,13 +2,23 @@
 
 `V-NAND-ONFI-02` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 Try up to 4,800 MT/s only on a compatible ONFI 6.0 device. For an 8-bit bus, 4.8 GB/s is the raw ceiling before overhead.
 
 **Proposal · If selected** · [Open in the dashboard](../../index.html#draft/NAND-ONFI-02)
 
 [ARD-07](ARD-07.md) → [SOC-07](SOC-07.md) → [SS-ONFI](SS-ONFI.md) → [IP-NAND-ONFI-02](IP-NAND-ONFI-02.md) → V-NAND-ONFI-02
 
-Physical design · [phy](PNR-phy.md) · [missing](PNR-missing.md)
+## Source and evidence
+
+[ONFI 6.0](https://onfi.org/files/ONFI_6_0_Final.pdf) · [SkyHigh Rev. R p.1](https://www.skyhighmemory.com/download/ONFI_S34ML04G3_Page_4KB_002-19822.pdf?v=R#page=1)
+
+Integration test · [ONFI discovery](SS-ONFI.md)
+
+### Physical targets
+
+[phy](PNR-phy.md) · External review<br>[missing](PNR-missing.md) · Unassigned
 
 ## 설계 기록 · ONFI 6.0 고속 모드
 

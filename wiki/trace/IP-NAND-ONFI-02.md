@@ -10,6 +10,12 @@ Try up to 4,800 MT/s only on a compatible ONFI 6.0 device. For an 8-bit bus, 4.8
 
 Physical design · [phy](PNR-phy.md) · [missing](PNR-missing.md)
 
+## Source and acceptance
+
+[ONFI 6.0](https://onfi.org/files/ONFI_6_0_Final.pdf) · [SkyHigh Rev. R p.1](https://www.skyhighmemory.com/download/ONFI_S34ML04G3_Page_4KB_002-19822.pdf?v=R#page=1)
+
+Review the [subsystem test](SS-ONFI.md) and [If selected](V-NAND-ONFI-02.md) for this requirement.
+
 ## 설계 기록 · ONFI 6.0 고속 모드
 
 [홈](../../README.md) · [전체 목록](index.md) · [판정 기준](../method.md) · [원문 목록](../../raw/README.md)

@@ -2,13 +2,23 @@
 
 `V-UCIE-REPAIR` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 Break data, clock, track and valid wires. Both partners must choose the same replacements and report a fault when they run out of spares.
 
 **Proposal · Test planned** · [Open in the dashboard](../../index.html#draft/UCIE-REPAIR)
 
 [ARD-10](ARD-10.md) → [SOC-10](SOC-10.md) → [SS-TRAIN](SS-TRAIN.md) → [IP-UCIE-REPAIR](IP-UCIE-REPAIR.md) → V-UCIE-REPAIR
 
-Physical design · [phy](PNR-phy.md) · [package](PNR-package.md)
+## Source and evidence
+
+[UCIe 3.0 §4.3 · PDF p.107](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §4.3.1 · PDF p.107](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §4.3.2 · PDF p.109](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §4.3.3 · PDF p.109](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §4.3.3.1 · PDF p.109](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §4.3.3.2 · PDF p.111](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §4.3.3.3 · PDF p.113](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §4.3.3.3.1 · PDF p.113](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §4.3.3.4 · PDF p.114](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §4.3.3.4.1 · PDF p.114](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §4.3.4 · PDF p.115](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §4.3.5 · PDF p.116](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §4.3.6 · PDF p.118](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §4.5.3.3 · PDF p.136](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §4.5.3.3.1 · PDF p.137](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §4.5.3.3.2 · PDF p.146](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §4.5.3.3.3 · PDF p.146](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §4.5.3.3.4 · PDF p.149](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §4.5.3.3.5 · PDF p.151](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §4.5.3.3.6 · PDF p.153](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §5.9 · PDF p.249](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §5.9.1 · PDF p.249](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §9.5.3.30 · PDF p.499](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §9.5.3.38 · PDF p.503](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §9.5.3.39 · PDF p.504](https://www.uciexpress.org/3-0-spec-download)
+
+Integration test · [Link training](SS-TRAIN.md)
+
+### Physical targets
+
+[phy](PNR-phy.md) · External review<br>[package](PNR-package.md) · External review
 
 ## 설계 기록 · 메인밴드 초기화와 레인 수리
 

@@ -10,6 +10,12 @@ Inject a fault between the base and core dies. The reported position must match 
 
 Physical design · [missing](PNR-missing.md)
 
+## Source and acceptance
+
+[HBF 0.7.0 p.15](../../raw/hbf.pdf#page=15) · [HBF 0.7.0 p.19](../../raw/hbf.pdf#page=19)
+
+Review the [subsystem test](SS-TSV.md) and [Needs evidence](V-tsv-T04.md) for this requirement.
+
 ## 설계 기록 · 베이스·코어 사이 불량 TSV 위치 검출
 
 [홈](../../README.md) · [전체 목록](index.md) · [판정 기준](../method.md) · [원문 목록](../../raw/README.md)

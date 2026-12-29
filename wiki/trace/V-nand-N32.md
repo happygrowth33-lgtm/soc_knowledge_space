@@ -2,13 +2,23 @@
 
 `V-nand-N32` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 Collect raw error distributions across temperature, retention time and erase cycles using real media.
 
 **Baseline · Needs evidence** · [Open in the dashboard](../../index.html#req/nand/N32)
 
 [ARD-03](ARD-03.md) → [SOC-03](SOC-03.md) → [SS-ECC](SS-ECC.md) → [IP-nand-N32](IP-nand-N32.md) → V-nand-N32
 
-Physical design · [media](PNR-media.md)
+## Source and evidence
+
+[hbf_read.md L66](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/hbf_read.md#L66) · [HBF 0.7.0 p.106](../../raw/hbf.pdf#page=106)
+
+Integration test · [Error correction and retry](SS-ECC.md)
+
+### Physical targets
+
+[media](PNR-media.md) · Separate scope
 
 ## 설계 기록 · 수명·온도별 원시 셀 오류 분포
 

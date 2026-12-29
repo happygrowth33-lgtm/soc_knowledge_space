@@ -4,6 +4,15 @@
 
 The dashboard opens on HBF. Choose **All areas** or **Reset** to see the full design. The data comes from a dated review. It does not change when a new test runs.
 
+## Which result can firmware rely on?
+
+1. Open **Architecture** and choose **Goals**. Select [ARD-03](trace/ARD-03.md) for the page version the host should receive after a retry.
+2. Open [SS-ECC](trace/SS-ECC.md). Compare the stimulus, pass criterion and evidence list with your run. Log the mapping generation and retry level for each request.
+3. Follow [nand/N30](trace/IP-nand-N30.md) to the [verification record](trace/V-nand-N30.md). Automatic retry recovered in three tests. A host rewrite between commands still caused one unexpected `0x4` response in 64 transfers.
+4. Check [hbf_rd_dir](trace/PNR-hbf_rd_dir.md) before citing its timing. The block passed an earlier layout review. Changes to retry and ownership handling require a new review.
+
+For a reverse lookup, start with [RDCFG](../index.html#fw/RDCFG), select `nand/N30` and expand **From architecture to verification**. All [34 subsystem reviews](ARD.md) are available directly in Markdown.
+
 ## Does the stack meet its bandwidth target?
 
 Open [the throughput requirement](../index.html#req/need/rate). The first paragraph gives the target. The note below it explains what the team has measured. Select a check to see the test condition, the source page and the evidence available for that check.

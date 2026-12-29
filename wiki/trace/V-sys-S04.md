@@ -2,13 +2,23 @@
 
 `V-sys-S04` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 Verify the pin voltages and isolation while the associated power domains switch on and off.
 
 **Baseline · Needs evidence** · [Open in the dashboard](../../index.html#req/sys/S04)
 
 [ARD-06](ARD-06.md) → [SOC-06](SOC-06.md) → [SS-POWER](SS-POWER.md) → [IP-sys-S04](IP-sys-S04.md) → V-sys-S04
 
-Physical design · [package](PNR-package.md)
+## Source and evidence
+
+[HBF 0.7.0 p.20](../../raw/hbf.pdf#page=20) · [HBF 0.7.0 p.21](../../raw/hbf.pdf#page=21)
+
+Integration test · [Power and reset](SS-POWER.md)
+
+### Physical targets
+
+[package](PNR-package.md) · Separate scope
 
 ## 설계 기록 · 고전압 감시 핀과 절연
 

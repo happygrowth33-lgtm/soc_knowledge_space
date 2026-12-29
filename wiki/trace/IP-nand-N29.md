@@ -10,6 +10,12 @@ Check the read level and stopping rule for both retry modes. Report the final ou
 
 Physical design · [hbf_rd_dir](PNR-hbf_rd_dir.md) · [hbf_rd_core](PNR-hbf_rd_core.md)
 
+## Source and acceptance
+
+[hbf_read.md L38](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/hbf_read.md#L38)
+
+Review the [subsystem test](SS-ECC.md) and [Passed](V-nand-N29.md) for this requirement.
+
 ## 설계 기록 · 호스트·자동 판독 재시도
 
 [홈](../../README.md) · [전체 목록](index.md) · [판정 기준](../method.md) · [원문 목록](../../raw/README.md)

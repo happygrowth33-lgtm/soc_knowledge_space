@@ -12,6 +12,12 @@ Both ends must agree on the HBF profile, handle backpressure and recover from li
 
 Physical design · [ucie_adapter_wrap](PNR-ucie_adapter_wrap.md) · [hbf_link_dev](PNR-hbf_link_dev.md)
 
+## Source and acceptance
+
+[hbf_requirements.toml L52](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/ontology/hbf_requirements.toml#L52) · [HBF 0.7.0 p.15](../../raw/hbf.pdf#page=15) · [HBF 0.7.0 p.20](../../raw/hbf.pdf#page=20) · [HBF 0.7.0 p.25](../../raw/hbf.pdf#page=25) · [HBF 0.7.0 p.26](../../raw/hbf.pdf#page=26) · [HBF 0.7.0 p.27](../../raw/hbf.pdf#page=27) · [HBF 0.7.0 p.28](../../raw/hbf.pdf#page=28) · [HBF 0.7.0 p.38](../../raw/hbf.pdf#page=38) · [HBF 0.7.0 p.39](../../raw/hbf.pdf#page=39) · [HBF 0.7.0 p.40](../../raw/hbf.pdf#page=40) · [HBF 0.7.0 p.78](../../raw/hbf.pdf#page=78)
+
+Review the [subsystem test](SS-ADAPTER.md) and [Blocked](V-hbf-ucie.md) for this requirement.
+
 ## 설계 기록 · AXI 전송과 UCIe CRC·재시도
 
 [홈](../../README.md) · [전체 목록](index.md) · [판정 기준](../method.md) · [원문 목록](../../raw/README.md)

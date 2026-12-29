@@ -2,13 +2,23 @@
 
 `V-UCIE-REPLAY` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 Exercise 254 → 255 → 1, late acknowledgements and a full retry buffer. The sender must keep every unacknowledged flit until it is safe to reuse its slot.
 
 **Proposal · Test planned** · [Open in the dashboard](../../index.html#draft/UCIE-REPLAY)
 
 [ARD-09](ARD-09.md) → [SOC-09](SOC-09.md) → [SS-REPLAY](SS-REPLAY.md) → [IP-UCIE-REPLAY](IP-UCIE-REPLAY.md) → V-UCIE-REPLAY
 
-Physical design · [ucie_adapter_wrap](PNR-ucie_adapter_wrap.md)
+## Source and evidence
+
+[UCIe 3.0 §3.8 · PDF p.93](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §3.5 · PDF p.89](https://www.uciexpress.org/3-0-spec-download)
+
+Integration test · [Link retries](SS-REPLAY.md)
+
+### Physical targets
+
+[ucie_adapter_wrap](PNR-ucie_adapter_wrap.md) · Not run (previously clock tree) · review needed
 
 ## 설계 기록 · ACK·NAK와 순번 순환
 

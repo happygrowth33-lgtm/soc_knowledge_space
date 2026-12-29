@@ -12,6 +12,12 @@ Drop, repeat and corrupt flits. Compare the delivered data with the original str
 
 Physical design · [ucie_adapter_wrap](PNR-ucie_adapter_wrap.md)
 
+## Source and acceptance
+
+[HBF 0.7.0 p.26](../../raw/hbf.pdf#page=26)
+
+Review the [subsystem test](SS-ADAPTER.md) and [Passed](V-ucie-999_2.md) for this requirement.
+
 ## 설계 기록 · 플릿 재전송과 순서 보존
 
 [홈](../../README.md) · [전체 목록](index.md) · [판정 기준](../method.md) · [원문 목록](../../raw/README.md)

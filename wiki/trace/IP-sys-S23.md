@@ -10,6 +10,12 @@ Check that a device leaving manufacturing exposes only the debug functions allow
 
 Physical design · [missing](PNR-missing.md)
 
+## Source and acceptance
+
+[HBF 0.7.0 p.88](../../raw/hbf.pdf#page=88) · [HBF 0.7.0 p.124](../../raw/hbf.pdf#page=124)
+
+Review the [subsystem test](SS-TEST.md) and [Needs evidence](V-sys-S23.md) for this requirement.
+
 ## 설계 기록 · 출하 후 디버그 권한 전환
 
 [홈](../../README.md) · [전체 목록](index.md) · [판정 기준](../method.md) · [원문 목록](../../raw/README.md)

@@ -10,6 +10,12 @@ Review each crossing and exercise reset release at different clock phases.
 
 Physical design · [system](PNR-system.md)
 
+## Source and acceptance
+
+[soc.md L290](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/soc.md#L290) · [hbf_test.md L20](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/hbf_test.md#L20)
+
+Review the [subsystem test](SS-QUAL.md) and [Needs evidence](V-sys-S37.md) for this requirement.
+
 ## 설계 기록 · 클록·리셋 도메인 경계 전수 점검
 
 [홈](../../README.md) · [전체 목록](index.md) · [판정 기준](../method.md) · [원문 목록](../../raw/README.md)

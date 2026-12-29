@@ -1,5 +1,11 @@
 # 변경 이력
 
+## 2026-12-29 · Architecture reviews
+
+- The [architecture index](ARD.md) covers 10 goals and 34 subsystems. Each subsystem records a setup, pass criterion, evidence list and source references for the allocated IP checks.
+- [The trace CSV](architecture.csv), dashboard and SQLite export cover 262 IP requirements and 425 paths to physical targets. Counts by goal use distinct IP requirements. The historical layout records and baseline verdicts are unchanged.
+- The LLM context now returns architecture decisions, subsystem tests, original citations and layout report links with each query.
+
 ## 2026-12-29 · HBF review and English dashboard
 
 - [HBF guide](HBF.md) separates the 50 baseline requirements, 326 checks in the RTL review and 1,139 source entries. Thirteen entries still need a link or a decision to exclude them.

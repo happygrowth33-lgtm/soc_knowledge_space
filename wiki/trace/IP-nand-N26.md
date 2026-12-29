@@ -10,6 +10,12 @@ Check the order of scrambling and error correction on both write and read paths.
 
 Physical design · [hbf_dat](PNR-hbf_dat.md) · [hbf_rd_core](PNR-hbf_rd_core.md)
 
+## Source and acceptance
+
+[hbf_read.md L66](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/hbf_read.md#L66)
+
+Review the [subsystem test](SS-MEDIA.md) and [Needs evidence](V-nand-N26.md) for this requirement.
+
 ## 설계 기록 · NAND 데이터 스크램블 순서
 
 [홈](../../README.md) · [전체 목록](index.md) · [판정 기준](../method.md) · [원문 목록](../../raw/README.md)

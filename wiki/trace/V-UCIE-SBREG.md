@@ -2,13 +2,23 @@
 
 `V-UCIE-SBREG` · [Guide](../guide.md) · [Design status](../../index.html)
 
+## Pass criterion
+
 Check addresses, access width and response codes. At offset 0x8004, wait for busy to clear before sending another request through 0x8010.
 
 **Proposal · Test planned** · [Open in the dashboard](../../index.html#draft/UCIE-SBREG)
 
 [ARD-09](ARD-09.md) → [SOC-09](SOC-09.md) → [SS-SB](SS-SB.md) → [IP-UCIE-SBREG](IP-UCIE-SBREG.md) → V-UCIE-SBREG
 
-Physical design · [hbf_sbreg](PNR-hbf_sbreg.md) · [hbf_sbreg_host](PNR-hbf_sbreg_host.md) · [npu_link_host](PNR-npu_link_host.md)
+## Source and evidence
+
+[UCIe 3.0 §7.1.1 · PDF p.269](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §7.1.2.1 · PDF p.272](https://www.uciexpress.org/3-0-spec-download) · [HBF 0.7.0 p.27](../../raw/hbf.pdf#page=27)
+
+Integration test · [Sideband traffic](SS-SB.md)
+
+### Physical targets
+
+[hbf_sbreg](PNR-hbf_sbreg.md) · Not run (previously block accepted)<br>[hbf_sbreg_host](PNR-hbf_sbreg_host.md) · Not run (previously block accepted)<br>[npu_link_host](PNR-npu_link_host.md) · Not run (previously clock tree)
 
 ## 설계 기록 · 사이드밴드 레지스터 요청
 
