@@ -1,0 +1,42 @@
+--- a/rtl/hbf/hbf_rd_plane.sv
++++ b/rtl/hbf/hbf_rd_plane.sv
+@@ -105,6 +105,12 @@
+     // ------------------------------------------------------------ questions
+     logic [1:0] eq, later, mine;                // from the first cycle; mine: given to the question before
+     logic [1:0] same, again, hit, gone, free, many;
++    // A write can invalidate a failed host read before the next retry command.
++    // Remember the invalidation while this row tag is resident. Only a later
++    // stage for that failed row is stale. Other host-supplied levels are legal.
++    logic [1:0] invalidated;
++    logic restart_host;
++    assign restart_host = cfg_retry_host && |(invalidated & eq & bad & later);
+     logic       e_old, fresh;
+     always_ff @(posedge clk)
+         for (int i = 0; i < 2; i++) begin
+@@ -185,6 +191,7 @@
+             done_q <= '0;
+             newest <= 1'b0;
+             retrying <= '0;
++            invalidated <= '0;
+         end else begin
+             if (sn_ld)    retrying[sn_e] <= 1'b0;
+             if (fe_again) retrying[fe_e] <= 1'b1;
+@@ -201,6 +208,9 @@
+             if (fe_valid && fe_last) st[fe_e] <= fe_again ? S_NEED : S_FULL;
+ 
+             for (int i = 0; i < 2; i++) begin
++                if (q_inv && same[i]) invalidated[i] <= cfg_retry_host;
++                // Consume the old tag even when the other buffer is allocated.
++                if (fresh && (eq[i] || e_old == 1'(i))) invalidated[i] <= 1'b0;
+                 if (q_inv && same[i])  v[i] <= 1'b0;
+                 if (q_ask && again[i]) v[i] <= 1'b0;
+                 // a block that has been given up: what comes later gets 0x1 from the look-up (table 12)
+@@ -219,7 +229,7 @@
+     always_ff @(posedge clk) begin
+         if (fresh) begin
+             row[e_old]  <= q_row;
+-            lvl[e_old]  <= q_stage;
++            lvl[e_old]  <= restart_host ? 3'd0 : q_stage;
+             bad[e_old]  <= 1'b0;
+             dead[e_old] <= 1'b0;
+         end

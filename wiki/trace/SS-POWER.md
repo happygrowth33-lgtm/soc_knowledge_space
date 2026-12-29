@@ -38,6 +38,17 @@ Each row shows the project’s acceptance condition and the recorded result. A p
 | [sys/S06](IP-sys-S06.md) | [hbf_die.md L164](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/hbf_die.md#L164) · [HBF 0.7.0 p.82](../../raw/hbf.pdf#page=82) | Inject a brownout, block reverse current and verify a clean recovery without stale commands. | [Needs evidence](V-sys-S06.md) | [package](PNR-package.md) · Separate scope |
 | [sys/S07](IP-sys-S07.md) | [HBF 0.7.0 p.20](../../raw/hbf.pdf#page=20) · [HBF 0.7.0 p.21](../../raw/hbf.pdf#page=21) | Check each strap combination and compare the reported identity with the physical configuration. | [Needs evidence](V-sys-S07.md) | [hbf_die_aon](PNR-hbf_die_aon.md) · Block accepted<br>[package](PNR-package.md) · Separate scope |
 
+## Latest engineering tests
+
+These results cover the stated scenarios. The original review counts remain above.
+
+| Check | Retest | What ran |
+| --- | --- | --- |
+| [need/power_up](V-hbf-power_up.md) | Scenario passed | The power sequence, missing-step checks and READY tests passed. Two real channel RTL instances reached READY 144,400 ns after link startup in the reduced integration setup. |
+| [need/soft_reset](V-hbf-soft_reset.md) | Scenario passed | The three BUCR types, resets with pending commands, warm reset and reset before READY passed in the recorded benches. The two-channel test read back data after reset. |
+
+[Open the run report](../../runs/2026-12-29-retry/README.md) · [All follow-ups](../retests.md)
+
 ## 설계 기록 · 전원·리셋
 
 [홈](../../README.md) · [전체 목록](index.md) · [판정 기준](../method.md) · [원문 목록](../../raw/README.md)

@@ -4,7 +4,7 @@
 
 At the specified minimum swing with equalization enabled, test each lane against the 40 mV by 0.65 UI eye mask across operating corners.
 
-**Review note** · We need an analog PHY model and physical measurements.
+**Original review note** · We need an analog PHY model and physical measurements.
 
 **Proposal · Blocked** · [Open in the dashboard](../../index.html#draft/UCIE-TXRX)
 

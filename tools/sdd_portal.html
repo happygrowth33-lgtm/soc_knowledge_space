@@ -46,6 +46,8 @@ function show(r){
  active=r.id;
  if(location.hash.slice(1)!==active)history.replaceState(null,'','#'+active);
  for(const button of $('items').children)button.setAttribute('aria-pressed',button.dataset.id===active);
+ const [followup]=r.followup;
+ const retest={'Scenario passed':'시나리오 통과','Partial':'부분 검증','Awaiting evidence':'추가 근거 대기'};
  const k=r.id,proposal=r.link_state==='proposal';
  const wiki=root+'sdd/'+r.domain+'.md#'+r.ip.toLowerCase();
  const main=paired?link('Knowledge Space','../soc_knowledge_space/index.html?paired=1#sdd/'+k):link('위키에서 보기',wiki);
@@ -60,6 +62,9 @@ function show(r){
  <h3>${grade} · 실행 근거 ${r.evidence_rows}건</h3>
  <p class="sub">최종 승인 ${esc(r.approval||'기록 없음')} ${r.proposed_owner?' · 담당 제안 '+esc(r.proposed_owner):''}</p>
  ${r.lab?`<p><b>HBF</b> &nbsp; 실험 기록 <code>${esc(r.lab)}</code> · 설계 그래프 <code>${esc(r.design_graph)}</code> &nbsp; ${r.check_diffs?tag('diff','세부 차이 '+r.check_diffs+'건'):''}</p>`:''}
+ ${followup?`<div class="next"><strong>후속 시험 · ${esc(retest[followup[0]])}</strong>
+ ${followup[1]?`<p>${esc(followup[1])}</p>`:''}<p>${esc(followup[2])}</p>
+ ${link('시험 근거와 검증 범위',paired?'index.html?paired=1#retest/'+k:followup[3]?root.replace('/wiki/','/')+followup[3]:root+'retests.md')}</div>`:''}
  <div class="next"><strong>${proposal?'제안된 시험':'다음 조치'}</strong><p>${esc(proposal?r.test_plan:r.next_action)}</p></div>
  <p class="sub">${esc(r.issues.flat().join(' · '))}</p>
  ${subsection('세부 기록 차이',r.diffs,([id,lab,graph])=>`<code>${esc(id)}</code> &nbsp; 실험 ${esc(lab)} · 설계 ${esc(graph)}`)}

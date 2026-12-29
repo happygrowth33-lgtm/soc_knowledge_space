@@ -6,7 +6,7 @@
 
 Count useful completed bytes over the same interval. Each channel must sustain 192 GB/s for a total of 3,072 GB/s. Exclude retries, headers and padding.
 
-**Review note** · We need a physical multichannel setup and measurements for the PHY, yield and thermal limits.
+**Original review note** · We need a physical multichannel setup and measurements for the PHY, yield and thermal limits.
 
 **Proposal · Blocked** · [Open in the dashboard](../../index.html#draft/NAND-BW-03)
 

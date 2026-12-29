@@ -26,7 +26,7 @@ Record both advertised profiles, the negotiated mode, startup events, retry coun
 
 ### What remains open
 
-Resolve the early-request failure and agree on the draft Error message encoding. The CRC unit check and the KV260 diagnostic do not close the partner test.
+Both link configurations completed 1,024 starts and eight pending reads each. Test externally driven requests during training, resolve the draft Error message format and qualify an independent partner.
 
 ## From the SoC to the physical blocks
 
@@ -58,6 +58,17 @@ An IP can use several targets. The recorded stage applies to the reviewed block 
 Related goals · [ARD-01](ARD-01.md) · [ARD-09](ARD-09.md) · [ARD-10](ARD-10.md)
 
 [All architecture goals](../ARD.md) · [Dashboard](../../index.html#arch/ARD-02)
+
+## Latest engineering tests
+
+These results cover the stated scenarios. The original review counts remain above.
+
+| Check | Retest | What ran |
+| --- | --- | --- |
+| [ucie/1064](V-ucie-1064.md) | Scenario passed | Each link configuration completed 1,024 starts with both first-flit orderings. Both also served one pending read exactly once in each of eight delay cases. |
+| [need/ucie](V-hbf-ucie.md) | Partial | Both RTL link configurations completed their startup trials, and the integrated channels recovered after reset. The isolated Format 6 checks passed on KV260. |
+
+[Open the run report](../../runs/2026-12-29-retry/README.md) · [All follow-ups](../retests.md)
 
 ## 설계 기록 · 다이 간 상호운용
 

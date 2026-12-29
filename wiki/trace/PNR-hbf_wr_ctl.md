@@ -4,7 +4,7 @@
 
 Track host commands, pending pages and write responses.
 
-**Review note** · Check the write directory connections and timing.
+**Original review note** · Check the write directory connections and timing.
 
 Last ASAP7 stage · accepted · [Open block history](../../index.html#pnr/hbf_wr_ctl)
 

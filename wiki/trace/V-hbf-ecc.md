@@ -6,7 +6,7 @@
 
 Return the original data within the correction limit. Report an uncorrectable read reliably and back the residual error target with measurements.
 
-**Review note** · Moving a page during a retry caused the controller to report good data as lost. Verify the page version across retries.
+**Original review note** · Moving a page during a retry caused the controller to report good data as lost. Verify the page version across retries.
 
 **Baseline · Blocked** · [Open in the dashboard](../../index.html#req/need/ecc)
 
@@ -21,6 +21,14 @@ Integration test · [Error correction and retry](SS-ECC.md)
 ### Physical targets
 
 [hbf_ecc_dec](PNR-hbf_ecc_dec.md) · Block accepted<br>[hbf_dat](PNR-hbf_dat.md) · Clock tree · review needed
+
+## Latest engineering test
+
+**Partial** · The channel corrected the retry sequence and passed the read status and lost-page tests. No healthy page was retired in the directed rewrite cases.
+
+**Still open** · Measure residual errors and retention on selected NAND. The KV260 emulates the sense result.
+
+[Run evidence](../../runs/2026-12-29-retry/README.md#retry) · [All follow-ups](../retests.md)
 
 ## 설계 기록 · 오류 정정과 비트 손실률
 

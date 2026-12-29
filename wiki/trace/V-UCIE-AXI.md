@@ -6,7 +6,7 @@
 
 Exercise the 8 SYNC bits, 9 USER bits and 14 ID bits where the HBF profile uses them. Check for lost data, duplicate responses and credit overruns.
 
-**Review note** · We need an HBF encoder and decoder plus a partner built by an independent team.
+**Original review note** · We need an HBF encoder and decoder plus a partner built by an independent team.
 
 **Proposal · Blocked** · [Open in the dashboard](../../index.html#draft/UCIE-AXI)
 

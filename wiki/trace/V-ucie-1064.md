@@ -6,7 +6,7 @@
 
 Hold one partner in startup and send an early request. The link must neither accept it too soon nor leave it waiting forever.
 
-**Review note** · Startup sequencing blocked the original test. Repeat the early request with both partners and check that the request eventually completes.
+**Original review note** · Startup sequencing blocked the original test. Repeat the early request with both partners and check that the request eventually completes.
 
 **Baseline · Blocked** · [Open in the dashboard](../../index.html#req/ucie/1064)
 
@@ -21,6 +21,14 @@ Integration test · [UCIe adapter and PHY](SS-ADAPTER.md)
 ### Physical targets
 
 [ucie_adapter_wrap](PNR-ucie_adapter_wrap.md) · Clock tree · review needed<br>[hbf_link_dev](PNR-hbf_link_dev.md) · Block accepted
+
+## Latest engineering test
+
+**Scenario passed** · Each link configuration completed 1,024 starts with both first-flit orderings. Both also served one pending read exactly once in each of eight delay cases.
+
+**Still open** · The traffic generator respects local readiness. Check independently driven AXI requests and an external interoperable partner separately.
+
+[Run evidence](../../runs/2026-12-29-retry/README.md#startup) · [All follow-ups](../retests.md)
 
 ## 설계 기록 · 기동 순서와 조기 요청
 

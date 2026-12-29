@@ -4,9 +4,22 @@
 
 Track reads for a quarter of the channel’s planes.
 
-**Review note** · The read plane now handles retries and read ownership differently.
+**Original review note** · The read plane now handles retries and read ownership differently.
 
 Last ASAP7 stage · accepted · [Open block history](../../index.html#pnr/hbf_rd_dir)
+
+## New OpenROAD run on Google Cloud
+
+The earlier layout covers a different design. These measurements use the revised read plane, a standalone floorplan, a 900 ps target and extracted parasitics.
+
+| Block | Corner | Setup (ps) | Hold (ps) | Route violations | Electrical violations | Result |
+| --- | --- | --- | --- | --- | --- | --- |
+| [hbf_rd_dir](../../runs/2026-12-29-retry/asap7/directory_pre/route.log) | SS | -822.38 | 34.408 | 0 | 9 | Setup open |
+| [hbf_rd_dir](../../runs/2026-12-29-retry/asap7/directory_pre_ff/route.log) | FF | -274.799 | 7.259 | 0 | 6 | Setup open |
+| [hbf_rd_plane](../../runs/2026-12-29-retry/asap7/plane_16_ff/route.log) | FF | 287.715 | 6.744 | 0 | 0 | Timing met |
+| [hbf_rd_plane](../../runs/2026-12-29-retry/asap7/plane_16_ss/route.log) | SS | 41.119 | 21.156 | 0 | 0 | Timing met |
+
+[Compare runs and timing reports](../../runs/2026-12-29-retry/README.md#physical-design)
 
 ## 설계 기록 · hbf_rd_dir
 

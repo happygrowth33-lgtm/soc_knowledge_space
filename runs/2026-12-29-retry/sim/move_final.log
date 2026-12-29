@@ -1,0 +1,29 @@
+0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1
+183229.00ns INFO     cocotb.regression                  test_hbf_top_move.level_kept passed
+** TESTS=1 PASS=1 FAIL=0 SKIP=0             183229.00          35.51       5160.38  **
+0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1
+178394.00ns INFO     cocotb.regression                  test_hbf_top_move.without_keep passed
+** TESTS=1 PASS=1 FAIL=0 SKIP=0               178394.00          29.88       5969.69  **
+0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1
+229847.00ns INFO     cocotb.regression                  test_hbf_top_move.false_losses passed
+** TESTS=1 PASS=1 FAIL=0 SKIP=0               229847.00          41.51       5537.11  **
+0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1
+277056.00ns INFO     cocotb.regression                  test_hbf_top_move.swap_waits passed
+** TESTS=1 PASS=1 FAIL=0 SKIP=0             277056.00          57.49       4819.22  **
+0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1
+178555.00ns INFO     cocotb.tb_hbf_top                  stages and answers: [(0, {(6, 1): 64}, False), (1, {(6, 2): 64}, False), (2, {(6, 1): 64}, False), (1, {(0, 0): 64}, True)]
+178678.00ns INFO     cocotb.regression                  test_hbf_top_move.host_repeats passed
+** TESTS=1 PASS=1 FAIL=0 SKIP=0               178678.00          31.50       5672.36  **
+0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1
+178684.00ns INFO     cocotb.tb_hbf_top                  HOST_REWRITE 64 changed beats checked, 0 stale, 0 lost
+178684.00ns INFO     cocotb.regression                  test_hbf_top_move.host_new_data passed
+** TESTS=1 PASS=1 FAIL=0 SKIP=0                178684.00          31.35       5698.84  **
+0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1
+253840.00ns INFO     cocotb.regression                  test_hbf_top_move.arrival passed
+** TESTS=1 PASS=1 FAIL=0 SKIP=0             253840.00          55.88       4542.45  **
+0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1
+403828.00ns INFO     cocotb.regression                  test_hbf_top_move.refresh_moved passed
+** TESTS=1 PASS=1 FAIL=0 SKIP=0                403828.00          78.29       5157.96  **
+0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1
+181274.00ns INFO     cocotb.regression                  test_hbf_top_move.two_wait passed
+** TESTS=1 PASS=1 FAIL=0 SKIP=0             181274.00          29.49       6146.72  **

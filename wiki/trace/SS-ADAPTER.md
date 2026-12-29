@@ -38,6 +38,17 @@ Each row shows the project’s acceptance condition and the recorded result. A p
 | [ucie/1012](IP-ucie-1012.md) | [HBF 0.7.0 p.26](../../raw/hbf.pdf#page=26) | Compare the link’s advertised capabilities with the configuration that firmware discovers and the mode the endpoints select. | [Needs evidence](V-ucie-1012.md) | [ucie_adapter_wrap](PNR-ucie_adapter_wrap.md) · Clock tree · review needed |
 | [ucie/1014](IP-ucie-1014.md) | [HBF 0.7.0 p.26](../../raw/hbf.pdf#page=26) | Compare the header and each half of the flit against the reference encoding. Check the response to injected bit errors. | [Passed](V-ucie-1014.md) | [ucie_adapter_wrap](PNR-ucie_adapter_wrap.md) · Clock tree · review needed |
 
+## Latest engineering tests
+
+These results cover the stated scenarios. The original review counts remain above.
+
+| Check | Retest | What ran |
+| --- | --- | --- |
+| [ucie/1064](V-ucie-1064.md) | Scenario passed | Each link configuration completed 1,024 starts with both first-flit orderings. Both also served one pending read exactly once in each of eight delay cases. |
+| [need/ucie](V-hbf-ucie.md) | Partial | Both RTL link configurations completed their startup trials, and the integrated channels recovered after reset. The isolated Format 6 checks passed on KV260. |
+
+[Open the run report](../../runs/2026-12-29-retry/README.md) · [All follow-ups](../retests.md)
+
 ## 설계 기록 · UCIe 어댑터와 PHY
 
 [홈](../../README.md) · [전체 목록](index.md) · [판정 기준](../method.md) · [원문 목록](../../raw/README.md)

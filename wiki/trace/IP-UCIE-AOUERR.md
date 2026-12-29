@@ -4,7 +4,7 @@
 
 Confirm the encoding with the other endpoint before assigning a reserved code. Each failed transaction must close exactly once.
 
-**Review note** · Appendix D of AoU 0.8 leaves the separate Error encoding unclear. Confirm the encoding before implementing it.
+**Original review note** · Appendix D of AoU 0.8 leaves the separate Error encoding unclear. Confirm the encoding before implementing it.
 
 **Proposal · Blocked** · [Open in the dashboard](../../index.html#draft/UCIE-AOUERR)
 

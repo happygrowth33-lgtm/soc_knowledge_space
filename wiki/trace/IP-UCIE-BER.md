@@ -4,7 +4,7 @@
 
 Use the 10⁻¹⁵ limit for the 32 GT/s advanced package. Report bits tested, errors and confidence. Keep negotiated retry active until the next link initialization.
 
-**Review note** · Fault injection exercises recovery. We still need enough measured bits to bound the raw error rate.
+**Original review note** · Fault injection exercises recovery. We still need enough measured bits to bound the raw error rate.
 
 **Proposal · Blocked** · [Open in the dashboard](../../index.html#draft/UCIE-BER)
 

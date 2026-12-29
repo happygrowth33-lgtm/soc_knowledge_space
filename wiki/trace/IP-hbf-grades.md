@@ -4,7 +4,7 @@
 
 Check 8, 16 and 32 GT/s and the supported combinations of one, two or four AXI ports per channel. Reject configurations the device does not advertise.
 
-**Review note** · Check all three speeds on the integrated link. A speed setting alone cannot confirm the physical rate.
+**Original review note** · Check all three speeds on the integrated link. A speed setting alone cannot confirm the physical rate.
 
 **Baseline · Needs evidence** · [Open in the dashboard](../../index.html#req/need/grades)
 

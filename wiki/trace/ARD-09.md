@@ -26,7 +26,7 @@ Record the active format, sequence number, ACK or NAK, retry count, error source
 
 ### What remains open
 
-The ordinary-mode diagnostic delivered incorrect data in all 20 unflagged drop trials and all 20 duplicate trials. Define the required detection mechanism and close the HBF profile and independent-partner tests.
+Both link configurations completed 1,024 starts. In the earlier ordinary-mode diagnostic, all 20 unflagged drops and all 20 duplicates produced incorrect data. Recovery from silent faults, the HBF profile and independent interoperability remain open.
 
 ## From the SoC to the physical blocks
 
@@ -62,6 +62,16 @@ An IP can use several targets. The recorded stage applies to the reviewed block 
 Related goals · [ARD-02](ARD-02.md) · [ARD-10](ARD-10.md)
 
 [All architecture goals](../ARD.md) · [Dashboard](../../index.html#arch/ARD-09)
+
+## Latest engineering tests
+
+These results cover the stated scenarios. The original review counts remain above.
+
+| Check | Retest | What ran |
+| --- | --- | --- |
+| [UCIE-GATE](V-UCIE-GATE.md) | Partial | Delayed the host side for 100, 500, 1,500 and 3,000 ns on each of two channels in two configurations. All 16 pending reads completed once. No handshake occurred during the hold. |
+
+[Open the run report](../../runs/2026-12-29-retry/README.md) · [All follow-ups](../retests.md)
 
 ## 설계 기록 · HBF 전송과 UCIe 3.0 데이터 무결성
 

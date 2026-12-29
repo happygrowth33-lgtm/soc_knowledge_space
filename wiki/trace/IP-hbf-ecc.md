@@ -4,7 +4,7 @@
 
 Return the original data within the correction limit. Report an uncorrectable read reliably and back the residual error target with measurements.
 
-**Review note** · Moving a page during a retry caused the controller to report good data as lost. Verify the page version across retries.
+**Original review note** · Moving a page during a retry caused the controller to report good data as lost. Verify the page version across retries.
 
 **Baseline · Blocked** · [Open in the dashboard](../../index.html#req/need/ecc)
 
@@ -17,6 +17,14 @@ Physical design · [hbf_ecc_dec](PNR-hbf_ecc_dec.md) · [hbf_dat](PNR-hbf_dat.md
 [hbf_requirements.toml L136](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/ontology/hbf_requirements.toml#L136) · [HBF 0.7.0 p.19](../../raw/hbf.pdf#page=19) · [HBF 0.7.0 p.57](../../raw/hbf.pdf#page=57) · [HBF 0.7.0 p.59](../../raw/hbf.pdf#page=59) · [HBF 0.7.0 p.60](../../raw/hbf.pdf#page=60) · [HBF 0.7.0 p.106](../../raw/hbf.pdf#page=106)
 
 Review the [subsystem test](SS-ECC.md) and [Blocked](V-hbf-ecc.md) for this requirement.
+
+## Latest engineering test
+
+**Partial** · The channel corrected the retry sequence and passed the read status and lost-page tests. No healthy page was retired in the directed rewrite cases.
+
+**Still open** · Measure residual errors and retention on selected NAND. The KV260 emulates the sense result.
+
+[Run evidence](../../runs/2026-12-29-retry/README.md#retry) · [All follow-ups](../retests.md)
 
 ## 설계 기록 · 오류 정정과 비트 손실률
 

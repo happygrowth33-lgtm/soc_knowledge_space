@@ -6,7 +6,7 @@
 
 If a page moves during a retry, keep reading the same version or restart safely. Never report a healthy page as lost or return data from another version.
 
-**Review note** · All three original retry cases passed after the fix. When the host rewrote the page between commands, 1 of 64 transfers still returned 0x4.
+**Original review note** · All three original retry cases passed after the fix. When the host rewrote the page between commands, 1 of 64 transfers still returned 0x4.
 
 **Baseline · Blocked** · [Open in the dashboard](../../index.html#req/nand/N30)
 
@@ -22,6 +22,14 @@ Integration test · [Error correction and retry](SS-ECC.md)
 
 [hbf_rd_dir](PNR-hbf_rd_dir.md) · Block accepted · review needed<br>[hbf_wr_dir](PNR-hbf_wr_dir.md) · Block accepted · review needed<br>[hbf_wr_ctl](PNR-hbf_wr_ctl.md) · Block accepted · review needed<br>[hbf_dat](PNR-hbf_dat.md) · Clock tree · review needed
 
+## Latest engineering test
+
+**Scenario passed** · Both host-retry cases failed on the earlier RTL. A later retry now restarts at level 0 when the failed row tag survives invalidation. All 64 replacement beats matched. Both the block loss count and SMART loss count stayed at zero.
+
+**Still open** · Firmware must restart at level 0 after a write, even if the tag has been evicted. Qualify concurrent callers and check the version after eviction.
+
+[Run evidence](../../runs/2026-12-29-retry/README.md#retry) · [All follow-ups](../retests.md)
+
 ## 설계 기록 · 매핑 변경 중 재시도 데이터 일관성
 
 [홈](../../README.md) · [전체 목록](index.md) · [판정 기준](../method.md) · [원문 목록](../../raw/README.md)
@@ -36,7 +44,7 @@ Integration test · [Error correction and retry](SS-ECC.md)
 
 ## 후속 관찰
 
-수정 전 실패 3건을 재현했다. 수정 후 세 반례가 모두 통과했다. 호스트가 명령 사이에 같은 페이지를 다시 쓰는 경우는 미해결이다.
+수정 전 실패 3건을 재현했다. 수정 후 세 반례가 모두 통과했다. 이 시점에는 호스트가 명령 사이에 같은 페이지를 다시 쓰는 문제가 남았다. 후속 시험에서 태그가 남아 있는 경우 교체 데이터 64개 전송 단위 모두 일치했다. 태그 교체 이후는 추가 검증이 필요하다.
 
 [시험 조건 및 한계](../lab.md)
 

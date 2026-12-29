@@ -4,7 +4,7 @@
 
 Both ends must agree on the HBF profile, handle backpressure and recover from link errors without losing, duplicating or misrouting data.
 
-**Review note** · A startup failure blocked the link review. Run the full sequence with both partners, including early requests and recovery.
+**Original review note** · A startup failure blocked the link review. Run the full sequence with both partners, including early requests and recovery.
 
 **Baseline · Blocked** · [Open in the dashboard](../../index.html#req/need/ucie)
 
@@ -17,6 +17,14 @@ Physical design · [ucie_adapter_wrap](PNR-ucie_adapter_wrap.md) · [hbf_link_de
 [hbf_requirements.toml L52](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/ontology/hbf_requirements.toml#L52) · [HBF 0.7.0 p.15](../../raw/hbf.pdf#page=15) · [HBF 0.7.0 p.20](../../raw/hbf.pdf#page=20) · [HBF 0.7.0 p.25](../../raw/hbf.pdf#page=25) · [HBF 0.7.0 p.26](../../raw/hbf.pdf#page=26) · [HBF 0.7.0 p.27](../../raw/hbf.pdf#page=27) · [HBF 0.7.0 p.28](../../raw/hbf.pdf#page=28) · [HBF 0.7.0 p.38](../../raw/hbf.pdf#page=38) · [HBF 0.7.0 p.39](../../raw/hbf.pdf#page=39) · [HBF 0.7.0 p.40](../../raw/hbf.pdf#page=40) · [HBF 0.7.0 p.78](../../raw/hbf.pdf#page=78)
 
 Review the [subsystem test](SS-ADAPTER.md) and [Blocked](V-hbf-ucie.md) for this requirement.
+
+## Latest engineering test
+
+**Partial** · Both RTL link configurations completed their startup trials, and the integrated channels recovered after reset. The isolated Format 6 checks passed on KV260.
+
+**Still open** · Qualify the HBF profile, silent loss and duplication handling, and interoperability with an independent peer.
+
+[Run evidence](../../runs/2026-12-29-retry/README.md#startup) · [All follow-ups](../retests.md)
 
 ## 설계 기록 · AXI 전송과 UCIe CRC·재시도
 

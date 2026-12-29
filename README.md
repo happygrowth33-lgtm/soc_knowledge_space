@@ -1,5 +1,9 @@
 # SoC Knowledge Space
 
+**[Retests of the 28 blocked requirements](wiki/retests.md)** · [RTL changes and run report](runs/2026-12-29-retry/README.md) · [Filter by outcome](index.html#retest/nand/N30)
+
+The host retry fix returned all 64 replacement beats correctly. Five directed scenarios passed, four requirements have partial evidence and 19 still need new evidence. The KV260 diagnostic passed. In Google Cloud, the read plane met 900 ps in two ASAP7 corners. The read directory still misses setup. The original review remains available alongside these tests.
+
 **[한국어 SDD 대시보드](sdd.html)** · [SDD · Concept to GDS](wiki/SDD.md) · [Trace a DMA transfer](index.html#sdd/sys/S31) · [Download the crosswalk](wiki/sdd.csv) · [운영 가이드](wiki/SDD-workflow.md)
 
 Download [sdd.html](sdd.html) and open it locally for the Korean view. With both repositories checked out side by side, open `sdd.html?paired=1#sys/S31` to compare the same IP in both dashboards.
@@ -8,7 +12,7 @@ Search **SDD trace** for `DMA_DONE`, `W15` or `finding/own.2`. Compare the two a
 
 **[10 architecture goals and 34 subsystem reviews](wiki/ARD.md)** · [Full trace CSV](wiki/architecture.csv) · [Architecture dashboard](index.html#arch/ARD-01)
 
-Follow [read integrity](wiki/trace/ARD-03.md) from the [SoC requirement](wiki/trace/SOC-03.md) to the [ECC test](wiki/trace/SS-ECC.md), [IP requirement](wiki/trace/IP-nand-N30.md), [failed retry case](wiki/trace/V-nand-N30.md) and [read directory layout](wiki/trace/PNR-hbf_rd_dir.md). Each review links to the specification or design decision behind the test.
+Follow [read integrity](wiki/trace/ARD-03.md) from the [SoC requirement](wiki/trace/SOC-03.md) to the [ECC test](wiki/trace/SS-ECC.md), [IP requirement](wiki/trace/IP-nand-N30.md), [retry comparison](wiki/trace/V-nand-N30.md) and [read directory layout](wiki/trace/PNR-hbf_rd_dir.md). Each review links to the specification or design decision behind the test.
 
 The 262 IP requirements lead to 425 paths because one test can involve several physical targets. Progress counts each IP once. A historical block result applies to its recorded configuration. New integration tests still need their own evidence.
 

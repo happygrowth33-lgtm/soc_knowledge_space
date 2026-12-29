@@ -76,6 +76,14 @@ FROM architecture_trace WHERE id='nand/N30' ORDER BY block;
 SELECT subject,label,url FROM basis_link
 WHERE subject IN ('ARD-03','SS-ECC','IP-nand-N30') ORDER BY subject,rowid;
 
+-- Which tests changed our understanding of the 28 original blockers?
+SELECT id,ard,subsystem,verification_status,retest_status,measurement,next_action,report
+FROM blocker_review ORDER BY report IS NULL,scope,id;
+
+-- Check timing and electrical limits independently of the detailed route.
+SELECT block,corner,period_ps,setup_ps,hold_ps,drc,electrical,result,report,routing_report
+FROM physical_trial WHERE selected ORDER BY block,corner DESC;
+
 -- Count a hardware decision once, even when an IP serves several subsystems.
 SELECT domain, hardware, implemented, verified, blocked, proposed, approval_records
 FROM sdd_progress ORDER BY domain;

@@ -14,6 +14,7 @@ from wiki import ROOT, DATA, OUT, table, records, read, require, ip, compile_spa
 import requirements as req
 import hbf
 import architecture
+import retest
 import sdd
 
 DB = ROOT / "db/soc.sqlite"
@@ -24,7 +25,7 @@ HEADER = ROOT / "include/hbf_regs.h"
 
 def digest():
     files = [*sorted(DATA.iterdir()), SCHEMA, Path(__file__), ROOT / "tools/wiki.py", ROOT/"tools/requirements.py",
-             ROOT / "tools/hbf.py", ROOT / "tools/architecture.py", ROOT / "tools/sdd.py"]
+             ROOT / "tools/hbf.py", ROOT / "tools/architecture.py", ROOT / "tools/retest.py", ROOT / "tools/sdd.py"]
     return hashlib.sha256(b"".join(p.read_bytes() for p in files if p.is_file() and not p.name.startswith("."))).hexdigest()
 
 
@@ -114,6 +115,7 @@ def prepare(db):
             insert("subsystem_plan",ident,*(fields[k] for k in ("anchor","scenario","pass_rule","evidence")))
     for key, entry in records("review_en.tsv","id").items():
         insert("review_en", key, entry["note"])
+    retest.populate(insert,read)
     require(not db.execute("""select id from requirement where verification_status='blocked'
                           or observation is not null except select id from review_en""").fetchall(),
             "Missing review notes for a blocker or later observation")
@@ -266,7 +268,7 @@ def outputs(db):
              "근거 · " + " · ".join(f"[{path.split('/')[-1]}]({source}/{path}#L{ln})" for path,ln in
                     (("rtl/hbf/hbf_pkg.sv",14),("rtl/hbf/hbf_wr_pkg.sv",9),("rtl/hbf/hbf_sbreg_pkg.sv",29),
                      ("rtl/hbf/hbf_log.sv",102),("sw/ctl/flash.c",21)))]
-    return {**sdd.outputs(db),**architecture.outputs(ROOT,db,table),**hbf.outputs(ROOT,db,table),FW/"registers.md": "\n\n".join(regs+sections)+"\n", FW/"hal.md": "\n\n".join(hal)+"\n",
+    return {**retest.outputs(ROOT,db,table),**sdd.outputs(db),**architecture.outputs(ROOT,db,table),**hbf.outputs(ROOT,db,table),FW/"registers.md": "\n\n".join(regs+sections)+"\n", FW/"hal.md": "\n\n".join(hal)+"\n",
             FW/"faults.md": "\n\n".join(codes)+"\n", HEADER:"\n".join(header)+"\n"}
 
 

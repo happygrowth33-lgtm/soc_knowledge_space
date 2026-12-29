@@ -189,7 +189,7 @@
     "boundary": "Use Streaming Format 6 and the candidate AoU HBF profile. Appendix D of AoU 0.8 is a draft. The project currently selects the Basic Profile. Keep private retry extensions disabled for the interoperability run.",
     "acceptance": "Start both ends in either order, delay Sync and request retraining while traffic is in flight. Compare all accepted transactions against an independent model. Require zero premature transfers, missing replies, duplicates, altered payloads or wrong IDs.",
     "firmware": "Record both advertised profiles, the negotiated mode, startup events, retry counters and the first failing transaction. Preserve the trace before resetting either partner.",
-    "open": "Resolve the early-request failure and agree on the draft Error message encoding. The CRC unit check and the KV260 diagnostic do not close the partner test.",
+    "open": "Both link configurations completed 1,024 starts and eight pending reads each. Test externally driven requests during training, resolve the draft Error message format and qualify an independent partner.",
     "related": [
      "ARD-01",
      "ARD-09",
@@ -317,7 +317,7 @@
     "boundary": "Track the logical address, physical block, mapping generation and retry level independently. The project models 4 KiB pages. Real cell distributions and retention limits depend on the selected die.",
     "acceptance": "Move or rewrite a page between attempts and cut power on both sides of each mapping update. Require one complete mapping after restart. Reads must return the expected committed version or a defined error. No stale success, torn page or false loss is acceptable.",
     "firmware": "Save RDCFG, BLKCFG, COPY, the retry level and the faulting address. Record the original and replacement block before retrying. Preserve the last-spare warning and the retirement map.",
-    "open": "Automatic retry fixes passed three earlier cases. One of 64 transfers still returned 0x4 when the host rewrote the page between commands. Define version handling across distinct host requests and repeat that test.",
+    "open": "The earlier host rewrite returned a false 0x4 on one of 64 transfers. The revised read plane passed both rewrite tests across four seeds. Define page-version handling after tag eviction, reset and concurrent writes. The directory misses the 900 ps setup target.",
     "related": [
      "ARD-01",
      "ARD-06",
@@ -836,7 +836,7 @@
     "boundary": "Observe reset, supply and clock sequencing, readiness, management registers, interrupts, temperature limits and test modes. Treat the 500 ms channel timeout in the reviewed configuration separately from the controller’s own polling deadlines.",
     "acceptance": "Vary reset and power timing, inject a thermal event and fail a stack under load. Reject traffic before readiness, preserve acknowledged data after orderly shutdown and keep healthy channels making progress. No stale response may complete a reused ID.",
     "firmware": "Snapshot BUCSTS, ISTAT, IMASK and TMON before clearing causes. Write one to clear handled ISTAT bits. Write zero to clear TMON.CES. Preserve the reset cause and the first transaction after recovery.",
-    "open": "Close the power-up and soft-reset blockers. Resolve optional self-test and security scope, then qualify the recovery sequence against the physical power and temperature limits.",
+    "open": "Power-up and soft reset passed the recorded RTL scenarios. Qualify full-scale operation, real supply ramps and temperature limits. Resolve optional self-test and security scope.",
     "related": [
      "ARD-02",
      "ARD-03",
@@ -1335,7 +1335,7 @@
     "boundary": "Start with a single UCIe-A module using Streaming Format 6. Exercise the host, adapter, FDI, RDI and sideband paths. Keep the project’s additional silent-loss objective distinct from the protocol’s specified error model.",
     "acceptance": "Compare accepted and delivered transactions through stalls, corruption, sequence wrap, replay and retraining. Require one correct completion per accepted request, no delivery of rejected data and a defined recovery outcome for each injected fault.",
     "firmware": "Record the active format, sequence number, ACK or NAK, retry count, error source and transaction identifier. Keep the ordinary mode and negotiated vendor mode in different runs.",
-    "open": "The ordinary-mode diagnostic delivered incorrect data in all 20 unflagged drop trials and all 20 duplicate trials. Define the required detection mechanism and close the HBF profile and independent-partner tests.",
+    "open": "Both link configurations completed 1,024 starts. In the earlier ordinary-mode diagnostic, all 20 unflagged drops and all 20 duplicates produced incorrect data. Recovery from silent faults, the HBF profile and independent interoperability remain open.",
     "related": [
      "ARD-02",
      "ARD-10"
@@ -2571,7 +2571,13 @@
    ],
    "title_en": "Read the right copy when a page moves",
    "summary_en": "If a page moves during a retry, keep reading the same version or restart safely. Never report a healthy page as lost or return data from another version.",
-   "note_en": "All three original retry cases passed after the fix. When the host rewrote the page between commands, 1 of 64 transfers still returned 0x4."
+   "note_en": "All three original retry cases passed after the fix. When the host rewrote the page between commands, 1 of 64 transfers still returned 0x4.",
+   "followup": {
+    "state": "Scenario passed",
+    "summary": "Both host-retry cases failed on the earlier RTL. A later retry now restarts at level 0 when the failed row tag survives invalidation. All 64 replacement beats matched. Both the block loss count and SMART loss count stayed at zero.",
+    "remaining": "Firmware must restart at level 0 after a write, even if the tag has been evicted. Qualify concurrent callers and check the version after eviction.",
+    "report": "runs/2026-12-29-retry/README.md#retry"
+   }
   },
   {
    "id": "V-nand-N30",
@@ -2579,10 +2585,16 @@
    "title": "매핑 변경 중 재시도 데이터 일관성",
    "path": "wiki/trace/V-nand-N30.md",
    "status": "blocked",
-   "observation": "수정 전 실패 3건을 재현했다. 수정 후 세 반례가 모두 통과했다. 호스트가 명령 사이에 같은 페이지를 다시 쓰는 경우는 미해결이다.",
+   "observation": "수정 전 실패 3건을 재현했다. 수정 후 세 반례가 모두 통과했다. 이 시점에는 호스트가 명령 사이에 같은 페이지를 다시 쓰는 문제가 남았다. 후속 시험에서 태그가 남아 있는 경우 교체 데이터 64개 전송 단위 모두 일치했다. 태그 교체 이후는 추가 검증이 필요하다.",
    "title_en": "Read the right copy when a page moves",
    "summary_en": "If a page moves during a retry, keep reading the same version or restart safely. Never report a healthy page as lost or return data from another version.",
-   "note_en": "All three original retry cases passed after the fix. When the host rewrote the page between commands, 1 of 64 transfers still returned 0x4."
+   "note_en": "All three original retry cases passed after the fix. When the host rewrote the page between commands, 1 of 64 transfers still returned 0x4.",
+   "followup": {
+    "state": "Scenario passed",
+    "summary": "Both host-retry cases failed on the earlier RTL. A later retry now restarts at level 0 when the failed row tag survives invalidation. All 64 replacement beats matched. Both the block loss count and SMART loss count stayed at zero.",
+    "remaining": "Firmware must restart at level 0 after a write, even if the tag has been evicted. Qualify concurrent callers and check the version after eviction.",
+    "report": "runs/2026-12-29-retry/README.md#retry"
+   }
   },
   {
    "id": "IP-nand-N31",
@@ -3642,7 +3654,13 @@
    ],
    "title_en": "Correct recoverable errors and report lost data",
    "summary_en": "Return the original data within the correction limit. Report an uncorrectable read reliably and back the residual error target with measurements.",
-   "note_en": "Moving a page during a retry caused the controller to report good data as lost. Verify the page version across retries."
+   "note_en": "Moving a page during a retry caused the controller to report good data as lost. Verify the page version across retries.",
+   "followup": {
+    "state": "Partial",
+    "summary": "The channel corrected the retry sequence and passed the read status and lost-page tests. No healthy page was retired in the directed rewrite cases.",
+    "remaining": "Measure residual errors and retention on selected NAND. The KV260 emulates the sense result.",
+    "report": "runs/2026-12-29-retry/README.md#retry"
+   }
   },
   {
    "id": "V-hbf-ecc",
@@ -3653,7 +3671,13 @@
    "observation": null,
    "title_en": "Correct recoverable errors and report lost data",
    "summary_en": "Return the original data within the correction limit. Report an uncorrectable read reliably and back the residual error target with measurements.",
-   "note_en": "Moving a page during a retry caused the controller to report good data as lost. Verify the page version across retries."
+   "note_en": "Moving a page during a retry caused the controller to report good data as lost. Verify the page version across retries.",
+   "followup": {
+    "state": "Partial",
+    "summary": "The channel corrected the retry sequence and passed the read status and lost-page tests. No healthy page was retired in the directed rewrite cases.",
+    "remaining": "Measure residual errors and retention on selected NAND. The KV260 emulates the sense result.",
+    "report": "runs/2026-12-29-retry/README.md#retry"
+   }
   },
   {
    "id": "IP-hbf-firmware",
@@ -4385,7 +4409,13 @@
    ],
    "title_en": "Bring each channel to Ready",
    "summary_en": "Apply power, clocks and resets in order. Hold traffic until the channel and link have both completed startup.",
-   "note_en": "A startup test stopped before the link was ready. Later startup tests covered a narrower setup. Repeat the original sequence across the stack."
+   "note_en": "A startup test stopped before the link was ready. Later startup tests covered a narrower setup. Repeat the original sequence across the stack.",
+   "followup": {
+    "state": "Scenario passed",
+    "summary": "The power sequence, missing-step checks and READY tests passed. Two real channel RTL instances reached READY 144,400 ns after link startup in the reduced integration setup.",
+    "remaining": "Validate real supply ramps, clock tolerances, voltage corners and production channel geometry.",
+    "report": "runs/2026-12-29-retry/README.md#startup"
+   }
   },
   {
    "id": "V-hbf-power_up",
@@ -4396,7 +4426,13 @@
    "observation": null,
    "title_en": "Bring each channel to Ready",
    "summary_en": "Apply power, clocks and resets in order. Hold traffic until the channel and link have both completed startup.",
-   "note_en": "A startup test stopped before the link was ready. Later startup tests covered a narrower setup. Repeat the original sequence across the stack."
+   "note_en": "A startup test stopped before the link was ready. Later startup tests covered a narrower setup. Repeat the original sequence across the stack.",
+   "followup": {
+    "state": "Scenario passed",
+    "summary": "The power sequence, missing-step checks and READY tests passed. Two real channel RTL instances reached READY 144,400 ns after link startup in the reduced integration setup.",
+    "remaining": "Validate real supply ramps, clock tolerances, voltage corners and production channel geometry.",
+    "report": "runs/2026-12-29-retry/README.md#startup"
+   }
   },
   {
    "id": "IP-hbf-program_fail",
@@ -4713,7 +4749,13 @@
    ],
    "title_en": "Tell the host when read data is safe to use",
    "summary_en": "Distinguish a corrected read from lost data, a blocked request or an invalid address. Moving a page during a retry must never turn a good read into a loss report.",
-   "note_en": "A read could report data loss during a page move. Repeat the test with a host rewrite between attempts."
+   "note_en": "A read could report data loss during a page move. Repeat the test with a host rewrite between attempts.",
+   "followup": {
+    "state": "Scenario passed",
+    "summary": "The old directed test ended with a spurious 0x4. The repaired case returned 64 OK beats with the replacement bytes. The read_codes and lost_pages regressions passed.",
+    "remaining": "Repeat the complete status matrix under concurrent traffic, tag eviction and multiple channel configurations.",
+    "report": "runs/2026-12-29-retry/README.md#retry"
+   }
   },
   {
    "id": "V-hbf-read_status",
@@ -4724,7 +4766,13 @@
    "observation": null,
    "title_en": "Tell the host when read data is safe to use",
    "summary_en": "Distinguish a corrected read from lost data, a blocked request or an invalid address. Moving a page during a retry must never turn a good read into a loss report.",
-   "note_en": "A read could report data loss during a page move. Repeat the test with a host rewrite between attempts."
+   "note_en": "A read could report data loss during a page move. Repeat the test with a host rewrite between attempts.",
+   "followup": {
+    "state": "Scenario passed",
+    "summary": "The old directed test ended with a spurious 0x4. The repaired case returned 64 OK beats with the replacement bytes. The read_codes and lost_pages regressions passed.",
+    "remaining": "Repeat the complete status matrix under concurrent traffic, tag eviction and multiple channel configurations.",
+    "report": "runs/2026-12-29-retry/README.md#retry"
+   }
   },
   {
    "id": "IP-hbf-reduced",
@@ -5071,7 +5119,13 @@
    ],
    "title_en": "Restart a channel from firmware",
    "summary_en": "Exercise each supported BUCR reset. Check pending requests, retained data, link recovery and the first operation after restart.",
-   "note_en": "The original startup test blocked reset verification. Repeat it with traffic in flight and check each channel after reset."
+   "note_en": "The original startup test blocked reset verification. Repeat it with traffic in flight and check each channel after reset.",
+   "followup": {
+    "state": "Scenario passed",
+    "summary": "The three BUCR types, resets with pending commands, warm reset and reset before READY passed in the recorded benches. The two-channel test read back data after reset.",
+    "remaining": "Repeat at full scale with the target PHY and production flash timings.",
+    "report": "runs/2026-12-29-retry/README.md#startup"
+   }
   },
   {
    "id": "V-hbf-soft_reset",
@@ -5082,7 +5136,13 @@
    "observation": null,
    "title_en": "Restart a channel from firmware",
    "summary_en": "Exercise each supported BUCR reset. Check pending requests, retained data, link recovery and the first operation after restart.",
-   "note_en": "The original startup test blocked reset verification. Repeat it with traffic in flight and check each channel after reset."
+   "note_en": "The original startup test blocked reset verification. Repeat it with traffic in flight and check each channel after reset.",
+   "followup": {
+    "state": "Scenario passed",
+    "summary": "The three BUCR types, resets with pending commands, warm reset and reset before READY passed in the recorded benches. The two-channel test read back data after reset.",
+    "remaining": "Repeat at full scale with the target PHY and production flash timings.",
+    "report": "runs/2026-12-29-retry/README.md#startup"
+   }
   },
   {
    "id": "IP-hbf-stop",
@@ -5403,7 +5463,13 @@
    ],
    "title_en": "Keep AXI traffic intact across UCIe",
    "summary_en": "Both ends must agree on the HBF profile, handle backpressure and recover from link errors without losing, duplicating or misrouting data.",
-   "note_en": "A startup failure blocked the link review. Run the full sequence with both partners, including early requests and recovery."
+   "note_en": "A startup failure blocked the link review. Run the full sequence with both partners, including early requests and recovery.",
+   "followup": {
+    "state": "Partial",
+    "summary": "Both RTL link configurations completed their startup trials, and the integrated channels recovered after reset. The isolated Format 6 checks passed on KV260.",
+    "remaining": "Qualify the HBF profile, silent loss and duplication handling, and interoperability with an independent peer.",
+    "report": "runs/2026-12-29-retry/README.md#startup"
+   }
   },
   {
    "id": "V-hbf-ucie",
@@ -5414,7 +5480,13 @@
    "observation": null,
    "title_en": "Keep AXI traffic intact across UCIe",
    "summary_en": "Both ends must agree on the HBF profile, handle backpressure and recover from link errors without losing, duplicating or misrouting data.",
-   "note_en": "A startup failure blocked the link review. Run the full sequence with both partners, including early requests and recovery."
+   "note_en": "A startup failure blocked the link review. Run the full sequence with both partners, including early requests and recovery.",
+   "followup": {
+    "state": "Partial",
+    "summary": "Both RTL link configurations completed their startup trials, and the integrated channels recovered after reset. The isolated Format 6 checks passed on KV260.",
+    "remaining": "Qualify the HBF profile, silent loss and duplication handling, and interoperability with an independent peer.",
+    "report": "runs/2026-12-29-retry/README.md#startup"
+   }
   },
   {
    "id": "IP-hbf-wear",
@@ -8405,7 +8477,13 @@
    ],
    "title_en": "Wait until both ends are ready",
    "summary_en": "Hold one partner in startup and send an early request. The link must neither accept it too soon nor leave it waiting forever.",
-   "note_en": "Startup sequencing blocked the original test. Repeat the early request with both partners and check that the request eventually completes."
+   "note_en": "Startup sequencing blocked the original test. Repeat the early request with both partners and check that the request eventually completes.",
+   "followup": {
+    "state": "Scenario passed",
+    "summary": "Each link configuration completed 1,024 starts with both first-flit orderings. Both also served one pending read exactly once in each of eight delay cases.",
+    "remaining": "The traffic generator respects local readiness. Check independently driven AXI requests and an external interoperable partner separately.",
+    "report": "runs/2026-12-29-retry/README.md#startup"
+   }
   },
   {
    "id": "V-ucie-1064",
@@ -8416,7 +8494,13 @@
    "observation": null,
    "title_en": "Wait until both ends are ready",
    "summary_en": "Hold one partner in startup and send an early request. The link must neither accept it too soon nor leave it waiting forever.",
-   "note_en": "Startup sequencing blocked the original test. Repeat the early request with both partners and check that the request eventually completes."
+   "note_en": "Startup sequencing blocked the original test. Repeat the early request with both partners and check that the request eventually completes.",
+   "followup": {
+    "state": "Scenario passed",
+    "summary": "Each link configuration completed 1,024 starts with both first-flit orderings. Both also served one pending read exactly once in each of eight delay cases.",
+    "remaining": "The traffic generator respects local readiness. Check independently driven AXI requests and an external interoperable partner separately.",
+    "report": "runs/2026-12-29-retry/README.md#startup"
+   }
   },
   {
    "id": "IP-ucie-1314",
@@ -9402,7 +9486,13 @@
    ],
    "title_en": "Keep retries on the same page version",
    "summary_en": "Move the page between attempts. A host retry must restart or report the change if the version changes. One of 64 transfers still returned 0x4 in the earlier test.",
-   "note_en": "In the host retry test, 1 of 64 transfers returned 0x4 after a rewrite. Agree on how to identify the page version across commands."
+   "note_en": "In the host retry test, 1 of 64 transfers returned 0x4 after a rewrite. Agree on how to identify the page version across commands.",
+   "followup": {
+    "state": "Partial",
+    "summary": "The controller restarted two failed host retries after a matching invalidation. A neighbour write and a different block left the requested retry level unchanged.",
+    "remaining": "Define a host-visible version contract. The resident tag cannot identify past rewrites after eviction or reset.",
+    "report": "runs/2026-12-29-retry/README.md#retry"
+   }
   },
   {
    "id": "V-NAND-ECC-03",
@@ -9414,7 +9504,13 @@
    "observation": null,
    "title_en": "Keep retries on the same page version",
    "summary_en": "Move the page between attempts. A host retry must restart or report the change if the version changes. One of 64 transfers still returned 0x4 in the earlier test.",
-   "note_en": "In the host retry test, 1 of 64 transfers returned 0x4 after a rewrite. Agree on how to identify the page version across commands."
+   "note_en": "In the host retry test, 1 of 64 transfers returned 0x4 after a rewrite. Agree on how to identify the page version across commands.",
+   "followup": {
+    "state": "Partial",
+    "summary": "The controller restarted two failed host retries after a matching invalidation. A neighbour write and a different block left the requested retry level unchanged.",
+    "remaining": "Define a host-visible version contract. The resident tag cannot identify past rewrites after eviction or reset.",
+    "report": "runs/2026-12-29-retry/README.md#retry"
+   }
   },
   {
    "id": "IP-NAND-ECC-04",
@@ -9836,7 +9932,13 @@
    ],
    "title_en": "Hold the first request until the link is ready",
    "summary_en": "Delay each startup stage in turn. Check for early acceptance, missing responses and duplicate completions at the first transfer.",
-   "note_en": "The baseline still has an early request issue. Repeat that scenario after the startup fix."
+   "note_en": "The baseline still has an early request issue. Repeat that scenario after the startup fix.",
+   "followup": {
+    "state": "Partial",
+    "summary": "Delayed the host side for 100, 500, 1,500 and 3,000 ns on each of two channels in two configurations. All 16 pending reads completed once. No handshake occurred during the hold.",
+    "remaining": "The bench queues demand before the link is up. It does not force ARVALID into an inactive slice. Test each training stage and independent transmitter timing.",
+    "report": "runs/2026-12-29-retry/README.md#startup"
+   }
   },
   {
    "id": "V-UCIE-GATE",
@@ -9848,7 +9950,13 @@
    "observation": null,
    "title_en": "Hold the first request until the link is ready",
    "summary_en": "Delay each startup stage in turn. Check for early acceptance, missing responses and duplicate completions at the first transfer.",
-   "note_en": "The baseline still has an early request issue. Repeat that scenario after the startup fix."
+   "note_en": "The baseline still has an early request issue. Repeat that scenario after the startup fix.",
+   "followup": {
+    "state": "Partial",
+    "summary": "Delayed the host side for 100, 500, 1,500 and 3,000 ns on each of two channels in two configurations. All 16 pending reads completed once. No handshake occurred during the hold.",
+    "remaining": "The bench queues demand before the link is up. It does not force ARVALID into an inactive slice. Test each training stage and independent transmitter timing.",
+    "report": "runs/2026-12-29-retry/README.md#startup"
+   }
   },
   {
    "id": "IP-UCIE-FORMAT",
@@ -12858,7 +12966,65 @@
    "impact": "하위 hbf_rd_plane의 재시도 상태와 판독 소유권이 변경되었다.",
    "title_en": "Read directory",
    "summary_en": "Track reads for a quarter of the channel’s planes.",
-   "note_en": "The read plane now handles retries and read ownership differently."
+   "note_en": "The read plane now handles retries and read ownership differently.",
+   "physical_trials": [
+    {
+     "name": "directory_pre",
+     "block": "hbf_rd_dir",
+     "corner": "SS",
+     "period_ps": 900,
+     "setup_ps": -822.38,
+     "hold_ps": 34.408,
+     "drc": 0,
+     "electrical": 9,
+     "result": "Setup open",
+     "selected": 1,
+     "report": "runs/2026-12-29-retry/asap7/directory_pre/route.log",
+     "routing_report": "runs/2026-12-29-retry/asap7/directory_pre/route.log"
+    },
+    {
+     "name": "directory_pre_ff",
+     "block": "hbf_rd_dir",
+     "corner": "FF",
+     "period_ps": 900,
+     "setup_ps": -274.799,
+     "hold_ps": 7.259,
+     "drc": 0,
+     "electrical": 6,
+     "result": "Setup open",
+     "selected": 1,
+     "report": "runs/2026-12-29-retry/asap7/directory_pre_ff/route.log",
+     "routing_report": "runs/2026-12-29-retry/asap7/directory_pre/route.log"
+    },
+    {
+     "name": "plane_16_ff",
+     "block": "hbf_rd_plane",
+     "corner": "FF",
+     "period_ps": 900,
+     "setup_ps": 287.715,
+     "hold_ps": 6.744,
+     "drc": 0,
+     "electrical": 0,
+     "result": "Timing met",
+     "selected": 1,
+     "report": "runs/2026-12-29-retry/asap7/plane_16_ff/route.log",
+     "routing_report": "runs/2026-12-29-retry/asap7/plane_16_ss/route.log"
+    },
+    {
+     "name": "plane_16_ss",
+     "block": "hbf_rd_plane",
+     "corner": "SS",
+     "period_ps": 900,
+     "setup_ps": 41.119,
+     "hold_ps": 21.156,
+     "drc": 0,
+     "electrical": 0,
+     "result": "Timing met",
+     "selected": 1,
+     "report": "runs/2026-12-29-retry/asap7/plane_16_ss/route.log",
+     "routing_report": "runs/2026-12-29-retry/asap7/plane_16_ss/route.log"
+    }
+   ]
   },
   {
    "id": "PNR-hbf_ecc_dec",

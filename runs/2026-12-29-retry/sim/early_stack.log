@@ -1,0 +1,11 @@
+0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1
+12440.00ns INFO     cocotb.tb_die                      PENDING_READ ch=0 delay_ns=100 early=0 accepted=1 returned=1 lost=0 refused=0
+17090.00ns INFO     cocotb.tb_die                      PENDING_READ ch=0 delay_ns=500 early=0 accepted=1 returned=1 lost=0 refused=0
+22740.00ns INFO     cocotb.tb_die                      PENDING_READ ch=0 delay_ns=1500 early=0 accepted=1 returned=1 lost=0 refused=0
+29910.00ns INFO     cocotb.tb_die                      PENDING_READ ch=0 delay_ns=3000 early=0 accepted=1 returned=1 lost=0 refused=0
+34580.00ns INFO     cocotb.tb_die                      PENDING_READ ch=1 delay_ns=100 early=0 accepted=1 returned=1 lost=0 refused=0
+39230.00ns INFO     cocotb.tb_die                      PENDING_READ ch=1 delay_ns=500 early=0 accepted=1 returned=1 lost=0 refused=0
+44860.00ns INFO     cocotb.tb_die                      PENDING_READ ch=1 delay_ns=1500 early=0 accepted=1 returned=1 lost=0 refused=0
+52010.00ns INFO     cocotb.tb_die                      PENDING_READ ch=1 delay_ns=3000 early=0 accepted=1 returned=1 lost=0 refused=0
+52010.00ns INFO     cocotb.regression                  test_pending_start.pending_read passed
+** TESTS=1 PASS=1 FAIL=0 SKIP=0                 52010.00          37.64       1381.69  **

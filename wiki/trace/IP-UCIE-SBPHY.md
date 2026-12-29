@@ -4,7 +4,7 @@
 
 At 800 MT/s, check at least 200 ps of setup and hold around the falling edge. Exercise permitted requests while the main clock is stopped.
 
-**Review note** · Confirm the package load and I/O cell specifications.
+**Original review note** · Confirm the package load and I/O cell specifications.
 
 **Proposal · Blocked** · [Open in the dashboard](../../index.html#draft/UCIE-SBPHY)
 

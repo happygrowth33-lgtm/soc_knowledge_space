@@ -1,5 +1,7 @@
 # SoC knowledge space for LLMs
 
+**For current status**, start with [the retest ledger](retests.md) and [the run report](../runs/2026-12-29-retry/README.md). The original review and the latest experiment answer different questions. In `python3 tools/context.py nand/N30 --full`, cite `followup` for new measurements, `physical_trials` for routed results and `review_note` for the original finding. Preserve the remaining limits in the answer. Refer to `verification_status` when reporting the formal review.
+
 ## How do I follow an IP into Concept to GDS?
 
 Open the [SDD index](SDD.md), [crosswalk CSV](sdd.csv) or [DMA review](../index.html#sdd/sys/S31). Run `python3 tools/context.py gds:DMA_DONE --full`. Read the design paths, conditions, firmware steps and evidence URLs in `sdd` alongside the local verification status and physical review. Use `gds:SS-QUAL` for the design subsystem and `SS-QUAL` for the local allocation. A reused name can have different children. The [operating guide](SDD-workflow.md) explains the separate HBF observations and how to recheck both repositories.

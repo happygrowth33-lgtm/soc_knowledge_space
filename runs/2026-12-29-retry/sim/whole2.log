@@ -1,0 +1,5 @@
+0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1
+149960.00ns INFO     cocotb.tb_die                      READY 144400 ns after the links
+218430.00ns INFO     cocotb.tb_die                      pages written [141, 96], reads [276, 256]
+218430.00ns INFO     cocotb.regression                  test_die_whole.test_whole passed
+** TESTS=1 PASS=1 FAIL=0 SKIP=0             218430.00         145.75       1498.68  **

@@ -30,7 +30,18 @@ Vary reset and power timing, inject a thermal event and fail a stack under load.
 | [SS-TEST · Test and access control](SS-TEST.md) | [HBF 0.7.0 p.90](../../raw/hbf.pdf#page=90) · [HBF 0.7.0 p.98](../../raw/hbf.pdf#page=98) · [hbf_test.md L14](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/hbf_test.md#L14) | [sys/S15](IP-sys-S15.md) | Only the chosen channel responds. Conflicting operations cannot corrupt live state. Normal operations resume after the documented exit sequence. | [Needs evidence](V-sys-S15.md) | [missing](PNR-missing.md) · Separate scope |
 | [SS-QUAL · Product qualification](SS-QUAL.md) | [soc.md L265](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/soc.md#L265) · [hbf_die.md L12](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/hbf_die.md#L12) | [sys/S34](IP-sys-S34.md) | The host identifies the failed stack and source channel, resolves committed work and isolates the fault. Late replies never satisfy a new request. Healthy stacks keep progressing. | [Needs evidence](V-sys-S34.md) | [system](PNR-system.md) · Separate scope |
 
-Open question · Close the power-up and soft-reset blockers. Resolve optional self-test and security scope, then qualify the recovery sequence against the physical power and temperature limits.
+Open question · Power-up and soft reset passed the recorded RTL scenarios. Qualify full-scale operation, real supply ramps and temperature limits. Resolve optional self-test and security scope.
+
+## Latest engineering tests
+
+These results cover the stated scenarios. The original review counts remain above.
+
+| Check | Retest | What ran |
+| --- | --- | --- |
+| [need/power_up](V-hbf-power_up.md) | Scenario passed | The power sequence, missing-step checks and READY tests passed. Two real channel RTL instances reached READY 144,400 ns after link startup in the reduced integration setup. |
+| [need/soft_reset](V-hbf-soft_reset.md) | Scenario passed | The three BUCR types, resets with pending commands, warm reset and reset before READY passed in the recorded benches. The two-channel test read back data after reset. |
+
+[Open the run report](../../runs/2026-12-29-retry/README.md) · [All follow-ups](../retests.md)
 
 ## 설계 기록 · 기동, 운영, 시험과 출하
 

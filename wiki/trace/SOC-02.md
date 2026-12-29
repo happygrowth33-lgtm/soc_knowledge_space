@@ -24,7 +24,18 @@ Start both ends in either order, delay Sync and request retraining while traffic
 | [SS-ADAPTER · UCIe adapter and PHY](SS-ADAPTER.md) | [HBF 0.7.0 p.26](../../raw/hbf.pdf#page=26) · [UCIe 3.0 §2.4.4 · PDF p.57](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §3.8 · PDF p.93](https://www.uciexpress.org/3-0-spec-download) | [ucie/1064](IP-ucie-1064.md) | No data moves before both ends are active. Every accepted request completes exactly once. An incompatible partner cannot start normal traffic. | [Blocked](V-ucie-1064.md) | [ucie_adapter_wrap](PNR-ucie_adapter_wrap.md) · Clock tree · review needed<br>[hbf_link_dev](PNR-hbf_link_dev.md) · Block accepted |
 | [SS-AOU · AXI over UCIe](SS-AOU.md) | [HBF 0.7.0 p.55](../../raw/hbf.pdf#page=55) · [HBF 0.7.0 p.78](../../raw/hbf.pdf#page=78) · [AoU 0.8 p.61](https://cdn.sanity.io/files/jpb4ed5r/production/25de1707769f21e4a3916103371d1fb419cadac0.pdf#page=61) | [ucie/3366.1](IP-ucie-3366.1.md) | The expected profile and Sync exchange precede HBF traffic. All fields round-trip unchanged. A Basic Profile session cannot count as an HBF pass. | [Needs evidence](V-ucie-3366.1.md) | [hbf_link_dev](PNR-hbf_link_dev.md) · Block accepted<br>[npu_link_host](PNR-npu_link_host.md) · Clock tree<br>[missing](PNR-missing.md) · Separate scope |
 
-Open question · Resolve the early-request failure and agree on the draft Error message encoding. The CRC unit check and the KV260 diagnostic do not close the partner test.
+Open question · Both link configurations completed 1,024 starts and eight pending reads each. Test externally driven requests during training, resolve the draft Error message format and qualify an independent partner.
+
+## Latest engineering tests
+
+These results cover the stated scenarios. The original review counts remain above.
+
+| Check | Retest | What ran |
+| --- | --- | --- |
+| [ucie/1064](V-ucie-1064.md) | Scenario passed | Each link configuration completed 1,024 starts with both first-flit orderings. Both also served one pending read exactly once in each of eight delay cases. |
+| [need/ucie](V-hbf-ucie.md) | Partial | Both RTL link configurations completed their startup trials, and the integrated channels recovered after reset. The isolated Format 6 checks passed on KV260. |
+
+[Open the run report](../../runs/2026-12-29-retry/README.md) · [All follow-ups](../retests.md)
 
 ## 설계 기록 · 다이 간 상호운용
 

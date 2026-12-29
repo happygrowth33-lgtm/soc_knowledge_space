@@ -1,5 +1,11 @@
 # SoC status database
 
+## Read the latest results
+
+Use [the retest ledger](../wiki/retests.md) or query `blocker_review` for all 28 originally blocked items. It keeps `verification_status`, `retest_status`, the measured result, the remaining action and the evidence path together. The `followup` table contains the nine items with new evidence. The original snapshot stays intact.
+
+The `physical_trial` table records 16 Google Cloud OpenROAD timing analyses. Filter on `selected=1` for the two selected layouts at both corners. Use `report` for slack and `routing_report` for the shared detailed routing log. Check electrical violations even when routing is clean. The `architecture_trace` view adds follow-up fields and a summary of each associated layout without duplicating the 425 paths. The [independent local replay](../runs/2026-12-29-retry/README.md#physical-design) stays separate.
+
 ## SDD joins with Concept to GDS
 
 Use `sdd_status` for a single row per IP and `sdd_progress` for hardware counts by domain. `sdd_path` preserves primary and shared design allocations. Join by the reviewed ID, never the subsystem name. `sdd_source` links to the exact RTL and evidence files. `sdd_evidence` retains the evaluated condition, test and result file digest. An empty approval field means no approval was linked.

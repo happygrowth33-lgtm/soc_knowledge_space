@@ -4,7 +4,7 @@
 
 Use one RTL configuration and firmware build. Compare each model’s output with its reference.
 
-**Review note** · The M4 and V4.1 run tables lack engine settings. Only two smaller models have run.
+**Original review note** · The M4 and V4.1 run tables lack engine settings. Only two smaller models have run.
 
 **Baseline · Blocked** · [Open in the dashboard](../../index.html#req/npu/R3)
 

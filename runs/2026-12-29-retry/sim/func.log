@@ -1,0 +1,23 @@
+0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1
+66250.00ns INFO     cocotb.regression                  test_die.test_power_up passed
+** TESTS=1 PASS=1 FAIL=0 SKIP=0              66250.00           3.31      20023.32  **
+0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1
+22733.00ns INFO     cocotb.regression                  test_die.test_steps_left_out passed
+** TESTS=1 PASS=1 FAIL=0 SKIP=0              22733.00           0.83      27520.82  **
+0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1
+78350.00ns INFO     cocotb.regression                  test_die.test_bucr passed
+** TESTS=1 PASS=1 FAIL=0 SKIP=0              78350.00           4.56      17177.46  **
+0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1
+131534.00ns INFO     cocotb.regression                  test_die.test_bucr_with_commands passed
+** TESTS=1 PASS=1 FAIL=0 SKIP=0                 131534.00           6.28      20951.80  **
+0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1
+368290.00ns INFO     cocotb.regression                  test_die.test_ready passed
+** TESTS=1 PASS=1 FAIL=0 SKIP=0             368290.00          17.35      21228.77  **
+0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1
+5370.00ns INFO     cocotb.tb_die                      links of [2] missing: READY 2200 ns after RESETBD_n
+189910.00ns INFO     cocotb.tb_die                      links of [0, 1, 2] missing: READY 600 ns after RESETBD_n
+381790.00ns INFO     cocotb.regression                  test_die.test_ready_without_links passed
+** TESTS=1 PASS=1 FAIL=0 SKIP=0                  381790.00          18.43      20720.70  **
+0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1
+247188.00ns INFO     cocotb.regression                  test_die.test_link_error_early passed
+** TESTS=1 PASS=1 FAIL=0 SKIP=0               247188.00          10.26      24094.19  **

@@ -4,7 +4,7 @@
 
 Use the published 1 Tb capacity for the SK hynix TLC die. Wait for the part number, timing and error data before configuring a device. Keep QLC settings separate.
 
-**Review note** · We need the exact part number, core die data sheet and measured cell distributions.
+**Original review note** · We need the exact part number, core die data sheet and measured cell distributions.
 
 **Proposal · Blocked** · [Open in the dashboard](../../index.html#draft/NAND-REF-02)
 

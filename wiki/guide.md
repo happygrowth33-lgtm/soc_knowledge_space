@@ -2,14 +2,14 @@
 
 [Open the dashboard](../index.html) · [HBF requirements](HBF.md) · [SQLite database](../db/soc.sqlite) · [C register definitions](../include/hbf_regs.h)
 
-The dashboard opens on HBF. Choose **All areas** or **Reset** to see the full design. The data comes from a dated review. It does not change when a new test runs.
+The dashboard opens on HBF. Choose **All areas** or **Reset** to see the full design. Use [Retests](../index.html#retest/nand/N30) for the latest measurements on the 28 originally blocked requirements. Each baseline and proposal retains its original review status.
 
 ## Which result can firmware rely on?
 
 1. Open **Architecture** and choose **Goals**. Select [ARD-03](trace/ARD-03.md) for the page version the host should receive after a retry.
 2. Open [SS-ECC](trace/SS-ECC.md). Compare the stimulus, pass criterion and evidence list with your run. Log the mapping generation and retry level for each request.
-3. Follow [nand/N30](trace/IP-nand-N30.md) to the [verification record](trace/V-nand-N30.md). Automatic retry recovered in three tests. A host rewrite between commands still caused one unexpected `0x4` response in 64 transfers.
-4. Check [hbf_rd_dir](trace/PNR-hbf_rd_dir.md) before citing its timing. The block passed an earlier layout review. Changes to retry and ownership handling require a new review.
+3. Follow [nand/N30](trace/IP-nand-N30.md) to the [verification record](trace/V-nand-N30.md). The [new comparison](../runs/2026-12-29-retry/README.md#retry) shows the original `0x4` failure and all 64 corrected beats.
+4. Check [hbf_rd_dir](trace/PNR-hbf_rd_dir.md) before citing its timing. The modified plane met 900 ps in two corners. Its parent directory still has setup and slew violations.
 
 For a reverse lookup, start with [RDCFG](../index.html#fw/RDCFG), select `nand/N30` and expand **From architecture to verification**. All [34 subsystem reviews](ARD.md) are available directly in Markdown.
 
@@ -33,8 +33,8 @@ Open **From architecture to verification** to follow the design decisions. The o
 ## Where should firmware engineers start?
 
 1. Open [RDCFG at offset 0x330](../index.html#fw/RDCFG). Check the retry owner, retry limit and error warning fields. This offset is relative to a channel’s register window.
-2. Follow [the page retry requirement](../index.html#req/nand/N30). A page move once caused a false loss report. Three cases passed after the fix. A separate test still saw one bad response in 64 transfers when the host rewrote the page between commands.
-3. Open [the read directory](../index.html#pnr/hbf_rd_dir) to see why the physical block needs review. An earlier block result applies to the version that was tested.
+2. Follow [the page retry requirement](../index.html#req/nand/N30). After a write, restart at level 0. The tested RTL remembers the invalidation only while the failed row tag is resident. Keep a version or serialize writers across retries.
+3. Open [the read directory](../index.html#pnr/hbf_rd_dir) to see why the physical block needs review. Compare the [latest route and timing](retests.md#physical-design) with the older review.
 4. Check the request type before interpreting an error. Search **Errors & interrupts** for `0x4` to compare all three meanings.
 
 | Request | Meaning of 0x4 | What to do |

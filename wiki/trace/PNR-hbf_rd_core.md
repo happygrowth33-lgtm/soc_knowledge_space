@@ -4,7 +4,7 @@
 
 Connect the read ports, page directories, decoders and 44 page memories.
 
-**Review note** · Check timing again for the read directory.
+**Original review note** · Check timing again for the read directory.
 
 Last ASAP7 stage · clock tree · [Open block history](../../index.html#pnr/hbf_rd_core)
 

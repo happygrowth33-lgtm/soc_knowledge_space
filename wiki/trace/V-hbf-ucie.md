@@ -6,7 +6,7 @@
 
 Both ends must agree on the HBF profile, handle backpressure and recover from link errors without losing, duplicating or misrouting data.
 
-**Review note** · A startup failure blocked the link review. Run the full sequence with both partners, including early requests and recovery.
+**Original review note** · A startup failure blocked the link review. Run the full sequence with both partners, including early requests and recovery.
 
 **Baseline · Blocked** · [Open in the dashboard](../../index.html#req/need/ucie)
 
@@ -21,6 +21,14 @@ Integration test · [UCIe adapter and PHY](SS-ADAPTER.md)
 ### Physical targets
 
 [ucie_adapter_wrap](PNR-ucie_adapter_wrap.md) · Clock tree · review needed<br>[hbf_link_dev](PNR-hbf_link_dev.md) · Block accepted
+
+## Latest engineering test
+
+**Partial** · Both RTL link configurations completed their startup trials, and the integrated channels recovered after reset. The isolated Format 6 checks passed on KV260.
+
+**Still open** · Qualify the HBF profile, silent loss and duplication handling, and interoperability with an independent peer.
+
+[Run evidence](../../runs/2026-12-29-retry/README.md#startup) · [All follow-ups](../retests.md)
 
 ## 설계 기록 · AXI 전송과 UCIe CRC·재시도
 

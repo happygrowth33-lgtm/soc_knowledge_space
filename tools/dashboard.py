@@ -53,7 +53,8 @@ def table(head, rows):
 
 
 def tag(state):
-    color = {"pass":"good","tested":"good","accepted":"good","대상":"good","gap":"warn",
+    color = {"Scenario passed":"good","Partial":"warn","Awaiting evidence":"warn","Setup open":"stop",
+             "pass":"good","tested":"good","accepted":"good","대상":"good","gap":"warn",
              "blocked":"stop","older":"warn","weak":"warn","no test":"stop",
              "no result":"warn","검토":"warn"}.get(state,"")
     return f'<span class="tag {color}">{e(LABEL.get(state,state))}</span>'
@@ -61,7 +62,7 @@ def tag(state):
 
 def render(db):
     db.row_factory = sqlite3.Row
-    data = {k:[] for k in ("arch","req","hbf","draft","spec","fw","fault","pnr","sdd")}
+    data = {k:[] for k in ("arch","req","retest","hbf","draft","spec","fw","fault","pnr","sdd")}
 
     def query(sql,*args):
         return db.execute(sql,args).fetchall()
@@ -185,6 +186,21 @@ def render(db):
         add("spec","§"+sid,s["title"],ch+" · "+CHAPTERS[ch],s["scope"],body,
             "p."+where+" "+s["topic"]+" "+" ".join(x[0] for x in items))
 
+    outcomes = {r["id"]:r for r in query("select * from blocker_review order by report is null,scope,id")}
+    for k, r in outcomes.items():
+        original = req[k]
+        scope = "Baseline" if r["scope"]=="baseline" else "Proposal"
+        measured = r["measurement"] or ""
+        body = f'<p class="lead">{e(original["expectation"])}</p>'
+        if measured:
+            body += (f'<h3>What we measured</h3><p>{e(measured)}</p>'
+                     f'<p><a href="{e(r["report"])}">Run report, logs and RTL</a></p>')
+        body += (f'<aside><b>Remaining work</b><p>{e(r["next_action"])}</p></aside>'
+                 + '<h3>Original review · Blocked</h3>' + related([(k,)]) + jump("sdd",k,"SDD trace") + trace(original)
+                 + '<p><a href="wiki/retests.md">All follow-ups</a></p>')
+        add("retest", k, original["name"], scope, r["retest_status"], body,
+            " ".join((r["subsystem"],r["ard"],measured,r["next_action"])))
+
     for k, r in req.items():
         proposal = r["scope"]=="proposal"
         state = state_for(r)
@@ -194,8 +210,11 @@ def render(db):
         if k == "need/rate":
             body += ('<p><b>What the spec says</b> · HBF 0.7.0, page 16, Table 4 lists 3.072 TB/s as the '
                      'maximum user bandwidth for speed grade 3. Sustaining that rate is the project’s test target.</p>')
+        if k in outcomes:
+            body += jump("retest",k,"Latest test · "+outcomes[k]["retest_status"])
+            extra.extend([outcomes[k]["measurement"] or "",outcomes[k]["next_action"]])
         if r["note"]:
-            label = "What’s blocking progress" if state=="blocked" else "What we know so far"
+            label = "Original review" if state=="blocked" else "What we know so far"
             body += f'<aside><b>{label}</b><p>{e(r["note"])}</p></aside>'
         if proposal:
             sections = query("select section from section_link where requirement=? order by rowid", k)
@@ -349,14 +368,25 @@ def render(db):
     for r in query("select * from pnr where stage!='separate' order by impact is null,block"):
         title = r["block"]
         desc = physical[title]
-        body = (f'<p class="lead">{e(desc["summary"])}</p><h3>Last recorded run</h3><code>{e(r["run"])}</code>'
+        body = (f'<p class="lead">{e(desc["summary"])}</p><h3>Original layout run</h3><code>{e(r["run"])}</code>'
                 f'<p>{e(r["frequency"])} MHz · {e(r["violations"])}</p>')
+        state = r["stage"]
+        if title == "hbf_rd_dir":
+            latest = query("select * from physical_trial where selected order by block,corner desc")
+            state = next(t["result"] for t in latest if t["block"]==title)
+            body = ('<h3>OpenROAD · 900 ps · Google Cloud</h3>'
+                    '<p>The plane meets timing in both corners. The directory misses setup and has slew violations.</p>'
+                    + table(["Block","Corner","Setup (ps)","Hold (ps)","Route violations","Electrical violations"],
+                            ((f'<a href="{e(t["report"])}">{e(t["block"])}</a>',t["corner"],t["setup_ps"],
+                              t["hold_ps"],t["drc"],t["electrical"]) for t in latest))
+                    + '<p><a href="wiki/retests.md#physical-design">See the experiment and remaining work</a></p>'+body)
         if r["impact"]:
             body += f'<aside><b>Needs review</b><p>{e(desc["note"])}</p></aside>'
         body += "<h3>Related requirements</h3>" + (related(query(
             "select requirement from physical_link where pnr=? order by requirement",r["id"])) or "No requirements linked yet.")
         body += f'<p>{link(r["id"],"Original block report in Korean")}</p>'
-        add("pnr",title,desc["title"],"Needs review" if r["impact"] else "Baseline",r["stage"],body,desc["summary"]+" "+(r["run"] or ""))
+        add("pnr",title,desc["title"],"Needs review" if r["impact"] else "Baseline",state,body,desc["summary"]+" "+(r["run"] or "")
+            + (" OpenROAD hbf_rd_plane" if title=="hbf_rd_dir" else ""))
 
     # Both trees are meaningful in their own repository. Never infer a parent from the other tree.
     review = query("select value from metadata where key='sdd_revision'")[0][0]
@@ -376,6 +406,8 @@ def render(db):
                 +jump("draft" if proposal else "req",k,"Open local requirement")
                 +f' <a href="{e(report)}">Full SDD record (Korean)</a>'
                 +'<h3>Knowledge Space</h3><p class="trail">'+trail+'</p>')
+        if k in outcomes:
+            body += jump("retest",k,"Follow-up · "+outcomes[k]["retest_status"])
         terms = [k, r["ard"],r["soc"],r["subsystem"],r["ip"],req[k]["title"],req[k]["source_ref"] or "",
                  r["implementation"],r["verification_status"]]
         if proposal:

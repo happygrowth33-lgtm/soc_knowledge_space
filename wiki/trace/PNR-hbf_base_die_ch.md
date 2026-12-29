@@ -4,7 +4,7 @@
 
 Combine the physical blocks for one HBF channel.
 
-**Review note** · Repeat the integration test after changes to the read and write paths.
+**Original review note** · Repeat the integration test after changes to the read and write paths.
 
 Last ASAP7 stage · clock tree · [Open block history](../../index.html#pnr/hbf_base_die_ch)
 

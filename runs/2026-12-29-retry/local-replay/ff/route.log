@@ -1,0 +1,39 @@
+OpenROAD 533abfc8da88795cbc3f461c80d770903029a9e9
+Features included (+) or not (-): +GPU -GUI -Python
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ORD-0030] Using 4 thread(s).
+[WARNING STA-1212] lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib line 13178, timing group from output port.
+[WARNING STA-1212] lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib line 13211, timing group from output port.
+[WARNING STA-1212] lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib line 13244, timing group from output port.
+[WARNING STA-1212] lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib line 13277, timing group from output port.
+[WARNING STA-1212] lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib line 13310, timing group from output port.
+[WARNING STA-1212] lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib line 13343, timing group from output port.
+[WARNING STA-1212] lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib line 13376, timing group from output port.
+[WARNING STA-1212] lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib line 14772, timing group from output port.
+[WARNING STA-1212] lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib line 14805, timing group from output port.
+[WARNING STA-1212] lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib line 14838, timing group from output port.
+[INFO RCX-0431] Defined process_corner X with ext_model_index 0
+[INFO RCX-0029] Defined extraction corner X
+[INFO RCX-0435] Reading extraction model file kit/rcx_patterns.rules ...
+[INFO RCX-0436] RC segment generation hbf_rd_plane (max_merge_res 50.0) ...
+[INFO RCX-0040] Final 5269 rc segments
+[INFO RCX-0439] Coupling Cap extraction hbf_rd_plane ...
+[INFO RCX-0440] Coupling threshhold is 0.1000 fF, coupling capacitance less than 0.1000 fF will be grounded.
+[INFO RCX-0442] 58% of 5883 wires extracted
+[INFO RCX-0442] 100% of 5883 wires extracted
+[INFO RCX-0045] Extract 808 nets, 6077 rsegs, 6077 caps, 7040 ccs
+[INFO RCX-0443] 808 nets finished
+Design area 81 um^2 23% utilization.
+ time 1ps
+ capacitance 1fF
+ resistance 1kohm
+ voltage 1v
+ current 1mA
+ power 1pW
+ distance 1um
+worst slack max 286.748
+worst slack min 7.101
+tns max 0.000
+tns min 0.000
+ROUTED 1

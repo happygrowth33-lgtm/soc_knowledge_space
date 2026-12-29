@@ -11,10 +11,10 @@ import tomllib
 from urllib.parse import quote
 if __package__:
     from . import requirements as req
-    from . import architecture
+    from . import architecture, retest
 else:
     import requirements as req
-    import architecture
+    import architecture, retest
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
@@ -132,7 +132,7 @@ def english_overview(pages, nodes, criteria, layouts, allocation, groups, subs, 
                     ((link(ss,arch[ss]["title"]),arch[ss]["expectation"]) for ss,r in subs.items() if r["soc"]==code)))
         n.update(title_en=title,summary_en=summary)
         if note:
-            detail.insert(0,"**Review note** · "+note)
+            detail.insert(0,"**Original review note** · "+note)
             n["note_en"] = note
         body = pages[code+".md"].split("\n\n",1)[1]
         first = ["## Pass criterion",summary] if mode=="verification" else [summary]
@@ -394,6 +394,7 @@ def compile_space():
 
     architecture.load(read,records,require,nodes,(review,criteria,subs,allocation,sources,sections,ext),ip)
     english_overview(pages,nodes,criteria,layouts,allocation,groups,subs,impact)
+    retest.attach(pages,nodes,read,ip,subs,allocation,table,link,require)
     for a, relation, b in edges:
         require(a in nodes and b in nodes, f"broken edge {a} → {b}")
         first, last = (pages[x + ".md"] for x in (a, b))

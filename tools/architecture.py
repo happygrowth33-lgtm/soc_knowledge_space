@@ -201,7 +201,7 @@ def enrich(pages,nodes,criteria,groups,subs,allocation,ip,link,table,stage,resul
 
 def outputs(root,db,table):
     overview=["# Architecture requirements",
-        "[LLM wiki](LLM.md) · [Dashboard](../index.html#arch/ARD-01) · [End-to-end trace CSV](architecture.csv) · [Original Korean overview](ARD-ko.md)",
+        "[LLM wiki](LLM.md) · [Latest retests](retests.md) · [Dashboard](../index.html#arch/ARD-01) · [End-to-end trace CSV](architecture.csv) · [Original Korean overview](ARD-ko.md)",
         "The design pairs two compute dies with four HBF stacks and eight HBM4 stacks. The NPU reads expert weights from flash and uses HBM for active data. The architecture review asks whether this path stays fast, correct and recoverable under load.",
         "## How to read the review",
         "ARD-01 through ARD-06 organize the 200 baseline requirements. ARD-07 through ARD-10 cover 62 proposed NAND and UCIe requirements. The ten architecture goals and the integration tests below are project decisions. Only the individual verification records carry test outcomes.",

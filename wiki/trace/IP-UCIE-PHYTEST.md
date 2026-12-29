@@ -4,7 +4,7 @@
 
 Compare injected faults with measured results across speeds and lanes. Exit test mode and verify the first normal transaction.
 
-**Review note** · We need a physical PHY, a reference die and calibrated instruments.
+**Original review note** · We need a physical PHY, a reference die and calibrated instruments.
 
 **Proposal · Blocked** · [Open in the dashboard](../../index.html#draft/UCIE-PHYTEST)
 

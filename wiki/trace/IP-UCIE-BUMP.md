@@ -4,7 +4,7 @@
 
 Check the package connections for opens, shorts and alignment. Compare the extracted channel loss and crosstalk at 32 GT/s with Table 5-17.
 
-**Review note** · We need the package routes and their extracted electrical model.
+**Original review note** · We need the package routes and their extracted electrical model.
 
 **Proposal · Blocked** · [Open in the dashboard](../../index.html#draft/UCIE-BUMP)
 

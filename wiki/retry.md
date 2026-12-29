@@ -12,8 +12,12 @@
 
 [OCP HBF](../raw/README.md) p.41과 p.60의 호스트 재시도 정보 및 오류 상태를 함께 확인한다. 위 소유권 신호는 프로젝트 구현 선택이다.
 
-## 남는 경계
+## Earlier failure
 
 호스트가 다음 단계를 별도 명령으로 보내는 경우 명령 사이에 페이지를 다시 쓸 수 있다. `host_repeats`는 이를 관찰하는 시험이다. 최종 단계에서 64개 전송 단위 중 하나에서 `0x4`를 관찰했다. 호스트가 재기록 뒤 단계를 초기화할지, 장치가 세대 정보를 반환할지 별도 합의가 필요하다. 자동 재시도 회귀시험이 이 문제까지 닫지는 않는다.
+
+## What changed for firmware
+
+The [new RTL and test results](../runs/2026-12-29-retry/README.md#retry) show how a failed row that gets rewritten can restart sensing at level 0. The updated test compares every one of the 64 replacement beats. It also checks that loss counters stay at zero. Keep retries serialized across a page rewrite and restart at level 0 if the mapping changes. A tag can be evicted or reset, so firmware must track the version beyond the lifetime of the tag.
 
 [실행 결과](lab.md) · [쓰기 디렉터리](trace/PNR-hbf_wr_dir.md) · [쓰기 제어](trace/PNR-hbf_wr_ctl.md) · [데이터 경로](trace/PNR-hbf_dat.md) · [홈](../README.md)

@@ -28,7 +28,17 @@ Compare accepted and delivered transactions through stalls, corruption, sequence
 | [SS-IFACE · FDI and RDI](SS-IFACE.md) | [UCIe 3.0 §10.1 · PDF p.521](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §10.2 · PDF p.539](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §10.3.2 · PDF p.563](https://www.uciexpress.org/3-0-spec-download) | [UCIE-STALL](IP-UCIE-STALL.md) | Each handshake moves exactly one transfer. No payload is delivered during the acknowledged stall. Resume without a missing command or a duplicate completion. | [Test planned](V-UCIE-STALL.md) | [ucie_adapter_wrap](PNR-ucie_adapter_wrap.md) · Not run (previously clock tree) · review needed<br>[hbf_base_die_fdi](PNR-hbf_base_die_fdi.md) · Not run (previously block accepted) |
 | [SS-SB · Sideband traffic](SS-SB.md) | [HBF 0.7.0 p.27](../../raw/hbf.pdf#page=27) · [UCIe 3.0 §7.1.2.1 · PDF p.272](https://www.uciexpress.org/3-0-spec-download) · [UCIe 3.0 §7.1.3 · PDF p.297](https://www.uciexpress.org/3-0-spec-download) | [UCIE-SBREG](IP-UCIE-SBREG.md) | Each accepted request receives one matching completion or a recorded timeout. Credits never go negative. A late response cannot complete the next mailbox request. | [Test planned](V-UCIE-SBREG.md) | [hbf_sbreg](PNR-hbf_sbreg.md) · Not run (previously block accepted)<br>[hbf_sbreg_host](PNR-hbf_sbreg_host.md) · Not run (previously block accepted)<br>[npu_link_host](PNR-npu_link_host.md) · Not run (previously clock tree) |
 
-Open question · The ordinary-mode diagnostic delivered incorrect data in all 20 unflagged drop trials and all 20 duplicate trials. Define the required detection mechanism and close the HBF profile and independent-partner tests.
+Open question · Both link configurations completed 1,024 starts. In the earlier ordinary-mode diagnostic, all 20 unflagged drops and all 20 duplicates produced incorrect data. Recovery from silent faults, the HBF profile and independent interoperability remain open.
+
+## Latest engineering tests
+
+These results cover the stated scenarios. The original review counts remain above.
+
+| Check | Retest | What ran |
+| --- | --- | --- |
+| [UCIE-GATE](V-UCIE-GATE.md) | Partial | Delayed the host side for 100, 500, 1,500 and 3,000 ns on each of two channels in two configurations. All 16 pending reads completed once. No handshake occurred during the hold. |
+
+[Open the run report](../../runs/2026-12-29-retry/README.md) · [All follow-ups](../retests.md)
 
 ## 설계 기록 · HBF 전송과 UCIe 3.0 데이터 무결성
 

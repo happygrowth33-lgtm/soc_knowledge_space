@@ -4,7 +4,7 @@
 
 Apply power, clocks and resets in order. Hold traffic until the channel and link have both completed startup.
 
-**Review note** · A startup test stopped before the link was ready. Later startup tests covered a narrower setup. Repeat the original sequence across the stack.
+**Original review note** · A startup test stopped before the link was ready. Later startup tests covered a narrower setup. Repeat the original sequence across the stack.
 
 **Baseline · Blocked** · [Open in the dashboard](../../index.html#req/need/power_up)
 
@@ -17,6 +17,14 @@ Physical design · [hbf_die_aon](PNR-hbf_die_aon.md) · [hbf_boot](PNR-hbf_boot.
 [hbf_requirements.toml L279](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/ontology/hbf_requirements.toml#L279) · [HBF 0.7.0 p.19](../../raw/hbf.pdf#page=19) · [HBF 0.7.0 p.20](../../raw/hbf.pdf#page=20) · [HBF 0.7.0 p.26](../../raw/hbf.pdf#page=26) · [HBF 0.7.0 p.70](../../raw/hbf.pdf#page=70) · [HBF 0.7.0 p.80](../../raw/hbf.pdf#page=80) · [HBF 0.7.0 p.81](../../raw/hbf.pdf#page=81) · [HBF 0.7.0 p.82](../../raw/hbf.pdf#page=82) · [HBF 0.7.0 p.83](../../raw/hbf.pdf#page=83) · [HBF 0.7.0 p.84](../../raw/hbf.pdf#page=84) · [HBF 0.7.0 p.85](../../raw/hbf.pdf#page=85)
 
 Review the [subsystem test](SS-POWER.md) and [Blocked](V-hbf-power_up.md) for this requirement.
+
+## Latest engineering test
+
+**Scenario passed** · The power sequence, missing-step checks and READY tests passed. Two real channel RTL instances reached READY 144,400 ns after link startup in the reduced integration setup.
+
+**Still open** · Validate real supply ramps, clock tolerances, voltage corners and production channel geometry.
+
+[Run evidence](../../runs/2026-12-29-retry/README.md#startup) · [All follow-ups](../retests.md)
 
 ## 설계 기록 · 전원 인가와 READY 진입
 

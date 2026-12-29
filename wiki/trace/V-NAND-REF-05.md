@@ -6,7 +6,7 @@
 
 Start with a 4 KiB logical page, 128 independent planes per channel and a 2 µs sense time. Confirm the pins, timing and concurrency rules with the supplier.
 
-**Review note** · The core die is a project model. Confirm its interface with the supplier and test a physical sample.
+**Original review note** · The core die is a project model. Confirm its interface with the supplier and test a physical sample.
 
 **Proposal · Blocked** · [Open in the dashboard](../../index.html#draft/NAND-REF-05)
 

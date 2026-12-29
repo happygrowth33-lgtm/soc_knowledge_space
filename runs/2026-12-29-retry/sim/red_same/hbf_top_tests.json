@@ -1,0 +1,12 @@
+{
+ "CASE='host_(repeats|new_data)$' python tb/hbf_top/run.py move PL_LG=4 BLK_LG=4 LB_W=2 STAGES=4": {
+  "passed": 0,
+  "failed": [
+   "host_repeats (seed 1)",
+   "host_new_data (seed 1)"
+  ],
+  "sources": "80337a9b",
+  "rtl": "388f0555",
+  "simulated_ns": 356624
+ }
+}

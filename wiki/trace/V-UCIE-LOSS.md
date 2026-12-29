@@ -6,7 +6,7 @@
 
 Drop or duplicate a complete flit without a PHY warning. The earlier test delivered incorrect data in all 20 trials of each fault. Define how both ends detect and report it.
 
-**Review note** · With no error signal from the partner, plain mode delivered bad data in all 20 drop trials and all 20 duplicate trials.
+**Original review note** · With no error signal from the partner, plain mode delivered bad data in all 20 drop trials and all 20 duplicate trials.
 
 **Proposal · Blocked** · [Open in the dashboard](../../index.html#draft/UCIE-LOSS)
 

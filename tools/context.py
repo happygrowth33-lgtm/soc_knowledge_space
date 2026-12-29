@@ -53,6 +53,7 @@ def collect(db, key, full=False):
         union select requirement from hbf_check where id=?1
         union select requirement from candidate_link where source_id=?1
         union select requirement from section_link where section=ltrim(?1,'§')
+        union select requirement from linked_trial where ?1 in (block,name)
         union select id from trace where ?1 in (physical_id,block) order by id""",key)
     # Identical strings such as SS-QUAL can represent different subsystem allocations.
     # Keep local lookups stable and explicitly scope reverse queries to the design tree.
@@ -91,6 +92,9 @@ def collect(db, key, full=False):
             context["subsystems"][ss] = dict(plan,sources=citations(ss))
         item["sdd"] = design_context(k,item["domain"],item["ip"])
         item["sources"] = citations(item["ip"])
+        item["followup"] = rows("select * from blocker_review where id=?",k)
+        item["physical_trials"] = rows("""select * from linked_trial where requirement=?
+            and (selected or name=?) order by block,corner desc""",k,key)
         item["pages"] = [f"wiki/trace/{item[level]}.md" for level in ("ard","soc","subsystem","ip","verification")]
         item["physical_design"] = rows("""select t.physical_id,t.block,e.title,t.stage,t.historical_stage,
                 e.note as review_note,n.page,h.run as historical_run,h.frequency as historical_frequency,

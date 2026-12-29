@@ -6,7 +6,7 @@
 
 Delay each startup stage in turn. Check for early acceptance, missing responses and duplicate completions at the first transfer.
 
-**Review note** · The baseline still has an early request issue. Repeat that scenario after the startup fix.
+**Original review note** · The baseline still has an early request issue. Repeat that scenario after the startup fix.
 
 **Proposal · Blocked** · [Open in the dashboard](../../index.html#draft/UCIE-GATE)
 
@@ -21,6 +21,14 @@ Integration test · [AXI streaming](SS-STREAM.md)
 ### Physical targets
 
 [ucie_adapter_wrap](PNR-ucie_adapter_wrap.md) · Not run (previously clock tree) · review needed<br>[hbf_link_dev](PNR-hbf_link_dev.md) · Not run (previously block accepted)<br>[npu_link_host](PNR-npu_link_host.md) · Not run (previously clock tree)
+
+## Latest engineering test
+
+**Partial** · Delayed the host side for 100, 500, 1,500 and 3,000 ns on each of two channels in two configurations. All 16 pending reads completed once. No handshake occurred during the hold.
+
+**Still open** · The bench queues demand before the link is up. It does not force ARVALID into an inactive slice. Test each training stage and independent transmitter timing.
+
+[Run evidence](../../runs/2026-12-29-retry/README.md#startup) · [All follow-ups](../retests.md)
 
 ## 설계 기록 · 링크 기동과 첫 거래 경계
 

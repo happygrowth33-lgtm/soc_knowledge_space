@@ -26,7 +26,7 @@ Snapshot BUCSTS, ISTAT, IMASK and TMON before clearing causes. Write one to clea
 
 ### What remains open
 
-Close the power-up and soft-reset blockers. Resolve optional self-test and security scope, then qualify the recovery sequence against the physical power and temperature limits.
+Power-up and soft reset passed the recorded RTL scenarios. Qualify full-scale operation, real supply ramps and temperature limits. Resolve optional self-test and security scope.
 
 ## From the SoC to the physical blocks
 
@@ -64,6 +64,17 @@ An IP can use several targets. The recorded stage applies to the reviewed block 
 Related goals · [ARD-02](ARD-02.md) · [ARD-03](ARD-03.md) · [ARD-05](ARD-05.md) · [ARD-10](ARD-10.md)
 
 [All architecture goals](../ARD.md) · [Dashboard](../../index.html#arch/ARD-06)
+
+## Latest engineering tests
+
+These results cover the stated scenarios. The original review counts remain above.
+
+| Check | Retest | What ran |
+| --- | --- | --- |
+| [need/power_up](V-hbf-power_up.md) | Scenario passed | The power sequence, missing-step checks and READY tests passed. Two real channel RTL instances reached READY 144,400 ns after link startup in the reduced integration setup. |
+| [need/soft_reset](V-hbf-soft_reset.md) | Scenario passed | The three BUCR types, resets with pending commands, warm reset and reset before READY passed in the recorded benches. The two-channel test read back data after reset. |
+
+[Open the run report](../../runs/2026-12-29-retry/README.md) · [All follow-ups](../retests.md)
 
 ## 설계 기록 · 기동, 운영, 시험과 출하
 

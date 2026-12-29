@@ -16,7 +16,7 @@ rationale = "A link can start successfully and still use the wrong message forma
 boundary = "Use Streaming Format 6 and the candidate AoU HBF profile. Appendix D of AoU 0.8 is a draft. The project currently selects the Basic Profile. Keep private retry extensions disabled for the interoperability run."
 acceptance = "Start both ends in either order, delay Sync and request retraining while traffic is in flight. Compare all accepted transactions against an independent model. Require zero premature transfers, missing replies, duplicates, altered payloads or wrong IDs."
 firmware = "Record both advertised profiles, the negotiated mode, startup events, retry counters and the first failing transaction. Preserve the trace before resetting either partner."
-open = "Resolve the early-request failure and agree on the draft Error message encoding. The CRC unit check and the KV260 diagnostic do not close the partner test."
+open = "Both link configurations completed 1,024 starts and eight pending reads each. Test externally driven requests during training, resolve the draft Error message format and qualify an independent partner."
 related = ["ARD-01","ARD-09","ARD-10"]
 
 [ARD-03]
@@ -26,7 +26,7 @@ rationale = "A flash page can move while a read is being retried. An older physi
 boundary = "Track the logical address, physical block, mapping generation and retry level independently. The project models 4 KiB pages. Real cell distributions and retention limits depend on the selected die."
 acceptance = "Move or rewrite a page between attempts and cut power on both sides of each mapping update. Require one complete mapping after restart. Reads must return the expected committed version or a defined error. No stale success, torn page or false loss is acceptable."
 firmware = "Save RDCFG, BLKCFG, COPY, the retry level and the faulting address. Record the original and replacement block before retrying. Preserve the last-spare warning and the retirement map."
-open = "Automatic retry fixes passed three earlier cases. One of 64 transfers still returned 0x4 when the host rewrote the page between commands. Define version handling across distinct host requests and repeat that test."
+open = "The earlier host rewrite returned a false 0x4 on one of 64 transfers. The revised read plane passed both rewrite tests across four seeds. Define page-version handling after tag eviction, reset and concurrent writes. The directory misses the 900 ps setup target."
 related = ["ARD-01","ARD-06","ARD-08"]
 
 [ARD-04]
@@ -56,7 +56,7 @@ rationale = "The controller must keep a healthy stack usable while another chann
 boundary = "Observe reset, supply and clock sequencing, readiness, management registers, interrupts, temperature limits and test modes. Treat the 500 ms channel timeout in the reviewed configuration separately from the controller’s own polling deadlines."
 acceptance = "Vary reset and power timing, inject a thermal event and fail a stack under load. Reject traffic before readiness, preserve acknowledged data after orderly shutdown and keep healthy channels making progress. No stale response may complete a reused ID."
 firmware = "Snapshot BUCSTS, ISTAT, IMASK and TMON before clearing causes. Write one to clear handled ISTAT bits. Write zero to clear TMON.CES. Preserve the reset cause and the first transaction after recovery."
-open = "Close the power-up and soft-reset blockers. Resolve optional self-test and security scope, then qualify the recovery sequence against the physical power and temperature limits."
+open = "Power-up and soft reset passed the recorded RTL scenarios. Qualify full-scale operation, real supply ramps and temperature limits. Resolve optional self-test and security scope."
 related = ["ARD-02","ARD-03","ARD-05","ARD-10"]
 
 [ARD-07]
@@ -86,7 +86,7 @@ rationale = "A valid CRC can accompany a replayed or missing transaction. Check 
 boundary = "Start with a single UCIe-A module using Streaming Format 6. Exercise the host, adapter, FDI, RDI and sideband paths. Keep the project’s additional silent-loss objective distinct from the protocol’s specified error model."
 acceptance = "Compare accepted and delivered transactions through stalls, corruption, sequence wrap, replay and retraining. Require one correct completion per accepted request, no delivery of rejected data and a defined recovery outcome for each injected fault."
 firmware = "Record the active format, sequence number, ACK or NAK, retry count, error source and transaction identifier. Keep the ordinary mode and negotiated vendor mode in different runs."
-open = "The ordinary-mode diagnostic delivered incorrect data in all 20 unflagged drop trials and all 20 duplicate trials. Define the required detection mechanism and close the HBF profile and independent-partner tests."
+open = "Both link configurations completed 1,024 starts. In the earlier ordinary-mode diagnostic, all 20 unflagged drops and all 20 duplicates produced incorrect data. Recovery from silent faults, the HBF profile and independent interoperability remain open."
 related = ["ARD-02","ARD-10"]
 
 [ARD-10]

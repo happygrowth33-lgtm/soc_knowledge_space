@@ -4,7 +4,7 @@
 
 Track pages waiting for the device to program them.
 
-**Review note** · The signal that confirms a mapping update has changed.
+**Original review note** · The signal that confirms a mapping update has changed.
 
 Last ASAP7 stage · accepted · [Open block history](../../index.html#pnr/hbf_wr_dir)
 

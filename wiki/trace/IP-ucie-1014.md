@@ -4,7 +4,7 @@
 
 Compare the header and each half of the flit against the reference encoding. Check the response to injected bit errors.
 
-**Review note** · The corrected CRC matched the reference on 1,008 single-bit inputs. The result covers the CRC unit. Link interoperability still needs a separate test.
+**Original review note** · The corrected CRC matched the reference on 1,008 single-bit inputs. The result covers the CRC unit. Link interoperability still needs a separate test.
 
 **Baseline · Passed** · [Open in the dashboard](../../index.html#req/ucie/1014)
 

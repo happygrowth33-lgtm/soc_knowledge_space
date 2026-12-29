@@ -4,7 +4,7 @@
 
 Run normal, error and recovery traffic in both directions. Separate adapter compliance from the HBF protocol tests above it.
 
-**Review note** · Loopback and the KV260 exercise one implementation. The compliance test needs an independent reference die.
+**Original review note** · Loopback and the KV260 exercise one implementation. The compliance test needs an independent reference die.
 
 **Proposal · Blocked** · [Open in the dashboard](../../index.html#draft/UCIE-GOLD)
 

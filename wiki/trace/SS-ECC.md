@@ -35,6 +35,17 @@ Each row shows the project’s acceptance condition and the recorded result. A p
 | [nand/N32](IP-nand-N32.md) | [hbf_read.md L66](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/hbf_read.md#L66) · [HBF 0.7.0 p.106](../../raw/hbf.pdf#page=106) | Collect raw error distributions across temperature, retention time and erase cycles using real media. | [Needs evidence](V-nand-N32.md) | [media](PNR-media.md) · Separate scope |
 | [nand/N33](IP-nand-N33.md) | [HBF 0.7.0 p.106](../../raw/hbf.pdf#page=106) | Report the observed error rate, sample size and confidence bound for the target workload. | [Needs evidence](V-nand-N33.md) | [media](PNR-media.md) · Separate scope |
 
+## Latest engineering tests
+
+These results cover the stated scenarios. The original review counts remain above.
+
+| Check | Retest | What ran |
+| --- | --- | --- |
+| [nand/N30](V-nand-N30.md) | Scenario passed | Both host-retry cases failed on the earlier RTL. A later retry now restarts at level 0 when the failed row tag survives invalidation. All 64 replacement beats matched. Both the block loss count and SMART loss count stayed at zero. |
+| [need/ecc](V-hbf-ecc.md) | Partial | The channel corrected the retry sequence and passed the read status and lost-page tests. No healthy page was retired in the directed rewrite cases. |
+
+[Open the run report](../../runs/2026-12-29-retry/README.md) · [All follow-ups](../retests.md)
+
 ## 설계 기록 · 오류 정정과 읽기 재시도
 
 [홈](../../README.md) · [전체 목록](index.md) · [판정 기준](../method.md) · [원문 목록](../../raw/README.md)

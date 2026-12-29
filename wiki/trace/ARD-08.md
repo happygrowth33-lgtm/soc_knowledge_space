@@ -73,6 +73,16 @@ Related goals · [ARD-01](ARD-01.md) · [ARD-03](ARD-03.md) · [ARD-06](ARD-06.m
 
 [All architecture goals](../ARD.md) · [Dashboard](../../index.html#arch/ARD-08)
 
+## Latest engineering tests
+
+These results cover the stated scenarios. The original review counts remain above.
+
+| Check | Retest | What ran |
+| --- | --- | --- |
+| [NAND-ECC-03](V-NAND-ECC-03.md) | Partial | The controller restarted two failed host retries after a matching invalidation. A neighbour write and a different block left the requested retry level unchanged. |
+
+[Open the run report](../../runs/2026-12-29-retry/README.md) · [All follow-ups](../retests.md)
+
 ## 설계 기록 · HBF용 NAND의 공급량과 수명
 
 [홈](../../README.md) · [전체 목록](index.md) · [판정 기준](../method.md) · [원문 목록](../../raw/README.md)

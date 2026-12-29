@@ -1,0 +1,9 @@
+0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1
+178555.00ns INFO     cocotb.tb_hbf_top                  stages and answers: [(0, {(6, 1): 64}, False), (1, {(6, 2): 64}, False), (2, {(6, 3): 64}, False), (3, {(0, 0): 63, (4, 2): 1}, False)]
+178555.00ns WARNING  cocotb.regression                  test_hbf_top_move.host_repeats failed
+AssertionError: [(0, {(6, 1): 64}, False), (1, {(6, 2): 64}, False), (2, {(6, 3): 64}, False), (3, {(0, 0): 63, (4, 2): 1}, False)]
+** TESTS=1 PASS=0 FAIL=1 SKIP=0               178555.00          32.78       5447.77  **
+0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1
+178069.00ns WARNING  cocotb.regression                  test_hbf_top_move.host_new_data failed
+AssertionError: 65 wrong beats: address 155000: no beat with (6, 1), accepted at 177582
+** TESTS=1 PASS=0 FAIL=1 SKIP=0                178069.00          33.01       5394.18  **

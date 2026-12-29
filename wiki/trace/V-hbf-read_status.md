@@ -6,7 +6,7 @@
 
 Distinguish a corrected read from lost data, a blocked request or an invalid address. Moving a page during a retry must never turn a good read into a loss report.
 
-**Review note** · A read could report data loss during a page move. Repeat the test with a host rewrite between attempts.
+**Original review note** · A read could report data loss during a page move. Repeat the test with a host rewrite between attempts.
 
 **Baseline · Blocked** · [Open in the dashboard](../../index.html#req/need/read_status)
 
@@ -21,6 +21,14 @@ Integration test · [Host reads](SS-READ.md)
 ### Physical targets
 
 [hbf_rd_port](PNR-hbf_rd_port.md) · Block accepted<br>[hbf_blk](PNR-hbf_blk.md) · Block accepted<br>[hbf_mgt](PNR-hbf_mgt.md) · Block accepted
+
+## Latest engineering test
+
+**Scenario passed** · The old directed test ended with a spurious 0x4. The repaired case returned 64 OK beats with the replacement bytes. The read_codes and lost_pages regressions passed.
+
+**Still open** · Repeat the complete status matrix under concurrent traffic, tag eviction and multiple channel configurations.
+
+[Run evidence](../../runs/2026-12-29-retry/README.md#retry) · [All follow-ups](../retests.md)
 
 ## 설계 기록 · 읽기 상태 코드와 오류 보고
 

@@ -4,7 +4,7 @@
 
 Measure errors over temperature, erase cycles, age and repeated reads. Set a refresh point with margin for the worst supported conditions.
 
-**Review note** · Define the sample size, cell distributions and acceptable failure rate for each device.
+**Original review note** · Define the sample size, cell distributions and acceptable failure rate for each device.
 
 **Proposal · Blocked** · [Open in the dashboard](../../index.html#draft/NAND-LIFE-01)
 

@@ -4,7 +4,7 @@
 
 Check skew, supply noise and clock gating at the electrical limits. Compare data and valid signals as the link enters and leaves idle.
 
-**Review note** · We need power and clock models plus measurements on the target package.
+**Original review note** · We need power and clock models plus measurements on the target package.
 
 **Proposal · Blocked** · [Open in the dashboard](../../index.html#draft/UCIE-CLOCK)
 

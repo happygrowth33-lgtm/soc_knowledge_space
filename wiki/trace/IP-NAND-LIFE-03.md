@@ -4,7 +4,7 @@
 
 Run error correction, refresh and retries together. Record temperature, power and useful throughput before and after the temperature settles.
 
-**Review note** · We need package thermal resistance, cooling conditions and a minimum sustained transfer rate.
+**Original review note** · We need package thermal resistance, cooling conditions and a minimum sustained transfer rate.
 
 **Proposal · Blocked** · [Open in the dashboard](../../index.html#draft/NAND-LIFE-03)
 

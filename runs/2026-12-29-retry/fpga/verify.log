@@ -1,0 +1,45 @@
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "./hbf_pkg.sv" into library work
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "./hbf_rd_plane.sv" into library work
+INFO: [VRFC 10-311] analyzing module hbf_rd_plane
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "./ucie_adapter_pkg.sv" into library work
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "./probe.sv" into library work
+INFO: [VRFC 10-311] analyzing module probe
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "./kv260_probe.v" into library work
+INFO: [VRFC 10-311] analyzing module kv260_probe
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "./host_retry_tb.sv" into library work
+INFO: [VRFC 10-311] analyzing module host_retry_tb
+Vivado Simulator v2022.2
+Copyright 1986-1999, 2001-2022 Xilinx, Inc. All Rights Reserved.
+Running: /tools/Xilinx/Vivado/2022.2/bin/unwrapped/lnx64.o/xelab host_retry_tb -s retry_sim --timescale 1ns/1ps
+Multi-threading is on. Using 2 slave threads.
+Starting static elaboration
+Pass Through NonSizing Optimizer
+Completed static elaboration
+Starting simulation data flow analysis
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling package work.ucie_adapter_pkg
+Compiling package work.hbf_pkg
+Compiling module work.hbf_rd_plane(NP_Q=1'b0)
+Compiling module work.probe
+Compiling module work.kv260_probe
+Compiling module work.host_retry_tb
+Built simulation snapshot retry_sim
+
+****** xsim v2022.2 (64-bit)
+  **** SW Build 3671981 on Fri Oct 14 04:59:54 MDT 2022
+  **** IP Build 3669848 on Fri Oct 14 08:30:02 MDT 2022
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+
+source xsim.dir/retry_sim/xsim_script.tcl
+# xsim {retry_sim} -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+HOST_RETRY kind=0 levels=1/0/1 status=a848
+HOST_RETRY kind=1 levels=1/2/2 status=a88a
+HOST_RETRY kind=2 levels=1/0/1 status=a848
+HOST_RETRY kind=3 levels=1/2/2 status=a88a
+PASS 4 host invalidations
+$finish called at time : 2720 ns : File "./host_retry_tb.sv" Line 26
+exit
+INFO: [Common 17-206] Exiting xsim at Tue Dec 29 12:58:41 2026...

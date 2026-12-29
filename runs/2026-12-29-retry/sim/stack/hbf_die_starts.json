@@ -1,0 +1,383 @@
+{
+ "python tb/hbf_die/run.py stack NCH=2": {
+  "sources": "c4c51411 with tests 83f06e11",
+  "note": "a seed stands here when all its links have started and answered commands",
+  "seeds": {
+   "1": {
+    "starts": {
+     "BUCR 10": 17,
+     "BUCR 01": 39,
+     "power-up": 8
+    },
+    "base die": {
+     "first flit came before Active": 22,
+     "after it": 42,
+     "cycles after Active": [
+      -3,
+      31
+     ]
+    },
+    "NPU": {
+     "first flit came before Active": 42,
+     "after it": 22,
+     "cycles after Active": [
+      -3,
+      31
+     ]
+    }
+   },
+   "2": {
+    "starts": {
+     "BUCR 01": 44,
+     "BUCR 10": 12,
+     "power-up": 8
+    },
+    "base die": {
+     "first flit came before Active": 11,
+     "after it": 53,
+     "cycles after Active": [
+      -3,
+      31
+     ]
+    },
+    "NPU": {
+     "first flit came before Active": 53,
+     "after it": 11,
+     "cycles after Active": [
+      -3,
+      31
+     ]
+    }
+   },
+   "3": {
+    "starts": {
+     "BUCR 01": 44,
+     "BUCR 10": 12,
+     "power-up": 8
+    },
+    "base die": {
+     "first flit came before Active": 25,
+     "after it": 39,
+     "cycles after Active": [
+      -3,
+      31
+     ]
+    },
+    "NPU": {
+     "first flit came before Active": 38,
+     "after it": 26,
+     "cycles after Active": [
+      -3,
+      31
+     ]
+    }
+   },
+   "4": {
+    "starts": {
+     "BUCR 01": 41,
+     "BUCR 10": 15,
+     "power-up": 8
+    },
+    "base die": {
+     "first flit came before Active": 16,
+     "after it": 48,
+     "cycles after Active": [
+      -3,
+      31
+     ]
+    },
+    "NPU": {
+     "first flit came before Active": 48,
+     "after it": 16,
+     "cycles after Active": [
+      -3,
+      31
+     ]
+    }
+   },
+   "5": {
+    "starts": {
+     "BUCR 01": 40,
+     "BUCR 10": 16,
+     "power-up": 8
+    },
+    "base die": {
+     "first flit came before Active": 23,
+     "after it": 41,
+     "cycles after Active": [
+      -3,
+      31
+     ]
+    },
+    "NPU": {
+     "first flit came before Active": 41,
+     "after it": 23,
+     "cycles after Active": [
+      -3,
+      31
+     ]
+    }
+   },
+   "6": {
+    "starts": {
+     "BUCR 01": 45,
+     "BUCR 10": 11,
+     "power-up": 8
+    },
+    "base die": {
+     "first flit came before Active": 12,
+     "after it": 52,
+     "cycles after Active": [
+      -3,
+      31
+     ]
+    },
+    "NPU": {
+     "first flit came before Active": 52,
+     "after it": 12,
+     "cycles after Active": [
+      -3,
+      31
+     ]
+    }
+   },
+   "7": {
+    "starts": {
+     "BUCR 01": 47,
+     "BUCR 10": 9,
+     "power-up": 8
+    },
+    "base die": {
+     "first flit came before Active": 19,
+     "after it": 45,
+     "cycles after Active": [
+      -3,
+      31
+     ]
+    },
+    "NPU": {
+     "first flit came before Active": 45,
+     "after it": 19,
+     "cycles after Active": [
+      -3,
+      31
+     ]
+    }
+   },
+   "8": {
+    "starts": {
+     "BUCR 01": 42,
+     "BUCR 10": 14,
+     "power-up": 8
+    },
+    "base die": {
+     "first flit came before Active": 16,
+     "after it": 48,
+     "cycles after Active": [
+      -3,
+      31
+     ]
+    },
+    "NPU": {
+     "first flit came before Active": 48,
+     "after it": 16,
+     "cycles after Active": [
+      -3,
+      31
+     ]
+    }
+   },
+   "9": {
+    "starts": {
+     "BUCR 01": 43,
+     "BUCR 10": 13,
+     "power-up": 8
+    },
+    "base die": {
+     "first flit came before Active": 32,
+     "after it": 32,
+     "cycles after Active": [
+      -3,
+      31
+     ]
+    },
+    "NPU": {
+     "first flit came before Active": 32,
+     "after it": 32,
+     "cycles after Active": [
+      -3,
+      31
+     ]
+    }
+   },
+   "10": {
+    "starts": {
+     "BUCR 01": 38,
+     "BUCR 10": 18,
+     "power-up": 8
+    },
+    "base die": {
+     "first flit came before Active": 11,
+     "after it": 53,
+     "cycles after Active": [
+      -3,
+      31
+     ]
+    },
+    "NPU": {
+     "first flit came before Active": 53,
+     "after it": 11,
+     "cycles after Active": [
+      -3,
+      31
+     ]
+    }
+   },
+   "11": {
+    "starts": {
+     "BUCR 01": 47,
+     "BUCR 10": 9,
+     "power-up": 8
+    },
+    "base die": {
+     "first flit came before Active": 11,
+     "after it": 53,
+     "cycles after Active": [
+      -3,
+      31
+     ]
+    },
+    "NPU": {
+     "first flit came before Active": 53,
+     "after it": 11,
+     "cycles after Active": [
+      -3,
+      31
+     ]
+    }
+   },
+   "12": {
+    "starts": {
+     "BUCR 01": 45,
+     "BUCR 10": 11,
+     "power-up": 8
+    },
+    "base die": {
+     "first flit came before Active": 21,
+     "after it": 43,
+     "cycles after Active": [
+      -3,
+      31
+     ]
+    },
+    "NPU": {
+     "first flit came before Active": 43,
+     "after it": 21,
+     "cycles after Active": [
+      -3,
+      31
+     ]
+    }
+   },
+   "13": {
+    "starts": {
+     "BUCR 01": 41,
+     "BUCR 10": 15,
+     "power-up": 8
+    },
+    "base die": {
+     "first flit came before Active": 30,
+     "after it": 34,
+     "cycles after Active": [
+      -3,
+      31
+     ]
+    },
+    "NPU": {
+     "first flit came before Active": 34,
+     "after it": 30,
+     "cycles after Active": [
+      -3,
+      31
+     ]
+    }
+   },
+   "14": {
+    "starts": {
+     "BUCR 01": 45,
+     "BUCR 10": 11,
+     "power-up": 8
+    },
+    "base die": {
+     "first flit came before Active": 18,
+     "after it": 46,
+     "cycles after Active": [
+      -3,
+      31
+     ]
+    },
+    "NPU": {
+     "first flit came before Active": 46,
+     "after it": 18,
+     "cycles after Active": [
+      -3,
+      31
+     ]
+    }
+   },
+   "15": {
+    "starts": {
+     "BUCR 01": 46,
+     "BUCR 10": 10,
+     "power-up": 8
+    },
+    "base die": {
+     "first flit came before Active": 14,
+     "after it": 50,
+     "cycles after Active": [
+      -3,
+      31
+     ]
+    },
+    "NPU": {
+     "first flit came before Active": 50,
+     "after it": 14,
+     "cycles after Active": [
+      -3,
+      31
+     ]
+    }
+   },
+   "16": {
+    "starts": {
+     "BUCR 01": 37,
+     "BUCR 10": 19,
+     "power-up": 8
+    },
+    "base die": {
+     "first flit came before Active": 22,
+     "after it": 42,
+     "cycles after Active": [
+      -3,
+      31
+     ]
+    },
+    "NPU": {
+     "first flit came before Active": 42,
+     "after it": 22,
+     "cycles after Active": [
+      -3,
+      31
+     ]
+    }
+   }
+  },
+  "all": {
+   "starts": 1024,
+   "base die: first flit came before Active": 303,
+   "base die: after it": 721,
+   "NPU: first flit came before Active": 720,
+   "NPU: after it": 304
+  }
+ }
+}

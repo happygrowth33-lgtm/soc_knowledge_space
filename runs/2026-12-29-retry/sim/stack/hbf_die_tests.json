@@ -1,0 +1,25 @@
+{
+ "python tb/hbf_die/run.py stack NCH=2": {
+  "sources": "c4c51411 with tests 83f06e11",
+  "tests": {
+   "test_link_start": {
+    "seed 1": "passed",
+    "seed 10": "passed",
+    "seed 11": "passed",
+    "seed 12": "passed",
+    "seed 13": "passed",
+    "seed 14": "passed",
+    "seed 15": "passed",
+    "seed 16": "passed",
+    "seed 2": "passed",
+    "seed 3": "passed",
+    "seed 4": "passed",
+    "seed 5": "passed",
+    "seed 6": "passed",
+    "seed 7": "passed",
+    "seed 8": "passed",
+    "seed 9": "passed"
+   }
+  }
+ }
+}

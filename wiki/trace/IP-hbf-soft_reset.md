@@ -4,7 +4,7 @@
 
 Exercise each supported BUCR reset. Check pending requests, retained data, link recovery and the first operation after restart.
 
-**Review note** · The original startup test blocked reset verification. Repeat it with traffic in flight and check each channel after reset.
+**Original review note** · The original startup test blocked reset verification. Repeat it with traffic in flight and check each channel after reset.
 
 **Baseline · Blocked** · [Open in the dashboard](../../index.html#req/need/soft_reset)
 
@@ -17,6 +17,14 @@ Physical design · [hbf_die_aon](PNR-hbf_die_aon.md)
 [hbf_requirements.toml L273](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/ontology/hbf_requirements.toml#L273) · [HBF 0.7.0 p.73](../../raw/hbf.pdf#page=73)
 
 Review the [subsystem test](SS-POWER.md) and [Blocked](V-hbf-soft_reset.md) for this requirement.
+
+## Latest engineering test
+
+**Scenario passed** · The three BUCR types, resets with pending commands, warm reset and reset before READY passed in the recorded benches. The two-channel test read back data after reset.
+
+**Still open** · Repeat at full scale with the target PHY and production flash timings.
+
+[Run evidence](../../runs/2026-12-29-retry/README.md#startup) · [All follow-ups](../retests.md)
 
 ## 설계 기록 · 레지스터를 통한 리셋
 

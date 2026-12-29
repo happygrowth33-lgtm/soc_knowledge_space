@@ -4,7 +4,7 @@
 
 Drop, repeat and corrupt flits. Compare the delivered data with the original stream and flag every missing or duplicated transfer.
 
-**Review note** · A later test found a problem. With no error signal from the partner, plain mode delivered bad data in all 20 drop trials and all 20 duplicate trials.
+**Original review note** · A later test found a problem. With no error signal from the partner, plain mode delivered bad data in all 20 drop trials and all 20 duplicate trials.
 
 **Baseline · Passed** · [Open in the dashboard](../../index.html#req/ucie/999_2)
 

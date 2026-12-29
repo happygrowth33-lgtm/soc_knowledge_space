@@ -4,7 +4,7 @@
 
 Encode write data and decide which request reaches the flash dies next.
 
-**Review note** · The write plane now handles ownership and preemption differently.
+**Original review note** · The write plane now handles ownership and preemption differently.
 
 Last ASAP7 stage · clock tree · [Open block history](../../index.html#pnr/hbf_dat)
 

@@ -1,0 +1,1709 @@
+diff --git a/rtl/hbf/hbf_rd_plane.sv b/rtl/hbf/hbf_rd_plane.sv
+index 21f5555..5e0214e 100644
+--- a/rtl/hbf/hbf_rd_plane.sv
++++ b/rtl/hbf/hbf_rd_plane.sv
+@@ -105,6 +105,12 @@ module hbf_rd_plane
+     // ------------------------------------------------------------ questions
+     logic [1:0] eq, later, mine;                // from the first cycle; mine: given to the question before
+     logic [1:0] same, again, hit, gone, free, many;
++    // A write can invalidate a failed host read before the next retry command.
++    // Remember the invalidation while this row tag is resident. Only a later
++    // stage for that failed row is stale. Other host-supplied levels are legal.
++    logic [1:0] invalidated;
++    logic restart_host;
++    assign restart_host = cfg_retry_host && |(invalidated & eq & bad & later);
+     logic       e_old, fresh;
+     always_ff @(posedge clk)
+         for (int i = 0; i < 2; i++) begin
+@@ -136,6 +142,10 @@ module hbf_rd_plane
+     logic idle_q, data_q, wrb_q;
+     logic s_guard;                              // sense given, plane not seen busy yet
+     logic x_guard;                              // page taken out, latch not seen empty yet
++    // A read that has already sensed must finish every level on the same
++    // physical page. A writer waits for rd_lat, so allow just that retry
++    // through wr_busy. A host-supplied nonzero starting level is a fresh read.
++    logic [1:0] retrying;
+     logic o;
+     assign o = !newest;
+     always_comb begin
+@@ -145,7 +155,7 @@ module hbf_rd_plane
+         sn_e  = st[o] == S_NEED ? o : newest;
+         sn_rq = ((st[o] == S_NEED && !held[o]) ||
+                  (st[newest] == S_NEED && !held[newest] && !(st[o] inside {S_CHK, S_CHKG, S_NEED})))
+-              && idle_q && !s_guard && !wrb_q;
++              && idle_q && !s_guard && (!wrb_q || retrying[sn_e]);
+         xf_e  = st[!sent] == S_SENS ? !sent : sent;
+         xf_rq = (st[0] == S_SENS || st[1] == S_SENS) && data_q && !x_guard;
+     end
+@@ -180,7 +190,11 @@ module hbf_rd_plane
+             more_q <= '0;
+             done_q <= '0;
+             newest <= 1'b0;
++            retrying <= '0;
++            invalidated <= '0;
+         end else begin
++            if (sn_ld)    retrying[sn_e] <= 1'b0;
++            if (fe_again) retrying[fe_e] <= 1'b1;
+             more_q <= more;
+             done_q <= done;
+             if (go_all) held <= '0;
+@@ -194,6 +208,9 @@ module hbf_rd_plane
+             if (fe_valid && fe_last) st[fe_e] <= fe_again ? S_NEED : S_FULL;
+ 
+             for (int i = 0; i < 2; i++) begin
++                if (q_inv && same[i]) invalidated[i] <= cfg_retry_host;
++                // Consume the old tag even when the other buffer is allocated.
++                if (fresh && (eq[i] || e_old == 1'(i))) invalidated[i] <= 1'b0;
+                 if (q_inv && same[i])  v[i] <= 1'b0;
+                 if (q_ask && again[i]) v[i] <= 1'b0;
+                 // a block that has been given up: what comes later gets 0x1 from the look-up (table 12)
+@@ -212,7 +229,7 @@ module hbf_rd_plane
+     always_ff @(posedge clk) begin
+         if (fresh) begin
+             row[e_old]  <= q_row;
+-            lvl[e_old]  <= q_stage;
++            lvl[e_old]  <= restart_host ? 3'd0 : q_stage;
+             bad[e_old]  <= 1'b0;
+             dead[e_old] <= 1'b0;
+         end
+@@ -228,7 +245,7 @@ module hbf_rd_plane
+ 
+     assign held_any = |held;
+     assign rd_pend  = st[0] != S_FULL || st[1] != S_FULL;
+-    assign rd_lat   = st[0] inside {S_SENS, S_XFER} || st[1] inside {S_SENS, S_XFER};
++    assign rd_lat   = st[0] inside {S_SENS, S_XFER} || st[1] inside {S_SENS, S_XFER} || |retrying;
+     always_comb for (int i = 0; i < 2; i++) full[i] = st[i] == S_FULL;
+ 
+ `ifndef SYNTHESIS
+diff --git a/rtl/hbf/hbf_wr_dir.sv b/rtl/hbf/hbf_wr_dir.sv
+index ee83937..62e728a 100644
+--- a/rtl/hbf/hbf_wr_dir.sv
++++ b/rtl/hbf/hbf_wr_dir.sv
+@@ -116,7 +116,7 @@ module hbf_wr_dir
+     output logic [LB_W+BLK_LG+PL_LG-1:0] go_page,
+     output logic [PB_W-1:0]             go_phys,
+     output logic                        go_erase,
+-    output logic                        rel_valid,      // the page 0 of this plane is finished: give the plane back
++    output logic                        rel_valid,      // the mapping update is complete, release the plane
+     output logic [PL_LG-1:0]            rel_plane,
+     input  wire                         rp_valid,       // what became of it
+     input  wire  [UN_LG-1:0]            rp_unit,
+@@ -304,13 +304,13 @@ module hbf_wr_dir
+             k_u    = !a_ok;
+             kc_u   = a_code;
+             pl_clr = 1'b1;
+-            rel    = pg0;
++            rel    = 1'b1;
+         end
+         O_FAILED: begin
+             k_u    = 1'b1;
+             kc_u   = a_code;
+             pl_clr = 1'b1;
+-            rel    = pg0;
++            rel    = 1'b1;
+         end
+         O_ERF: begin
+             go     = a_ok;
+diff --git a/rtl/hbf/hbf_wr_pln.sv b/rtl/hbf/hbf_wr_pln.sv
+index f5d5bfa..24766d1 100644
+--- a/rtl/hbf/hbf_wr_pln.sv
++++ b/rtl/hbf/hbf_wr_pln.sv
+@@ -5,9 +5,9 @@
+ //     -> erase (page 0 and jobs) -> hbf_wr_ld: load and program -> np_idle again: np_fail counts -> report
+ //
+ // How long a plane is away from the read path: only TAKE planes at a time are taken without working yet, so none waits
+-// longer than for the loads of TAKE - 1 others (32 cycles each). The plane goes back in the cycle after the array is done,
+-// before the report; only the one of a page 0 stays until hbf_wr_dir says so (rel_*), because the read path may not see
+-// the block between its erase and the answer to DONE. Then it is left alone for 64 to 96 cycles. If a read waits for it by
++// longer than for the loads of TAKE - 1 others (32 cycles each). Jobs release the plane when the array finishes.
++// Programs keep it until the directory acknowledges the mapping change (rel_*), even for a nonzero page
++// being refreshed. Then it is left alone for 64 to 96 cycles. If a read waits for it by
+ // then (rd_pend), it is left alone until a sense has begun there: in a channel that is throttled many others may stand
+ // before that read. But not longer than 3 to 4 times 2**TURN cycles, so writes go on, too. A plane whose reads do not come
+ // to an end in 2**GIVE to 2**(GIVE+1) cycles is given up for now and tried again later: others go first.
+@@ -22,7 +22,7 @@ module hbf_wr_pln
+     parameter int BLK_LG = 10,
+     parameter int LB_W   = 6,
+     parameter int UN_LG  = 6,
+-    parameter int TAKE   = 4,                   // planes that are taken and do not work yet
++    parameter int TAKE   = 3,                   // planes that are taken and do not work yet
+     parameter int WAIT   = 8,                   // pages behind OPEN that have not begun: they can not be given up any more
+     parameter int WB_WAIT = 5,                  // cycles from wr_busy to the first look at rd_lat, 5 at least
+     parameter int GIVE   = 12,
+@@ -116,7 +116,7 @@ module hbf_wr_pln
+         P_CMD,                                  // command on its way to hbf_cmd
+         P_RUN,                                  // the array works
+         P_END,                                  // it is done, report
+-        P_KEPT,                                 // page 0: waits for hbf_wr_dir
++        P_KEPT,                                 // waits for hbf_wr_dir
+         P_REST
+     } pst_t;
+     typedef enum logic [1:0] {K_PROG, K_ERASE, K_JOB, K_LEND} kind_t;
+@@ -292,7 +292,7 @@ module hbf_wr_pln
+                 P_RUN:
+                     if (idl_q[p]) begin
+                         st[p] <= P_END;
+-                        if (kd[p] == K_JOB || !pz[p]) own[p] <= 1'b0;
++                        if (kd[p] == K_JOB) own[p] <= 1'b0;
+                     end
+                 P_REST:
+                     if (sub[p] < SW'(3)) begin
+@@ -326,14 +326,13 @@ module hbf_wr_pln
+                     if (s_kd == K_ERASE && !s_bad) begin
+                         st[ix] <= P_GOT;
+                         kd[ix] <= K_PROG;
+-                    end else if (s_kd != K_JOB && s_z)
++                    end else if (s_kd != K_JOB)
+                         st[ix] <= P_KEPT;
+                     else begin
+                         st[ix]  <= P_REST;
+                         sub[ix] <= '0;
+-                        jl[ix]  <= s_kd == K_JOB;
+-                        if (s_kd == K_JOB) pe[ix] <= 1'b0;
+-                        else               pu[ix] <= 1'b0;
++                        jl[ix]  <= 1'b1;
++                        pe[ix]  <= 1'b0;
+                     end
+                 O_TAKE, O_LEND: begin
+                     st[ix]  <= P_TAKE;
+diff --git a/rtl/ucie/ucie_adapter_pkg.sv b/rtl/ucie/ucie_adapter_pkg.sv
+index 1b13462..f08d934 100644
+--- a/rtl/ucie/ucie_adapter_pkg.sv
++++ b/rtl/ucie/ucie_adapter_pkg.sv
+@@ -2,8 +2,6 @@
+ //
+ // Every constant that comes from outside stands here and nowhere else. Where it comes from:
+ //   [doc] a document or code that can be read (named at the constant)
+-//   [mem] from memory of the UCIe specification, NOT checked against the document:
+-//         correct it here, the rest of the adapter follows
+ //   [own] our own choice
+ //
+ // The layout of the sideband packets, their parity and the message codes are taken from
+@@ -37,23 +35,23 @@ package ucie_adapter_pkg;
+     endfunction
+ 
+     // ------------------------------------------------------------------ flit header
+-    // byte 0 = {protocol identifier[1:0], stack, 0, S[7:4]}, byte 1 = {kind[1:0], 0, 0, S[3:0]}  [mem]
++    // UCIe 3.0 Table 3-5. Byte 1 has flit type 00 in [7:6], Ack/Nak in [5:4].
+     localparam logic [1:0] PID_NOP  = 2'b00;            // [doc] AoU MAS, "NOP Flits" (UCIe r3.0 table 3-5)
+     localparam logic [1:0] PID_DATA = 2'b11;            // [doc] what the AoU core sends (AOU_TX_CORE.sv, "flit header")
+     typedef enum logic [1:0] {
+-        K_EXPL = 2'b00,                                 // [mem] S is the number of this flit
+-        K_ACK  = 2'b01,                                 // [mem] S is the last good flit
+-        K_NAK  = 2'b10                                  // [mem] the same, and everything behind it is wanted again
++        K_EXPL = 2'b00,                                 // S is the number of this flit
++        K_ACK  = 2'b01,                                 // S is the last good flit
++        K_NAK  = 2'b10                                  // S precedes the first requested flit
+     } kind_t;
+     function automatic logic [HDR_W-1:0] hdr_build(input logic [1:0] pid, input logic [1:0] kind, input logic [7:0] s);
+-        return {kind, 2'b00, s[3:0], pid, 2'b00, s[7:4]};
++        return {2'b00, kind, s[3:0], pid, 2'b00, s[7:4]};
+     endfunction
+     function automatic logic [1:0] hdr_pid(input logic [HDR_W-1:0] h);  return h[7:6];           endfunction
+-    function automatic logic [1:0] hdr_kind(input logic [HDR_W-1:0] h); return h[15:14];         endfunction
++    function automatic logic [1:0] hdr_kind(input logic [HDR_W-1:0] h); return h[13:12];         endfunction
+     function automatic logic [7:0] hdr_num(input logic [HDR_W-1:0] h);  return {h[3:0], h[11:8]}; endfunction
+ 
+     // ------------------------------------------------------------------ flit numbers
+-    // [mem] 8 bits, 1..255 and then 1 again, 0 is not a number; at most 127 flits on the way
++    // UCIe 3.0 Table 3-5 and §3.8. Reserve 0 and wrap after 255.
+     localparam logic [7:0] SEQ_FIRST   = 8'd1;
+     localparam logic [7:0] SEQ_LAST    = 8'd255;
+     localparam int         MAX_UNACKED = 127;
+@@ -66,47 +64,41 @@ package ucie_adapter_pkg;
+     endfunction
+ 
+     // ------------------------------------------------------------------ CRC
+-    // [mem] x^16 + x^15 + x^2 + 1, start value 0, not inverted. Bit b of byte i of a half stands
+-    // for x^(8i+b); bytes 126 and 127 count as zero. Low byte of the CRC goes first (byte 126).
++    // UCIe 3.0 §3.7 and crc_gen.vs. Feed bit 0 first, followed by bits 1..1023.
++    // The 126 message bytes are followed by 16 zero bits in standard mode.
+     localparam logic [15:0] CRC_POLY = 16'h8005;
+-    // [own] the number of the flit takes the place of the zero byte 126 in the calculation (it is not sent)
+-    localparam int NUM_POS = BODY_W;
+     localparam int NUM_W   = 8;
+ 
+-    typedef logic [CRC_W-1:0][BODY_W-1:0] crc_rows_t;
++    typedef logic [CRC_W-1:0][HALF_W-1:0] crc_rows_t;
+     typedef logic [CRC_W-1:0][NUM_W-1:0]  num_rows_t;
+     typedef logic [CRC_W-1:0][CRC_W-1:0]  syn_rows_t;
+ 
+     // The CRC as 16 parities over fixed sets of bits: one balanced tree per CRC bit instead of a
+-    // chain as long as the message. rows[j][i] = coefficient of x^j in x^(i+16) mod P.
++    // chain as long as the message. The last input bit has weight x^16 mod P.
+     function automatic crc_rows_t crc_rows();
+         logic [15:0] r;
+         crc_rows_t   m;
+         r = CRC_POLY;                                   // x^16 mod P
+-        for (int y = 0; y < BODY_W / 8; y++)
+-            for (int b = 0; b < 8; b++) begin
++        for (int y = HALF_W / 8 - 1; y >= 0; y--)
++            for (int b = 7; b >= 0; b--) begin
+                 for (int j = 0; j < CRC_W; j++) m[j][8*y + b] = r[j];
+                 r = {r[14:0], 1'b0} ^ (r[15] ? CRC_POLY : 16'h0);
+             end
+         return m;
+     endfunction
++    localparam crc_rows_t CRC_ROWS = crc_rows();
++    // [own] In negotiated numbered mode fill both padding bytes with the same
++    // number. Its even weight keeps every single-bit error distinct from a tag.
+     function automatic num_rows_t num_rows();
+-        logic [15:0] r;
+         num_rows_t   m;
+-        r = CRC_POLY;
+-        for (int y = 0; y < NUM_POS / 8; y++)
+-            for (int b = 0; b < 8; b++) r = {r[14:0], 1'b0} ^ (r[15] ? CRC_POLY : 16'h0);
+-        for (int b = 0; b < NUM_W; b++) begin
+-            for (int j = 0; j < CRC_W; j++) m[j][b] = r[j];
+-            r = {r[14:0], 1'b0} ^ (r[15] ? CRC_POLY : 16'h0);
+-        end
++        for (int j = 0; j < CRC_W; j++)
++            m[j] = CRC_ROWS[j][BODY_W +: NUM_W] ^ CRC_ROWS[j][BODY_W+NUM_W +: NUM_W];
+         return m;
+     endfunction
+-    localparam crc_rows_t CRC_ROWS = crc_rows();
+     localparam num_rows_t NUM_ROWS = num_rows();
+ 
+     function automatic logic [CRC_W-1:0] crc_body(input logic [BODY_W-1:0] d);
+-        for (int j = 0; j < CRC_W; j++) crc_body[j] = ^(d & CRC_ROWS[j]);
++        for (int j = 0; j < CRC_W; j++) crc_body[j] = ^(d & CRC_ROWS[j][BODY_W-1:0]);
+     endfunction
+     function automatic logic [CRC_W-1:0] crc_hdr(input logic [HDR_W-1:0] h);
+         for (int j = 0; j < CRC_W; j++) crc_hdr[j] = ^(h & CRC_ROWS[j][HDR_W-1:0]);
+@@ -174,11 +166,11 @@ package ucie_adapter_pkg;
+     localparam int          SB_BIT_NUMCRC = 0;          // [own] info bit: sender of this understands numbered flits
+     localparam int          SB_BIT_WANT   = 1;          // [own] info bit: your capabilities have not reached me yet
+ 
+-    // capabilities in the data of AdvCap.Adapter
++    // UCIe 3.0 Table 7-10, AdvCap.Adapter
+     localparam logic [63:0] CAP_STREAMING = 64'h1 << 4; // [doc] Berkeley D2DAdapter.scala
+     localparam logic [63:0] CAP_STACK0    = 64'h1 << 7; // [doc] Berkeley D2DAdapter.scala
+-    localparam logic [63:0] CAP_RETRY     = 64'h1 << 5; // [mem]
+-    localparam logic [63:0] CAP_FORMAT6   = 64'h1 << 27;// [mem] latency-optimised 256 bytes with optional bytes
++    localparam logic [63:0] CAP_RETRY     = 64'h1 << 5;
++    localparam logic [63:0] CAP_FORMAT6   = 64'h1 << 27;
+     localparam logic [63:0] CAP_NEEDED    = CAP_STREAMING | CAP_STACK0 | CAP_RETRY | CAP_FORMAT6;
+ 
+     function automatic logic [63:0] sb_header(input logic [4:0] op, input logic [7:0] code, input logic [7:0] sub,
+diff --git a/tb/hbf_boot/nand_full.sv b/tb/hbf_boot/nand_full.sv
+index 265b485..87bb1d0 100644
+--- a/tb/hbf_boot/nand_full.sv
++++ b/tb/hbf_boot/nand_full.sv
+@@ -71,7 +71,7 @@ module nand_full
+     //   0 look: cells without read errors on bk_q, next page of the block on bk_next (all ones: never touched), a cycle later
+     //   1 write a pair of words, the page counts as programmed    2 factory mark on the block: bk_data[0]
+     //   3 every program and erase of the block fails: bk_data[0]  4 page never correctable: bk_data[0]
+-    //   5 page readable at level bk_data[2:0] only, 0: at all     6 erase the block now
++    //   5 restrict to level 1..7, 8 for level 0, 0 clears it      6 erase the block now
+     //   7 block back to what it was before the simulation touched it
+     input  wire                         bk_valid,
+     input  wire  [2:0]                  bk_op,
+@@ -339,6 +339,8 @@ module nand_full
+     int               logfile;
+     string            lfn;
+     initial if ($value$plusargs("nandlog=%s", lfn)) logfile = $fopen(lfn, "w"); else logfile = 0;
++    int               strict;               // from this level on such a page cannot be read, 0: it can at every level (as in the repository)
++    initial if (!$value$plusargs("strict=%d", strict)) strict = 0;
+     task automatic read_array(input int p, input page_t page, input logic [2:0] lvl);
+         automatic int          pg   = int'(page), b = block(page);
+         automatic int          l    = 2*p + (io_b[p] ? 0 : 1);
+@@ -349,6 +351,7 @@ module nand_full
+                                       && lvl != 3'(1 + (h >> 12) % (cfg_shift_max == 0 ? 1 : 32'(cfg_shift_max)));
+         automatic bit          frail = cutp.exists(pg) || cute.exists(b);
+         automatic real         rate = real'(cfg_rber) / 4294967296.0;
++        if (strict != 0 && !(h % 1000 < 32'(cfg_shift_pm)) && int'(lvl) >= strict) mv = 1;   // a page whose levels have not moved
+         if (need.exists(pg)) mv = lvl != need[pg];
+         if (frail && rate < 2.0e-3) rate = 2.0e-3;
+         errs = '0;
+@@ -541,7 +544,7 @@ module nand_full
+             3'd2: fbad[b] = bk_data[0];
+             3'd3: if (bk_data[0]) dead[b] = 1; else if (dead.exists(b)) dead.delete(b);
+             3'd4: if (bk_data[0]) kill[pg] = 1; else if (kill.exists(pg)) kill.delete(pg);
+-            3'd5: if (bk_data[2:0] != 0) need[pg] = bk_data[2:0]; else if (need.exists(pg)) need.delete(pg);
++            3'd5: if (bk_data[3:0] != 0) need[pg] = bk_data[2:0]; else if (need.exists(pg)) need.delete(pg);     // 8 = at level 0 only
+             default: begin
+                 wipe(bk_page);
+                 if (bk_op == 3'd6) ptr[b] = 0;
+diff --git a/tb/hbf_top/run.py b/tb/hbf_top/run.py
+index 637ccdd..7b0f662 100755
+--- a/tb/hbf_top/run.py
++++ b/tb/hbf_top/run.py
+@@ -2,6 +2,8 @@
+ """Build and run the tests of one complete HBF channel (rtl/hbf/hbf_channel.sv) with Verilator + cocotb.
+ 
+   python tb/hbf_top/run.py top  PL_LG=4 BLK_LG=4 LB_W=2 STAGES=4     every function, small sizes
++  python tb/hbf_top/run.py move PL_LG=4 BLK_LG=4 LB_W=2 STAGES=4     reads during refresh, including shifted pages
++  python tb/hbf_top/run.py ref  PL_LG=4 BLK_LG=4 LB_W=2 STAGES=4     failed programs, hot blocks and page zero
+   python tb/hbf_top/run.py rate PL_LG=7 BLK_LG=10 LB_W=2 STAGES=4    rate and latency with all planes
+                                                                      -> results/hbf_top_rate.json
+   python tb/hbf_top/run.py widths PL_LG=7 BLK_LG=10 LB_W=2 STAGES=4  the same reads at four rates of the link -> results/hbf_top_widths.json
+@@ -27,6 +29,7 @@ import hashlib
+ import json
+ import os
+ import re
++import shlex
+ import sys
+ from pathlib import Path
+ from xml.etree import ElementTree
+@@ -35,9 +38,11 @@ from cocotb_tools.runner import get_runner
+ 
+ ROOT = Path(__file__).resolve().parents[2]
+ HERE = Path(__file__).resolve().parent
+-RES = ROOT / "results/hbf_top_tests.json"
++RESULTS = Path(os.environ.get("RESULTS", ROOT / "results")).resolve()
++RES = RESULTS / "hbf_top_tests.json"
+ TOP = "tb_hbf_top"
+-SETS = {"top": "test_hbf_top", "start": "test_hbf_top_start", "rate": "test_hbf_rate", "widths": "test_hbf_widths"}
++SETS = {"top": "test_hbf_top", "start": "test_hbf_top_start", "rate": "test_hbf_rate", "widths": "test_hbf_widths",
++        "move": "test_hbf_top_move", "ref": "test_hbf_top_ref"}
+ WARN = ["-Wall", "-Wno-UNUSEDSIGNAL", "-Wno-UNUSEDPARAM", "-Wno-PINCONNECTEMPTY", "-Wno-BLKSEQ", "-Wno-DECLFILENAME"]
+ ONCE = ["bch_dec", "bch_enc", "hbf_rd_port", "hbf_rd_dir", "hbf_rd_plane", "hbf_rd_fill", "hbf_scr"]    # translated once each
+ PKG = ["hbf_pkg", "hbf_mgt_pkg", "hbf_csr_pkg", "hbf_boot_pkg"]
+@@ -79,7 +84,10 @@ def circuits():
+ 
+ 
+ def scripts(module):
+-    return [HERE / f for f in (f"{module}.py", "host.py", "ref_top.py")]
++    files = [HERE / f for f in (f"{module}.py", "host.py", "ref_top.py")]
++    if module == "test_hbf_top_ref":
++        files.append(HERE / "test_hbf_top_move.py")
++    return files
+ 
+ 
+ def chosen(module):
+@@ -89,7 +97,7 @@ def chosen(module):
+ 
+ 
+ def command(*names):
+-    return " ".join([f"{k}={os.environ[k]}" for k in names if k in os.environ] + ["python", "tb/hbf_top/run.py", *sys.argv[1:]])
++    return " ".join([f"{k}={shlex.quote(os.environ[k])}" for k in names if k in os.environ] + ["python", "tb/hbf_top/run.py", *sys.argv[1:]])
+ 
+ 
+ def results(xml):
+@@ -103,14 +111,14 @@ def results(xml):
+ 
+ 
+ def keep(passed, failed, made_from, rtl, ns):
+-    """One line per command in the list of tests."""
++    """Preserve the result file's ordering and indentation across runs."""
+     with open(RES, "a+") as f:
+         fcntl.flock(f, fcntl.LOCK_EX)
+         f.seek(0)
+         rows = json.loads(f.read() or "{}")
+         rows[command("SEED", "CASE")] = {"passed": passed, "failed": failed, "sources": made_from, "rtl": rtl, "simulated_ns": round(ns)}
+         f.truncate(0)
+-        f.write("{\n" + ",\n".join(f" {json.dumps(k)}: {json.dumps(rows[k])}" for k in sorted(rows)) + "\n}\n")
++        f.write(json.dumps(dict(sorted(rows.items())), indent=1) + "\n")
+ 
+ 
+ def main():
+@@ -143,7 +151,8 @@ def main():
+     if os.environ.get("BUILD_ONLY"):
+         return
+     sys.path[1:1] = [str(HERE)]                 # the simulator looks for the tests where this script would
+-    env = {"RESULTS": str(ROOT / "results"), "WORK": str(build),
++    RESULTS.mkdir(parents=True, exist_ok=True)
++    env = {"RESULTS": str(RESULTS), "WORK": str(build),
+            "TOP_PARAMS": ",".join(f"{k}={v}" for k, v in {**params, "BOOT_LIMIT": limit or 16_000_000}.items()),
+            "COMMAND": command("SEED", "CASE"), "SOURCES": made_from, "CIRCUITS": rtl}
+     seeds = [int(s) for s in os.environ.get("SEED", "1").split("-")]
+@@ -155,10 +164,11 @@ def main():
+             break
+         xml = build / f"{kind}.xml"
+         xml.unlink(missing_ok=True)
++        strict = kind == "ref" or name == "refresh_moved"
+         r.test(hdl_toplevel=TOP, hdl_toplevel_lang="verilog", test_module=module, build_dir=build, extra_env=env, seed=seed,
+                test_filter=rf"\.{name}$", results_xml=str(xml),
+                plusargs=["+verilator+rand+reset+2", f"+verilator+seed+{seed}", f"+dir={build}", f"+nandlog={build}/nand.log",
+-                         *os.environ.get("PLUS", "").split()])
++                         *(["+strict=1"] if strict else []), *os.environ.get("PLUS", "").split()])
+         tests, ns = results(xml) if xml.exists() else ({f"{name}, simulator stopped": "failed"}, 0)
+         passed += sum(s == "passed" for s in tests.values())
+         failed += [f"{n} (seed {seed}{', not run: needs BOOT_LIMIT=60000' if s == 'skipped' else ''})" for n, s in tests.items() if s != "passed"]
+diff --git a/tb/hbf_top/tb_hbf_top.sv b/tb/hbf_top/tb_hbf_top.sv
+index af70d05..fdac29b 100644
+--- a/tb/hbf_top/tb_hbf_top.sv
++++ b/tb/hbf_top/tb_hbf_top.sv
+@@ -142,8 +142,12 @@ module tb_hbf_top
+         else        h_valid <= (nc_valid | h_valid) & ~nc_ready;
+ 
+     logic [47:0] sense_ns;
++    // pwr_i starts high to create a real power-down edge for the channel.
++    // Keep the NAND model off before that edge. Otherwise random h_valid and
++    // nc_ready bits can form a fictitious command on the first clock at t=0.
++    // Once began is set, power and channel-reset behaviour are unchanged.
+     nand_full #(.PL_LG(PL_LG), .BLK_LG(BLK_LG), .TDL(TDL), .NBLK((1 << LB_W) + SPARES + 1)) dies (
+-        .*, .rst_n(pwr_i), .cfg_bad_page('1), .cfg_stall_pm(cfg_nstall_pm), .cfg_use_mem(1'b0), .bk_page(bk_page[PB_W+BLK_LG+PL_LG-1:0]),
++        .*, .rst_n(began && pwr_i), .cfg_bad_page('1), .cfg_stall_pm(cfg_nstall_pm), .cfg_use_mem(1'b0), .bk_page(bk_page[PB_W+BLK_LG+PL_LG-1:0]),
+         .nc_valid(nc_valid | h_valid), .nc_op({d_nc[1].op, d_nc[0].op}), .nc_plane({d_nc[1].plane, d_nc[0].plane}),
+         .nc_row({d_nc[1].row, d_nc[0].row}), .nc_lvl({d_nc[1].lvl, d_nc[0].lvl}),
+         .np_data(l_data), .np_idle(l_idle), .nr_ready(l_ready));
+diff --git a/tb/hbf_top/test_hbf_top_move.py b/tb/hbf_top/test_hbf_top_move.py
+new file mode 100644
+index 0000000..5fb82f0
+--- /dev/null
++++ b/tb/hbf_top/test_hbf_top_move.py
+@@ -0,0 +1,413 @@
++"""Does a page that moves to another block while its read is being repeated keep the read level of the old place? (NEW-RD-1)"""
++import os
++from collections import Counter
++
++import cocotb
++
++from host import BLK_LG, NP, PAGES, PL_LG, Host, Read
++from ref_top import OK, RETRY, UECC
++
++PLANE = int(os.environ.get("PLANE", 5))
++
++
++def page_of(block, n, plane):
++    return block << PL_LG + BLK_LG | n << PL_LG | plane
++
++
++def dies(h, since):
++    """(S sense, P program, E erase; physical block, page, level or `failed`) of what the core dies did on this plane."""
++    out = []
++    for l in h.dies[since:]:
++        page = int(l[2])
++        if l[0] in "SPE" and page & NP - 1 == PLANE:
++            out.append(f"{l[0]} block {page >> PL_LG + BLK_LG} page {page >> PL_LG & PAGES - 1} " + (f"level {l[3]}" if l[0] == "S" else f"failed {l[3]}"))
++    return out
++
++
++async def begin(dut, keep=1, **cfg):
++    h = await Host(dut, **{**dict(cfg_tr=300, cfg_tprog=500, cfg_ters=800), **cfg}).power_up()
++    await h.enable(wls=int(os.environ.get("WLS", 1)))
++    await h.tables_saved()
++    dut._log.info(f"RDCFG {await h.rd('RDCFG'):x}, BLKCFG {await h.rd('BLKCFG'):x} as after a reset")
++    await h.wr("BLKCFG", 0x20 | keep)                           # LOST_LIMIT 2 as after reset
++    h.mem.keep = bool(keep)
++    return h
++
++
++def write(h, block, pages, port=0):
++    """The pages of a block with the contents they have, or new ones."""
++    w = []
++    for n in pages:
++        have = h.mem.was[page_of(block, n, PLANE)][-1].what
++        w += h.unit(page_of(block, n, PLANE), port=port, data=have if isinstance(have, list) else None)
++    return w
++
++
++async def out_of_buffers(h, *pages):
++    """Two other pages of the plane, so that the next read of a page is sensed again."""
++    await h.play([Read(1, 9, page_of(1, k, PLANE) << 12, 63) for k in pages])
++
++
++async def lost_in(h, block):
++    """Lost pages that the channel has counted for the physical block behind this block of the host."""
++    return await h.access(0x10000 + 8 * (block << PL_LG | PLANE)) >> 24 & 3
++
++
++async def look(h, name, n, wait=None, user=0, wpage=None):
++    """A read of page n of block 1; `wait` cycles later the page is written again with the same data. Returns {(status, info): beats}, right data?"""
++    right = h.mem.was[page_of(1, n, PLANE)][-1].what
++    since = len(h.dies)
++    w = write(h, 1, [n if wpage is None else wpage]) if wait is not None else []
++    for c in w[:1]:
++        c.gap = wait
++    c = Read(1, 7, page_of(1, n, PLANE) << 12, 63, user=user)
++    await h.play([c], w)
++    await h.flushed()
++    h.log.step()
++    h.dies += h.nand()
++    codes = Counter((b[4], b[3]) for b in c.beats)
++    good = all(b[5] == right[k] for k, b in enumerate(c.beats))
++    h.d._log.info(f"{name}: accepted {c.t}, answered {c.beats[0][0]}..{c.beats[-1][0]}, (status, info): beats {dict(codes)}, data right: {good}")
++    for x in dies(h, since):
++        h.d._log.info(f"    {x}")
++    return dict(codes), good
++
++
++GOOD = {(OK, 0): 64}
++
++
++@cocotb.test()
++async def level_kept(dut):
++    """Old place readable at level 3 only (the last one that is allowed after a reset), new place at level 1 only: a read that began
++    before the page moved needs level 3 there or level 1 here."""
++    h = await begin(dut)
++    n, wait = 5, int(os.environ.get("WAIT", 600))
++    await h.play(writes=write(h, 1, range(PAGES)))
++    await h.check()
++    x = h.phys[1, PLANE]
++    await h.back(5, x, n, PLANE, data=3)
++    first = await look(h, "1. page at its old place, nobody writes", n)
++    assert first == (GOOD, True), first
++    await out_of_buffers(h, 8, 9)
++    await h.play(writes=write(h, 1, range(n)))                  # the rewrite with the same data, up to the page before
++    await h.check()
++    y = h.phys[1, PLANE]
++    assert y != x, "the rewrite went to the same block"
++    await h.back(5, y, n, PLANE, data=1)
++    dut._log.info(f"plane {PLANE}, block 1 of the host: old place block {x}, new place block {y}; lost pages counted {await lost_in(h, 1)}")
++    got = await look(h, f"2. the page moves: its write comes {wait} cycles after the read", n, wait)
++    if not os.environ.get("ATONCE"):
++        lost = await lost_in(h, 1)
++        await out_of_buffers(h, 8, 9)
++    again = await look(h, "3. the same read once more, the page is at its new place", n)
++    lost = await lost_in(h, 1)
++    dut._log.info(f"lost pages counted for block {y}: {lost}; lost pages in the smart log: {(await h.smart())['lost']}; error log (kind, code, info, level, "
++                  f"physical block, page): {await h.errors()}")
++    assert again == (GOOD, True), again
++    assert got == (GOOD, True), f"a page that is readable at both places was answered with {got[0]}"
++
++
++@cocotb.test()
++async def without_keep(dut):
++    """BLKCFG as after a reset, KEEP = 0: the host writes the block anew from page 0 while a read of its page 5 is between two levels.
++    The page is gone then. Is that told as 0x7 (erased), or as a lost page of the new block?"""
++    h = await begin(dut, keep=0)
++    n, wait = 5, int(os.environ.get("WAIT", 600))
++    await h.play(writes=write(h, 1, range(PAGES)))
++    await h.check()
++    x = h.phys[1, PLANE]
++    await h.back(5, x, n, PLANE, data=3)
++    first = await look(h, "1. nobody writes", n)
++    assert first == (GOOD, True), first
++    await out_of_buffers(h, 8, 9)
++    got = await look(h, f"2. page 0 is written {wait} cycles after the read", n, wait, wpage=0)
++    lost = await lost_in(h, 1)
++    again = await look(h, "3. the same read once more", n)
++    dut._log.info(f"old block {x}, new block {h.phys[1, PLANE]}: {lost} lost pages counted for the new one, smart log lost {(await h.smart())['lost']}, "
++                  f"error log {await h.errors()}")
++    assert lost == 0, f"a loss was booked on the new block; the read was answered with {got[0]}, later reads with {again[0]}"
++
++
++@cocotb.test()
++async def false_losses(dut):
++    """The same for two pages: the new block has done nothing wrong. Is it given up at the next rewrite?"""
++    h = await begin(dut)
++    await h.play(writes=write(h, 1, range(PAGES)))
++    await h.check()
++    x = h.phys[1, PLANE]
++    for n in (5, 7):
++        await h.back(5, x, n, PLANE, data=3)
++    await h.play(writes=write(h, 1, range(5)))
++    await h.check()
++    y = h.phys[1, PLANE]
++    for n in (5, 7):
++        await h.back(5, y, n, PLANE, data=1)
++    codes = []
++    for n in (5, 7):
++        codes.append(await look(h, f"page {n} moves", n, 600))
++        await h.play(writes=write(h, 1, [n + 1]))
++    await h.play(writes=write(h, 1, range(9, PAGES)))
++    dut._log.info(f"block {y}: {await lost_in(h, 1)} lost pages counted; physical blocks out of use {await h.rd('BLOCKS') >> 16}, SPARE {await h.rd('SPARE')}")
++    await h.play([Read(1, 9, page_of(1, k, PLANE) << 12, 63) for k in range(PAGES)])
++    h.log.step()
++    st = Counter(b[4] for c in h.log.reads[-PAGES:] for b in c.beats)
++    dut._log.info(f"all pages of the block read once more: beats by status {dict(st)}")
++    h.log.reads.clear()
++    for k in range(3):                                          # the next refresh of this block
++        await h.play(writes=write(h, 1, range(PAGES)))
++        dut._log.info(f"after rewrite {k + 1}: physical blocks out of use {await h.rd('BLOCKS') >> 16}, SPARE {await h.rd('SPARE')}")
++    assert await h.rd("BLOCKS") >> 16 == 0, f"a good block was given up; the reads had said {codes}"
++
++
++@cocotb.test()
++async def swap_waits(dut):
++    """A read is being repeated when two zones are to be exchanged: does the exchange wait for the end of the read?"""
++    h = await begin(dut, keep=0)
++    await h.enable(wls=2)
++    n = 5
++    for b in (1, 3):
++        await h.play(writes=write(h, b, range(n + 1)))
++    await h.check()
++    await h.back(5, h.phys[1, PLANE], n, PLANE, data=3)
++    for wait in (30, 330, 500, 700, 800, 1000, 1300, 1500):     # before, between and behind the senses of the read
++        await out_of_buffers(h, 0, 1)
++        right = h.mem.was[page_of(1, n, PLANE)][-1].what
++        c, since = Read(1, 7, page_of(1, n, PLANE) << 12, 63), len(h.dies)
++        await h.play([c], wait=False)
++        await h.cycles(wait)
++        t = h.now()
++        got = await h.admin_w(0x08, 0, 0 | 1 << 16)
++        end = h.now()
++        await h.finished()
++        await h.flushed()
++        h.log.step()
++        h.dies += h.nand()
++        codes = Counter((b[4], b[3]) for b in c.beats)
++        good = all(b[5] == right[k] for k, b in enumerate(c.beats))
++        dut._log.info(f"exchange asked for {t - c.t} cycles after the read: read answered {c.beats[0][0] - c.t}..{c.beats[-1][0] - c.t}, {dict(codes)}, "
++                      f"right {good}; exchange answered {end - c.t} with {got}; {dies(h, since)}")
++        assert got == (0, 0) and codes == GOOD and good
++        h.phys[1, PLANE], h.phys[3, PLANE] = h.phys[3, PLANE], h.phys[1, PLANE]
++        for b in range(4):
++            for p in range(NP):
++                h.mem.erased(b << PL_LG | p, t, end)
++        h.log.reads.clear()
++        await h.back(5, h.phys[3, PLANE], n, PLANE, data=0)
++        for b in (1, 3):
++            await h.play(writes=write(h, b, range(n + 1)))
++        await h.check()
++        await h.back(5, h.phys[1, PLANE], n, PLANE, data=3)
++
++
++@cocotb.test()
++async def host_repeats(dut):
++    """A host retry arrives with stage 2 from the old copy. Try the replacement at 0, then 1."""
++    h = await begin(dut)
++    await h.wr("RDCFG", 0x531)
++    n = 5
++    await h.play(writes=write(h, 1, range(PAGES)))
++    await h.check()
++    await h.back(5, h.phys[1, PLANE], n, PLANE, data=3)
++    await h.play(writes=write(h, 1, range(n)))
++    await h.check()
++    await h.back(5, h.phys[1, PLANE], n, PLANE, data=1)
++    stage, seen = 0, []
++    for k in range(8):
++        codes, good = await look(h, f"stage {stage}", n, user=stage << 6)
++        seen.append((stage, codes, good))
++        (st, info), = codes if len(codes) == 1 else [max(codes)]
++        if k == 1:
++            await h.play(writes=write(h, 1, [n]))               # the page moves now, the host knows when that is over
++            dut._log.info("page written again, answered")
++        if st != RETRY:
++            break
++        stage = info
++    dut._log.info(f"stages and answers: {seen}")
++    # A retry response has no valid data. Check bytes only on the final OK.
++    assert [(s, codes) for s, codes, _ in seen] == [
++        (0, {(RETRY, 1): 64}), (1, {(RETRY, 2): 64}), (2, {(RETRY, 1): 64}), (1, GOOD)], seen
++    assert seen[-1][2], "replacement data mismatch"
++    assert await lost_in(h, 1) == 0, "lost page booked against the replacement"
++    assert (await h.smart())["lost"] == 0, "a rewrite inflated SMART loss accounting"
++
++
++@cocotb.test()
++async def host_new_data(dut):
++    """Changing every beat makes an accidental return of the old version observable."""
++    h = await begin(dut)
++    await h.wr("RDCFG", 0x531)
++    n = 5
++    page = page_of(1, n, PLANE)
++    await h.play(writes=write(h, 1, range(PAGES)))
++    await h.check()
++    old = h.phys[1, PLANE]
++    original = h.mem.was[page][-1].what
++    replacement = [f"{int(x, 16) ^ ((1 << 512) - 1):0128x}" for x in original]
++    await h.back(5, old, n, PLANE, data=3)
++    await h.play(writes=write(h, 1, range(n)))
++    await h.check()
++    new = h.phys[1, PLANE]
++    assert old != new
++    await h.back(5, new, n, PLANE, data=1)
++
++    async def command(stage, result):
++        c = Read(1, 7, page << 12, 63, user=stage << 6, some=result)
++        await h.play([c])
++        await h.check()
++        assert len(c.beats) == 64 and {(b[4], b[3]) for b in c.beats} == {result or (OK, 0)}
++        return [b[5] for b in c.beats]
++
++    await command(0, (RETRY, 1))
++    await command(1, (RETRY, 2))
++    await h.play(writes=h.unit(page, port=0, data=replacement))
++    await h.check()
++    await command(2, (RETRY, 1))
++    data = await command(1, None)
++    assert data == replacement and all(x != y for x, y in zip(data, original))
++    assert await lost_in(h, 1) == 0 and (await h.smart())["lost"] == 0
++    dut._log.info("HOST_REWRITE 64 changed beats checked, 0 stale, 0 lost")
++
++
++async def newest(h, since):
++    """Physical block of the last page 0 that was programmed in this plane since that line of the log of the core dies."""
++    await h.flushed()
++    h.dies += h.nand()
++    return [int(l[2]) >> PL_LG + BLK_LG for l in h.dies[since:] if l[0] == "P" and int(l[2]) & NP - 1 == PLANE and not int(l[2]) >> PL_LG & PAGES - 1][-1]
++
++
++@cocotb.test()
++async def arrival(dut):
++    """The usual case of a refresh: the copy of a page that is there needs read level 1, the copy that is being written can be read at level 0
++    and at no other. One read of each page, a little before or after its write arrives. Which of them are answered with 0x4?"""
++    h = await begin(dut)
++    await h.play(writes=write(h, 1, range(PAGES)))
++    await h.check()
++    x, tprog = h.phys[1, PLANE], h.cfg["cfg_tprog"]
++    first, last, step = (int(v) for v in os.environ.get("GAPS", "-1700,1300,100").split(","))
++    gaps, rows_ = list(range(first, last + 1, step)), []
++    while gaps:
++        now, gaps = gaps[:PAGES - 1], gaps[PAGES - 1:]
++        for n in range(1, PAGES):
++            await h.back(5, x, n, PLANE, data=1)
++        since = len(h.dies)
++        await h.play(writes=write(h, 1, [0]))
++        y = await newest(h, since)
++        for n in range(1, PAGES):
++            await h.back(5, y, n, PLANE, data=8)
++        for n, gap in enumerate(now, 1):
++            right = h.mem.was[page_of(1, n, PLANE)][-1].what
++            since = len(h.dies)
++            w = write(h, 1, [n])
++            c = Read(1, 7, page_of(1, n, PLANE) << 12, 63, gap=max(gap, 0))
++            w[0].gap = max(-gap, 0)
++            await h.play([c], w)
++            await h.flushed()
++            h.log.step()
++            h.dies += h.nand()
++            codes = Counter((b[4], b[3]) for b in c.beats)
++            good = all(b[5] == right[k] for k, b in enumerate(c.beats))
++            what = " ".join({"S": f"{'old' if int(l[2]) >> PL_LG + BLK_LG == x else 'new'}{l[3]}", "P": "PROG"}.get(l[0], l[0])
++                            for l in h.dies[since:] if int(l[2]) & NP - 1 == PLANE and int(l[2]) >> PL_LG & PAGES - 1 == n)
++            rows_.append((gap, dict(codes), good))
++            dut._log.info(f"read {gap:5} cycles after the write: {dict(codes)}, right {good}; answered {c.beats[0][0] - c.t} cycles after it was accepted; {what}")
++        for n in range(len(now) + 1, PAGES):
++            await h.play(writes=write(h, 1, [n]))
++        await h.play([Read(1, 9, page_of(1, k, PLANE) << 12, 63) for k in range(PAGES)])        # all is over: every page is good at its new place
++        await h.flushed()
++        h.log.step()
++        after = [c for c in h.log.reads if len(c.beats) == c.len + 1][-PAGES:]
++        assert all(b[4] == OK for c in after for b in c.beats) and len(after) == PAGES, "a page at its new place cannot be read"
++        h.log.reads.clear()
++        x = y
++    lost = [g for g, codes, good in rows_ if any(k[0] == UECC for k in codes)]
++    dut._log.info(f"{len(lost)} of {len(rows_)} reads were answered with 0x4 although the page could be read at both places all the time, tPROG {tprog}: {lost}")
++    assert not lost
++
++
++@cocotb.test()
++async def refresh_moved(dut):
++    """Random reads while a block of every plane is written again with the data it holds (KEEP). Of 1,000 pages SHIFT need another level than 0,
++    one of 1 to 3, and four levels are allowed: so every page can be read at every moment. How many reads get 0x4?"""
++    h = await Host(dut, cfg_tr=200, cfg_tprog=int(os.environ.get("TPROG", 800)), cfg_ters=2000).power_up()
++    await h.enable()
++    await h.tables_saved()
++    await h.wr("BLKCFG", 0x21)
++    h.mem.keep = True
++    await h.set(cfg_shift_pm=int(os.environ.get("SHIFT", 300)), cfg_shift_max=3)
++    pages = [page_of(1, n, p) for n in range(PAGES) for p in range(NP)]
++    await h.play(writes=[c for page in pages for c in h.unit(page, port=page & 3)])
++    await h.check()
++    have = {page: h.mem.was[page][-1].what for page in pages}
++
++    async def count(name):
++        await h.flushed()
++        h.log.step()
++        n = Counter()
++        for c in h.log.reads:
++            if len(c.beats) != c.len + 1:
++                continue
++            page, first = c.addr >> 12, c.addr >> 6 & 63
++            if c.user & 3 == 2 or page not in have:             # ADMIN commands
++                continue
++            codes = {b[4] for b in c.beats}
++            n["reads"] += 1
++            n["with 0x4"] += UECC in codes
++            n["with another error"] += bool(codes - {OK, UECC})
++            n["wrong data without an error"] += any(b[4] == OK and b[5] != have[page][first + k] for k, b in enumerate(c.beats))
++        h.log.reads = [c for c in h.log.reads if len(c.beats) != c.len + 1]
++        dut._log.info(f"{name}: {dict(n)}; smart log lost {(await h.smart())['lost']}")
++        assert n["reads"] and not n["wrong data without an error"], n
++        return n
++    await h.play(h.spread(pages))
++    before = await count("nobody writes, every page once")
++    total = Counter()
++    for k in range(int(os.environ.get("ROUNDS", 4))):
++        await h.play(writes=[c for page in pages for c in h.unit(page, port=page & 3, data=have[page])], wait=False)
++        while int(h.d.busy_w.value):
++            await h.play(h.spread([h.rng.choice(pages) for _ in range(200)], style="any"), wait=False)
++            await h.finished(writes=False)
++        await h.finished()
++        total += await count(f"rewrite {k + 1} beside reads")
++        await h.play(h.spread(pages))
++        after = await count("nobody writes, every page once")
++        assert not after["with 0x4"], after
++        dut._log.info(f"physical blocks out of use {await h.rd('BLOCKS') >> 16}, SPARE {await h.rd('SPARE')}")
++    assert not before["with 0x4"] and not total["with 0x4"], (dict(before), dict(total))
++
++
++@cocotb.test()
++async def two_wait(dut):
++    """The old copy of page 6 needs level 1, its new copy can be read at level 0 and at no other. While page 5 is being programmed two reads
++    of this plane come, first of page 9, then of page 6, and behind them the write of page 6. Between two programs one sense of a waiting
++    read has its turn, that of page 9. So the read of page 6 begins when page 6 has just been programmed."""
++    h = await begin(dut)
++    await h.play(writes=write(h, 1, range(PAGES)))
++    await h.check()
++    x = h.phys[1, PLANE]
++    await h.back(5, x, 6, PLANE, data=1)
++    control = await look(h, "nobody writes", 6)
++    assert control == (GOOD, True), control
++    await out_of_buffers(h, 12, 13)
++    since = len(h.dies)
++    await h.play(writes=write(h, 1, range(5)))
++    y = await newest(h, since)
++    await h.back(5, y, 6, PLANE, data=8)
++    right, since = h.mem.was[page_of(1, 6, PLANE)][-1].what, len(h.dies)
++    w = write(h, 1, [5]) + write(h, 1, [6])
++    w[1].gap = int(os.environ.get("BEHIND", 400))
++    r = [Read(1, 8, page_of(1, 9, PLANE) << 12, 63, gap=300), Read(1, 7, page_of(1, 6, PLANE) << 12, 63, gap=20)]
++    await h.play(r, w)
++    await h.flushed()
++    h.log.step()
++    h.dies += h.nand()
++    for c, n in zip(r, (9, 6)):
++        dut._log.info(f"page {n}: accepted {c.t - w[0].t} cycles after the write of page 5, answered {c.beats[0][0] - w[0].t}..{c.beats[-1][0] - w[0].t}, "
++                      f"(status, info): beats {dict(Counter((b[4], b[3]) for b in c.beats))}")
++    dut._log.info(f"write of page 6 accepted {w[1].t - w[0].t} cycles after that of page 5; old place block {x}, new place block {y}")
++    for l in dies(h, since):
++        dut._log.info(f"    {l}")
++    codes = dict(Counter((b[4], b[3]) for b in r[1].beats))
++    await out_of_buffers(h, 12, 13)
++    again = await look(h, "the same read once more", 6)
++    assert again == (GOOD, True), again
++    assert codes == GOOD and all(b[5] == right[k] for k, b in enumerate(r[1].beats)), codes
+diff --git a/tb/hbf_top/test_hbf_top_ref.py b/tb/hbf_top/test_hbf_top_ref.py
+new file mode 100644
+index 0000000..b9bd6e6
+--- /dev/null
++++ b/tb/hbf_top/test_hbf_top_ref.py
+@@ -0,0 +1,101 @@
++"""Second set of tests for NEW-RD-1, by the second checker: cases that test_hbf_top_move.py does not hold. Every one asks for what should happen."""
++import os
++
++import cocotb
++
++from host import NB, PAGES, PL_LG, SPARES, Read
++from ref_top import UECC
++from test_hbf_top_move import GOOD, PLANE, begin, dies, look, lost_in, newest, out_of_buffers, page_of, write
++
++
++@cocotb.test()
++async def page0_without_keep(dut):
++    """KEEP = 0 as after a reset. A read of page 0 needs level 3 at its old place; between two of its levels the host writes page 0 anew.
++    The new copy can be read at level 0 and no other (+strict=1)."""
++    h = await begin(dut, keep=0)
++    wait = int(os.environ.get("WAIT", 600))
++    await h.play(writes=write(h, 1, range(PAGES)))
++    await h.check()
++    x = h.phys[1, PLANE]
++    for b in range(NB + SPARES):
++        await h.back(5, b, 0, PLANE, data=3 if b == x else 8)
++    first = await look(h, "1. page 0 at its old place, nobody writes", 0)
++    assert first == (GOOD, True), first
++    await out_of_buffers(h, 8, 9)
++    got = await look(h, f"2. page 0 is written {wait} cycles after the read", 0, wait, wpage=0)
++    lost = await lost_in(h, 1)
++    await out_of_buffers(h, 8, 9)
++    again = await look(h, "3. the same read once more", 0)
++    dut._log.info(f"old block {x}: {lost} lost pages counted for the block that holds it now; smart log lost {(await h.smart())['lost']}, "
++                  f"error log {await h.errors()}")
++    assert again == (GOOD, True), again
++    assert got == (GOOD, True) and lost == 0, (got[0], lost)
++
++
++@cocotb.test()
++async def hot_block(dut):
++    """The usual reason for a refresh: the block has been read more often than RDLIM. The same scene as level_kept.
++    A false loss is not booked on the new block here: rtl/hbf/hbf_blk_eng.sv leaves it out while the block is marked `over`."""
++    h = await begin(dut)
++    n, wait = 5, int(os.environ.get("WAIT", 600))
++    await h.wr("RDLIM", 4)
++    await h.play(writes=write(h, 1, range(PAGES)))
++    await h.check()
++    x = h.phys[1, PLANE]
++    for k in range(3):                                          # more than 4 senses of the block
++        await h.play([Read(1, 9, page_of(1, k, PLANE) << 12, 63) for k in range(6, 12)])
++    entry = await h.access(0x10000 + 8 * (1 << PL_LG | PLANE) + 4), await h.access(0x10000 + 8 * (1 << PL_LG | PLANE))
++    dut._log.info(f"entry of the block before the rewrite: {entry[0]:08x} {entry[1]:08x}")
++    codes = []
++    pages = [5, 7]
++    for n in pages:
++        await h.back(5, x, n, PLANE, data=3)
++    since = len(h.dies)
++    await h.play(writes=write(h, 1, range(5)))
++    y = await newest(h, since)
++    for n in pages:
++        await h.back(5, y, n, PLANE, data=1)
++    for n in pages:
++        codes.append(await look(h, f"page {n} moves", n, wait))
++        await h.play(writes=write(h, 1, [n + 1]))
++    lost = await lost_in(h, 1)
++    entry = await h.access(0x10000 + 8 * (1 << PL_LG | PLANE) + 4), await h.access(0x10000 + 8 * (1 << PL_LG | PLANE))
++    dut._log.info(f"old block {x}, new block {y}: entry now {entry[0]:08x} {entry[1]:08x}, {lost} lost pages counted, answers {[c[0] for c in codes]}")
++    await h.play(writes=write(h, 1, range(9, PAGES)))
++    dut._log.info(f"rewrite finished: {await lost_in(h, 1)} lost pages counted; smart log lost {(await h.smart())['lost']}")
++    for k in range(2):                                          # the next refresh of this block
++        await h.play(writes=write(h, 1, range(PAGES)))
++        dut._log.info(f"after rewrite {k + 1}: physical blocks out of use {await h.rd('BLOCKS') >> 16}, SPARE {await h.rd('SPARE')}")
++    # status 5 with info 1 is right here: it says that the block has been read more often than RDLIM
++    assert all(good and UECC not in {s for s, _ in c} for c, good in codes), f"two good pages were answered with {[c[0] for c in codes]}"
++    assert lost == 0, f"{lost} losses booked"
++
++
++@cocotb.test()
++async def pages_go_back(dut):
++    """The rewrite fails at page 6 of the new block. The host starts again with page 0: with its DONE the pages 1..5 are read from the old block
++    again, all at once. A read of page 3, between two levels at that moment."""
++    h = await begin(dut)
++    n, wait = 3, int(os.environ.get("WAIT", 600))
++    await h.play(writes=write(h, 1, range(PAGES)))
++    await h.check()
++    x = h.phys[1, PLANE]
++    since = len(h.dies)
++    await h.play(writes=write(h, 1, range(6)))
++    y = await newest(h, since)
++    await h.back(3, y, 0, PLANE, data=1)                        # from now on every program in this block fails
++    w = write(h, 1, [6])
++    await h.play(writes=w)
++    await h.flushed()
++    h.log.step()
++    dut._log.info(f"old block {x}, new block {y}; program of page 6: {w[0].status}/{w[0].info}")
++    await h.back(3, y, 0, PLANE, data=0)
++    await h.back(5, y, n, PLANE, data=3)                        # where it is now
++    await h.back(5, x, n, PLANE, data=8)                        # where it will be: level 0 only
++    first = await look(h, "1. nobody writes", n)
++    await out_of_buffers(h, 8, 9)
++    got = await look(h, f"2. page 0 is written {wait} cycles after the read of page {n}", n, wait, wpage=0)
++    lost = await lost_in(h, 1)
++    dut._log.info(f"{lost} lost pages counted for the block that holds page 0 now; smart log lost {(await h.smart())['lost']}")
++    assert first == (GOOD, True), first
++    assert got == (GOOD, True) and lost == 0, (got, lost)
+diff --git a/tb/hbf_die/test_pending_start.py b/tb/hbf_die/test_pending_start.py
+new file mode 100644
+index 0000000..dfff8e6
+--- /dev/null
++++ b/tb/hbf_die/test_pending_start.py
+@@ -0,0 +1,41 @@
++"""End-to-end gating of a pending host read during BUCR 01.
++The generator holds demand from before link startup. It follows the project
++host contract and drives ARVALID only after activation. The checks observe
++real AR handshakes at the host slice. They do not model a noncompliant peer.
++"""
++import cocotb
++from cocotb.triggers import Timer
++from host import BUCR, RESET_KEY, SC_OK, ST_ACTIVE, Die
++
++
++@cocotb.test()
++async def pending_read(dut):
++    die = Die(dut)
++    await die.power_up()
++    dut.tr_ports.value, dut.tr_mo.value = 1, 1
++    dut.tr_len.value, dut.tr_wr_pm.value, dut.tr_units.value = 1, 0, 0
++    dut.tr_gap_pm.value, dut.tr_stall_pm.value = 0, 0
++
++    for c in die.all:
++        def totals():
++            return tuple(die.get(key,c) for key in ("n_sent","n_rd","n_lost","n_refused","n_open"))
++        for late in (100,500,1500,3000):
++            assert (await die.wr(c,BUCR,RESET_KEY | 1,mmio=1))[0] == SC_OK
++            die.put("h_adp_on",0,c)
++            await die.until(lambda: die.get("h_state",c)!=ST_ACTIVE,50_000,"link to go down",20)
++            await die.host_down(c)
++            start = totals()
++            die.traffic(1,c)
++            # Hold the remote link in reset with one pending request.
++            await Timer(late,"ns")
++            assert totals()==start and not die.get("h_ready",c), (late,start,totals())
++            await die.host_up(c)
++            await die.link_up(c)
++            await die.until(lambda: die.get("n_open",c)!=0,1000,"first read accepted",1)
++            await die.drain(c)
++            await Timer(250,"ns")
++            sent,read,lost,refused,opened = totals()
++            # n_sent is {write beats, read requests, write requests}.
++            assert (sent-start[0],read-start[1],lost-start[2],refused-start[3],opened) == (1<<32,1,0,0,0), (start,totals())
++            dut._log.info(f"PENDING_READ ch={c} delay_ns={late} early=0 accepted=1 returned=1 lost=0 refused=0")
++    die.quiet_check()
+diff --git a/fpga/kv260/Makefile b/fpga/kv260/Makefile
+new file mode 100644
+index 0000000..b01e8e6
+--- /dev/null
++++ b/fpga/kv260/Makefile
+@@ -0,0 +1,26 @@
++# make -C fpga/kv260 stage sim
++ROOT := ../..
++BUILD := $(ROOT)/build/kv260
++STAGE := $(BUILD)/stage
++OUT := $(BUILD)/out
++PKG := $(BUILD)/package
++RTL := $(ROOT)/rtl/hbf/hbf_pkg.sv $(ROOT)/rtl/hbf/hbf_rd_plane.sv \
++       $(ROOT)/rtl/ucie/ucie_adapter_pkg.sv probe.sv kv260_probe.v
++APP := kv260-hbf-probe
++
++.PHONY: stage sim package
++stage:
++	mkdir -p $(STAGE) $(OUT)
++	cp $(RTL) build.tcl $(STAGE)/
++
++sim: $(ROOT)/sources/crc_gen.vs
++	mkdir -p $(BUILD)/sim
++	verilator --binary -CFLAGS -std=c++20 --timing --assert --timescale 1ns/1ps -j 3 \
++	  --Mdir $(BUILD)/sim --top-module probe_tb $(RTL) $< probe_tb.sv
++	$(BUILD)/sim/Vprobe_tb
++
++package: $(OUT)/$(APP).bit.bin
++	mkdir -p $(PKG)
++	dtc -@ -I dts -O dtb -o $(PKG)/$(APP).dtbo probe.dts
++	cp $(OUT)/$(APP).bit.bin test_probe.c run_board_test.sh shell.json $(PKG)/
++	cd $(PKG) && shasum -a 256 $(APP).bit.bin $(APP).dtbo shell.json test_probe.c run_board_test.sh > SHA256SUMS
+diff --git a/fpga/kv260/build.tcl b/fpga/kv260/build.tcl
+new file mode 100644
+index 0000000..589c6ba
+--- /dev/null
++++ b/fpga/kv260/build.tcl
+@@ -0,0 +1,106 @@
++if {[llength $argv] != 3} {
++    error "usage: build.tcl <staged-sources> <board-repo> <build-dir>"
++}
++lassign $argv source_dir board_repo build_dir
++set source_dir [file normalize $source_dir]
++set board_repo [file normalize $board_repo]
++set build_dir [file normalize $build_dir]
++file mkdir $build_dir
++
++set part xck26-sfvc784-2LV-c
++set_param general.maxThreads 1
++set_param board.repoPaths [list $board_repo]
++set board [get_board_parts -quiet xilinx.com:kv260_som:part0:* -latest_file_version]
++if {[llength $board] != 1 || [get_property PART_NAME $board] ne $part} {
++    error "Expected the KV260 board definition for $part, found: $board"
++}
++
++create_project kv260_hbf [file join [pwd] project] -part $part
++set_property board_part $board [current_project]
++set_property source_mgmt_mode All [current_project]
++foreach filename {hbf_pkg.sv hbf_rd_plane.sv ucie_adapter_pkg.sv probe.sv kv260_probe.v} {
++    add_files [file join $source_dir $filename]
++}
++update_compile_order -fileset sources_1
++create_bd_design kv260_hbf
++
++create_bd_cell -type ip -vlnv xilinx.com:ip:zynq_ultra_ps_e:3.4 ps
++apply_bd_automation -rule xilinx.com:bd_rule:zynq_ultra_ps_e \
++    -config {apply_board_preset "1"} [get_bd_cells ps]
++set_property -dict {
++    CONFIG.PSU__USE__M_AXI_GP0 1
++    CONFIG.PSU__USE__M_AXI_GP1 0
++    CONFIG.PSU__USE__M_AXI_GP2 0
++    CONFIG.PSU__FPGA_PL0_ENABLE 1
++    CONFIG.PSU__CRL_APB__PL0_REF_CTRL__FREQMHZ 100
++} [get_bd_cells ps]
++
++create_bd_cell -type ip -vlnv xilinx.com:ip:smartconnect:1.0 axi
++set_property -dict {CONFIG.NUM_SI 1 CONFIG.NUM_MI 1 CONFIG.NUM_CLKS 1} [get_bd_cells axi]
++create_bd_cell -type ip -vlnv xilinx.com:ip:axi_gpio:2.0 gpio
++set_property -dict {
++    CONFIG.C_IS_DUAL 1 CONFIG.C_GPIO_WIDTH 32 CONFIG.C_GPIO2_WIDTH 32
++    CONFIG.C_ALL_OUTPUTS 1 CONFIG.C_ALL_INPUTS_2 1
++    CONFIG.C_DOUT_DEFAULT 0x00020000
++} [get_bd_cells gpio]
++create_bd_cell -type ip -vlnv xilinx.com:ip:proc_sys_reset:5.0 reset
++create_bd_cell -type ip -vlnv xilinx.com:ip:xlconstant:1.1 locked
++set_property CONFIG.CONST_VAL 1 [get_bd_cells locked]
++create_bd_cell -type module -reference kv260_probe probe
++
++connect_bd_intf_net [get_bd_intf_pins ps/M_AXI_HPM0_FPD] [get_bd_intf_pins axi/S00_AXI]
++connect_bd_intf_net [get_bd_intf_pins axi/M00_AXI] [get_bd_intf_pins gpio/S_AXI]
++connect_bd_net [get_bd_pins ps/pl_clk0] [get_bd_pins ps/maxihpm0_fpd_aclk] \
++    [get_bd_pins axi/aclk] [get_bd_pins gpio/s_axi_aclk] \
++    [get_bd_pins reset/slowest_sync_clk] [get_bd_pins probe/clk]
++connect_bd_net [get_bd_pins ps/pl_resetn0] [get_bd_pins reset/ext_reset_in]
++connect_bd_net [get_bd_pins locked/dout] [get_bd_pins reset/dcm_locked]
++connect_bd_net [get_bd_pins reset/interconnect_aresetn] [get_bd_pins axi/aresetn]
++connect_bd_net [get_bd_pins reset/peripheral_aresetn] [get_bd_pins gpio/s_axi_aresetn]
++connect_bd_net [get_bd_pins reset/peripheral_reset] [get_bd_pins probe/reset]
++connect_bd_net [get_bd_pins gpio/gpio_io_o] [get_bd_pins probe/control]
++connect_bd_net [get_bd_pins gpio/gpio2_io_i] [get_bd_pins probe/status]
++
++assign_bd_address -target_address_space [get_bd_addr_spaces ps/Data] \
++    -offset 0xa0000000 -range 64K [get_bd_addr_segs gpio/S_AXI/Reg]
++validate_bd_design
++save_bd_design
++set bd [get_files kv260_hbf.bd]
++set_property synth_checkpoint_mode None $bd
++generate_target all $bd
++add_files [make_wrapper -files $bd -top]
++set top kv260_hbf_wrapper
++set_property top $top [current_fileset]
++update_compile_order -fileset sources_1
++
++synth_design -top $top -part $part
++write_checkpoint [file join $build_dir synth.dcp]
++opt_design
++place_design
++write_checkpoint [file join $build_dir placed.dcp]
++route_design
++write_checkpoint [file join $build_dir routed.dcp]
++report_route_status -file [file join $build_dir route.rpt]
++report_timing_summary -file [file join $build_dir timing.rpt]
++report_utilization -file [file join $build_dir utilization.rpt]
++report_drc -file [file join $build_dir drc.rpt]
++
++foreach delay_type {max min} {
++    set paths [get_timing_paths -delay_type $delay_type -max_paths 1]
++    if {[llength $paths] != 1 || [get_property SLACK $paths] < 0} {
++        error "Missing or failing $delay_type timing"
++    }
++    puts "KV260 $delay_type timing slack: [get_property SLACK $paths] ns"
++}
++set route_status [report_route_status -return_string]
++if {![regexp {nets with routing errors[^:]*:\s*0\s*:} $route_status]} {
++    error "Routing did not close"
++}
++write_bitstream [file join $build_dir kv260-hbf-probe.bit]
++
++set image [file join $build_dir kv260-hbf-probe.bit]
++set bif [file join $build_dir probe.bif]
++set fd [open $bif w]
++puts $fd "all: {\n    \[destination_device = pl\] $image\n}"
++close $fd
++exec bootgen -image $bif -arch zynqmp -o $image.bin -w -process_bitstream bin
+diff --git a/fpga/kv260/host_retry_tb.sv b/fpga/kv260/host_retry_tb.sv
+new file mode 100644
+index 0000000..3b8af4a
+--- /dev/null
++++ b/fpga/kv260/host_retry_tb.sv
+@@ -0,0 +1,28 @@
++// Standalone K26 host-retry regression for XSim. No external spec attachment.
++`timescale 1ns/1ps
++module host_retry_tb;
++    logic clk = 0, reset = 1;
++    logic [31:0] control = 0;
++    wire [31:0] status;
++    kv260_probe dut (.*);
++    always #5 clk = !clk;
++    integer kind;
++    reg [15:0] expected;
++    initial begin
++        for (kind = 0; kind < 4; kind = kind+1) begin
++            reset = 1;
++            repeat (4) @(negedge clk);
++            reset = 0;
++            control = (kind << 28) | (1 << 27) | (1 << 23) | (1 << 22) |
++                      (((kind & 1) ? 2 : 1) << 19);
++            repeat (64) @(negedge clk);
++            expected = (kind & 1) ? 16'ha88a : 16'ha848;
++            if (status[31:16] !== expected)
++                $fatal(1, "invalidation=%0d expected=%h actual=%h",kind,expected,status[31:16]);
++            $display("HOST_RETRY kind=%0d levels=%0d/%0d/%0d status=%h",kind,
++                     status[21:19],status[18:16],status[24:22],status[31:16]);
++        end
++        $display("PASS 4 host invalidations");
++        $finish;
++    end
++endmodule
+diff --git a/fpga/kv260/kv260_probe.v b/fpga/kv260/kv260_probe.v
+new file mode 100644
+index 0000000..b1b76e1
+--- /dev/null
++++ b/fpga/kv260/kv260_probe.v
+@@ -0,0 +1,11 @@
++// IP Integrator module references use a Verilog top in Vivado 2022.2.
++`default_nettype none
++module kv260_probe (
++    input  wire        clk,
++    input  wire        reset,
++    input  wire [31:0] control,
++    output wire [31:0] status
++);
++    probe impl (.clk(clk), .reset(reset), .control(control), .status(status));
++endmodule
++`default_nettype wire
+diff --git a/fpga/kv260/probe.dts b/fpga/kv260/probe.dts
+new file mode 100644
+index 0000000..56c0742
+--- /dev/null
++++ b/fpga/kv260/probe.dts
+@@ -0,0 +1,34 @@
++/dts-v1/;
++/plugin/;
++
++/ {
++    fragment@0 {
++        target = <&fpga_full>;
++        __overlay__ {
++            firmware-name = "kv260-hbf-probe.bit.bin";
++        };
++    };
++
++    fragment@1 {
++        target = <&amba>;
++        __overlay__ {
++            #address-cells = <2>;
++            #size-cells = <2>;
++
++            gpio@a0000000 {
++                compatible = "xlnx,xps-gpio-1.00.a";
++                reg = <0 0xa0000000 0 0x10000>;
++                clocks = <&zynqmp_clk 71>;
++                clock-names = "s_axi_aclk";
++                gpio-controller;
++                #gpio-cells = <2>;
++                xlnx,is-dual = <1>;
++                xlnx,gpio-width = <32>;
++                xlnx,gpio2-width = <32>;
++                xlnx,dout-default = <0x20000>;
++                xlnx,tri-default = <0>;
++                xlnx,tri-default-2 = <0xffffffff>;
++            };
++        };
++    };
++};
+diff --git a/fpga/kv260/probe.sv b/fpga/kv260/probe.sv
+new file mode 100644
+index 0000000..74de664
+--- /dev/null
++++ b/fpga/kv260/probe.sv
+@@ -0,0 +1,128 @@
++// One HBF read plane and one UCIe Format 6 half, driven through AXI GPIO.
++// Hold the request fields stable until done. Reset between transactions.
++`default_nettype none
++module probe (
++    input  wire        clk,
++    input  wire        reset,
++    input  wire [31:0] control,
++    output logic [31:0] status
++);
++    import ucie_adapter_pkg::*;
++    wire rst_n = !(reset || control[17]);
++    wire push = control[16];
++    wire start = control[23];
++    wire [2:0] readable_at = control[21:19];
++    wire [15:0] header = hdr_build(PID_DATA, control[25:24], control[7:0]);
++
++    // Shift 63 little-endian halfwords into the real adapter CRC network.
++    logic [BODY_W-1:0] body;
++    logic [5:0] words;
++    logic prev_push;
++    always_ff @(posedge clk) begin
++        if (!rst_n) begin
++            prev_push <= 0;
++            words <= 0;
++            body <= '0;
++        end else begin
++            prev_push <= push;
++            if (push && !prev_push && words < 63) begin
++                body <= {control[15:0], body[BODY_W-1:16]};
++                words <= words + 1'b1;
++            end
++        end
++    end
++
++    // Resolve one page, inject a waiting writer at the first sense and
++    // return an ECC failure until the requested level. No NAND pins needed.
++    typedef enum logic [3:0] {IDLE, ASK, LOOKUP, REPLY, SENSE, TRANSFER, FILL, CHECK, DONE, INVALIDATE, NEXT} state_t;
++    state_t state;
++    wire ck_rq, ck_e, sn_rq, sn_e, xf_rq, xf_e, rd_lat;
++    wire [1:0] full, bad;
++    wire [1:0][2:0] lvl;
++    logic entry, writer, released_early;
++    wire sense = state == SENSE && sn_rq;
++    wire fill = state == FILL;
++    wire [2:0] level = lvl[entry];
++    wire [15:0] data_out = control[26] ? header : crc_body(body);
++    // After a failed stage 1 request, invalidate the same row, a neighbour,
++    // its entire block or another block. Observe the actual selected levels.
++    wire remap = control[27];
++    wire [1:0] which = control[29:28];
++    logic [1:0] phase;
++    logic [2:0] first_lvl, second_lvl;
++    wire [2:0] requested = !remap ? 0 : phase == 1 ? 2 : 1;
++    wire inv_next = remap && state == CHECK && phase == 0;
++    wire [15:0] inv_row = which == 0 ? 16'd6 : which == 3 ? 16'd1031 : 16'd7;
++    wire missed = remap ? level != readable_at : level < readable_at;
++    wire [1:0] done = state == CHECK && full[entry] ? (2'b01 << entry) : 2'b00;
++
++    always_ff @(posedge clk) begin
++        if (!rst_n) begin
++            state <= IDLE;
++            entry <= 0;
++            writer <= 0;
++            released_early <= 0;
++            phase <= 0;
++            first_lvl <= 0;
++            second_lvl <= 0;
++            status <= 0;
++        end else begin
++            status <= {4'ha, state == DONE, released_early, bad[entry], level,
++                       remap ? {first_lvl,second_lvl} : words, data_out};
++            if (writer && !full[entry] && !rd_lat) released_early <= 1;
++            case (state)
++                IDLE: if (start) state <= ASK;
++                ASK: state <= LOOKUP;
++                LOOKUP: if (ck_rq) begin
++                    entry <= ck_e;
++                    state <= REPLY;
++                end
++                REPLY: state <= SENSE;
++                SENSE: if (sense) begin
++                    if (sn_e != entry) released_early <= 1;
++                    writer <= 1;
++                    state <= TRANSFER;
++                end
++                TRANSFER: if (xf_rq) begin
++                    if (xf_e != entry) released_early <= 1;
++                    state <= FILL;
++                end
++                FILL: state <= CHECK;
++                CHECK: if (!full[entry]) state <= SENSE;
++                       else if (remap && phase == 0) begin
++                           first_lvl <= level;
++                           if (!bad[entry]) released_early <= 1;
++                           writer <= 0;
++                           phase <= 1;
++                           state <= INVALIDATE;
++                       end else if (remap && phase == 1) begin
++                           second_lvl <= level;
++                           writer <= 0;
++                           phase <= 2;
++                           state <= bad[entry] ? NEXT : DONE;
++                       end else state <= DONE;
++                INVALIDATE, NEXT: state <= ASK;
++                DONE: state <= DONE;
++                default: state <= IDLE;
++            endcase
++        end
++    end
++
++    hbf_rd_plane #(.NP_Q(0)) plane (
++        .clk, .rst_n, .cfg_retry_host(control[22]), .cfg_max_lvl(3'd3),
++        .cfg_gather(1'b0), .go_all(1'b0),
++        .n_row(inv_next ? inv_row : 16'd6), .n_blk(inv_next && which[1]), .n_stage(requested),
++        .q_ask(state == ASK), .q_inv(state == INVALIDATE), .q_twin(1'b0),
++        .q_row(16'd6), .q_stage(requested), .q_batch(1'b0), .q_queued(1'b0),
++        .a_hit(), .a_yes(), .a_room(), .a_e(), .done,
++        .np_idle(state != TRANSFER), .np_data(state == TRANSFER),
++        .wr_busy(writer), .rd_pend(), .rd_lat,
++        .ck_rq, .ck_e, .ck_ld(state == LOOKUP && ck_rq),
++        .sn_rq, .sn_e, .sn_ld(sense), .xf_rq, .xf_e, .xf_ld(state == TRANSFER && xf_rq),
++        .kr_valid(state == REPLY), .kr_e(entry), .kr_retired(1'b0), .kr_over(1'b0),
++        .kr_blank(1'b0), .kr_pend(1'b0), .kr_part(1'b0),
++        .fe_valid(fill), .fe_e(entry), .fe_last(fill), .fe_bad(remap && phase == 0 ? 1'b1 : missed),
++        .dd_valid(1'b0), .dd_e(1'b0), .full, .held_any(), .row(), .lvl, .over(), .err(), .bad, .dead()
++    );
++endmodule
++`default_nettype wire
+diff --git a/fpga/kv260/probe_tb.sv b/fpga/kv260/probe_tb.sv
+new file mode 100644
+index 0000000..1b3f9c6
+--- /dev/null
++++ b/fpga/kv260/probe_tb.sv
+@@ -0,0 +1,66 @@
++// Use the original crc_gen.vs attachment from the local UCIe 3.0 PDF.
++`timescale 1ns/1ps
++module probe_tb;
++    import ucie_adapter_pkg::*;
++    bit clk = 0;
++    bit reset = 1;
++    logic [31:0] control;
++    wire [31:0] status;
++    logic [1007:0] message;
++    wire [15:0] golden;
++    always #5 clk = !clk;
++    kv260_probe dut (.*);
++    crc_gen reference_crc (.data_in({16'b0, message}), .crc_out(golden));
++
++    task automatic drive(input logic [31:0] value);
++        control = value;
++        repeat (3) @(negedge clk);
++    endtask
++
++    initial begin
++        drive(0);
++        reset = 0;
++        // The two linear CRC maps agree iff all their basis columns agree.
++        for (int i = 0; i < 1008; i++) begin
++            message = 1008'b1 << i;
++            #1;
++            if (crc_body(message) !== golden) $fatal(1, "CRC at bit %0d", i);
++        end
++        for (int i = 0; i < 126; i++) message[8*i +: 8] = 8'(i);
++        @(negedge clk);
++        drive(1 << 17);
++        for (int i = 0; i < 63; i++) begin
++            drive(32'(message[16*i +: 16]));
++            drive(32'(message[16*i +: 16]) | (1 << 16));
++        end
++        if (status[21:0] !== {6'd63, golden} || golden !== 16'h229d) $fatal(1, "CRC load");
++        for (int kind = 0; kind < 3; kind++) begin
++            for (int n = 1; n <= 255; n++) begin
++                drive((1 << 26) | (kind << 24) | n);
++                if (status[15:0] !== {2'b00, kind[1:0], n[3:0], 4'hc, n[7:4]}) $fatal(1, "header");
++                if (hdr_kind(status[15:0]) != kind[1:0] || hdr_num(status[15:0]) != n[7:0])
++                    $fatal(1, "header decode");
++            end
++        end
++        for (int host = 0; host < 2; host++) begin
++            for (int target = 0; target <= 7; target++) begin
++                automatic int last = host != 0 ? 0 : target > 3 ? 3 : target;
++                drive(1 << 17);
++                drive((1 << 23) | (host << 22) | (target << 19));
++                repeat (40) @(negedge clk);
++                if (status[31:22] !== {4'ha, 1'b1, 1'b0, target > last, last[2:0]})
++                    $fatal(1, "host=%0d level=%0d status=%h", host, target, status);
++            end
++        end
++        for (int kind = 0; kind < 4; kind++) begin
++            automatic logic [2:0] final_level = kind[0] ? 3'd2 : 3'd1;
++            drive(1 << 17);
++            drive((kind << 28) | (1 << 27) | (1 << 23) | (1 << 22) | (32'(final_level) << 19));
++            repeat (64) @(negedge clk);
++            if (status[31:16] !== {4'ha, 3'b100, final_level, 3'd1, kind[0] ? 3'd2 : 3'd0})
++                $fatal(1, "host retry invalidation=%0d status=%h",kind,status);
++        end
++        $display("PASS 1008 reference CRC columns, 63 words, 765 headers, 16 read outcomes, 4 host invalidations");
++        $finish;
++    end
++endmodule
+diff --git a/fpga/kv260/run_board_test.sh b/fpga/kv260/run_board_test.sh
+new file mode 100644
+index 0000000..5066abb
+--- /dev/null
++++ b/fpga/kv260/run_board_test.sh
+@@ -0,0 +1,86 @@
++#!/usr/bin/env bash
++# Only switch an idle KV260 with the standard starter firmware loaded.
++set -euo pipefail
++[[ $EUID == 0 ]] || { echo 'Run with sudo on the KV260.' >&2; exit 1; }
++cd "$(dirname "$0")"
++app=kv260-hbf-probe
++previous=k26-starter-kits
++region=/proc/device-tree/fpga-full
++overlays=/sys/kernel/config/device-tree/overlays
++package=/lib/firmware/xilinx/$app
++state=/sys/class/fpga_manager/fpga0/state
++grep -aq KV260 /proc/device-tree/model
++sha256sum -c SHA256SUMS
++exec 9>/run/lock/kv260-pulse-counter.lock
++flock -n 9
++
++firmware() {
++    if [[ -r $region/firmware-name ]]; then
++        tr -d '\000' < "$region/firmware-name"
++    fi
++}
++wait_for() {
++    for ((i=0; i<40; ++i)); do
++        if [[ $(firmware) == "$1" ]]; then
++            if [[ -z $1 ]] || grep -qx operating "$state"; then return 0; fi
++        fi
++        sleep 0.25
++    done
++    echo "Expected firmware '$1', found '$(firmware)'" >&2
++    return 1
++}
++check_starter() {
++    local entries=("$overlays"/*)
++    [[ $(firmware) == "$previous.bit.bin" && ${#entries[@]} == 1 &&
++       ${entries[0]} == "$overlays"/"$previous"_image_* ]] && grep -qx operating "$state"
++}
++restore() {
++    local rc=$?
++    trap - EXIT
++    trap '' INT HUP TERM
++    set +e
++    if [[ $(firmware) == "$app.bit.bin" ]]; then
++        xmutil unloadapp 0
++        wait_for "" || rc=1
++    fi
++    if [[ -z $(firmware) ]]; then
++        xmutil loadapp "$previous"
++    fi
++    if wait_for "$previous.bit.bin" && check_starter; then
++        echo "RESTORED $(firmware) $(cat "$state")"
++        for name in "$app.bit.bin" "$app.dtbo" shell.json; do
++            if [[ -f $package/$name ]]; then unlink "$package/$name" || rc=1; fi
++        done
++        rmdir "$package" || rc=1
++    else
++        echo "RESTORE FAILED. Check the FPGA manager before continuing." >&2
++        rc=1
++    fi
++    exit "$rc"
++}
++shopt -s nullglob
++check_starter || { echo 'Unexpected FPGA state. Leaving it unchanged.' >&2; exit 1; }
++echo "BEFORE $(firmware) $(cat "$state")"
++# mkdir fails if another installation already exists. Never replace one.
++mkdir -m 0755 "$package"
++trap restore EXIT
++trap 'exit 129' HUP
++trap 'exit 130' INT
++trap 'exit 143' TERM
++install -m 0644 "$app.bit.bin" "$app.dtbo" shell.json "$package/"
++xmutil unloadapp 0
++wait_for ""
++xmutil loadapp "$app"
++wait_for "$app.bit.bin"
++echo "LOADED $(firmware) $(cat "$state")"
++for ((i=0; i<20; ++i)); do
++    for chip in /sys/bus/gpio/devices/gpiochip*; do
++        if [[ $(readlink -f "$chip") == */a0000000.gpio/gpiochip* ]]; then
++            timeout 30 ./test_probe "/dev/${chip##*/}"
++            exit 0
++        fi
++    done
++    sleep 0.25
++done
++echo 'AXI GPIO did not appear' >&2
++exit 1
+diff --git a/fpga/kv260/shell.json b/fpga/kv260/shell.json
+new file mode 100644
+index 0000000..9f63938
+--- /dev/null
++++ b/fpga/kv260/shell.json
+@@ -0,0 +1,4 @@
++{
++  "shell_type": "XRT_FLAT",
++  "num_slots": "1"
++}
+diff --git a/fpga/kv260/test_probe.c b/fpga/kv260/test_probe.c
+new file mode 100644
+index 0000000..efb5e55
+--- /dev/null
++++ b/fpga/kv260/test_probe.c
+@@ -0,0 +1,147 @@
++// Run on the KV260 after loading the probe. Linux GPIO v1, no /dev/mem.
++#include <fcntl.h>
++#include <linux/gpio.h>
++#include <stdint.h>
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
++#include <sys/ioctl.h>
++#include <unistd.h>
++
++enum { RESET = 1u << 17, PUSH = 1u << 16, START = 1u << 23, HEADER = 1u << 26 };
++static int ctrl, status;
++
++static void checked(int rc, const char *what)
++{
++    if (rc < 0) {
++        perror(what);
++        exit(1);
++    }
++}
++
++static int channel(int chip, unsigned first, unsigned flags, unsigned initial)
++{
++    struct gpiohandle_request req = {
++        .flags = flags, .lines = 32, .consumer_label = "kv260-hbf-probe"
++    };
++    for (unsigned i = 0; i < 32; ++i) {
++        req.lineoffsets[i] = first + i;
++        req.default_values[i] = (initial >> i) & 1u;
++    }
++    checked(ioctl(chip, GPIO_GET_LINEHANDLE_IOCTL, &req), "claim channel");
++    return req.fd;
++}
++
++static void drive(uint32_t word)
++{
++    struct gpiohandle_data v = {0};
++    for (unsigned i = 0; i < 32; ++i)
++        v.values[i] = (word >> i) & 1u;
++    checked(ioctl(ctrl, GPIOHANDLE_SET_LINE_VALUES_IOCTL, &v), "drive control");
++}
++
++static void expect(const char *test, unsigned index, uint32_t mask, uint32_t expected)
++{
++    struct gpiohandle_data v;
++    uint32_t value = 0;
++    checked(ioctl(status, GPIOHANDLE_GET_LINE_VALUES_IOCTL, &v), "read status");
++    for (unsigned i = 0; i < 32; ++i)
++        value |= (uint32_t)v.values[i] << i;
++    if ((value & mask) != expected) {
++        fprintf(stderr, "%s[%u] expected %08x (mask %08x), status %08x\n",
++                test, index, expected, mask, value);
++        exit(1);
++    }
++}
++
++// Independent serial implementation, with two zero bytes after the body.
++static uint16_t crc(const uint8_t data[126])
++{
++    uint16_t state = 0;
++    for (unsigned i = 0; i < 1024; ++i) {
++        unsigned bit = i < 1008 ? (data[i / 8] >> (i % 8)) & 1u : 0;
++        unsigned feedback = (state >> 15) ^ bit;
++        state = (state << 1) ^ (feedback ? 0x8005 : 0);
++    }
++    return state;
++}
++
++int main(int argc, char **argv)
++{
++    uint8_t data[126];
++    for (unsigned i = 0; i < sizeof(data); ++i)
++        data[i] = i;
++    if (crc(data) != 0x229d) {
++        fputs("CRC reference check failed\n", stderr);
++        return 1;
++    }
++    if (argc != 2) {
++        fprintf(stderr, "usage: %s /dev/gpiochipN\n", argv[0]);
++        return 2;
++    }
++    int chip = open(argv[1], O_RDONLY | O_CLOEXEC);
++    checked(chip, "open gpiochip");
++    struct gpiochip_info info;
++    checked(ioctl(chip, GPIO_GET_CHIPINFO_IOCTL, &info), "identify GPIO");
++    if (info.lines != 64) {
++        fprintf(stderr, "unexpected GPIO width %u\n", info.lines);
++        return 1;
++    }
++    ctrl = channel(chip, 0, GPIOHANDLE_REQUEST_OUTPUT, RESET);
++    status = channel(chip, 32, GPIOHANDLE_REQUEST_INPUT, 0);
++    expect("reset", 0, UINT32_MAX, 0);
++    for (unsigned vector = 0; vector < 1010; ++vector) {
++        if (vector != 0)
++            memset(data, 0, sizeof(data));
++        if (vector >= 2) {
++            unsigned bit = vector - 2;
++            data[bit / 8] = 1u << (bit % 8);
++        }
++        drive(RESET);
++        for (unsigned i = 0; i < sizeof(data); i += 2) {
++            uint32_t word = data[i] | (data[i+1] << 8);
++            drive(word);
++            drive(word | PUSH);
++        }
++        expect("crc", vector, UINT32_MAX, 0xa03f0000u | crc(data));
++    }
++    puts("PASS CRC 1008 basis vectors, all zeros, bytes 0..125");
++    drive(RESET);
++    for (unsigned kind = 0; kind < 3; ++kind) {
++        for (unsigned n = 1; n <= 255; ++n) {
++            drive(HEADER | (kind << 24) | n);
++            uint32_t header = (kind << 12) | ((n & 15) << 8) | 0xc0 | (n >> 4);
++            expect("header", kind*256+n, UINT32_MAX, 0xa0000000u | header);
++        }
++    }
++    puts("PASS headers 765 combinations");
++    for (unsigned host = 0; host < 2; ++host) {
++        for (unsigned target = 0; target < 8; ++target) {
++            unsigned last = host ? 0 : target > 3 ? 3 : target;
++            unsigned request = (host << 22) | (target << 19);
++            drive(RESET);
++            drive(request);
++            drive(request | START);
++            usleep(100);
++            expect("read", host*8+target, 0xffc00000u,
++                   0xa8000000u | ((unsigned)(target > last) << 25) | (last << 22));
++        }
++    }
++    puts("PASS HBF read retry 16 outcomes including writer contention");
++    for (unsigned kind = 0; kind < 4; ++kind) {
++        unsigned final_level = (kind & 1) ? 2 : 1;
++        unsigned request = (kind << 28) | (1u << 27) | (1u << 22) | (final_level << 19);
++        drive(RESET);
++        drive(request);
++        drive(request | START);
++        usleep(100);
++        expect("host invalidation", kind, 0xffff0000u,
++               0xa8080000u | (final_level << 22) | ((kind & 1) << 17));
++    }
++    puts("PASS host retry after 4 invalidations: same page, neighbour, same block, other block");
++    drive(RESET);
++    close(status);
++    close(ctrl);
++    close(chip);
++    return 0;
++}

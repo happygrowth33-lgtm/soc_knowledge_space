@@ -4,7 +4,7 @@
 
 Move the page between attempts. A host retry must restart or report the change if the version changes. One of 64 transfers still returned 0x4 in the earlier test.
 
-**Review note** · In the host retry test, 1 of 64 transfers returned 0x4 after a rewrite. Agree on how to identify the page version across commands.
+**Original review note** · In the host retry test, 1 of 64 transfers returned 0x4 after a rewrite. Agree on how to identify the page version across commands.
 
 **Proposal · Blocked** · [Open in the dashboard](../../index.html#draft/NAND-ECC-03)
 
@@ -17,6 +17,14 @@ Physical design · [hbf_rd_dir](PNR-hbf_rd_dir.md) · [hbf_wr_dir](PNR-hbf_wr_di
 [HBF 0.7.0 p.41](../../raw/hbf.pdf#page=41) · [HBF 0.7.0 p.60](../../raw/hbf.pdf#page=60)
 
 Review the [subsystem test](SS-MARGIN.md) and [Blocked](V-NAND-ECC-03.md) for this requirement.
+
+## Latest engineering test
+
+**Partial** · The controller restarted two failed host retries after a matching invalidation. A neighbour write and a different block left the requested retry level unchanged.
+
+**Still open** · Define a host-visible version contract. The resident tag cannot identify past rewrites after eviction or reset.
+
+[Run evidence](../../runs/2026-12-29-retry/README.md#retry) · [All follow-ups](../retests.md)
 
 ## 설계 기록 · 적응형 읽기와 매핑 세대
 

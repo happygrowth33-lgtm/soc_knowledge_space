@@ -1,5 +1,5 @@
 PRAGMA foreign_keys = ON;
-PRAGMA user_version = 5;
+PRAGMA user_version = 6;
 CREATE TABLE metadata(key TEXT PRIMARY KEY, value TEXT NOT NULL);
 CREATE TABLE node(id TEXT PRIMARY KEY, kind TEXT, title TEXT, page TEXT);
 CREATE TABLE edge(parent TEXT REFERENCES node, relation TEXT, child TEXT REFERENCES node, PRIMARY KEY(parent,relation,child));
@@ -122,6 +122,28 @@ CREATE VIEW layout_history AS
         (SELECT value FROM metadata WHERE key='review') || '/docs/layout_state.md#L' ||
         p.report_line AS report_url
  FROM pnr p;
+CREATE TABLE followup(
+ requirement TEXT PRIMARY KEY REFERENCES requirement,
+ state TEXT NOT NULL CHECK(state IN ('Scenario passed','Partial')),
+ summary TEXT NOT NULL, remaining TEXT NOT NULL, report TEXT NOT NULL);
+CREATE TABLE physical_trial(
+ name TEXT PRIMARY KEY, block TEXT NOT NULL, corner TEXT NOT NULL CHECK(corner IN ('SS','FF')),
+ period_ps INTEGER NOT NULL CHECK(period_ps>0), setup_ps REAL NOT NULL, hold_ps REAL NOT NULL,
+ drc INTEGER NOT NULL CHECK(drc>=0), electrical INTEGER NOT NULL CHECK(electrical>=0),
+ result TEXT NOT NULL, selected INTEGER NOT NULL CHECK(selected IN (0,1)),
+ report TEXT NOT NULL, routing_report TEXT NOT NULL);
+CREATE UNIQUE INDEX selected_corner ON physical_trial(block,corner) WHERE selected;
+-- The read plane is a child experiment. Keep the parent layout status separate.
+CREATE TABLE trial_scope(block TEXT PRIMARY KEY, parent_block TEXT NOT NULL REFERENCES pnr(block));
+CREATE VIEW linked_trial AS
+ SELECT t.id AS requirement,t.block AS layout_target,p.* FROM physical_trial p
+ JOIN trial_scope s ON p.block=s.block JOIN trace t ON t.block=s.parent_block;
+CREATE VIEW blocker_review AS
+ SELECT r.id,r.ard,r.soc,r.subsystem,r.ip,r.verification,r.scope,r.verification_status,
+        coalesce(f.state,'Awaiting evidence') AS retest_status,f.summary AS measurement,
+        coalesce(f.remaining,n.note) AS next_action,f.report
+ FROM requirement r LEFT JOIN followup f ON f.requirement=r.id JOIN review_en n ON n.id=r.id
+ WHERE r.verification_status='blocked';
 CREATE VIEW architecture_trace AS
  SELECT r.ard,g.question,a.labels AS architecture_sources,a.urls AS architecture_links,g.acceptance AS architecture_pass_rule,
         r.soc,s.expectation AS soc_requirement,r.subsystem,u.title AS subsystem_name,
@@ -131,13 +153,18 @@ CREATE VIEW architecture_trace AS
         r.verification,e.expectation AS ip_pass_rule,r.scope,r.verification_status,r.implementation,n.note AS verification_note,
         (SELECT count(*) FROM evidence v WHERE v.requirement=r.id) AS baseline_evidence_count,
         r.physical_id,r.block,r.stage,r.historical_stage,l.note AS physical_review,
-        h.run AS historical_run,h.frequency AS historical_frequency,h.violations AS historical_violations,h.report_url
+        h.run AS historical_run,h.frequency AS historical_frequency,h.violations AS historical_violations,h.report_url,
+        x.retest_status,x.measurement,x.next_action,x.report AS retest_report,
+        (SELECT group_concat(t.corner || ' ' || t.result || ' (' || t.name || ')', ' / ')
+           FROM physical_trial t WHERE t.selected AND t.block=r.block) AS latest_layout
  FROM trace r JOIN architecture_goal g ON g.ard=r.ard
  JOIN architecture_en s ON s.id=r.soc JOIN architecture_en u ON u.id=r.subsystem
  JOIN subsystem_plan p ON p.subsystem=r.subsystem JOIN requirement_en e ON e.id=r.id
  JOIN architecture_basis a ON a.subject=r.ard JOIN architecture_basis b ON b.subject=r.subsystem
  JOIN architecture_basis f ON f.subject=r.ip JOIN layout_en l ON l.block=r.block
- JOIN layout_history h ON h.id=r.physical_id LEFT JOIN review_en n ON n.id=r.id;
+ JOIN layout_history h ON h.id=r.physical_id LEFT JOIN review_en n ON n.id=r.id
+ LEFT JOIN blocker_review x ON x.id=r.id;
+
 
 -- Concept-to-GDS is a second allocation tree. Only the reviewed IP ID crosses the boundary.
 CREATE TABLE sdd_input(name TEXT PRIMARY KEY, state TEXT, note TEXT, locator TEXT);

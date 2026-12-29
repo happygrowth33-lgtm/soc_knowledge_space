@@ -4,7 +4,7 @@
 
 At speed grade 3, all 16 channels must deliver at least 192 GB/s each. Measure them over the same interval and count each completed byte once.
 
-**Review note** · The adapter moved raw data at the target rate. We still need to measure useful reads on all 16 channels at once.
+**Original review note** · The adapter moved raw data at the target rate. We still need to measure useful reads on all 16 channels at once.
 
 **Baseline · Needs evidence** · [Open in the dashboard](../../index.html#req/need/rate)
 

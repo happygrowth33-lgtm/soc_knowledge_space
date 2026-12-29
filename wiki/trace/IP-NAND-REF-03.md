@@ -4,7 +4,7 @@
 
 Use the SK hynix V10 announcement as a comparison point. Confirm energy per useful byte on matched workloads before assigning a power budget.
 
-**Review note** · The comparison sample and measurement conditions are still unknown.
+**Original review note** · The comparison sample and measurement conditions are still unknown.
 
 **Proposal · Blocked** · [Open in the dashboard](../../index.html#draft/NAND-REF-03)
 

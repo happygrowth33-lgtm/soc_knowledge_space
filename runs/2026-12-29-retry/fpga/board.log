@@ -1,0 +1,17 @@
+kv260-hbf-probe.bit.bin: OK
+kv260-hbf-probe.dtbo: OK
+shell.json: OK
+test_probe.c: OK
+run_board_test.sh: OK
+test_probe: OK
+BEFORE k26-starter-kits.bit.bin operating
+LOADED kv260-hbf-probe.bit.bin operating
+PASS CRC 1008 basis vectors, all zeros, bytes 0..125
+PASS headers 765 combinations
+PASS HBF read retry 16 outcomes including writer contention
+PASS host retry after 4 invalidations: same page, neighbour, same block, other block
+k26-starter-kits: loaded to slot 0
+RESTORED k26-starter-kits.bit.bin operating
+operating
+k26-starter-kits_image_1
+BOOT_UNCHANGED

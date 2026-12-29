@@ -4,7 +4,7 @@
 
 Compare the reported link capability with the format both ends selected. Confirm how firmware reaches the standard registers from the local address map.
 
-**Review note** · Map the project registers to the standard Link Capability fields.
+**Original review note** · Map the project registers to the standard Link Capability fields.
 
 **Proposal · Blocked** · [Open in the dashboard](../../index.html#draft/UCIE-DISC)
 

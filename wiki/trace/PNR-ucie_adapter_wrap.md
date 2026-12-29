@@ -4,7 +4,7 @@
 
 Bring up the link, check CRCs and replay transfers after errors.
 
-**Review note** · Repeat synthesis and routing after changes to the header and CRC input order.
+**Original review note** · Repeat synthesis and routing after changes to the header and CRC input order.
 
 Last ASAP7 stage · clock tree · [Open block history](../../index.html#pnr/ucie_adapter_wrap)
 

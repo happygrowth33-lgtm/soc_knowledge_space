@@ -1,5 +1,7 @@
 # 후속 검증 기록
 
+**Later run** · [The December 29 retests](retests.md) cover the host rewrite, 1,024 starts per link configuration, a physical KV260 diagnostic and extracted timing. The results below describe the earlier runs.
+
 [기계 판독 실행 요약](../data/lab.json) · [기준선 판정 해석](method.md) · [전체 추적표](trace/index.md)
 
 검토본 이후의 개발용 RTL을 시험했다. [기준 저장소](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/tree/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2)와 차이가 있으며, 실행 요약에 변경 RTL의 SHA-256과 도구별 결과를 기록했다. 상위 시험은 축소 구성, 단일 시드다. 검토본의 차단·보류 상태는 유지한다.

@@ -6,7 +6,7 @@
 
 Check profile ID 1, revision 0 and options 0 before exchanging Sync. The current link selects Basic Profile 0, so an independent HBF exchange is still pending.
 
-**Review note** · The current link selects the Basic Profile. The HBF profile in Appendix D is still under development.
+**Original review note** · The current link selects the Basic Profile. The HBF profile in Appendix D is still under development.
 
 **Proposal · Blocked** · [Open in the dashboard](../../index.html#draft/UCIE-AOU)
 

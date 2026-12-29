@@ -26,7 +26,7 @@ Save RDCFG, BLKCFG, COPY, the retry level and the faulting address. Record the o
 
 ### What remains open
 
-Automatic retry fixes passed three earlier cases. One of 64 transfers still returned 0x4 when the host rewrote the page between commands. Define version handling across distinct host requests and repeat that test.
+The earlier host rewrite returned a false 0x4 on one of 64 transfers. The revised read plane passed both rewrite tests across four seeds. Define page-version handling after tag eviction, reset and concurrent writes. The directory misses the 900 ps setup target.
 
 ## From the SoC to the physical blocks
 
@@ -66,6 +66,17 @@ An IP can use several targets. The recorded stage applies to the reviewed block 
 Related goals · [ARD-01](ARD-01.md) · [ARD-06](ARD-06.md) · [ARD-08](ARD-08.md)
 
 [All architecture goals](../ARD.md) · [Dashboard](../../index.html#arch/ARD-03)
+
+## Latest engineering tests
+
+These results cover the stated scenarios. The original review counts remain above.
+
+| Check | Retest | What ran |
+| --- | --- | --- |
+| [nand/N30](V-nand-N30.md) | Scenario passed | Both host-retry cases failed on the earlier RTL. A later retry now restarts at level 0 when the failed row tag survives invalidation. All 64 replacement beats matched. Both the block loss count and SMART loss count stayed at zero. |
+| [need/ecc](V-hbf-ecc.md) | Partial | The channel corrected the retry sequence and passed the read status and lost-page tests. No healthy page was retired in the directed rewrite cases. |
+
+[Open the run report](../../runs/2026-12-29-retry/README.md) · [All follow-ups](../retests.md)
 
 ## 설계 기록 · NAND 데이터 무결성과 복구
 

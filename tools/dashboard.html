@@ -84,6 +84,7 @@ dialog form{float:right}dialog form button{padding:4px 10px;font-size:14px}
 <div class="bar"><div><h1 id="heading">Design status</h1><p id="intro"></p></div><small>Snapshot · __DATE__</small></div>
 <div class="tabs" role="group" aria-label="Explore the design">
 <button id="arch">Architecture</button>
+<button id="retest">Retests</button>
 <button id="sdd">SDD trace</button>
 <button id="req">Requirements</button><button id="hbf">HBF checks</button><button id="draft">Proposals</button><button id="spec">UCIe 3.0</button><button id="fw">Registers</button><button id="fault">Errors &amp; interrupts</button><button id="pnr">Place &amp; route</button>
 </div>
@@ -138,6 +139,7 @@ dialog form{float:right}dialog form button{padding:4px 10px;font-size:14px}
 <script>
 const $=id=>document.getElementById(id),data=JSON.parse($('payload').textContent);
 const views={
+ retest:['Retesting blocked requirements','Check the latest evidence for each original blocker. A passing scenario covers only the configuration tested.','Try nand/N30, UCIE-GATE or SS-ECC','Baseline and proposals','requirements'],
  sdd:['SDD trace','Follow an IP across Knowledge Space and Concept to GDS. Review HBF snapshot differences before changing a decision.','Try DMA_DONE, W15, SOC-RECOVER or finding/own.2','All areas','requirements'],
  arch:['Architecture reviews','Follow a design goal through subsystem tests, IP requirements and physical design.','Try ARD-01, SS-ECC or nand/N30','All levels','reviews'],
  req:['Design requirements','See what each part must do, what passed and what still needs work.','Search by topic, ID, register or block','All areas','requirements'],
@@ -150,7 +152,7 @@ const views={
 };
 let mode,chosen;
 function summary(rows){
- const states={req:['Passed','Model only','Needs evidence','Blocked','Deferred'],hbf:['Tested','Needs a rerun','Limited evidence','No test yet','No result yet'],draft:['Test planned','Blocked','If selected'],spec:['In scope','If selected','Needs review','Proposed exclusion']}[mode];
+ const states={retest:['Scenario passed','Partial','Awaiting evidence'],req:['Passed','Model only','Needs evidence','Blocked','Deferred'],hbf:['Tested','Needs a rerun','Limited evidence','No test yet','No result yet'],draft:['Test planned','Blocked','If selected'],spec:['In scope','If selected','Needs review','Proposed exclusion']}[mode];
  const add=(count,label,color='')=>{
    const item=document.createElement('span'),value=document.createElement('b');
    value.textContent=count;item.className=color;item.append(value,label);$('stats').append(item);
@@ -162,7 +164,7 @@ function summary(rows){
  if(states)for(let state of states){
    const n=rows.filter(r=>r.state===state).length;
    const label=(n>1 && plurals[state])||state.toLowerCase();
-   if(n)add(n,label,['Passed','Tested','In scope'].includes(state)?'good':['Blocked','No test yet'].includes(state)?'stop':['Needs evidence','Needs a rerun','Limited evidence','Needs review'].includes(state)?'warn':'');
+   if(n)add(n,label,['Passed','Tested','In scope','Scenario passed'].includes(state)?'good':['Blocked','No test yet'].includes(state)?'stop':['Partial','Awaiting evidence','Needs evidence','Needs a rerun','Limited evidence','Needs review'].includes(state)?'warn':'');
  }
  if(mode==='sdd'){
    const hardware=rows.filter(r=>r.hardware);

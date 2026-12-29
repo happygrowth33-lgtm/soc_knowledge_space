@@ -28,6 +28,16 @@ Run 16 independent channels together. Count each verified payload byte once betw
 
 Open question · Agree on the measurement duration and cooling conditions. A one-channel simulation and a short cold run cannot establish the long-run rate. ARD-08 covers media and thermal limits.
 
+## Latest engineering tests
+
+These results cover the stated scenarios. The original review counts remain above.
+
+| Check | Retest | What ran |
+| --- | --- | --- |
+| [need/read_status](V-hbf-read_status.md) | Scenario passed | The old directed test ended with a spurious 0x4. The repaired case returned 64 OK beats with the replacement bytes. The read_codes and lost_pages regressions passed. |
+
+[Open the run report](../../runs/2026-12-29-retry/README.md) · [All follow-ups](../retests.md)
+
 ## 설계 기록 · 스택 대역폭과 호스트 I/O
 
 [홈](../../README.md) · [전체 목록](index.md) · [판정 기준](../method.md) · [원문 목록](../../raw/README.md)

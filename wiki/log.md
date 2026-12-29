@@ -1,5 +1,9 @@
 # 변경 이력
 
+## 2026-12-29 · Host retry, link startup and OpenROAD
+
+Added the [RTL patch and run report](../runs/2026-12-29-retry/README.md), direct links to the recorded tests and a [28-item retest ledger](retests.md). The marked cases cover data integrity, link startup, reset and read status. The read plane met timing in two ASAP7 corners. The parent directory still misses setup. The original decisions remain unchanged. Schema 6 and the Retests tab expose the new results.
+
 ## 2026-12-29 · SDD 연결과 HBF 관찰 차이
 
 - [설계 검토본 92dd1d85](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/tree/92dd1d8558c73d1dc5f15be883d966d068b454da/ontology/mapping)과 기존 검토본의 IP 200건, 소스 336곳, 실행 근거 658건 및 배치 기록을 대조했다. [통합 표](SDD.md)는 기존 제안 62건을 별도 표시한다.

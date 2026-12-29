@@ -6,7 +6,7 @@
 
 Exercise each supported BUCR reset. Check pending requests, retained data, link recovery and the first operation after restart.
 
-**Review note** · The original startup test blocked reset verification. Repeat it with traffic in flight and check each channel after reset.
+**Original review note** · The original startup test blocked reset verification. Repeat it with traffic in flight and check each channel after reset.
 
 **Baseline · Blocked** · [Open in the dashboard](../../index.html#req/need/soft_reset)
 
@@ -21,6 +21,14 @@ Integration test · [Power and reset](SS-POWER.md)
 ### Physical targets
 
 [hbf_die_aon](PNR-hbf_die_aon.md) · Block accepted
+
+## Latest engineering test
+
+**Scenario passed** · The three BUCR types, resets with pending commands, warm reset and reset before READY passed in the recorded benches. The two-channel test read back data after reset.
+
+**Still open** · Repeat at full scale with the target PHY and production flash timings.
+
+[Run evidence](../../runs/2026-12-29-retry/README.md#startup) · [All follow-ups](../retests.md)
 
 ## 설계 기록 · 레지스터를 통한 리셋
 

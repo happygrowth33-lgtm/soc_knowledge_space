@@ -13,7 +13,8 @@ def render(db):
                             order by s.id='sys/S31' desc,s.feature_diff desc,s.verification_status='blocked' desc,s.id"""):
         k=r['id']
         def data(sql):return [list(i) for i in db.execute(sql,(k,))]
-        rows.append(dict(r,paths=data("select ard,soc,subsystem,role from sdd_path where id=? order by role,subsystem"),
+        rows.append(dict(r,followup=data("select retest_status,measurement,next_action,report from blocker_review where id=?"),
+             paths=data("select ard,soc,subsystem,role from sdd_path where id=? order by role,subsystem"),
              steps=data("select step,operation,check_text from sdd_operation where id=? order by step"),
              fw=data("select symbol,location,access,effect from sdd_symbol where id=? order by symbol"),
              files=data("select kind,path,line,url from sdd_source where id=? order by kind desc,path,line"),
