@@ -276,3 +276,18 @@ CREATE VIEW v8_queue AS
  SELECT s.*, r.ard,r.soc,r.subsystem,r.design_ard,r.design_soc,r.design_subsystem,
         r.proposed_owner,r.next_action FROM v8_status s JOIN sdd_status r USING(id)
  WHERE s.state<>'unchanged';
+
+-- V8.1 keeps incoming IDs outside the approved IP denominator.
+CREATE TABLE sync_snapshot(fingerprint TEXT PRIMARY KEY, synced_at TEXT NOT NULL, shared_ips INTEGER NOT NULL);
+CREATE TABLE sync_source(repo TEXT PRIMARY KEY, source_commit TEXT NOT NULL, catalog_commit TEXT NOT NULL, projection_sha256 TEXT NOT NULL);
+CREATE TABLE sync_requirement(id TEXT PRIMARY KEY, scope TEXT NOT NULL, title TEXT, method TEXT NOT NULL, pending TEXT NOT NULL);
+CREATE TABLE sync_version(id TEXT REFERENCES sync_requirement, repo TEXT REFERENCES sync_source, version INTEGER NOT NULL,
+ commit_sha TEXT NOT NULL, committed_at TEXT NOT NULL, change_kind TEXT NOT NULL, fields TEXT NOT NULL, content_sha256 TEXT,
+ PRIMARY KEY(id,repo,version));
+CREATE TABLE sync_mapping(id TEXT REFERENCES sync_requirement, target TEXT NOT NULL, relation TEXT NOT NULL,
+ PRIMARY KEY(id,target,relation));
+CREATE TABLE sync_difference(id TEXT REFERENCES sync_requirement, field TEXT, knowledge TEXT, design TEXT,
+ PRIMARY KEY(id,field));
+CREATE VIEW sync_pending AS SELECT * FROM sync_requirement WHERE pending <> '';
+CREATE VIEW sync_current AS SELECT * FROM sync_version v WHERE version=(
+ SELECT max(version) FROM sync_version WHERE id=v.id AND repo=v.repo);

@@ -1,5 +1,9 @@
 # 변경 이력
 
+## 2026-12-30 · V8.1 requirement sync
+
+Added [source versions, mapping and database comparison](V8.1.md) to the English dashboards and context API. The starting projections agree on 200 shared IPs. The 62 proposals have explicit references and retain their proposal status. GitHub Actions supports a peer dispatch on push and scheduled reconciliation. Cross-repository delivery requires the sending repository’s Actions secret.
+
 ## 2026-12-30 · Cancellation and fill tests
 
 [Three RTL variants](cloud.md) passed the same XSim workload on Google Cloud. Fault injection detected both targeted errors. Physical implementation is tracked separately.

@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src https://api.github.com; base-uri 'none'">
 <title>SoC Engineering · SDD Requirements</title>
 <style>
 *{box-sizing:border-box}body{margin:0;color:#172e44;background:#f3f6f8;font:15px/1.6 system-ui,sans-serif;overflow-wrap:anywhere}
@@ -25,6 +25,7 @@ details{padding:11px 0;border-top:1px solid #e1e8ee;font-size:14px}summary{font-
 <span>·</span><a href="https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/main/ontology/mapping/README.md">Concept to GDS</a></div></header>
 <main><div class="title"><h1>SDD requirement tracker</h1>
 <p class="sub">Track Git changes and test results to see which requirements need retesting. The metrics below reflect the last acceptance review.</p></div>
+<div id="sync-panel"></div>
 <div id="tiles" class="tiles"></div>
 <p class="sub">Implementation and verification rates cover assigned hardware requirements. Each shared IP requirement counts once. Models and proposals are excluded.</p>
 <div class="row" id="v8bar"></div><div id="unmapped"></div>
@@ -37,6 +38,7 @@ details{padding:11px 0;border-top:1px solid #e1e8ee;font-size:14px}summary{font-
 This snapshot tracks passing criteria and final approval separately. Wiki links open the latest documents. Code and run evidence link to pinned commits.</footer>
 </main>
 <script type="application/json" id="v8meta">__V8__</script>
+__SYNC__
 <script type="application/json" id="payload">__DB__</script>
 <script>
 const $=id=>document.getElementById(id),[stats,records]=JSON.parse($('payload').textContent),paired=new URLSearchParams(location.search).get('paired')==='1';
@@ -98,6 +100,7 @@ function show(r){
  $('detail').innerHTML=`<div class="row"><code>${esc(k)}</code>${tag('',r.domain)}${tag('',labels[r.implementation]||r.implementation)}${verdict(r)}</div>
  <h2>${esc(r.title)}</h2><p>${esc(r.acceptance)}</p>
  <div class="links">${main}${peer}${link('Verification record',root+'trace/'+r.verification+'.md')}</div>
+ ${syncStatus.detail(r.id)}
  ${v8detail(r.v8)}
  <div class="paths">${trail('Knowledge Space',[r.ard,r.soc,r.subsystem,r.ip])}
  ${r.paths.map(([a,s,b,role])=>trail(role==='primary'?'Primary design':'Shared design',[a,s,b,k])).join('')}</div>

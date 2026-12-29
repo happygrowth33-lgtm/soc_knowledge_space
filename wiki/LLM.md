@@ -1,5 +1,7 @@
 # SoC knowledge space for LLMs
 
+For cross-repository drift or new IDs, check [V8.1](V8.1.md). Report the versions from each source, the mapping method, pending changes and DB differences. A candidate mapping carries no acceptance credit.
+
 For changed inputs, read [V8](V8.md) and the `revalidation` object in `tools/context.py`. Report the source revision, result scope, input mismatch and remaining tests separately from `verification_status`. An unchanged item can still be blocked.
 
 **For current status**, start with [the retest ledger](retests.md) and [the directory experiment](../runs/2026-12-30-directory/README.md). Run `python3 tools/context.py DIR-KV260 --full` to find the requirements exercised by the board check. For a requirement such as `need/retry`, cite `experiments` for the measured outcomes, `followup` for the earlier scenario decision and `physical_trials` for routed results. Preserve the platform and test limits. Use `verification_status` and `review_note` for the original review. Keep the 32-plane FPGA probe, the 128-plane read regression and the two ASIC blocks separate. Repeated vectors contribute one set of coverage.

@@ -16,6 +16,7 @@ import hbf
 import architecture
 import retest
 import revalidation
+import sync_view
 import sdd
 
 DB = ROOT / "db/soc.sqlite"
@@ -218,6 +219,8 @@ def prepare(db):
     sdd.populate(db, design)
     for name,row in revalidation.tables():
         insert(name,*row)
+    for name,row in sync_view.tables():
+        insert(name,*row)
     db.commit()
 
 
@@ -278,6 +281,7 @@ def outputs(db):
 def check(db):
     sdd.check(db)
     revalidation.check(db)
+    sync_view.check(db)
     require(db.execute("pragma integrity_check").fetchone()[0] == "ok", "invalid database")
     require(not db.execute("pragma foreign_key_check").fetchall(), "invalid relationship")
     require(db.execute("select value from metadata where key='input_sha256'").fetchone()[0] == digest(), "stale database")

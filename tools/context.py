@@ -72,11 +72,18 @@ def collect(db, key, full=False):
             union select id from sdd_evidence where ?1 in (test,run)
             order by id""", key.removeprefix("gds:"))
     entries = rows("select * from hbf_inventory where id=?",key)
-    if not ids and not entries:
+    incoming=rows('select * from sync_requirement where id=?', key)
+    if not ids and not entries and not incoming:
         raise ValueError("No matches for "+key)
     context = {"query":key, "snapshot":dict(db.execute("select key,value from metadata")),
                "citation_matches":rows("select * from basis_link where locator=? order by subject",key),
                "source_match":entries, "goals":{}, "subsystems":{}, "requirements":[]}
+    context["sync_snapshot"] = rows("select * from sync_snapshot")[0]
+    if incoming:
+        context["sync_requirement"]=incoming[0]
+        context["versions"]=rows("select * from sync_version where id=? order by repo,version",key)
+        context["mappings"]=rows("select * from sync_mapping where id=? order by relation,target",key)
+        context["db_differences"]=rows("select * from sync_difference where id=?",key)
     context["v8_revisions"] = rows("select * from v8_revision order by repo")
     context["unmapped_changes"] = rows("select * from v8_unmapped order by repo,path")
     for match in ids:

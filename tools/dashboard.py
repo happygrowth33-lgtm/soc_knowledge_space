@@ -4,6 +4,7 @@ from contextlib import closing
 from collections import Counter, defaultdict
 from html import escape
 import json
+import sync_view
 import re
 import sqlite3
 import sys
@@ -515,7 +516,7 @@ def render(db):
 
 
     date = query("select value from metadata where key='updated'")[0][0]
-    template = (ROOT / "tools/dashboard.html").read_text()
+    template = sync_view.template((ROOT / "tools/dashboard.html").read_text())
     current = query("select value from metadata where key='last_experiment'")[0][0]
     return template.replace("__DATE__", date).replace("__LATEST__",current).replace(
         "__DATA__",json.dumps(data,ensure_ascii=False,separators=(",",":")).replace("</",r"<\/"))

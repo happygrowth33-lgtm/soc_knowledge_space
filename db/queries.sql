@@ -121,3 +121,15 @@ WHERE e.id='DIR-KV260' ORDER BY r.ard,r.ip;
 SELECT name,corner,period_ps,setup_ps,hold_ps,setup_tns_ps,area_um2,
        drc,electrical,result,selected,report
 FROM physical_trial WHERE block='hbf_rd_dir' ORDER BY corner DESC,setup_ps DESC;
+
+-- V8.1 publication, current versions and mapping decisions
+SELECT * FROM sync_snapshot;
+SELECT * FROM sync_source ORDER BY repo;
+SELECT * FROM sync_pending ORDER BY id;
+SELECT * FROM sync_difference ORDER BY id,field;
+SELECT * FROM sync_current WHERE id='sys/S31' ORDER BY repo;
+SELECT repo,version,change_kind,commit_sha,fields FROM sync_version
+ WHERE id='sys/S31' ORDER BY repo,version;
+SELECT r.id,r.scope,r.method,m.relation,m.target
+ FROM sync_requirement r LEFT JOIN sync_mapping m USING(id)
+ WHERE r.id='sys/S31' ORDER BY m.relation,m.target;
