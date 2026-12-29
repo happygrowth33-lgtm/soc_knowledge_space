@@ -1,0 +1,41 @@
+name: SDD V8 revalidation
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: '11,41 * * * *'
+permissions:
+  contents: write
+concurrency:
+  group: sdd-v8-main
+  cancel-in-progress: false
+jobs:
+  refresh:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+          ref: main
+      - name: Read committed design inputs
+        run: |
+          git clone --quiet --no-checkout --filter=blob:none --single-branch --branch main \
+            https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds.git "$RUNNER_TEMP/design"
+      - name: Rebuild only when engineering inputs change
+        run: |
+          set -eu
+          python3 tools/v8.py "$RUNNER_TEMP/design"
+          if git diff --quiet -- data/v8.json; then
+            echo "The published review is current."
+            exit 0
+          fi
+          make
+          python3 tools/v8.py "$RUNNER_TEMP/design" --check
+          git add -- data/v8.json db/soc.sqlite index.html sdd.html wiki/V8.md wiki/v8.csv
+          git diff --cached --check
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -m "Refresh V8 requirement evidence and revalidation queue"
+          git push origin HEAD:refs/heads/main
