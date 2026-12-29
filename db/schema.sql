@@ -1,5 +1,5 @@
 PRAGMA foreign_keys = ON;
-PRAGMA user_version = 6;
+PRAGMA user_version = 8;
 CREATE TABLE metadata(key TEXT PRIMARY KEY, value TEXT NOT NULL);
 CREATE TABLE node(id TEXT PRIMARY KEY, kind TEXT, title TEXT, page TEXT);
 CREATE TABLE edge(parent TEXT REFERENCES node, relation TEXT, child TEXT REFERENCES node, PRIMARY KEY(parent,relation,child));
@@ -238,3 +238,29 @@ CREATE VIEW sdd_source AS
  UNION ALL
  SELECT DISTINCT 'evidence', e.id, e.path, NULL, repo.value||'/blob/'||d.value||'/'||e.path
  FROM sdd_evidence e JOIN metadata repo ON repo.key='repository' JOIN metadata d ON d.key='sdd_revision';
+
+-- V8 compares observed inputs and runs with a frozen acceptance baseline.
+CREATE TABLE v8_revision(repo TEXT PRIMARY KEY, baseline TEXT NOT NULL, revision TEXT NOT NULL);
+CREATE TABLE v8_change(repo TEXT REFERENCES v8_revision, path TEXT, status TEXT NOT NULL, PRIMARY KEY(repo,path));
+CREATE TABLE v8_unmapped(repo TEXT, path TEXT, reason TEXT, FOREIGN KEY(repo,path) REFERENCES v8_change);
+CREATE TABLE v8_decision(id TEXT PRIMARY KEY REFERENCES requirement, state TEXT NOT NULL
+ CHECK(state IN ('required','review','covered','unchanged')), expected INTEGER, unmapped_condition INTEGER);
+CREATE TABLE v8_impact(id TEXT REFERENCES v8_decision, repo TEXT, path TEXT, kind TEXT, detail TEXT,
+ PRIMARY KEY(id,repo,path,kind,detail), FOREIGN KEY(repo,path) REFERENCES v8_change);
+CREATE TABLE v8_result(id TEXT REFERENCES v8_decision, repo TEXT, path TEXT, run TEXT, condition_id TEXT,
+ test TEXT, outcome TEXT, validity TEXT, sha256 TEXT CHECK(length(sha256)=64),
+ FOREIGN KEY(repo,path) REFERENCES v8_change);
+CREATE TABLE v8_pending(id TEXT REFERENCES v8_decision, condition_id TEXT, run TEXT, test TEXT,
+ PRIMARY KEY(id,condition_id,run,test), FOREIGN KEY(id,condition_id) REFERENCES sdd_condition);
+CREATE INDEX v8_by_test ON v8_result(id,condition_id);
+CREATE VIEW v8_status AS
+ SELECT d.*, r.domain, r.scope, r.verification_status AS baseline_verdict,
+        CASE d.state WHEN 'required' THEN 1 WHEN 'covered' THEN 0 END AS rerun_required,
+        (SELECT count(*) FROM v8_impact i WHERE i.id=r.id) AS reasons,
+        (SELECT count(*) FROM v8_result v WHERE v.id=r.id) AS result_links,
+        (SELECT count(*) FROM v8_pending p WHERE p.id=r.id) AS pending
+ FROM v8_decision d JOIN requirement r USING(id);
+CREATE VIEW v8_queue AS
+ SELECT s.*, r.ard,r.soc,r.subsystem,r.design_ard,r.design_soc,r.design_subsystem,
+        r.proposed_owner,r.next_action FROM v8_status s JOIN sdd_status r USING(id)
+ WHERE s.state<>'unchanged';

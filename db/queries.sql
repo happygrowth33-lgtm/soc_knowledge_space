@@ -103,3 +103,10 @@ WHERE c.id='nand/N30' ORDER BY c.condition_id,e.run,e.test;
 
 -- The graph and lab snapshot use separate test configurations.
 SELECT id, check_id, lab, design_graph, page FROM sdd_check_diff ORDER BY id,check_id;
+
+-- Decision counts have an IP denominator, even if a run has many test cases.
+SELECT scope, state, count(*) AS requirements FROM v8_status GROUP BY scope,state;
+SELECT id, domain, subsystem, state, baseline_verdict, pending FROM v8_queue ORDER BY id;
+SELECT repo, path, kind, detail FROM v8_impact WHERE id='nand/N30';
+SELECT run, condition_id, test, outcome, validity, sha256 FROM v8_result WHERE id='nand/N30';
+SELECT * FROM v8_unmapped ORDER BY repo,path;

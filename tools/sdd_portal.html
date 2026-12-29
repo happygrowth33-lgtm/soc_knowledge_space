@@ -13,22 +13,28 @@ h1,h2,h3,p{margin:0}h1{font-size:30px;letter-spacing:-1px}h2{font-size:22px;lett
 code{font:13px/1.55 ui-monospace,monospace}article{padding:21px 24px 26px}.badge{font-size:12px;font-weight:600;color:#42596e;background:#eaf0f6;padding:3px 9px;border-radius:5px}.gap,.diff{color:#915209;background:#fff1d9}.blocked{color:#ab3441;background:#fdebee}.pass{color:#096755;background:#dff4eb}.links{margin-top:16px;gap:9px}.links a{display:block;text-decoration:none;border-radius:6px;font-size:14px;padding:8px 12px;border:1px solid #afcdc9}.links a:first-child{background:#006e65;border-color:#006e65;color:white}.paths{display:grid;gap:6px;margin-top:18px;padding:14px 16px;background:#f4f8fa;border-radius:8px}.paths div{display:grid;grid-template-columns:150px minmax(0,1fr);align-items:baseline;gap:7px}.paths b{font-size:13px;color:#536779}.next{padding:13px 16px;border-left:3px solid #278a83;background:#f0f8f7;margin-top:13px;font-size:14px}
 details{padding:11px 0;border-top:1px solid #e1e8ee;font-size:14px}summary{font-weight:600;cursor:pointer}details p{margin:10px 0}footer{margin:22px 0 34px}.empty{padding:18px}
 @media(max-width:800px){.layout{grid-template-columns:1fr}.items{max-height:230px}.tile{flex-basis:33%;min-width:116px;padding:12px}.tile b{font-size:21px}.top,main{padding-inline:14px}.top{gap:8px}.top strong{width:100%}article{padding:16px}h1{font-size:24px}.title{padding:13px 0}.paths div{grid-template-columns:1fr;gap:0}.filters{gap:6px}.filters input{flex-basis:100%}.filters select,.filters button{font-size:13px;padding:9px}.links{gap:6px}.links a{font-size:13px}h2{font-size:20px}}
+#v8bar{margin-top:16px;gap:7px}#v8bar button{font-size:13px;padding:7px 10px}#v8bar b{margin-left:5px}
+#v8bar [aria-pressed=true]{background:#0a635e;color:white}.change{padding:11px 14px;margin:14px 0 10px;background:#f3f7fa;border-radius:7px;font-size:14px}
+.required,.fail,.error{background:#fff0e6;color:#8a3e0b}.review{background:#fff5d8;color:#764b08}.covered{background:#dbf6eb;color:#006254}
+.change details{margin-top:8px;padding:7px 0}.change a{overflow-wrap:anywhere}.change .row{justify-content:space-between}
 </style></head>
 <body><header><div class="top"><strong>SoC Engineering</strong><span class="space"></span>
 <a href="https://github.com/happygrowth33-lgtm/soc_knowledge_space/blob/main/wiki/SDD.md">Knowledge Space</a>
 <span>·</span><a href="https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/main/ontology/mapping/README.md">Concept to GDS</a></div></header>
 <main><div class="title"><h1>SDD 요구사항 추적</h1>
-<p class="sub">IP별로 사양과 설계 배정, 수용 조건, FW 동작, 구현 코드와 검증 근거를 확인합니다.</p></div>
+<p class="sub">Git 변경과 새 시험에 따른 재검증 대상입니다. 아래 지표는 기존 수용 판정을 기준으로 합니다.</p></div>
 <div id="tiles" class="tiles"></div>
 <p class="sub">구현률과 검증 충족률은 설계에 배정된 하드웨어 기준입니다. 모델 전용 항목과 신규 제안은 제외하고 공유 IP는 한 번만 집계합니다.</p>
+<div class="row" id="v8bar"></div><div id="unmapped"></div>
 <div class="filters"><input type="search" id="query" aria-label="요구사항 검색" placeholder="ID, 동작, 레지스터, 파일명 검색   ·   DMA_DONE, W15, need/ecc">
 <select id="area" aria-label="영역"><option value="">전체 영역</option></select>
-<select id="filter" aria-label="검토 상태"><option value="">전체 상태</option><option value="diff">HBF 기록 차이</option><option value="blocked">검증 차단</option><option value="gap">근거 부족</option><option value="none">조건 미등록</option><option value="pass">HW 검증 충족</option><option value="proposal">신규 제안</option></select><button id="reset">초기화</button></div>
+<select id="filter" aria-label="검토 상태"><option value="">전체 상태</option><option value="required">재검증 필요</option><option value="review">범위 검토</option><option value="covered">연결 시험 충족</option><option value="unchanged">연결된 변경 없음</option><option value="diff">HBF 기록 차이</option><option value="blocked">검증 차단</option><option value="gap">근거 부족</option><option value="none">조건 미등록</option><option value="pass">HW 검증 충족</option><option value="proposal">신규 제안</option></select><button id="reset">초기화</button></div>
 <div class="layout"><section class="pane"><div class="head" id="count"></div><div class="items" id="items"></div></section>
 <article class="pane" id="detail"></article></div>
 <footer class="sub">설계 기준 __DESIGN__ · 설계 검토본 __REVIEW__ · 위키 실험 기록 __LAB__<br>
 고정 검토본입니다. 조건 통과와 최종 승인은 별도로 관리합니다. GitHub 위키는 최신 문서로, 코드와 실행 근거는 고정 커밋으로 연결됩니다.</footer>
 </main>
+<script type="application/json" id="v8meta">__V8__</script>
 <script type="application/json" id="payload">__DB__</script>
 <script>
 const $=id=>document.getElementById(id),[stats,records]=JSON.parse($('payload').textContent),paired=new URLSearchParams(location.search).get('paired')==='1';
@@ -39,6 +45,37 @@ const tag=(state,text)=>`<span class="badge ${esc(state)}">${esc(text||labels[st
 const verdict=r=>r.link_state==='proposal'?tag('proposal','신규 제안'):r.implementation==='model'?tag('model'):tag(r.verification_status);
 const link=(s,url)=>`<a href="${esc(url)}">${esc(s)}</a>`;
 const subsection=(label,arr,fn)=>arr.length?`<details><summary>${label} · ${arr.length}</summary>${arr.map(x=>'<p>'+fn(x)+'</p>').join('')}</details>`:'';
+const v8=JSON.parse($('v8meta').textContent);
+const states={required:'재검증 필요',review:'범위 검토',covered:'연결 시험 충족',unchanged:'연결된 변경 없음'};
+const reason={variant:'실험에 사용한 RTL 또는 시험 코드가 설계 기준과 다릅니다.',contract:'상위 사양, 배정 또는 수용 조건이 변경됐습니다.',input:'연결된 설계·FW·시험 입력이 변경됐습니다.',evidence:'검증 결과가 추가되거나 변경됐습니다.',missing:'기존 시험 근거가 삭제됐습니다.',scenario:'후속 실험의 적용 범위를 검토하세요.',unknown:'시험과 수용 조건의 연결을 확인하세요.',layout:'블록의 물리 설계 기록을 검토하세요.'};
+const validity={current:'입력 일치',stale:'입력 변경',variant:'다른 시험 형상',scenario:'제한된 시나리오',unlinked:'시험 연결 미확정',unversioned:'입력 버전 미확인'};
+const action={required:'현재 설계와 시험 버전으로 재실행하고 결과를 연결하세요.',review:'적용 범위와 시험 연결을 확인한 뒤 재검증 여부를 결정하세요.',covered:'연결된 조건별 시험이 통과했습니다. 승인 여부는 별도 검토합니다.',unchanged:'기존 검증 판정을 유지합니다. 확인되지 않은 의존성은 별도 검토가 필요합니다.'};
+const fileLink=(repo,path,label=path)=>{
+ const name=repo==='design'?'Anthropic_concept_to_gds':'soc_knowledge_space';
+ const sha=v8.changes[repo][path]==='D'?v8.base[repo]:v8.revision[repo];
+ return link(label,'https://github.com/happygrowth33-lgtm/'+name+'/blob/'+sha+'/'+path.split('/').map(encodeURIComponent).join('/'));
+};
+function v8detail(item){
+ const {state,changes,results,pending}=item;
+ const why=[...new Set(changes.map(x=>reason[x[2]]))];
+ return `<section class="change ${state}"><div class="row"><b>V8 · ${states[state]}</b>
+ <small>설계 ${v8.revision.design.slice(0,8)} · 위키 ${v8.revision.knowledge.slice(0,8)}</small></div>
+ ${why.map(t=>'<p>'+esc(t)+'</p>').join('')}<p>${action[state]}</p>
+ ${results.map(([repo,path,run,c,test,status,scope])=>`<p>${tag(status,status)} · ${esc(validity[scope])} · ${fileLink(repo,path,test)} <small>${esc(run)} / ${esc(c)}</small></p>`).join('')}
+ ${subsection('변경 근거',changes,([repo,path,kind,detail])=>`${esc(repo)} · ${fileLink(repo,path)}<br><code>${esc(detail)}</code>`)}
+ ${subsection('현재 결과가 필요한 연결 시험',pending,([c,run,test])=>`${esc(c)} · ${esc(run)}<br><code>${esc(test)}</code>`)}
+ </section>`;
+}
+function v8counts(area,scope){
+ const affected=records.filter(r=>!area||r.domain===area);
+ $('v8bar').innerHTML='<strong>V8 · 변경 영향</strong>'+Object.entries(states).map(([state,label])=>
+   `<button data-v8="${state}" aria-pressed="${scope===state}">${label} <b>${affected.filter(r=>r.v8.state===state).length}</b></button>`).join('');
+ $('unmapped').innerHTML=subsection('매핑 확인이 필요한 변경',v8.unmapped,([repo,path,why])=>fileLink(repo,path)+' · '+esc(why));
+}
+$('v8bar').onclick=ev=>{
+ const b=ev.target.closest('button');
+ if(b){$('filter').value=$('filter').value===b.dataset.v8?'':b.dataset.v8; $('query').value='';render()}
+};
 const indexed=new Map(records.map(r=>[r.id,JSON.stringify(Object.values(r)).toLowerCase()]));
 let active=location.hash.slice(1)||'sys/S31';
 for(const d of stats)$('area').add(new Option(d.domain,d.domain));
@@ -57,6 +94,7 @@ function show(r){
  $('detail').innerHTML=`<div class="row"><code>${esc(k)}</code>${tag('',r.domain)}${tag('',labels[r.implementation]||r.implementation)}${verdict(r)}</div>
  <h2>${esc(r.ko)}</h2><p>${esc(r.acceptance)}</p>
  <div class="links">${main}${peer}${link('검증 기록',root+'trace/'+r.verification+'.md')}</div>
+ ${v8detail(r.v8)}
  <div class="paths">${trail('Knowledge Space',[r.ard,r.soc,r.subsystem,r.ip])}
  ${r.paths.map(([a,s,b,role])=>trail(role==='primary'?'설계 · 주관':'설계 · 공유',[a,s,b,k])).join('')}</div>
  <h3>${grade} · 실행 근거 ${r.evidence_rows}건</h3>
@@ -80,9 +118,10 @@ function render(){
  const score=k=>hw?(100*sum(k)/hw).toFixed(1)+'%':'—';
  const data=[['공통 IP',sum('linked'),'건'],['신규 제안',sum('proposed'),'건'],['구현 완료',score('implemented'),sum('implemented')+'/'+hw],['검증 충족',score('verified'),sum('verified')+'/'+hw],['HW 검증 차단',sum('blocked'),'건'],['승인 기록',sum('approval_records'),'건']];
  $('tiles').innerHTML=data.map(([label,n,units])=>`<div class="tile"><span>${label}</span><b>${n} <i>${units}</i></b></div>`).join('');
- const selected=records.filter(r=>(!area||r.domain===area)&&indexed.get(r.id).includes(q)&&(!scope||(scope==='diff'?r.check_diffs||r.feature_diff:scope==='proposal'?r.link_state==='proposal':r.link_state==='linked'&&(scope==='none'?!r.conditions:r.implementation!=='model'&&scope===r.verification_status))));
+ v8counts(area,scope);
+ const selected=records.filter(r=>(!area||r.domain===area)&&indexed.get(r.id).includes(q)&&(!scope||r.v8.state===scope||(scope==='diff'?r.check_diffs||r.feature_diff:scope==='proposal'?r.link_state==='proposal':r.link_state==='linked'&&(scope==='none'?!r.conditions:r.implementation!=='model'&&scope===r.verification_status))));
  $('count').textContent='검색 결과 '+selected.length+'건 · 영역 전체 '+sum('total')+'건';
- $('items').innerHTML=selected.map(r=>`<button data-id="${esc(r.id)}">${esc(r.ko)}<div class="row"><code>${esc(r.id)}</code>${verdict(r)}${r.check_diffs?tag('diff','기록 차이'):''}</div></button>`).join('');
+ $('items').innerHTML=selected.map(r=>`<button data-id="${esc(r.id)}">${esc(r.ko)}<div class="row"><code>${esc(r.id)}</code>${verdict(r)}${r.v8.state!=='unchanged'?tag(r.v8.state,states[r.v8.state]):''}${r.check_diffs?tag('diff','기록 차이'):''}</div></button>`).join('');
  if(selected.length){
    show(selected.find(r=>r.id.toLowerCase()===q)||selected.find(r=>r.id===active)||selected[0]);
    const current=$('items').querySelector('[aria-pressed=true]');

@@ -9,6 +9,7 @@ import sqlite3
 import sys
 
 import sdd_portal
+import revalidation
 from status import ROOT, DB, check
 from hbf import RESULTS, STATES, reference
 from architecture import STAGES
@@ -408,7 +409,15 @@ def render(db):
                 +'<h3>Knowledge Space</h3><p class="trail">'+trail+'</p>')
         if k in outcomes:
             body += jump("retest",k,"Follow-up · "+outcomes[k]["retest_status"])
-        terms = [k, r["ard"],r["soc"],r["subsystem"],r["ip"],req[k]["title"],req[k]["source_ref"] or "",
+        decision = query("select state from v8_status where id=?",k)[0][0]
+        label = revalidation.LABELS[decision]
+        body += f'<aside><b>V8 · {label}</b> · <a href="sdd.html#{e(k)}">Change details (KO)</a>'
+        for path,kind,detail in query("select path,kind,detail from v8_impact where id=? order by path",k):
+            body += f'<p>{e(kind)} · <code>{e(path)}</code> {e(detail)}</p>'
+        for test,result,validity in query("select test,outcome,validity from v8_result where id=? order by test",k):
+            body += f'<p>{e(test)} · {e(result)} · {e(validity)}</p>'
+        body += '</aside>'
+        terms = [label,k, r["ard"],r["soc"],r["subsystem"],r["ip"],req[k]["title"],req[k]["source_ref"] or "",
                  r["implementation"],r["verification_status"]]
         if proposal:
             body += ('<aside><b>Awaiting design allocation</b><p>Keep this proposed test outside the '
@@ -476,6 +485,7 @@ def render(db):
             terms.append(block)
             body += jump("pnr",block,block) if hist!="separate" else link("PNR-"+block,block)
         add("sdd",k,r["title"],r["domain"],bucket,body," ".join(terms))
+        data["sdd"][-1]["v8"] = decision
         if not proposal and r["implementation"]!="model":
             data["sdd"][-1].update(hardware=True, implemented=r["implementation"]=="full",
                                     verified=r["verification_status"]=="pass")

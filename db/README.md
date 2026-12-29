@@ -1,5 +1,7 @@
 # SoC status database
 
+[V8](../wiki/V8-guide.md) adds `v8_status` for one revalidation decision per IP, `v8_queue` for affected IPs, `v8_change` and `v8_impact` for Git changes, `v8_result` for run provenance and `v8_pending` for tests without current passing evidence. Review `v8_unmapped` before concluding that a change has no impact.
+
 ## Read the latest results
 
 Use [the retest ledger](../wiki/retests.md) or query `blocker_review` for all 28 originally blocked items. It keeps `verification_status`, `retest_status`, the measured result, the remaining action and the evidence path together. The `followup` table contains the nine items with new evidence. The original snapshot stays intact.

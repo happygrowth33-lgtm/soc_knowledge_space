@@ -167,6 +167,8 @@ function summary(rows){
    if(n)add(n,label,['Passed','Tested','In scope','Scenario passed'].includes(state)?'good':['Blocked','No test yet'].includes(state)?'stop':['Partial','Awaiting evidence','Needs evidence','Needs a rerun','Limited evidence','Needs review'].includes(state)?'warn':'');
  }
  if(mode==='sdd'){
+   add(rows.filter(r=>r.v8==='required').length,'rerun required','stop');
+   add(rows.filter(r=>r.v8==='review').length,'review evidence','warn');
    const hardware=rows.filter(r=>r.hardware);
    add(rows.filter(r=>r.state.startsWith('Linked')).length,'linked');
    add(rows.filter(r=>r.state==='Proposal only').length,'proposed');

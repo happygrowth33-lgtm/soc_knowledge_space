@@ -1,5 +1,9 @@
 # SoC Knowledge Space
 
+**[V8 · 재검증 목록](wiki/V8.md)** · [한국어 대시보드](sdd.html#nand/N30) · [결과 수집 규칙](wiki/V8-guide.md) · [CSV](wiki/v8.csv)
+
+Use the V8 filters to inspect changed requirements, see which design and test inputs differ and open the recorded results. The original acceptance decisions remain visible. Run `make v8` with both repositories checked out side by side to refresh the database and dashboards from committed Git inputs.
+
 **[30 December · Read directory experiment](runs/2026-12-30-directory/README.md)** · [RTL change](runs/2026-12-30-directory/directory.patch) · [GCP XSim results](runs/2026-12-30-directory/sim/xsim.log)
 
 **[Retests of the 28 blocked requirements](wiki/retests.md)** · [RTL changes and run report](runs/2026-12-29-retry/README.md) · [Filter by outcome](index.html#retest/nand/N30)

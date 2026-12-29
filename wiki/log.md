@@ -1,5 +1,10 @@
 # 변경 이력
 
+## 2026-12-30 · V8 재검증 판정
+
+- [Git 변경 및 시험 연결](V8.md)을 추가했다. 커밋된 두 트리의 변경과 실험 결과를 대조한다. V8은 기존 검증 및 승인 판정을 보존한다.
+- [디렉터리 비교 실험](../runs/2026-12-30-directory/README.md)의 XSim·Verilator 로그와 경로 시험을 `nand/N30`에 연결했다. 설계 기준선과 해시가 다른 실험은 재검증 대상으로 유지한다.
+
 ## 2026-12-30 · Read directory simulation
 
 The [one-hot selector experiment](../runs/2026-12-30-directory/README.md) passed the 128-plane read-path suite and nine page-move tests. Google Cloud XSim and Verilator agreed on 4,096 completions. This checkpoint covers simulation. The report tracks the independent FPGA and physical design steps.

@@ -1,5 +1,7 @@
 # SoC knowledge space for LLMs
 
+For changed inputs, read [V8](V8.md) and the `revalidation` object in `tools/context.py`. Report the source revision, result scope, input mismatch and remaining tests separately from `verification_status`. An unchanged item can still be blocked.
+
 **For current status**, start with [the retest ledger](retests.md) and [the run report](../runs/2026-12-29-retry/README.md). The original review and the latest experiment answer different questions. In `python3 tools/context.py nand/N30 --full`, cite `followup` for new measurements, `physical_trials` for routed results and `review_note` for the original finding. Preserve the remaining limits in the answer. Refer to `verification_status` when reporting the formal review.
 
 ## How do I follow an IP into Concept to GDS?

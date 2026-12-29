@@ -64,6 +64,8 @@ def collect(db, key, full=False):
             union select id from sdd_fw where guide=?1
             union select id from sdd_issue where issue_id=?1
             union select id from sdd_condition where condition_id=?1
+            union select id from v8_impact where path=?1
+            union select id from v8_result where ?1 in (path,test,run)
             union select id from sdd_source where path=?1
             union select id from sdd_layout where block=?1
             union select id from sdd_evidence where ?1 in (test,run)
@@ -74,6 +76,8 @@ def collect(db, key, full=False):
     context = {"query":key, "snapshot":dict(db.execute("select key,value from metadata")),
                "citation_matches":rows("select * from basis_link where locator=? order by subject",key),
                "source_match":entries, "goals":{}, "subsystems":{}, "requirements":[]}
+    context["v8_revisions"] = rows("select * from v8_revision order by repo")
+    context["unmapped_changes"] = rows("select * from v8_unmapped order by repo,path")
     for match in ids:
         k = match["id"]
         item = rows("""select r.id,r.domain,e.title,e.expectation,r.scope,r.implementation,
@@ -92,6 +96,12 @@ def collect(db, key, full=False):
             context["subsystems"][ss] = dict(plan,sources=citations(ss))
         item["sdd"] = design_context(k,item["domain"],item["ip"])
         item["sources"] = citations(item["ip"])
+        v8 = rows("select * from v8_status where id=?",k)[0]
+        v8["changes"] = rows("select * from v8_impact where id=? order by repo,path,kind",k)
+        v8["results"] = rows("select * from v8_result where id=? order by repo,path,test",k)
+        if full:
+            v8["missing_tests"] = rows("select * from v8_pending where id=? order by condition_id,run,test",k)
+        item["revalidation"] = v8
         item["followup"] = rows("select * from blocker_review where id=?",k)
         item["physical_trials"] = rows("""select * from linked_trial where requirement=?
             and (selected or name=?) order by block,corner desc""",k,key)
