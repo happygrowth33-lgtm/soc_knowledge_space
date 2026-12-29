@@ -1,0 +1,12 @@
+# Keep private source copies and extracted text out of Git by default.
+/raw/*
+!/raw/README.md
+/.local/
+*.pdf
+!/raw/hbf.pdf
+*.sqlite*
+*.vs
+__pycache__/
+*.pyc
+.DS_Store
+!/db/soc.sqlite
