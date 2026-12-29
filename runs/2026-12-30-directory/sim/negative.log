@@ -1,0 +1,4 @@
+[470000] %Fatal: compare_tb.sv:42: Assertion failed in compare_tb: XF diverged
+%Error: compare_tb.sv:42: Verilog $stop
+Aborting...
+NEGATIVE_CONTROL_PASS queue priority error detected

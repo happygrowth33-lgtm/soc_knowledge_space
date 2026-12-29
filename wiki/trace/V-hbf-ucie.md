@@ -22,7 +22,7 @@ Integration test · [UCIe adapter and PHY](SS-ADAPTER.md)
 
 [ucie_adapter_wrap](PNR-ucie_adapter_wrap.md) · Clock tree · review needed<br>[hbf_link_dev](PNR-hbf_link_dev.md) · Block accepted
 
-## Latest engineering test
+## 29 December engineering test
 
 **Partial** · Both RTL link configurations completed their startup trials, and the integrated channels recovered after reset. The isolated Format 6 checks passed on KV260.
 

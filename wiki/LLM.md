@@ -2,7 +2,7 @@
 
 For changed inputs, read [V8](V8.md) and the `revalidation` object in `tools/context.py`. Report the source revision, result scope, input mismatch and remaining tests separately from `verification_status`. An unchanged item can still be blocked.
 
-**For current status**, start with [the retest ledger](retests.md) and [the run report](../runs/2026-12-29-retry/README.md). The original review and the latest experiment answer different questions. In `python3 tools/context.py nand/N30 --full`, cite `followup` for new measurements, `physical_trials` for routed results and `review_note` for the original finding. Preserve the remaining limits in the answer. Refer to `verification_status` when reporting the formal review.
+**For current status**, start with [the retest ledger](retests.md) and [the directory experiment](../runs/2026-12-30-directory/README.md). Run `python3 tools/context.py DIR-KV260 --full` to find the requirements exercised by the board check. For a requirement such as `need/retry`, cite `experiments` for the measured outcomes, `followup` for the earlier scenario decision and `physical_trials` for routed results. Preserve the platform and test limits. Use `verification_status` and `review_note` for the original review. Keep the 32-plane FPGA probe, the 128-plane read regression and the two ASIC blocks separate. Repeated vectors contribute one set of coverage.
 
 ## How do I follow an IP into Concept to GDS?
 

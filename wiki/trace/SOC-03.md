@@ -30,9 +30,9 @@ Move or rewrite a page between attempts and cut power on both sides of each mapp
 | [SS-ECC · Error correction and retry](SS-ECC.md) | [HBF 0.7.0 p.19](../../raw/hbf.pdf#page=19) · [HBF 0.7.0 p.59](../../raw/hbf.pdf#page=59) · [hbf_read.md L38](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/hbf_read.md#L38) · [hbf_read.md L77](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/hbf_read.md#L77) | [nand/N30](IP-nand-N30.md) | Return the expected page version or a defined recovery indication. No healthy page may be reported lost. Withhold uncorrectable data and distinguish a corrected warning from a failed read. | [Blocked](V-nand-N30.md) | [hbf_rd_dir](PNR-hbf_rd_dir.md) · Block accepted · review needed<br>[hbf_wr_dir](PNR-hbf_wr_dir.md) · Block accepted · review needed<br>[hbf_wr_ctl](PNR-hbf_wr_ctl.md) · Block accepted · review needed<br>[hbf_dat](PNR-hbf_dat.md) · Clock tree · review needed |
 | [SS-FTL · Block management](SS-FTL.md) | [HBF 0.7.0 p.19](../../raw/hbf.pdf#page=19) · [HBF 0.7.0 p.106](../../raw/hbf.pdf#page=106) · [HBF 0.7.0 p.118](../../raw/hbf.pdf#page=118) | [nand/N39](IP-nand-N39.md) | The model reports the exceeded limit within 64 further reads. No spare is allocated twice. The retained map and remaining capacity agree after restart. | [Passed](V-nand-N39.md) | [hbf_blk](PNR-hbf_blk.md) · Block accepted<br>[hbf_mgt](PNR-hbf_mgt.md) · Block accepted |
 
-Open question · The earlier host rewrite returned a false 0x4 on one of 64 transfers. The revised read plane passed both rewrite tests across four seeds. Define page-version handling after tag eviction, reset and concurrent writes. The directory misses the 900 ps setup target.
+Open question · The earlier host rewrite returned a false 0x4 on one of 64 transfers. The revised read plane passed both rewrite tests across four seeds. Define page-version handling after tag eviction, reset and concurrent writes. The directory matched 4,096 simulated transfers on the KV260 with modeled flash. At a 900 ps period the selected directory route still misses setup by 712.413 ps at SS and 189.682 ps at FF. Resolve remaining slew violations before signoff.
 
-## Latest engineering tests
+## 29 December engineering tests
 
 These results cover the stated scenarios. The original review counts remain above.
 
@@ -42,6 +42,19 @@ These results cover the stated scenarios. The original review counts remain abov
 | [need/ecc](V-hbf-ecc.md) | Partial | The channel corrected the retry sequence and passed the read status and lost-page tests. No healthy page was retired in the directed rewrite cases. |
 
 [Open the run report](../../runs/2026-12-29-retry/README.md) · [All follow-ups](../retests.md)
+
+## Read directory evidence · 2026-12-30
+
+Open a verification record to see what each test covers. Shared tests appear under each related requirement.
+
+| Requirement | Verification | Test logs |
+| --- | --- | --- |
+| [nand/N29](IP-nand-N29.md) | [Checks and limits](V-nand-N29.md) | [DIR-XSIM](../../runs/2026-12-30-directory/sim/xsim.log) · [DIR-RTL](../../runs/2026-12-30-directory/sim/verilator.log) · [DIR-READ](../../runs/2026-12-30-directory/sim/read.log) · [DIR-FPGA](../../runs/2026-12-30-directory/fpga/route.rpt) · [DIR-KV260](../../runs/2026-12-30-directory/fpga/board.log) · [DIR-ONEHOT](../../runs/2026-12-30-directory/sim/onehot_gate.log) · [DIR-ECO](../../runs/2026-12-30-directory/sim/eco_gate.log) · [DIR-FOCUS](../../runs/2026-12-30-directory/sim/focus_gate.log) |
+| [need/retry](IP-hbf-retry.md) | [Checks and limits](V-hbf-retry.md) | [DIR-XSIM](../../runs/2026-12-30-directory/sim/xsim.log) · [DIR-RTL](../../runs/2026-12-30-directory/sim/verilator.log) · [DIR-READ](../../runs/2026-12-30-directory/sim/read.log) · [DIR-MOVE](../../runs/2026-12-30-directory/sim/move.log) · [DIR-LATENCY](../../runs/2026-12-30-directory/sim/latency.log) · [DIR-FPGA](../../runs/2026-12-30-directory/fpga/route.rpt) · [DIR-KV260](../../runs/2026-12-30-directory/fpga/board.log) · [DIR-ONEHOT](../../runs/2026-12-30-directory/sim/onehot_gate.log) · [DIR-ECO](../../runs/2026-12-30-directory/sim/eco_gate.log) · [DIR-FOCUS](../../runs/2026-12-30-directory/sim/focus_gate.log) |
+| [need/ecc](IP-hbf-ecc.md) | [Checks and limits](V-hbf-ecc.md) | [DIR-READ](../../runs/2026-12-30-directory/sim/read.log) · [DIR-MOVE](../../runs/2026-12-30-directory/sim/move.log) · [DIR-CHANNEL](../../runs/2026-12-30-directory/sim/channel.log) |
+| [nand/N30](IP-nand-N30.md) | [Checks and limits](V-nand-N30.md) | [DIR-MOVE](../../runs/2026-12-30-directory/sim/move.log) |
+
+[Experiment and limitations](../../runs/2026-12-30-directory/README.md) · [Directory timing](PNR-hbf_rd_dir.md)
 
 ## 설계 기록 · NAND 데이터 무결성과 복구
 

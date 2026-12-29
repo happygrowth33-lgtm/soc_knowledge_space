@@ -1,5 +1,9 @@
 # 변경 이력
 
+## 2026-12-30 · FPGA and OpenROAD results
+
+The [completed directory experiment](../runs/2026-12-30-directory/README.md) adds the physical board check, four read regression seeds, a reset testbench fix, three detailed routes, six corner analyses and three functional netlist replays. The board matched 64 simulated status words and returned to the original image. ASIC setup and slew remain open. The [database](../db/README.md) now links measurements to requirements through schema 9. Both dashboards and the context command use these links. The original review is unchanged.
+
 ## 2026-12-30 · V8 재검증 판정
 
 - [Git 변경 및 시험 연결](V8.md)을 추가했다. 커밋된 두 트리의 변경과 실험 결과를 대조한다. V8은 기존 검증 및 승인 판정을 보존한다.

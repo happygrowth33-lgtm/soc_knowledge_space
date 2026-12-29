@@ -22,13 +22,23 @@ Integration test · [Read recovery](SS-MARGIN.md)
 
 [hbf_rd_dir](PNR-hbf_rd_dir.md) · Not run (previously block accepted) · review needed<br>[hbf_wr_dir](PNR-hbf_wr_dir.md) · Not run (previously block accepted) · review needed<br>[hbf_dat](PNR-hbf_dat.md) · Not run (previously clock tree) · review needed
 
-## Latest engineering test
+## 29 December engineering test
 
 **Partial** · The controller restarted two failed host retries after a matching invalidation. A neighbour write and a different block left the requested retry level unchanged.
 
 **Still open** · Define a host-visible version contract. The resident tag cannot identify past rewrites after eviction or reset.
 
 [Run evidence](../../runs/2026-12-29-retry/README.md#retry) · [All follow-ups](../retests.md)
+
+## Read directory measurements · 2026-12-30
+
+Each row covers the stated stimulus. Some platforms replay the same vectors.
+
+| Platform | What ran | Result |
+| --- | --- | --- |
+| [Verilator](../../runs/2026-12-30-directory/sim/move.log) | Exercise page moves, verify the new payload and check both loss counters. | 9/9 tests |
+
+[RTL, configuration and limits](../../runs/2026-12-30-directory/README.md) · [Timing](PNR-hbf_rd_dir.md)
 
 ## 설계 기록 · 적응형 읽기와 매핑 세대
 

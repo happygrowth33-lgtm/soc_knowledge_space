@@ -188,6 +188,21 @@ def render(db):
             "p."+where+" "+s["topic"]+" "+" ".join(x[0] for x in items))
 
     outcomes = {r["id"]:r for r in query("select * from blocker_review order by report is null,scope,id")}
+    runs = {}
+    for row in query("select * from requirement_run order by run_date desc,id"):
+        runs.setdefault(row["requirement"], []).append(row)
+    def run_terms(k):
+        return " ".join(r["id"]+" "+r["platform"] for r in runs.get(k, ()))
+
+    def measured_runs(k):
+        records = runs.get(k, ())
+        if not records:
+            return ""
+        return (f'<h3>Read directory · {e(records[0]["run_date"])}</h3>'
+                + table(["Platform","Measured scope","Passed"],(
+                    (f'<a href="{e(t["log"])}">{e(t["id"])}</a><br>{e(t["platform"])}',e(t["summary"]),
+                     f'{t["passed"]:,}/{t["total"]:,} {e(t["unit"])}') for t in records))
+                + f'<p><a href="{e(records[0]["report"])}">Configuration, RTL and remaining limits</a></p>')
     for k, r in outcomes.items():
         original = req[k]
         scope = "Baseline" if r["scope"]=="baseline" else "Proposal"
@@ -199,13 +214,13 @@ def render(db):
         body += (f'<aside><b>Remaining work</b><p>{e(r["next_action"])}</p></aside>'
                  + '<h3>Original review · Blocked</h3>' + related([(k,)]) + jump("sdd",k,"SDD trace") + trace(original)
                  + '<p><a href="wiki/retests.md">All follow-ups</a></p>')
-        add("retest", k, original["name"], scope, r["retest_status"], body,
-            " ".join((r["subsystem"],r["ard"],measured,r["next_action"])))
+        add("retest", k, original["name"], scope, r["retest_status"], body+measured_runs(k),
+            " ".join((r["subsystem"],r["ard"],measured,r["next_action"],run_terms(k))))
 
     for k, r in req.items():
         proposal = r["scope"]=="proposal"
         state = state_for(r)
-        extra = [r["name"],r["title"],r["acceptance"],r["expectation"],r["source_ref"] or "",r["note"] or ""]
+        extra = [r["name"],r["title"],r["acceptance"],r["expectation"],r["source_ref"] or "",r["note"] or "",run_terms(k)]
         body = f'<p class="lead">{e(r["expectation"])}</p>'
         body += jump("sdd",k,"SDD · Concept to GDS" if not proposal else "SDD · Design allocation")
         if k == "need/rate":
@@ -214,6 +229,8 @@ def render(db):
         if k in outcomes:
             body += jump("retest",k,"Latest test · "+outcomes[k]["retest_status"])
             extra.extend([outcomes[k]["measurement"] or "",outcomes[k]["next_action"]])
+        body += measured_runs(k)
+        extra.extend(t["id"]+" "+t["platform"] for t in query("select * from requirement_run where requirement=?",k))
         if r["note"]:
             label = "Original review" if state=="blocked" else "What we know so far"
             body += f'<aside><b>{label}</b><p>{e(r["note"])}</p></aside>'
@@ -374,13 +391,23 @@ def render(db):
         state = r["stage"]
         if title == "hbf_rd_dir":
             latest = query("select * from physical_trial where selected order by block,corner desc")
-            state = next(t["result"] for t in latest if t["block"]==title)
+            directory = [t for t in latest if t["block"]==title]
+            worst = min(directory,key=lambda t:t["setup_ps"])
+            state = worst["result"]
+            trials = query("select * from physical_trial where block=? order by corner desc,setup_ps desc",title)
+            report = query("select report from experiment where id='DIR-KV260'")[0][0]
             body = ('<h3>OpenROAD · 900 ps · Google Cloud</h3>'
-                    '<p>The plane meets timing in both corners. The directory misses setup and has slew violations.</p>'
+                    f'<p>Selected directory layout · {e(worst["name"])}. Worst setup slack {worst["setup_ps"]} ps. '
+                    'Each corner uses the same routing database. The plane was measured separately.</p>'
                     + table(["Block","Corner","Setup (ps)","Hold (ps)","Route violations","Electrical violations"],
                             ((f'<a href="{e(t["report"])}">{e(t["block"])}</a>',t["corner"],t["setup_ps"],
                               t["hold_ps"],t["drc"],t["electrical"]) for t in latest))
-                    + '<p><a href="wiki/retests.md#physical-design">See the experiment and remaining work</a></p>'+body)
+                    + f'<p><a href="{e(report)}#physical-design">Implementation and critical paths</a></p>'
+                    + '<details><summary>Compare directory runs</summary>'
+                    + table(["Run","Corner","Setup (ps)","Hold (ps)","Setup TNS (ps)","Electrical violations","Area (µm²)"],
+                            ((f'<a href="{e(t["report"])}">{e(t["name"])}</a>',t["corner"],t["setup_ps"],
+                              t["hold_ps"],t["setup_tns_ps"],t["electrical"],t["area_um2"]) for t in trials))
+                    + '</details>'+body)
         if r["impact"]:
             body += f'<aside><b>Needs review</b><p>{e(desc["note"])}</p></aside>'
         body += "<h3>Related requirements</h3>" + (related(query(
@@ -493,7 +520,8 @@ def render(db):
 
     date = query("select value from metadata where key='updated'")[0][0]
     template = (ROOT / "tools/dashboard.html").read_text()
-    return template.replace("__DATE__", date).replace(
+    current = query("select value from metadata where key='last_experiment'")[0][0]
+    return template.replace("__DATE__", date).replace("__LATEST__",current).replace(
         "__DATA__",json.dumps(data,ensure_ascii=False,separators=(",",":")).replace("</",r"<\/"))
 
 

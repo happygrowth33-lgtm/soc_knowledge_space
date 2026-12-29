@@ -6,7 +6,9 @@
 
 Use [the retest ledger](../wiki/retests.md) or query `blocker_review` for all 28 originally blocked items. It keeps `verification_status`, `retest_status`, the measured result, the remaining action and the evidence path together. The `followup` table contains the nine items with new evidence. The original snapshot stays intact.
 
-The `physical_trial` table records 16 Google Cloud OpenROAD timing analyses. Filter on `selected=1` for the two selected layouts at both corners. Use `report` for slack and `routing_report` for the shared detailed routing log. Check electrical violations even when routing is clean. The `architecture_trace` view adds follow-up fields and a summary of each associated layout without duplicating the 425 paths. The [independent local replay](../runs/2026-12-29-retry/README.md#physical-design) stays separate.
+Schema 9 retains the V8 revalidation tables and adds `experiment` for the 11 measured checks in the [directory experiment](../runs/2026-12-30-directory/README.md). Look up `requirement_run` by requirement or experiment ID to get its platform, units, denominator, report and log. Multiple requirements can use one run. Several runs replay the same 64 vectors. Count unique tests by stimulus and configuration. Use `architecture_trace.experiment_ids` to find the corresponding ARD, subsystem, IP and verification records.
+
+The `physical_trial` table records 22 Google Cloud OpenROAD timing analyses. Compare `setup_tns_ps` and `area_um2` alongside worst slack. Filter on `selected=1` for the two selected layouts at both corners. Use `report` for slack and `routing_report` for the shared detailed routing log. Check electrical violations even when routing is clean. The `architecture_trace` view adds follow-up fields and a summary of each associated layout without duplicating the 425 paths. The [independent local replay](../runs/2026-12-29-retry/README.md#physical-design) stays separate.
 
 ## SDD joins with Concept to GDS
 

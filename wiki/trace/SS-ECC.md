@@ -35,7 +35,7 @@ Each row shows the project’s acceptance condition and the recorded result. A p
 | [nand/N32](IP-nand-N32.md) | [hbf_read.md L66](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/design/hbf_read.md#L66) · [HBF 0.7.0 p.106](../../raw/hbf.pdf#page=106) | Collect raw error distributions across temperature, retention time and erase cycles using real media. | [Needs evidence](V-nand-N32.md) | [media](PNR-media.md) · Separate scope |
 | [nand/N33](IP-nand-N33.md) | [HBF 0.7.0 p.106](../../raw/hbf.pdf#page=106) | Report the observed error rate, sample size and confidence bound for the target workload. | [Needs evidence](V-nand-N33.md) | [media](PNR-media.md) · Separate scope |
 
-## Latest engineering tests
+## 29 December engineering tests
 
 These results cover the stated scenarios. The original review counts remain above.
 
@@ -45,6 +45,19 @@ These results cover the stated scenarios. The original review counts remain abov
 | [need/ecc](V-hbf-ecc.md) | Partial | The channel corrected the retry sequence and passed the read status and lost-page tests. No healthy page was retired in the directed rewrite cases. |
 
 [Open the run report](../../runs/2026-12-29-retry/README.md) · [All follow-ups](../retests.md)
+
+## Read directory evidence · 2026-12-30
+
+Open a verification record to see what each test covers. Shared tests appear under each related requirement.
+
+| Requirement | Verification | Test logs |
+| --- | --- | --- |
+| [nand/N29](IP-nand-N29.md) | [Checks and limits](V-nand-N29.md) | [DIR-XSIM](../../runs/2026-12-30-directory/sim/xsim.log) · [DIR-RTL](../../runs/2026-12-30-directory/sim/verilator.log) · [DIR-READ](../../runs/2026-12-30-directory/sim/read.log) · [DIR-FPGA](../../runs/2026-12-30-directory/fpga/route.rpt) · [DIR-KV260](../../runs/2026-12-30-directory/fpga/board.log) · [DIR-ONEHOT](../../runs/2026-12-30-directory/sim/onehot_gate.log) · [DIR-ECO](../../runs/2026-12-30-directory/sim/eco_gate.log) · [DIR-FOCUS](../../runs/2026-12-30-directory/sim/focus_gate.log) |
+| [need/retry](IP-hbf-retry.md) | [Checks and limits](V-hbf-retry.md) | [DIR-XSIM](../../runs/2026-12-30-directory/sim/xsim.log) · [DIR-RTL](../../runs/2026-12-30-directory/sim/verilator.log) · [DIR-READ](../../runs/2026-12-30-directory/sim/read.log) · [DIR-MOVE](../../runs/2026-12-30-directory/sim/move.log) · [DIR-LATENCY](../../runs/2026-12-30-directory/sim/latency.log) · [DIR-FPGA](../../runs/2026-12-30-directory/fpga/route.rpt) · [DIR-KV260](../../runs/2026-12-30-directory/fpga/board.log) · [DIR-ONEHOT](../../runs/2026-12-30-directory/sim/onehot_gate.log) · [DIR-ECO](../../runs/2026-12-30-directory/sim/eco_gate.log) · [DIR-FOCUS](../../runs/2026-12-30-directory/sim/focus_gate.log) |
+| [need/ecc](IP-hbf-ecc.md) | [Checks and limits](V-hbf-ecc.md) | [DIR-READ](../../runs/2026-12-30-directory/sim/read.log) · [DIR-MOVE](../../runs/2026-12-30-directory/sim/move.log) · [DIR-CHANNEL](../../runs/2026-12-30-directory/sim/channel.log) |
+| [nand/N30](IP-nand-N30.md) | [Checks and limits](V-nand-N30.md) | [DIR-MOVE](../../runs/2026-12-30-directory/sim/move.log) |
+
+[Experiment and limitations](../../runs/2026-12-30-directory/README.md) · [Directory timing](PNR-hbf_rd_dir.md)
 
 ## 설계 기록 · 오류 정정과 읽기 재시도
 

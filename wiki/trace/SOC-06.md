@@ -32,7 +32,7 @@ Vary reset and power timing, inject a thermal event and fail a stack under load.
 
 Open question · Power-up and soft reset passed the recorded RTL scenarios. Qualify full-scale operation, real supply ramps and temperature limits. Resolve optional self-test and security scope.
 
-## Latest engineering tests
+## 29 December engineering tests
 
 These results cover the stated scenarios. The original review counts remain above.
 
@@ -42,6 +42,17 @@ These results cover the stated scenarios. The original review counts remain abov
 | [need/soft_reset](V-hbf-soft_reset.md) | Scenario passed | The three BUCR types, resets with pending commands, warm reset and reset before READY passed in the recorded benches. The two-channel test read back data after reset. |
 
 [Open the run report](../../runs/2026-12-29-retry/README.md) · [All follow-ups](../retests.md)
+
+## Read directory evidence · 2026-12-30
+
+Open a verification record to see what each test covers. Shared tests appear under each related requirement.
+
+| Requirement | Verification | Test logs |
+| --- | --- | --- |
+| [need/power_up](IP-hbf-power_up.md) | [Checks and limits](V-hbf-power_up.md) | [DIR-CHANNEL](../../runs/2026-12-30-directory/sim/channel.log) |
+| [need/soft_reset](IP-hbf-soft_reset.md) | [Checks and limits](V-hbf-soft_reset.md) | [DIR-CHANNEL](../../runs/2026-12-30-directory/sim/channel.log) |
+
+[Experiment and limitations](../../runs/2026-12-30-directory/README.md) · [Directory timing](PNR-hbf_rd_dir.md)
 
 ## 설계 기록 · 기동, 운영, 시험과 출하
 

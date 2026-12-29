@@ -110,3 +110,14 @@ SELECT id, domain, subsystem, state, baseline_verdict, pending FROM v8_queue ORD
 SELECT repo, path, kind, detail FROM v8_impact WHERE id='nand/N30';
 SELECT run, condition_id, test, outcome, validity, sha256 FROM v8_result WHERE id='nand/N30';
 SELECT * FROM v8_unmapped ORDER BY repo,path;
+
+-- Which design paths did the KV260 probe exercise?
+SELECT r.ard,r.soc,r.subsystem,r.ip,r.verification,r.verification_status,
+       e.id,e.platform,e.passed,e.total,e.unit,e.log
+FROM requirement_run e JOIN requirement r ON r.id=e.requirement
+WHERE e.id='DIR-KV260' ORDER BY r.ard,r.ip;
+
+-- Compare timing and area across revisions of the read directory.
+SELECT name,corner,period_ps,setup_ps,hold_ps,setup_tns_ps,area_um2,
+       drc,electrical,result,selected,report
+FROM physical_trial WHERE block='hbf_rd_dir' ORDER BY corner DESC,setup_ps DESC;

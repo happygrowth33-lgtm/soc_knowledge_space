@@ -26,7 +26,7 @@ Start both ends in either order, delay Sync and request retraining while traffic
 
 Open question · Both link configurations completed 1,024 starts and eight pending reads each. Test externally driven requests during training, resolve the draft Error message format and qualify an independent partner.
 
-## Latest engineering tests
+## 29 December engineering tests
 
 These results cover the stated scenarios. The original review counts remain above.
 

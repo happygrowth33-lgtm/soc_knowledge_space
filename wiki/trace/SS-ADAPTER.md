@@ -38,7 +38,7 @@ Each row shows the project’s acceptance condition and the recorded result. A p
 | [ucie/1012](IP-ucie-1012.md) | [HBF 0.7.0 p.26](../../raw/hbf.pdf#page=26) | Compare the link’s advertised capabilities with the configuration that firmware discovers and the mode the endpoints select. | [Needs evidence](V-ucie-1012.md) | [ucie_adapter_wrap](PNR-ucie_adapter_wrap.md) · Clock tree · review needed |
 | [ucie/1014](IP-ucie-1014.md) | [HBF 0.7.0 p.26](../../raw/hbf.pdf#page=26) | Compare the header and each half of the flit against the reference encoding. Check the response to injected bit errors. | [Passed](V-ucie-1014.md) | [ucie_adapter_wrap](PNR-ucie_adapter_wrap.md) · Clock tree · review needed |
 
-## Latest engineering tests
+## 29 December engineering tests
 
 These results cover the stated scenarios. The original review counts remain above.
 

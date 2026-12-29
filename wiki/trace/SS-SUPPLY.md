@@ -31,6 +31,16 @@ Each row shows the project’s acceptance condition and the recorded result. A p
 | [NAND-BW-03](IP-NAND-BW-03.md) | [HBF 0.7.0 p.16](../../raw/hbf.pdf#page=16) · [SG3 project model](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/hbf_sg3_plan.md) | Count useful completed bytes over the same interval. Each channel must sustain 192 GB/s for a total of 3,072 GB/s. Exclude retries, headers and padding. | [Blocked](V-NAND-BW-03.md) | [hbf_base_die_ch](PNR-hbf_base_die_ch.md) · Not run (previously clock tree) · review needed<br>[hbf_base_die_fdi](PNR-hbf_base_die_fdi.md) · Not run (previously block accepted)<br>[system](PNR-system.md) · External review |
 | [NAND-BW-04](IP-NAND-BW-04.md) | [HBF 0.7.0 p.16](../../raw/hbf.pdf#page=16) | Verify the advertised stack height and link speed for each grade. The three peak targets are 384, 1,536 and 3,072 GB/s per stack. | [Test planned](V-NAND-BW-04.md) | [hbf_mgt](PNR-hbf_mgt.md) · Not run (previously block accepted)<br>[hbf_link_dev](PNR-hbf_link_dev.md) · Not run (previously block accepted) |
 
+## Read directory evidence · 2026-12-30
+
+Open a verification record to see what each test covers. Shared tests appear under each related requirement.
+
+| Requirement | Verification | Test logs |
+| --- | --- | --- |
+| [NAND-BW-02](IP-NAND-BW-02.md) | [Checks and limits](V-NAND-BW-02.md) | [DIR-XSIM](../../runs/2026-12-30-directory/sim/xsim.log) · [DIR-RTL](../../runs/2026-12-30-directory/sim/verilator.log) · [DIR-READ](../../runs/2026-12-30-directory/sim/read.log) · [DIR-FPGA](../../runs/2026-12-30-directory/fpga/route.rpt) · [DIR-KV260](../../runs/2026-12-30-directory/fpga/board.log) · [DIR-ONEHOT](../../runs/2026-12-30-directory/sim/onehot_gate.log) · [DIR-ECO](../../runs/2026-12-30-directory/sim/eco_gate.log) · [DIR-FOCUS](../../runs/2026-12-30-directory/sim/focus_gate.log) |
+
+[Experiment and limitations](../../runs/2026-12-30-directory/README.md) · [Directory timing](PNR-hbf_rd_dir.md)
+
 ## 설계 기록 · NAND 병렬성과 유효 공급량
 
 [홈](../../README.md) · [전체 목록](index.md) · [판정 기준](../method.md) · [원문 목록](../../raw/README.md)

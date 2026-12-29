@@ -73,7 +73,7 @@ Related goals · [ARD-01](ARD-01.md) · [ARD-03](ARD-03.md) · [ARD-06](ARD-06.m
 
 [All architecture goals](../ARD.md) · [Dashboard](../../index.html#arch/ARD-08)
 
-## Latest engineering tests
+## 29 December engineering tests
 
 These results cover the stated scenarios. The original review counts remain above.
 
@@ -82,6 +82,17 @@ These results cover the stated scenarios. The original review counts remain abov
 | [NAND-ECC-03](V-NAND-ECC-03.md) | Partial | The controller restarted two failed host retries after a matching invalidation. A neighbour write and a different block left the requested retry level unchanged. |
 
 [Open the run report](../../runs/2026-12-29-retry/README.md) · [All follow-ups](../retests.md)
+
+## Read directory evidence · 2026-12-30
+
+Open a verification record to see what each test covers. Shared tests appear under each related requirement.
+
+| Requirement | Verification | Test logs |
+| --- | --- | --- |
+| [NAND-BW-02](IP-NAND-BW-02.md) | [Checks and limits](V-NAND-BW-02.md) | [DIR-XSIM](../../runs/2026-12-30-directory/sim/xsim.log) · [DIR-RTL](../../runs/2026-12-30-directory/sim/verilator.log) · [DIR-READ](../../runs/2026-12-30-directory/sim/read.log) · [DIR-FPGA](../../runs/2026-12-30-directory/fpga/route.rpt) · [DIR-KV260](../../runs/2026-12-30-directory/fpga/board.log) · [DIR-ONEHOT](../../runs/2026-12-30-directory/sim/onehot_gate.log) · [DIR-ECO](../../runs/2026-12-30-directory/sim/eco_gate.log) · [DIR-FOCUS](../../runs/2026-12-30-directory/sim/focus_gate.log) |
+| [NAND-ECC-03](IP-NAND-ECC-03.md) | [Checks and limits](V-NAND-ECC-03.md) | [DIR-MOVE](../../runs/2026-12-30-directory/sim/move.log) |
+
+[Experiment and limitations](../../runs/2026-12-30-directory/README.md) · [Directory timing](PNR-hbf_rd_dir.md)
 
 ## 설계 기록 · HBF용 NAND의 공급량과 수명
 

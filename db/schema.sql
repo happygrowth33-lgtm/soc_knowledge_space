@@ -1,5 +1,5 @@
 PRAGMA foreign_keys = ON;
-PRAGMA user_version = 8;
+PRAGMA user_version = 9;
 CREATE TABLE metadata(key TEXT PRIMARY KEY, value TEXT NOT NULL);
 CREATE TABLE node(id TEXT PRIMARY KEY, kind TEXT, title TEXT, page TEXT);
 CREATE TABLE edge(parent TEXT REFERENCES node, relation TEXT, child TEXT REFERENCES node, PRIMARY KEY(parent,relation,child));
@@ -126,12 +126,23 @@ CREATE TABLE followup(
  requirement TEXT PRIMARY KEY REFERENCES requirement,
  state TEXT NOT NULL CHECK(state IN ('Scenario passed','Partial')),
  summary TEXT NOT NULL, remaining TEXT NOT NULL, report TEXT NOT NULL);
+-- One run may exercise several requirements. Count it once in the run ledger.
+CREATE TABLE experiment(
+ id TEXT PRIMARY KEY, run_date TEXT NOT NULL, platform TEXT NOT NULL, summary TEXT NOT NULL,
+ passed INTEGER NOT NULL CHECK(passed>=0), total INTEGER NOT NULL CHECK(total>0 AND total>=passed),
+ unit TEXT NOT NULL, report TEXT NOT NULL, log TEXT NOT NULL);
+CREATE TABLE experiment_link(
+ experiment TEXT REFERENCES experiment, requirement TEXT REFERENCES requirement,
+ PRIMARY KEY(experiment,requirement));
+CREATE VIEW requirement_run AS
+ SELECT l.requirement,e.* FROM experiment e JOIN experiment_link l ON e.id=l.experiment;
 CREATE TABLE physical_trial(
  name TEXT PRIMARY KEY, block TEXT NOT NULL, corner TEXT NOT NULL CHECK(corner IN ('SS','FF')),
  period_ps INTEGER NOT NULL CHECK(period_ps>0), setup_ps REAL NOT NULL, hold_ps REAL NOT NULL,
  drc INTEGER NOT NULL CHECK(drc>=0), electrical INTEGER NOT NULL CHECK(electrical>=0),
  result TEXT NOT NULL, selected INTEGER NOT NULL CHECK(selected IN (0,1)),
- report TEXT NOT NULL, routing_report TEXT NOT NULL);
+ report TEXT NOT NULL, routing_report TEXT NOT NULL,
+ area_um2 REAL NOT NULL CHECK(area_um2>0), setup_tns_ps REAL NOT NULL CHECK(setup_tns_ps<=0));
 CREATE UNIQUE INDEX selected_corner ON physical_trial(block,corner) WHERE selected;
 -- The read plane is a child experiment. Keep the parent layout status separate.
 CREATE TABLE trial_scope(block TEXT PRIMARY KEY, parent_block TEXT NOT NULL REFERENCES pnr(block));
@@ -155,6 +166,7 @@ CREATE VIEW architecture_trace AS
         r.physical_id,r.block,r.stage,r.historical_stage,l.note AS physical_review,
         h.run AS historical_run,h.frequency AS historical_frequency,h.violations AS historical_violations,h.report_url,
         x.retest_status,x.measurement,x.next_action,x.report AS retest_report,
+        (SELECT group_concat(id,' / ') FROM requirement_run t WHERE t.requirement=r.id) AS experiment_ids,
         (SELECT group_concat(t.corner || ' ' || t.result || ' (' || t.name || ')', ' / ')
            FROM physical_trial t WHERE t.selected AND t.block=r.block) AS latest_layout
  FROM trace r JOIN architecture_goal g ON g.ard=r.ard

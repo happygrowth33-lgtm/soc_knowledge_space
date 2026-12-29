@@ -22,7 +22,7 @@ Integration test · [UCIe adapter and PHY](SS-ADAPTER.md)
 
 [ucie_adapter_wrap](PNR-ucie_adapter_wrap.md) · Clock tree · review needed<br>[hbf_link_dev](PNR-hbf_link_dev.md) · Block accepted
 
-## Latest engineering test
+## 29 December engineering test
 
 **Scenario passed** · Each link configuration completed 1,024 starts with both first-flit orderings. Both also served one pending read exactly once in each of eight delay cases.
 

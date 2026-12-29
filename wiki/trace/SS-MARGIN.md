@@ -31,7 +31,7 @@ Each row shows the project’s acceptance condition and the recorded result. A p
 | [NAND-ECC-03](IP-NAND-ECC-03.md) | [HBF 0.7.0 p.41](../../raw/hbf.pdf#page=41) · [HBF 0.7.0 p.60](../../raw/hbf.pdf#page=60) | Move the page between attempts. A host retry must restart or report the change if the version changes. One of 64 transfers still returned 0x4 in the earlier test. | [Blocked](V-NAND-ECC-03.md) | [hbf_rd_dir](PNR-hbf_rd_dir.md) · Not run (previously block accepted) · review needed<br>[hbf_wr_dir](PNR-hbf_wr_dir.md) · Not run (previously block accepted) · review needed<br>[hbf_dat](PNR-hbf_dat.md) · Not run (previously clock tree) · review needed |
 | [NAND-ECC-04](IP-NAND-ECC-04.md) | [HBF 0.7.0 p.41](../../raw/hbf.pdf#page=41) · [HBF 0.7.0 p.60](../../raw/hbf.pdf#page=60) | Distinguish a corrected read, a request to retry and lost data. Check that firmware treats read and write code 0x4 differently. | [Test planned](V-NAND-ECC-04.md) | [hbf_rd_port](PNR-hbf_rd_port.md) · Not run (previously block accepted)<br>[hbf_mgt](PNR-hbf_mgt.md) · Not run (previously block accepted)<br>[software](PNR-software.md) · Not applicable |
 
-## Latest engineering tests
+## 29 December engineering tests
 
 These results cover the stated scenarios. The original review counts remain above.
 
@@ -40,6 +40,16 @@ These results cover the stated scenarios. The original review counts remain abov
 | [NAND-ECC-03](V-NAND-ECC-03.md) | Partial | The controller restarted two failed host retries after a matching invalidation. A neighbour write and a different block left the requested retry level unchanged. |
 
 [Open the run report](../../runs/2026-12-29-retry/README.md) · [All follow-ups](../retests.md)
+
+## Read directory evidence · 2026-12-30
+
+Open a verification record to see what each test covers. Shared tests appear under each related requirement.
+
+| Requirement | Verification | Test logs |
+| --- | --- | --- |
+| [NAND-ECC-03](IP-NAND-ECC-03.md) | [Checks and limits](V-NAND-ECC-03.md) | [DIR-MOVE](../../runs/2026-12-30-directory/sim/move.log) |
+
+[Experiment and limitations](../../runs/2026-12-30-directory/README.md) · [Directory timing](PNR-hbf_rd_dir.md)
 
 ## 설계 기록 · 저장 형식과 판독 복구
 

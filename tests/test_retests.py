@@ -51,7 +51,7 @@ class Retests(unittest.TestCase):
 
     def test_timing_reports(self):
         rows = self.db.execute("select * from physical_trial").fetchall()
-        self.assertEqual(len(rows),16)
+        self.assertEqual(len(rows),22)
         self.assertEqual(sum(r["selected"] for r in rows),4)
         for r in rows:
             with self.subTest(name=r["name"]):
@@ -61,8 +61,11 @@ class Retests(unittest.TestCase):
                 self.assertIn("ROUTED 1",route)
                 self.assertEqual(int(re.findall(r"Number of violations = (\d+)",route)[-1]),r["drc"])
                 self.assertEqual((path.parent/"electrical.rpt").read_text().count("(VIOLATED)"),r["electrical"])
+                self.assertEqual(float(re.findall(r"^Design area ([\d.]+) um",sta,re.M)[-1]),r["area_um2"])
+                self.assertEqual(float(re.findall(r"^tns max ([-\d.]+)",sta,re.M)[-1]),r["setup_tns_ps"])
                 for mode,col,file in (("max","setup_ps","setup.rpt"),("min","hold_ps","hold.rpt")):
-                    slack = float(re.search(r"^worst slack "+mode+r" ([-.\d]+)",sta,re.M)[1])
+                    # A repair may report intermediate slacks before routing and SPEF readback.
+                    slack = float(re.findall(r"^worst slack "+mode+r" ([-.\d]+)",sta,re.M)[-1])
                     self.assertEqual(slack,r[col])
                     self.assertIn(f"{slack:.3f}   slack",(path.parent/file).read_text())
                 self.assertEqual(r["period_ps"],900)

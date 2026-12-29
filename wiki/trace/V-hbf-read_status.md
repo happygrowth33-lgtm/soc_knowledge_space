@@ -22,13 +22,25 @@ Integration test · [Host reads](SS-READ.md)
 
 [hbf_rd_port](PNR-hbf_rd_port.md) · Block accepted<br>[hbf_blk](PNR-hbf_blk.md) · Block accepted<br>[hbf_mgt](PNR-hbf_mgt.md) · Block accepted
 
-## Latest engineering test
+## 29 December engineering test
 
 **Scenario passed** · The old directed test ended with a spurious 0x4. The repaired case returned 64 OK beats with the replacement bytes. The read_codes and lost_pages regressions passed.
 
 **Still open** · Repeat the complete status matrix under concurrent traffic, tag eviction and multiple channel configurations.
 
 [Run evidence](../../runs/2026-12-29-retry/README.md#retry) · [All follow-ups](../retests.md)
+
+## Read directory measurements · 2026-12-30
+
+Each row covers the stated stimulus. Some platforms replay the same vectors.
+
+| Platform | What ran | Result |
+| --- | --- | --- |
+| [Verilator](../../runs/2026-12-30-directory/sim/read.log) | Run 30 read-path tests on 128 planes with the RTL BCH decoder for each of four seeds. | 120/120 tests |
+| [Verilator](../../runs/2026-12-30-directory/sim/move.log) | Exercise page moves, verify the new payload and check both loss counters. | 9/9 tests |
+| [Verilator](../../runs/2026-12-30-directory/sim/channel.log) | Exercise reset, link loss, page failures and reads during rewrites in a reduced channel. | 9/9 tests |
+
+[RTL, configuration and limits](../../runs/2026-12-30-directory/README.md) · [Timing](PNR-hbf_rd_dir.md)
 
 ## 설계 기록 · 읽기 상태 코드와 오류 보고
 

@@ -4,6 +4,24 @@
 
 The pinned review listed eight baseline blockers and twenty blocked proposals. This page shows subsequent experiments. A passing scenario covers the specified stimulus and configuration. Product qualification and acceptance decisions remain separate.
 
+## Read directory experiments
+
+Several platforms replay the same vectors. Count each suite once. Open the experiment ID for the configuration and the platform for its log.
+
+| Experiment | Platform | What ran | Passed |
+| --- | --- | --- | --- |
+| [DIR-XSIM](../runs/2026-12-30-directory/README.md) | [GCP XSim](../runs/2026-12-30-directory/sim/xsim.log) | Compare the previous and revised grant logic during stalls, queue drain and bypass. | 4,096/4,096 transfers |
+| [DIR-RTL](../runs/2026-12-30-directory/README.md) | [Verilator](../runs/2026-12-30-directory/sim/verilator.log) | Compare all grant payloads and active responses with the earlier directory on 64 seeds. | 4,096/4,096 transfers |
+| [DIR-READ](../runs/2026-12-30-directory/README.md) | [Verilator](../runs/2026-12-30-directory/sim/read.log) | Run 30 read-path tests on 128 planes with the RTL BCH decoder for each of four seeds. | 120/120 tests |
+| [DIR-MOVE](../runs/2026-12-30-directory/README.md) | [Verilator](../runs/2026-12-30-directory/sim/move.log) | Exercise page moves, verify the new payload and check both loss counters. | 9/9 tests |
+| [DIR-CHANNEL](../runs/2026-12-30-directory/README.md) | [Verilator](../runs/2026-12-30-directory/sim/channel.log) | Exercise reset, link loss, page failures and reads during rewrites in a reduced channel. | 9/9 tests |
+| [DIR-LATENCY](../runs/2026-12-30-directory/README.md) | [Verilator](../runs/2026-12-30-directory/sim/latency.log) | At idle, a cold 4 KiB read completed in 149 ns after subtracting the modeled 2,000 ns sense time. | 1/1 suite |
+| [DIR-FPGA](../runs/2026-12-30-directory/README.md) | [GCP Vivado](../runs/2026-12-30-directory/fpga/route.rpt) | At 100 MHz the directory probe met setup and hold with zero route errors. | 9,493/9,493 routable nets |
+| [DIR-KV260](../runs/2026-12-30-directory/README.md) | [KV260 revB](../runs/2026-12-30-directory/fpga/board.log) | Match the exact status and completion cycle of 64 seeds on physical hardware with synthetic flash responses. | 4,096/4,096 transfers |
+| [DIR-ONEHOT](../runs/2026-12-30-directory/README.md) | [Icarus Verilog](../runs/2026-12-30-directory/sim/onehot_gate.log) | First selector route. Replay all XSim vectors on the routed netlist without SDF delays. | 4,096/4,096 transfers |
+| [DIR-ECO](../runs/2026-12-30-directory/README.md) | [Icarus Verilog](../runs/2026-12-30-directory/sim/eco_gate.log) | Global fanout repair. Replay all XSim vectors on the routed netlist without SDF delays. | 4,096/4,096 transfers |
+| [DIR-FOCUS](../runs/2026-12-30-directory/README.md) | [Icarus Verilog](../runs/2026-12-30-directory/sim/focus_gate.log) | Targeted buffer repair. Replay all XSim vectors on the routed netlist without SDF delays. | 4,096/4,096 transfers |
+
 ## Retest results
 
 | Requirement | Test outcome | Evidence | Remaining work |
@@ -24,8 +42,8 @@ Each row uses the same 900 ps period. The two selected designs have separate tim
 
 | Block | Run | Corner | Setup (ps) | Hold (ps) | Route violations | Electrical violations | Status |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| hbf_rd_dir | [directory_pre](../runs/2026-12-29-retry/asap7/directory_pre/route.log) | SS | -822.38 | 34.408 | 0 | 9 | Setup open |
-| hbf_rd_dir | [directory_pre_ff](../runs/2026-12-29-retry/asap7/directory_pre_ff/route.log) | FF | -274.799 | 7.259 | 0 | 6 | Setup open |
+| hbf_rd_dir | [focus_ss](../runs/2026-12-30-directory/asap7/focus_ss/route.log) | SS | -712.413 | 32.84 | 0 | 18 | Setup open |
+| hbf_rd_dir | [focus_ff](../runs/2026-12-30-directory/asap7/focus_ff/route.log) | FF | -189.682 | 8.127 | 0 | 14 | Setup open |
 | hbf_rd_plane | [plane_16_ss](../runs/2026-12-29-retry/asap7/plane_16_ss/route.log) | SS | 41.119 | 21.156 | 0 | 0 | Timing met |
 | hbf_rd_plane | [plane_16_ff](../runs/2026-12-29-retry/asap7/plane_16_ff/route.log) | FF | 287.715 | 6.744 | 0 | 0 | Timing met |
 

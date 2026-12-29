@@ -22,7 +22,7 @@ Integration test · [AXI streaming](SS-STREAM.md)
 
 [ucie_adapter_wrap](PNR-ucie_adapter_wrap.md) · Not run (previously clock tree) · review needed<br>[hbf_link_dev](PNR-hbf_link_dev.md) · Not run (previously block accepted)<br>[npu_link_host](PNR-npu_link_host.md) · Not run (previously clock tree)
 
-## Latest engineering test
+## 29 December engineering test
 
 **Partial** · Delayed the host side for 100, 500, 1,500 and 3,000 ns on each of two channels in two configurations. All 16 pending reads completed once. No handshake occurred during the hold.
 

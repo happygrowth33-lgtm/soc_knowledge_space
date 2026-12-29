@@ -1,0 +1,28 @@
+0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1
+220773.00ns INFO     cocotb.regression                  test_hbf_top.first_start passed
+** TESTS=1 PASS=1 FAIL=0 SKIP=0             220773.00          19.65      11237.23  **
+0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1
+675579.00ns INFO     cocotb.regression                  test_hbf_top.stop_and_start passed
+** TESTS=1 PASS=1 FAIL=0 SKIP=0             675579.00          61.17      11044.27  **
+0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1
+304243.00ns INFO     cocotb.regression                  test_hbf_top.read_codes passed
+** TESTS=1 PASS=1 FAIL=0 SKIP=0             304243.00          27.02      11261.09  **
+0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1
+263718.00ns INFO     cocotb.regression                  test_hbf_top.lost_pages passed
+** TESTS=1 PASS=1 FAIL=0 SKIP=0             263718.00          23.56      11191.94  **
+0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1
+1562162.00ns INFO     cocotb.regression                  test_hbf_top.warm_resets passed
+** TESTS=1 PASS=1 FAIL=0 SKIP=0            1562162.00         139.73      11179.47  **
+0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1
+428331.00ns INFO     cocotb.regression                  test_hbf_top.reset_before_ready passed
+** TESTS=1 PASS=1 FAIL=0 SKIP=0                428331.00          38.21      11209.24  **
+0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1
+284809.00ns INFO     cocotb.regression                  test_hbf_top.link_lost passed
+** TESTS=1 PASS=1 FAIL=0 SKIP=0             284809.00          31.94       8916.17  **
+0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1
+261322.00ns INFO     cocotb.regression                  test_hbf_top.read_among_rewrites passed
+** TESTS=1 PASS=1 FAIL=0 SKIP=0                 261322.00          23.87      10947.58  **
+0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1
+212370.00ns INFO     cocotb.regression                  test_hbf_top.all_fail passed
+** TESTS=1 PASS=1 FAIL=0 SKIP=0             212370.00          18.96      11201.78  **
+9 passed, 0 failed: -

@@ -18,13 +18,23 @@ Physical design · [hbf_die_aon](PNR-hbf_die_aon.md) · [hbf_boot](PNR-hbf_boot.
 
 Review the [subsystem test](SS-POWER.md) and [Blocked](V-hbf-power_up.md) for this requirement.
 
-## Latest engineering test
+## 29 December engineering test
 
 **Scenario passed** · The power sequence, missing-step checks and READY tests passed. Two real channel RTL instances reached READY 144,400 ns after link startup in the reduced integration setup.
 
 **Still open** · Validate real supply ramps, clock tolerances, voltage corners and production channel geometry.
 
 [Run evidence](../../runs/2026-12-29-retry/README.md#startup) · [All follow-ups](../retests.md)
+
+## Read directory measurements · 2026-12-30
+
+Each row covers the stated stimulus. Some platforms replay the same vectors.
+
+| Platform | What ran | Result |
+| --- | --- | --- |
+| [Verilator](../../runs/2026-12-30-directory/sim/channel.log) | Exercise reset, link loss, page failures and reads during rewrites in a reduced channel. | 9/9 tests |
+
+[RTL, configuration and limits](../../runs/2026-12-30-directory/README.md) · [Timing](PNR-hbf_rd_dir.md)
 
 ## 설계 기록 · 전원 인가와 READY 진입
 

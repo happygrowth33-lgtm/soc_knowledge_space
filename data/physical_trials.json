@@ -9,9 +9,11 @@
     "drc": 0,
     "electrical": 9,
     "result": "Setup open",
-    "selected": 1,
+    "selected": 0,
     "report": "runs/2026-12-29-retry/asap7/directory_pre/route.log",
-    "routing_report": "runs/2026-12-29-retry/asap7/directory_pre/route.log"
+    "routing_report": "runs/2026-12-29-retry/asap7/directory_pre/route.log",
+    "area_um2": 3564.0,
+    "setup_tns_ps": -959079.25
   },
   {
     "name": "directory_pre_ff",
@@ -23,9 +25,11 @@
     "drc": 0,
     "electrical": 6,
     "result": "Setup open",
-    "selected": 1,
+    "selected": 0,
     "report": "runs/2026-12-29-retry/asap7/directory_pre_ff/route.log",
-    "routing_report": "runs/2026-12-29-retry/asap7/directory_pre/route.log"
+    "routing_report": "runs/2026-12-29-retry/asap7/directory_pre/route.log",
+    "area_um2": 3564.0,
+    "setup_tns_ps": -113661.812
   },
   {
     "name": "directory_rcx",
@@ -39,7 +43,9 @@
     "result": "Setup open",
     "selected": 0,
     "report": "runs/2026-12-29-retry/asap7/directory_rcx/route.log",
-    "routing_report": "runs/2026-12-29-retry/asap7/directory_initial.log"
+    "routing_report": "runs/2026-12-29-retry/asap7/directory_initial.log",
+    "area_um2": 3444.0,
+    "setup_tns_ps": -1459417.625
   },
   {
     "name": "directory_rcx_ff",
@@ -53,7 +59,9 @@
     "result": "Timing open",
     "selected": 0,
     "report": "runs/2026-12-29-retry/asap7/directory_rcx_ff/route.log",
-    "routing_report": "runs/2026-12-29-retry/asap7/directory_initial.log"
+    "routing_report": "runs/2026-12-29-retry/asap7/directory_initial.log",
+    "area_um2": 3444.0,
+    "setup_tns_ps": -182052.625
   },
   {
     "name": "plane_16_ff",
@@ -67,7 +75,9 @@
     "result": "Timing met",
     "selected": 1,
     "report": "runs/2026-12-29-retry/asap7/plane_16_ff/route.log",
-    "routing_report": "runs/2026-12-29-retry/asap7/plane_16_ss/route.log"
+    "routing_report": "runs/2026-12-29-retry/asap7/plane_16_ss/route.log",
+    "area_um2": 81.0,
+    "setup_tns_ps": 0.0
   },
   {
     "name": "plane_16_ss",
@@ -81,7 +91,9 @@
     "result": "Timing met",
     "selected": 1,
     "report": "runs/2026-12-29-retry/asap7/plane_16_ss/route.log",
-    "routing_report": "runs/2026-12-29-retry/asap7/plane_16_ss/route.log"
+    "routing_report": "runs/2026-12-29-retry/asap7/plane_16_ss/route.log",
+    "area_um2": 81.0,
+    "setup_tns_ps": 0.0
   },
   {
     "name": "plane_20_ff",
@@ -95,7 +107,9 @@
     "result": "Timing met",
     "selected": 0,
     "report": "runs/2026-12-29-retry/asap7/plane_20_ff/route.log",
-    "routing_report": "runs/2026-12-29-retry/asap7/plane_20_ss/route.log"
+    "routing_report": "runs/2026-12-29-retry/asap7/plane_20_ss/route.log",
+    "area_um2": 81.0,
+    "setup_tns_ps": 0.0
   },
   {
     "name": "plane_20_ss",
@@ -109,7 +123,9 @@
     "result": "Timing met",
     "selected": 0,
     "report": "runs/2026-12-29-retry/asap7/plane_20_ss/route.log",
-    "routing_report": "runs/2026-12-29-retry/asap7/plane_20_ss/route.log"
+    "routing_report": "runs/2026-12-29-retry/asap7/plane_20_ss/route.log",
+    "area_um2": 81.0,
+    "setup_tns_ps": 0.0
   },
   {
     "name": "plane_25_ff",
@@ -123,7 +139,9 @@
     "result": "Timing met",
     "selected": 0,
     "report": "runs/2026-12-29-retry/asap7/plane_25_ff/route.log",
-    "routing_report": "runs/2026-12-29-retry/asap7/plane_25_ss/route.log"
+    "routing_report": "runs/2026-12-29-retry/asap7/plane_25_ss/route.log",
+    "area_um2": 81.0,
+    "setup_tns_ps": 0.0
   },
   {
     "name": "plane_25_ss",
@@ -137,7 +155,9 @@
     "result": "Setup open",
     "selected": 0,
     "report": "runs/2026-12-29-retry/asap7/plane_25_ss/route.log",
-    "routing_report": "runs/2026-12-29-retry/asap7/plane_25_ss/route.log"
+    "routing_report": "runs/2026-12-29-retry/asap7/plane_25_ss/route.log",
+    "area_um2": 81.0,
+    "setup_tns_ps": -1.072
   },
   {
     "name": "plane_40_ff",
@@ -151,7 +171,9 @@
     "result": "Timing met",
     "selected": 0,
     "report": "runs/2026-12-29-retry/asap7/plane_40_ff/route.log",
-    "routing_report": "runs/2026-12-29-retry/asap7/plane_40_ss/route.log"
+    "routing_report": "runs/2026-12-29-retry/asap7/plane_40_ss/route.log",
+    "area_um2": 82.0,
+    "setup_tns_ps": 0.0
   },
   {
     "name": "plane_40_ss",
@@ -165,7 +187,9 @@
     "result": "Setup open",
     "selected": 0,
     "report": "runs/2026-12-29-retry/asap7/plane_40_ss/route.log",
-    "routing_report": "runs/2026-12-29-retry/asap7/plane_40_ss/route.log"
+    "routing_report": "runs/2026-12-29-retry/asap7/plane_40_ss/route.log",
+    "area_um2": 82.0,
+    "setup_tns_ps": -5.143
   },
   {
     "name": "plane_after",
@@ -179,7 +203,9 @@
     "result": "Hold open",
     "selected": 0,
     "report": "runs/2026-12-29-retry/asap7/plane_after/route.log",
-    "routing_report": "runs/2026-12-29-retry/asap7/plane_after/route.log"
+    "routing_report": "runs/2026-12-29-retry/asap7/plane_after/route.log",
+    "area_um2": 80.0,
+    "setup_tns_ps": 0.0
   },
   {
     "name": "plane_before",
@@ -193,7 +219,9 @@
     "result": "Electrical open",
     "selected": 0,
     "report": "runs/2026-12-29-retry/asap7/plane_before/route.log",
-    "routing_report": "runs/2026-12-29-retry/asap7/plane_before/route.log"
+    "routing_report": "runs/2026-12-29-retry/asap7/plane_before/route.log",
+    "area_um2": 80.0,
+    "setup_tns_ps": 0.0
   },
   {
     "name": "plane_hold",
@@ -207,7 +235,9 @@
     "result": "Timing met",
     "selected": 0,
     "report": "runs/2026-12-29-retry/asap7/plane_hold/route.log",
-    "routing_report": "runs/2026-12-29-retry/asap7/plane_hold/route.log"
+    "routing_report": "runs/2026-12-29-retry/asap7/plane_hold/route.log",
+    "area_um2": 80.0,
+    "setup_tns_ps": 0.0
   },
   {
     "name": "plane_hold_ff",
@@ -221,6 +251,104 @@
     "result": "Timing met",
     "selected": 0,
     "report": "runs/2026-12-29-retry/asap7/plane_hold_ff/route.log",
-    "routing_report": "runs/2026-12-29-retry/asap7/plane_hold/route.log"
+    "routing_report": "runs/2026-12-29-retry/asap7/plane_hold/route.log",
+    "area_um2": 80.0,
+    "setup_tns_ps": 0.0
+  },
+  {
+    "name": "onehot_ss",
+    "block": "hbf_rd_dir",
+    "corner": "SS",
+    "period_ps": 900,
+    "setup_ps": -710.891,
+    "hold_ps": 19.874,
+    "drc": 0,
+    "electrical": 129,
+    "result": "Setup open",
+    "selected": 0,
+    "report": "runs/2026-12-30-directory/asap7/onehot_ss/route.log",
+    "routing_report": "runs/2026-12-30-directory/asap7/onehot_ss/route.log",
+    "area_um2": 3524.0,
+    "setup_tns_ps": -1022223.062
+  },
+  {
+    "name": "onehot_ff",
+    "block": "hbf_rd_dir",
+    "corner": "FF",
+    "period_ps": 900,
+    "setup_ps": -224.157,
+    "hold_ps": 8.659,
+    "drc": 0,
+    "electrical": 114,
+    "result": "Setup open",
+    "selected": 0,
+    "report": "runs/2026-12-30-directory/asap7/onehot_ff/route.log",
+    "routing_report": "runs/2026-12-30-directory/asap7/onehot_ss/route.log",
+    "area_um2": 3524.0,
+    "setup_tns_ps": -139611.312
+  },
+  {
+    "name": "eco_ss",
+    "block": "hbf_rd_dir",
+    "corner": "SS",
+    "period_ps": 900,
+    "setup_ps": -1232.029,
+    "hold_ps": 42.431,
+    "drc": 0,
+    "electrical": 1,
+    "result": "Setup open",
+    "selected": 0,
+    "report": "runs/2026-12-30-directory/asap7/eco_ss/route.log",
+    "routing_report": "runs/2026-12-30-directory/asap7/eco_ss/route.log",
+    "area_um2": 3969.0,
+    "setup_tns_ps": -1835172.5
+  },
+  {
+    "name": "eco_ff",
+    "block": "hbf_rd_dir",
+    "corner": "FF",
+    "period_ps": 900,
+    "setup_ps": -418.368,
+    "hold_ps": 6.895,
+    "drc": 0,
+    "electrical": 0,
+    "result": "Setup open",
+    "selected": 0,
+    "report": "runs/2026-12-30-directory/asap7/eco_ff/route.log",
+    "routing_report": "runs/2026-12-30-directory/asap7/eco_ss/route.log",
+    "area_um2": 3969.0,
+    "setup_tns_ps": -344110.688
+  },
+  {
+    "name": "focus_ss",
+    "block": "hbf_rd_dir",
+    "corner": "SS",
+    "period_ps": 900,
+    "setup_ps": -712.413,
+    "hold_ps": 32.84,
+    "drc": 0,
+    "electrical": 18,
+    "result": "Setup open",
+    "selected": 1,
+    "report": "runs/2026-12-30-directory/asap7/focus_ss/route.log",
+    "routing_report": "runs/2026-12-30-directory/asap7/focus_ss/route.log",
+    "area_um2": 3529.0,
+    "setup_tns_ps": -1022018.188
+  },
+  {
+    "name": "focus_ff",
+    "block": "hbf_rd_dir",
+    "corner": "FF",
+    "period_ps": 900,
+    "setup_ps": -189.682,
+    "hold_ps": 8.127,
+    "drc": 0,
+    "electrical": 14,
+    "result": "Setup open",
+    "selected": 1,
+    "report": "runs/2026-12-30-directory/asap7/focus_ff/route.log",
+    "routing_report": "runs/2026-12-30-directory/asap7/focus_ss/route.log",
+    "area_um2": 3529.0,
+    "setup_tns_ps": -133406.609
   }
 ]

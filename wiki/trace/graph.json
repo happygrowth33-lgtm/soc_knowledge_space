@@ -48,7 +48,13 @@
     ]
    },
    "title_en": "Read from all channels at once",
-   "summary_en": "Measure useful bytes across all 16 independent channels. Verify that the host can read 3.072 TB/s from one stack at speed grade 3."
+   "summary_en": "Measure useful bytes across all 16 independent channels. Verify that the host can read 3.072 TB/s from one stack at speed grade 3.",
+   "experiments": [
+    "DIR-CHANNEL",
+    "DIR-LATENCY",
+    "DIR-MOVE",
+    "DIR-READ"
+   ]
   },
   {
    "id": "SOC-01",
@@ -56,7 +62,13 @@
    "title": "스택 대역폭과 호스트 I/O",
    "path": "wiki/trace/SOC-01.md",
    "title_en": "Read from all channels at once",
-   "summary_en": "Measure useful bytes across all 16 independent channels. Verify that the host can read 3.072 TB/s from one stack at speed grade 3."
+   "summary_en": "Measure useful bytes across all 16 independent channels. Verify that the host can read 3.072 TB/s from one stack at speed grade 3.",
+   "experiments": [
+    "DIR-CHANNEL",
+    "DIR-LATENCY",
+    "DIR-MOVE",
+    "DIR-READ"
+   ]
   },
   {
    "id": "SS-IO",
@@ -113,7 +125,13 @@
     "evidence": "AXI request and response log, expected page bytes and a list of mismatched beats"
    },
    "title_en": "Host reads",
-   "summary_en": "Preserve response order for each ID and return the correct page data and status after writes."
+   "summary_en": "Preserve response order for each ID and return the correct page data and status after writes.",
+   "experiments": [
+    "DIR-CHANNEL",
+    "DIR-LATENCY",
+    "DIR-MOVE",
+    "DIR-READ"
+   ]
   },
   {
    "id": "SS-WRITE",
@@ -317,7 +335,7 @@
     "boundary": "Track the logical address, physical block, mapping generation and retry level independently. The project models 4 KiB pages. Real cell distributions and retention limits depend on the selected die.",
     "acceptance": "Move or rewrite a page between attempts and cut power on both sides of each mapping update. Require one complete mapping after restart. Reads must return the expected committed version or a defined error. No stale success, torn page or false loss is acceptable.",
     "firmware": "Save RDCFG, BLKCFG, COPY, the retry level and the faulting address. Record the original and replacement block before retrying. Preserve the last-spare warning and the retirement map.",
-    "open": "The earlier host rewrite returned a false 0x4 on one of 64 transfers. The revised read plane passed both rewrite tests across four seeds. Define page-version handling after tag eviction, reset and concurrent writes. The directory misses the 900 ps setup target.",
+    "open": "The earlier host rewrite returned a false 0x4 on one of 64 transfers. The revised read plane passed both rewrite tests across four seeds. Define page-version handling after tag eviction, reset and concurrent writes. The directory matched 4,096 simulated transfers on the KV260 with modeled flash. At a 900 ps period the selected directory route still misses setup by 712.413 ps at SS and 189.682 ps at FF. Resolve remaining slew violations before signoff.",
     "related": [
      "ARD-01",
      "ARD-06",
@@ -325,7 +343,20 @@
     ]
    },
    "title_en": "Keep NAND data intact during recovery",
-   "summary_en": "Return the correct version of each page across retries, block replacement and restarts. Tell the host when recovery fails."
+   "summary_en": "Return the correct version of each page across retries, block replacement and restarts. Tell the host when recovery fails.",
+   "experiments": [
+    "DIR-CHANNEL",
+    "DIR-ECO",
+    "DIR-FOCUS",
+    "DIR-FPGA",
+    "DIR-KV260",
+    "DIR-LATENCY",
+    "DIR-MOVE",
+    "DIR-ONEHOT",
+    "DIR-READ",
+    "DIR-RTL",
+    "DIR-XSIM"
+   ]
   },
   {
    "id": "SOC-03",
@@ -333,7 +364,20 @@
    "title": "NAND 데이터 무결성과 복구",
    "path": "wiki/trace/SOC-03.md",
    "title_en": "Keep NAND data intact during recovery",
-   "summary_en": "Return the correct version of each page across retries, block replacement and restarts. Tell the host when recovery fails."
+   "summary_en": "Return the correct version of each page across retries, block replacement and restarts. Tell the host when recovery fails.",
+   "experiments": [
+    "DIR-CHANNEL",
+    "DIR-ECO",
+    "DIR-FOCUS",
+    "DIR-FPGA",
+    "DIR-KV260",
+    "DIR-LATENCY",
+    "DIR-MOVE",
+    "DIR-ONEHOT",
+    "DIR-READ",
+    "DIR-RTL",
+    "DIR-XSIM"
+   ]
   },
   {
    "id": "SS-CMD",
@@ -462,7 +506,20 @@
     "evidence": "Generation numbers, physical addresses, retry voltages, expected bytes, correction count and response per beat"
    },
    "title_en": "Error correction and retry",
-   "summary_en": "Keep the same page version when changing the read voltage. Report warnings and failures accurately."
+   "summary_en": "Keep the same page version when changing the read voltage. Report warnings and failures accurately.",
+   "experiments": [
+    "DIR-CHANNEL",
+    "DIR-ECO",
+    "DIR-FOCUS",
+    "DIR-FPGA",
+    "DIR-KV260",
+    "DIR-LATENCY",
+    "DIR-MOVE",
+    "DIR-ONEHOT",
+    "DIR-READ",
+    "DIR-RTL",
+    "DIR-XSIM"
+   ]
   },
   {
    "id": "SS-FTL",
@@ -845,7 +902,10 @@
     ]
    },
    "title_en": "Start and operate the device safely",
-   "summary_en": "Check startup, shutdown, temperature limits and access rules. Isolate failures and define the tests each unit needs before shipment."
+   "summary_en": "Check startup, shutdown, temperature limits and access rules. Isolate failures and define the tests each unit needs before shipment.",
+   "experiments": [
+    "DIR-CHANNEL"
+   ]
   },
   {
    "id": "SOC-06",
@@ -853,7 +913,10 @@
    "title": "기동, 운영, 시험과 출하",
    "path": "wiki/trace/SOC-06.md",
    "title_en": "Start and operate the device safely",
-   "summary_en": "Check startup, shutdown, temperature limits and access rules. Isolate failures and define the tests each unit needs before shipment."
+   "summary_en": "Check startup, shutdown, temperature limits and access rules. Isolate failures and define the tests each unit needs before shipment.",
+   "experiments": [
+    "DIR-CHANNEL"
+   ]
   },
   {
    "id": "SS-MGMT",
@@ -915,7 +978,10 @@
     "evidence": "Rail and clock traces, reset edges, READY, BUCSTS and timestamps of first traffic"
    },
    "title_en": "Power and reset",
-   "summary_en": "Wait for stable power and clocks before startup. Preserve data across shutdown and reset."
+   "summary_en": "Wait for stable power and clocks before startup. Preserve data across shutdown and reset.",
+   "experiments": [
+    "DIR-CHANNEL"
+   ]
   },
   {
    "id": "SS-THERM",
@@ -1174,7 +1240,18 @@
     ]
    },
    "title_en": "Keep NAND fast and reliable over time",
-   "summary_en": "Measure how much data the flash can supply after retries, maintenance and thermal limits. Check how wear changes the result."
+   "summary_en": "Measure how much data the flash can supply after retries, maintenance and thermal limits. Check how wear changes the result.",
+   "experiments": [
+    "DIR-ECO",
+    "DIR-FOCUS",
+    "DIR-FPGA",
+    "DIR-KV260",
+    "DIR-MOVE",
+    "DIR-ONEHOT",
+    "DIR-READ",
+    "DIR-RTL",
+    "DIR-XSIM"
+   ]
   },
   {
    "id": "SOC-08",
@@ -1182,7 +1259,18 @@
    "title": "HBF용 NAND의 공급량과 수명",
    "path": "wiki/trace/SOC-08.md",
    "title_en": "Keep NAND fast and reliable over time",
-   "summary_en": "Measure how much data the flash can supply after retries, maintenance and thermal limits. Check how wear changes the result."
+   "summary_en": "Measure how much data the flash can supply after retries, maintenance and thermal limits. Check how wear changes the result.",
+   "experiments": [
+    "DIR-ECO",
+    "DIR-FOCUS",
+    "DIR-FPGA",
+    "DIR-KV260",
+    "DIR-MOVE",
+    "DIR-ONEHOT",
+    "DIR-READ",
+    "DIR-RTL",
+    "DIR-XSIM"
+   ]
   },
   {
    "id": "SS-SUPPLY",
@@ -1213,7 +1301,17 @@
     "evidence": "Plane activity, stall breakdown, per-channel payload counters and the assumptions used in the calculation"
    },
    "title_en": "NAND bandwidth",
-   "summary_en": "Compare the limits of planes, logical units, the scheduler and the bus with measured throughput."
+   "summary_en": "Compare the limits of planes, logical units, the scheduler and the bus with measured throughput.",
+   "experiments": [
+    "DIR-ECO",
+    "DIR-FOCUS",
+    "DIR-FPGA",
+    "DIR-KV260",
+    "DIR-ONEHOT",
+    "DIR-READ",
+    "DIR-RTL",
+    "DIR-XSIM"
+   ]
   },
   {
    "id": "SS-MARGIN",
@@ -1249,7 +1347,10 @@
     "evidence": "Codeword and spare layout, error injection pattern, retry trace, page generation and returned status"
    },
    "title_en": "Read recovery",
-   "summary_en": "Verify the stored layout, correction limits and the version returned after a retry."
+   "summary_en": "Verify the stored layout, correction limits and the version returned after a retry.",
+   "experiments": [
+    "DIR-MOVE"
+   ]
   },
   {
    "id": "SS-LIFE",
@@ -2538,7 +2639,17 @@
     }
    ],
    "title_en": "Coordinate retries between the host and device",
-   "summary_en": "Check the read level and stopping rule for both retry modes. Report the final outcome to the right requester."
+   "summary_en": "Check the read level and stopping rule for both retry modes. Report the final outcome to the right requester.",
+   "experiments": [
+    "DIR-XSIM",
+    "DIR-RTL",
+    "DIR-READ",
+    "DIR-FPGA",
+    "DIR-KV260",
+    "DIR-ONEHOT",
+    "DIR-ECO",
+    "DIR-FOCUS"
+   ]
   },
   {
    "id": "V-nand-N29",
@@ -2548,7 +2659,17 @@
    "status": "pass",
    "observation": null,
    "title_en": "Coordinate retries between the host and device",
-   "summary_en": "Check the read level and stopping rule for both retry modes. Report the final outcome to the right requester."
+   "summary_en": "Check the read level and stopping rule for both retry modes. Report the final outcome to the right requester.",
+   "experiments": [
+    "DIR-XSIM",
+    "DIR-RTL",
+    "DIR-READ",
+    "DIR-FPGA",
+    "DIR-KV260",
+    "DIR-ONEHOT",
+    "DIR-ECO",
+    "DIR-FOCUS"
+   ]
   },
   {
    "id": "IP-nand-N30",
@@ -2577,7 +2698,10 @@
     "summary": "Both host-retry cases failed on the earlier RTL. A later retry now restarts at level 0 when the failed row tag survives invalidation. All 64 replacement beats matched. Both the block loss count and SMART loss count stayed at zero.",
     "remaining": "Firmware must restart at level 0 after a write, even if the tag has been evicted. Qualify concurrent callers and check the version after eviction.",
     "report": "runs/2026-12-29-retry/README.md#retry"
-   }
+   },
+   "experiments": [
+    "DIR-MOVE"
+   ]
   },
   {
    "id": "V-nand-N30",
@@ -2594,7 +2718,10 @@
     "summary": "Both host-retry cases failed on the earlier RTL. A later retry now restarts at level 0 when the failed row tag survives invalidation. All 64 replacement beats matched. Both the block loss count and SMART loss count stayed at zero.",
     "remaining": "Firmware must restart at level 0 after a write, even if the tag has been evicted. Qualify concurrent callers and check the version after eviction.",
     "report": "runs/2026-12-29-retry/README.md#retry"
-   }
+   },
+   "experiments": [
+    "DIR-MOVE"
+   ]
   },
   {
    "id": "IP-nand-N31",
@@ -3430,7 +3557,10 @@
     }
    ],
    "title_en": "Let a batch request release waiting reads",
-   "summary_en": "A batch hint should release pending reads across ports and planes without waiting for the timer. Without a hint, honor the configured delay."
+   "summary_en": "A batch hint should release pending reads across ports and planes without waiting for the timer. Without a hint, honor the configured delay.",
+   "experiments": [
+    "DIR-READ"
+   ]
   },
   {
    "id": "V-hbf-batch",
@@ -3440,7 +3570,10 @@
    "status": "gap",
    "observation": null,
    "title_en": "Let a batch request release waiting reads",
-   "summary_en": "A batch hint should release pending reads across ports and planes without waiting for the timer. Without a hint, honor the configured delay."
+   "summary_en": "A batch hint should release pending reads across ports and planes without waiting for the timer. Without a hint, honor the configured delay.",
+   "experiments": [
+    "DIR-READ"
+   ]
   },
   {
    "id": "IP-hbf-cattrip",
@@ -3660,7 +3793,12 @@
     "summary": "The channel corrected the retry sequence and passed the read status and lost-page tests. No healthy page was retired in the directed rewrite cases.",
     "remaining": "Measure residual errors and retention on selected NAND. The KV260 emulates the sense result.",
     "report": "runs/2026-12-29-retry/README.md#retry"
-   }
+   },
+   "experiments": [
+    "DIR-READ",
+    "DIR-MOVE",
+    "DIR-CHANNEL"
+   ]
   },
   {
    "id": "V-hbf-ecc",
@@ -3677,7 +3815,12 @@
     "summary": "The channel corrected the retry sequence and passed the read status and lost-page tests. No healthy page was retired in the directed rewrite cases.",
     "remaining": "Measure residual errors and retention on selected NAND. The KV260 emulates the sense result.",
     "report": "runs/2026-12-29-retry/README.md#retry"
-   }
+   },
+   "experiments": [
+    "DIR-READ",
+    "DIR-MOVE",
+    "DIR-CHANNEL"
+   ]
   },
   {
    "id": "IP-hbf-firmware",
@@ -4415,7 +4558,10 @@
     "summary": "The power sequence, missing-step checks and READY tests passed. Two real channel RTL instances reached READY 144,400 ns after link startup in the reduced integration setup.",
     "remaining": "Validate real supply ramps, clock tolerances, voltage corners and production channel geometry.",
     "report": "runs/2026-12-29-retry/README.md#startup"
-   }
+   },
+   "experiments": [
+    "DIR-CHANNEL"
+   ]
   },
   {
    "id": "V-hbf-power_up",
@@ -4432,7 +4578,10 @@
     "summary": "The power sequence, missing-step checks and READY tests passed. Two real channel RTL instances reached READY 144,400 ns after link startup in the reduced integration setup.",
     "remaining": "Validate real supply ramps, clock tolerances, voltage corners and production channel geometry.",
     "report": "runs/2026-12-29-retry/README.md#startup"
-   }
+   },
+   "experiments": [
+    "DIR-CHANNEL"
+   ]
   },
   {
    "id": "IP-hbf-program_fail",
@@ -4535,7 +4684,11 @@
     }
    ],
    "title_en": "Read the latest write to an address",
-   "summary_en": "Return the new data or report a pending write with 0xA. Never return an older copy as a successful read."
+   "summary_en": "Return the new data or report a pending write with 0xA. Never return an older copy as a successful read.",
+   "experiments": [
+    "DIR-READ",
+    "DIR-CHANNEL"
+   ]
   },
   {
    "id": "V-hbf-raw",
@@ -4545,7 +4698,11 @@
    "status": "gap",
    "observation": null,
    "title_en": "Read the latest write to an address",
-   "summary_en": "Return the new data or report a pending write with 0xA. Never return an older copy as a successful read."
+   "summary_en": "Return the new data or report a pending write with 0xA. Never return an older copy as a successful read.",
+   "experiments": [
+    "DIR-READ",
+    "DIR-CHANNEL"
+   ]
   },
   {
    "id": "IP-hbf-read_count",
@@ -4629,7 +4786,10 @@
     }
    ],
    "title_en": "Return reads in order for each ID",
-   "summary_en": "Keep the original order for requests that share an ID. Independent IDs may finish in a different order."
+   "summary_en": "Keep the original order for requests that share an ID. Independent IDs may finish in a different order.",
+   "experiments": [
+    "DIR-READ"
+   ]
   },
   {
    "id": "V-hbf-read_order",
@@ -4639,7 +4799,10 @@
    "status": "gap",
    "observation": null,
    "title_en": "Return reads in order for each ID",
-   "summary_en": "Keep the original order for requests that share an ID. Independent IDs may finish in a different order."
+   "summary_en": "Keep the original order for requests that share an ID. Independent IDs may finish in a different order.",
+   "experiments": [
+    "DIR-READ"
+   ]
   },
   {
    "id": "IP-hbf-read_sizes",
@@ -4676,7 +4839,11 @@
     }
    ],
    "title_en": "Keep each read inside one page",
-   "summary_en": "Accept aligned reads from 64 bytes to 4 KiB in 64-byte steps. Reject a burst that crosses a 4 KiB page boundary."
+   "summary_en": "Accept aligned reads from 64 bytes to 4 KiB in 64-byte steps. Reject a burst that crosses a 4 KiB page boundary.",
+   "experiments": [
+    "DIR-READ",
+    "DIR-LATENCY"
+   ]
   },
   {
    "id": "V-hbf-read_sizes",
@@ -4686,7 +4853,11 @@
    "status": "pass",
    "observation": null,
    "title_en": "Keep each read inside one page",
-   "summary_en": "Accept aligned reads from 64 bytes to 4 KiB in 64-byte steps. Reject a burst that crosses a 4 KiB page boundary."
+   "summary_en": "Accept aligned reads from 64 bytes to 4 KiB in 64-byte steps. Reject a burst that crosses a 4 KiB page boundary.",
+   "experiments": [
+    "DIR-READ",
+    "DIR-LATENCY"
+   ]
   },
   {
    "id": "IP-hbf-read_status",
@@ -4755,7 +4926,12 @@
     "summary": "The old directed test ended with a spurious 0x4. The repaired case returned 64 OK beats with the replacement bytes. The read_codes and lost_pages regressions passed.",
     "remaining": "Repeat the complete status matrix under concurrent traffic, tag eviction and multiple channel configurations.",
     "report": "runs/2026-12-29-retry/README.md#retry"
-   }
+   },
+   "experiments": [
+    "DIR-READ",
+    "DIR-MOVE",
+    "DIR-CHANNEL"
+   ]
   },
   {
    "id": "V-hbf-read_status",
@@ -4772,7 +4948,12 @@
     "summary": "The old directed test ended with a spurious 0x4. The repaired case returned 64 OK beats with the replacement bytes. The read_codes and lost_pages regressions passed.",
     "remaining": "Repeat the complete status matrix under concurrent traffic, tag eviction and multiple channel configurations.",
     "report": "runs/2026-12-29-retry/README.md#retry"
-   }
+   },
+   "experiments": [
+    "DIR-READ",
+    "DIR-MOVE",
+    "DIR-CHANNEL"
+   ]
   },
   {
    "id": "IP-hbf-reduced",
@@ -4960,7 +5141,19 @@
     }
    ],
    "title_en": "Retry a read at a different voltage",
-   "summary_en": "Check both host and device retries. At every step, verify the requested level, retry limit, final status and returned data."
+   "summary_en": "Check both host and device retries. At every step, verify the requested level, retry limit, final status and returned data.",
+   "experiments": [
+    "DIR-XSIM",
+    "DIR-RTL",
+    "DIR-READ",
+    "DIR-MOVE",
+    "DIR-LATENCY",
+    "DIR-FPGA",
+    "DIR-KV260",
+    "DIR-ONEHOT",
+    "DIR-ECO",
+    "DIR-FOCUS"
+   ]
   },
   {
    "id": "V-hbf-retry",
@@ -4970,7 +5163,19 @@
    "status": "gap",
    "observation": null,
    "title_en": "Retry a read at a different voltage",
-   "summary_en": "Check both host and device retries. At every step, verify the requested level, retry limit, final status and returned data."
+   "summary_en": "Check both host and device retries. At every step, verify the requested level, retry limit, final status and returned data.",
+   "experiments": [
+    "DIR-XSIM",
+    "DIR-RTL",
+    "DIR-READ",
+    "DIR-MOVE",
+    "DIR-LATENCY",
+    "DIR-FPGA",
+    "DIR-KV260",
+    "DIR-ONEHOT",
+    "DIR-ECO",
+    "DIR-FOCUS"
+   ]
   },
   {
    "id": "IP-hbf-scratchpad",
@@ -5125,7 +5330,10 @@
     "summary": "The three BUCR types, resets with pending commands, warm reset and reset before READY passed in the recorded benches. The two-channel test read back data after reset.",
     "remaining": "Repeat at full scale with the target PHY and production flash timings.",
     "report": "runs/2026-12-29-retry/README.md#startup"
-   }
+   },
+   "experiments": [
+    "DIR-CHANNEL"
+   ]
   },
   {
    "id": "V-hbf-soft_reset",
@@ -5142,7 +5350,10 @@
     "summary": "The three BUCR types, resets with pending commands, warm reset and reset before READY passed in the recorded benches. The two-channel test read back data after reset.",
     "remaining": "Repeat at full scale with the target PHY and production flash timings.",
     "report": "runs/2026-12-29-retry/README.md#startup"
-   }
+   },
+   "experiments": [
+    "DIR-CHANNEL"
+   ]
   },
   {
    "id": "IP-hbf-stop",
@@ -9299,7 +9510,17 @@
     }
    ],
    "title_en": "Overlap reads across independent planes",
-   "summary_en": "Stall one logical unit. Check that another unit can make progress while shared buses, buffers and busy planes have only one owner."
+   "summary_en": "Stall one logical unit. Check that another unit can make progress while shared buses, buffers and busy planes have only one owner.",
+   "experiments": [
+    "DIR-XSIM",
+    "DIR-RTL",
+    "DIR-READ",
+    "DIR-FPGA",
+    "DIR-KV260",
+    "DIR-ONEHOT",
+    "DIR-ECO",
+    "DIR-FOCUS"
+   ]
   },
   {
    "id": "V-NAND-BW-02",
@@ -9310,7 +9531,17 @@
    "proposal": true,
    "observation": null,
    "title_en": "Overlap reads across independent planes",
-   "summary_en": "Stall one logical unit. Check that another unit can make progress while shared buses, buffers and busy planes have only one owner."
+   "summary_en": "Stall one logical unit. Check that another unit can make progress while shared buses, buffers and busy planes have only one owner.",
+   "experiments": [
+    "DIR-XSIM",
+    "DIR-RTL",
+    "DIR-READ",
+    "DIR-FPGA",
+    "DIR-KV260",
+    "DIR-ONEHOT",
+    "DIR-ECO",
+    "DIR-FOCUS"
+   ]
   },
   {
    "id": "IP-NAND-BW-03",
@@ -9492,7 +9723,10 @@
     "summary": "The controller restarted two failed host retries after a matching invalidation. A neighbour write and a different block left the requested retry level unchanged.",
     "remaining": "Define a host-visible version contract. The resident tag cannot identify past rewrites after eviction or reset.",
     "report": "runs/2026-12-29-retry/README.md#retry"
-   }
+   },
+   "experiments": [
+    "DIR-MOVE"
+   ]
   },
   {
    "id": "V-NAND-ECC-03",
@@ -9510,7 +9744,10 @@
     "summary": "The controller restarted two failed host retries after a matching invalidation. A neighbour write and a different block left the requested retry level unchanged.",
     "remaining": "Define a host-visible version contract. The resident tag cannot identify past rewrites after eviction or reset.",
     "report": "runs/2026-12-29-retry/README.md#retry"
-   }
+   },
+   "experiments": [
+    "DIR-MOVE"
+   ]
   },
   {
    "id": "IP-NAND-ECC-04",
@@ -12969,34 +13206,6 @@
    "note_en": "The read plane now handles retries and read ownership differently.",
    "physical_trials": [
     {
-     "name": "directory_pre",
-     "block": "hbf_rd_dir",
-     "corner": "SS",
-     "period_ps": 900,
-     "setup_ps": -822.38,
-     "hold_ps": 34.408,
-     "drc": 0,
-     "electrical": 9,
-     "result": "Setup open",
-     "selected": 1,
-     "report": "runs/2026-12-29-retry/asap7/directory_pre/route.log",
-     "routing_report": "runs/2026-12-29-retry/asap7/directory_pre/route.log"
-    },
-    {
-     "name": "directory_pre_ff",
-     "block": "hbf_rd_dir",
-     "corner": "FF",
-     "period_ps": 900,
-     "setup_ps": -274.799,
-     "hold_ps": 7.259,
-     "drc": 0,
-     "electrical": 6,
-     "result": "Setup open",
-     "selected": 1,
-     "report": "runs/2026-12-29-retry/asap7/directory_pre_ff/route.log",
-     "routing_report": "runs/2026-12-29-retry/asap7/directory_pre/route.log"
-    },
-    {
      "name": "plane_16_ff",
      "block": "hbf_rd_plane",
      "corner": "FF",
@@ -13008,7 +13217,9 @@
      "result": "Timing met",
      "selected": 1,
      "report": "runs/2026-12-29-retry/asap7/plane_16_ff/route.log",
-     "routing_report": "runs/2026-12-29-retry/asap7/plane_16_ss/route.log"
+     "routing_report": "runs/2026-12-29-retry/asap7/plane_16_ss/route.log",
+     "area_um2": 81.0,
+     "setup_tns_ps": 0.0
     },
     {
      "name": "plane_16_ss",
@@ -13022,7 +13233,41 @@
      "result": "Timing met",
      "selected": 1,
      "report": "runs/2026-12-29-retry/asap7/plane_16_ss/route.log",
-     "routing_report": "runs/2026-12-29-retry/asap7/plane_16_ss/route.log"
+     "routing_report": "runs/2026-12-29-retry/asap7/plane_16_ss/route.log",
+     "area_um2": 81.0,
+     "setup_tns_ps": 0.0
+    },
+    {
+     "name": "focus_ss",
+     "block": "hbf_rd_dir",
+     "corner": "SS",
+     "period_ps": 900,
+     "setup_ps": -712.413,
+     "hold_ps": 32.84,
+     "drc": 0,
+     "electrical": 18,
+     "result": "Setup open",
+     "selected": 1,
+     "report": "runs/2026-12-30-directory/asap7/focus_ss/route.log",
+     "routing_report": "runs/2026-12-30-directory/asap7/focus_ss/route.log",
+     "area_um2": 3529.0,
+     "setup_tns_ps": -1022018.188
+    },
+    {
+     "name": "focus_ff",
+     "block": "hbf_rd_dir",
+     "corner": "FF",
+     "period_ps": 900,
+     "setup_ps": -189.682,
+     "hold_ps": 8.127,
+     "drc": 0,
+     "electrical": 14,
+     "result": "Setup open",
+     "selected": 1,
+     "report": "runs/2026-12-30-directory/asap7/focus_ff/route.log",
+     "routing_report": "runs/2026-12-30-directory/asap7/focus_ss/route.log",
+     "area_um2": 3529.0,
+     "setup_tns_ps": -133406.609
     }
    ]
   },

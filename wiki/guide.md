@@ -4,6 +4,8 @@
 
 The dashboard opens on HBF. Choose **All areas** or **Reset** to see the full design. Use [Retests](../index.html#retest/nand/N30) for the latest measurements on the 28 originally blocked requirements. Each baseline and proposal retains its original review status.
 
+The [read directory report](../runs/2026-12-30-directory/README.md) explains which cases used real hardware and which used modeled flash. [Open the layout](../index.html#pnr/hbf_rd_dir) and select **Compare directory runs** to see the tradeoffs. In the database, query `requirement_run` with `id='DIR-KV260'` to trace the board result back to the related requirements.
+
 ## Which result can firmware rely on?
 
 1. Open **Architecture** and choose **Goals**. Select [ARD-03](trace/ARD-03.md) for the page version the host should receive after a retry.

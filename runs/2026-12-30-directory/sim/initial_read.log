@@ -1,0 +1,32 @@
+0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1
+9154.00ns INFO     cocotb.regression                  test_hbf_read.pages passed
+20661.00ns INFO     cocotb.regression                  test_hbf_read.single_reads_outstanding passed
+22770.00ns INFO     cocotb.regression                  test_hbf_read.high_ids passed
+28230.00ns INFO     cocotb.regression                  test_hbf_read.page_over_all_ports passed
+75501.00ns INFO     cocotb.regression                  test_hbf_read.mixed passed
+141036.01ns INFO     cocotb.regression                  test_hbf_read.mixed_fast passed
+198628.01ns INFO     cocotb.regression                  test_hbf_read.shared passed
+213852.01ns INFO     cocotb.regression                  test_hbf_read.retry_by_host passed
+258367.01ns INFO     cocotb.regression                  test_hbf_read.retry_by_base_die passed
+280650.01ns INFO     cocotb.regression                  test_hbf_read.repeats_next_to_a_latch passed
+319863.01ns INFO     cocotb.regression                  test_hbf_read.stages_ahead passed
+336070.01ns INFO     cocotb.regression                  test_hbf_read.codes passed
+353333.01ns INFO     cocotb.regression                  test_hbf_read.cache_rules passed
+367989.01ns INFO     cocotb.regression                  test_hbf_read.independent passed
+371538.01ns INFO     cocotb.regression                  test_hbf_read.first_come passed
+386843.02ns INFO     cocotb.regression                  test_hbf_read.turns passed
+392336.02ns INFO     cocotb.regression                  test_hbf_read.crowd passed
+393791.02ns INFO     cocotb.regression                  test_hbf_read.long_list passed
+436607.02ns INFO     cocotb.regression                  test_hbf_read.same_id passed
+444273.02ns INFO     cocotb.regression                  test_hbf_read.id_comes_back passed
+449890.02ns INFO     cocotb.regression                  test_hbf_read.id_table passed
+461248.02ns INFO     cocotb.regression                  test_hbf_read.batch passed
+478570.02ns INFO     cocotb.regression                  test_hbf_read.throttle_light passed
+516288.02ns INFO     cocotb.regression                  test_hbf_read.throttle_severe passed
+534257.02ns INFO     cocotb.regression                  test_hbf_read.writer passed
+542602.03ns INFO     cocotb.regression                  test_hbf_read.forgotten_copies passed
+761683.03ns INFO     cocotb.regression                  test_hbf_read.unfinished_writes passed
+801489.03ns INFO     cocotb.regression                  test_hbf_read.gap_for_pieces passed
+929198.03ns INFO     cocotb.regression                  test_hbf_read.anything passed
+946401.03ns INFO     cocotb.regression                  test_hbf_read.reset_in_flight passed
+** TESTS=30 PASS=30 FAIL=0 SKIP=0                     946401.03          92.84      10193.47  **

@@ -18,13 +18,25 @@ Physical design · [hbf_ecc_dec](PNR-hbf_ecc_dec.md) · [hbf_dat](PNR-hbf_dat.md
 
 Review the [subsystem test](SS-ECC.md) and [Blocked](V-hbf-ecc.md) for this requirement.
 
-## Latest engineering test
+## 29 December engineering test
 
 **Partial** · The channel corrected the retry sequence and passed the read status and lost-page tests. No healthy page was retired in the directed rewrite cases.
 
 **Still open** · Measure residual errors and retention on selected NAND. The KV260 emulates the sense result.
 
 [Run evidence](../../runs/2026-12-29-retry/README.md#retry) · [All follow-ups](../retests.md)
+
+## Read directory measurements · 2026-12-30
+
+Each row covers the stated stimulus. Some platforms replay the same vectors.
+
+| Platform | What ran | Result |
+| --- | --- | --- |
+| [Verilator](../../runs/2026-12-30-directory/sim/read.log) | Run 30 read-path tests on 128 planes with the RTL BCH decoder for each of four seeds. | 120/120 tests |
+| [Verilator](../../runs/2026-12-30-directory/sim/move.log) | Exercise page moves, verify the new payload and check both loss counters. | 9/9 tests |
+| [Verilator](../../runs/2026-12-30-directory/sim/channel.log) | Exercise reset, link loss, page failures and reads during rewrites in a reduced channel. | 9/9 tests |
+
+[RTL, configuration and limits](../../runs/2026-12-30-directory/README.md) · [Timing](PNR-hbf_rd_dir.md)
 
 ## 설계 기록 · 오류 정정과 비트 손실률
 

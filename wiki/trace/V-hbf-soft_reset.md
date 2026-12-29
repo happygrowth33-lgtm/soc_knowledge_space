@@ -22,13 +22,23 @@ Integration test · [Power and reset](SS-POWER.md)
 
 [hbf_die_aon](PNR-hbf_die_aon.md) · Block accepted
 
-## Latest engineering test
+## 29 December engineering test
 
 **Scenario passed** · The three BUCR types, resets with pending commands, warm reset and reset before READY passed in the recorded benches. The two-channel test read back data after reset.
 
 **Still open** · Repeat at full scale with the target PHY and production flash timings.
 
 [Run evidence](../../runs/2026-12-29-retry/README.md#startup) · [All follow-ups](../retests.md)
+
+## Read directory measurements · 2026-12-30
+
+Each row covers the stated stimulus. Some platforms replay the same vectors.
+
+| Platform | What ran | Result |
+| --- | --- | --- |
+| [Verilator](../../runs/2026-12-30-directory/sim/channel.log) | Exercise reset, link loss, page failures and reads during rewrites in a reduced channel. | 9/9 tests |
+
+[RTL, configuration and limits](../../runs/2026-12-30-directory/README.md) · [Timing](PNR-hbf_rd_dir.md)
 
 ## 설계 기록 · 레지스터를 통한 리셋
 

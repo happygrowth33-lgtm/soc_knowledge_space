@@ -18,7 +18,7 @@ Physical design · [ucie_adapter_wrap](PNR-ucie_adapter_wrap.md) · [hbf_link_de
 
 Review the [subsystem test](SS-ADAPTER.md) and [Blocked](V-hbf-ucie.md) for this requirement.
 
-## Latest engineering test
+## 29 December engineering test
 
 **Partial** · Both RTL link configurations completed their startup trials, and the integrated channels recovered after reset. The isolated Format 6 checks passed on KV260.
 

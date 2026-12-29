@@ -18,7 +18,7 @@ Physical design · [ucie_adapter_wrap](PNR-ucie_adapter_wrap.md) · [hbf_link_de
 
 Review the [subsystem test](SS-STREAM.md) and [Blocked](V-UCIE-GATE.md) for this requirement.
 
-## Latest engineering test
+## 29 December engineering test
 
 **Partial** · Delayed the host side for 100, 500, 1,500 and 3,000 ns on each of two channels in two configurations. All 16 pending reads completed once. No handshake occurred during the hold.
 

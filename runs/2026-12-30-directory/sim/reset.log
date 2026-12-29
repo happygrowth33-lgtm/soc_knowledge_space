@@ -1,0 +1,31 @@
+Before
+RESET_TRACE t=500 rst_n=0 rst_i=0 rs_dir=1 ck_valid=1 ck_sel=7983b1b7650fea1e
+[1000] %Error: hbf_rd_dir.sv:289: Assertion failed in a_ck_row: 'assert' failed.
+** TESTS=1 PASS=0 FAIL=1 SKIP=0                  1.00           0.00        397.54  **
+After
+** TESTS=1 PASS=1 FAIL=0 SKIP=0               9154.00           1.29       7099.29  **
+RESET_TRACE t=0 rst_n=1 rst_i=1 rs_dir=1 ck_valid=1 ck_sel=7983b1b7650fea1e
+RESET_TRACE t=2 rst_n=0 rst_i=0 rs_dir=0 ck_valid=0 ck_sel=7983b1b7650fea1e
+RESET_TRACE t=502 rst_n=0 rst_i=0 rs_dir=0 ck_valid=0 ck_sel=7983b1b7650fea1e
+RESET_TRACE t=1002 rst_n=0 rst_i=0 rs_dir=0 ck_valid=0 ck_sel=7983b1b7650fea1e
+RESET_TRACE t=1502 rst_n=0 rst_i=0 rs_dir=0 ck_valid=0 ck_sel=7983b1b7650fea1e
+RESET_TRACE t=2002 rst_n=0 rst_i=0 rs_dir=0 ck_valid=0 ck_sel=7983b1b7650fea1e
+RESET_TRACE t=2502 rst_n=0 rst_i=0 rs_dir=0 ck_valid=0 ck_sel=7983b1b7650fea1e
+RESET_TRACE t=3002 rst_n=0 rst_i=0 rs_dir=0 ck_valid=0 ck_sel=7983b1b7650fea1e
+RESET_TRACE t=3502 rst_n=0 rst_i=0 rs_dir=0 ck_valid=0 ck_sel=7983b1b7650fea1e
+RESET_TRACE t=4002 rst_n=0 rst_i=0 rs_dir=0 ck_valid=0 ck_sel=7983b1b7650fea1e
+RESET_TRACE t=4502 rst_n=0 rst_i=0 rs_dir=0 ck_valid=0 ck_sel=7983b1b7650fea1e
+RESET_TRACE t=5002 rst_n=0 rst_i=0 rs_dir=0 ck_valid=0 ck_sel=7983b1b7650fea1e
+RESET_TRACE t=5502 rst_n=0 rst_i=0 rs_dir=0 ck_valid=0 ck_sel=7983b1b7650fea1e
+RESET_TRACE t=6002 rst_n=0 rst_i=0 rs_dir=0 ck_valid=0 ck_sel=7983b1b7650fea1e
+RESET_TRACE t=6502 rst_n=0 rst_i=0 rs_dir=0 ck_valid=0 ck_sel=7983b1b7650fea1e
+RESET_TRACE t=7002 rst_n=0 rst_i=0 rs_dir=0 ck_valid=0 ck_sel=7983b1b7650fea1e
+RESET_TRACE t=7502 rst_n=0 rst_i=0 rs_dir=0 ck_valid=0 ck_sel=7983b1b7650fea1e
+RESET_TRACE t=8002 rst_n=0 rst_i=0 rs_dir=0 ck_valid=0 ck_sel=7983b1b7650fea1e
+RESET_TRACE t=8502 rst_n=0 rst_i=0 rs_dir=0 ck_valid=0 ck_sel=7983b1b7650fea1e
+RESET_TRACE t=9002 rst_n=0 rst_i=0 rs_dir=0 ck_valid=0 ck_sel=7983b1b7650fea1e
+RESET_TRACE t=9502 rst_n=1 rst_i=1 rs_dir=0 ck_valid=0 ck_sel=7983b1b7650fea1e
+RESET_TRACE t=10002 rst_n=1 rst_i=1 rs_dir=0 ck_valid=0 ck_sel=7983b1b7650fea1e
+RESET_TRACE t=10502 rst_n=1 rst_i=1 rs_dir=0 ck_valid=0 ck_sel=7983b1b7650fea1e
+RESET_TRACE t=11002 rst_n=1 rst_i=1 rs_dir=0 ck_valid=0 ck_sel=7983b1b7650fea1e
+RESET_TRACE t=11502 rst_n=1 rst_i=1 rs_dir=0 ck_valid=0 ck_sel=7983b1b7650fea1e

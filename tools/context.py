@@ -53,6 +53,7 @@ def collect(db, key, full=False):
         union select requirement from hbf_check where id=?1
         union select requirement from candidate_link where source_id=?1
         union select requirement from section_link where section=ltrim(?1,'§')
+        union select requirement from requirement_run where ?1=id
         union select requirement from linked_trial where ?1 in (block,name)
         union select id from trace where ?1 in (physical_id,block) order by id""",key)
     # Identical strings such as SS-QUAL can represent different subsystem allocations.
@@ -103,6 +104,7 @@ def collect(db, key, full=False):
             v8["missing_tests"] = rows("select * from v8_pending where id=? order by condition_id,run,test",k)
         item["revalidation"] = v8
         item["followup"] = rows("select * from blocker_review where id=?",k)
+        item["experiments"] = rows("select * from requirement_run where requirement=? order by run_date desc,id",k)
         item["physical_trials"] = rows("""select * from linked_trial where requirement=?
             and (selected or name=?) order by block,corner desc""",k,key)
         item["pages"] = [f"wiki/trace/{item[level]}.md" for level in ("ard","soc","subsystem","ip","verification")]

@@ -1,3 +1,5 @@
 {
+ "SEED=1-4 python tb/hbf/run.py read PL_LG=7": {"passed": 120, "failed": [], "sources": "191bd778", "decoder": "rtl/hbf_ecc/bch_dec.sv, sha256 174a9c94", "simulated_ns": 3767485},
+ "python tb/hbf/run.py latency PL_LG=7": {"passed": 1, "failed": [], "sources": "8cd45445", "decoder": "rtl/hbf_ecc/bch_dec.sv, sha256 174a9c94", "simulated_ns": 213619},
  "python tb/hbf/run.py read PL_LG=7": {"passed": 30, "failed": [], "sources": "dabfbd46", "decoder": "rtl/hbf_ecc/bch_dec.sv, sha256 174a9c94", "simulated_ns": 946401}
 }

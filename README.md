@@ -4,7 +4,9 @@
 
 Use the V8 filters to inspect changed requirements, see which design and test inputs differ and open the recorded results. The original acceptance decisions remain visible. Run `make v8` with both repositories checked out side by side to refresh the database and dashboards from committed Git inputs.
 
-**[30 December · Read directory experiment](runs/2026-12-30-directory/README.md)** · [RTL change](runs/2026-12-30-directory/directory.patch) · [GCP XSim results](runs/2026-12-30-directory/sim/xsim.log)
+**[30 December · Read directory experiment](runs/2026-12-30-directory/README.md)** · [RTL change](runs/2026-12-30-directory/directory.patch) · [KV260 results](runs/2026-12-30-directory/fpga/board.log) · [OpenROAD comparison](runs/2026-12-30-directory/README.md#physical-design)
+
+Google Cloud XSim, Verilator, a physical KV260 and three routed netlists matched all 64 status words for 4,096 directory transfers. The 128-plane RTL regression passed 120 of 120 tests. At 900 ps the selected OpenROAD layout passes hold and routing checks but misses setup by 712.413 ps at SS and 189.682 ps at FF. [Trace the results to the retry requirement](wiki/trace/IP-hbf-retry.md).
 
 **[Retests of the 28 blocked requirements](wiki/retests.md)** · [RTL changes and run report](runs/2026-12-29-retry/README.md) · [Filter by outcome](index.html#retest/nand/N30)
 

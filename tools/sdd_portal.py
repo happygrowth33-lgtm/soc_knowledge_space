@@ -16,6 +16,7 @@ def render(db):
         k=r['id']
         def data(sql):return [list(i) for i in db.execute(sql,(k,))]
         rows.append(dict(r,v8=items[k],followup=data("select retest_status,measurement,next_action,report from blocker_review where id=?"),
+             experiments=data("select platform,passed,total,unit,report,id,log from requirement_run where requirement=? order by id"),
              paths=data("select ard,soc,subsystem,role from sdd_path where id=? order by role,subsystem"),
              steps=data("select step,operation,check_text from sdd_operation where id=? order by step"),
              fw=data("select symbol,location,access,effect from sdd_symbol where id=? order by symbol"),

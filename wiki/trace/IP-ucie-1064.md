@@ -18,7 +18,7 @@ Physical design · [ucie_adapter_wrap](PNR-ucie_adapter_wrap.md) · [hbf_link_de
 
 Review the [subsystem test](SS-ADAPTER.md) and [Blocked](V-ucie-1064.md) for this requirement.
 
-## Latest engineering test
+## 29 December engineering test
 
 **Scenario passed** · Each link configuration completed 1,024 starts with both first-flit orderings. Both also served one pending read exactly once in each of eight delay cases.
 

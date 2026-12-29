@@ -1,0 +1,169 @@
+{
+  "date": "2026-12-30",
+  "run": "2026-12-30-directory",
+  "checks": [
+    {
+      "id": "DIR-XSIM",
+      "platform": "GCP XSim",
+      "summary": "Compare the previous and revised grant logic during stalls, queue drain and bypass.",
+      "passed": 4096,
+      "total": 4096,
+      "unit": "transfers",
+      "log": "sim/xsim.log",
+      "requirements": [
+        "nand/N29",
+        "need/retry",
+        "NAND-BW-02"
+      ]
+    },
+    {
+      "id": "DIR-RTL",
+      "platform": "Verilator",
+      "summary": "Compare all grant payloads and active responses with the earlier directory on 64 seeds.",
+      "passed": 4096,
+      "total": 4096,
+      "unit": "transfers",
+      "log": "sim/verilator.log",
+      "requirements": [
+        "nand/N29",
+        "need/retry",
+        "NAND-BW-02"
+      ]
+    },
+    {
+      "id": "DIR-READ",
+      "platform": "Verilator",
+      "summary": "Run 30 read-path tests on 128 planes with the RTL BCH decoder for each of four seeds.",
+      "passed": 120,
+      "total": 120,
+      "unit": "tests",
+      "log": "sim/read.log",
+      "requirements": [
+        "need/retry",
+        "need/read_status",
+        "need/read_sizes",
+        "need/read_order",
+        "need/raw",
+        "need/ecc",
+        "need/batch",
+        "nand/N29",
+        "NAND-BW-02"
+      ]
+    },
+    {
+      "id": "DIR-MOVE",
+      "platform": "Verilator",
+      "summary": "Exercise page moves, verify the new payload and check both loss counters.",
+      "passed": 9,
+      "total": 9,
+      "unit": "tests",
+      "log": "sim/move.log",
+      "requirements": [
+        "need/retry",
+        "nand/N30",
+        "need/read_status",
+        "need/ecc",
+        "NAND-ECC-03"
+      ]
+    },
+    {
+      "id": "DIR-CHANNEL",
+      "platform": "Verilator",
+      "summary": "Exercise reset, link loss, page failures and reads during rewrites in a reduced channel.",
+      "passed": 9,
+      "total": 9,
+      "unit": "tests",
+      "log": "sim/channel.log",
+      "requirements": [
+        "need/power_up",
+        "need/soft_reset",
+        "need/ecc",
+        "need/read_status",
+        "need/raw"
+      ]
+    },
+    {
+      "id": "DIR-LATENCY",
+      "platform": "Verilator",
+      "summary": "At idle, a cold 4 KiB read completed in 149 ns after subtracting the modeled 2,000 ns sense time.",
+      "passed": 1,
+      "total": 1,
+      "unit": "suite",
+      "log": "sim/latency.log",
+      "requirements": [
+        "need/read_sizes",
+        "need/retry"
+      ]
+    },
+    {
+      "id": "DIR-FPGA",
+      "platform": "GCP Vivado",
+      "summary": "At 100 MHz the directory probe met setup and hold with zero route errors.",
+      "passed": 9493,
+      "total": 9493,
+      "unit": "routable nets",
+      "log": "fpga/route.rpt",
+      "requirements": [
+        "nand/N29",
+        "need/retry",
+        "NAND-BW-02"
+      ]
+    },
+    {
+      "id": "DIR-KV260",
+      "platform": "KV260 revB",
+      "summary": "Match the exact status and completion cycle of 64 seeds on physical hardware with synthetic flash responses.",
+      "passed": 4096,
+      "total": 4096,
+      "unit": "transfers",
+      "log": "fpga/board.log",
+      "requirements": [
+        "nand/N29",
+        "need/retry",
+        "NAND-BW-02"
+      ]
+    },
+    {
+      "id": "DIR-ONEHOT",
+      "platform": "Icarus Verilog",
+      "summary": "First selector route. Replay all XSim vectors on the routed netlist without SDF delays.",
+      "passed": 4096,
+      "total": 4096,
+      "unit": "transfers",
+      "log": "sim/onehot_gate.log",
+      "requirements": [
+        "nand/N29",
+        "need/retry",
+        "NAND-BW-02"
+      ]
+    },
+    {
+      "id": "DIR-ECO",
+      "platform": "Icarus Verilog",
+      "summary": "Global fanout repair. Replay all XSim vectors on the routed netlist without SDF delays.",
+      "passed": 4096,
+      "total": 4096,
+      "unit": "transfers",
+      "log": "sim/eco_gate.log",
+      "requirements": [
+        "nand/N29",
+        "need/retry",
+        "NAND-BW-02"
+      ]
+    },
+    {
+      "id": "DIR-FOCUS",
+      "platform": "Icarus Verilog",
+      "summary": "Targeted buffer repair. Replay all XSim vectors on the routed netlist without SDF delays.",
+      "passed": 4096,
+      "total": 4096,
+      "unit": "transfers",
+      "log": "sim/focus_gate.log",
+      "requirements": [
+        "nand/N29",
+        "need/retry",
+        "NAND-BW-02"
+      ]
+    }
+  ]
+}
