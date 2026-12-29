@@ -1,0 +1,89 @@
+# SoC Knowledge Space
+
+**[LLM wiki](wiki/LLM.md)** · [Knowledge graph](wiki/trace/graph.json) · [Requirement paths](wiki/trace/trace.csv)
+
+**[Open the dashboard](index.html) · [HBF requirements](wiki/HBF.md) · [Firmware walkthrough](wiki/guide.md) · [Download the database](db/soc.sqlite)**
+
+Start with a question about the chip. [Can one HBF stack deliver 3.072 TB/s?](index.html#req/need/rate) [Which page should firmware read after a retry?](index.html#req/nand/N30) Each entry explains the expected behavior, what the team tested and what remains open.
+
+The dashboard starts with **50 HBF requirements**. Eight passed the baseline review, 30 need more evidence, five are blocked and seven are deferred. Choose **All areas** for all 200 baseline requirements. **Proposals** covers 62 additional NAND and UCIe requirements.
+
+| What do you need? | Where to look |
+| --- | --- |
+| A design decision and its verification history | [Architecture through place and route](wiki/guide.md) |
+| Test conditions and source pages | [50 HBF requirements](wiki/hbf-requirements.csv) · [326 checks](wiki/hbf-checks.csv) · [1,139 source entries](wiki/hbf-sources.csv) |
+| A register or error code | [RDCFG](index.html#fw/RDCFG) · [Read error 0x4](index.html#fault/ST_UECC) · [Register header](include/hbf_regs.h) |
+| A UCIe section and the proposed tests | [UCIe 3.0 section index](index.html#spec/§3.7) |
+| Data for an engineering review | [SQL examples](db/queries.sql) · [Document versions](data/sources.json) |
+
+Open `index.html` in a browser after downloading the repository. It works offline. The dashboard and guides are in English. The original Korean engineering notes and their IDs remain available below. The [original OCP HBF 0.7.0 PDF](raw/hbf.pdf) is included. See the [source catalog](raw/README.md) for the other specifications. Full-text extracts and search indexes stay local.
+
+## 한국어 설계 자료
+
+**HBF 기반 NPU 설계에서 어떤 요구가 어느 회로와 시험으로 이어지는지 추적하는 LLM 위키입니다.**
+
+**[오프라인 현황판](index.html) · [FW 개발자 가이드](wiki/fw/README.md) · [SoC 개발 현황](db/README.md) · [SQLite 다운로드](db/soc.sqlite)**
+
+기동 또는 장애 분석은 [부팅·복구 절차](wiki/fw/boot.md), [57개 레지스터와 124개 필드](wiki/fw/registers.md), [오류와 IRQ](wiki/fw/faults.md), [메일박스 ABI](wiki/fw/hal.md)에서 시작한다. [C 상수 헤더](include/hbf_regs.h)는 설계 테이블에서 생성한다.
+
+[아키텍처 요구사항](wiki/ARD.md) · [전체 추적표](wiki/trace/index.md) · [P&R 53개 기록](wiki/trace/pnr.md) · [시험 기록](wiki/lab.md) · [원문 출처](raw/README.md) · [변경 이력](wiki/log.md)
+
+## 고성능 NAND와 UCIe 3.0
+
+[NAND 5개 후보](wiki/trace/profiles.md) · [UCIe 원문 검색 안내](wiki/ucie.md) · [11개 장과 부록 A·B 색인](wiki/trace/UCIe.md) · [신규 62건](wiki/trace/proposals.md)
+
+ARD-07~10에서 13개 서브시스템을 거쳐 NAND 21건과 UCIe 41건을 추가했다. 33건은 시험 예정, 20건은 차단, 9건은 기능 선택에 따라 시험한다. 아래 고정 검토본과 별도로 관리한다.
+
+- 현황판에서 **신규 조건**을 열고 `NAND-REF-04`를 찾으면 평균 읽기 3 µs의 근거와 SG3 검토 항목을 볼 수 있다.
+- **UCIe 3.0**에서 `3.7`을 검색하고 `UCIE-CRC`를 선택하면 원문 p.92부터 시험 계획과 이전 레이아웃까지 추적할 수 있다. 508개 절 전체를 색인했다. 직접 연결이 없는 절도 검토 대상에 남는다.
+
+### 한 페이지가 이동하는 동안 읽기를 재시도하면 어떻게 될까?
+
+[ARD-03 데이터 무결성](wiki/trace/ARD-03.md) → [SOC-03 NAND 복구](wiki/trace/SOC-03.md) → [SS-ECC 재시도](wiki/trace/SS-ECC.md) → [IP-nand-N30 데이터 일관성](wiki/trace/IP-nand-N30.md) → [검증과 실패 재현](wiki/trace/V-nand-N30.md) → [hbf_rd_dir 배치·배선](wiki/trace/PNR-hbf_rd_dir.md)
+
+이전 설계에서 페이지의 물리 위치가 바뀌면 읽기 전압 단계가 맞지 않아 정상 페이지가 유실로 보고될 수 있었다. [재시도 설계 노트](wiki/retry.md)에서 파형을 해석하는 기준과 관련된 쓰기 경로까지 확인할 수 있다. P&R 페이지에서는 같은 블록에 의존하는 다른 요구사항으로 거꾸로 이동할 수 있다.
+
+저장소를 내려받은 뒤 `index.html`을 브라우저에서 연다. 요구사항을 클릭하면 연결된 FW 레지스터와 배치·배선 블록을 확인할 수 있다. FW 탭에서 `0x330`을 검색하면 판독 재시도 설정과 관련 판정으로 바로 이동한다.
+
+현황판의 **응답·IRQ**에서 `0x4`를 검색하면 읽기 `ST_UECC`, 쓰기 `C_LIMIT`, 사이드밴드 `SC_CA`의 대응 방법을 비교할 수 있다. IRQ는 원인 이름이나 `0x0200`과 같은 16비트 마스크로 검색한다.
+
+## 어디에서 시작할까?
+
+| 설계 질문 | 첫 문서 | 확인할 증거 |
+|---|---|---|
+| 3.072 TB/s를 언제 달성하는가? | [채널 수와 병렬성](wiki/bandwidth.md) | [동시 측정 조건](wiki/trace/V-hbf-rate.md) |
+| CRC가 맞으면 유실도 검출하는가? | [UCIe Format 6](wiki/link.md) | [재전송 시험](wiki/trace/V-ucie-999_2.md) |
+| 상대 칩과 바로 연결되는가? | [AoU HBF Profile](wiki/profile.md) | [Sync 메시지](wiki/trace/IP-ucie-3366.1.md) |
+| 공개 NAND로 코어를 대체할 수 있는가? | [페이지·여유 영역 비교](wiki/nand.md) | [기하 구조 조건](wiki/trace/IP-nand-N19.md) |
+| 모델 결과와 실리콘 측정을 어떻게 나누는가? | [판정과 갱신 방법](wiki/method.md) | [NPU 모델 범위](wiki/trace/V-npu-R8.md) |
+
+## 기준선
+
+[설계 검토본](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/tree/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/ontology/mapping)은 6개 분야의 조건 200건을 평가했다. 통과 50건 중 1건은 모델 평가다. 근거 부족 135건, 차단 8건, 보류 7건이며 승인 기록은 0건이다. **검증 통과, 물리 단계 통과, 제품 승인은 별도 판정이다.** 이후 시험은 관찰 기록으로 연결했다.
+
+| 분야 | 조건 | 통과 | 진입점 |
+|---|---:|---:|---|
+| HBF | 50 | 8 | [채널과 자원](wiki/trace/SS-IO.md) |
+| NAND | 44 | 25 | [코어 모델과 장치](wiki/trace/SS-MEDIA.md) |
+| UCIe | 17 | 8 | [어댑터와 PHY](wiki/trace/SS-ADAPTER.md) |
+| NPU | 23 | 1 (모델) | [전문가·어텐션](wiki/trace/SS-EXEC.md) |
+| TSV | 28 | 3 | [수직 연결과 진단](wiki/trace/SS-TSV.md) |
+| 시스템 | 38 | 5 | [전원·리셋](wiki/trace/SS-POWER.md) |
+
+## LLM과 도구에서 사용하기
+
+Python 3.11 이상에서 아래 명령을 저장소 루트에서 실행한다. 위키 생성과 추적에는 외부 패키지가 필요 없다.
+설계 자료를 바꾼 뒤 `make`로 문서와 DB, 현황판을 다시 만들고 검사한다. 기존 배포본의 검사는 `make check`로 실행한다.
+
+```sh
+python3 tools/wiki.py trace nand/N30
+python3 tools/wiki.py trace PNR-hbf_rd_dir
+python3 tools/wiki.py check
+python3 tools/status.py status
+python3 tools/status.py fw 0x330
+python3 tools/status.py profile NAND-REF-05
+python3 tools/status.py section 3.8
+python3 tools/wiki.py trace UCIE-CRC
+```
+
+[그래프 JSON](wiki/trace/graph.json)에는 방향이 있는 관계가, [CSV](wiki/trace/trace.csv)에는 물리 대상까지 이어지는 경로가 들어 있다. [검증 자료](data/design.json)는 시험 명령, 조건, 판정과 원문 후보 ID까지 보존한다. [로컬 검색](raw/README.md)은 사용자가 보유한 원본과 위키를 함께 색인한다. 새 근거를 추가할 때는 [편집 지침](AGENTS.md)을 따른다.

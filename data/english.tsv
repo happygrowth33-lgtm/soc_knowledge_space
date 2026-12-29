@@ -1,0 +1,263 @@
+id	title	expectation
+need/channels	Keep all 16 channels independent	Run all 16 channels together. Changing one clock or resetting one channel must leave the other channels’ data and state intact.
+need/rate	Sustain 3.072 TB/s from one HBF stack	At speed grade 3, all 16 channels must deliver at least 192 GB/s each. Measure them over the same interval and count each completed byte once.
+need/grades	Select a supported link speed	Check 8, 16 and 32 GT/s and the supported combinations of one, two or four AXI ports per channel. Reject configurations the device does not advertise.
+need/read_sizes	Keep each read inside one page	Accept aligned reads from 64 bytes to 4 KiB in 64-byte steps. Reject a burst that crosses a 4 KiB page boundary.
+need/write_sizes	Build a full page from smaller writes	Assemble aligned 64-byte to 4 KiB fragments into a single page. Reject bad addresses, lengths and end markers without saving any of the rejected data.
+need/types	Send each command to the right destination	Use AxUSER to distinguish flash, scratchpad and management requests. Return the correct type and report unsupported values.
+need/read_order	Return reads in order for each ID	Keep the original order for requests that share an ID. Independent IDs may finish in a different order.
+need/read_status	Tell the host when read data is safe to use	Distinguish a corrected read from lost data, a blocked request or an invalid address. Moving a page during a retry must never turn a good read into a loss report.
+need/retry	Retry a read at a different voltage	Check both host and device retries. At every step, verify the requested level, retry limit, final status and returned data.
+need/raw	Read the latest write to an address	Return the new data or report a pending write with 0xA. Never return an older copy as a successful read.
+need/collect	Handle an incomplete page write	Program a complete page once. If the timer expires before the last fragment arrives, return 0x5 and handle later pages in the right order.
+need/pending	Limit the number of unfinished writes	Fill the available slots, reject the next page with 0x4 and check that a completed page releases one slot.
+need/write_order	Write the pages of a block in sequence	Start at page zero. Report 0x2 for a page already written and 0x6 for a skipped page, with the correct detail code.
+need/write_answer	Acknowledge a write only when it finishes	Send one AXI write response after the data is stored or a final error is known. Check stalls and repeated IDs.
+need/batch	Let a batch request release waiting reads	A batch hint should release pending reads across ports and planes without waiting for the timer. Without a hint, honor the configured delay.
+need/program_fail	Recover from a failed page program	Report the failure, isolate the affected data and verify that unrelated pages remain readable.
+need/bad_blocks	Replace bad blocks and report any loss of capacity	Handle factory defects and failures during use. Assign each spare once and report retired addresses when spares run out.
+need/reduced	Remember which blocks have retired	Check the retirement map and usable capacity before and after a restart. Reject every access to a retired address.
+need/wear	Spread erase cycles across blocks	Check automatic, host-managed and disabled wear leveling. Every valid address must still return the same data after a move.
+need/read_count	Warn when a block exceeds its read limit	Count physical reads, check the warning threshold and verify how each counter changes after a refresh.
+need/refresh	Refresh data before it becomes unreliable	Trigger a rewrite at the read or retention limit. Verify data, counters and concurrent reads while the mapping changes.
+need/zones	Swap zones without mixing up their data	Check addresses, data and erase counts after a swap. Reject an invalid swap without changing either zone.
+need/geometry	Report the actual flash layout	Compare the reported die, plane, block and page counts with the address decoder. Probe the first and last addresses of each region.
+need/ecc	Correct recoverable errors and report lost data	Return the original data within the correction limit. Report an uncorrectable read reliably and back the residual error target with measurements.
+need/nand_cmd	Schedule flash operations without collisions	Compete reads, programs and erases at the busy boundary. No command may run twice or claim a plane that is already in use.
+need/nand_init	Prepare the flash before serving requests	Initialize the core dies and rebuild the required mapping state. Keep user traffic out until the channel is ready.
+need/ucie	Keep AXI traffic intact across UCIe	Both ends must agree on the HBF profile, handle backpressure and recover from link errors without losing, duplicating or misrouting data.
+need/phy	Verify the physical 64-lane link	Check the UCIe-A interface on a physical link, including training, lane repair, signaling and electrical limits.
+need/sideband	Read and write registers over the sideband	Check the channel and address of every request. Return errors and completions in the right order and identify which side owns each mailbox.
+need/always_on	Keep essential registers available during power changes	Read the always-on registers before and after power transitions. Check which values reset and which must survive.
+need/mmio	Let firmware configure and inspect each channel	Check register addresses, reset values, read and write permissions, reserved bits and side effects.
+need/admin_reg	Keep both paths to a register consistent	Compare mainband and sideband access to the same register. Test read-only fields, invalid addresses and the always-on region.
+need/admin_feature	Read back the features firmware selects	A supported setting must read back correctly. Reject unsupported values and preserve the previous setting.
+need/admin_log	Keep accurate health and error logs	Compare event counts and timestamps with the injected events. Check saturation, snapshots and clearing while traffic continues.
+need/admin_ucie	Count link errors on the right channel	Inject flit errors, retries and retraining. Compare the hardware counters with the events observed on each channel.
+need/admin_bist	Run a built-in memory test	Check pattern writes, scanning, fault detection and reporting against the vendor test plan. Record the decision if the feature is omitted.
+need/admin_erase	Erase exactly the requested region	Remove old data from the selected channel or zone. Check concurrent reads and verify that other regions remain unchanged.
+need/irq	Notify the host when a channel needs attention	Trigger each interrupt source alone and in combination. Check masking, clearing and events that arrive while firmware services the interrupt.
+need/power_up	Bring each channel to Ready	Apply power, clocks and resets in order. Hold traffic until the channel and link have both completed startup.
+need/resets	Protect data across external resets	Exercise each reset while requests are in flight. Preserve persistent data and keep stale responses out of the next session.
+need/soft_reset	Restart a channel from firmware	Exercise each supported BUCR reset. Check pending requests, retained data, link recovery and the first operation after restart.
+need/stop	Save the mapping before shutdown	Stop accepting work, finish pending operations and save the mapping. Verify the shutdown status and recovered data at the next boot.
+need/heat	Slow traffic as the stack heats up	Check the rate limits, temperature thresholds and recovery behavior as the stack warms up and cools down.
+need/cattrip	Latch a critical temperature alarm	Overheat the base and core dies separately. Check when the alarm rises, how long it stays active and how reset clears it.
+need/scratchpad	Expose only the scratchpad capacity that exists	If enabled, check capacity, priority and reset behavior. If omitted, report zero capacity and reject access as specified.
+need/tsv	Detect and repair failed vertical connections	Find open or shorted connections, switch both ends to the assigned spare and report any fault that cannot be repaired.
+need/test_ports	Control access to the manufacturing test ports	Check IEEE 1500 and direct access for pin selection, channel isolation, locking, reset and timing in the chosen product configuration.
+need/firmware	Update device firmware safely	If downloads are supported, check image transfer, activation and recovery after an interruption. Record the product’s support decision.
+need/security	Apply the selected data protection features	Check access to keys, startup erase and completion reporting for the features selected for this product.
+need/outline	Fit the base die and link modules in the package	Compare the 16 × 10.975 mm outline and four groups of four UCIe modules with the final placement and bump coordinates.
+nand/N01	Route commands to the correct core channel	Use the low plane bit to select the channel. Preserve the row, read level and command fields.
+nand/N02	Hold the command steady while stalled	Keep the command and its payload unchanged until the receiving side accepts it.
+nand/N03	Issue commands at the promised rate	Measure the gap between accepted commands when the target is ready throughout the run.
+nand/N04	Make progress on writes and erases	A continuous stream of reads must still leave opportunities to program and erase blocks.
+nand/N05	Prevent a second command from claiming a busy plane	Cover the delay between issuing a command and seeing its busy flag. Only one owner may use the plane.
+nand/N06	Return each sensing result once	Hold a completed result while the receiver is busy. Deliver it once when the receiver resumes.
+nand/N07	Hand control from startup to normal operation	Let the boot engine finish its last command before the normal scheduler takes over.
+nand/N08	Resume work after the core resets	Clear stale work, restore ownership and verify the first new command completes correctly.
+nand/N09	Isolate a plane that stops responding	Report the timeout, keep healthy planes working and verify recovery before using the plane again.
+nand/N10	Start each NAND die in the right order	Check the reset and initialization sequence for every die before the first data access.
+nand/N11	Build the first map from factory bad-block marks	Read factory marks and confirm that the initial mapping never assigns a defective block.
+nand/N12	Tell a clean shutdown from a power failure	Use the saved metadata to choose the correct recovery path when power returns.
+nand/N13	Keep a valid mapping across a warm reset	Reuse the retained table only when it still passes the integrity and configuration checks.
+nand/N14	Reject a map saved for another device layout	Change the geometry and confirm the boot path refuses the incompatible table.
+nand/N15	Ignore an incomplete shutdown record	Interrupt the save at each step. On restart, use only a complete, valid copy.
+nand/N16	Handle a failed metadata write during boot	Isolate the failed block and protect the last usable copy of the mapping.
+nand/N17	Retry a failed read of the boot table	Try the allowed read levels in sequence and report failure when no valid copy can be recovered.
+nand/N18	Choose the newest valid copy after a counter wraps	Compare generations across rollover and reject ambiguous or incomplete copies.
+nand/N19	Check the physical page and block layout	Match the reported page, block and plane sizes to the device and to the address decoder.
+nand/N20	Overlap sensing and data transfer safely	Check the read latency and the two data latches. A new sense must leave a transfer in progress intact.
+nand/N21	Honor program and erase timing	Check the busy interval, completion time and error status for each operation.
+nand/N22	Reject invalid page writes	Detect writes to an unerased page, an out-of-order page or an incomplete page.
+nand/N23	Keep factory-marked bad blocks out of service	Mark a block as defective before startup and check that normal requests never select it.
+nand/N24	Recover after power fails during a write or erase	Cut power at several points in the operation. On restart, reject incomplete data and preserve unrelated blocks.
+nand/N25	Reject addresses outside the flash array	Exercise the last valid block and the first invalid one. Invalid requests must never reach a real block.
+nand/N26	Restore the original data after scrambling	Check the order of scrambling and error correction on both write and read paths.
+nand/N27	Keep both NAND models consistent at the pins	Replay the same commands against the two models and compare the pin timing and responses.
+nand/N28	Find the limit of error correction	Inject faults below, at and above the correction limit and check both the data and the reported result.
+nand/N29	Coordinate retries between the host and device	Check the read level and stopping rule for both retry modes. Report the final outcome to the right requester.
+nand/N30	Read the right copy when a page moves	If a page moves during a retry, keep reading the same version or restart safely. Never report a healthy page as lost or return data from another version.
+nand/N31	Warn when a read needs substantial correction	Return valid corrected data and raise the configured warning when the correction threshold is reached.
+nand/N32	Measure how wear and heat affect cell errors	Collect raw error distributions across temperature, retention time and erase cycles using real media.
+nand/N33	Measure errors that remain after correction	Report the observed error rate, sample size and confidence bound for the target workload.
+nand/N34	Limit the impact of a failed program operation	Identify every page affected by a failed program. Check that unrelated data stays readable.
+nand/N35	Replace a failed block and handle the last spare	Check each reassignment and verify the capacity report when the device runs out of replacements.
+nand/N36	Warn when only one spare block remains	Drive the spare count through the threshold and check the host notification and recovery path.
+nand/N37	Change the wear-leveling policy safely	Switch modes while the device is active. Check that only permitted moves occur and data remains intact.
+nand/N38	Report erase counts and lifetime limits	Compare the current, average and maximum program/erase counts against the reference counters.
+nand/N39	Refresh a block before repeated reads damage it	Track reads per physical block and verify that a refresh starts before the safe limit.
+nand/N40	Retain data at high temperature	Measure retention on powered devices at the specified temperature and wear level.
+nand/N41	Publish the retention limit after power loss	Document the tested storage time and temperature the device can tolerate without power.
+nand/N42	Notify the host as the device wears out	Verify the life estimate and warnings near the endurance limit and document the end-of-life policy.
+nand/N43	Allow enough time to recover from read disturb	Keep a safety margin between the warning threshold and the measured disturbance limit.
+nand/N44	Protect adjacent cells during programming	Check neighboring pages after a write, a failed program and an interrupted program.
+npu/R1	Feed the expert engines at full speed	With four channels and 32 rows, compare bandwidth before and after the mesh. Each channel should reach 191.5 GB/s for M4 and 191.3 GB/s for V4.1-Flash.
+npu/R2	Move HBM weights around the ring	Measure both directions together and verify readback. The controller configuration needs at least 110 GB/s in each direction.
+npu/R3	Run both models on the same hardware and firmware	Use one RTL configuration and firmware build. Compare each model’s output with its reference.
+npu/R4	Support the required expert shapes	Sweep expert count, activation width and token count. Reject a configuration that exceeds the 75.5 Mbit budget.
+npu/R5	Handle different attention shapes	Compare keys, values, head counts and block sizes at their limits against the reference attention calculation.
+npu/R6	Select the right blocks in a single scan	Sweep the key spacing, dimensions, heads and selection count. Compare each ranked list with the reference.
+npu/R7	Run short and long requests together	Mix 8K and 114K contexts in the same scheduling table and measure the cost of alignment and scheduling.
+npu/R8	Keep the flash busy across context lengths	For M4, check at least 92% utilization at 8K, 32K and 114K and 89% at 294K. For V4.1-Flash, check 73% at 8K and 69% at 114K.
+npu/R9	Share memory bandwidth across tiles	Measure all 32 tiles with and without ring traffic. Check 64 B per cycle and 95% utilization with no ring load.
+npu/R10	Keep the slowest block reads within budget	For a 4 KiB return, the 99th percentile may take up to 600 cycles for attention, 400 for matrix work and 1,800 at peak ring contention.
+npu/R11	Sustain simultaneous HBM reads and writes	In one interval, reach 200 GB/s of reads and 60 GB/s of writes through the 30-stage memory model.
+npu/R12	Transfer data both ways between compute dies	Measure both directions together. Each direction needs 230 GB/s for 256 B words and 180 GB/s for 64 B packets.
+npu/R13	Deliver activations and partial sums on time	Check one 64 B packet per line per cycle, 128 activations per engine per cycle and 28 GB/s per stack to both dies.
+npu/R14	Avoid idle cycles between expert layers	When the next layer record arrives 8.5 µs early, the controller must keep the expert engines running without a gap.
+npu/R15	Keep attention tiles busy between jobs	A record arriving 600 cycles early must allow a seamless handoff. Delays must never cause skipped or repeated jobs.
+npu/R16	Give the control CPU enough time to issue work	At a 2 ns clock, each record must take at most 150 cycles to send. CPU utilization must stay at or below 50% over the same interval.
+npu/R17	Allow for clock skew between tiles	Transfer data without errors across phase shifts of 1,152 to 1,760 ps. Check that the test can detect a violation outside the range.
+npu/R18	Meet the synthesis clock targets	Check each required block at 1.15 GHz or above and the controller at 500 MHz or above under typical pre-route conditions.
+npu/R19	Replay a step after losing a flash page	Log the lost page, recover the data and replay the step. Compare the output bit for bit with the original run.
+npu/R20	Stay inside the die area and routing budgets	On each 33 × 26 mm die, allow up to 60 mm² for added cells and RAM. Check each route against the 60% track-use limit.
+npu/R21	Run flash maintenance in the background	Measure rewrite rates at full and thermally limited speeds while keeping the expert bandwidth loss at or below 1%.
+npu/R22	Keep model outputs on the chip	Check the 64 B host command format and ensure that logits stay on the chip during normal work, failures and retries.
+npu/R23	Return the same result regardless of timing	Read back the latest committed write and compare results while changing delays, phase and stalls independently.
+tsv/T01	Preserve bit order through the stack	Send known patterns in both directions and compare every bit at the receiving die.
+tsv/T02	Keep a stalled command intact	Hold each request through a stall and verify that it reaches the selected die exactly once.
+tsv/T03	Reset one path without disturbing another	Reset each interface independently and verify that unrelated planes keep their state.
+tsv/T04	Locate a failed vertical wire	Inject a fault between the base and core dies. The reported position must match the injected wire.
+tsv/T05	Detect open and stuck wires	Exercise both signal values on every path and verify that the diagnostic identifies opens and stuck signals.
+tsv/T06	Detect shorts between neighboring wires	Drive adjacent wires in opposite directions and check that the diagnostic identifies the affected pair.
+tsv/T07	Catch faults that appear intermittently	Vary the fault duration and frequency and measure the smallest event the test can detect.
+tsv/T08	Keep diagnostics available after a control fault	Break a diagnostic control wire and confirm that the redundant path still works.
+tsv/T09	Test each core die with a loopback	Route a known pattern back from the selected die and verify the returned data and identity.
+tsv/T10	Match each broken wire to a spare	Check that the repair table assigns no spare twice and reports unmapped faults.
+tsv/T11	Evaluate one spare for every 32 signals	Test every single failure in each proposed group and record the cost of the extra wires.
+tsv/T12	Apply the same repair at both ends	Compare the shift mapping on both dies and repeat the data test after repair.
+tsv/T13	Stop safely when a group runs out of spares	Inject multiple faults into one repair group and check that the device reports the failure before using the damaged path.
+tsv/T14	Repair independent groups in parallel	Inject one fault in each of several groups and check that the repairs leave other groups unchanged.
+tsv/T15	Load the repair map before normal traffic	Power up with a known repair map and verify the first command uses the repaired lanes.
+tsv/T16	Read the repair map even when a path has failed	Check that the device can reach the map before it has applied the repairs described in that map.
+tsv/T17	Keep a valid repair map through an interrupted update	Cut power while saving the table. Recover a complete version on the next boot.
+tsv/T18	Meet timing after rerouting a damaged wire	Measure delay and throughput along the repaired path at the worst supported operating conditions.
+tsv/T19	Report which repairs the hardware supports	Read HS_REP_CAP and compare the reported capabilities with the implemented repair paths.
+tsv/T20	Run a self-repair request	Issue SELF_REP and check the selected channel, operation state and completion response.
+tsv/T21	Report the result of each repair	Compare SELF_REP_RESULTS with the injected faults and the mapping actually used on the next transfer.
+tsv/T22	Keep diagnostic results consistent	Repeat the same fault at boot, through a management command and through self-repair. Compare the reported locations.
+tsv/T23	Check die order and mirrored connections	Compare the assembled stack against its intended die order, orientation and signal map.
+tsv/T24	Meet the vertical link timing and noise limits	Measure delay, crosstalk and skew on the extracted stack interconnect across operating corners.
+tsv/T25	Provide enough power and ground connections	Check the current in power vias and the return path under simultaneous activity.
+tsv/T26	Protect sensitive structures near the bonds	Check stress keep-out areas and bond alignment against the assembly limits.
+tsv/T27	Keep connections intact through thermal cycling	Measure continuity and resistance before and after temperature cycling.
+tsv/T28	Estimate how spare wires affect stack yield	Compare repair coverage and assembly yield for the proposed spare allocation using measured fault patterns.
+sys/S01	Start each power rail in the right order	Measure the start of every voltage ramp relative to the other rails and reset signals.
+sys/S02	Control how quickly voltage changes	Measure the slope of each rail during startup and shutdown at the allowed load extremes.
+sys/S03	Keep the rails within their limits during shutdown	Check the voltage differences between rails as they fall and verify the shutdown sequence.
+sys/S04	Isolate the high-voltage monitor pins	Verify the pin voltages and isolation while the associated power domains switch on and off.
+sys/S05	Generate stable clocks from the external reference	Check the input frequency, internal clock conversion and startup behavior before releasing reset.
+sys/S06	Handle a brief drop in supply voltage	Inject a brownout, block reverse current and verify a clean recovery without stale commands.
+sys/S07	Read the boot settings and device identity	Check each strap combination and compare the reported identity with the physical configuration.
+sys/S08	Measure junction temperature accurately	Compare sensor values with a calibrated reference across the supported operating range.
+sys/S09	Change the traffic rate at the right temperature	Cross each threshold in both directions and verify the selected thermal state and recovery point.
+sys/S10	Keep the critical alarm active until it is safe to clear	Trip the alarm at each sensor and check the latch and release behavior around reset.
+sys/S11	Apply the configured thermal limits on time	Compare the calculated traffic allowance and update interval with the programmed settings.
+sys/S12	Rebalance traffic limits after a channel reset	Reset one channel under load and verify the new allowance across the remaining channels.
+sys/S13	Shut down safely if cooling fails	Remove cooling under load and record the order of throttling, alarms and shutdown.
+sys/S14	Handle a missing or stale temperature reading	Stop a sensor or delay its updates and verify that the controller enters the specified safe state.
+sys/S15	Select one channel through the IEEE 1500 port	Exercise each instruction and verify that only the addressed channel responds.
+sys/S16	Keep direct access locked	Set the access lock and check that subsequent requests cannot clear it before the permitted reset.
+sys/S17	Block alternate paths when direct access is off	Exercise all documented control paths and verify that a disabled test port remains inaccessible.
+sys/S18	Prevent a destructive self-test during normal use	Require explicit authorization and exclusive access before a test can modify stored data.
+sys/S19	Limit a write test to its selected range	Write and read the selected test pattern and compare the data outside the test region before and after.
+sys/S20	Run a read-only health check	Confirm that a diagnostic read reports faults without changing stored data.
+sys/S21	Recover from a self-test that stops responding	Force a timeout, report the fault and verify that the channel can return to service safely.
+sys/S22	Activate only a verified firmware image	Check image validation and recovery when an update fails or power is interrupted.
+sys/S23	Enforce the production debug policy	Check that a device leaving manufacturing exposes only the debug functions allowed for its lifecycle state.
+sys/S24	Protect model data when power is removed	Check the selected persistence and erase policy before the host can read from the device again.
+sys/S25	Use the correct ESD limits for each connection	Check external pins and connections between dies against the limits for their own package interfaces.
+sys/S26	Protect power bumps at the package boundary	Confirm that the external protection network covers each required power path.
+sys/S27	Support reliability estimates with measurements	Trace the failure-rate estimates to sample size, operating conditions and measured device life.
+sys/S28	Trace each die through assembly	Record screening results, die identity and assembly stage so a failed stack can be traced to its components.
+sys/S29	Test the worst combined operating conditions	Measure timing, voltage and temperature together under the most demanding supported workload.
+sys/S30	Match the assembled package to the board	Compare the final pin assignment, orientation and electrical connections with the board design.
+sys/S31	Resolve pending DMA transfers after link loss	Drop the link partway through a transfer and check that firmware can tell which data was committed.
+sys/S32	Keep late responses away from reused IDs	Delay an old response until its ID is reused. The new transaction must never receive that response.
+sys/S33	Reuse group numbers only after a step ends	Hold a response across a step boundary and check that it cannot complete work for the next group.
+sys/S34	Isolate a failed stack	Take one stack offline, report its state and measure which operations can still run on the remaining stacks.
+sys/S35	Carry errors back from all 64 channels	Inject a fault on each channel and verify that the host receives the right source, address and status.
+sys/S36	Keep every workload moving under mixed traffic	Run competing workloads for an extended period and measure service latency and starvation.
+sys/S37	Check every clock and reset crossing	Review each crossing and exercise reset release at different clock phases.
+sys/S38	Identify incompatible hardware revisions	Mix supported and unsupported revisions. Confirm that firmware detects the interface version before enabling traffic.
+ucie/971	Recover when either end of the link disconnects	Drop each end in turn. Both partners must report the disconnect and resume without accepting stale data.
+ucie/1064	Wait until both ends are ready	Hold one partner in startup and send an early request. The link must neither accept it too soon nor leave it waiting forever.
+ucie/995	Agree on the same streaming format	Both partners must advertise and select Streaming Format 6 before exchanging HBF traffic.
+ucie/999	Keep a session intact during retraining	Start retraining with traffic in flight. Check that each outstanding transaction completes once or reports an explicit failure.
+ucie/999_2	Replay damaged traffic in order	Drop, repeat and corrupt flits. Compare the delivered data with the original stream and flag every missing or duplicated transfer.
+ucie/999_3	Enter or decline a low-power state safely	Request L1 and L2 under load. Check the response and verify that neither partner loses track of outstanding traffic.
+ucie/1004	Handle a link partner that does not respond	Change which side advertises first, delay the reply and check the timeout and recovery behavior.
+ucie/1012	Read the link capabilities	Compare the link’s advertised capabilities with the configuration that firmware discovers and the mode the endpoints select.
+ucie/1014	Protect the flit header and both CRCs	Compare the header and each half of the flit against the reference encoding. Check the response to injected bit errors.
+ucie/1314	Return AXI responses to the right requester	Mix ports, IDs and traffic directions while stalling the receiver. Every response must return to the port that issued the request.
+ucie/3357	Track flow control per channel	Exhaust credits on one channel and ensure the others continue to make progress without overspending their own credits.
+ucie/3360	Preserve data across host bus widths	Convert traffic between supported widths and compare byte positions, masks, ordering and transaction boundaries.
+ucie/3366.1	Exchange the first HBF Sync message	After profile negotiation, verify that both ends send and recognize Sync before normal traffic starts.
+ucie/3366.2	Keep all eight SYNC bits intact	Toggle each bit across message boundaries and compare the reconstructed value at the receiver.
+ucie/3366.3	Carry all nine USER bits	Change one USER bit at a time and check it on the receiving side for every applicable message.
+ucie/3366.4	Preserve the full 14-bit transaction ID	Exercise all ID bits and reuse the same number on different ports. Each response must match the correct request.
+ucie/3366.5	Agree on how to signal a link error	Confirm the HBF error encoding with an independent partner before assigning any reserved value.
+NAND-REF-01	Check basic operations with SkyHigh SLC	Use the 4 Gb S34ML04G3 as a reference for device discovery. A 4 KiB page has 256 spare bytes, too few for the current 512-byte error correction layout.
+NAND-REF-02	Check what a 321-layer TLC die can support	Use the published 1 Tb capacity for the SK hynix TLC die. Wait for the part number, timing and error data before configuring a device. Keep QLC settings separate.
+NAND-REF-03	Measure the power cost of a 375-layer die	Use the SK hynix V10 announcement as a comparison point. Confirm energy per useful byte on matched workloads before assigning a power budget.
+NAND-REF-04	Explore a 3 µs read with XL-FLASH	KIOXIA reports a 3 µs average for the Gen3 prototype. Model that case separately until the page size, tail latency and independent plane count are known.
+NAND-REF-05	Define what the HBF core die must deliver	Start with a 4 KiB logical page, 128 independent planes per channel and a 2 µs sense time. Confirm the pins, timing and concurrency rules with the supplier.
+NAND-ONFI-01	Check the device before enabling writes	Validate the ONFI signature, revision and checksum on each parameter page. Block writes and erases if no trustworthy copy remains.
+NAND-ONFI-02	Train at a speed both ends support	Try up to 4,800 MT/s only on a compatible ONFI 6.0 device. For an 8-bit bus, 4.8 GB/s is the raw ceiling before overhead.
+NAND-ONFI-03	Compare interfaces in the same units	Keep ONFI, Toggle DDR and the HBF core bus separate. A pin transfer rate alone cannot tell us how long a cell read takes.
+NAND-ONFI-04	Check the ready signal at timing limits	Try reads, programs, erases and resets just before and after each timing limit. Reject early completions and unintended repeats.
+NAND-BW-01	How many planes can feed one channel?	For 192 GB/s with 4 KiB pages, a 2 µs read needs at least 94 independent planes. At 3 µs it needs 141. A channel with 128 planes falls short in the second case.
+NAND-BW-02	Overlap reads across independent planes	Stall one logical unit. Check that another unit can make progress while shared buses, buffers and busy planes have only one owner.
+NAND-BW-03	Measure all 16 channels at once	Count useful completed bytes over the same interval. Each channel must sustain 192 GB/s for a total of 3,072 GB/s. Exclude retries, headers and padding.
+NAND-BW-04	Check the supported speed grades	Verify the advertised stack height and link speed for each grade. The three peak targets are 384, 1,536 and 3,072 GB/s per stack.
+NAND-ECC-01	Make room for error correction	A 4 KiB page holds 64 codewords. Each needs eight extra bytes. Reject layouts with less than 512 spare bytes plus any required metadata.
+NAND-ECC-02	Compare BCH and LDPC on the same errors	Measure the remaining error rate, read overhead, area, energy and latency on identical error traces before choosing a code.
+NAND-ECC-03	Keep retries on the same page version	Move the page between attempts. A host retry must restart or report the change if the version changes. One of 64 transfers still returned 0x4 in the earlier test.
+NAND-ECC-04	Tell firmware what to do after a read error	Distinguish a corrected read, a request to retry and lost data. Check that firmware treats read and write code 0x4 differently.
+NAND-LIFE-01	Refresh data before wear affects reads	Measure errors over temperature, erase cycles, age and repeated reads. Set a refresh point with margin for the worst supported conditions.
+NAND-LIFE-02	Preserve the map through power loss	Interrupt the move before each commit point. Reboot with one complete mapping and verify that firmware receives the last-spare warning.
+NAND-LIFE-03	Measure bandwidth after the stack warms up	Run error correction, refresh and retries together. Record temperature, power and useful throughput before and after the temperature settles.
+NAND-LIFE-04	Give firmware a clear health report	Read the geometry, selected speed and error counters after each reset. Clear only serviced interrupt bits and preserve the separate temperature history.
+UCIE-TOP	Keep one link independent of the next	Assign one x64 module and one FDI/RDI pair to each HBF channel. Reset any one of the 16 channels and check the other 15 keep working.
+UCIE-NEG	Agree on Streaming Format 6	Both partners must select the same 256-byte format with optional bytes. Do not start traffic when the partners cannot agree.
+UCIE-GATE	Hold the first request until the link is ready	Delay each startup stage in turn. Check for early acceptance, missing responses and duplicate completions at the first transfer.
+UCIE-FORMAT	Keep every byte in its assigned position	Check all 256 byte positions in both directions. Two header bytes and four CRC bytes leave 250 bytes for the protocol, including its own control information.
+UCIE-AOU	Start the HBF profile with a Sync message	Check profile ID 1, revision 0 and options 0 before exchanging Sync. The current link selects Basic Profile 0, so an independent HBF exchange is still pending.
+UCIE-AXI	Preserve AXI identifiers and credits	Exercise the 8 SYNC bits, 9 USER bits and 14 ID bits where the HBF profile uses them. Check for lost data, duplicate responses and credit overruns.
+UCIE-AOUERR	Agree on the HBF error message	Confirm the encoding with the other endpoint before assigning a reserved code. Each failed transaction must close exactly once.
+UCIE-HDR	Keep acknowledgements out of the flit type	Test all 255 sequence values with each of three header settings. Updating bits 13 and 12 must leave the flit type unchanged.
+UCIE-CRC	Check both halves of each flit	Compare both CRCs with the reference circuit using 1,008 single-bit inputs, all zeros and a byte ramp. A bad half must never reach the host as valid data.
+UCIE-REPLAY	Replay each flit once, even at rollover	Exercise 254 → 255 → 1, late acknowledgements and a full retry buffer. The sender must keep every unacknowledged flit until it is safe to reuse its slot.
+UCIE-LOSS	Catch a missing or duplicated flit	Drop or duplicate a complete flit without a PHY warning. The earlier test delivered incorrect data in all 20 trials of each fault. Define how both ends detect and report it.
+UCIE-VENDOR	Use the private retry extension only by agreement	Test new, old and standard partners. Clear the private mode on restart and use it only when both ends support the same version.
+UCIE-STATE	Keep outstanding requests safe during retraining	Force retraining from either end during traffic. Complete each request once or report its failure. Reject stale responses after a new session starts.
+UCIE-PM	Handle requests to save power	The current adapter declines L1 and L2. Verify that the partner receives the refusal and outstanding traffic can continue.
+UCIE-PARITY	Check optional parity testing under load	Enable and disable the test, inject a fault and try an unsupported partner. Compare counters and make sure normal traffic stays intact.
+UCIE-RDI	Start transfers only when the PHY is ready	Vary reset timing, wake requests and clock acknowledgements. Count one transfer at each valid RDI handshake.
+UCIE-FDI	Wait for the protocol receiver to be ready	Delay the receiver handshake during startup. Demonstrate that the first flit reaches the protocol layer once and only after it can accept data.
+UCIE-CANCEL	Cancel a damaged flit before AXI sees it	Corrupt either half while the receiver is stalled. Check that the cancelled copy is discarded and the corrected replay completes exactly once.
+UCIE-STALL	Pause transfers at a clean boundary	Check the stall handshake on FDI and RDI for each transition. Keep valid and ready-to-send signals low while the upper layer acknowledges the stall.
+UCIE-SBREG	Match each sideband reply to its request	Check addresses, access width and response codes. At offset 0x8004, wait for busy to clear before sending another request through 0x8010.
+UCIE-SBMSG	Reject malformed sideband messages	Vary the opcode, length, destination and payload. Invalid packets must leave control registers and link state unchanged.
+UCIE-SBCREDIT	Keep sideband traffic moving	Exhaust credits, stall the partner and resume traffic. Check for missing replies, negative credits and a link that never recovers.
+UCIE-LANE	Put every byte back on the right lane	Drive each lane separately and in bursts. Compare the recovered bytes and valid signal on both normal and reversed connections.
+UCIE-SBINIT	Start the sideband before the main link	Delay or disconnect a partner during reset and sideband setup. The PHY must recover or report a training error within the allowed time.
+UCIE-REPAIR	Agree on the replacement lanes	Break data, clock, track and valid wires. Both partners must choose the same replacements and report a fault when they run out of spares.
+UCIE-TRAIN	Agree on signal timing and link speed	Exercise every training stage, including voltage, timing, deskew and speed selection. A failed stage must prevent the link from entering Active.
+UCIE-RECAL	Keep traffic safe during recalibration	Change temperature and voltage during a recalibration request. Check that the link resumes safely or reports a failure without replaying stale data.
+UCIE-BUMP	Match the x64 bump map at both ends	Check the package connections for opens, shorts and alignment. Compare the extracted channel loss and crosstalk at 32 GT/s with Table 5-17.
+UCIE-TXRX	Measure signal margin at 32 GT/s	At the specified minimum swing with equalization enabled, test each lane against the 40 mV by 0.65 UI eye mask across operating corners.
+UCIE-CLOCK	Keep the first and last transfers intact	Check skew, supply noise and clock gating at the electrical limits. Compare data and valid signals as the link enters and leaves idle.
+UCIE-SBPHY	Measure the sideband at the receiver	At 800 MT/s, check at least 200 ps of setup and hold around the falling edge. Exercise permitted requests while the main clock is stopped.
+UCIE-BER	Measure the raw link error rate	Use the 10⁻¹⁵ limit for the 32 GT/s advanced package. Report bits tested, errors and confidence. Keep negotiated retry active until the next link initialization.
+UCIE-DISC	Find out what the link actually supports	Compare the reported link capability with the format both ends selected. Confirm how firmware reaches the standard registers from the local address map.
+UCIE-CSR	Read link status before issuing a command	Check the channel connection at 0x8000. At 0x8004 distinguish ready, down, error, busy and the last response before using the data.
+UCIE-LOG	Save the cause before clearing an interrupt	Capture the channel, timestamp, header and PHY error details. Check simultaneous interrupts, masked events and counter rollover.
+UCIE-MGMT	Advertise only the management features in use	Check which management, debug and early download paths are present. Unsupported requests must leave the link and device state unchanged.
+UCIE-POWER	Distinguish throttling from emergency shutdown	If enabled, trigger each response and check how firmware records, limits and restores traffic during a thermal event.
+UCIE-ENUM	Discover optional PCIe control paths safely	Check the register locations and interrupts for the chosen enumeration scheme. Firmware must never write through a missing capability.
+UCIE-GOLD	Test the adapter against an independent partner	Run normal, error and recovery traffic in both directions. Separate adapter compliance from the HBF protocol tests above it.
+UCIE-PHYTEST	Run physical compliance tests on the chosen package	Compare injected faults with measured results across speeds and lanes. Exit test mode and verify the first normal transaction.
+UCIE-SCOPE	Decline configurations this design does not support	Offer only incompatible modes such as x32 or PCIe-only traffic. The HBF link must never advertise a false match or start a transfer.

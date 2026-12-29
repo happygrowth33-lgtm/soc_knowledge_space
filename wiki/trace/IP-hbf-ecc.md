@@ -1,0 +1,44 @@
+# Correct recoverable errors and report lost data
+
+`IP-hbf-ecc` · [Guide](../guide.md) · [Design status](../../index.html)
+
+Return the original data within the correction limit. Report an uncorrectable read reliably and back the residual error target with measurements.
+
+**Review note** · Moving a page during a retry caused the controller to report good data as lost. Verify the page version across retries.
+
+**Baseline · Blocked** · [Open in the dashboard](../../index.html#req/need/ecc)
+
+[ARD-03](ARD-03.md) → [SOC-03](SOC-03.md) → [SS-ECC](SS-ECC.md) → IP-hbf-ecc → [V-hbf-ecc](V-hbf-ecc.md)
+
+Physical design · [hbf_ecc_dec](PNR-hbf_ecc_dec.md) · [hbf_dat](PNR-hbf_dat.md)
+
+## 설계 기록 · 오류 정정과 비트 손실률
+
+[홈](../../README.md) · [전체 목록](index.md) · [판정 기준](../method.md) · [원문 목록](../../raw/README.md)
+
+[ARD-03](ARD-03.md) → [SOC-03](SOC-03.md) → [SS-ECC](SS-ECC.md) → `need/ecc` → [검증 blocked](V-hbf-ecc.md)
+
+## 판정할 조건
+
+정정 범위 안에서는 원 데이터와 동일하고 초과 시 유실을 보고한다. 목표 오류율의 통계 근거와 재시도·페이지 이동 시 유실 보고를 확인한다.
+
+## 출처
+
+ontology/hbf_requirements.toml:136
+
+[HBF 원문](https://www.opencompute.org/documents/ocp-hbf-architecture-specification-v0-7-0-final-pdf) · 관련 페이지 19, 57
+
+## 관련 설계 노트
+
+- [공개 NAND의 기하 구조와 HBF 모델의 경계](../nand.md) · ONFI p. 107, 121, 124 / SLC p. 1, 17, 18, 19, 34
+
+## 구현 기준선
+
+`full` · BCH 인코더와 디코더가 정정 횟수와 출력을 전달한다. 페이지 이동 중 허위 유실과 매체 오류율 근거는 별도로 검토한다.
+
+- [rtl/hbf/hbf_ecc_dec.sv L21](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_ecc_dec.sv#L21)
+- [rtl/hbf_ecc/bch_enc.sv L1](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf_ecc/bch_enc.sv#L1)
+
+## 추적
+
+[시험·증거·보류 사유](V-hbf-ecc.md) → [hbf_ecc_dec · accepted](PNR-hbf_ecc_dec.md) / [hbf_dat · clock tree · 재검토](PNR-hbf_dat.md)

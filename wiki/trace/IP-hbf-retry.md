@@ -1,0 +1,48 @@
+# Retry a read at a different voltage
+
+`IP-hbf-retry` · [Guide](../guide.md) · [Design status](../../index.html)
+
+Check both host and device retries. At every step, verify the requested level, retry limit, final status and returned data.
+
+**Baseline · Needs evidence** · [Open in the dashboard](../../index.html#req/need/retry)
+
+[ARD-03](ARD-03.md) → [SOC-03](SOC-03.md) → [SS-ECC](SS-ECC.md) → IP-hbf-retry → [V-hbf-retry](V-hbf-retry.md)
+
+Physical design · [hbf_rd_dir](PNR-hbf_rd_dir.md) · [hbf_rd_core](PNR-hbf_rd_core.md)
+
+## 설계 기록 · 읽기 전압을 바꿔 재시도
+
+[홈](../../README.md) · [전체 목록](index.md) · [판정 기준](../method.md) · [원문 목록](../../raw/README.md)
+
+[ARD-03](ARD-03.md) → [SOC-03](SOC-03.md) → [SS-ECC](SS-ECC.md) → `need/retry` → [검증 gap](V-hbf-retry.md)
+
+## 판정할 조건
+
+호스트와 베이스 다이 재시도를 각각 시험한다. 0x5 및 UECC에서 단계·최대 횟수·최종 데이터와 상태가 규정에 맞아야 한다.
+
+## 출처
+
+ontology/hbf_requirements.toml:90
+
+[HBF 원문](https://www.opencompute.org/documents/ocp-hbf-architecture-specification-v0-7-0-final-pdf) · 관련 페이지 57, 120
+
+## 관련 설계 노트
+
+- [읽기 도중 매핑 변경과 쓰기 지연](../retry.md) · HBF p. 19, 41, 60
+
+- [검증 기록과 FPGA 적용 범위](../lab.md)
+
+## 구현 기준선
+
+`partial` · 호스트 및 장치 재시도 제어가 있다. 정정량이 높은 0x5 상태의 재시도 해석을 확정해야 한다.
+
+- [rtl/hbf/hbf_rd_plane.sv L118](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_rd_plane.sv#L118)
+- [rtl/hbf/hbf_rd_plane.sv L170](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_rd_plane.sv#L170)
+
+## 추적
+
+[시험·증거·보류 사유](V-hbf-retry.md) → [hbf_rd_dir · accepted · 재검토](PNR-hbf_rd_dir.md) / [hbf_rd_core · clock tree · 재검토](PNR-hbf_rd_core.md)
+
+## FW 레지스터
+
+[RDCFG](../fw/registers.md#rdcfg)

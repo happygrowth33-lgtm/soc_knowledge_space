@@ -1,0 +1,38 @@
+# Return reads in order for each ID
+
+`IP-hbf-read_order` · [Guide](../guide.md) · [Design status](../../index.html)
+
+Keep the original order for requests that share an ID. Independent IDs may finish in a different order.
+
+**Baseline · Needs evidence** · [Open in the dashboard](../../index.html#req/need/read_order)
+
+[ARD-01](ARD-01.md) → [SOC-01](SOC-01.md) → [SS-READ](SS-READ.md) → IP-hbf-read_order → [V-hbf-read_order](V-hbf-read_order.md)
+
+Physical design · [hbf_rd_port](PNR-hbf_rd_port.md)
+
+## 설계 기록 · 동일 ID의 읽기 응답 순서
+
+[홈](../../README.md) · [전체 목록](index.md) · [판정 기준](../method.md) · [원문 목록](../../raw/README.md)
+
+[ARD-01](ARD-01.md) → [SOC-01](SOC-01.md) → [SS-READ](SS-READ.md) → `need/read_order` → [검증 gap](V-hbf-read_order.md)
+
+## 판정할 조건
+
+동일 ID는 수락 순서와 버스트 순서를 보존한다. 독립 ID의 적중은 순서 위반이 없는 경우 선행 미스가 있어도 즉시 서비스한다.
+
+## 출처
+
+ontology/hbf_requirements.toml:78
+
+[HBF 원문](https://www.opencompute.org/documents/ocp-hbf-architecture-specification-v0-7-0-final-pdf) · 관련 페이지 42, 57, 115
+
+## 구현 기준선
+
+`partial` · 동일 ID 충돌을 처리하지만 다른 ID의 선행 미스가 캐시 적중을 지연시키는 편차가 있다.
+
+- [rtl/hbf/hbf_rd_port.sv L172](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_rd_port.sv#L172)
+- [rtl/hbf/hbf_rd_port.sv L218](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_rd_port.sv#L218)
+
+## 추적
+
+[시험·증거·보류 사유](V-hbf-read_order.md) → [hbf_rd_port · accepted](PNR-hbf_rd_port.md)

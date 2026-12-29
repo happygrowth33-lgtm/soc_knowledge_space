@@ -1,0 +1,27 @@
+name	title	action
+ST_OK	Read completed	Use the returned data.
+ST_ADDR	Read address out of range	Check the device capacity and the map of retired blocks.
+ST_FIELD	Invalid read request	Check the command fields and whether the read crosses a page boundary.
+ST_UECC	The read data is unsafe to use	Discard the data. Log the address, retry level and any change to the page mapping before choosing a recovery step.
+ST_CECC	The device corrected the data	Use the corrected data. Record the error count and check whether the page needs a refresh.
+ST_RETRY	The device needs another read	In host retry mode, use the returned level on the same logical page. Check for a concurrent rewrite first.
+ST_ERASED	The page is erased	Check whether anyone wrote the page before treating it as model data.
+ST_DEAD	The block retired during this read	Check the retirement map and the number of spare blocks.
+ST_BLOCKED	Heat has blocked the read	Check the current temperature and the conditions for resuming traffic.
+ST_PENDW	A write is still pending	Check the fragments and completion status for the same page.
+C_OK	Write completed	Record the completion.
+C_ADDR	Write address unavailable	Check the address range and whether the block has retired.
+C_OVER	The page was already written	Look for a duplicate command and check the block generation.
+C_FIELD	Invalid write request	Check the fields of the write command.
+C_LIMIT	Too many writes are pending	Collect completed writes and check the limits in MAXDLU and WRCFG.
+C_TIME	The page did not arrive in time	Check TMR0 and identify any fragments that never arrived.
+C_SKIP	A previous page is missing	Check the programming order within the block.
+C_PREV	A previous write failed	Identify which earlier pages the failure affected before continuing.
+C_PROG	The device could not program the page	Record the failure and check the replacement block.
+C_HEAT	Heat has blocked the write	Check that the thermal limit clears before continuing.
+C_STOP	The channel is shutting down	Stop submitting new work.
+SC_OK	The sideband request completed	Accept the completion.
+SC_UR	Unsupported register access	Check the register space, offset and requested access type.
+SC_CA	The target aborted the request	Check whether the target channel is ready or in reset.
+SC_TIME	The sideband request timed out	Check the link state and which requester owns the outstanding command.
+FLASH_REG_TIMEOUT	The register stayed busy	Find out whether the timeout came before or after transmission. Check for side effects before retrying.

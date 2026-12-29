@@ -1,0 +1,16 @@
+bit	cause
+0	Event log overflow
+1	Page lost
+2	Program failed
+3	Erase failed
+4	Block rewrite requested
+5	Block retired
+6	Last spare block
+7	Temperature changed
+8	Link status
+9	Mapping table
+10	Job finished
+11	Channel ready
+12	Shutdown complete
+13	Fatal error
+14	Telemetry snapshot

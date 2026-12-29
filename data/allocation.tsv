@@ -1,0 +1,201 @@
+criterion	subsystem	pnr
+need/channels	SS-IO	hbf_base_die_ch hbf_base_die_fdi @system
+need/rate	SS-IO	hbf_base_die_ch hbf_base_die_fdi @system
+need/grades	SS-IO	hbf_mgt hbf_link_dev
+need/geometry	SS-IO	hbf_mgt hbf_link_dev
+need/scratchpad	SS-IO	@optional
+need/read_sizes	SS-READ	hbf_rd_port
+need/read_order	SS-READ	hbf_rd_port
+need/batch	SS-READ	hbf_rd_core
+need/read_status	SS-READ	hbf_rd_port hbf_blk hbf_mgt
+need/raw	SS-READ	hbf_rd_dir hbf_route hbf_wr_ctl hbf_dat
+need/write_sizes	SS-WRITE	hbf_wr_dir hbf_wr_ctl
+need/collect	SS-WRITE	hbf_wr_dir hbf_wr_ctl
+need/pending	SS-WRITE	hbf_wr_dir hbf_wr_ctl
+need/write_order	SS-WRITE	hbf_dat hbf_blk
+need/program_fail	SS-WRITE	hbf_dat hbf_blk
+need/write_answer	SS-WRITE	hbf_dat hbf_wr_ctl
+need/ucie	SS-ADAPTER	ucie_adapter_wrap hbf_link_dev
+ucie/971	SS-ADAPTER	ucie_adapter_wrap hbf_link_dev
+ucie/1064	SS-ADAPTER	ucie_adapter_wrap hbf_link_dev
+need/phy	SS-ADAPTER	@phy
+ucie/995	SS-ADAPTER	ucie_adapter_wrap
+ucie/999	SS-ADAPTER	ucie_adapter_wrap
+ucie/999_2	SS-ADAPTER	ucie_adapter_wrap
+ucie/999_3	SS-ADAPTER	ucie_adapter_wrap
+ucie/1004	SS-ADAPTER	ucie_adapter_wrap
+ucie/1012	SS-ADAPTER	ucie_adapter_wrap
+ucie/1014	SS-ADAPTER	ucie_adapter_wrap
+need/types	SS-AOU	hbf_route hbf_wr_ctl
+ucie/1314	SS-AOU	hbf_link_dev npu_link_host
+ucie/3357	SS-AOU	hbf_link_dev npu_link_host
+ucie/3360	SS-AOU	hbf_link_dev npu_link_host
+ucie/3366.1	SS-AOU	hbf_link_dev npu_link_host @missing
+ucie/3366.2	SS-AOU	hbf_link_dev npu_link_host @missing
+ucie/3366.3	SS-AOU	hbf_link_dev npu_link_host @missing
+ucie/3366.4	SS-AOU	hbf_link_dev npu_link_host @missing
+ucie/3366.5	SS-AOU	hbf_link_dev npu_link_host @missing
+need/nand_cmd	SS-CMD	hbf_cmd hbf_dat
+nand/N01	SS-CMD	hbf_cmd hbf_dat
+nand/N02	SS-CMD	hbf_cmd hbf_dat
+nand/N03	SS-CMD	hbf_cmd hbf_dat
+nand/N04	SS-CMD	hbf_cmd hbf_dat
+nand/N05	SS-CMD	hbf_cmd hbf_dat
+nand/N06	SS-CMD	hbf_cmd hbf_dat
+nand/N07	SS-CMD	hbf_cmd hbf_boot
+nand/N08	SS-CMD	hbf_cmd @media
+nand/N09	SS-CMD	hbf_cmd @media
+need/nand_init	SS-BOOT	hbf_boot
+need/stop	SS-BOOT	hbf_boot
+nand/N10	SS-BOOT	hbf_boot
+nand/N11	SS-BOOT	hbf_boot
+nand/N12	SS-BOOT	hbf_boot
+nand/N13	SS-BOOT	hbf_boot
+nand/N14	SS-BOOT	hbf_boot
+nand/N15	SS-BOOT	hbf_boot
+nand/N16	SS-BOOT	hbf_boot
+nand/N17	SS-BOOT	hbf_boot
+nand/N18	SS-BOOT	hbf_boot
+nand/N19	SS-MEDIA	@media
+nand/N20	SS-MEDIA	@media
+nand/N21	SS-MEDIA	@media
+nand/N22	SS-MEDIA	@media
+nand/N23	SS-MEDIA	@media
+nand/N24	SS-MEDIA	@media
+nand/N25	SS-MEDIA	@media
+nand/N27	SS-MEDIA	@media
+nand/N26	SS-MEDIA	hbf_dat hbf_rd_core
+need/ecc	SS-ECC	hbf_ecc_dec hbf_dat
+nand/N28	SS-ECC	hbf_ecc_dec hbf_dat
+nand/N31	SS-ECC	hbf_ecc_dec hbf_dat
+need/retry	SS-ECC	hbf_rd_dir hbf_rd_core
+nand/N29	SS-ECC	hbf_rd_dir hbf_rd_core
+nand/N30	SS-ECC	hbf_rd_dir hbf_wr_dir hbf_wr_ctl hbf_dat
+nand/N32	SS-ECC	@media
+nand/N33	SS-ECC	@media
+need/read_count	SS-FTL	hbf_blk hbf_mgt
+need/bad_blocks	SS-FTL	hbf_blk hbf_mgt
+need/reduced	SS-FTL	hbf_blk hbf_mgt
+need/wear	SS-FTL	hbf_blk hbf_mgt
+need/zones	SS-FTL	hbf_blk hbf_mgt
+nand/N35	SS-FTL	hbf_blk hbf_mgt
+nand/N36	SS-FTL	hbf_blk hbf_mgt
+nand/N37	SS-FTL	hbf_blk hbf_mgt
+nand/N38	SS-FTL	hbf_blk hbf_mgt
+nand/N39	SS-FTL	hbf_blk hbf_mgt
+need/refresh	SS-FTL	hbf_blk hbf_dat
+nand/N34	SS-FTL	hbf_blk hbf_dat
+nand/N40	SS-FTL	@media
+nand/N41	SS-FTL	@media
+nand/N43	SS-FTL	@media
+nand/N44	SS-FTL	@media
+nand/N42	SS-FTL	hbf_mgt @system
+npu/R1	SS-EXEC	npu_disp pe_group_fp4 @system
+npu/R4	SS-EXEC	npu_disp pe_group_fp4 @system
+npu/R5	SS-EXEC	attn_tile attn_head
+npu/R6	SS-EXEC	block_topk
+npu/R7	SS-EXEC	@model
+npu/R8	SS-EXEC	@model
+npu/R2	SS-NOC	hbm_ctrl_ram @system
+npu/R9	SS-NOC	@system
+npu/R10	SS-NOC	@system
+npu/R11	SS-NOC	@system
+npu/R12	SS-NOC	@system
+npu/R13	SS-NOC	@system
+npu/R17	SS-NOC	@system
+npu/R18	SS-NOC	attn_tile @system
+npu/R20	SS-NOC	@package
+npu/R3	SS-FW	@software
+npu/R14	SS-FW	@software
+npu/R16	SS-FW	@software
+npu/R21	SS-FW	@software
+npu/R22	SS-FW	@software
+npu/R15	SS-FW	attn_tile @software
+npu/R19	SS-FW	npu_rd_lane @software
+npu/R23	SS-FW	@system @software
+tsv/T01	SS-TSV	hbf_die_pins hbf_cmd @package
+tsv/T02	SS-TSV	hbf_die_pins hbf_cmd @package
+tsv/T03	SS-TSV	hbf_die_pins hbf_cmd @package
+tsv/T04	SS-TSV	@missing
+tsv/T05	SS-TSV	@missing
+tsv/T06	SS-TSV	@missing
+tsv/T07	SS-TSV	@missing
+tsv/T08	SS-TSV	@missing
+tsv/T09	SS-TSV	@missing
+need/tsv	SS-REPAIR	@missing
+tsv/T10	SS-REPAIR	@missing
+tsv/T11	SS-REPAIR	@missing
+tsv/T12	SS-REPAIR	@missing
+tsv/T13	SS-REPAIR	@missing
+tsv/T14	SS-REPAIR	@missing
+tsv/T15	SS-REPAIR	@missing
+tsv/T16	SS-REPAIR	@missing
+tsv/T17	SS-REPAIR	@missing
+tsv/T18	SS-REPAIR	@missing
+tsv/T19	SS-REPAIR	@missing
+tsv/T20	SS-REPAIR	@missing
+tsv/T21	SS-REPAIR	@missing
+tsv/T22	SS-REPAIR	@missing
+need/outline	SS-PKG	@package
+tsv/T23	SS-PKG	@package
+tsv/T24	SS-PKG	@package
+tsv/T25	SS-PKG	@package
+tsv/T26	SS-PKG	@package
+tsv/T27	SS-PKG	@package
+tsv/T28	SS-PKG	@package
+sys/S25	SS-PKG	@package
+sys/S26	SS-PKG	@package
+sys/S27	SS-PKG	@package
+sys/S28	SS-PKG	@package
+sys/S29	SS-PKG	@package
+sys/S30	SS-PKG	@package
+need/admin_feature	SS-MGMT	hbf_mgt
+need/admin_erase	SS-MGMT	hbf_mgt
+need/admin_log	SS-MGMT	hbf_mgt
+need/admin_reg	SS-MGMT	hbf_mgt
+need/mmio	SS-MGMT	hbf_mgt
+need/irq	SS-MGMT	hbf_mgt
+need/admin_ucie	SS-MGMT	hbf_mgt ucie_adapter_wrap
+need/sideband	SS-MGMT	hbf_sbreg hbf_sbreg_host
+need/always_on	SS-POWER	hbf_die_aon
+need/resets	SS-POWER	hbf_die_aon
+need/soft_reset	SS-POWER	hbf_die_aon
+need/power_up	SS-POWER	hbf_die_aon hbf_boot
+sys/S01	SS-POWER	@package
+sys/S02	SS-POWER	@package
+sys/S03	SS-POWER	@package
+sys/S04	SS-POWER	@package
+sys/S05	SS-POWER	@package
+sys/S06	SS-POWER	@package
+sys/S07	SS-POWER	hbf_die_aon @package
+need/heat	SS-THERM	hbf_mgt hbf_die_aon
+need/cattrip	SS-THERM	hbf_mgt hbf_die_aon
+sys/S08	SS-THERM	hbf_mgt hbf_die_aon
+sys/S09	SS-THERM	hbf_mgt hbf_die_aon
+sys/S10	SS-THERM	hbf_mgt hbf_die_aon
+sys/S11	SS-THERM	hbf_mgt hbf_die_aon
+sys/S12	SS-THERM	hbf_mgt hbf_die_aon
+sys/S13	SS-THERM	hbf_mgt @package
+sys/S14	SS-THERM	hbf_mgt @package
+need/admin_bist	SS-TEST	@optional
+need/test_ports	SS-TEST	@optional
+need/firmware	SS-TEST	@optional
+need/security	SS-TEST	@optional
+sys/S15	SS-TEST	@missing
+sys/S16	SS-TEST	@missing
+sys/S17	SS-TEST	@missing
+sys/S18	SS-TEST	@missing
+sys/S19	SS-TEST	@missing
+sys/S20	SS-TEST	@missing
+sys/S21	SS-TEST	@missing
+sys/S22	SS-TEST	@missing
+sys/S23	SS-TEST	@missing
+sys/S24	SS-TEST	@missing
+sys/S31	SS-QUAL	@system
+sys/S32	SS-QUAL	@system
+sys/S33	SS-QUAL	@system
+sys/S34	SS-QUAL	@system
+sys/S35	SS-QUAL	@system
+sys/S36	SS-QUAL	@system
+sys/S37	SS-QUAL	@system
+sys/S38	SS-QUAL	@system

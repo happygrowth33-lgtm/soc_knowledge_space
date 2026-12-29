@@ -1,0 +1,39 @@
+# Hold the first request until the link is ready
+
+`V-UCIE-GATE` · [Guide](../guide.md) · [Design status](../../index.html)
+
+Delay each startup stage in turn. Check for early acceptance, missing responses and duplicate completions at the first transfer.
+
+**Review note** · The baseline still has an early request issue. Repeat that scenario after the startup fix.
+
+**Proposal · Blocked** · [Open in the dashboard](../../index.html#draft/UCIE-GATE)
+
+[ARD-09](ARD-09.md) → [SOC-09](SOC-09.md) → [SS-STREAM](SS-STREAM.md) → [IP-UCIE-GATE](IP-UCIE-GATE.md) → V-UCIE-GATE
+
+Physical design · [ucie_adapter_wrap](PNR-ucie_adapter_wrap.md) · [hbf_link_dev](PNR-hbf_link_dev.md) · [npu_link_host](PNR-npu_link_host.md)
+
+## 설계 기록 · 링크 기동과 첫 거래 경계
+
+[홈](../../README.md) · [전체 목록](index.md) · [판정 기준](../method.md) · [원문 목록](../../raw/README.md)
+
+[ARD-09](ARD-09.md) → [SOC-09](SOC-09.md) → [SS-STREAM](SS-STREAM.md) → [UCIE-GATE](IP-UCIE-GATE.md) → V-UCIE-GATE
+
+**신규 검증 · 차단**
+
+기준선의 조기 요청 차단 항목이 남았다. 후속 기동 시험만으로 해제하지 않는다.
+
+## 시험과 합격 기준
+
+단계별 대기와 조기 요청을 삽입하고 준비 전 승인·무응답·중복 완료가 0건인지 추적한다.
+
+## 기존 시험을 조사할 출발점
+
+[ucie/1064](V-ucie-1064.md) · [need/power_up](V-hbf-power_up.md)
+
+이 조건의 신규 실행 결과는 아직 없다. 기존 시험의 구성과 적용 범위를 먼저 확인한다.
+
+## 물리 범위
+
+[ucie_adapter_wrap · not_run](PNR-ucie_adapter_wrap.md) / [hbf_link_dev · not_run](PNR-hbf_link_dev.md) / [npu_link_host · not_run](PNR-npu_link_host.md)
+
+[상태 해석](../method.md)

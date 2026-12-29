@@ -1,0 +1,52 @@
+{
+  "HBF": {
+    "title": "OCP HBF High-Level Base Die Specification",
+    "edition": "0.7.0 · 2026-08-03",
+    "pdf": "hbf.pdf",
+    "text": "spec.txt",
+    "pages": 130,
+    "sha256": "307531eb8053f00cbeccbc907ddff0a9c4fe6f9d0066a077ce33b0ac99312da3",
+    "url": "https://www.opencompute.org/documents/ocp-hbf-architecture-specification-v0-7-0-final-pdf"
+  },
+  "UCIE": {
+    "title": "UCIe Specification",
+    "edition": "3.0 v1.0 · 2025-08-05",
+    "pdf": "UCIe_3_0.pdf",
+    "text": "ucie.txt",
+    "pages": 587,
+    "sha256": "bdd661db28d99d1f7c0446b086558b5c6d24af68c9f247333e03dc3b8b905d85",
+    "url": "https://www.uciexpress.org/3-0-spec-download",
+    "attachment": {
+      "name": "crc_gen.vs",
+      "sha256": "046c635ed251018bf842979f0b377bd4f49ea433e97c336ebc8d47f0a18e01c4"
+    }
+  },
+  "AOU": {
+    "title": "AXI over UCIe Protocol Specification",
+    "edition": "0.8 · Appendix D",
+    "pdf": "AoU_0_8.pdf",
+    "text": "aou.txt",
+    "pages": 75,
+    "sha256": "f017227aa2d0324ac8ef1ff01f8387fa93c52f00d829f2196d303a2ebdec0c25",
+    "url": "https://www.openchipletatlas.org/specifications/aou/0.8",
+    "download": "https://cdn.sanity.io/files/jpb4ed5r/production/25de1707769f21e4a3916103371d1fb419cadac0.pdf"
+  },
+  "ONFI": {
+    "title": "Open NAND Flash Interface Specification",
+    "edition": "2.2 · 2009-10-07",
+    "pdf": "ONFI_2_2.pdf",
+    "text": "onfi.txt",
+    "pages": 216,
+    "sha256": "d4e414826526702c406bff3e6507b942ad75a947b03e6ee57980e8e59ffd240f",
+    "url": "https://web.eecs.umich.edu/~prabal/teaching/eecs373-f11/readings/ONFI_OpenNandFlashInterface_v%202.2.pdf"
+  },
+  "SLC": {
+    "title": "SkyHigh Memory S34ML04G3",
+    "edition": "002-19822 Rev. R",
+    "pdf": "S34ML04G3.pdf",
+    "text": "nand.txt",
+    "pages": 57,
+    "sha256": "691e9b29493b527be45a9ba159a4b5dff4e58740a330ad71ca5fbbf82e3deec3",
+    "url": "https://www.skyhighmemory.com/download/ONFI_S34ML04G3_Page_4KB_002-19822.pdf?v=R"
+  }
+}

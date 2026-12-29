@@ -1,0 +1,62 @@
+block	title	summary
+ucie_adapter_wrap	UCIe adapter	Bring up the link, check CRCs and replay transfers after errors.
+hbf_link_dev	Flash link endpoint	Carry AXI traffic over UCIe on the flash side.
+hbf_route	Request routing	Send incoming requests to the read path, write path or register bank.
+hbf_rd_core	Read path	Connect the read ports, page directories, decoders and 44 page memories.
+hbf_wr_ctl	Write control	Track host commands, pending pages and write responses.
+hbf_dat	Write data path	Encode write data and decide which request reaches the flash dies next.
+hbf_blk	Block management	Track spare blocks, wear and read counts.
+hbf_mgt	Channel management	Handle registers, management commands, logs and temperature limits.
+hbf_boot	Startup and shutdown	Restore saved tables at startup and save them during shutdown.
+hbf_cmd	Flash command interface	Issue commands to the flash dies.
+hbf_sbreg	Channel register access	Reach the channel registers through the sideband link.
+hbf_base_die_ch	Complete base die channel	Combine the physical blocks for one HBF channel.
+hbf_rd_port	AXI read port	Handle requests and responses on one of four read ports.
+hbf_rd_dir	Read directory	Track reads for a quarter of the channel’s planes.
+hbf_ecc_dec	Error correction decoder	Correct up to six bad cells in each group of 576.
+hbf_wr_dir	Write directory	Track pages waiting for the device to program them.
+hbf_sync_all	Clock crossing test	Exercise one instance of each clock crossing in an isolated test block.
+hbf_die_band_even	Even channels	Route signals between the PHY and the even channel strips.
+hbf_die_band_odd	Odd channels	Route signals between the PHY and the odd channel strips.
+hbf_die_pins	Vertical interface registers	Register signals on the path to the vertical connections.
+hbf_die_aon	Always-on logic	Run the reset logic and always-on registers from the reference clock.
+hbf_base_die_fdi	Link continuity	Keep the link alive while the adapter resets.
+npu_link_host	NPU link endpoint	Carry AXI traffic over UCIe on the NPU side.
+hbf_sbreg_host	Host register access	Access sideband registers from the NPU.
+npu_rd_lane	NPU read lane	Buffer up to 256 KiB of page data on one of four read lanes.
+npu_flash_end	Flash interface on the NPU	Connect the adapter, link, registers and read lanes.
+npu_hbm_end	HBM port interface	Connect the strip to the HBM port.
+weight_stage_ctl	Weight staging	Manage the ring buffer in HBM.
+npu_mid_core	Logic between compute tiles	Connect the two FP4 tiles in the middle of a strip.
+npu_disp	Layer dispatch	Dispatch work and maintain the layer lists for a stack.
+npu_edge_a	Tile A weight interface	Connect the memories and wires that supply weights to tile A.
+npu_edge_b	Tile B weight interface	Connect the memories and wires that supply weights to tile B.
+npu_act_seg	Activation path	Carry activations for eight rows through one segment of the strip.
+npu_spine	Clock and reset distribution	Distribute clock and reset from the center of the strip to each block.
+npu_strip	Compute strip	Combine the compute blocks that serve one flash channel.
+npu_channel	Complete NPU channel	Connect a compute strip to its flash interface.
+pe_row_fp4	FP4 compute row	Multiply one weight by values from 32 tokens.
+pe_group_fp4	FP4 row group	Connect 32 compute rows.
+mac_tile_fp4_core	FP4 compute tile	Combine four lanes with 32 rows each.
+swiglu_lane	SwiGLU activation	Compute the activation and convert the output on one lane.
+eng_reduce	Expert results	Sum the contributions from the selected experts for a token.
+router_top4	Expert selection	Choose four experts and their weights for each token.
+block_topk	Attention block selection	Select the most relevant blocks for each query token.
+norm_rope_unit	Normalization and position	Normalize values and apply positional encoding using local memories.
+hbm_ctrl_ram	HBM4 channel controller	Connect one HBM4 channel controller to its 96 RAM blocks.
+router_unit	Expert routing	Combine expert selection and the expert lists with five RAM blocks.
+fp8_row_core	FP8 compute row	Process one row of FP8 values.
+attn_group	Attention row group	Connect eight FP8 rows to their memories.
+attn_head	Attention control	Sequence the tile, buffer keys and values and manage division.
+attn_turn	Attention bus routing	Route buses from one column to the next.
+attn_trunk	Tile connections	Carry clock, reset and results along the top of the tile.
+attn_spine	Attention clock distribution	Distribute clock and reset to two attention groups.
+attn_tile	Complete attention tile	Combine 128 FP8 rows and their supporting blocks.
+media	Physical flash devices	Compare the flash model with supplier data and physical samples.
+package	Die and package	Verify the assembled die, package or board.
+system	System integration	Test the complete path across the integrated design.
+software	Software integration	Test the firmware and controller together on the target hardware.
+model	Model evaluation	This result covers a model. It has no individual block layout.
+optional	Optional feature	Confirm the product scope and implementation before planning the layout.
+missing	Physical target pending	No physical block or routing result has been assigned yet.
+phy	Physical link	Measure the electrical behavior of the PHY and link on hardware.

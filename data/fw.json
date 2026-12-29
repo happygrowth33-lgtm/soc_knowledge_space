@@ -1,0 +1,2509 @@
+{
+  "revision": "6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2",
+  "registers": [
+    {
+      "offset": 0,
+      "size": 8,
+      "name": "BUCCAP",
+      "line": 23,
+      "spec_line": 2929,
+      "page": 69,
+      "fields": [
+        {
+          "name": "NCDU",
+          "high": 43,
+          "low": 40,
+          "access": "RO",
+          "reset": 2,
+          "line": 24,
+          "spec_line": 2933,
+          "page": 69,
+          "meaning": "core dies per channel, power of 2: 4"
+        },
+        {
+          "name": "NCBB",
+          "high": 39,
+          "low": 36,
+          "access": "RO",
+          "reset": 1,
+          "line": 25,
+          "spec_line": 2948,
+          "page": 70,
+          "meaning": "2 page buffers per bank"
+        },
+        {
+          "name": "MOCS",
+          "high": 35,
+          "low": 32,
+          "access": "RO",
+          "reset": 7,
+          "line": 26,
+          "spec_line": 2954,
+          "page": 70,
+          "meaning": "256 commands under way: the link hands on 64 reads of each port at a time, the others wait; writes: see MAXDLU"
+        },
+        {
+          "name": "TO",
+          "high": 31,
+          "low": 24,
+          "access": "RO",
+          "reset": 1,
+          "line": 27,
+          "spec_line": 2968,
+          "page": 70,
+          "meaning": "longest wait for RDY in 500 ms; a stop ends a running Secure Erase early"
+        },
+        {
+          "name": "SSG",
+          "high": 23,
+          "low": 16,
+          "access": "RO",
+          "reset": 7,
+          "line": 28,
+          "spec_line": 2976,
+          "page": 70,
+          "meaning": "speed grades 1, 2 and 3"
+        },
+        {
+          "name": "BCS",
+          "high": 9,
+          "low": 8,
+          "access": "RO",
+          "reset": 3,
+          "line": 29,
+          "spec_line": 2984,
+          "page": 70,
+          "meaning": "bursts for reads and writes"
+        },
+        {
+          "name": "WLS",
+          "high": 7,
+          "low": 6,
+          "access": "RO",
+          "reset": 3,
+          "line": 30,
+          "spec_line": 2998,
+          "page": 71,
+          "meaning": "wear levelling by the base die or by the host"
+        },
+        {
+          "name": "SECS",
+          "high": 5,
+          "low": 5,
+          "access": "RO",
+          "reset": 0,
+          "line": 31,
+          "spec_line": 3006,
+          "page": 71,
+          "meaning": "no security functions"
+        },
+        {
+          "name": "SMEMS",
+          "high": 4,
+          "low": 4,
+          "access": "RO",
+          "reset": 0,
+          "line": 32,
+          "spec_line": 3010,
+          "page": 71,
+          "meaning": "no scratchpad"
+        },
+        {
+          "name": "VER",
+          "high": 3,
+          "low": 0,
+          "access": "RO",
+          "reset": 1,
+          "line": 33,
+          "spec_line": 3014,
+          "page": 71,
+          "meaning": "version of this structure"
+        }
+      ]
+    },
+    {
+      "offset": 8,
+      "size": 4,
+      "name": "VS",
+      "line": 35,
+      "spec_line": 3017,
+      "page": 71,
+      "fields": [
+        {
+          "name": "MJR",
+          "high": 31,
+          "low": 16,
+          "access": "RO",
+          "reset": 0,
+          "line": 36,
+          "spec_line": 3020,
+          "page": 71,
+          "meaning": "version 0.7"
+        },
+        {
+          "name": "MNR",
+          "high": 15,
+          "low": 0,
+          "access": "RO",
+          "reset": 7,
+          "line": 37,
+          "spec_line": 3025,
+          "page": 71,
+          "meaning": ""
+        }
+      ]
+    },
+    {
+      "offset": 12,
+      "size": 4,
+      "name": "BUCC",
+      "line": 39,
+      "spec_line": 3033,
+      "page": 71,
+      "fields": [
+        {
+          "name": "MOCS",
+          "high": 27,
+          "low": 24,
+          "access": "RW",
+          "reset": 7,
+          "line": 40,
+          "spec_line": 3038,
+          "page": 71,
+          "meaning": "commands under way; kept for the host, sets no limit here"
+        },
+        {
+          "name": "SSG",
+          "high": 23,
+          "low": 16,
+          "access": "RW",
+          "reset": 4,
+          "line": 41,
+          "spec_line": 3055,
+          "page": 72,
+          "meaning": "speed grade: turns times into cycles of the channel clock"
+        },
+        {
+          "name": "WLS",
+          "high": 7,
+          "low": 6,
+          "access": "RW",
+          "reset": 1,
+          "line": 42,
+          "spec_line": 3067,
+          "page": 72,
+          "meaning": "01 wear levelling by the base die, 10 by the host"
+        },
+        {
+          "name": "EN",
+          "high": 0,
+          "low": 0,
+          "access": "RW",
+          "reset": 0,
+          "line": 43,
+          "spec_line": 3074,
+          "page": 72,
+          "meaning": "1: flash commands are taken. 1 -> 0: orderly stop, the tables are saved. What a stop has saved serves for one start: before the power goes again, write 1 and then 0, also if nothing was read or written (STAT.SAFE)"
+        }
+      ]
+    },
+    {
+      "offset": 16,
+      "size": 4,
+      "name": "BUCSTS",
+      "line": 46,
+      "spec_line": 3078,
+      "page": 72,
+      "fields": [
+        {
+          "name": "SHST",
+          "high": 3,
+          "low": 2,
+          "access": "RO",
+          "reset": 0,
+          "line": 47,
+          "spec_line": 3082,
+          "page": 72,
+          "meaning": "stop: 0 none, 1 under way, 2 done"
+        },
+        {
+          "name": "BUCFS",
+          "high": 1,
+          "low": 1,
+          "access": "RO",
+          "reset": null,
+          "line": 48,
+          "spec_line": 3088,
+          "page": 72,
+          "meaning": "the core dies do not answer"
+        },
+        {
+          "name": "RDY",
+          "high": 0,
+          "low": 0,
+          "access": "RO",
+          "reset": null,
+          "line": 49,
+          "spec_line": 3094,
+          "page": 72,
+          "meaning": "core dies and tables are ready, no stop, no severe throttling"
+        }
+      ]
+    },
+    {
+      "offset": 20,
+      "size": 4,
+      "name": "BUCR",
+      "line": 51,
+      "spec_line": 3107,
+      "page": 73,
+      "fields": [
+        {
+          "name": "BUCRC",
+          "high": 31,
+          "low": 8,
+          "access": "WO",
+          "reset": 0,
+          "line": 52,
+          "spec_line": 3111,
+          "page": 73,
+          "meaning": "0x484246 starts the reset"
+        },
+        {
+          "name": "UCRST",
+          "high": 1,
+          "low": 0,
+          "access": "RW",
+          "reset": 0,
+          "line": 53,
+          "spec_line": 3117,
+          "page": 73,
+          "meaning": "00 PHY and adapter, 01 and AXI over UCIe, 10 channel"
+        }
+      ]
+    },
+    {
+      "offset": 24,
+      "size": 4,
+      "name": "TMON",
+      "line": 55,
+      "spec_line": 3125,
+      "page": 73,
+      "fields": [
+        {
+          "name": "LTMS",
+          "high": 1,
+          "low": 1,
+          "access": "RO",
+          "reset": 0,
+          "line": 56,
+          "spec_line": 3130,
+          "page": 73,
+          "meaning": "light throttling now; writes have no effect"
+        },
+        {
+          "name": "CES",
+          "high": 0,
+          "low": 0,
+          "access": "W0C",
+          "reset": null,
+          "line": 57,
+          "spec_line": 3133,
+          "page": 73,
+          "meaning": "CATTRIP was high since power-up; write 0 to clear"
+        }
+      ]
+    },
+    {
+      "offset": 28,
+      "size": 8,
+      "name": "SMEMSA",
+      "line": 59,
+      "spec_line": 3141,
+      "page": 73,
+      "fields": [
+        {
+          "name": "SMEMSA",
+          "high": 63,
+          "low": 6,
+          "access": "RO",
+          "reset": 0,
+          "line": 59,
+          "spec_line": 3145,
+          "page": 73,
+          "meaning": "no scratchpad"
+        }
+      ]
+    },
+    {
+      "offset": 36,
+      "size": 16,
+      "name": "SMEMSZ",
+      "line": 60,
+      "spec_line": 3150,
+      "page": 73,
+      "fields": [
+        {
+          "name": "SMEMSZA",
+          "high": 127,
+          "low": 0,
+          "access": "RO",
+          "reset": 0,
+          "line": 60,
+          "spec_line": 3154,
+          "page": 73,
+          "meaning": "no scratchpad"
+        }
+      ]
+    },
+    {
+      "offset": 52,
+      "size": 8,
+      "name": "FIOSA",
+      "line": 61,
+      "spec_line": 3174,
+      "page": 74,
+      "fields": [
+        {
+          "name": "FIOSA",
+          "high": 63,
+          "low": 12,
+          "access": "RO",
+          "reset": 0,
+          "line": 61,
+          "spec_line": 3178,
+          "page": 74,
+          "meaning": "flash starts at address 0"
+        }
+      ]
+    },
+    {
+      "offset": 60,
+      "size": 16,
+      "name": "FIOSZ",
+      "line": 62,
+      "spec_line": 3184,
+      "page": 74,
+      "fields": [
+        {
+          "name": "FIOSZA4",
+          "high": 127,
+          "low": 96,
+          "access": "RO",
+          "reset": null,
+          "line": 63,
+          "spec_line": 3189,
+          "page": 74,
+          "meaning": "quarter of the channel in 4 KiB; every port reaches the whole channel"
+        },
+        {
+          "name": "FIOSZA3",
+          "high": 95,
+          "low": 64,
+          "access": "RO",
+          "reset": null,
+          "line": 64,
+          "spec_line": 3192,
+          "page": 74,
+          "meaning": ""
+        },
+        {
+          "name": "FIOSZA2",
+          "high": 63,
+          "low": 32,
+          "access": "RO",
+          "reset": null,
+          "line": 65,
+          "spec_line": 3195,
+          "page": 74,
+          "meaning": ""
+        },
+        {
+          "name": "FIOSZA1",
+          "high": 31,
+          "low": 0,
+          "access": "RO",
+          "reset": null,
+          "line": 66,
+          "spec_line": 3198,
+          "page": 74,
+          "meaning": ""
+        }
+      ]
+    },
+    {
+      "offset": 76,
+      "size": 8,
+      "name": "SMSZ",
+      "line": 68,
+      "spec_line": 3202,
+      "page": 74,
+      "fields": [
+        {
+          "name": "SIZE",
+          "high": 63,
+          "low": 32,
+          "access": "RO",
+          "reset": 128,
+          "line": 69,
+          "spec_line": 3206,
+          "page": 74,
+          "meaning": "bytes of the smart log"
+        },
+        {
+          "name": "REV",
+          "high": 15,
+          "low": 0,
+          "access": "RO",
+          "reset": 1,
+          "line": 70,
+          "spec_line": 3209,
+          "page": 74,
+          "meaning": "its format"
+        }
+      ]
+    },
+    {
+      "offset": 84,
+      "size": 8,
+      "name": "VSTSZ",
+      "line": 72,
+      "spec_line": 3216,
+      "page": 75,
+      "fields": [
+        {
+          "name": "SIZE",
+          "high": 63,
+          "low": 40,
+          "access": "RO",
+          "reset": 64,
+          "line": 73,
+          "spec_line": 3220,
+          "page": 75,
+          "meaning": "bytes of a telemetry snapshot"
+        },
+        {
+          "name": "COUNT",
+          "high": 39,
+          "low": 32,
+          "access": "RO",
+          "reset": 16,
+          "line": 74,
+          "spec_line": 3222,
+          "page": 75,
+          "meaning": "snapshots kept"
+        },
+        {
+          "name": "VALUE",
+          "high": 31,
+          "low": 18,
+          "access": "RW",
+          "reset": 1,
+          "line": 75,
+          "spec_line": 3224,
+          "page": 75,
+          "meaning": "time between two snapshots, 0: none"
+        },
+        {
+          "name": "UNIT",
+          "high": 17,
+          "low": 16,
+          "access": "RW",
+          "reset": 1,
+          "line": 76,
+          "spec_line": 3225,
+          "page": 75,
+          "meaning": "0 seconds, 1 minutes, 2 hours"
+        },
+        {
+          "name": "REV",
+          "high": 15,
+          "low": 0,
+          "access": "RO",
+          "reset": 1,
+          "line": 77,
+          "spec_line": 3233,
+          "page": 75,
+          "meaning": "format"
+        }
+      ]
+    },
+    {
+      "offset": 92,
+      "size": 8,
+      "name": "ESZ",
+      "line": 79,
+      "spec_line": 3237,
+      "page": 75,
+      "fields": [
+        {
+          "name": "UCIE_SIZE",
+          "high": 63,
+          "low": 48,
+          "access": "RO",
+          "reset": 16,
+          "line": 80,
+          "spec_line": 3241,
+          "page": 75,
+          "meaning": "bytes of an entry of the UCIe error log"
+        },
+        {
+          "name": "HBF_SIZE",
+          "high": 47,
+          "low": 32,
+          "access": "RO",
+          "reset": 16,
+          "line": 81,
+          "spec_line": 3243,
+          "page": 75,
+          "meaning": "bytes of an entry of the HBF error log"
+        },
+        {
+          "name": "UCIE_REV",
+          "high": 31,
+          "low": 16,
+          "access": "RO",
+          "reset": 1,
+          "line": 82,
+          "spec_line": 3246,
+          "page": 75,
+          "meaning": ""
+        },
+        {
+          "name": "HBF_REV",
+          "high": 15,
+          "low": 0,
+          "access": "RO",
+          "reset": 1,
+          "line": 83,
+          "spec_line": 3248,
+          "page": 75,
+          "meaning": ""
+        }
+      ]
+    },
+    {
+      "offset": 100,
+      "size": 4,
+      "name": "ENC",
+      "line": 85,
+      "spec_line": 3252,
+      "page": 75,
+      "fields": [
+        {
+          "name": "UCIE",
+          "high": 31,
+          "low": 16,
+          "access": "RO",
+          "reset": 32,
+          "line": 86,
+          "spec_line": 3257,
+          "page": 75,
+          "meaning": "entries of the UCIe error log"
+        },
+        {
+          "name": "HBF",
+          "high": 15,
+          "low": 0,
+          "access": "RO",
+          "reset": 64,
+          "line": 87,
+          "spec_line": 3259,
+          "page": 75,
+          "meaning": "entries of the HBF error log"
+        }
+      ]
+    },
+    {
+      "offset": 256,
+      "size": 4,
+      "name": "TMR0",
+      "line": 89,
+      "spec_line": 3261,
+      "page": 75,
+      "fields": [
+        {
+          "name": "VALUE",
+          "high": 31,
+          "low": 8,
+          "access": "RW",
+          "reset": 1000,
+          "line": 90,
+          "spec_line": 3267,
+          "page": 75,
+          "meaning": "time limit for the 64 parts of a 4 KiB write, 0: none. Counted in steps of 1,024 cycles, rounded up; at most 2^32 - 1 of them, 73 minutes at 1 GHz"
+        },
+        {
+          "name": "UNIT",
+          "high": 7,
+          "low": 0,
+          "access": "RW",
+          "reset": 1,
+          "line": 92,
+          "spec_line": 3272,
+          "page": 76,
+          "meaning": "0 ns, 1 us, 2 ms, 3 s, 4 min, 5 h"
+        }
+      ]
+    },
+    {
+      "offset": 260,
+      "size": 4,
+      "name": "TMR1",
+      "line": 94,
+      "spec_line": 3261,
+      "page": 75,
+      "fields": [
+        {
+          "name": "VALUE",
+          "high": 31,
+          "low": 8,
+          "access": "RW",
+          "reset": 0,
+          "line": 95,
+          "spec_line": 3267,
+          "page": 75,
+          "meaning": "regular reads may wait so long for each other; at most 65,535 cycles"
+        },
+        {
+          "name": "UNIT",
+          "high": 7,
+          "low": 0,
+          "access": "RW",
+          "reset": 0,
+          "line": 96,
+          "spec_line": 3272,
+          "page": 76,
+          "meaning": "as TMR0"
+        }
+      ]
+    },
+    {
+      "offset": 264,
+      "size": 56,
+      "name": "TMRX",
+      "line": 98,
+      "spec_line": 3261,
+      "page": 75,
+      "fields": [
+        {
+          "name": "RSVD",
+          "high": 447,
+          "low": 0,
+          "access": "RO",
+          "reset": 0,
+          "line": 98,
+          "spec_line": 3267,
+          "page": 75,
+          "meaning": "timers 2 to 15 are not used"
+        }
+      ]
+    },
+    {
+      "offset": 320,
+      "size": 4,
+      "name": "LOCKOUT",
+      "line": 99,
+      "spec_line": 3285,
+      "page": 76,
+      "fields": [
+        {
+          "name": "LOCK",
+          "high": 0,
+          "low": 0,
+          "access": "W1S",
+          "reset": null,
+          "line": 100,
+          "spec_line": 3290,
+          "page": 76,
+          "meaning": "write 1: the direct access port is dead until power goes (l. 3766)"
+        }
+      ]
+    },
+    {
+      "offset": 324,
+      "size": 4,
+      "name": "MAXPEC",
+      "line": 102,
+      "spec_line": 3292,
+      "page": 76,
+      "fields": [
+        {
+          "name": "PEC",
+          "high": 31,
+          "low": 0,
+          "access": "RO",
+          "reset": null,
+          "line": 102,
+          "spec_line": 3295,
+          "page": 76,
+          "meaning": "rated erase cycles of a block (l. 4621)"
+        }
+      ]
+    },
+    {
+      "offset": 328,
+      "size": 4,
+      "name": "AVGPEC",
+      "line": 103,
+      "spec_line": 3299,
+      "page": 76,
+      "fields": [
+        {
+          "name": "PEC",
+          "high": 31,
+          "low": 0,
+          "access": "RO",
+          "reset": null,
+          "line": 103,
+          "spec_line": 3304,
+          "page": 76,
+          "meaning": "average erase cycles of all blocks in use"
+        }
+      ]
+    },
+    {
+      "offset": 332,
+      "size": 4,
+      "name": "REDCAP",
+      "line": 104,
+      "spec_line": 3306,
+      "page": 76,
+      "fields": [
+        {
+          "name": "REDUCED",
+          "high": 0,
+          "low": 0,
+          "access": "RO",
+          "reset": null,
+          "line": 105,
+          "spec_line": 3310,
+          "page": 76,
+          "meaning": "blocks have been retired: read the bitmap (ADMIN 0x0A). It is kept in the flash; if the stack may be without power for so long that the flash forgets (STAT.START = 5), keep a list of your own"
+        }
+      ]
+    },
+    {
+      "offset": 336,
+      "size": 4,
+      "name": "TTTEMP",
+      "line": 108,
+      "spec_line": 3316,
+      "page": 76,
+      "fields": [
+        {
+          "name": "SEV_EN",
+          "high": 23,
+          "low": 23,
+          "access": "RW",
+          "reset": 1,
+          "line": 109,
+          "spec_line": 3320,
+          "page": 76,
+          "meaning": "severe throttling on"
+        },
+        {
+          "name": "STT",
+          "high": 22,
+          "low": 16,
+          "access": "RW",
+          "reset": 80,
+          "line": 110,
+          "spec_line": 3322,
+          "page": 76,
+          "meaning": "60 C + n/2: 100 C"
+        },
+        {
+          "name": "LIGHT_EN",
+          "high": 15,
+          "low": 15,
+          "access": "RW",
+          "reset": 1,
+          "line": 111,
+          "spec_line": 3329,
+          "page": 77,
+          "meaning": "light throttling on"
+        },
+        {
+          "name": "LTT",
+          "high": 14,
+          "low": 8,
+          "access": "RW",
+          "reset": 48,
+          "line": 112,
+          "spec_line": 3331,
+          "page": 77,
+          "meaning": "84 C"
+        },
+        {
+          "name": "RTT",
+          "high": 6,
+          "low": 0,
+          "access": "RW",
+          "reset": 40,
+          "line": 113,
+          "spec_line": 3334,
+          "page": 77,
+          "meaning": "80 C"
+        }
+      ]
+    },
+    {
+      "offset": 768,
+      "size": 4,
+      "name": "VID",
+      "line": 116,
+      "spec_line": 0,
+      "page": null,
+      "fields": [
+        {
+          "name": "MARK",
+          "high": 31,
+          "low": 16,
+          "access": "RO",
+          "reset": 16966,
+          "line": 117,
+          "spec_line": 0,
+          "page": null,
+          "meaning": "these registers are there"
+        },
+        {
+          "name": "REV",
+          "high": 15,
+          "low": 0,
+          "access": "RO",
+          "reset": 1,
+          "line": 118,
+          "spec_line": 0,
+          "page": null,
+          "meaning": "their version"
+        }
+      ]
+    },
+    {
+      "offset": 772,
+      "size": 4,
+      "name": "GEO_R1",
+      "line": 120,
+      "spec_line": 2557,
+      "page": 62,
+      "fields": [
+        {
+          "name": "DIES",
+          "high": 31,
+          "low": 0,
+          "access": "RO",
+          "reset": null,
+          "line": 120,
+          "spec_line": 2557,
+          "page": 62,
+          "meaning": "core dies (address calculation of 5.7)"
+        }
+      ]
+    },
+    {
+      "offset": 776,
+      "size": 4,
+      "name": "GEO_R2",
+      "line": 121,
+      "spec_line": 2558,
+      "page": 62,
+      "fields": [
+        {
+          "name": "BANKS",
+          "high": 31,
+          "low": 0,
+          "access": "RO",
+          "reset": null,
+          "line": 121,
+          "spec_line": 2558,
+          "page": 62,
+          "meaning": "banks (planes) of a die"
+        }
+      ]
+    },
+    {
+      "offset": 780,
+      "size": 4,
+      "name": "GEO_R3",
+      "line": 122,
+      "spec_line": 2559,
+      "page": 63,
+      "fields": [
+        {
+          "name": "PAGES",
+          "high": 31,
+          "low": 0,
+          "access": "RO",
+          "reset": null,
+          "line": 122,
+          "spec_line": 2559,
+          "page": 63,
+          "meaning": "pages of a block"
+        }
+      ]
+    },
+    {
+      "offset": 784,
+      "size": 4,
+      "name": "GEO_R4",
+      "line": 123,
+      "spec_line": 2560,
+      "page": 63,
+      "fields": [
+        {
+          "name": "PIECES",
+          "high": 31,
+          "low": 0,
+          "access": "RO",
+          "reset": 64,
+          "line": 123,
+          "spec_line": 2560,
+          "page": 63,
+          "meaning": "64-byte pieces of a page"
+        }
+      ]
+    },
+    {
+      "offset": 788,
+      "size": 4,
+      "name": "GEO_R5",
+      "line": 124,
+      "spec_line": 2561,
+      "page": 63,
+      "fields": [
+        {
+          "name": "STRIPE",
+          "high": 31,
+          "low": 0,
+          "access": "RO",
+          "reset": null,
+          "line": 124,
+          "spec_line": 2561,
+          "page": 63,
+          "meaning": "pages from one page of a block to the next"
+        }
+      ]
+    },
+    {
+      "offset": 792,
+      "size": 4,
+      "name": "MAXDLU",
+      "line": 125,
+      "spec_line": 5158,
+      "page": 121,
+      "fields": [
+        {
+          "name": "UNITS",
+          "high": 31,
+          "low": 0,
+          "access": "RO",
+          "reset": 64,
+          "line": 125,
+          "spec_line": 5158,
+          "page": 121,
+          "meaning": "4 KiB writes that may be under way in the channel, with 992 write commands at most: 15 pages if they are sent as single 64-byte writes. One more gets 0x4"
+        }
+      ]
+    },
+    {
+      "offset": 796,
+      "size": 4,
+      "name": "ZONES",
+      "line": 127,
+      "spec_line": 4963,
+      "page": 117,
+      "fields": [
+        {
+          "name": "COUNT",
+          "high": 31,
+          "low": 0,
+          "access": "RO",
+          "reset": null,
+          "line": 127,
+          "spec_line": 4963,
+          "page": 117,
+          "meaning": "zones of the channel"
+        }
+      ]
+    },
+    {
+      "offset": 800,
+      "size": 4,
+      "name": "ZONESZ",
+      "line": 128,
+      "spec_line": 4964,
+      "page": 117,
+      "fields": [
+        {
+          "name": "PAGES",
+          "high": 31,
+          "low": 0,
+          "access": "RO",
+          "reset": null,
+          "line": 128,
+          "spec_line": 4964,
+          "page": 117,
+          "meaning": "4 KiB pages of a zone"
+        }
+      ]
+    },
+    {
+      "offset": 804,
+      "size": 4,
+      "name": "ADMID",
+      "line": 129,
+      "spec_line": 1461,
+      "page": 42,
+      "fields": [
+        {
+          "name": "ID",
+          "high": 13,
+          "low": 0,
+          "access": "RO",
+          "reset": null,
+          "line": 130,
+          "spec_line": 1461,
+          "page": 42,
+          "meaning": "keep this AXI ID for ADMIN commands: one with another ID may wait until the flash commands of its port are answered, also if none of them has its ID"
+        }
+      ]
+    },
+    {
+      "offset": 816,
+      "size": 4,
+      "name": "RDCFG",
+      "line": 133,
+      "spec_line": 0,
+      "page": null,
+      "fields": [
+        {
+          "name": "CECC_THR",
+          "high": 10,
+          "low": 8,
+          "access": "RW",
+          "reset": 5,
+          "line": 134,
+          "spec_line": 0,
+          "page": null,
+          "meaning": "so many corrected bits in 64 bytes: advise a refresh; 7: never"
+        },
+        {
+          "name": "MAX_LVL",
+          "high": 6,
+          "low": 4,
+          "access": "RW",
+          "reset": 3,
+          "line": 135,
+          "spec_line": 0,
+          "page": null,
+          "meaning": "last read-retry stage"
+        },
+        {
+          "name": "RETRY_HOST",
+          "high": 0,
+          "low": 0,
+          "access": "RW",
+          "reset": 0,
+          "line": 136,
+          "spec_line": 0,
+          "page": null,
+          "meaning": "1: the host repeats a failed read (0x6), 0: the base die. In both cases: if one beat of a page says 0x4, throw the whole page away"
+        }
+      ]
+    },
+    {
+      "offset": 820,
+      "size": 4,
+      "name": "BLKCFG",
+      "line": 139,
+      "spec_line": 0,
+      "page": null,
+      "fields": [
+        {
+          "name": "LOST_LIMIT",
+          "high": 5,
+          "low": 4,
+          "access": "RW",
+          "reset": 2,
+          "line": 140,
+          "spec_line": 0,
+          "page": null,
+          "meaning": "a block with so many lost pages gets another physical block when page 0 is written next; 0: never"
+        },
+        {
+          "name": "KEEP",
+          "high": 0,
+          "low": 0,
+          "access": "RW",
+          "reset": 0,
+          "line": 141,
+          "spec_line": 0,
+          "page": null,
+          "meaning": "1: a block can be read while the same contents are written again (refresh): they go to another physical block, also with BUCC.WLS = 10. The rewrite has to go on to the last page, or be ended with CTRL.RELEASE. With new contents take care: when it starts again at page 0, all pages behind show the contents from before the rewrite once more, also those that were answered as written. Read first what is still needed"
+        }
+      ]
+    },
+    {
+      "offset": 824,
+      "size": 4,
+      "name": "RDLIM",
+      "line": 146,
+      "spec_line": 0,
+      "page": null,
+      "fields": [
+        {
+          "name": "READS",
+          "high": 19,
+          "low": 0,
+          "access": "RW",
+          "reset": 500000,
+          "line": 146,
+          "spec_line": 0,
+          "page": null,
+          "meaning": "more reads of a block than this: refresh it"
+        }
+      ]
+    },
+    {
+      "offset": 828,
+      "size": 4,
+      "name": "WRCFG",
+      "line": 147,
+      "spec_line": 0,
+      "page": null,
+      "fields": [
+        {
+          "name": "MAX_ERASE",
+          "high": 23,
+          "low": 16,
+          "access": "RW",
+          "reset": 16,
+          "line": 148,
+          "spec_line": 0,
+          "page": null,
+          "meaning": "planes that may erase at a time"
+        },
+        {
+          "name": "MAX_PROG",
+          "high": 15,
+          "low": 8,
+          "access": "RW",
+          "reset": 128,
+          "line": 149,
+          "spec_line": 0,
+          "page": null,
+          "meaning": "planes that may program at a time"
+        },
+        {
+          "name": "MAX_UNITS",
+          "high": 7,
+          "low": 0,
+          "access": "RW",
+          "reset": 64,
+          "line": 150,
+          "spec_line": 0,
+          "page": null,
+          "meaning": "4 KiB writes that may be under way, 1 to 64"
+        }
+      ]
+    },
+    {
+      "offset": 832,
+      "size": 4,
+      "name": "THCFG",
+      "line": 152,
+      "spec_line": 0,
+      "page": null,
+      "fields": [
+        {
+          "name": "PROP",
+          "high": 23,
+          "low": 16,
+          "access": "RW",
+          "reset": 173,
+          "line": 153,
+          "spec_line": 0,
+          "page": null,
+          "meaning": "proportional part: share per 0.5 C, 1/1024"
+        },
+        {
+          "name": "STEP",
+          "high": 15,
+          "low": 8,
+          "access": "RW",
+          "reset": 128,
+          "line": 154,
+          "spec_line": 0,
+          "page": null,
+          "meaning": "integral part: share per 0.5 C and period, 1/65536"
+        },
+        {
+          "name": "SHUT",
+          "high": 7,
+          "low": 0,
+          "access": "RW",
+          "reset": 210,
+          "line": 155,
+          "spec_line": 0,
+          "page": null,
+          "meaning": "shutdown at this temperature, 0.5 C from 0 C; 0: never"
+        }
+      ]
+    },
+    {
+      "offset": 836,
+      "size": 4,
+      "name": "THPER",
+      "line": 157,
+      "spec_line": 0,
+      "page": null,
+      "fields": [
+        {
+          "name": "PERIOD",
+          "high": 23,
+          "low": 0,
+          "access": "RW",
+          "reset": 100000,
+          "line": 157,
+          "spec_line": 0,
+          "page": null,
+          "meaning": "cycles between two steps of the temperature control. A step takes 40: with less than that one follows right behind the other"
+        }
+      ]
+    },
+    {
+      "offset": 840,
+      "size": 4,
+      "name": "THGAP",
+      "line": 159,
+      "spec_line": 0,
+      "page": null,
+      "fields": [
+        {
+          "name": "MAX",
+          "high": 31,
+          "low": 16,
+          "access": "RW",
+          "reset": 2048,
+          "line": 160,
+          "spec_line": 0,
+          "page": null,
+          "meaning": "largest gap between two senses in light throttling, cycles"
+        },
+        {
+          "name": "MIN",
+          "high": 15,
+          "low": 0,
+          "access": "RW",
+          "reset": 21,
+          "line": 161,
+          "spec_line": 0,
+          "page": null,
+          "meaning": "gap at full rate"
+        }
+      ]
+    },
+    {
+      "offset": 848,
+      "size": 4,
+      "name": "STAT",
+      "line": 163,
+      "spec_line": 5125,
+      "page": 121,
+      "fields": [
+        {
+          "name": "DEAD_LOG",
+          "high": 19,
+          "low": 19,
+          "access": "RO",
+          "reset": null,
+          "line": 164,
+          "spec_line": 0,
+          "page": null,
+          "meaning": "the log did not answer"
+        },
+        {
+          "name": "DEAD_BLK",
+          "high": 18,
+          "low": 18,
+          "access": "RO",
+          "reset": null,
+          "line": 165,
+          "spec_line": 0,
+          "page": null,
+          "meaning": "the block management did not answer"
+        },
+        {
+          "name": "DEAD_AON",
+          "high": 17,
+          "low": 17,
+          "access": "RO",
+          "reset": null,
+          "line": 166,
+          "spec_line": 0,
+          "page": null,
+          "meaning": "the always-on registers did not answer"
+        },
+        {
+          "name": "RESET",
+          "high": 16,
+          "low": 16,
+          "access": "RO",
+          "reset": null,
+          "line": 167,
+          "spec_line": 0,
+          "page": null,
+          "meaning": "a reset has been asked for with BUCR"
+        },
+        {
+          "name": "SAFE",
+          "high": 13,
+          "low": 13,
+          "access": "RO",
+          "reset": null,
+          "line": 168,
+          "spec_line": 0,
+          "page": null,
+          "meaning": "the contents would survive a loss of power now: a stop has saved the tables"
+        },
+        {
+          "name": "START",
+          "high": 12,
+          "low": 10,
+          "access": "RO",
+          "reset": null,
+          "line": 169,
+          "spec_line": 0,
+          "page": null,
+          "meaning": "last start: 0 not finished, 1 new device, 2 tables loaded, data lost, 3 tables loaded, data kept, 4 without loss of power, 5 no copy could be read, tables made new: bad and retired blocks and wear counts are forgotten, too, the host has to use its own list"
+        },
+        {
+          "name": "SHST",
+          "high": 9,
+          "low": 8,
+          "access": "RO",
+          "reset": null,
+          "line": 172,
+          "spec_line": 0,
+          "page": null,
+          "meaning": "as BUCSTS"
+        },
+        {
+          "name": "RDWAIT",
+          "high": 7,
+          "low": 7,
+          "access": "RO",
+          "reset": null,
+          "line": 173,
+          "spec_line": 0,
+          "page": null,
+          "meaning": "new values of RDCFG or TMR1 wait until no flash command is under way"
+        },
+        {
+          "name": "STOP",
+          "high": 6,
+          "low": 6,
+          "access": "RO",
+          "reset": null,
+          "line": 174,
+          "spec_line": 0,
+          "page": null,
+          "meaning": "a stop is wanted"
+        },
+        {
+          "name": "SHUTDOWN",
+          "high": 5,
+          "low": 5,
+          "access": "RO",
+          "reset": null,
+          "line": 175,
+          "spec_line": 0,
+          "page": null,
+          "meaning": "too hot, link goes down"
+        },
+        {
+          "name": "SEVERE",
+          "high": 4,
+          "low": 4,
+          "access": "RO",
+          "reset": null,
+          "line": 176,
+          "spec_line": 0,
+          "page": null,
+          "meaning": "severe throttling"
+        },
+        {
+          "name": "LIGHT",
+          "high": 3,
+          "low": 3,
+          "access": "RO",
+          "reset": null,
+          "line": 177,
+          "spec_line": 0,
+          "page": null,
+          "meaning": "light throttling"
+        },
+        {
+          "name": "FATAL",
+          "high": 2,
+          "low": 2,
+          "access": "RO",
+          "reset": null,
+          "line": 178,
+          "spec_line": 0,
+          "page": null,
+          "meaning": "as BUCSTS.BUCFS"
+        },
+        {
+          "name": "EN",
+          "high": 1,
+          "low": 1,
+          "access": "RO",
+          "reset": null,
+          "line": 179,
+          "spec_line": 0,
+          "page": null,
+          "meaning": "as BUCC.EN"
+        },
+        {
+          "name": "RUN",
+          "high": 0,
+          "low": 0,
+          "access": "RO",
+          "reset": null,
+          "line": 180,
+          "spec_line": 0,
+          "page": null,
+          "meaning": "core dies and tables are ready"
+        }
+      ]
+    },
+    {
+      "offset": 852,
+      "size": 4,
+      "name": "TEMP",
+      "line": 182,
+      "spec_line": 0,
+      "page": null,
+      "fields": [
+        {
+          "name": "SHARE",
+          "high": 31,
+          "low": 16,
+          "access": "RO",
+          "reset": null,
+          "line": 183,
+          "spec_line": 0,
+          "page": null,
+          "meaning": "share of the full rate that is allowed, 65535: all"
+        },
+        {
+          "name": "TJ",
+          "high": 7,
+          "low": 0,
+          "access": "RO",
+          "reset": null,
+          "line": 184,
+          "spec_line": 0,
+          "page": null,
+          "meaning": "0.5 C from 0 C: lowest flash die, 2 to 3 mm behind the edge at the compute die"
+        }
+      ]
+    },
+    {
+      "offset": 856,
+      "size": 4,
+      "name": "COPY",
+      "line": 186,
+      "spec_line": 0,
+      "page": null,
+      "fields": [
+        {
+          "name": "NUMBER",
+          "high": 31,
+          "low": 0,
+          "access": "RO",
+          "reset": null,
+          "line": 186,
+          "spec_line": 0,
+          "page": null,
+          "meaning": "newest saved copy of the tables"
+        }
+      ]
+    },
+    {
+      "offset": 860,
+      "size": 4,
+      "name": "JOB",
+      "line": 187,
+      "spec_line": 0,
+      "page": null,
+      "fields": [
+        {
+          "name": "ERASE",
+          "high": 31,
+          "low": 31,
+          "access": "RO",
+          "reset": null,
+          "line": 188,
+          "spec_line": 0,
+          "page": null,
+          "meaning": "a Secure Erase runs. With CT 00 or 01 it takes the whole channel, whichever port asked"
+        },
+        {
+          "name": "REMAP",
+          "high": 30,
+          "low": 30,
+          "access": "RO",
+          "reset": null,
+          "line": 189,
+          "spec_line": 0,
+          "page": null,
+          "meaning": "a zone remapping runs; flash reads wait until it is over, also those of other zones"
+        },
+        {
+          "name": "SE",
+          "high": 29,
+          "low": 28,
+          "access": "RO",
+          "reset": null,
+          "line": 190,
+          "spec_line": 0,
+          "page": null,
+          "meaning": "last Secure Erase since power-up (its answer 0x0 only says that it has begun): 0 there was none, 1 runs, 2 all blocks erased, 3 not all of them: a block failed, or a stop or reset came in between"
+        },
+        {
+          "name": "CJ",
+          "high": 27,
+          "low": 26,
+          "access": "RO",
+          "reset": 0,
+          "line": 192,
+          "spec_line": 0,
+          "page": null,
+          "meaning": "last job started with CTRL: 0 none, 1 runs, 2 done, 3 failed, or refused: another job runs, or CLEAR and RELEASE in one write"
+        },
+        {
+          "name": "LEFT",
+          "high": 15,
+          "low": 0,
+          "access": "RO",
+          "reset": null,
+          "line": 194,
+          "spec_line": 0,
+          "page": null,
+          "meaning": "blocks still to erase"
+        }
+      ]
+    },
+    {
+      "offset": 864,
+      "size": 4,
+      "name": "PECNOW",
+      "line": 196,
+      "spec_line": 3295,
+      "page": 76,
+      "fields": [
+        {
+          "name": "PEC",
+          "high": 15,
+          "low": 0,
+          "access": "RO",
+          "reset": null,
+          "line": 196,
+          "spec_line": 3295,
+          "page": 76,
+          "meaning": "most erase cycles any block has had"
+        }
+      ]
+    },
+    {
+      "offset": 868,
+      "size": 4,
+      "name": "BLOCKS",
+      "line": 197,
+      "spec_line": 0,
+      "page": null,
+      "fields": [
+        {
+          "name": "BAD",
+          "high": 31,
+          "low": 16,
+          "access": "RO",
+          "reset": null,
+          "line": 198,
+          "spec_line": 0,
+          "page": null,
+          "meaning": "physical blocks out of use"
+        },
+        {
+          "name": "RETIRED",
+          "high": 15,
+          "low": 0,
+          "access": "RO",
+          "reset": null,
+          "line": 199,
+          "spec_line": 0,
+          "page": null,
+          "meaning": "blocks of the host without a physical one"
+        }
+      ]
+    },
+    {
+      "offset": 872,
+      "size": 4,
+      "name": "SPARE",
+      "line": 201,
+      "spec_line": 0,
+      "page": null,
+      "fields": [
+        {
+          "name": "MIN",
+          "high": 2,
+          "low": 0,
+          "access": "RO",
+          "reset": null,
+          "line": 201,
+          "spec_line": 0,
+          "page": null,
+          "meaning": "spare blocks of the plane that has the fewest, 7: or more"
+        }
+      ]
+    },
+    {
+      "offset": 880,
+      "size": 4,
+      "name": "ISTAT",
+      "line": 202,
+      "spec_line": 0,
+      "page": null,
+      "fields": [
+        {
+          "name": "CAUSE",
+          "high": 14,
+          "low": 0,
+          "access": "W1C",
+          "reset": null,
+          "line": 202,
+          "spec_line": 0,
+          "page": null,
+          "meaning": "see the causes of the interrupt"
+        }
+      ]
+    },
+    {
+      "offset": 884,
+      "size": 4,
+      "name": "IMASK",
+      "line": 203,
+      "spec_line": 0,
+      "page": null,
+      "fields": [
+        {
+          "name": "CAUSE",
+          "high": 14,
+          "low": 0,
+          "access": "RW",
+          "reset": 0,
+          "line": 203,
+          "spec_line": 0,
+          "page": null,
+          "meaning": "1: this cause raises the interrupt"
+        }
+      ]
+    },
+    {
+      "offset": 888,
+      "size": 4,
+      "name": "LOGKIND",
+      "line": 204,
+      "spec_line": 0,
+      "page": null,
+      "fields": [
+        {
+          "name": "KIND",
+          "high": 10,
+          "low": 0,
+          "access": "RW",
+          "reset": 1774,
+          "line": 204,
+          "spec_line": 0,
+          "page": null,
+          "meaning": "which events go into the HBF error log"
+        }
+      ]
+    },
+    {
+      "offset": 892,
+      "size": 4,
+      "name": "CTRL",
+      "line": 205,
+      "spec_line": 0,
+      "page": null,
+      "fields": [
+        {
+          "name": "RELEASE",
+          "high": 3,
+          "low": 3,
+          "access": "WO",
+          "reset": 0,
+          "line": 206,
+          "spec_line": 0,
+          "page": null,
+          "meaning": "write 1: end unfinished rewrites (KEEP) in the zones of JOBZ, free the old blocks. Not together with CLEAR"
+        },
+        {
+          "name": "CLEAR",
+          "high": 2,
+          "low": 2,
+          "access": "WO",
+          "reset": 0,
+          "line": 207,
+          "spec_line": 0,
+          "page": null,
+          "meaning": "write 1: forget the lost pages of the zones of JOBZ. Not together with RELEASE; JOB.CJ tells how it went"
+        },
+        {
+          "name": "FORGET",
+          "high": 1,
+          "low": 1,
+          "access": "WO",
+          "reset": 0,
+          "line": 208,
+          "spec_line": 0,
+          "page": null,
+          "meaning": "write 1: clear the refresh map"
+        },
+        {
+          "name": "SNAP",
+          "high": 0,
+          "low": 0,
+          "access": "WO",
+          "reset": 0,
+          "line": 209,
+          "spec_line": 0,
+          "page": null,
+          "meaning": "write 1: take a telemetry snapshot"
+        }
+      ]
+    },
+    {
+      "offset": 896,
+      "size": 4,
+      "name": "NERR",
+      "line": 211,
+      "spec_line": 0,
+      "page": null,
+      "fields": [
+        {
+          "name": "NUMBER",
+          "high": 31,
+          "low": 0,
+          "access": "RO",
+          "reset": null,
+          "line": 211,
+          "spec_line": 0,
+          "page": null,
+          "meaning": "newest entry of the HBF error log, 0: none. An entry for a page that was read names no physical block: its field is 0, which is also the number of a real one"
+        }
+      ]
+    },
+    {
+      "offset": 900,
+      "size": 4,
+      "name": "NLINK",
+      "line": 213,
+      "spec_line": 0,
+      "page": null,
+      "fields": [
+        {
+          "name": "NUMBER",
+          "high": 31,
+          "low": 0,
+          "access": "RO",
+          "reset": null,
+          "line": 213,
+          "spec_line": 0,
+          "page": null,
+          "meaning": "newest entry of the UCIe error log"
+        }
+      ]
+    },
+    {
+      "offset": 904,
+      "size": 4,
+      "name": "NSNAP",
+      "line": 214,
+      "spec_line": 0,
+      "page": null,
+      "fields": [
+        {
+          "name": "NUMBER",
+          "high": 31,
+          "low": 0,
+          "access": "RO",
+          "reset": null,
+          "line": 214,
+          "spec_line": 0,
+          "page": null,
+          "meaning": "newest telemetry snapshot"
+        }
+      ]
+    },
+    {
+      "offset": 908,
+      "size": 4,
+      "name": "NLOST",
+      "line": 215,
+      "spec_line": 0,
+      "page": null,
+      "fields": [
+        {
+          "name": "NUMBER",
+          "high": 31,
+          "low": 0,
+          "access": "RO",
+          "reset": null,
+          "line": 215,
+          "spec_line": 0,
+          "page": null,
+          "meaning": "events that could not be written down"
+        }
+      ]
+    },
+    {
+      "offset": 912,
+      "size": 4,
+      "name": "TIME",
+      "line": 217,
+      "spec_line": 0,
+      "page": null,
+      "fields": [
+        {
+          "name": "US",
+          "high": 31,
+          "low": 0,
+          "access": "RO",
+          "reset": null,
+          "line": 217,
+          "spec_line": 0,
+          "page": null,
+          "meaning": "microseconds since power-up, low half"
+        }
+      ]
+    },
+    {
+      "offset": 916,
+      "size": 4,
+      "name": "JOBZ",
+      "line": 216,
+      "spec_line": 0,
+      "page": null,
+      "fields": [
+        {
+          "name": "ZONES",
+          "high": 31,
+          "low": 0,
+          "access": "RW",
+          "reset": 0,
+          "line": 216,
+          "spec_line": 0,
+          "page": null,
+          "meaning": "zones for the jobs of CTRL, one bit each"
+        }
+      ]
+    },
+    {
+      "offset": 1016,
+      "size": 4,
+      "name": "SCRATCH",
+      "line": 218,
+      "spec_line": 0,
+      "page": null,
+      "fields": [
+        {
+          "name": "DATA",
+          "high": 31,
+          "low": 0,
+          "access": "RW",
+          "reset": 0,
+          "line": 218,
+          "spec_line": 0,
+          "page": null,
+          "meaning": "for the host, no effect"
+        }
+      ]
+    }
+  ],
+  "mailbox": 268565504,
+  "structs": {
+    "fault_t": {
+      "size": 16,
+      "members": [
+        {
+          "name": "what",
+          "offset": 0,
+          "count": 1,
+          "stride": 4,
+          "type": "u32"
+        },
+        {
+          "name": "where",
+          "offset": 4,
+          "count": 1,
+          "stride": 4,
+          "type": "u32"
+        },
+        {
+          "name": "value",
+          "offset": 8,
+          "count": 1,
+          "stride": 4,
+          "type": "u32"
+        },
+        {
+          "name": "step",
+          "offset": 12,
+          "count": 1,
+          "stride": 4,
+          "type": "u32"
+        }
+      ]
+    },
+    "box_t": {
+      "size": 452,
+      "members": [
+        {
+          "name": "magic",
+          "offset": 0,
+          "count": 1,
+          "stride": 4,
+          "type": "u32"
+        },
+        {
+          "name": "version",
+          "offset": 4,
+          "count": 1,
+          "stride": 4,
+          "type": "u32"
+        },
+        {
+          "name": "autorun",
+          "offset": 8,
+          "count": 1,
+          "stride": 4,
+          "type": "u32"
+        },
+        {
+          "name": "cmd",
+          "offset": 12,
+          "count": 1,
+          "stride": 4,
+          "type": "u32"
+        },
+        {
+          "name": "arg",
+          "offset": 16,
+          "count": 4,
+          "stride": 4,
+          "type": "u32"
+        },
+        {
+          "name": "state",
+          "offset": 32,
+          "count": 1,
+          "stride": 4,
+          "type": "u32"
+        },
+        {
+          "name": "done",
+          "offset": 36,
+          "count": 1,
+          "stride": 4,
+          "type": "u32"
+        },
+        {
+          "name": "result",
+          "offset": 40,
+          "count": 1,
+          "stride": 4,
+          "type": "u32"
+        },
+        {
+          "name": "stop",
+          "offset": 44,
+          "count": 1,
+          "stride": 4,
+          "type": "u32"
+        },
+        {
+          "name": "step",
+          "offset": 48,
+          "count": 1,
+          "stride": 4,
+          "type": "u32"
+        },
+        {
+          "name": "good",
+          "offset": 52,
+          "count": 1,
+          "stride": 4,
+          "type": "u32"
+        },
+        {
+          "name": "repeated",
+          "offset": 56,
+          "count": 1,
+          "stride": 4,
+          "type": "u32"
+        },
+        {
+          "name": "records",
+          "offset": 60,
+          "count": 1,
+          "stride": 4,
+          "type": "u32"
+        },
+        {
+          "name": "waits",
+          "offset": 64,
+          "count": 1,
+          "stride": 4,
+          "type": "u32"
+        },
+        {
+          "name": "step_cycles",
+          "offset": 68,
+          "count": 1,
+          "stride": 4,
+          "type": "u32"
+        },
+        {
+          "name": "step_worst",
+          "offset": 72,
+          "count": 1,
+          "stride": 4,
+          "type": "u32"
+        },
+        {
+          "name": "late",
+          "offset": 76,
+          "count": 1,
+          "stride": 4,
+          "type": "u32"
+        },
+        {
+          "name": "tokens",
+          "offset": 80,
+          "count": 1,
+          "stride": 4,
+          "type": "u32"
+        },
+        {
+          "name": "lost",
+          "offset": 84,
+          "count": 1,
+          "stride": 4,
+          "type": "u32"
+        },
+        {
+          "name": "wishes",
+          "offset": 88,
+          "count": 1,
+          "stride": 4,
+          "type": "u32"
+        },
+        {
+          "name": "blocks",
+          "offset": 92,
+          "count": 1,
+          "stride": 4,
+          "type": "u32"
+        },
+        {
+          "name": "pages",
+          "offset": 96,
+          "count": 1,
+          "stride": 4,
+          "type": "u32"
+        },
+        {
+          "name": "redone",
+          "offset": 100,
+          "count": 1,
+          "stride": 4,
+          "type": "u32"
+        },
+        {
+          "name": "windows",
+          "offset": 104,
+          "count": 1,
+          "stride": 4,
+          "type": "u32"
+        },
+        {
+          "name": "behind",
+          "offset": 108,
+          "count": 1,
+          "stride": 4,
+          "type": "u32"
+        },
+        {
+          "name": "hot",
+          "offset": 112,
+          "count": 1,
+          "stride": 4,
+          "type": "u32"
+        },
+        {
+          "name": "drops",
+          "offset": 116,
+          "count": 1,
+          "stride": 4,
+          "type": "u32"
+        },
+        {
+          "name": "barks",
+          "offset": 120,
+          "count": 1,
+          "stride": 4,
+          "type": "u32"
+        },
+        {
+          "name": "n_faults",
+          "offset": 124,
+          "count": 1,
+          "stride": 4,
+          "type": "u32"
+        },
+        {
+          "name": "fault",
+          "offset": 128,
+          "count": 16,
+          "stride": 16,
+          "type": "fault_t"
+        },
+        {
+          "name": "lost_page",
+          "offset": 384,
+          "count": 16,
+          "stride": 4,
+          "type": "u32"
+        },
+        {
+          "name": "doubts",
+          "offset": 448,
+          "count": 1,
+          "stride": 4,
+          "type": "u32"
+        }
+      ]
+    }
+  },
+  "enums": {
+    "B_START": 0,
+    "B_IDLE": 1,
+    "B_PLAYS": 2,
+    "B_LOADS": 3,
+    "B_FAILED": 4,
+    "CMD_NONE": 0,
+    "CMD_PLAY": 1,
+    "CMD_LOAD": 2,
+    "CMD_FLASH_UP": 3,
+    "CMD_WANT": 4,
+    "CMD_RAW": 5,
+    "CMD_RESET": 6,
+    "E_NONE": 0,
+    "E_TABLE": 1,
+    "E_PLACES": 2,
+    "E_STEP": 3,
+    "E_BAD_STEP": 4,
+    "E_DMA": 5,
+    "E_FLASH": 6,
+    "E_TRAP": 7,
+    "E_WATCHDOG": 8,
+    "E_PKT": 9,
+    "E_TILE": 10,
+    "E_CMD": 11,
+    "E_TOKENS": 12
+  },
+  "bases": {
+    "ROM_BASE": 33554432,
+    "TIMER": 33816576,
+    "SYS": 50331648,
+    "UART": 50335744,
+    "RAM_BASE": 268435456,
+    "PKT": 536870912,
+    "COUNTERS": 587202560,
+    "BUS": 805306368,
+    "WINDOW": 2147483648
+  },
+  "fixed": [
+    {
+      "name": "SOFT_IRQ",
+      "address": 33816576,
+      "line": 23
+    },
+    {
+      "name": "TIMECMP_LO",
+      "address": 33832960,
+      "line": 24
+    },
+    {
+      "name": "TIMECMP_HI",
+      "address": 33832964,
+      "line": 25
+    },
+    {
+      "name": "TIME_LO",
+      "address": 33865720,
+      "line": 26
+    },
+    {
+      "name": "TIME_HI",
+      "address": 33865724,
+      "line": 27
+    },
+    {
+      "name": "SYS_ID",
+      "address": 50331648,
+      "line": 30
+    },
+    {
+      "name": "SYS_CONF",
+      "address": 50331652,
+      "line": 31
+    },
+    {
+      "name": "SYS_SCRATCH",
+      "address": 50331656,
+      "line": 32
+    },
+    {
+      "name": "SYS_RESTART",
+      "address": 50331660,
+      "line": 33
+    },
+    {
+      "name": "WD_LIMIT",
+      "address": 50331664,
+      "line": 34
+    },
+    {
+      "name": "WD_FEED",
+      "address": 50331668,
+      "line": 35
+    },
+    {
+      "name": "WD_STATE",
+      "address": 50331672,
+      "line": 36
+    },
+    {
+      "name": "SYS_IRQ",
+      "address": 50331676,
+      "line": 37
+    },
+    {
+      "name": "UART_DATA",
+      "address": 50335744,
+      "line": 44
+    },
+    {
+      "name": "UART_STATE",
+      "address": 50335748,
+      "line": 45
+    },
+    {
+      "name": "UART_DIV",
+      "address": 50335752,
+      "line": 46
+    },
+    {
+      "name": "UART_IRQ",
+      "address": 50335756,
+      "line": 47
+    },
+    {
+      "name": "TX_XM",
+      "address": 536870984,
+      "line": 52
+    },
+    {
+      "name": "TX_YM",
+      "address": 536870988,
+      "line": 53
+    },
+    {
+      "name": "TX_SEND",
+      "address": 536870992,
+      "line": 54
+    },
+    {
+      "name": "TX_STATE",
+      "address": 536870996,
+      "line": 55
+    },
+    {
+      "name": "RX_HEAD",
+      "address": 536871112,
+      "line": 58
+    },
+    {
+      "name": "RX_COUNT",
+      "address": 536871116,
+      "line": 59
+    },
+    {
+      "name": "PKT_WINDOW",
+      "address": 536871120,
+      "line": 60
+    },
+    {
+      "name": "WIN_AHEAD",
+      "address": 536871124,
+      "line": 61
+    },
+    {
+      "name": "WIN_SYNC",
+      "address": 536871128,
+      "line": 62
+    },
+    {
+      "name": "TX_TAKE",
+      "address": 536871132,
+      "line": 63
+    },
+    {
+      "name": "PKT_WATCH",
+      "address": 536871136,
+      "line": 64
+    },
+    {
+      "name": "PKT_ERR",
+      "address": 536871140,
+      "line": 65
+    },
+    {
+      "name": "PKT_ROOMQ",
+      "address": 536871144,
+      "line": 66
+    },
+    {
+      "name": "DMA_ID",
+      "address": 805306368,
+      "line": 78
+    },
+    {
+      "name": "DMA_SIZE",
+      "address": 805306372,
+      "line": 78
+    },
+    {
+      "name": "DMA_IRQ",
+      "address": 805306376,
+      "line": 78
+    },
+    {
+      "name": "DMA_STATE",
+      "address": 805306380,
+      "line": 78
+    },
+    {
+      "name": "DMA_SHARE",
+      "address": 805306384,
+      "line": 78
+    },
+    {
+      "name": "DMA_PAGE",
+      "address": 805306388,
+      "line": 78
+    },
+    {
+      "name": "DMA_WORD",
+      "address": 805306392,
+      "line": 78
+    },
+    {
+      "name": "DMA_TAG",
+      "address": 805306396,
+      "line": 78
+    },
+    {
+      "name": "DMA_GO",
+      "address": 805306400,
+      "line": 78
+    },
+    {
+      "name": "DMA_REFUSED",
+      "address": 805306404,
+      "line": 78
+    },
+    {
+      "name": "DMA_BUSY",
+      "address": 805306408,
+      "line": 79
+    },
+    {
+      "name": "DMA_DONE",
+      "address": 805306412,
+      "line": 79
+    },
+    {
+      "name": "DMA_ERR_PAGE",
+      "address": 805306416,
+      "line": 79
+    },
+    {
+      "name": "DMA_ERR_CODE",
+      "address": 805306420,
+      "line": 79
+    },
+    {
+      "name": "DMA_LOST",
+      "address": 805306424,
+      "line": 79
+    },
+    {
+      "name": "DMA_WINDOW",
+      "address": 805306432,
+      "line": 79
+    },
+    {
+      "name": "DMA_T_PROG",
+      "address": 805306448,
+      "line": 79
+    },
+    {
+      "name": "DMA_T_ERASE",
+      "address": 805306452,
+      "line": 79
+    },
+    {
+      "name": "DMA_T_READ",
+      "address": 805306456,
+      "line": 79
+    },
+    {
+      "name": "DMA_OPEN",
+      "address": 805306460,
+      "line": 80
+    },
+    {
+      "name": "DMA_LO",
+      "address": 805306464,
+      "line": 80
+    },
+    {
+      "name": "DMA_HI",
+      "address": 805306468,
+      "line": 80
+    },
+    {
+      "name": "DMA_ERASES",
+      "address": 805306472,
+      "line": 80
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+names	criteria	summary
+BUCCAP VS VID	need/geometry need/grades	장치 식별과 지원 등급을 먼저 읽는다.
+BUCC	need/grades need/stop need/mmio	지원 MOCS·SSG·WLS를 보존하고 EN 전환을 관리한다.
+BUCSTS STAT	need/power_up need/stop need/heat	준비·중지·고장 상태를 구별한다. 시간 제한을 두고 폴링한다.
+BUCR	need/soft_reset ucie/1064	키와 리셋 범위를 함께 검사한다. 진행 중인 명령의 처리를 확인한다.
+TMON	need/cattrip	온도 이력의 CES는 0으로 지운다. 통상적인 W1C와 다르다.
+SMEMSA SMEMSZ	need/scratchpad	BUCCAP.SMEMS가 0이면 스크래치패드를 사용하지 않는다.
+FIOSA FIOSZ GEO_R1 GEO_R2 GEO_R3 GEO_R4 GEO_R5 ZONES ZONESZ	need/geometry nand/N19	용량과 주소 계산 기준을 읽는다. 포트별 값과 전체 주소 범위를 구별한다.
+SMSZ VSTSZ ESZ ENC	need/admin_log	로그 구조의 크기와 리비전을 확인한 뒤 파싱한다.
+TMR0	need/collect	쓰기 조각 수집 제한 시간이다. 단위를 함께 설정한다.
+TMR1	need/batch	읽기 묶음 대기 시간이다. STAT.RDWAIT를 확인한다.
+TMRX	need/mmio	예약 구간이다. 기록하지 않는다.
+LOCKOUT	sys/S16 need/test_ports	직접 접근을 잠그는 W1S다. 전원 주기 전에는 해제할 수 없다.
+MAXPEC AVGPEC PECNOW	nand/N38 need/wear	블록 내구 한계와 현재 마모를 구분한다.
+REDCAP BLOCKS SPARE	need/bad_blocks nand/N35 nand/N36	퇴역 지도와 남은 예비 블록을 함께 확인한다.
+TTTEMP THCFG THPER THGAP TEMP	need/heat sys/S09 sys/S11	온도 상태와 제한율을 점검한다. 임곗값 변경은 시스템 열 조건을 확인한다.
+MAXDLU WRCFG	need/pending need/collect	대기 페이지 수와 동시 프로그램·소거 제한을 확인한다.
+ADMID	need/admin_reg	관리 명령의 식별자와 응답 대상 확인에 사용한다.
+RDCFG	need/retry nand/N29 nand/N30	재시도 주체·최대 단계·정정 경고를 설정한 뒤 STAT.RDWAIT가 해제됐는지 확인한다.
+BLKCFG	need/raw nand/N30	재기록 중 기존 복사본 유지와 유실 한계를 설정한다.
+RDLIM	need/read_count nand/N39	읽기 횟수 경고와 리프레시 기준을 확인한다.
+COPY	need/stop nand/N18	저장한 매핑 표의 최신 사본 번호를 확인한다.
+JOB JOBZ	need/zones need/admin_erase	작업 상태와 대상 영역 비트맵을 구분한다.
+ISTAT IMASK	need/irq	원인을 저장한 뒤 처리한 비트만 ISTAT에 쓴다. IMASK에서 1은 인터럽트 허용이다.
+LOGKIND NERR NLINK NSNAP NLOST TIME	need/admin_log need/admin_ucie	오류 로그와 텔레메트리 번호를 읽고 기록 유실과 시간 순환을 확인한다.
+CTRL	need/admin_log need/refresh	명령성 WO 비트다. CLEAR와 RELEASE를 합치지 않는다.
+SCRATCH	need/mmio	호스트 보관용 값이다. 스크래치패드 용량과 구별한다.

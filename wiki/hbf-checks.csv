@@ -1,0 +1,327 @@
+id,requirement,title,statement,page,line,state
+write_sizes_546,need/write_sizes,Discard a write that starts between 64-byte boundaries,"A write address that is not a multiple of 64 bytes gets 0x3, and nothing of it is kept.",15,546,tested
+write_sizes_546_2,need/write_sizes,Write a full page in one aligned burst,One burst of 64 beats on a 4 KiB boundary writes one page.,15,546,tested
+read_sizes_547,need/read_sizes,Return each beat once and mark only the last one,"A burst of 1 to 64 beats from any 64-byte address of the page brings every beat once and in order, RLAST comes with the last beat only.",15,547,older
+read_sizes_547_2,need/read_sizes,Reject a read that starts between 64-byte boundaries,An address that is not a multiple of 64 bytes gets 0x3 and no data.,15,547,tested
+read_sizes_548,need/read_sizes,Reject the entire burst if it crosses a page boundary,A burst that runs over the end of its 4 KiB page gets 0x3 for all beats and no data.,15,548,tested
+write_sizes_553,need/write_sizes,Read back a full page through the complete UCIe path,"Whole pages written and read back come through the UCIe adapter, the link core and the flash channel together.",15,553,older
+channels_554,need/channels,Give each of the 16 channels its own pins and data path,"The die has 16 host channels, each with its own pins and its own data.",15,554,older
+heat_555,need/heat,Report the same temperature range on pins and registers,"The temperature range leaves the die on two pins and in the register: 0 normal, 1 light, 2 severe, 3 shutdown.",15,555,older
+bad_blocks_560,need/bad_blocks,Replace a failed block when the host restarts at page zero,"A block whose program or erase has failed is left, and a spare block takes its place without the host doing more than writing again from page 0.",15,560,tested
+bad_blocks_560_2,need/bad_blocks,Keep factory defects out of use,"Blocks that the maker has marked as bad are never programmed, erased or given to the host.",15,560,tested
+nand_init_560,need/nand_init,Start a full channel with factory defects present,A complete channel works on core dies that have bad blocks from the maker.,15,560,older
+rate_585,need/rate,Move 256 GB/s of raw data in each direction,The adapter carries one 256-byte flit per 1 GHz cycle and direction without gaps: 256 GB/s raw per channel.,16,585,tested
+rate_588,need/rate,Deliver at least 192 GB/s of read data through the link,A channel delivers at least 192 GB/s (75 %) of read data through link core and adapter.,16,588,older
+rate_589,need/rate,Keep 128 flash planes feeding the channel while firmware reads registers,"The flash side of a channel keeps up: 192 GB/s of checked data from 128 planes, also while registers are read.",16,589,older
+rate_589_2,need/rate,Sustain 3.072 TB/s across all 16 channels at once,The stack of 16 channels delivers 3.072 TB/s of read data.,16,589,weak
+grades_607,need/grades,"Allow one, two or four AXI ports per channel","A host may use 1, 2 or 4 AXI ports per channel.",16,607,weak
+grades_607_2,need/grades,Reach 48 GB/s per module at speed grade 1,"Speed grade 1: 8 channels at 8 GT/s deliver 0.384 TB/s, 48 GB/s per module.",16,607,weak
+grades_608,need/grades,Reach 96 GB/s per module at speed grade 2,"Speed grade 2: 16 channels at 16 GT/s deliver 1.536 TB/s, 96 GB/s per module.",16,608,weak
+read_order_612,need/read_order,Keep other ports moving when one port stalls,A port that takes no data does not stop the other ports on other planes.,16,612,tested
+write_answer_612,need/write_answer,Limit a response stall to the affected port,A port that takes no answers holds up only itself.,16,612,tested
+write_sizes_612,need/write_sizes,Assemble a page from different burst lengths and ports,"Bursts of every length make up a page, also when its pieces come over several ports.",16,612,tested
+grades_616,need/grades,Reach every address from any port,"Every address of a channel can be reached over every port, interleaved in any multiple of 64 bytes.",16,616,older
+read_sizes_616,need/read_sizes,Read a page from flash once when four ports share it,A page whose pieces are read over all four ports is sensed only once.,16,616,older
+channels_625,need/channels,Keep the other channels running through a reset or link fault,A reset or a link error of one channel leaves the others alone: their state stays and their traffic goes on.,17,625,tested
+channels_645,need/channels,Prevent a request from reaching another channel’s data or registers,A request of one channel never reaches data or registers of another channel.,17,645,older
+channels_646,need/channels,Run each channel on its own clock,"Every channel has its own clock, not synchronous with the others or with the reference clock.",17,646,older
+nand_cmd_694,need/nand_cmd,"Check the operation, address and read level at the die pins","Every command arrives at the pins of the core dies with the right operation, plane, block, page and read level.",19,694,older
+nand_cmd_694_2,need/nand_cmd,Issue only legal commands to available planes,"The rules of the core dies are kept: no command to a busy plane, pages programmed in order and only when erased, no block that does not exist.",19,694,older
+ecc_695,need/ecc,Correct up to six bad cells per 64-byte word,Up to 6 wrong cells in a stored word of 64 bytes are corrected and the host gets the right data.,19,695,older
+ecc_695_2,need/ecc,Read back the codeword produced by the write path,"What is written into the array is the code word of the host's data, so what the write path encodes the read path can decode.",19,695,tested
+ecc_696,need/ecc,Report a lost page once with its address,A page that no level can bring back is reported once: to the block management and in the error log with its address.,19,696,tested
+nand_cmd_698,need/nand_cmd,Keep data from different planes separate on the shared bus,Data of different planes never mix or collide on the channels to the core dies.,19,698,older
+nand_cmd_698_2,need/nand_cmd,Limit simultaneous program and erase operations,Not more planes program or erase at the same time than the registers allow.,19,698,tested
+nand_cmd_698_3,need/nand_cmd,Let at most 17 reads pass a waiting program or erase,"Reads go first, but a program or erase that waits is passed by at most 17 reads.",19,698,older
+nand_cmd_699,need/nand_cmd,Report a failed operation and move to a replacement block,"A program or erase that the core die reports as failed is noticed and answered: 0x7 for the page, 0x6 for the pages behind it, another block with the next page 0.",19,699,tested
+nand_init_700,need/nand_init,Ignore stale tables when a missing block comes back,A table block that does not answer at one start and answers again at a later one does no harm: its old copy is never taken for valid.,19,700,no result
+nand_init_700_2,need/nand_init,Choose the newest complete table after corruption or power loss,"If the power goes at any moment, or a saved copy is damaged, the newest whole copy is used, and contents of an older time are never taken for valid.",19,700,older
+nand_init_700_3,need/nand_init,Build the first mapping tables from factory marks,"On a new device the marks of the maker are read, and the tables are made from them.",19,700,older
+read_count_702,need/read_count,Save read counts through shutdown and reset,"Counts outlive resets of the base die, and an orderly stop saves them.",19,702,tested
+read_count_702_2,need/read_count,"Count each physical page read once, even across busy planes","Every sense of a page counts 1 for the physical block that was read, also at the end of the scale and with reads of all planes at once.",19,702,tested
+resets_771,need/resets,Reset only the paths covered by each reset pin,RESETBD_n resets every channel but not the sideband and the always-on registers; RESETSB_n resets everything.,20,771,tested
+cattrip_784,need/cattrip,Keep the shared trip pin stable through a channel reset,One active-high pin for the whole die; it does not blink when a single channel is reset.,20,784,older
+always_on_786,need/always_on,Capture the strap pins and chip ID at startup,The pins STRAP[3:0] and CHIPID[2:0] reach the die: taken over at the start and readable in register 0x244.,20,786,older
+cattrip_814,need/cattrip,Let firmware set the trip temperature,The threshold can be programmed.,21,814,tested
+cattrip_816,need/cattrip,Allow a core die sensor to trigger CATTRIP,"The temperature sensors of the core dies may raise CATTRIP, too.",21,816,no test
+ucie_971,need/ucie,Report a dead link at both ends and recover after reset,A dead link is reported on both dies and stays reported; a reset brings it back without leftovers.,25,971,tested
+channels_983,need/channels,Let each channel start even if another one fails,"The channels come up independently: one that cannot run, is silent or has a link error does not hold up the others.",26,983,older
+power_up_983,need/power_up,Keep the die ready while one channel resets,READY stays high while a single channel is reset; its own STS tells the host which channel is ready.,26,983,tested
+ucie_995,need/ucie,Require Streaming Format 6 at both ends,Each side advertises the streaming protocol with flit format 6; a partner without it ends in a link error.,26,995,tested
+ucie_999,need/ucie,Preserve pending commands during retraining,"A Retrain of the link costs time only: no command is lost, the session goes on.",26,999,older
+ucie_999_2,need/ucie,Deliver each flit exactly once and in order after replay,"Data transfer is reliable: damaged, lost and doubled flits are repeated, everything arrives once and in order.",26,999,tested
+ucie_999_3,need/ucie,Manage the L1 and L2 power states,"The adapter manages the power states of the link (L1, L2).",26,999,no test
+ucie_1004,need/ucie,Retry lost setup messages and report a silent partner,"Both sides exchange their parameters independently; lost messages are repeated, and no answer at all ends in a link error.",26,1004,tested
+ucie_1012,need/ucie,Expose Format 6 support in Link Capability,The bits for flit format 6 can be read in the UCIe Link Capability register.,26,1012,no test
+ucie_1014,need/ucie,Add the header and two CRCs without changing the payload,The adapter fills in the header and a CRC for each 128 bytes; the protocol layer gets its flit unchanged.,26,1014,tested
+ucie_1064,need/ucie,Hold early requests until both ends are active,"The link comes up in stages: nothing is sent before both sides are active, early requests wait and are not lost.",28,1064,older
+ucie_1314,need/ucie,"Return the right ID, user bits, status and last beat","Every AXI command is answered with its own ID, user bits, status and last beat.",39,1314,no result
+types_1379,need/types,Send type 00 requests to flash in port order,"Type 00: the command goes unchanged to the flash, in the order of its port.",41,1379,tested
+types_1380,need/types,Reject type 01 when the scratchpad is absent,"Type 01 (scratchpad, optional, not built) gets 0x3.",41,1380,tested
+types_1381,need/types,Route type 10 to management during flash traffic,"Type 10: the command goes to the registers and ADMIN commands, also in the middle of flash traffic.",41,1381,tested
+types_1382,need/types,Reject reserved type 11,Type 11 (reserved) gets 0x3.,41,1382,tested
+batch_1383,need/batch,Keep the read data and status unchanged in batch mode,The batch bit changes neither the data nor the status of a read.,41,1383,older
+types_1388,need/types,Reject requests with reserved user bits set,Reserved user bits that are set get 0x3.,41,1388,tested
+retry_1389,need/retry,Reject a retry level above the configured limit,A stage above the highest one gets 0x3.,41,1389,tested
+types_1414,need/types,Allow AWUSER bit 2 on a flash write,AWUSER[2] set in a flash write is accepted (decision W6).,41,1414,tested
+write_sizes_1435,need/write_sizes,Detect a mismatch between WLAST and AWLEN,A WLAST that does not fit AWLEN is noticed (WLAST marks the last beat of a write).,42,1435,no test
+read_status_1437,need/read_status,Return data only for read status 0x0 or 0x5,"RRESP is an error with every status but 0x0 and 0x5, and then no data are shown.",42,1437,no result
+types_1439,need/types,Echo the request type in every response,Every answer repeats the type of its command in RUSER[1:0] or BUSER[1:0].,42,1439,no result
+write_answer_1449,need/write_answer,Wait for the last beat before responding,No answer comes before the last beat of its burst.,42,1449,no result
+write_answer_1452,need/write_answer,"Return the correct ID, type, status and BRESP","BID, type, status and BRESP are right; BRESP is an error with every status but 0x0.",42,1452,no result
+read_order_1461,need/read_order,Order flash and management responses that share an ID,"Flash reads and ADMIN commands with the same ID are answered in order, in both directions.",42,1461,tested
+write_answer_1461,need/write_answer,Keep write responses in order for each ID,"Commands with the same ID are answered in order, others may overtake them.",42,1461,tested
+admin_ucie_1486,need/admin_ucie,Return all eight link counters in a single beat,"The command delivers the eight counters of the link in one beat, and a wrong length gives 0x2.",43,1486,tested
+admin_ucie_1486_2,need/admin_ucie,Match the counters to events on the link,"The numbers are those of the real link: flits, CRC errors, retries, retrainings as they happened.",43,1486,weak
+admin_feature_1488,need/admin_feature,"Reject unknown commands, wrong channels and invalid types","An opcode that table 9 does not have, a known one on the wrong AXI channel, or a command of type 01 or 11 gets 0x3, and nothing starts.",43,1488,tested
+admin_feature_1495,need/admin_feature,Read back a setting after writing it,"Set Feature writes a register, Get Feature reads it back.",43,1495,tested
+admin_feature_1520,need/admin_feature,Reject writes to missing feature registers,Set Feature on a register that does not exist gives 0x1.,43,1520,tested
+admin_feature_1521,need/admin_feature,Keep the old setting after an invalid value,"Set Feature with a value that is not allowed gives 0x2, and the register keeps its value.",43,1521,tested
+admin_feature_1522,need/admin_feature,Reject writes to read-only features,Set Feature on a register that can only be read gives 0x3.,43,1522,tested
+admin_feature_1565,need/admin_feature,Reject reads from missing feature registers,Get Feature on a register that does not exist gives 0x1.,44,1565,tested
+admin_erase_1586,need/admin_erase,Erase the whole device or only the selected zones,"CT = 00 or 01 erases everything, CT = 10 exactly the zones of the bitmap.",45,1586,tested
+admin_erase_1621,need/admin_erase,Report whether an erase finished before a stop or reset,"What became of a Secure Erase can be seen after a stop or a reset: complete only if every block has been erased, else cut short. After a loss of power there is no record of it.",45,1621,tested
+admin_erase_1622,need/admin_erase,Handle unsupported and reserved erase modes,"SES = 10 (cryptographic erase) and CT = 11 (scratchpad memory) are not built: they get 0x1, as the reserved SES = 11. SES = 00 erases nothing.",45,1622,tested
+admin_erase_1624,need/admin_erase,Reject an empty or invalid zone map,An empty bitmap or one with zones that do not exist gives 0x2.,45,1624,tested
+admin_erase_1625,need/admin_erase,Reject a second erase while one is running,A second Secure Erase while one runs gives 0x3.,45,1625,tested
+admin_erase_1625_2,need/admin_erase,Keep unrelated zones accessible during an erase,"Reads, writes and other ADMIN commands go on while a Secure Erase runs; only the zones that are being erased are blank.",45,1625,tested
+admin_erase_1627,need/admin_erase,Report erase progress and the final result separately,"The answer 0x0 comes at the start; the end, a failure and an erase that was cut short are seen in JOB, an event and an interrupt.",45,1627,tested
+admin_reg_1627,need/admin_reg,Time out an unresponsive target without stalling other commands,"If a part inside the base die does not answer, the command gets 0x4 (info 3) after a time limit, and all other commands go on.",45,1627,tested
+admin_log_1647,need/admin_log,Report the full set of health counters,"The smart log shows the health counters: reads, corrections, lost pages, failures, erases, spare blocks, time.",46,1647,weak
+admin_log_1648,need/admin_log,"Record each error once, even if several arrive together","The error log holds every error once: what happened, at which address and, for failed programs and erases, in which physical block, also when many come in one cycle.",46,1648,tested
+admin_log_1648_2,need/admin_log,Preserve logs through reset until power is lost,"The logs are still there after a reset, also after one that comes before the first start is over; only a loss of power clears them.",46,1648,tested
+admin_log_1649,need/admin_log,Timestamp each UCIe link event,The log of the UCIe link holds the events of the link with their time.,46,1649,tested
+admin_log_1650,need/admin_log,Keep the last 16 telemetry snapshots and report log sizes,"Snapshots of the telemetry are taken in the set interval, the last 16 are kept, and the sizes in SMSZ, VSTSZ, ESZ and ENC are those of the logs.",46,1650,tested
+admin_log_1676,need/admin_log,Reject a request for a missing log page,A log page that does not exist gives 0x1.,46,1676,tested
+admin_log_1678,need/admin_log,Reject an invalid log offset or length,A wrong offset or length gives 0x2.,46,1678,tested
+admin_log_1679,need/admin_log,Report when a log has no valid entries,A log without a valid entry gives 0x3.,46,1679,tested
+admin_bist_1697,need/admin_bist,Reject every self-test command when BIST is absent,"There is no self test: every type of the BIST command gets 0x1, and nothing starts.",47,1697,tested
+zones_1764,need/zones,Allow zone swaps only under host wear leveling,Exchange of zones works only if the host levels the wear (WLS = 10b); else 0x5 and nothing happens.,48,1764,tested
+zones_1766,need/zones,Swap the mappings and leave both zones empty,"Two zones change places: only the mapping changes, no data move, and both are empty until the host has written them again.",48,1766,tested
+zones_1811,need/zones,Process up to 16 pairs in the order requested,"One command can exchange up to 16 pairs, one after the other in the order of the list.",49,1811,tested
+zones_1835,need/zones,Reject the entire list if a zone is missing or repeated,"A zone number that does not exist, or one that stands in two pairs, gives 0x1, and not one pair is exchanged.",49,1835,tested
+zones_1837,need/zones,Reject unsupported swap types,A wrong type of exchange gives 0x2.,49,1837,tested
+reduced_1857,need/reduced,"Return the full 8,192-bit map in 16 beats","It covers all blocks of the channel: 8,192 bits in 16 beats at the size of the product.",50,1857,tested
+reduced_1858,need/reduced,Preserve the map across power cycles,After a power cycle the bitmap shows the same blocks.,50,1858,tested
+reduced_1899,need/reduced,Reject an unknown report type,A type of report that does not exist is answered with 0x1.,50,1899,tested
+reduced_1901,need/reduced,Reject an invalid start address or length,A wrong start or length is answered with 0x2.,50,1901,tested
+reduced_1921,need/reduced,Map each unusable block to the correct bit,"The bitmap has one bit per block, bit 0 of the first word is block 0, 1 means unusable.",51,1921,tested
+admin_reg_1933,need/admin_reg,Reach every Table 16 register through ADMIN 0x20,Every register of table 16 can be read and written with ADMIN 0x20 over the main band.,51,1933,tested
+admin_reg_1941,need/admin_reg,Reject an invalid address without changing a register,"An offset that does not exist, or AxADDR[9:8] not 00, gives 0x1 and writes nothing.",51,1941,tested
+admin_reg_1951,need/admin_reg,Read the same always-on values over both paths,"With AxUSER[2] = 0 the always-on registers of table 15 are reached over the main band, with the same values as over the sideband.",51,1951,weak
+admin_reg_1970,need/admin_reg,Return a separate status for each register in a burst,"A burst reads or writes neighbouring registers, one per beat, each with a status of its own.",52,1970,tested
+irq_2137,need/irq,Keep new causes that arrive while firmware clears an interrupt,The host clears causes one by one; a cause that comes in the same cycle is not lost.,55,2137,tested
+irq_2137_2,need/irq,Assert the interrupt only for enabled causes,The interrupt of a channel is high exactly as long as a cause is set that the mask lets through.,55,2137,tested
+irq_2137_3,need/irq,Restore a pending interrupt after a channel reset,"The interrupt works without the main link, falls in a reset of the channel and comes back if the cause is still there.",55,2137,older
+irq_2137_4,need/irq,Deliver each channel’s interrupt even after a lost message,The level reaches the host for each channel on its own; a lost message is made up for.,55,2137,older
+irq_2137_5,need/irq,"Check startup, link errors and heat at the host","With the real registers: start, link error and heat raise the interrupt at the host, clearing the cause ends it.",55,2137,no result
+batch_2199,need/batch,Share one flash access across waiting reads of a page,Reads of one page that wait at the same time are served from one sense.,56,2199,older
+read_sizes_2199,need/read_sizes,Combine 64 single reads into one flash access,"64 single reads with different IDs bring a whole page, and the page is sensed once.",56,2199,older
+read_sizes_2199_2,need/read_sizes,Return exactly 64 bytes for a single beat,A read of one beat returns exactly the 64 bytes of its address.,56,2199,older
+read_sizes_2201,need/read_sizes,Reject a burst longer than 64 beats,A burst of more than 64 beats gets 0x3.,56,2201,older
+read_sizes_2202,need/read_sizes,Return all 14 ID bits with each beat,All 14 bits of the ID come back with every beat.,56,2202,older
+read_sizes_2205,need/read_sizes,Let reads proceed when their IDs differ by just one bit,The reads of a page may differ in the low or in the high six bits of the ID; IDs that differ in a single bit do not hold each other up.,56,2205,older
+read_order_2214,need/read_order,Allow independent IDs to finish out of order,Reads with different IDs may overtake each other.,57,2214,older
+read_order_2214_2,need/read_order,Return reads in order for each ID,Reads with the same ID are answered in the order in which they were sent.,57,2214,older
+read_order_2217,need/read_order,Wait for the bank to finish before starting a new page read,"After a miss the page is sensed when the read before it in the same bank is done, one sense at a time.",57,2217,older
+read_order_2219,need/read_order,Give all four ports a turn at the same bank,"Four ports that ask for ever new pages of one bank get its places in turn, none is shut out.",57,2219,older
+read_order_2219_2,need/read_order,Read pages from a bank in request order,The senses of a bank come in the order of the requests.,57,2219,older
+read_order_2221,need/read_order,Keep a buffer until its last requested beat is delivered,Each bank keeps two pages; a third one takes the place of the first only after all beats asked of it have been delivered.,57,2221,older
+read_order_2224,need/read_order,Serve a buffer hit while the plane fetches another page,"A hit in a page buffer is served at once, also while the plane senses another page.",57,2224,older
+read_order_2224_2,need/read_order,Let a buffer hit bypass a waiting read with a different ID,A hit is served at once although an older command with another ID still waits at the same port.,57,2224,no test
+retry_2226,need/retry,Allow another attempt after a correction warning,"A read with a high number of corrected errors (0x5) can be repeated, by the base die or by the host with a later stage.",57,2226,no test
+retry_2226_2,need/retry,Keep device retries invisible to the host,"The base die repeats by itself when it is set so, and the host never sees 0x6.",57,2226,tested
+retry_2226_3,need/retry,Let firmware choose who retries and how many times,"The host chooses with a register who repeats, and how many stages there are.",57,2226,tested
+batch_2234,need/batch,Release regular reads together when the timer expires,Regular reads wait until the set time has passed and then go to the core die together.,57,2234,older
+batch_2240,need/batch,Let a batch request bypass the timer,A batch read does not wait for the timer.,57,2240,weak
+batch_2240_2,need/batch,Apply the host’s wait time to the whole channel,"The host sets the waiting time, and it works in the whole channel.",57,2240,older
+batch_2241,need/batch,Restart the timer for the first regular read after a batch,The first regular read behind batch reads ends the batch: it waits for the timer again.,57,2241,older
+batch_2244,need/batch,Release waiting reads across ports and planes,"A batch read takes along all regular reads that wait, also those of other planes and ports.",57,2244,weak
+write_answer_2266,need/write_answer,Send exactly one response for each write,"Every write command gets exactly one answer, whatever its length.",58,2266,no result
+write_answer_2269,need/write_answer,Wait for the core die to finish before reporting success,0x0 comes only after the data have been written to the core die.,58,2269,tested
+collect_2270,need/collect,Collect fragments from several pages at once,The pieces of many pages may come mixed.,58,2270,tested
+write_sizes_2270,need/write_sizes,Accept 64 single writes in any order,"64 single writes of 64 bytes, in any order, write one page.",58,2270,tested
+write_sizes_2270_2,need/write_sizes,Write a page through one UCIe port in 64 transfers,A page can also be written with 64 single writes over one port when they come through the UCIe link.,58,2270,weak
+write_sizes_2270_3,need/write_sizes,Wait for all 4 KiB before programming the core die,Nothing goes to the core die before all 4 KiB of a page are there.,58,2270,tested
+write_order_2274,need/write_order,Erase the block when a new page zero arrives,Page 0 begins the block again and erases it by itself.,58,2274,tested
+collect_2276,need/collect,Report a timeout to every command for an incomplete page,"A page that is not complete in time gets 0x5, and all its commands get this answer.",58,2276,tested
+collect_2276_2,need/collect,Start the timer when the first fragment arrives,The time counts from the first piece of the page; the answer comes neither too early nor much too late.,58,2276,tested
+collect_2277,need/collect,Disable the time limit when the host writes zero,0 means no limit (decision R6).,58,2277,tested
+collect_2277_2,need/collect,Let the host choose the collection time,The host sets the time.,58,2277,tested
+collect_2278,need/collect,Keep a complete page safe from a timeout while it waits,"A page that is complete never runs into the time limit, however long it waits for its plane.",58,2278,tested
+pending_2280,need/pending,Let firmware reduce the number of pending pages,The host can set a lower maximum (WRCFG.MAX_UNITS).,58,2280,tested
+write_order_2285,need/write_order,Program each block in sequence without gaps,The pages of a block are programmed one after the other without a gap.,58,2285,tested
+write_order_2285_2,need/write_order,"Accept only page zero after page 1,023","The rules hold up to the end of a block of 1,024 pages: page 1,023 is the last one, then only page 0 is accepted.",58,2285,tested
+raw_2305,need/raw,Prevent a stale read after a write on the same port,"A read that follows a write to the same address at the same port never gets the old data, also with another ID.",59,2305,tested
+raw_2305_2,need/raw,Protect an earlier read from a later write,A write that follows a read of the same address does not change what this read gets.,59,2305,no test
+raw_2305_3,need/raw,Discard stale buffers after programming completes,"After the program a read gets the data from the array, never an old copy from a buffer.",59,2305,older
+raw_2305_4,need/raw,Make the new data visible to other ports after completion,Between two ports a read gets the new data from the answer to the write on (decision of 08:50: no order between ports before that).,59,2305,older
+raw_2305_5,need/raw,Never return a mixture of old and new data as valid,"While pages are written again, reads show old or new contents, 0xA or 0x7, and never anything else with a good status.",59,2305,tested
+raw_2307,need/raw,Read a fragment as soon as it arrives,A read of a piece that has been collected returns the new data.,59,2307,tested
+raw_2309,need/raw,End the wait for a stalled write with 0xA,A read behind a write that can not go on ends with 0xA after a bounded time (decision of 06:23).,59,2309,tested
+raw_2309_2,need/raw,Report missing data separately for each 64-byte fragment,"A read of a piece that is still missing gets 0xA, decided for every 64 bytes.",59,2309,tested
+read_status_2322,need/read_status,Return 0x1 for an address beyond capacity,0x1 for an address behind the capacity.,59,2322,tested
+read_status_2325,need/read_status,Return 0x1 for a retired block,0x1 for a block that has been taken out of use.,59,2325,tested
+read_status_2327,need/read_status,Explain why a channel returned 0x2,0x2 while the core dies are not ready or EN is 0; the information names the reason.,59,2327,tested
+read_status_2332,need/read_status,Return 0x3 for an invalid field,0x3 for a field that is not allowed.,59,2332,tested
+read_status_2335,need/read_status,Report why a page could not be corrected with 0x4,"0x4 when a page can not be corrected; information 1 if the block was read more often than the limit, else 2.",59,2335,tested
+ecc_2341,need/ecc,Withhold uncorrectable data and report 0x4,"A word that cannot be corrected is answered with 0x4, and its data are not shown.",59,2341,tested
+read_status_2341,need/read_status,Report the status of each beat separately after the final retry,At the last stage every beat has its own status: good beats of a page are delivered beside beats with 0x4 (decision of 08:38).,59,2341,older
+retry_2341,need/retry,Report 0x4 if the final attempt fails,When the last stage has failed the answer is 0x4.,59,2341,older
+ecc_2352,need/ecc,Return valid data with a warning after many corrections,"Data that needed many corrections are answered with 0x5, info 2, and are valid.",59,2352,tested
+read_status_2352,need/read_status,Deliver corrected data with a 0x5 warning,"0x5 when many cells were wrong but could be corrected; the data are good and are shown, information as with 0x4.",59,2352,tested
+ecc_2380,need/ecc,Retry at another voltage or tell the host which level to try,"If the read level does not fit, the base die reads the page again at other levels, or tells the host with 0x6 which stage to ask for next.",60,2380,tested
+read_status_2380,need/read_status,Ask the host to retry with 0x6,0x6 when the host is to repeat the read with another stage.,60,2380,tested
+retry_2380,need/retry,Tell the host which level to try next,0x6 names the stage with which the host shall read again.,60,2380,tested
+ecc_2387,need/ecc,Distinguish an erased page from a programmed page,"A page that is erased is answered with 0x7, and a page that was programmed is never taken for an erased one.",60,2387,older
+read_status_2387,need/read_status,Report an erased page with 0x7 without reading the cells,"0x7 for a page that is erased, and it is not sensed.",60,2387,tested
+read_status_2390,need/read_status,Keep unaffected pages readable after a failed read,A read never takes a block out of use: lost pages get 0x4 and the others stay readable; 0x8 is not used for reads (decision of 06:37).,60,2390,tested
+read_status_2401,need/read_status,Block new reads with 0x9 during severe throttling,0x9 with information 1 for new flash reads in severe throttling.,60,2401,tested
+read_status_2408,need/read_status,Return 0xA for a write fragment that has yet to arrive,0xA for a part of a page that is being written and has not arrived yet.,60,2408,older
+write_answer_2437,need/write_answer,Reject writes beyond the device capacity,0x1 for an address behind the capacity.,61,2437,tested
+write_order_2442,need/write_order,Reject a duplicate fragment with 0x2,A piece that waits already gets 0x2.,61,2442,tested
+write_order_2445,need/write_order,Preserve existing data after a rejected write,A refused write leaves the data that are there unharmed.,61,2445,tested
+write_answer_2447,need/write_answer,Preserve response order for rejected writes,"Commands that are refused are answered in their turn, too.",61,2447,tested
+write_sizes_2447,need/write_sizes,Discard bursts that cross the page or exceed 64 beats,"A burst over the end of its page, or of more than 64 beats, gets 0x3, and nothing of it is kept.",61,2447,tested
+pending_2452,need/pending,Reject the first fragment beyond the page limit,So many units may wait in a channel; the first piece of one more gets 0x4.,61,2452,tested
+write_answer_2463,need/write_answer,Return the same status for all commands on a page,All commands of a page get the same status.,61,2463,no result
+collect_2477,need/collect,Report skipped pages after an earlier page times out,Later pages of the block that wait behind the page that was too late get 0x6 with information 1 (decision W2).,61,2477,tested
+write_order_2477,need/write_order,Report a skipped page to every affected command,"A page that comes before its turn gets 0x6 with information 1, all its commands.",61,2477,tested
+program_fail_2498,need/program_fail,Report a program failure to every command for the page,When a program fails all commands of the page get 0x7.,62,2498,tested
+program_fail_2502,need/program_fail,Block later pages until the host restarts at page zero,All later pages of the block get 0x6 with information 2 until page 0 comes again.,62,2502,tested
+program_fail_2509,need/program_fail,Restart the write on a new physical block,"The host starts again with page 0, and the block then lies on another physical block.",62,2509,tested
+program_fail_2519,need/program_fail,Report the last failed replacement with 0x8,When no block is left page 0 gets 0x8 with information 1.,62,2519,tested
+bad_blocks_2527,need/bad_blocks,Reject requests to retired blocks even on a buffer hit,"Every later command to that block is answered with 0x1, also if its pages still lie in the buffers.",62,2527,tested
+bad_blocks_2529,need/bad_blocks,Report lost capacity only when the plane runs out of spares,"Only when a plane has no spare block left the write is answered with 0x8, info 1 (one block of capacity).",62,2529,tested
+bad_blocks_2529_2,need/bad_blocks,Notify the host when a plane uses its last spare,"The host is warned before the capacity shrinks: event and interrupt when a plane has used its last spare block, and the register SPARE.",62,2529,weak
+program_fail_2529,need/program_fail,Recover from an erase failure using a spare block,The host does not notice a failed erase as long as another block is left.,62,2529,tested
+program_fail_2531,need/program_fail,Reject all future requests to a retired block,From then on all commands to this block get 0x1.,62,2531,tested
+write_answer_2537,need/write_answer,Block writes with 0x9 during severe throttling,0x9 with information 1 for writes in severe throttling.,62,2537,tested
+geometry_2562,need/geometry,Report the channel geometry and page spacing,"The registers show the geometry of the channel: 4 core dies, 32 planes each, 1,024 pages of 64 beats, step between pages of one block 128.",63,2562,tested
+geometry_2573,need/geometry,Calculate a valid write sequence from the geometry registers,A host that computes its page addresses from these registers can fill blocks in order: every page is accepted.,63,2573,older
+geometry_2576,need/geometry,Restart a block at page zero after failure or refresh,After a failure or for a refresh the host can write one block again from page 0 with L2 + k x R5.,63,2576,older
+sideband_2585,need/sideband,Keep the sideband running when the main link is down,"The sideband works on its own: main link down, main band in reset, channel silent.",63,2585,older
+sideband_2598,need/sideband,Share the wire without losing packets or credits,"Register packets and messages of the adapter share the wire: none gets lost, none is made up, all credits come back.",63,2598,tested
+sideband_2607,need/sideband,Reach the other die’s registers through the mailbox,The protocol layer reaches registers of the other die through mailbox registers in the adapter.,64,2607,no test
+sideband_2613,need/sideband,Return one completion per 32-bit or 64-bit access,"Every register access of 32 or 64 bits, configuration or memory, gets exactly one completion with the right data, bytes and status.",64,2613,older
+sideband_2619,need/sideband,Handle unsupported requests and parity errors separately,"Unknown addresses, opcodes and poisoned data get ""unsupported request""; packets with a wrong parity are dropped and reported.",64,2619,tested
+channels_2654,need/channels,Give every channel its own control registers,Every channel has its own always-on registers and its own MMIO registers.,65,2654,older
+always_on_2661,need/always_on,Accept only the always-on address range,"The always-on registers are reached only with addr[23:20] = 0xF; anything else gets ""unsupported request"".",65,2661,older
+always_on_2662,need/always_on,"Check Table 15 offsets, reserved bits and write permissions","Every register of table 15 is at its offset with its value, reserved places read 0, and only writable bits change.",65,2662,older
+always_on_2709,need/always_on,Distinguish register readiness from traffic readiness,"STS tells whether the channel is ready for registers and for IO commands: 0x01 before the start, 0x61 when it runs, 0x41 when it cannot.",66,2709,older
+always_on_2721,need/always_on,Keep the registers available during reset or a stalled channel,"The registers answer at any time: before the core supplies are there, in a reset and beside a channel that hangs.",66,2721,older
+always_on_2744,need/always_on,Move the channel register window with MADDR,MADDR moves the MMIO registers of a channel to the address that the host has written.,66,2744,older
+always_on_2756,need/always_on,Read back the power management settings,PMCSR and PMC in PCAP can be written and read back.,66,2756,older
+grades_2768,need/grades,Report the maximum speed and port count in UCONFIG,UCONFIG tells the host the highest link speed (32 GT/s) and the number of ports (4).,67,2768,older
+always_on_2867,need/always_on,Read the voltage table through VPR with the correct precision,"VPR points to the list of voltages, and every entry has the format of 7.5 (tens, ones, tenths, hundredths).",68,2867,older
+mmio_2882,need/mmio,"Match the offsets, defaults and permissions in Table 16","All registers of table 16 are at their offsets, with the reset value, the fields and the access rights that the table gives.",68,2882,tested
+admin_reg_2926,need/admin_reg,Keep reads consistent during simultaneous access,The same register can be used by all ports and by the sideband at the same time; every read gives a value that was written.,69,2926,tested
+always_on_2926,need/always_on,Match register contents across both access paths,"All always-on and MMIO registers are reached over the main band and over the sideband, with the same contents.",69,2926,tested
+mmio_2926,need/mmio,Make mainband and sideband register accesses equivalent,"They can be read and written over the main band and over the sideband, with the same effect.",69,2926,tested
+mmio_2954,need/mmio,Support 256 outstanding commands per channel,"256 commands can be under way at the same time, as BUCCAP.MOCS says.",70,2954,older
+pending_2954,need/pending,Protect queued work when the channel reaches 992 commands,"Commands beyond the 992 that the channel can keep get 0x4, and those that wait are not disturbed (own limit; a host within MOCS = 256 never gets there).",70,2954,tested
+nand_init_2968,need/nand_init,Finish startup within 500 ms at full capacity,"The start takes no longer than BUCCAP.TO says (500 ms), also at the size of the product.",70,2968,older
+power_up_2968,need/power_up,Start a full channel within 500 ms,"A full-size channel (128 planes, 69 blocks of 1,024 pages each) starts within BUCCAP.TO = 500 ms.",70,2968,older
+stop_2971,need/stop,Stop within 500 ms under a full write load,"A stop at full size (128 planes, 69 blocks of 1,024 pages each) under full write load ends within BUCCAP.TO = 500 ms.",70,2971,weak
+grades_2976,need/grades,Match the timer settings to the selected speed grade,"BUCCAP shows the supported speed grades; BUCC takes exactly one of the codes 1, 2, 4 and the time base follows it.",70,2976,tested
+mmio_3033,need/mmio,Apply one set of rules to each page when settings change,"The host may change settings while commands run (wear levelling, KEEP, limits, read retry, time to collect a page): no data are harmed, and a page never sees two rules.",71,3033,tested
+mmio_3038,need/mmio,Preserve a field when the host selects an unsupported value,BUCC takes only values that BUCCAP allows; a write with a forbidden value changes nothing in that field.,71,3038,tested
+wear_3067,need/wear,Reject both reserved wear leveling modes,The reserved values of WLS (00 and 11) are not taken over.,72,3067,tested
+wear_3069,need/wear,Choose the least worn free block for an automatic rewrite,With BLKCFG.WLS = 01 every rewrite of a block takes the free block of the plane that has been erased least.,72,3069,tested
+wear_3071,need/wear,Keep the physical block fixed under host control,"With BLKCFG.WLS = 10 a block of the host stays in its physical block, the host levels the wear.",72,3071,tested
+stop_3074,need/stop,Keep registers available while I/O is disabled,"With BUCC.EN = 0 no IO command is accepted: reads get 0x2, writes 0xD, registers go on working.",72,3074,tested
+stop_3076,need/stop,Resume safely if the host enables the channel again,"EN = 1 during or after a stop brings the channel back without loss, and the copy of the stop is no longer believed.",72,3076,older
+mmio_3082,need/mmio,Use EN to start traffic or request an orderly shutdown,"EN = 1 lets flash commands in; EN = 0 is an orderly stop, its end is shown in SHST, and then the power may go.",72,3082,tested
+stop_3084,need/stop,Finish pending pages and save state before reporting shutdown,"After EN = 0 the pages under way are finished; SHST goes from 0 over 1 to 2, and 2 comes only when everything is saved.",72,3084,older
+nand_init_3088,need/nand_init,Report an unresponsive die without delaying other channels,"If the core dies do not answer, the start ends with the bit BUCFS and without RDY; the other channels still come up.",72,3088,older
+stop_3088,need/stop,Stop a failed channel and set its fatal error bit,"A fatal error of a channel shows in BUCSTS.BUCFS, and the channel does not run.",72,3088,tested
+mmio_3094,need/mmio,Clear RDY during shutdown or severe throttling,"RDY is 1 when the start is over and the channel can work, and 0 in severe throttling and shutdown.",72,3094,tested
+nand_init_3094,need/nand_init,Keep flash commands out until startup finishes,"Ready (BUCSTS.RDY, and the pin READY of the die) comes only when the start is over; before that a flash command is refused with 0x2 or 0xD, info 2.",72,3094,tested
+stop_3094,need/stop,Match the ready bit to mainband availability,BUCSTS.RDY is 1 only while the channel accepts commands over the main band.,72,3094,tested
+mmio_3111,need/mmio,Require the correct key and reset type in BUCR,"A write to BUCR with the key starts the reset of its type, and only with the key; the key reads as 0, type 11 does nothing.",73,3111,tested
+soft_reset_3112,need/soft_reset,Require the correct BUCR key and a valid reset type,BUCR acts only with the key 0x484246 in bits 31:8; any other value and type 11 do nothing.,73,3112,tested
+soft_reset_3112_2,need/soft_reset,Honor each back-to-back reset request exactly once,"Of two or more requests in a row none is lost, and no part is reset without being asked for.",73,3112,tested
+soft_reset_3112_3,need/soft_reset,Acknowledge the register write before resetting,"The write to BUCR is answered before the reset begins, over all three ways (main band, sideband, Set Feature).",73,3112,tested
+soft_reset_3115,need/soft_reset,Read back zero in the reset key field,The key field reads as 0.,73,3115,tested
+soft_reset_3118,need/soft_reset,Reset only the blocks the host selected,"Type 00 resets PHY and adapter, 01 also the AXI layer, 10 the whole channel, and nothing else.",73,3118,tested
+soft_reset_3119,need/soft_reset,Resume AXI traffic without losing credits or commands,"With the real AXI link core the traffic goes on after every type and after a link error, no credit and no command is lost.",73,3119,older
+mmio_3130,need/mmio,Show light throttling in TMON,TMON.LTMS is 1 in light throttling and 0 else.,73,3130,tested
+cattrip_3133,need/cattrip,Keep the trip history until firmware writes zero,"TMON.CES keeps the event after CATTRIP has fallen; only the host clears it, by writing 0 to this bit.",73,3133,tested
+mmio_3137,need/mmio,Keep the trip flag across resets until cleared,"TMON.CES stays 1 after a CATTRIP over every reset, until the host clears it or the power goes.",73,3137,tested
+mmio_3189,need/mmio,Match the sum of the port sizes to channel capacity,"The sizes in FIOSZA1 to 4 add up to the capacity of the channel, and an address behind it gives 0x1.",74,3189,tested
+mmio_3266,need/mmio,Check both timers across the full range of units,"The two timers in use (0x100 time to collect a page, 0x104 longest wait of regular reads for each other) count in the unit that is written with them, also at the ends of the scale.",75,3266,tested
+wear_3295,need/wear,Expose the rated endurance through read-only MAXPEC,MAXPEC shows the rated number of program/erase cycles and cannot be written.,76,3295,tested
+wear_3304,need/wear,Report average wear across the whole channel,"AVGPEC shows the average number of cycles over all blocks of the channel, so the host can compare it with MAXPEC.",76,3304,tested
+reduced_3310,need/reduced,Set REDCAP as soon as a block retires,"REDCAP bit 0 is 1 as soon as a block has been retired, else 0.",76,3310,tested
+mmio_3320,need/mmio,Apply the programmed throttle and recovery thresholds,"The thresholds and enable bits of TTTEMP take effect: light throttling from LTT, severe from STT, back to normal at RTT.",76,3320,tested
+heat_3330,need/heat,Control light and severe throttling independently,Light and severe throttling can be switched off separately (TTTEMP bits 15 and 23).,77,3330,tested
+ucie_3357,need/ucie,Track credits independently for every AXI channel,"Each AXI channel of each port has its own flow control: a blocked one does not stop the others, nothing is sent without credit.",78,3357,older
+ucie_3360,need/ucie,Support hosts with AXI data widths other than 512 bits,Hosts with other AXI data widths than 512 bits can be connected.,78,3360,no test
+ucie_3366,need/ucie,Carry the HBF profile fields and messages over AXI,"The AXI layer supports the HBF profile of AoU 0.8: sync message, 8-bit SYNC field, 9 USER bits, 14-bit ID, error message.",78,3366,no test
+power_up_3494,need/power_up,Start with reference clocks from 100 to 200 MHz,It works with every reference clock from 100 to 200 MHz.,81,3494,tested
+resets_3509,need/resets,Preserve completed writes and avoid torn data after reset,"After a reset at any moment every answered write can be read; what was under way is old or new, never something else.",82,3509,tested
+resets_3511,need/resets,Restart automatically and signal readiness again,After a reset the die starts by itself and shows READY and the ready bit again.,82,3511,older
+resets_3524,need/resets,Accept a 1 µs reset pulse,A pulse of 1 us on RESETBD_n or RESETSB_n is enough (tRSTW).,82,3524,tested
+resets_3527,need/resets,Accept two resets separated by 1 µs,Two resets may follow each other after only 1 us of high level (tRSTH); both are carried out.,82,3527,tested
+resets_3530,need/resets,Ignore reset pulses shorter than 100 ns,Pulses shorter than 100 ns do nothing (tRSTF).,82,3530,tested
+nand_init_3551,need/nand_init,Reset each die and wait for it to become ready,"After power-up every core die is reset, and it gets no command before it says that it is ready.",82,3551,older
+power_up_3557,need/power_up,Keep a missing link from holding up the base die,READY tells the host that the base die takes commands; a link that is still missing does not hold it up (our reading).,83,3557,older
+power_up_3593,need/power_up,Read the voltage list using only always-on power and clock,"With only the always-on supplies and the clock the sideband works, and the host reads the list of voltages in rising order.",84,3593,older
+power_up_3602,need/power_up,Wait for voltage confirmation and the reset sequence,"Nothing starts before the host has written ""voltages are ready"" and RESETBD_n was low after that.",84,3602,older
+power_up_3604,need/power_up,Initialize the core dies before building the tables,"The start resets the core dies first, writes nothing into a new device before it is ready, and ends with valid tables.",84,3604,older
+power_up_3605,need/power_up,Reject flash commands until the channel is ready,"READY rises only when the channels can take commands; before that flash commands get ""not ready"".",84,3605,tested
+cattrip_3607,need/cattrip,Hold the trip pin low between reset and startup,"CATTRIP is low from the end of the reset until the start is over, also if a shutdown comes at that very moment.",84,3607,tested
+nand_init_3607,need/nand_init,Hold CATTRIP low during startup,CATTRIP stays low until the start is over.,84,3607,tested
+power_up_3607,need/power_up,Keep CATTRIP low throughout startup,"CATTRIP stays low until the start is over, even if the die is hot.",84,3607,tested
+power_up_3629,need/power_up,Restart the power sequence if a supply fails,"If the core supplies fail or the host takes its word back, everything is held and READY falls; the next start needs the word and RESETBD_n again and does not believe the old tables.",85,3629,tested
+stop_3629,need/stop,Detect an abrupt power loss and preserve wear counts,"A loss of power without a stop is told: data count as erased, wrong data never appear, the wear counts are kept.",85,3629,older
+stop_3629_2,need/stop,Restore every page after a completed shutdown,After SHST = 2 and power off every page is there again.,85,3629,older
+resets_3769,need/resets,Preserve LOCKOUT and the trip flag across resets,"LOCKOUT and TMON.CES outlive every reset, also one before the first READY; only a loss of power clears them.",89,3769,tested
+mmio_3770,need/mmio,Keep direct access locked until power cycles,"LOCKOUT, once written with 0x01, stays 1 over all resets, until the power goes.",89,3770,tested
+refresh_4607,need/refresh,Refresh saved tables before 24 hours elapse,The base die's own saved tables are written anew before their 24 hours are over.,106,4607,weak
+ecc_4617,need/ecc,Check the bit error limit after 24 hours at 85 °C,"Not more than 1 wrong bit in 10^16 reaches the host unnoticed or uncorrected, with data 24 hours old at 85 C.",106,4617,weak
+wear_4621,need/wear,"Keep erase counts through shutdown, reset and power loss","The number of erases of every block is kept over a stop, a reset and a loss of power.",106,4621,older
+heat_4631,need/heat,Read the stack temperature through IEEE 1500,The host can read the temperature of the stack (0 to 105 C) through the IEEE 1500 instructions.,106,4631,no test
+cattrip_4649,need/cattrip,Keep the trip signal high through a thermal shutdown,"CATTRIP is low in normal and light, high in severe and shutdown, and stays high while the die stops because of the heat.",106,4649,tested
+heat_4657,need/heat,Clear the light throttle flag on return to normal,TMON.LTMS is 1 in light throttling and 0 again in normal mode.,107,4657,tested
+heat_4659,need/heat,Keep sideband registers available during severe throttling,"In severe throttling IO commands stop, but the registers still answer over the sideband.",107,4659,tested
+heat_4667,need/heat,Run at full speed at normal temperatures,In normal mode nothing is slowed down.,107,4667,tested
+heat_4671,need/heat,Slow reads and writes safely and recover automatically,"Light throttling slows reads and programs down, every answer stays right, and full speed returns by itself.",107,4671,tested
+heat_4679,need/heat,Finish or reject pending work before lowering readiness,"Severe throttling: commands in flight end normally or with 0x9, then the ready signals fall and stay low until CATTRIP falls.",107,4679,tested
+heat_4683,need/heat,Withhold credits until the stack cools,In severe throttling the host gets no credits until the die is cooler.,107,4683,weak
+heat_4688,need/heat,Preserve data through an automatic thermal shutdown,"Shutdown comes by itself: an orderly stop, a link error at the host, and all data are there after the next start.",107,4688,older
+heat_4708,need/heat,Check heating and cooling thresholds in both directions,"Normal, light, severe and shutdown follow the thresholds RTT, LTT and STT with hysteresis in both directions.",108,4708,tested
+wear_4958,need/wear,Use one erase per rewrite without extra data copies,"The base die copies no data and collects no garbage: one rewrite costs one erase, and nothing else is programmed.",117,4958,tested
+zones_4964,need/zones,Report equal zones with the correct count and size,The capacity is cut into zones of equal size; their number and size stand in ZONES and ZONESZ.,117,4964,tested
+zones_4965,need/zones,Expose the cycle count for every zone,"The host can read the number of cycles of every zone (0x400 + 4 x zone), so it can decide which zones to exchange.",117,4965,tested
+zones_4969,need/zones,Keep each zone’s data private during a swap or reset,"Reads that were asked before an exchange get the old contents or none, reads after it wait; nobody ever gets the data of the other zone, also when a reset cuts the exchange.",117,4969,tested
+refresh_4996,need/refresh,Keep the old copy readable through a failed rewrite,"During a rewrite with KEEP the old contents can be read without a gap, also if a program fails on the way.",118,4996,tested
+refresh_5001,need/refresh,Check retention times with power on and off,The time the core dies hold data with power on and with power off is published by the maker.,118,5001,no test
+read_count_5004,need/read_count,Reset the counter after rewriting a block,When a block has been written anew its count starts at 0 again.,118,5004,tested
+refresh_5004,need/refresh,Read back the new data and reset the read count,"Writing a block anew gives the new data, and its read count starts again.",118,5004,tested
+read_count_5006,need/read_count,Let the host inspect the read count for each block,The host can read the read count of every block with a command (here register 0x10000 + 8 x block).,118,5006,tested
+read_count_5006_2,need/read_count,Report a newly exceeded limit within 64 more reads,The limit is a register; a block that is over a lowered limit is reported after at most 64 more reads.,118,5006,tested
+read_count_5007,need/read_count,Distinguish a read warning from lost data at the limit,"The host is told in the status that a block has been read too often: 0x5 info 1 with good data, 0x4 info 1 if the word is lost.",118,5007,tested
+read_status_5007,need/read_status,"Warn when the block exceeds its read limit, even with clean data",0x5 with information 1 also without a wrong cell when the block has been read more often than the limit.,118,5007,tested
+refresh_5007,need/refresh,Notify the host which blocks need a rewrite,"The host learns which blocks have to be written anew: status 0x5, an entry in the error log, an interrupt, and maps of all such blocks.",118,5007,weak
+retry_5086,need/retry,Return 0x6 on every beat while a page still needs a retry,"A page is judged as a whole: below the last stage all its beats get 0x6, also those that look good (decision of 08:38).",120,5086,tested
+retry_5094,need/retry,Read the page again at the requested level,A read with this stage is sensed again with it and brings the data.,120,5094,tested
+bad_blocks_5103,need/bad_blocks,Keep a damaged block accessible until its replacement is ready,"A read never takes a block away from the host; blocks that lose pages are given up at the next page 0, after another one has been looked for.",120,5103,tested
+write_order_5145,need/write_order,Reject a page that was already written,A page that has been written gets 0x2.,121,5145,tested
+pending_5158,need/pending,Report the 64-page capacity in MAXDLU,The largest number of 4 KiB units that may wait is published in a register (MAXDLU = 64).,121,5158,tested
+pending_5164,need/pending,Accept remaining fragments even when every slot is full,At the limit further pieces of the units that wait are still taken.,122,5164,tested
+pending_5164_2,need/pending,Finish pending pages with 64-byte writes through UCIe,"Units that wait can always be completed, also with 64-byte writes through the UCIe link.",122,5164,weak
+pending_5167,need/pending,Reuse a slot as soon as its write completes,As soon as one unit has been answered a new one is taken.,122,5167,tested
+mmio_5171,need/mmio,Time out an incomplete page without holding up others,The time to collect the 64 beats of a page has an effect: a page that is not complete in time gets 0x5 and does not block the others.,122,5171,tested
+collect_5174,need/collect,Accept a complete page when the host resends it,After 0x5 the host can send the whole page again and gets 0x0.,122,5174,tested
+program_fail_5177,need/program_fail,Keep unrelated blocks intact,Other blocks are not harmed by a failure.,122,5177,tested
+write_order_5177,need/write_order,Maintain a separate write order for each block,"Several blocks can be written at the same time, each in its own order.",122,5177,tested
+write_order_5178,need/write_order,Queue the next page while the preceding one is busy,The next page is accepted while the one before it still waits or is being programmed.,122,5178,tested
+write_order_5181,need/write_order,Resume after the host fills a gap in the sequence,"After 0x6 with information 1 the host sends the missing page and then the refused pages again, and the block goes on where it stood.",122,5181,tested
+write_order_5184,need/write_order,Wait for page zero again if the first attempt hit the queue limit,"After a page 0 that was refused with 0x4 the later pages of the block are refused until page 0 comes again, with information 1, because no program has failed.",122,5184,weak
+program_fail_5202,need/program_fail,Keep pages written before the failure readable,The pages before the failure can still be read.,122,5202,tested
+bad_blocks_5213,need/bad_blocks,Keep a healthy block when no replacement is free yet,"A healthy block is not given up because no block is free at the moment: 0x4, and the write succeeds later.",123,5213,tested
+bad_blocks_5217,need/bad_blocks,Remember bad and retired blocks after a power loss,"Bad and retired blocks are still known after the power was away, with or without an orderly stop.",123,5217,tested
+nand_init_5217,need/nand_init,Recover all data after an orderly shutdown and power loss,After an orderly stop and a loss of power the tables come back and all data are readable.,123,5217,older
+admin_erase_5267,need/admin_erase,Remove old data from spare and retired blocks too,"After it no old data are left in the array: every block is erased, also the spare ones and those the host has lost.",124,5267,tested
+admin_erase_5268,need/admin_erase,Clear old data from read buffers and the write path,After it no old data come from the read buffers or the write path of the base die.,124,5268,tested

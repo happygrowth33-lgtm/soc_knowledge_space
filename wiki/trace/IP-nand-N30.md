@@ -1,0 +1,58 @@
+# Read the right copy when a page moves
+
+`IP-nand-N30` · [Guide](../guide.md) · [Design status](../../index.html)
+
+If a page moves during a retry, keep reading the same version or restart safely. Never report a healthy page as lost or return data from another version.
+
+**Review note** · All three original retry cases passed after the fix. When the host rewrote the page between commands, 1 of 64 transfers still returned 0x4.
+
+**Baseline · Blocked** · [Open in the dashboard](../../index.html#req/nand/N30)
+
+[ARD-03](ARD-03.md) → [SOC-03](SOC-03.md) → [SS-ECC](SS-ECC.md) → IP-nand-N30 → [V-nand-N30](V-nand-N30.md)
+
+Physical design · [hbf_rd_dir](PNR-hbf_rd_dir.md) · [hbf_wr_dir](PNR-hbf_wr_dir.md) · [hbf_wr_ctl](PNR-hbf_wr_ctl.md) · [hbf_dat](PNR-hbf_dat.md)
+
+## 설계 기록 · 매핑 변경 중 재시도 데이터 일관성
+
+[홈](../../README.md) · [전체 목록](index.md) · [판정 기준](../method.md) · [원문 목록](../../raw/README.md)
+
+[ARD-03](ARD-03.md) → [SOC-03](SOC-03.md) → [SS-ECC](SS-ECC.md) → `nand/N30` → [검증 blocked](V-nand-N30.md)
+
+## 판정할 조건
+
+재시도 도중 페이지가 이동해도 새 블록의 정상 페이지를 유실로 잘못 보고하거나 다른 세대의 데이터를 반환하지 않는다.
+
+## 출처
+
+docs/design/hbf_read.md:38 · HBF07.p019.b07.s01
+
+[HBF 원문](https://www.opencompute.org/documents/ocp-hbf-architecture-specification-v0-7-0-final-pdf) · 관련 페이지 19
+
+## 관련 설계 노트
+
+- [읽기 도중 매핑 변경과 쓰기 지연](../retry.md) · HBF p. 19, 41, 60
+
+- [검증 기록과 FPGA 적용 범위](../lab.md)
+
+## 구현 기준선
+
+`partial` · 현재 own.2가 열려 있다.
+
+- [rtl/hbf/hbf_blk_look.sv L72](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_blk_look.sv#L72)
+- [rtl/hbf/hbf_rd_plane.sv L170](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_rd_plane.sv#L170)
+
+## 추적
+
+[시험·증거·보류 사유](V-nand-N30.md) → [hbf_rd_dir · accepted · 재검토](PNR-hbf_rd_dir.md) / [hbf_wr_dir · accepted · 재검토](PNR-hbf_wr_dir.md) / [hbf_wr_ctl · accepted · 재검토](PNR-hbf_wr_ctl.md) / [hbf_dat · clock tree · 재검토](PNR-hbf_dat.md)
+
+## FW 레지스터
+
+[RDCFG](../fw/registers.md#rdcfg) · [BLKCFG](../fw/registers.md#blkcfg)
+
+**후속 관찰**
+
+수정 전 실패 3건을 재현했다. 수정 후 세 반례가 모두 통과했다. 호스트가 명령 사이에 같은 페이지를 다시 쓰는 경우는 미해결이다.
+
+## 관련 신규 조건
+
+[NAND-ECC-03](IP-NAND-ECC-03.md)

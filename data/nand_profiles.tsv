@@ -1,0 +1,6 @@
+id	name	basis	cell	die_label	page_bytes	spare_bytes	read_us	read_basis	intent	missing
+NAND-REF-01	SkyHigh S34ML04G3	datasheet	SLC	4 Gb	4096	256	55	단일 플레인 tR 대표값. 최대 350 µs	기능 및 탐색 시험	현 ECC 형식으로 여유 영역 256 B 부족
+NAND-REF-02	SK hynix 321단	production	TLC	1 Tb				미공개	양산 1 Tb TLC 비교	부품별 페이지·LUN·전압·시퀀스·tR 분포
+NAND-REF-03	SK hynix V10 375단	development						미공개	집적도·전력 효율 비교	절대 에너지와 동일 부하 기준선, HBF 채택 여부
+NAND-REF-04	KIOXIA XL-FLASH Gen3	prototype					3	평균 읽기 지연. tR 보장값 미확인	저지연 민감도 분석	분위수·부하 조건·페이지 형상·동시성
+NAND-REF-05	HBF Custom Core Die	design					2	플레인당 tR 설계 가정	4 KiB 논리 페이지, 채널당 128개 독립 플레인 가정	공급사 계약과 물리 페이지·ECC·실측값

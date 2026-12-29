@@ -1,0 +1,8 @@
+block	note
+ucie_adapter_wrap	Repeat synthesis and routing after changes to the header and CRC input order.
+hbf_rd_core	Check timing again for the read directory.
+hbf_wr_ctl	Check the write directory connections and timing.
+hbf_dat	The write plane now handles ownership and preemption differently.
+hbf_base_die_ch	Repeat the integration test after changes to the read and write paths.
+hbf_rd_dir	The read plane now handles retries and read ownership differently.
+hbf_wr_dir	The signal that confirms a mapping update has changed.

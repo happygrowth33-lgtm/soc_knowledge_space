@@ -1,0 +1,51 @@
+# Coordinate retries between the host and device
+
+`V-nand-N29` · [Guide](../guide.md) · [Design status](../../index.html)
+
+Check the read level and stopping rule for both retry modes. Report the final outcome to the right requester.
+
+**Baseline · Passed** · [Open in the dashboard](../../index.html#req/nand/N29)
+
+[ARD-03](ARD-03.md) → [SOC-03](SOC-03.md) → [SS-ECC](SS-ECC.md) → [IP-nand-N29](IP-nand-N29.md) → V-nand-N29
+
+Physical design · [hbf_rd_dir](PNR-hbf_rd_dir.md) · [hbf_rd_core](PNR-hbf_rd_core.md)
+
+## 설계 기록 · 호스트·자동 판독 재시도
+
+[홈](../../README.md) · [전체 목록](index.md) · [판정 기준](../method.md) · [원문 목록](../../raw/README.md)
+
+[ARD-03](ARD-03.md) → [SOC-03](SOC-03.md) → [SS-ECC](SS-ECC.md) → [nand/N29](IP-nand-N29.md) → V-nand-N29
+
+**검증 기준선 · pass**
+
+지정한 세부 조건 충족 · 오류 정정·재시도
+
+모드 비트와 재시도 한계를 바꾸고 단계별 상태를 대조한다. 매핑 변경은 별도 시험한다.
+
+## 실행 근거
+
+아래 항목은 검토본의 시험과 개별 조건이다. 파일 연결 하나로 전체 판정을 바꾸지 않는다.
+
+| 조건 | 시험 | 결과 · 측정/하한 | 자료 | 평가 대상 |
+| --- | --- | --- | --- | --- |
+| clause/retry_2226_2 | test/tb/hbf/test_hbf_read.py::retry_by_base_die | pass | [baseline](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/results/hbf_read_tests.json) | need/retry |
+| clause/retry_2226_2 | test/tb/hbf/test_hbf_read.py::retry_by_base_die | pass | [baseline](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/results/hbf_read_tests.json) | need/retry |
+| clause/retry_2341 | test/tb/hbf/test_hbf_read.py::retry_by_base_die | pass | [baseline](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/results/hbf_read_tests.json) | need/retry |
+| clause/retry_2341 | test/tb/hbf/test_hbf_read.py::retry_by_base_die | pass | [baseline](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/results/hbf_read_tests.json) | need/retry |
+| clause/retry_2341 | test/tb/hbf/test_hbf_read.py::retry_by_host | pass | [baseline](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/results/hbf_read_tests.json) | need/retry |
+| clause/retry_2341 | test/tb/hbf/test_hbf_read.py::retry_by_host | pass | [baseline](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/results/hbf_read_tests.json) | need/retry |
+| clause/retry_2380 | test/tb/hbf/test_hbf_read.py::retry_by_host | pass | [baseline](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/results/hbf_read_tests.json) | need/retry |
+| clause/retry_2380 | test/tb/hbf/test_hbf_read.py::retry_by_host | pass | [baseline](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/results/hbf_read_tests.json) | need/retry |
+| clause/retry_2226_3 | test/tb/hbf_csr/test_regs.py::settings_reach_their_places | pass | [baseline](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/results/hbf_csr_tests.json) | need/retry |
+
+### 기록된 실행 명령
+
+```sh
+DEC=sw python tb/hbf/run.py read PL_LG=4
+python tb/hbf/run.py read PL_LG=7
+python tb/hbf_csr/run.py regs PL_LG=4 MGT=2
+```
+
+## 관련 배치·배선
+
+[hbf_rd_dir · accepted · 재검토](PNR-hbf_rd_dir.md) / [hbf_rd_core · clock tree · 재검토](PNR-hbf_rd_core.md)

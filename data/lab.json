@@ -1,0 +1,421 @@
+{
+  "scope": "Development snapshot, separate from pinned acceptance review",
+  "baseline": "6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2",
+  "tools": {
+    "verilator": "5.054",
+    "cocotb": "2.1.0",
+    "python": "3.12.10"
+  },
+  "rtl_sha256": {
+    "rtl/hbf/hbf_rd_plane.sv": "8dec6a5eb9833e630ba2a3a28bf47af6c5f85f902cf53c1b4ad1fe19fa67c4a8",
+    "rtl/hbf/hbf_wr_pln.sv": "e229dde79b8dfdf879aa79f9fa501230295bb10396252e69380eeec84ea3d5d9",
+    "rtl/hbf/hbf_wr_dir.sv": "39af5b83afb1cf1a8ca2860d8a4f298b18026ac8eee79e812b95940acf01eaa3",
+    "rtl/ucie/ucie_adapter_pkg.sv": "98c011652d2ab1dc5f0c9957bd71b1441c5aac4f0a41f85e5d2a39011b5c584c"
+  },
+  "before": {
+    "CASE=(level_kept|two_wait|false_losses)$ python tb/hbf_top/run.py move PL_LG=4 BLK_LG=4 LB_W=2 STAGES=4": {
+      "passed": 0,
+      "failed": [
+        "level_kept (seed 1)",
+        "false_losses (seed 1)",
+        "two_wait (seed 1)"
+      ],
+      "sources": "69c8c798",
+      "rtl": "809346c3",
+      "simulated_ns": 595595
+    }
+  },
+  "after": {
+    "hbf_top": {
+      "python tb/hbf_top/run.py move PL_LG=4 BLK_LG=4 LB_W=2 STAGES=4": {
+        "passed": 8,
+        "failed": [],
+        "sources": "a33d125a",
+        "rtl": "388f0555",
+        "simulated_ns": 1886023
+      },
+      "python tb/hbf_top/run.py ref PL_LG=4 BLK_LG=4 LB_W=2 STAGES=4": {
+        "passed": 3,
+        "failed": [],
+        "sources": "81072b8d",
+        "rtl": "388f0555",
+        "simulated_ns": 580870
+      },
+      "CASE='(read_codes|write_codes|refresh|refresh_fails|read_among_rewrites|wrong_level|new_contents_under_reads|erase_under_reads|first_start|link_lost|lost_pages|no_spares_left)$' python tb/hbf_top/run.py top PL_LG=4 BLK_LG=4 LB_W=2 STAGES=4": {
+        "passed": 12,
+        "failed": [],
+        "sources": "1fb3abd7",
+        "rtl": "388f0555",
+        "simulated_ns": 3265750
+      }
+    },
+    "hbf_boot": {
+      "python tb/hbf_boot/run.py full PL_LG=4 BLK_LG=3 SCR=1": {
+        "passed": 5,
+        "failed": [],
+        "sources": "7dcc80e9",
+        "simulated_ns": 143564
+      },
+      "python tb/hbf_boot/run.py nand PL_LG=7 BLK_LG=10": {
+        "passed": 6,
+        "failed": [],
+        "sources": "5067b368",
+        "simulated_ns": 14821
+      },
+      "python tb/hbf_boot/run.py pair PL_LG=6": {
+        "passed": 1,
+        "failed": [],
+        "sources": "6c34b669",
+        "simulated_ns": 180005
+      },
+      "python tb/hbf_boot/run.py wrong PL_LG=4 BLK_LG=3 NBLK=69": {
+        "passed": 6,
+        "failed": 0,
+        "sources": "7dcc80e9"
+      }
+    },
+    "hbf_wr": {
+      "python tb/hbf_wr/run.py write PL_LG=4 BLK_LG=3 LB_W=3 STAGES=4": {
+        "passed": 46,
+        "failed": [],
+        "sources": "f396437c",
+        "simulated_ns": 3662841
+      }
+    },
+    "ucie_adapter": {
+      "func": {
+        "command": "python tb/ucie/adapter/run.py func",
+        "rtl": "8a9b3559",
+        "bench": "1d6e73ca",
+        "tests": {
+          "reference": "passed",
+          "crc_strength": "passed",
+          "bring_up": "passed",
+          "slow_partner": "passed",
+          "late_answer": "passed",
+          "old_answer": "passed",
+          "gapless": "passed",
+          "random_traffic": "passed",
+          "single_flits": "passed",
+          "false_numbers": "passed",
+          "number_zero": "passed",
+          "every_bit": "passed",
+          "damage": "passed",
+          "damage_long": "passed",
+          "lost_flits": "passed",
+          "doubled_flits": "passed",
+          "framing_errors": "passed",
+          "second_error": "passed",
+          "repeat_lost": "passed",
+          "all_errors": "passed",
+          "last_flits": "passed",
+          "nak_at_the_time_out": "passed",
+          "retrain_any_time": "passed",
+          "pause": "passed",
+          "dead_direction": "passed",
+          "stuck_lane": "passed",
+          "buffer_bit": "passed",
+          "sideband_losses": "passed",
+          "retrain_and_losses": "passed",
+          "sideband_bits": "passed",
+          "data_as_message": "passed",
+          "vendor_message_lost": "passed",
+          "sideband_damage": "passed",
+          "garbled_capabilities": "passed",
+          "foreign_packets": "passed",
+          "power_states": "passed",
+          "other_wishes": "passed",
+          "phy_states": "passed",
+          "wish_to_retrain": "passed",
+          "no_answer": "passed",
+          "link_error": "passed",
+          "reset_any_time": "passed",
+          "partner_reset": "passed",
+          "timer_starts_once": "passed",
+          "lost_request": "passed"
+        }
+      },
+      "plain_NUM10": {
+        "command": "python tb/ucie/adapter/run.py plain NUM1=0",
+        "rtl": "8a9b3559",
+        "bench": "1d6e73ca",
+        "tests": {
+          "plain_damage": "passed",
+          "plain_silent_loss": "passed"
+        }
+      },
+      "link_func": {
+        "command": "python tb/ucie/adapter/run.py link func",
+        "rtl": "8a9b3559",
+        "bench": "bd2ebb8b",
+        "rtl_link": "ef501d90",
+        "tb_link": "69dff472",
+        "tests": {
+          "bring_up/late=0": "passed",
+          "bring_up/late=1": "passed",
+          "starts": "passed",
+          "second_session": "passed",
+          "registers_before_the_link": "passed",
+          "pages_out_of_order": "passed",
+          "equal_low_ids": "passed",
+          "same_id_in_order": "passed",
+          "deep_memory": "passed",
+          "page_in_single_writes": "passed",
+          "many_open_writes": "passed",
+          "random_free": "passed",
+          "random_stalls": "passed",
+          "random_slow_npu": "passed",
+          "responses_wait": "passed",
+          "random_slow_die": "passed",
+          "write_then_read": "passed",
+          "blocked_port": "passed",
+          "blocked_channel/stuck=ar_pm": "passed",
+          "blocked_channel/stuck=r_pm": "passed",
+          "blocked_channel/stuck=aw_pm": "passed",
+          "blocked_channel/stuck=w_pm": "passed",
+          "blocked_channel/stuck=b_pm": "passed",
+          "lost_flits": "passed",
+          "lost_flits_full_rate": "passed",
+          "retrain": "passed",
+          "link_lost/state=10": "passed",
+          "link_lost/state=9": "passed",
+          "link_lost/state=12": "passed",
+          "link_lost/state=0": "passed",
+          "other_latencies/lat=1/skew=-7": "passed",
+          "other_latencies/lat=1/skew=7": "passed",
+          "other_latencies/lat=40/skew=-7": "passed",
+          "other_latencies/lat=40/skew=7": "passed",
+          "other_latencies/lat=90/skew=-7": "passed",
+          "other_latencies/lat=90/skew=7": "passed"
+        }
+      }
+    },
+    "csr": {
+      "python tb/hbf_csr/run.py cmd PL_LG=4": {
+        "passed": 17,
+        "failed": [],
+        "sources": "3c549863",
+        "simulated_ns": 717824
+      },
+      "python tb/hbf_csr/run.py log PL_LG=4": {
+        "passed": 15,
+        "failed": [],
+        "sources": "7c04ad3f",
+        "simulated_ns": 2143275
+      },
+      "python tb/hbf_csr/run.py regs PL_LG=4": {
+        "passed": 11,
+        "failed": [],
+        "sources": "a2f10731",
+        "simulated_ns": 901129
+      },
+      "python tb/hbf_csr/run.py route PL_LG=4": {
+        "passed": 18,
+        "failed": [],
+        "sources": "3908d695",
+        "simulated_ns": 994296
+      },
+      "python tb/hbf_csr/run.py tmr": {
+        "passed": 1,
+        "failed": [],
+        "sources": "5d80c2f8",
+        "simulated_ns": 1200002
+      }
+    }
+  },
+  "silent_flit_faults": {
+    "lost": {
+      "flits_hurt": 47,
+      "runs": 20,
+      "runs_with_wrong_data_at_the_fdi": 20
+    },
+    "doubled": {
+      "flits_hurt": 44,
+      "runs": 20,
+      "runs_with_wrong_data_at_the_fdi": 20
+    },
+    "note": "plain UCIe flits; 20 runs, each stopped at the first wrong flit; with the number in the CRC there is none (tests lost_flits, doubled_flits)",
+    "rtl": "8a9b3559",
+    "bench": "1d6e73ca"
+  },
+  "host_retry": {
+    "test": "host_repeats",
+    "meaning": "observation only",
+    "final_stage": 3,
+    "beats_with_code_4": 1,
+    "beats_with_code_0": 63
+  },
+  "kv260": {
+    "board": "KV260 revB",
+    "part": "xck26-sfvc784-2LV-c",
+    "tool": "Vivado 2022.2",
+    "platform": "FPGA",
+    "clock_mhz": 100,
+    "setup_slack_ns": 5.233,
+    "hold_slack_ns": 0.02,
+    "routable_nets": 4175,
+    "fully_routed_nets": 4175,
+    "route_errors": 0,
+    "drc_violations": 0,
+    "LUT": 1723,
+    "FF": 2220,
+    "bitstream_sha256": "bff2d4c950bfddc9aedfd76258b2114ecf03da4c023652ae355db20c23dbe173",
+    "report_sha256": {
+      "drc.rpt": "8b397cf7196b826c98ddbc9ca8083cbb03d230f258922f1fb48f9e7ccae428a7",
+      "route.rpt": "d0de6a8d4d2e83f6b4d1ae6711b8778cb9d3904676fc3a0056b16f5b9a75816d",
+      "timing.rpt": "7e61288cf3971cce7dc9fa2f36f25ca8941c5377b5d19474160e4672052261f3",
+      "utilization.rpt": "79e4496097e5e1ab82ea02d456b9d067289a076e31592f315672b7c2f6b499fc"
+    },
+    "source_sha256": {
+      "build.tcl": "1310ac138af16e052003f45cff8538f7f819745eaf815f74bbc4a237f63d6ff7",
+      "hbf_pkg.sv": "d8ebbfdde12aa02bab22a58a3a027bd2b1a257ddb5a8dc8ded9f0a9713759bff",
+      "hbf_rd_plane.sv": "8dec6a5eb9833e630ba2a3a28bf47af6c5f85f902cf53c1b4ad1fe19fa67c4a8",
+      "kv260_probe.v": "3d164a02649e6cd4b704c581d1d157a5f5c5db24d99ecdf7741a5cf9af68a7e7",
+      "probe.sv": "d55d8b29086a0e0fe652f4c9cb7af5939cdc1d4495cef9f0c307af1ef7d0d80a",
+      "ucie_adapter_pkg.sv": "98c011652d2ab1dc5f0c9957bd71b1441c5aac4f0a41f85e5d2a39011b5c584c"
+    },
+    "results": [
+      "kv260-hbf-probe.bit.bin: OK",
+      "kv260-hbf-probe.dtbo: OK",
+      "shell.json: OK",
+      "test_probe.c: OK",
+      "run_board_test.sh: OK",
+      "test_probe: OK",
+      "BEFORE k26-starter-kits.bit.bin operating",
+      "LOADED kv260-hbf-probe.bit.bin operating",
+      "PASS CRC 1008 basis vectors, all zeros, bytes 0..125",
+      "PASS headers 765 combinations",
+      "PASS HBF read retry 16 outcomes including writer contention",
+      "RESTORED k26-starter-kits.bit.bin operating",
+      "RECHECK k26-starter-kits_image_1 operating, unchanged boot, temporary files removed"
+    ],
+    "scope": "One hbf_rd_plane with emulated sense/fill, plus Format 6 crc_body and hdr_build. No physical NAND, PHY or ASIC qualification."
+  },
+  "link_start": {
+    "python tb/hbf_die/run.py npu NCH=2": {
+      "sources": "6235eb67 with tests 83f06e11",
+      "note": "a seed stands here when all its links have started and answered commands",
+      "seeds": {
+        "1": {
+          "starts": {
+            "BUCR 10": 11,
+            "BUCR 01": 45,
+            "power-up": 8
+          },
+          "base die": {
+            "first flit came before Active": 28,
+            "after it": 36,
+            "cycles after Active": [
+              -3,
+              31
+            ]
+          },
+          "NPU": {
+            "first flit came before Active": 36,
+            "after it": 28,
+            "cycles after Active": [
+              -3,
+              31
+            ]
+          }
+        }
+      },
+      "all": {
+        "starts": 64,
+        "base die: first flit came before Active": 28,
+        "base die: after it": 36,
+        "NPU: first flit came before Active": 36,
+        "NPU: after it": 28
+      }
+    },
+    "python tb/hbf_die/run.py stack NCH=2": {
+      "sources": "c4c51411 with tests 83f06e11",
+      "note": "a seed stands here when all its links have started and answered commands",
+      "seeds": {
+        "1": {
+          "starts": {
+            "BUCR 10": 17,
+            "BUCR 01": 39,
+            "power-up": 8
+          },
+          "base die": {
+            "first flit came before Active": 22,
+            "after it": 42,
+            "cycles after Active": [
+              -3,
+              31
+            ]
+          },
+          "NPU": {
+            "first flit came before Active": 42,
+            "after it": 22,
+            "cycles after Active": [
+              -3,
+              31
+            ]
+          }
+        }
+      },
+      "all": {
+        "starts": 64,
+        "base die: first flit came before Active": 22,
+        "base die: after it": 42,
+        "NPU: first flit came before Active": 42,
+        "NPU: after it": 22
+      }
+    }
+  },
+  "hbf_review": {
+    "need/channels": "older",
+    "need/rate": "open",
+    "need/grades": "open",
+    "need/read_sizes": "older",
+    "need/write_sizes": "open",
+    "need/types": "open",
+    "need/ucie": "open",
+    "need/phy": "out",
+    "need/scratchpad": "out",
+    "need/batch": "open",
+    "need/read_order": "open",
+    "need/read_status": "open",
+    "need/retry": "open",
+    "need/raw": "open",
+    "need/collect": "tested",
+    "need/pending": "open",
+    "need/write_order": "open",
+    "need/program_fail": "tested",
+    "need/write_answer": "open",
+    "need/ecc": "open",
+    "need/nand_cmd": "older",
+    "need/read_count": "tested",
+    "need/bad_blocks": "open",
+    "need/reduced": "tested",
+    "need/wear": "older",
+    "need/zones": "tested",
+    "need/refresh": "open",
+    "need/nand_init": "open",
+    "need/tsv": "out",
+    "need/admin_feature": "tested",
+    "need/admin_erase": "tested",
+    "need/admin_log": "open",
+    "need/admin_bist": "out",
+    "need/admin_ucie": "open",
+    "need/admin_reg": "open",
+    "need/geometry": "older",
+    "need/mmio": "older",
+    "need/always_on": "older",
+    "need/sideband": "open",
+    "need/irq": "open",
+    "need/resets": "older",
+    "need/soft_reset": "older",
+    "need/power_up": "older",
+    "need/stop": "open",
+    "need/heat": "open",
+    "need/cattrip": "open",
+    "need/test_ports": "out",
+    "need/firmware": "out",
+    "need/security": "out",
+    "need/outline": "part"
+  },
+  "snapshot_date": "2026-12-29"
+}

@@ -1,0 +1,2585 @@
+{
+ "review": "6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2",
+ "ledger": {
+  "exclude": 559,
+  "candidate": 1139,
+  "duplicate": 19
+ },
+ "features": [
+  {
+   "id": "need/channels",
+   "reference": "4.1, 4.3",
+   "checks": [
+    {
+     "id": "channels_554",
+     "statement": "The die has 16 host channels, each with its own pins and its own data.",
+     "line": 554,
+     "page": 15,
+     "state": "older"
+    },
+    {
+     "id": "channels_625",
+     "statement": "A reset or a link error of one channel leaves the others alone: their state stays and their traffic goes on.",
+     "line": 625,
+     "page": 17,
+     "state": "tested"
+    },
+    {
+     "id": "channels_645",
+     "statement": "A request of one channel never reaches data or registers of another channel.",
+     "line": 645,
+     "page": 17,
+     "state": "older"
+    },
+    {
+     "id": "channels_646",
+     "statement": "Every channel has its own clock, not synchronous with the others or with the reference clock.",
+     "line": 646,
+     "page": 17,
+     "state": "older"
+    },
+    {
+     "id": "channels_983",
+     "statement": "The channels come up independently: one that cannot run, is silent or has a link error does not hold up the others.",
+     "line": 983,
+     "page": 26,
+     "state": "older"
+    },
+    {
+     "id": "channels_2654",
+     "statement": "Every channel has its own always-on registers and its own MMIO registers.",
+     "line": 2654,
+     "page": 65,
+     "state": "older"
+    }
+   ]
+  },
+  {
+   "id": "need/rate",
+   "reference": "Table 2, 4",
+   "checks": [
+    {
+     "id": "rate_585",
+     "statement": "The adapter carries one 256-byte flit per 1 GHz cycle and direction without gaps: 256 GB/s raw per channel.",
+     "line": 585,
+     "page": 16,
+     "state": "tested"
+    },
+    {
+     "id": "rate_588",
+     "statement": "A channel delivers at least 192 GB/s (75 %) of read data through link core and adapter.",
+     "line": 588,
+     "page": 16,
+     "state": "older"
+    },
+    {
+     "id": "rate_589",
+     "statement": "The flash side of a channel keeps up: 192 GB/s of checked data from 128 planes, also while registers are read.",
+     "line": 589,
+     "page": 16,
+     "state": "older"
+    },
+    {
+     "id": "rate_589_2",
+     "statement": "The stack of 16 channels delivers 3.072 TB/s of read data.",
+     "line": 589,
+     "page": 16,
+     "state": "weak"
+    }
+   ]
+  },
+  {
+   "id": "need/grades",
+   "reference": "Table 4",
+   "checks": [
+    {
+     "id": "grades_607",
+     "statement": "A host may use 1, 2 or 4 AXI ports per channel.",
+     "line": 607,
+     "page": 16,
+     "state": "weak"
+    },
+    {
+     "id": "grades_607_2",
+     "statement": "Speed grade 1: 8 channels at 8 GT/s deliver 0.384 TB/s, 48 GB/s per module.",
+     "line": 607,
+     "page": 16,
+     "state": "weak"
+    },
+    {
+     "id": "grades_608",
+     "statement": "Speed grade 2: 16 channels at 16 GT/s deliver 1.536 TB/s, 96 GB/s per module.",
+     "line": 608,
+     "page": 16,
+     "state": "weak"
+    },
+    {
+     "id": "grades_616",
+     "statement": "Every address of a channel can be reached over every port, interleaved in any multiple of 64 bytes.",
+     "line": 616,
+     "page": 16,
+     "state": "older"
+    },
+    {
+     "id": "grades_2768",
+     "statement": "UCONFIG tells the host the highest link speed (32 GT/s) and the number of ports (4).",
+     "line": 2768,
+     "page": 67,
+     "state": "older"
+    },
+    {
+     "id": "grades_2976",
+     "statement": "BUCCAP shows the supported speed grades; BUCC takes exactly one of the codes 1, 2, 4 and the time base follows it.",
+     "line": 2976,
+     "page": 70,
+     "state": "tested"
+    }
+   ]
+  },
+  {
+   "id": "need/read_sizes",
+   "reference": "4.1, 5.3.1",
+   "checks": [
+    {
+     "id": "read_sizes_547",
+     "statement": "A burst of 1 to 64 beats from any 64-byte address of the page brings every beat once and in order, RLAST comes with the last beat only.",
+     "line": 547,
+     "page": 15,
+     "state": "older"
+    },
+    {
+     "id": "read_sizes_547_2",
+     "statement": "An address that is not a multiple of 64 bytes gets 0x3 and no data.",
+     "line": 547,
+     "page": 15,
+     "state": "tested"
+    },
+    {
+     "id": "read_sizes_548",
+     "statement": "A burst that runs over the end of its 4 KiB page gets 0x3 for all beats and no data.",
+     "line": 548,
+     "page": 15,
+     "state": "tested"
+    },
+    {
+     "id": "read_sizes_616",
+     "statement": "A page whose pieces are read over all four ports is sensed only once.",
+     "line": 616,
+     "page": 16,
+     "state": "older"
+    },
+    {
+     "id": "read_sizes_2199",
+     "statement": "64 single reads with different IDs bring a whole page, and the page is sensed once.",
+     "line": 2199,
+     "page": 56,
+     "state": "older"
+    },
+    {
+     "id": "read_sizes_2199_2",
+     "statement": "A read of one beat returns exactly the 64 bytes of its address.",
+     "line": 2199,
+     "page": 56,
+     "state": "older"
+    },
+    {
+     "id": "read_sizes_2201",
+     "statement": "A burst of more than 64 beats gets 0x3.",
+     "line": 2201,
+     "page": 56,
+     "state": "older"
+    },
+    {
+     "id": "read_sizes_2202",
+     "statement": "All 14 bits of the ID come back with every beat.",
+     "line": 2202,
+     "page": 56,
+     "state": "older"
+    },
+    {
+     "id": "read_sizes_2205",
+     "statement": "The reads of a page may differ in the low or in the high six bits of the ID; IDs that differ in a single bit do not hold each other up.",
+     "line": 2205,
+     "page": 56,
+     "state": "older"
+    }
+   ]
+  },
+  {
+   "id": "need/write_sizes",
+   "reference": "4.1, 4.6, 5.4.1",
+   "checks": [
+    {
+     "id": "write_sizes_546",
+     "statement": "A write address that is not a multiple of 64 bytes gets 0x3, and nothing of it is kept.",
+     "line": 546,
+     "page": 15,
+     "state": "tested"
+    },
+    {
+     "id": "write_sizes_546_2",
+     "statement": "One burst of 64 beats on a 4 KiB boundary writes one page.",
+     "line": 546,
+     "page": 15,
+     "state": "tested"
+    },
+    {
+     "id": "write_sizes_553",
+     "statement": "Whole pages written and read back come through the UCIe adapter, the link core and the flash channel together.",
+     "line": 553,
+     "page": 15,
+     "state": "older"
+    },
+    {
+     "id": "write_sizes_612",
+     "statement": "Bursts of every length make up a page, also when its pieces come over several ports.",
+     "line": 612,
+     "page": 16,
+     "state": "tested"
+    },
+    {
+     "id": "write_sizes_1435",
+     "statement": "A WLAST that does not fit AWLEN is noticed (WLAST marks the last beat of a write).",
+     "line": 1435,
+     "page": 42,
+     "state": "no test"
+    },
+    {
+     "id": "write_sizes_2270",
+     "statement": "64 single writes of 64 bytes, in any order, write one page.",
+     "line": 2270,
+     "page": 58,
+     "state": "tested"
+    },
+    {
+     "id": "write_sizes_2270_2",
+     "statement": "A page can also be written with 64 single writes over one port when they come through the UCIe link.",
+     "line": 2270,
+     "page": 58,
+     "state": "weak"
+    },
+    {
+     "id": "write_sizes_2270_3",
+     "statement": "Nothing goes to the core die before all 4 KiB of a page are there.",
+     "line": 2270,
+     "page": 58,
+     "state": "tested"
+    },
+    {
+     "id": "write_sizes_2447",
+     "statement": "A burst over the end of its page, or of more than 64 beats, gets 0x3, and nothing of it is kept.",
+     "line": 2447,
+     "page": 61,
+     "state": "tested"
+    }
+   ]
+  },
+  {
+   "id": "need/types",
+   "reference": "5.2.4, Table 8",
+   "checks": [
+    {
+     "id": "types_1379",
+     "statement": "Type 00: the command goes unchanged to the flash, in the order of its port.",
+     "line": 1379,
+     "page": 41,
+     "state": "tested"
+    },
+    {
+     "id": "types_1380",
+     "statement": "Type 01 (scratchpad, optional, not built) gets 0x3.",
+     "line": 1380,
+     "page": 41,
+     "state": "tested"
+    },
+    {
+     "id": "types_1381",
+     "statement": "Type 10: the command goes to the registers and ADMIN commands, also in the middle of flash traffic.",
+     "line": 1381,
+     "page": 41,
+     "state": "tested"
+    },
+    {
+     "id": "types_1382",
+     "statement": "Type 11 (reserved) gets 0x3.",
+     "line": 1382,
+     "page": 41,
+     "state": "tested"
+    },
+    {
+     "id": "types_1388",
+     "statement": "Reserved user bits that are set get 0x3.",
+     "line": 1388,
+     "page": 41,
+     "state": "tested"
+    },
+    {
+     "id": "types_1414",
+     "statement": "AWUSER[2] set in a flash write is accepted (decision W6).",
+     "line": 1414,
+     "page": 41,
+     "state": "tested"
+    },
+    {
+     "id": "types_1439",
+     "statement": "Every answer repeats the type of its command in RUSER[1:0] or BUSER[1:0].",
+     "line": 1439,
+     "page": 42,
+     "state": "no result"
+    }
+   ]
+  },
+  {
+   "id": "need/ucie",
+   "reference": "5.1, 5.2.1",
+   "checks": [
+    {
+     "id": "ucie_971",
+     "statement": "A dead link is reported on both dies and stays reported; a reset brings it back without leftovers.",
+     "line": 971,
+     "page": 25,
+     "state": "tested"
+    },
+    {
+     "id": "ucie_995",
+     "statement": "Each side advertises the streaming protocol with flit format 6; a partner without it ends in a link error.",
+     "line": 995,
+     "page": 26,
+     "state": "tested"
+    },
+    {
+     "id": "ucie_999",
+     "statement": "A Retrain of the link costs time only: no command is lost, the session goes on.",
+     "line": 999,
+     "page": 26,
+     "state": "older"
+    },
+    {
+     "id": "ucie_999_2",
+     "statement": "Data transfer is reliable: damaged, lost and doubled flits are repeated, everything arrives once and in order.",
+     "line": 999,
+     "page": 26,
+     "state": "tested"
+    },
+    {
+     "id": "ucie_999_3",
+     "statement": "The adapter manages the power states of the link (L1, L2).",
+     "line": 999,
+     "page": 26,
+     "state": "no test"
+    },
+    {
+     "id": "ucie_1004",
+     "statement": "Both sides exchange their parameters independently; lost messages are repeated, and no answer at all ends in a link error.",
+     "line": 1004,
+     "page": 26,
+     "state": "tested"
+    },
+    {
+     "id": "ucie_1012",
+     "statement": "The bits for flit format 6 can be read in the UCIe Link Capability register.",
+     "line": 1012,
+     "page": 26,
+     "state": "no test"
+    },
+    {
+     "id": "ucie_1014",
+     "statement": "The adapter fills in the header and a CRC for each 128 bytes; the protocol layer gets its flit unchanged.",
+     "line": 1014,
+     "page": 26,
+     "state": "tested"
+    },
+    {
+     "id": "ucie_1064",
+     "statement": "The link comes up in stages: nothing is sent before both sides are active, early requests wait and are not lost.",
+     "line": 1064,
+     "page": 28,
+     "state": "older"
+    },
+    {
+     "id": "ucie_1314",
+     "statement": "Every AXI command is answered with its own ID, user bits, status and last beat.",
+     "line": 1314,
+     "page": 39,
+     "state": "no result"
+    },
+    {
+     "id": "ucie_3357",
+     "statement": "Each AXI channel of each port has its own flow control: a blocked one does not stop the others, nothing is sent without credit.",
+     "line": 3357,
+     "page": 78,
+     "state": "older"
+    },
+    {
+     "id": "ucie_3360",
+     "statement": "Hosts with other AXI data widths than 512 bits can be connected.",
+     "line": 3360,
+     "page": 78,
+     "state": "no test"
+    },
+    {
+     "id": "ucie_3366",
+     "statement": "The AXI layer supports the HBF profile of AoU 0.8: sync message, 8-bit SYNC field, 9 USER bits, 14-bit ID, error message.",
+     "line": 3366,
+     "page": 78,
+     "state": "no test"
+    }
+   ]
+  },
+  {
+   "id": "need/phy",
+   "reference": "4.4",
+   "checks": []
+  },
+  {
+   "id": "need/scratchpad",
+   "reference": "4.1, 11.3",
+   "checks": []
+  },
+  {
+   "id": "need/batch",
+   "reference": "5.3.2, Table 8",
+   "checks": [
+    {
+     "id": "batch_1383",
+     "statement": "The batch bit changes neither the data nor the status of a read.",
+     "line": 1383,
+     "page": 41,
+     "state": "older"
+    },
+    {
+     "id": "batch_2199",
+     "statement": "Reads of one page that wait at the same time are served from one sense.",
+     "line": 2199,
+     "page": 56,
+     "state": "older"
+    },
+    {
+     "id": "batch_2234",
+     "statement": "Regular reads wait until the set time has passed and then go to the core die together.",
+     "line": 2234,
+     "page": 57,
+     "state": "older"
+    },
+    {
+     "id": "batch_2240",
+     "statement": "A batch read does not wait for the timer.",
+     "line": 2240,
+     "page": 57,
+     "state": "weak"
+    },
+    {
+     "id": "batch_2240_2",
+     "statement": "The host sets the waiting time, and it works in the whole channel.",
+     "line": 2240,
+     "page": 57,
+     "state": "older"
+    },
+    {
+     "id": "batch_2241",
+     "statement": "The first regular read behind batch reads ends the batch: it waits for the timer again.",
+     "line": 2241,
+     "page": 57,
+     "state": "older"
+    },
+    {
+     "id": "batch_2244",
+     "statement": "A batch read takes along all regular reads that wait, also those of other planes and ports.",
+     "line": 2244,
+     "page": 57,
+     "state": "weak"
+    }
+   ]
+  },
+  {
+   "id": "need/read_order",
+   "reference": "5.2.4, 5.3.1",
+   "checks": [
+    {
+     "id": "read_order_612",
+     "statement": "A port that takes no data does not stop the other ports on other planes.",
+     "line": 612,
+     "page": 16,
+     "state": "tested"
+    },
+    {
+     "id": "read_order_1461",
+     "statement": "Flash reads and ADMIN commands with the same ID are answered in order, in both directions.",
+     "line": 1461,
+     "page": 42,
+     "state": "tested"
+    },
+    {
+     "id": "read_order_2214",
+     "statement": "Reads with different IDs may overtake each other.",
+     "line": 2214,
+     "page": 57,
+     "state": "older"
+    },
+    {
+     "id": "read_order_2214_2",
+     "statement": "Reads with the same ID are answered in the order in which they were sent.",
+     "line": 2214,
+     "page": 57,
+     "state": "older"
+    },
+    {
+     "id": "read_order_2217",
+     "statement": "After a miss the page is sensed when the read before it in the same bank is done, one sense at a time.",
+     "line": 2217,
+     "page": 57,
+     "state": "older"
+    },
+    {
+     "id": "read_order_2219",
+     "statement": "Four ports that ask for ever new pages of one bank get its places in turn, none is shut out.",
+     "line": 2219,
+     "page": 57,
+     "state": "older"
+    },
+    {
+     "id": "read_order_2219_2",
+     "statement": "The senses of a bank come in the order of the requests.",
+     "line": 2219,
+     "page": 57,
+     "state": "older"
+    },
+    {
+     "id": "read_order_2221",
+     "statement": "Each bank keeps two pages; a third one takes the place of the first only after all beats asked of it have been delivered.",
+     "line": 2221,
+     "page": 57,
+     "state": "older"
+    },
+    {
+     "id": "read_order_2224",
+     "statement": "A hit in a page buffer is served at once, also while the plane senses another page.",
+     "line": 2224,
+     "page": 57,
+     "state": "older"
+    },
+    {
+     "id": "read_order_2224_2",
+     "statement": "A hit is served at once although an older command with another ID still waits at the same port.",
+     "line": 2224,
+     "page": 57,
+     "state": "no test"
+    }
+   ]
+  },
+  {
+   "id": "need/read_status",
+   "reference": "5.5, Table 12",
+   "checks": [
+    {
+     "id": "read_status_1437",
+     "statement": "RRESP is an error with every status but 0x0 and 0x5, and then no data are shown.",
+     "line": 1437,
+     "page": 42,
+     "state": "no result"
+    },
+    {
+     "id": "read_status_2322",
+     "statement": "0x1 for an address behind the capacity.",
+     "line": 2322,
+     "page": 59,
+     "state": "tested"
+    },
+    {
+     "id": "read_status_2325",
+     "statement": "0x1 for a block that has been taken out of use.",
+     "line": 2325,
+     "page": 59,
+     "state": "tested"
+    },
+    {
+     "id": "read_status_2327",
+     "statement": "0x2 while the core dies are not ready or EN is 0; the information names the reason.",
+     "line": 2327,
+     "page": 59,
+     "state": "tested"
+    },
+    {
+     "id": "read_status_2332",
+     "statement": "0x3 for a field that is not allowed.",
+     "line": 2332,
+     "page": 59,
+     "state": "tested"
+    },
+    {
+     "id": "read_status_2335",
+     "statement": "0x4 when a page can not be corrected; information 1 if the block was read more often than the limit, else 2.",
+     "line": 2335,
+     "page": 59,
+     "state": "tested"
+    },
+    {
+     "id": "read_status_2341",
+     "statement": "At the last stage every beat has its own status: good beats of a page are delivered beside beats with 0x4 (decision of 08:38).",
+     "line": 2341,
+     "page": 59,
+     "state": "older"
+    },
+    {
+     "id": "read_status_2352",
+     "statement": "0x5 when many cells were wrong but could be corrected; the data are good and are shown, information as with 0x4.",
+     "line": 2352,
+     "page": 59,
+     "state": "tested"
+    },
+    {
+     "id": "read_status_2380",
+     "statement": "0x6 when the host is to repeat the read with another stage.",
+     "line": 2380,
+     "page": 60,
+     "state": "tested"
+    },
+    {
+     "id": "read_status_2387",
+     "statement": "0x7 for a page that is erased, and it is not sensed.",
+     "line": 2387,
+     "page": 60,
+     "state": "tested"
+    },
+    {
+     "id": "read_status_2390",
+     "statement": "A read never takes a block out of use: lost pages get 0x4 and the others stay readable; 0x8 is not used for reads (decision of 06:37).",
+     "line": 2390,
+     "page": 60,
+     "state": "tested"
+    },
+    {
+     "id": "read_status_2401",
+     "statement": "0x9 with information 1 for new flash reads in severe throttling.",
+     "line": 2401,
+     "page": 60,
+     "state": "tested"
+    },
+    {
+     "id": "read_status_2408",
+     "statement": "0xA for a part of a page that is being written and has not arrived yet.",
+     "line": 2408,
+     "page": 60,
+     "state": "older"
+    },
+    {
+     "id": "read_status_5007",
+     "statement": "0x5 with information 1 also without a wrong cell when the block has been read more often than the limit.",
+     "line": 5007,
+     "page": 118,
+     "state": "tested"
+    }
+   ]
+  },
+  {
+   "id": "need/retry",
+   "reference": "5.5, 11.5.1.6",
+   "checks": [
+    {
+     "id": "retry_1389",
+     "statement": "A stage above the highest one gets 0x3.",
+     "line": 1389,
+     "page": 41,
+     "state": "tested"
+    },
+    {
+     "id": "retry_2226",
+     "statement": "A read with a high number of corrected errors (0x5) can be repeated, by the base die or by the host with a later stage.",
+     "line": 2226,
+     "page": 57,
+     "state": "no test"
+    },
+    {
+     "id": "retry_2226_2",
+     "statement": "The base die repeats by itself when it is set so, and the host never sees 0x6.",
+     "line": 2226,
+     "page": 57,
+     "state": "tested"
+    },
+    {
+     "id": "retry_2226_3",
+     "statement": "The host chooses with a register who repeats, and how many stages there are.",
+     "line": 2226,
+     "page": 57,
+     "state": "tested"
+    },
+    {
+     "id": "retry_2341",
+     "statement": "When the last stage has failed the answer is 0x4.",
+     "line": 2341,
+     "page": 59,
+     "state": "older"
+    },
+    {
+     "id": "retry_2380",
+     "statement": "0x6 names the stage with which the host shall read again.",
+     "line": 2380,
+     "page": 60,
+     "state": "tested"
+    },
+    {
+     "id": "retry_5086",
+     "statement": "A page is judged as a whole: below the last stage all its beats get 0x6, also those that look good (decision of 08:38).",
+     "line": 5086,
+     "page": 120,
+     "state": "tested"
+    },
+    {
+     "id": "retry_5094",
+     "statement": "A read with this stage is sensed again with it and brings the data.",
+     "line": 5094,
+     "page": 120,
+     "state": "tested"
+    }
+   ]
+  },
+  {
+   "id": "need/raw",
+   "reference": "5.4.3, Table 12",
+   "checks": [
+    {
+     "id": "raw_2305",
+     "statement": "A read that follows a write to the same address at the same port never gets the old data, also with another ID.",
+     "line": 2305,
+     "page": 59,
+     "state": "tested"
+    },
+    {
+     "id": "raw_2305_2",
+     "statement": "A write that follows a read of the same address does not change what this read gets.",
+     "line": 2305,
+     "page": 59,
+     "state": "no test"
+    },
+    {
+     "id": "raw_2305_3",
+     "statement": "After the program a read gets the data from the array, never an old copy from a buffer.",
+     "line": 2305,
+     "page": 59,
+     "state": "older"
+    },
+    {
+     "id": "raw_2305_4",
+     "statement": "Between two ports a read gets the new data from the answer to the write on (decision of 08:50: no order between ports before that).",
+     "line": 2305,
+     "page": 59,
+     "state": "older"
+    },
+    {
+     "id": "raw_2305_5",
+     "statement": "While pages are written again, reads show old or new contents, 0xA or 0x7, and never anything else with a good status.",
+     "line": 2305,
+     "page": 59,
+     "state": "tested"
+    },
+    {
+     "id": "raw_2307",
+     "statement": "A read of a piece that has been collected returns the new data.",
+     "line": 2307,
+     "page": 59,
+     "state": "tested"
+    },
+    {
+     "id": "raw_2309",
+     "statement": "A read behind a write that can not go on ends with 0xA after a bounded time (decision of 06:23).",
+     "line": 2309,
+     "page": 59,
+     "state": "tested"
+    },
+    {
+     "id": "raw_2309_2",
+     "statement": "A read of a piece that is still missing gets 0xA, decided for every 64 bytes.",
+     "line": 2309,
+     "page": 59,
+     "state": "tested"
+    }
+   ]
+  },
+  {
+   "id": "need/collect",
+   "reference": "5.4.1, 11.5.2.5",
+   "checks": [
+    {
+     "id": "collect_2270",
+     "statement": "The pieces of many pages may come mixed.",
+     "line": 2270,
+     "page": 58,
+     "state": "tested"
+    },
+    {
+     "id": "collect_2276",
+     "statement": "A page that is not complete in time gets 0x5, and all its commands get this answer.",
+     "line": 2276,
+     "page": 58,
+     "state": "tested"
+    },
+    {
+     "id": "collect_2276_2",
+     "statement": "The time counts from the first piece of the page; the answer comes neither too early nor much too late.",
+     "line": 2276,
+     "page": 58,
+     "state": "tested"
+    },
+    {
+     "id": "collect_2277",
+     "statement": "0 means no limit (decision R6).",
+     "line": 2277,
+     "page": 58,
+     "state": "tested"
+    },
+    {
+     "id": "collect_2277_2",
+     "statement": "The host sets the time.",
+     "line": 2277,
+     "page": 58,
+     "state": "tested"
+    },
+    {
+     "id": "collect_2278",
+     "statement": "A page that is complete never runs into the time limit, however long it waits for its plane.",
+     "line": 2278,
+     "page": 58,
+     "state": "tested"
+    },
+    {
+     "id": "collect_2477",
+     "statement": "Later pages of the block that wait behind the page that was too late get 0x6 with information 1 (decision W2).",
+     "line": 2477,
+     "page": 61,
+     "state": "tested"
+    },
+    {
+     "id": "collect_5174",
+     "statement": "After 0x5 the host can send the whole page again and gets 0x0.",
+     "line": 5174,
+     "page": 122,
+     "state": "tested"
+    }
+   ]
+  },
+  {
+   "id": "need/pending",
+   "reference": "11.5.2.4",
+   "checks": [
+    {
+     "id": "pending_2280",
+     "statement": "The host can set a lower maximum (WRCFG.MAX_UNITS).",
+     "line": 2280,
+     "page": 58,
+     "state": "tested"
+    },
+    {
+     "id": "pending_2452",
+     "statement": "So many units may wait in a channel; the first piece of one more gets 0x4.",
+     "line": 2452,
+     "page": 61,
+     "state": "tested"
+    },
+    {
+     "id": "pending_2954",
+     "statement": "Commands beyond the 992 that the channel can keep get 0x4, and those that wait are not disturbed (own limit; a host within MOCS = 256 never gets there).",
+     "line": 2954,
+     "page": 70,
+     "state": "tested"
+    },
+    {
+     "id": "pending_5158",
+     "statement": "The largest number of 4 KiB units that may wait is published in a register (MAXDLU = 64).",
+     "line": 5158,
+     "page": 121,
+     "state": "tested"
+    },
+    {
+     "id": "pending_5164",
+     "statement": "At the limit further pieces of the units that wait are still taken.",
+     "line": 5164,
+     "page": 122,
+     "state": "tested"
+    },
+    {
+     "id": "pending_5164_2",
+     "statement": "Units that wait can always be completed, also with 64-byte writes through the UCIe link.",
+     "line": 5164,
+     "page": 122,
+     "state": "weak"
+    },
+    {
+     "id": "pending_5167",
+     "statement": "As soon as one unit has been answered a new one is taken.",
+     "line": 5167,
+     "page": 122,
+     "state": "tested"
+    }
+   ]
+  },
+  {
+   "id": "need/write_order",
+   "reference": "11.5.2.2, 11.5.2.6",
+   "checks": [
+    {
+     "id": "write_order_2274",
+     "statement": "Page 0 begins the block again and erases it by itself.",
+     "line": 2274,
+     "page": 58,
+     "state": "tested"
+    },
+    {
+     "id": "write_order_2285",
+     "statement": "The pages of a block are programmed one after the other without a gap.",
+     "line": 2285,
+     "page": 58,
+     "state": "tested"
+    },
+    {
+     "id": "write_order_2285_2",
+     "statement": "The rules hold up to the end of a block of 1,024 pages: page 1,023 is the last one, then only page 0 is accepted.",
+     "line": 2285,
+     "page": 58,
+     "state": "tested"
+    },
+    {
+     "id": "write_order_2442",
+     "statement": "A piece that waits already gets 0x2.",
+     "line": 2442,
+     "page": 61,
+     "state": "tested"
+    },
+    {
+     "id": "write_order_2445",
+     "statement": "A refused write leaves the data that are there unharmed.",
+     "line": 2445,
+     "page": 61,
+     "state": "tested"
+    },
+    {
+     "id": "write_order_2477",
+     "statement": "A page that comes before its turn gets 0x6 with information 1, all its commands.",
+     "line": 2477,
+     "page": 61,
+     "state": "tested"
+    },
+    {
+     "id": "write_order_5145",
+     "statement": "A page that has been written gets 0x2.",
+     "line": 5145,
+     "page": 121,
+     "state": "tested"
+    },
+    {
+     "id": "write_order_5177",
+     "statement": "Several blocks can be written at the same time, each in its own order.",
+     "line": 5177,
+     "page": 122,
+     "state": "tested"
+    },
+    {
+     "id": "write_order_5178",
+     "statement": "The next page is accepted while the one before it still waits or is being programmed.",
+     "line": 5178,
+     "page": 122,
+     "state": "tested"
+    },
+    {
+     "id": "write_order_5181",
+     "statement": "After 0x6 with information 1 the host sends the missing page and then the refused pages again, and the block goes on where it stood.",
+     "line": 5181,
+     "page": 122,
+     "state": "tested"
+    },
+    {
+     "id": "write_order_5184",
+     "statement": "After a page 0 that was refused with 0x4 the later pages of the block are refused until page 0 comes again, with information 1, because no program has failed.",
+     "line": 5184,
+     "page": 122,
+     "state": "weak"
+    }
+   ]
+  },
+  {
+   "id": "need/program_fail",
+   "reference": "11.5.2.7",
+   "checks": [
+    {
+     "id": "program_fail_2498",
+     "statement": "When a program fails all commands of the page get 0x7.",
+     "line": 2498,
+     "page": 62,
+     "state": "tested"
+    },
+    {
+     "id": "program_fail_2502",
+     "statement": "All later pages of the block get 0x6 with information 2 until page 0 comes again.",
+     "line": 2502,
+     "page": 62,
+     "state": "tested"
+    },
+    {
+     "id": "program_fail_2509",
+     "statement": "The host starts again with page 0, and the block then lies on another physical block.",
+     "line": 2509,
+     "page": 62,
+     "state": "tested"
+    },
+    {
+     "id": "program_fail_2519",
+     "statement": "When no block is left page 0 gets 0x8 with information 1.",
+     "line": 2519,
+     "page": 62,
+     "state": "tested"
+    },
+    {
+     "id": "program_fail_2529",
+     "statement": "The host does not notice a failed erase as long as another block is left.",
+     "line": 2529,
+     "page": 62,
+     "state": "tested"
+    },
+    {
+     "id": "program_fail_2531",
+     "statement": "From then on all commands to this block get 0x1.",
+     "line": 2531,
+     "page": 62,
+     "state": "tested"
+    },
+    {
+     "id": "program_fail_5177",
+     "statement": "Other blocks are not harmed by a failure.",
+     "line": 5177,
+     "page": 122,
+     "state": "tested"
+    },
+    {
+     "id": "program_fail_5202",
+     "statement": "The pages before the failure can still be read.",
+     "line": 5202,
+     "page": 122,
+     "state": "tested"
+    }
+   ]
+  },
+  {
+   "id": "need/write_answer",
+   "reference": "5.4.1",
+   "checks": [
+    {
+     "id": "write_answer_612",
+     "statement": "A port that takes no answers holds up only itself.",
+     "line": 612,
+     "page": 16,
+     "state": "tested"
+    },
+    {
+     "id": "write_answer_1449",
+     "statement": "No answer comes before the last beat of its burst.",
+     "line": 1449,
+     "page": 42,
+     "state": "no result"
+    },
+    {
+     "id": "write_answer_1452",
+     "statement": "BID, type, status and BRESP are right; BRESP is an error with every status but 0x0.",
+     "line": 1452,
+     "page": 42,
+     "state": "no result"
+    },
+    {
+     "id": "write_answer_1461",
+     "statement": "Commands with the same ID are answered in order, others may overtake them.",
+     "line": 1461,
+     "page": 42,
+     "state": "tested"
+    },
+    {
+     "id": "write_answer_2266",
+     "statement": "Every write command gets exactly one answer, whatever its length.",
+     "line": 2266,
+     "page": 58,
+     "state": "no result"
+    },
+    {
+     "id": "write_answer_2269",
+     "statement": "0x0 comes only after the data have been written to the core die.",
+     "line": 2269,
+     "page": 58,
+     "state": "tested"
+    },
+    {
+     "id": "write_answer_2437",
+     "statement": "0x1 for an address behind the capacity.",
+     "line": 2437,
+     "page": 61,
+     "state": "tested"
+    },
+    {
+     "id": "write_answer_2447",
+     "statement": "Commands that are refused are answered in their turn, too.",
+     "line": 2447,
+     "page": 61,
+     "state": "tested"
+    },
+    {
+     "id": "write_answer_2463",
+     "statement": "All commands of a page get the same status.",
+     "line": 2463,
+     "page": 61,
+     "state": "no result"
+    },
+    {
+     "id": "write_answer_2537",
+     "statement": "0x9 with information 1 for writes in severe throttling.",
+     "line": 2537,
+     "page": 62,
+     "state": "tested"
+    }
+   ]
+  },
+  {
+   "id": "need/ecc",
+   "reference": "4.4, Table 33",
+   "checks": [
+    {
+     "id": "ecc_695",
+     "statement": "Up to 6 wrong cells in a stored word of 64 bytes are corrected and the host gets the right data.",
+     "line": 695,
+     "page": 19,
+     "state": "older"
+    },
+    {
+     "id": "ecc_695_2",
+     "statement": "What is written into the array is the code word of the host's data, so what the write path encodes the read path can decode.",
+     "line": 695,
+     "page": 19,
+     "state": "tested"
+    },
+    {
+     "id": "ecc_696",
+     "statement": "A page that no level can bring back is reported once: to the block management and in the error log with its address.",
+     "line": 696,
+     "page": 19,
+     "state": "tested"
+    },
+    {
+     "id": "ecc_2341",
+     "statement": "A word that cannot be corrected is answered with 0x4, and its data are not shown.",
+     "line": 2341,
+     "page": 59,
+     "state": "tested"
+    },
+    {
+     "id": "ecc_2352",
+     "statement": "Data that needed many corrections are answered with 0x5, info 2, and are valid.",
+     "line": 2352,
+     "page": 59,
+     "state": "tested"
+    },
+    {
+     "id": "ecc_2380",
+     "statement": "If the read level does not fit, the base die reads the page again at other levels, or tells the host with 0x6 which stage to ask for next.",
+     "line": 2380,
+     "page": 60,
+     "state": "tested"
+    },
+    {
+     "id": "ecc_2387",
+     "statement": "A page that is erased is answered with 0x7, and a page that was programmed is never taken for an erased one.",
+     "line": 2387,
+     "page": 60,
+     "state": "older"
+    },
+    {
+     "id": "ecc_4617",
+     "statement": "Not more than 1 wrong bit in 10^16 reaches the host unnoticed or uncorrected, with data 24 hours old at 85 C.",
+     "line": 4617,
+     "page": 106,
+     "state": "weak"
+    }
+   ]
+  },
+  {
+   "id": "need/nand_cmd",
+   "reference": "4.4",
+   "checks": [
+    {
+     "id": "nand_cmd_694",
+     "statement": "Every command arrives at the pins of the core dies with the right operation, plane, block, page and read level.",
+     "line": 694,
+     "page": 19,
+     "state": "older"
+    },
+    {
+     "id": "nand_cmd_694_2",
+     "statement": "The rules of the core dies are kept: no command to a busy plane, pages programmed in order and only when erased, no block that does not exist.",
+     "line": 694,
+     "page": 19,
+     "state": "older"
+    },
+    {
+     "id": "nand_cmd_698",
+     "statement": "Data of different planes never mix or collide on the channels to the core dies.",
+     "line": 698,
+     "page": 19,
+     "state": "older"
+    },
+    {
+     "id": "nand_cmd_698_2",
+     "statement": "Not more planes program or erase at the same time than the registers allow.",
+     "line": 698,
+     "page": 19,
+     "state": "tested"
+    },
+    {
+     "id": "nand_cmd_698_3",
+     "statement": "Reads go first, but a program or erase that waits is passed by at most 17 reads.",
+     "line": 698,
+     "page": 19,
+     "state": "older"
+    },
+    {
+     "id": "nand_cmd_699",
+     "statement": "A program or erase that the core die reports as failed is noticed and answered: 0x7 for the page, 0x6 for the pages behind it, another block with the next page 0.",
+     "line": 699,
+     "page": 19,
+     "state": "tested"
+    }
+   ]
+  },
+  {
+   "id": "need/read_count",
+   "reference": "4.1, 4.4, 11.5",
+   "checks": [
+    {
+     "id": "read_count_702",
+     "statement": "Counts outlive resets of the base die, and an orderly stop saves them.",
+     "line": 702,
+     "page": 19,
+     "state": "tested"
+    },
+    {
+     "id": "read_count_702_2",
+     "statement": "Every sense of a page counts 1 for the physical block that was read, also at the end of the scale and with reads of all planes at once.",
+     "line": 702,
+     "page": 19,
+     "state": "tested"
+    },
+    {
+     "id": "read_count_5004",
+     "statement": "When a block has been written anew its count starts at 0 again.",
+     "line": 5004,
+     "page": 118,
+     "state": "tested"
+    },
+    {
+     "id": "read_count_5006",
+     "statement": "The host can read the read count of every block with a command (here register 0x10000 + 8 x block).",
+     "line": 5006,
+     "page": 118,
+     "state": "tested"
+    },
+    {
+     "id": "read_count_5006_2",
+     "statement": "The limit is a register; a block that is over a lowered limit is reported after at most 64 more reads.",
+     "line": 5006,
+     "page": 118,
+     "state": "tested"
+    },
+    {
+     "id": "read_count_5007",
+     "statement": "The host is told in the status that a block has been read too often: 0x5 info 1 with good data, 0x4 info 1 if the word is lost.",
+     "line": 5007,
+     "page": 118,
+     "state": "tested"
+    }
+   ]
+  },
+  {
+   "id": "need/bad_blocks",
+   "reference": "4.1, 11.5.2.8",
+   "checks": [
+    {
+     "id": "bad_blocks_560",
+     "statement": "A block whose program or erase has failed is left, and a spare block takes its place without the host doing more than writing again from page 0.",
+     "line": 560,
+     "page": 15,
+     "state": "tested"
+    },
+    {
+     "id": "bad_blocks_560_2",
+     "statement": "Blocks that the maker has marked as bad are never programmed, erased or given to the host.",
+     "line": 560,
+     "page": 15,
+     "state": "tested"
+    },
+    {
+     "id": "bad_blocks_2527",
+     "statement": "Every later command to that block is answered with 0x1, also if its pages still lie in the buffers.",
+     "line": 2527,
+     "page": 62,
+     "state": "tested"
+    },
+    {
+     "id": "bad_blocks_2529",
+     "statement": "Only when a plane has no spare block left the write is answered with 0x8, info 1 (one block of capacity).",
+     "line": 2529,
+     "page": 62,
+     "state": "tested"
+    },
+    {
+     "id": "bad_blocks_2529_2",
+     "statement": "The host is warned before the capacity shrinks: event and interrupt when a plane has used its last spare block, and the register SPARE.",
+     "line": 2529,
+     "page": 62,
+     "state": "weak"
+    },
+    {
+     "id": "bad_blocks_5103",
+     "statement": "A read never takes a block away from the host; blocks that lose pages are given up at the next page 0, after another one has been looked for.",
+     "line": 5103,
+     "page": 120,
+     "state": "tested"
+    },
+    {
+     "id": "bad_blocks_5213",
+     "statement": "A healthy block is not given up because no block is free at the moment: 0x4, and the write succeeds later.",
+     "line": 5213,
+     "page": 123,
+     "state": "tested"
+    },
+    {
+     "id": "bad_blocks_5217",
+     "statement": "Bad and retired blocks are still known after the power was away, with or without an orderly stop.",
+     "line": 5217,
+     "page": 123,
+     "state": "tested"
+    }
+   ]
+  },
+  {
+   "id": "need/reduced",
+   "reference": "5.2.4.7, 11.5.1.8",
+   "checks": [
+    {
+     "id": "reduced_1857",
+     "statement": "It covers all blocks of the channel: 8,192 bits in 16 beats at the size of the product.",
+     "line": 1857,
+     "page": 50,
+     "state": "tested"
+    },
+    {
+     "id": "reduced_1858",
+     "statement": "After a power cycle the bitmap shows the same blocks.",
+     "line": 1858,
+     "page": 50,
+     "state": "tested"
+    },
+    {
+     "id": "reduced_1899",
+     "statement": "A type of report that does not exist is answered with 0x1.",
+     "line": 1899,
+     "page": 50,
+     "state": "tested"
+    },
+    {
+     "id": "reduced_1901",
+     "statement": "A wrong start or length is answered with 0x2.",
+     "line": 1901,
+     "page": 50,
+     "state": "tested"
+    },
+    {
+     "id": "reduced_1921",
+     "statement": "The bitmap has one bit per block, bit 0 of the first word is block 0, 1 means unusable.",
+     "line": 1921,
+     "page": 51,
+     "state": "tested"
+    },
+    {
+     "id": "reduced_3310",
+     "statement": "REDCAP bit 0 is 1 as soon as a block has been retired, else 0.",
+     "line": 3310,
+     "page": 76,
+     "state": "tested"
+    }
+   ]
+  },
+  {
+   "id": "need/wear",
+   "reference": "11.4",
+   "checks": [
+    {
+     "id": "wear_3067",
+     "statement": "The reserved values of WLS (00 and 11) are not taken over.",
+     "line": 3067,
+     "page": 72,
+     "state": "tested"
+    },
+    {
+     "id": "wear_3069",
+     "statement": "With BLKCFG.WLS = 01 every rewrite of a block takes the free block of the plane that has been erased least.",
+     "line": 3069,
+     "page": 72,
+     "state": "tested"
+    },
+    {
+     "id": "wear_3071",
+     "statement": "With BLKCFG.WLS = 10 a block of the host stays in its physical block, the host levels the wear.",
+     "line": 3071,
+     "page": 72,
+     "state": "tested"
+    },
+    {
+     "id": "wear_3295",
+     "statement": "MAXPEC shows the rated number of program/erase cycles and cannot be written.",
+     "line": 3295,
+     "page": 76,
+     "state": "tested"
+    },
+    {
+     "id": "wear_3304",
+     "statement": "AVGPEC shows the average number of cycles over all blocks of the channel, so the host can compare it with MAXPEC.",
+     "line": 3304,
+     "page": 76,
+     "state": "tested"
+    },
+    {
+     "id": "wear_4621",
+     "statement": "The number of erases of every block is kept over a stop, a reset and a loss of power.",
+     "line": 4621,
+     "page": 106,
+     "state": "older"
+    },
+    {
+     "id": "wear_4958",
+     "statement": "The base die copies no data and collects no garbage: one rewrite costs one erase, and nothing else is programmed.",
+     "line": 4958,
+     "page": 117,
+     "state": "tested"
+    }
+   ]
+  },
+  {
+   "id": "need/zones",
+   "reference": "5.2.4.6, 11.4.1",
+   "checks": [
+    {
+     "id": "zones_1764",
+     "statement": "Exchange of zones works only if the host levels the wear (WLS = 10b); else 0x5 and nothing happens.",
+     "line": 1764,
+     "page": 48,
+     "state": "tested"
+    },
+    {
+     "id": "zones_1766",
+     "statement": "Two zones change places: only the mapping changes, no data move, and both are empty until the host has written them again.",
+     "line": 1766,
+     "page": 48,
+     "state": "tested"
+    },
+    {
+     "id": "zones_1811",
+     "statement": "One command can exchange up to 16 pairs, one after the other in the order of the list.",
+     "line": 1811,
+     "page": 49,
+     "state": "tested"
+    },
+    {
+     "id": "zones_1835",
+     "statement": "A zone number that does not exist, or one that stands in two pairs, gives 0x1, and not one pair is exchanged.",
+     "line": 1835,
+     "page": 49,
+     "state": "tested"
+    },
+    {
+     "id": "zones_1837",
+     "statement": "A wrong type of exchange gives 0x2.",
+     "line": 1837,
+     "page": 49,
+     "state": "tested"
+    },
+    {
+     "id": "zones_4964",
+     "statement": "The capacity is cut into zones of equal size; their number and size stand in ZONES and ZONESZ.",
+     "line": 4964,
+     "page": 117,
+     "state": "tested"
+    },
+    {
+     "id": "zones_4965",
+     "statement": "The host can read the number of cycles of every zone (0x400 + 4 x zone), so it can decide which zones to exchange.",
+     "line": 4965,
+     "page": 117,
+     "state": "tested"
+    },
+    {
+     "id": "zones_4969",
+     "statement": "Reads that were asked before an exchange get the old contents or none, reads after it wait; nobody ever gets the data of the other zone, also when a reset cuts the exchange.",
+     "line": 4969,
+     "page": 117,
+     "state": "tested"
+    }
+   ]
+  },
+  {
+   "id": "need/refresh",
+   "reference": "11.5, Table 33",
+   "checks": [
+    {
+     "id": "refresh_4607",
+     "statement": "The base die's own saved tables are written anew before their 24 hours are over.",
+     "line": 4607,
+     "page": 106,
+     "state": "weak"
+    },
+    {
+     "id": "refresh_4996",
+     "statement": "During a rewrite with KEEP the old contents can be read without a gap, also if a program fails on the way.",
+     "line": 4996,
+     "page": 118,
+     "state": "tested"
+    },
+    {
+     "id": "refresh_5001",
+     "statement": "The time the core dies hold data with power on and with power off is published by the maker.",
+     "line": 5001,
+     "page": 118,
+     "state": "no test"
+    },
+    {
+     "id": "refresh_5004",
+     "statement": "Writing a block anew gives the new data, and its read count starts again.",
+     "line": 5004,
+     "page": 118,
+     "state": "tested"
+    },
+    {
+     "id": "refresh_5007",
+     "statement": "The host learns which blocks have to be written anew: status 0x5, an entry in the error log, an interrupt, and maps of all such blocks.",
+     "line": 5007,
+     "page": 118,
+     "state": "weak"
+    }
+   ]
+  },
+  {
+   "id": "need/nand_init",
+   "reference": "4.4, 7.4",
+   "checks": [
+    {
+     "id": "nand_init_560",
+     "statement": "A complete channel works on core dies that have bad blocks from the maker.",
+     "line": 560,
+     "page": 15,
+     "state": "older"
+    },
+    {
+     "id": "nand_init_700",
+     "statement": "A table block that does not answer at one start and answers again at a later one does no harm: its old copy is never taken for valid.",
+     "line": 700,
+     "page": 19,
+     "state": "no result"
+    },
+    {
+     "id": "nand_init_700_2",
+     "statement": "If the power goes at any moment, or a saved copy is damaged, the newest whole copy is used, and contents of an older time are never taken for valid.",
+     "line": 700,
+     "page": 19,
+     "state": "older"
+    },
+    {
+     "id": "nand_init_700_3",
+     "statement": "On a new device the marks of the maker are read, and the tables are made from them.",
+     "line": 700,
+     "page": 19,
+     "state": "older"
+    },
+    {
+     "id": "nand_init_2968",
+     "statement": "The start takes no longer than BUCCAP.TO says (500 ms), also at the size of the product.",
+     "line": 2968,
+     "page": 70,
+     "state": "older"
+    },
+    {
+     "id": "nand_init_3088",
+     "statement": "If the core dies do not answer, the start ends with the bit BUCFS and without RDY; the other channels still come up.",
+     "line": 3088,
+     "page": 72,
+     "state": "older"
+    },
+    {
+     "id": "nand_init_3094",
+     "statement": "Ready (BUCSTS.RDY, and the pin READY of the die) comes only when the start is over; before that a flash command is refused with 0x2 or 0xD, info 2.",
+     "line": 3094,
+     "page": 72,
+     "state": "tested"
+    },
+    {
+     "id": "nand_init_3551",
+     "statement": "After power-up every core die is reset, and it gets no command before it says that it is ready.",
+     "line": 3551,
+     "page": 82,
+     "state": "older"
+    },
+    {
+     "id": "nand_init_3607",
+     "statement": "CATTRIP stays low until the start is over.",
+     "line": 3607,
+     "page": 84,
+     "state": "tested"
+    },
+    {
+     "id": "nand_init_5217",
+     "statement": "After an orderly stop and a loss of power the tables come back and all data are readable.",
+     "line": 5217,
+     "page": 123,
+     "state": "older"
+    }
+   ]
+  },
+  {
+   "id": "need/tsv",
+   "reference": "4.1, 4.4",
+   "checks": []
+  },
+  {
+   "id": "need/admin_feature",
+   "reference": "5.2.4.1, 5.2.4.2",
+   "checks": [
+    {
+     "id": "admin_feature_1488",
+     "statement": "An opcode that table 9 does not have, a known one on the wrong AXI channel, or a command of type 01 or 11 gets 0x3, and nothing starts.",
+     "line": 1488,
+     "page": 43,
+     "state": "tested"
+    },
+    {
+     "id": "admin_feature_1495",
+     "statement": "Set Feature writes a register, Get Feature reads it back.",
+     "line": 1495,
+     "page": 43,
+     "state": "tested"
+    },
+    {
+     "id": "admin_feature_1520",
+     "statement": "Set Feature on a register that does not exist gives 0x1.",
+     "line": 1520,
+     "page": 43,
+     "state": "tested"
+    },
+    {
+     "id": "admin_feature_1521",
+     "statement": "Set Feature with a value that is not allowed gives 0x2, and the register keeps its value.",
+     "line": 1521,
+     "page": 43,
+     "state": "tested"
+    },
+    {
+     "id": "admin_feature_1522",
+     "statement": "Set Feature on a register that can only be read gives 0x3.",
+     "line": 1522,
+     "page": 43,
+     "state": "tested"
+    },
+    {
+     "id": "admin_feature_1565",
+     "statement": "Get Feature on a register that does not exist gives 0x1.",
+     "line": 1565,
+     "page": 44,
+     "state": "tested"
+    }
+   ]
+  },
+  {
+   "id": "need/admin_erase",
+   "reference": "5.2.4.3, 12.2",
+   "checks": [
+    {
+     "id": "admin_erase_1586",
+     "statement": "CT = 00 or 01 erases everything, CT = 10 exactly the zones of the bitmap.",
+     "line": 1586,
+     "page": 45,
+     "state": "tested"
+    },
+    {
+     "id": "admin_erase_1621",
+     "statement": "What became of a Secure Erase can be seen after a stop or a reset: complete only if every block has been erased, else cut short. After a loss of power there is no record of it.",
+     "line": 1621,
+     "page": 45,
+     "state": "tested"
+    },
+    {
+     "id": "admin_erase_1622",
+     "statement": "SES = 10 (cryptographic erase) and CT = 11 (scratchpad memory) are not built: they get 0x1, as the reserved SES = 11. SES = 00 erases nothing.",
+     "line": 1622,
+     "page": 45,
+     "state": "tested"
+    },
+    {
+     "id": "admin_erase_1624",
+     "statement": "An empty bitmap or one with zones that do not exist gives 0x2.",
+     "line": 1624,
+     "page": 45,
+     "state": "tested"
+    },
+    {
+     "id": "admin_erase_1625",
+     "statement": "A second Secure Erase while one runs gives 0x3.",
+     "line": 1625,
+     "page": 45,
+     "state": "tested"
+    },
+    {
+     "id": "admin_erase_1625_2",
+     "statement": "Reads, writes and other ADMIN commands go on while a Secure Erase runs; only the zones that are being erased are blank.",
+     "line": 1625,
+     "page": 45,
+     "state": "tested"
+    },
+    {
+     "id": "admin_erase_1627",
+     "statement": "The answer 0x0 comes at the start; the end, a failure and an erase that was cut short are seen in JOB, an event and an interrupt.",
+     "line": 1627,
+     "page": 45,
+     "state": "tested"
+    },
+    {
+     "id": "admin_erase_5267",
+     "statement": "After it no old data are left in the array: every block is erased, also the spare ones and those the host has lost.",
+     "line": 5267,
+     "page": 124,
+     "state": "tested"
+    },
+    {
+     "id": "admin_erase_5268",
+     "statement": "After it no old data come from the read buffers or the write path of the base die.",
+     "line": 5268,
+     "page": 124,
+     "state": "tested"
+    }
+   ]
+  },
+  {
+   "id": "need/admin_log",
+   "reference": "5.2.4.4",
+   "checks": [
+    {
+     "id": "admin_log_1647",
+     "statement": "The smart log shows the health counters: reads, corrections, lost pages, failures, erases, spare blocks, time.",
+     "line": 1647,
+     "page": 46,
+     "state": "weak"
+    },
+    {
+     "id": "admin_log_1648",
+     "statement": "The error log holds every error once: what happened, at which address and, for failed programs and erases, in which physical block, also when many come in one cycle.",
+     "line": 1648,
+     "page": 46,
+     "state": "tested"
+    },
+    {
+     "id": "admin_log_1648_2",
+     "statement": "The logs are still there after a reset, also after one that comes before the first start is over; only a loss of power clears them.",
+     "line": 1648,
+     "page": 46,
+     "state": "tested"
+    },
+    {
+     "id": "admin_log_1649",
+     "statement": "The log of the UCIe link holds the events of the link with their time.",
+     "line": 1649,
+     "page": 46,
+     "state": "tested"
+    },
+    {
+     "id": "admin_log_1650",
+     "statement": "Snapshots of the telemetry are taken in the set interval, the last 16 are kept, and the sizes in SMSZ, VSTSZ, ESZ and ENC are those of the logs.",
+     "line": 1650,
+     "page": 46,
+     "state": "tested"
+    },
+    {
+     "id": "admin_log_1676",
+     "statement": "A log page that does not exist gives 0x1.",
+     "line": 1676,
+     "page": 46,
+     "state": "tested"
+    },
+    {
+     "id": "admin_log_1678",
+     "statement": "A wrong offset or length gives 0x2.",
+     "line": 1678,
+     "page": 46,
+     "state": "tested"
+    },
+    {
+     "id": "admin_log_1679",
+     "statement": "A log without a valid entry gives 0x3.",
+     "line": 1679,
+     "page": 46,
+     "state": "tested"
+    }
+   ]
+  },
+  {
+   "id": "need/admin_bist",
+   "reference": "5.2.4.5, 8.9",
+   "checks": [
+    {
+     "id": "admin_bist_1697",
+     "statement": "There is no self test: every type of the BIST command gets 0x1, and nothing starts.",
+     "line": 1697,
+     "page": 47,
+     "state": "tested"
+    }
+   ]
+  },
+  {
+   "id": "need/admin_ucie",
+   "reference": "Table 9",
+   "checks": [
+    {
+     "id": "admin_ucie_1486",
+     "statement": "The command delivers the eight counters of the link in one beat, and a wrong length gives 0x2.",
+     "line": 1486,
+     "page": 43,
+     "state": "tested"
+    },
+    {
+     "id": "admin_ucie_1486_2",
+     "statement": "The numbers are those of the real link: flits, CRC errors, retries, retrainings as they happened.",
+     "line": 1486,
+     "page": 43,
+     "state": "weak"
+    }
+   ]
+  },
+  {
+   "id": "need/admin_reg",
+   "reference": "5.2.4.8, 5.2.4.9",
+   "checks": [
+    {
+     "id": "admin_reg_1627",
+     "statement": "If a part inside the base die does not answer, the command gets 0x4 (info 3) after a time limit, and all other commands go on.",
+     "line": 1627,
+     "page": 45,
+     "state": "tested"
+    },
+    {
+     "id": "admin_reg_1933",
+     "statement": "Every register of table 16 can be read and written with ADMIN 0x20 over the main band.",
+     "line": 1933,
+     "page": 51,
+     "state": "tested"
+    },
+    {
+     "id": "admin_reg_1941",
+     "statement": "An offset that does not exist, or AxADDR[9:8] not 00, gives 0x1 and writes nothing.",
+     "line": 1941,
+     "page": 51,
+     "state": "tested"
+    },
+    {
+     "id": "admin_reg_1951",
+     "statement": "With AxUSER[2] = 0 the always-on registers of table 15 are reached over the main band, with the same values as over the sideband.",
+     "line": 1951,
+     "page": 51,
+     "state": "weak"
+    },
+    {
+     "id": "admin_reg_1970",
+     "statement": "A burst reads or writes neighbouring registers, one per beat, each with a status of its own.",
+     "line": 1970,
+     "page": 52,
+     "state": "tested"
+    },
+    {
+     "id": "admin_reg_2926",
+     "statement": "The same register can be used by all ports and by the sideband at the same time; every read gives a value that was written.",
+     "line": 2926,
+     "page": 69,
+     "state": "tested"
+    }
+   ]
+  },
+  {
+   "id": "need/geometry",
+   "reference": "5.7",
+   "checks": [
+    {
+     "id": "geometry_2562",
+     "statement": "The registers show the geometry of the channel: 4 core dies, 32 planes each, 1,024 pages of 64 beats, step between pages of one block 128.",
+     "line": 2562,
+     "page": 63,
+     "state": "tested"
+    },
+    {
+     "id": "geometry_2573",
+     "statement": "A host that computes its page addresses from these registers can fill blocks in order: every page is accepted.",
+     "line": 2573,
+     "page": 63,
+     "state": "older"
+    },
+    {
+     "id": "geometry_2576",
+     "statement": "After a failure or for a refresh the host can write one block again from page 0 with L2 + k x R5.",
+     "line": 2576,
+     "page": 63,
+     "state": "older"
+    }
+   ]
+  },
+  {
+   "id": "need/mmio",
+   "reference": "5.9.2, Table 16",
+   "checks": [
+    {
+     "id": "mmio_2882",
+     "statement": "All registers of table 16 are at their offsets, with the reset value, the fields and the access rights that the table gives.",
+     "line": 2882,
+     "page": 68,
+     "state": "tested"
+    },
+    {
+     "id": "mmio_2926",
+     "statement": "They can be read and written over the main band and over the sideband, with the same effect.",
+     "line": 2926,
+     "page": 69,
+     "state": "tested"
+    },
+    {
+     "id": "mmio_2954",
+     "statement": "256 commands can be under way at the same time, as BUCCAP.MOCS says.",
+     "line": 2954,
+     "page": 70,
+     "state": "older"
+    },
+    {
+     "id": "mmio_3033",
+     "statement": "The host may change settings while commands run (wear levelling, KEEP, limits, read retry, time to collect a page): no data are harmed, and a page never sees two rules.",
+     "line": 3033,
+     "page": 71,
+     "state": "tested"
+    },
+    {
+     "id": "mmio_3038",
+     "statement": "BUCC takes only values that BUCCAP allows; a write with a forbidden value changes nothing in that field.",
+     "line": 3038,
+     "page": 71,
+     "state": "tested"
+    },
+    {
+     "id": "mmio_3082",
+     "statement": "EN = 1 lets flash commands in; EN = 0 is an orderly stop, its end is shown in SHST, and then the power may go.",
+     "line": 3082,
+     "page": 72,
+     "state": "tested"
+    },
+    {
+     "id": "mmio_3094",
+     "statement": "RDY is 1 when the start is over and the channel can work, and 0 in severe throttling and shutdown.",
+     "line": 3094,
+     "page": 72,
+     "state": "tested"
+    },
+    {
+     "id": "mmio_3111",
+     "statement": "A write to BUCR with the key starts the reset of its type, and only with the key; the key reads as 0, type 11 does nothing.",
+     "line": 3111,
+     "page": 73,
+     "state": "tested"
+    },
+    {
+     "id": "mmio_3130",
+     "statement": "TMON.LTMS is 1 in light throttling and 0 else.",
+     "line": 3130,
+     "page": 73,
+     "state": "tested"
+    },
+    {
+     "id": "mmio_3137",
+     "statement": "TMON.CES stays 1 after a CATTRIP over every reset, until the host clears it or the power goes.",
+     "line": 3137,
+     "page": 73,
+     "state": "tested"
+    },
+    {
+     "id": "mmio_3189",
+     "statement": "The sizes in FIOSZA1 to 4 add up to the capacity of the channel, and an address behind it gives 0x1.",
+     "line": 3189,
+     "page": 74,
+     "state": "tested"
+    },
+    {
+     "id": "mmio_3266",
+     "statement": "The two timers in use (0x100 time to collect a page, 0x104 longest wait of regular reads for each other) count in the unit that is written with them, also at the ends of the scale.",
+     "line": 3266,
+     "page": 75,
+     "state": "tested"
+    },
+    {
+     "id": "mmio_3320",
+     "statement": "The thresholds and enable bits of TTTEMP take effect: light throttling from LTT, severe from STT, back to normal at RTT.",
+     "line": 3320,
+     "page": 76,
+     "state": "tested"
+    },
+    {
+     "id": "mmio_3770",
+     "statement": "LOCKOUT, once written with 0x01, stays 1 over all resets, until the power goes.",
+     "line": 3770,
+     "page": 89,
+     "state": "tested"
+    },
+    {
+     "id": "mmio_5171",
+     "statement": "The time to collect the 64 beats of a page has an effect: a page that is not complete in time gets 0x5 and does not block the others.",
+     "line": 5171,
+     "page": 122,
+     "state": "tested"
+    }
+   ]
+  },
+  {
+   "id": "need/always_on",
+   "reference": "5.9.1, Table 15",
+   "checks": [
+    {
+     "id": "always_on_786",
+     "statement": "The pins STRAP[3:0] and CHIPID[2:0] reach the die: taken over at the start and readable in register 0x244.",
+     "line": 786,
+     "page": 20,
+     "state": "older"
+    },
+    {
+     "id": "always_on_2661",
+     "statement": "The always-on registers are reached only with addr[23:20] = 0xF; anything else gets \"unsupported request\".",
+     "line": 2661,
+     "page": 65,
+     "state": "older"
+    },
+    {
+     "id": "always_on_2662",
+     "statement": "Every register of table 15 is at its offset with its value, reserved places read 0, and only writable bits change.",
+     "line": 2662,
+     "page": 65,
+     "state": "older"
+    },
+    {
+     "id": "always_on_2709",
+     "statement": "STS tells whether the channel is ready for registers and for IO commands: 0x01 before the start, 0x61 when it runs, 0x41 when it cannot.",
+     "line": 2709,
+     "page": 66,
+     "state": "older"
+    },
+    {
+     "id": "always_on_2721",
+     "statement": "The registers answer at any time: before the core supplies are there, in a reset and beside a channel that hangs.",
+     "line": 2721,
+     "page": 66,
+     "state": "older"
+    },
+    {
+     "id": "always_on_2744",
+     "statement": "MADDR moves the MMIO registers of a channel to the address that the host has written.",
+     "line": 2744,
+     "page": 66,
+     "state": "older"
+    },
+    {
+     "id": "always_on_2756",
+     "statement": "PMCSR and PMC in PCAP can be written and read back.",
+     "line": 2756,
+     "page": 66,
+     "state": "older"
+    },
+    {
+     "id": "always_on_2867",
+     "statement": "VPR points to the list of voltages, and every entry has the format of 7.5 (tens, ones, tenths, hundredths).",
+     "line": 2867,
+     "page": 68,
+     "state": "older"
+    },
+    {
+     "id": "always_on_2926",
+     "statement": "All always-on and MMIO registers are reached over the main band and over the sideband, with the same contents.",
+     "line": 2926,
+     "page": 69,
+     "state": "tested"
+    }
+   ]
+  },
+  {
+   "id": "need/sideband",
+   "reference": "5.8",
+   "checks": [
+    {
+     "id": "sideband_2585",
+     "statement": "The sideband works on its own: main link down, main band in reset, channel silent.",
+     "line": 2585,
+     "page": 63,
+     "state": "older"
+    },
+    {
+     "id": "sideband_2598",
+     "statement": "Register packets and messages of the adapter share the wire: none gets lost, none is made up, all credits come back.",
+     "line": 2598,
+     "page": 63,
+     "state": "tested"
+    },
+    {
+     "id": "sideband_2607",
+     "statement": "The protocol layer reaches registers of the other die through mailbox registers in the adapter.",
+     "line": 2607,
+     "page": 64,
+     "state": "no test"
+    },
+    {
+     "id": "sideband_2613",
+     "statement": "Every register access of 32 or 64 bits, configuration or memory, gets exactly one completion with the right data, bytes and status.",
+     "line": 2613,
+     "page": 64,
+     "state": "older"
+    },
+    {
+     "id": "sideband_2619",
+     "statement": "Unknown addresses, opcodes and poisoned data get \"unsupported request\"; packets with a wrong parity are dropped and reported.",
+     "line": 2619,
+     "page": 64,
+     "state": "tested"
+    }
+   ]
+  },
+  {
+   "id": "need/irq",
+   "reference": "Table 11",
+   "checks": [
+    {
+     "id": "irq_2137",
+     "statement": "The host clears causes one by one; a cause that comes in the same cycle is not lost.",
+     "line": 2137,
+     "page": 55,
+     "state": "tested"
+    },
+    {
+     "id": "irq_2137_2",
+     "statement": "The interrupt of a channel is high exactly as long as a cause is set that the mask lets through.",
+     "line": 2137,
+     "page": 55,
+     "state": "tested"
+    },
+    {
+     "id": "irq_2137_3",
+     "statement": "The interrupt works without the main link, falls in a reset of the channel and comes back if the cause is still there.",
+     "line": 2137,
+     "page": 55,
+     "state": "older"
+    },
+    {
+     "id": "irq_2137_4",
+     "statement": "The level reaches the host for each channel on its own; a lost message is made up for.",
+     "line": 2137,
+     "page": 55,
+     "state": "older"
+    },
+    {
+     "id": "irq_2137_5",
+     "statement": "With the real registers: start, link error and heat raise the interrupt at the host, clearing the cause ends it.",
+     "line": 2137,
+     "page": 55,
+     "state": "no result"
+    }
+   ]
+  },
+  {
+   "id": "need/resets",
+   "reference": "7.3",
+   "checks": [
+    {
+     "id": "resets_771",
+     "statement": "RESETBD_n resets every channel but not the sideband and the always-on registers; RESETSB_n resets everything.",
+     "line": 771,
+     "page": 20,
+     "state": "tested"
+    },
+    {
+     "id": "resets_3509",
+     "statement": "After a reset at any moment every answered write can be read; what was under way is old or new, never something else.",
+     "line": 3509,
+     "page": 82,
+     "state": "tested"
+    },
+    {
+     "id": "resets_3511",
+     "statement": "After a reset the die starts by itself and shows READY and the ready bit again.",
+     "line": 3511,
+     "page": 82,
+     "state": "older"
+    },
+    {
+     "id": "resets_3524",
+     "statement": "A pulse of 1 us on RESETBD_n or RESETSB_n is enough (tRSTW).",
+     "line": 3524,
+     "page": 82,
+     "state": "tested"
+    },
+    {
+     "id": "resets_3527",
+     "statement": "Two resets may follow each other after only 1 us of high level (tRSTH); both are carried out.",
+     "line": 3527,
+     "page": 82,
+     "state": "tested"
+    },
+    {
+     "id": "resets_3530",
+     "statement": "Pulses shorter than 100 ns do nothing (tRSTF).",
+     "line": 3530,
+     "page": 82,
+     "state": "tested"
+    },
+    {
+     "id": "resets_3769",
+     "statement": "LOCKOUT and TMON.CES outlive every reset, also one before the first READY; only a loss of power clears them.",
+     "line": 3769,
+     "page": 89,
+     "state": "tested"
+    }
+   ]
+  },
+  {
+   "id": "need/soft_reset",
+   "reference": "5.9.2.5",
+   "checks": [
+    {
+     "id": "soft_reset_3112",
+     "statement": "BUCR acts only with the key 0x484246 in bits 31:8; any other value and type 11 do nothing.",
+     "line": 3112,
+     "page": 73,
+     "state": "tested"
+    },
+    {
+     "id": "soft_reset_3112_2",
+     "statement": "Of two or more requests in a row none is lost, and no part is reset without being asked for.",
+     "line": 3112,
+     "page": 73,
+     "state": "tested"
+    },
+    {
+     "id": "soft_reset_3112_3",
+     "statement": "The write to BUCR is answered before the reset begins, over all three ways (main band, sideband, Set Feature).",
+     "line": 3112,
+     "page": 73,
+     "state": "tested"
+    },
+    {
+     "id": "soft_reset_3115",
+     "statement": "The key field reads as 0.",
+     "line": 3115,
+     "page": 73,
+     "state": "tested"
+    },
+    {
+     "id": "soft_reset_3118",
+     "statement": "Type 00 resets PHY and adapter, 01 also the AXI layer, 10 the whole channel, and nothing else.",
+     "line": 3118,
+     "page": 73,
+     "state": "tested"
+    },
+    {
+     "id": "soft_reset_3119",
+     "statement": "With the real AXI link core the traffic goes on after every type and after a link error, no credit and no command is lost.",
+     "line": 3119,
+     "page": 73,
+     "state": "older"
+    }
+   ]
+  },
+  {
+   "id": "need/power_up",
+   "reference": "7.4, 7.5",
+   "checks": [
+    {
+     "id": "power_up_983",
+     "statement": "READY stays high while a single channel is reset; its own STS tells the host which channel is ready.",
+     "line": 983,
+     "page": 26,
+     "state": "tested"
+    },
+    {
+     "id": "power_up_2968",
+     "statement": "A full-size channel (128 planes, 69 blocks of 1,024 pages each) starts within BUCCAP.TO = 500 ms.",
+     "line": 2968,
+     "page": 70,
+     "state": "older"
+    },
+    {
+     "id": "power_up_3494",
+     "statement": "It works with every reference clock from 100 to 200 MHz.",
+     "line": 3494,
+     "page": 81,
+     "state": "tested"
+    },
+    {
+     "id": "power_up_3557",
+     "statement": "READY tells the host that the base die takes commands; a link that is still missing does not hold it up (our reading).",
+     "line": 3557,
+     "page": 83,
+     "state": "older"
+    },
+    {
+     "id": "power_up_3593",
+     "statement": "With only the always-on supplies and the clock the sideband works, and the host reads the list of voltages in rising order.",
+     "line": 3593,
+     "page": 84,
+     "state": "older"
+    },
+    {
+     "id": "power_up_3602",
+     "statement": "Nothing starts before the host has written \"voltages are ready\" and RESETBD_n was low after that.",
+     "line": 3602,
+     "page": 84,
+     "state": "older"
+    },
+    {
+     "id": "power_up_3604",
+     "statement": "The start resets the core dies first, writes nothing into a new device before it is ready, and ends with valid tables.",
+     "line": 3604,
+     "page": 84,
+     "state": "older"
+    },
+    {
+     "id": "power_up_3605",
+     "statement": "READY rises only when the channels can take commands; before that flash commands get \"not ready\".",
+     "line": 3605,
+     "page": 84,
+     "state": "tested"
+    },
+    {
+     "id": "power_up_3607",
+     "statement": "CATTRIP stays low until the start is over, even if the die is hot.",
+     "line": 3607,
+     "page": 84,
+     "state": "tested"
+    },
+    {
+     "id": "power_up_3629",
+     "statement": "If the core supplies fail or the host takes its word back, everything is held and READY falls; the next start needs the word and RESETBD_n again and does not believe the old tables.",
+     "line": 3629,
+     "page": 85,
+     "state": "tested"
+    }
+   ]
+  },
+  {
+   "id": "need/stop",
+   "reference": "5.9.2.3, 5.9.2.4, 7.6",
+   "checks": [
+    {
+     "id": "stop_2971",
+     "statement": "A stop at full size (128 planes, 69 blocks of 1,024 pages each) under full write load ends within BUCCAP.TO = 500 ms.",
+     "line": 2971,
+     "page": 70,
+     "state": "weak"
+    },
+    {
+     "id": "stop_3074",
+     "statement": "With BUCC.EN = 0 no IO command is accepted: reads get 0x2, writes 0xD, registers go on working.",
+     "line": 3074,
+     "page": 72,
+     "state": "tested"
+    },
+    {
+     "id": "stop_3076",
+     "statement": "EN = 1 during or after a stop brings the channel back without loss, and the copy of the stop is no longer believed.",
+     "line": 3076,
+     "page": 72,
+     "state": "older"
+    },
+    {
+     "id": "stop_3084",
+     "statement": "After EN = 0 the pages under way are finished; SHST goes from 0 over 1 to 2, and 2 comes only when everything is saved.",
+     "line": 3084,
+     "page": 72,
+     "state": "older"
+    },
+    {
+     "id": "stop_3088",
+     "statement": "A fatal error of a channel shows in BUCSTS.BUCFS, and the channel does not run.",
+     "line": 3088,
+     "page": 72,
+     "state": "tested"
+    },
+    {
+     "id": "stop_3094",
+     "statement": "BUCSTS.RDY is 1 only while the channel accepts commands over the main band.",
+     "line": 3094,
+     "page": 72,
+     "state": "tested"
+    },
+    {
+     "id": "stop_3629",
+     "statement": "A loss of power without a stop is told: data count as erased, wrong data never appear, the wear counts are kept.",
+     "line": 3629,
+     "page": 85,
+     "state": "older"
+    },
+    {
+     "id": "stop_3629_2",
+     "statement": "After SHST = 2 and power off every page is there again.",
+     "line": 3629,
+     "page": 85,
+     "state": "older"
+    }
+   ]
+  },
+  {
+   "id": "need/heat",
+   "reference": "9.2, Table 34",
+   "checks": [
+    {
+     "id": "heat_555",
+     "statement": "The temperature range leaves the die on two pins and in the register: 0 normal, 1 light, 2 severe, 3 shutdown.",
+     "line": 555,
+     "page": 15,
+     "state": "older"
+    },
+    {
+     "id": "heat_3330",
+     "statement": "Light and severe throttling can be switched off separately (TTTEMP bits 15 and 23).",
+     "line": 3330,
+     "page": 77,
+     "state": "tested"
+    },
+    {
+     "id": "heat_4631",
+     "statement": "The host can read the temperature of the stack (0 to 105 C) through the IEEE 1500 instructions.",
+     "line": 4631,
+     "page": 106,
+     "state": "no test"
+    },
+    {
+     "id": "heat_4657",
+     "statement": "TMON.LTMS is 1 in light throttling and 0 again in normal mode.",
+     "line": 4657,
+     "page": 107,
+     "state": "tested"
+    },
+    {
+     "id": "heat_4659",
+     "statement": "In severe throttling IO commands stop, but the registers still answer over the sideband.",
+     "line": 4659,
+     "page": 107,
+     "state": "tested"
+    },
+    {
+     "id": "heat_4667",
+     "statement": "In normal mode nothing is slowed down.",
+     "line": 4667,
+     "page": 107,
+     "state": "tested"
+    },
+    {
+     "id": "heat_4671",
+     "statement": "Light throttling slows reads and programs down, every answer stays right, and full speed returns by itself.",
+     "line": 4671,
+     "page": 107,
+     "state": "tested"
+    },
+    {
+     "id": "heat_4679",
+     "statement": "Severe throttling: commands in flight end normally or with 0x9, then the ready signals fall and stay low until CATTRIP falls.",
+     "line": 4679,
+     "page": 107,
+     "state": "tested"
+    },
+    {
+     "id": "heat_4683",
+     "statement": "In severe throttling the host gets no credits until the die is cooler.",
+     "line": 4683,
+     "page": 107,
+     "state": "weak"
+    },
+    {
+     "id": "heat_4688",
+     "statement": "Shutdown comes by itself: an orderly stop, a link error at the host, and all data are there after the next start.",
+     "line": 4688,
+     "page": 107,
+     "state": "older"
+    },
+    {
+     "id": "heat_4708",
+     "statement": "Normal, light, severe and shutdown follow the thresholds RTT, LTT and STT with hysteresis in both directions.",
+     "line": 4708,
+     "page": 108,
+     "state": "tested"
+    }
+   ]
+  },
+  {
+   "id": "need/cattrip",
+   "reference": "4.5.2, 9.2",
+   "checks": [
+    {
+     "id": "cattrip_784",
+     "statement": "One active-high pin for the whole die; it does not blink when a single channel is reset.",
+     "line": 784,
+     "page": 20,
+     "state": "older"
+    },
+    {
+     "id": "cattrip_814",
+     "statement": "The threshold can be programmed.",
+     "line": 814,
+     "page": 21,
+     "state": "tested"
+    },
+    {
+     "id": "cattrip_816",
+     "statement": "The temperature sensors of the core dies may raise CATTRIP, too.",
+     "line": 816,
+     "page": 21,
+     "state": "no test"
+    },
+    {
+     "id": "cattrip_3133",
+     "statement": "TMON.CES keeps the event after CATTRIP has fallen; only the host clears it, by writing 0 to this bit.",
+     "line": 3133,
+     "page": 73,
+     "state": "tested"
+    },
+    {
+     "id": "cattrip_3607",
+     "statement": "CATTRIP is low from the end of the reset until the start is over, also if a shutdown comes at that very moment.",
+     "line": 3607,
+     "page": 84,
+     "state": "tested"
+    },
+    {
+     "id": "cattrip_4649",
+     "statement": "CATTRIP is low in normal and light, high in severe and shutdown, and stays high while the die stops because of the heat.",
+     "line": 4649,
+     "page": 106,
+     "state": "tested"
+    }
+   ]
+  },
+  {
+   "id": "need/test_ports",
+   "reference": "4.1, 8.3 to 8.7",
+   "checks": []
+  },
+  {
+   "id": "need/firmware",
+   "reference": "8.8",
+   "checks": []
+  },
+  {
+   "id": "need/security",
+   "reference": "12",
+   "checks": []
+  },
+  {
+   "id": "need/outline",
+   "reference": "10.1 to 10.3",
+   "checks": []
+  }
+ ]
+}

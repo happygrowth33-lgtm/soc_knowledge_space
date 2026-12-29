@@ -1,0 +1,97 @@
+{
+  "impact": {
+    "ucie_adapter_wrap": "헤더 필드와 CRC 입력 순서가 변경되어 재합성·배선이 필요하다.",
+    "hbf_rd_dir": "하위 hbf_rd_plane의 재시도 상태와 판독 소유권이 변경되었다.",
+    "hbf_wr_dir": "매핑 갱신의 완료 신호가 변경되었다.",
+    "hbf_wr_ctl": "hbf_wr_dir 매크로와의 접속 및 타이밍을 다시 확인해야 한다.",
+    "hbf_dat": "하위 hbf_wr_pln의 소유권 유지와 선점 한도가 변경되었다.",
+    "hbf_rd_core": "하위 hbf_rd_dir의 타이밍을 다시 확인해야 한다.",
+    "hbf_base_die_ch": "읽기·쓰기 하위 블록의 변경으로 통합 검증이 필요하다."
+  },
+  "notes": [
+    {
+      "file": "nand",
+      "label": "공개 NAND의 기하 구조와 HBF 모델의 경계",
+      "items": "need/nand_cmd need/ecc nand/N19 nand/N20 nand/N21 nand/N22 nand/N26 nand/N27 nand/N28 nand/N32 nand/N33 nand/N40",
+      "pages": {
+        "ONFI": [
+          107,
+          121,
+          124
+        ],
+        "SLC": [
+          1,
+          17,
+          18,
+          19,
+          34
+        ]
+      }
+    },
+    {
+      "file": "retry",
+      "label": "읽기 도중 매핑 변경과 쓰기 지연",
+      "items": "nand/N30 nand/N29 need/retry need/raw need/refresh need/write_answer",
+      "pages": {
+        "HBF": [
+          19,
+          41,
+          60
+        ]
+      }
+    },
+    {
+      "file": "link",
+      "label": "Format 6 헤더·CRC와 무표시 유실 재현",
+      "items": "need/ucie ucie/1014 ucie/999_2 ucie/995",
+      "pages": {
+        "UCIE": [
+          80,
+          82,
+          92,
+          93
+        ]
+      }
+    },
+    {
+      "file": "profile",
+      "label": "AoU HBF Profile과 호환성 차이",
+      "items": "need/ucie ucie/1314 ucie/3357 ucie/3360 ucie/3366.1 ucie/3366.2 ucie/3366.3 ucie/3366.4 ucie/3366.5",
+      "pages": {
+        "HBF": [
+          78
+        ],
+        "AOU": [
+          61,
+          62,
+          63,
+          64,
+          65,
+          66,
+          67
+        ]
+      }
+    },
+    {
+      "file": "bandwidth",
+      "label": "SG3 목표와 NAND 병렬성 계산",
+      "items": "need/rate need/grades need/channels need/heat need/phy npu/R1 npu/R8",
+      "pages": {
+        "HBF": [
+          16
+        ]
+      }
+    },
+    {
+      "file": "lab",
+      "label": "검증 기록과 FPGA 적용 범위",
+      "items": "nand/N30 need/retry ucie/1014 ucie/999_2",
+      "pages": {}
+    }
+  ],
+  "observations": {
+    "ucie/999_2": "경고 · 상대의 오류 표시가 없는 일반 모드에서 유실과 중복이 각각 20/20회 잘못된 데이터로 전달됐다. 내부 확장 모드와 분리해 검토한다.",
+    "ucie/1014": "수정한 표준 모드 CRC와 참조 회로의 단위 벡터 1,008개가 일치했다. 링크 전체 적합성은 미판정이다.",
+    "nand/N30": "수정 전 실패 3건을 재현했다. 수정 후 세 반례가 모두 통과했다. 호스트가 명령 사이에 같은 페이지를 다시 쓰는 경우는 미해결이다."
+  }
+}

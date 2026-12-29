@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'">
+<title>UCIe 3.0 · Local source viewer</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f5f8;color:#132c42;font:15px/1.55 -apple-system,"Apple SD Gothic Neo",sans-serif}
+main{max-width:1360px;margin:auto;padding:24px 4vw}header{background:#10293d;color:white}
+header div{max-width:1360px;margin:auto;padding:19px 4vw;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+header b{margin-right:auto;font-size:18px}header a{color:#e5faf6}
+a{color:#006761;text-underline-offset:3px}h1{font-size:25px;margin:0}h2{font-size:20px;margin:5px 0 12px;line-height:1.4}
+p{margin:6px 0 15px}small,#summary{color:#4a6274}label{display:none}
+button,input,select{font:inherit;color:inherit;background:white;border:1px solid #c4d1db;border-radius:6px;padding:8px 11px;cursor:pointer}
+input{flex:1;min-width:170px;cursor:text}nav{display:flex;gap:8px;flex-wrap:wrap}
+[hidden]{display:none!important}section{display:grid;grid-template-columns:minmax(275px,36%) minmax(0,1fr);gap:16px;margin:14px 0}
+article,aside{background:white;border:1px solid #d4dfe6;border-radius:9px;overflow:hidden;overflow-wrap:anywhere;align-self:start}
+article{padding:21px}#summary{background:#f9fafb;padding:11px 15px;border-bottom:1px solid #d4dfe6}
+#list{max-height:65vh;overflow:auto}#list button{width:100%;border-width:0 0 1px;border-color:#e4ebf1;border-radius:0;display:block;text-align:left;padding:12px 16px}
+#list button:hover{background:#f4f7fa}#list button[aria-pressed=true]{background:#e5f3f1;box-shadow:inset 4px 0 #056a66}
+#list small{display:block;color:#006761}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.65 "SF Pro Text",Arial,sans-serif}
+article a{display:inline-block;margin:4px 12px 4px 0}code{font-size:13px;color:#006761}
+@media(max-width:760px){section{grid-template-columns:1fr}#list{max-height:220px}input{flex-basis:100%}article{padding:14px}header div{gap:10px}}
+</style>
+<header><div><b>SoC Knowledge Space</b>Local copy<a href="../../index.html">Design status</a><a href="../../raw/UCIe_3_0.pdf">Open PDF</a></div></header>
+<main><h1>Search the UCIe 3.0 specification</h1>
+<p>2025-08-05 · v1.0 · 587 pages. Check the PDF for table layout, diagrams, footnotes and symbols. Keep this copy local.</p>
+<nav>
+<select id="mode" aria-label="Browse"><option value="sections">Sections and appendices</option><option value="candidates">Lines to review</option><option value="Tables">Tables</option><option value="Figures">Figures</option></select>
+<select id="chapter" aria-label="Chapter"><option value="">All chapters</option></select>
+<select id="tag" aria-label="Wording" hidden><option value="">All wording</option><option value="obligation">Obligations</option><option value="guidance">Guidance</option><option value="permission">Permissions</option></select>
+<input type="search" id="q" placeholder="§3.8, Link Capability, pl_stallreq, UCIE-CRC" aria-label="Search this source"><button id="reset">Reset</button>
+</nav>
+<section><aside><div id="summary" aria-live="polite"></div><div id="list"></div></aside><article id="detail"></article></section>
+<small>Each match highlights one line. Read the full section for exceptions and check the tables for limits. The proposed tests still need review.</small>
+</main>
+<script type="application/json" id="payload">__PRIVATE__</script>
+<script>
+const $=k=>document.getElementById(k), d=JSON.parse($('payload').textContent);
+const rows={sections:[],candidates:[],Tables:[],Figures:[]};
+const make=(tag,value)=>{let el=document.createElement(tag);el.textContent=value;return el};
+const chapter=id=>id.split('.')[0];
+for(let [id,name,pg,end,body] of d.sections)rows.sections.push({id,sec:id,pg,end,title:name,body,ch:chapter(id)});
+for(let [id,sec,pg,line,tags,hit,body] of d.candidates)rows.candidates.push({id,sec,pg,title:hit,body,tags,ch:chapter(sec)});
+for(let [kind,id,title,pg] of d.catalog)rows[kind].push({id,pg,title,ch:id.includes('-')?id.split('-')[0]:'Preface'});
+for(let item of Object.values(rows).flat())item.search=[item.id,item.title,item.body||'',item.sec||'',...(d.links[item.sec]||[])].join(' ').toLowerCase();
+for(let k of ['Preface','1','2','3','4','5','6','7','8','9','10','11','A','B'])$('chapter').add(new Option(k,k));
+let previous=null;
+function show(r,b){
+ if(previous)previous.setAttribute('aria-pressed','false');
+ previous=b;b.setAttribute('aria-pressed','true');
+ let target=$('detail');
+ target.replaceChildren(make('code',(r.sec?'§'+r.sec+' · ':'')+'p.'+r.pg+(r.end&&r.end!==r.pg?'–'+r.end:'')),make('h2',r.title));
+ const link=(text,path)=>{let a=make('a',text);a.href=path;target.append(a)};
+ link('PDF p.'+r.pg,'../../raw/UCIe_3_0.pdf#page='+r.pg);
+ for(let k of d.links[r.sec]||[])link(k,'../../index.html#draft/'+k);
+ if(r.tags){
+  target.append(make('p',r.id+' · '+r.tags));
+  let btn=make('button','Read the whole section');btn.onclick=()=>openSection(r.sec);target.append(btn);
+ }
+ if(r.body)target.append(make('pre',r.body));
+}
+function render(){
+ let mode=$('mode').value,q=$('q').value.toLowerCase().trim(),ch=$('chapter').value;
+ $('tag').hidden=mode!=='candidates';
+ let items=rows[mode].filter(r=>(!ch||r.ch===ch)&&(q.startsWith('§')?r.sec?.toLowerCase()===q.slice(1):r.search.includes(q))&&(!r.tags||r.tags.includes($('tag').value)));
+ $('summary').textContent=items.length+' / '+rows[mode].length+' entries';
+ $('list').replaceChildren();$('detail').textContent='No matches. Try another search.';
+ let fragment=document.createDocumentFragment();
+ for(let r of items){
+  let b=make('button','');b.append(make('small',r.id+' · p.'+r.pg),r.title);b.onclick=()=>show(r,b);fragment.append(b);
+ }
+ $('list').append(fragment);$('list').scrollTop=0;
+ if(items.length)show(items[0],$('list').firstChild);
+}
+function openSection(id){$('mode').value='sections';$('chapter').value='';$('tag').value='';$('q').value=id?'§'+id:'';render()}
+for(let k of ['q','mode','chapter','tag'])$(k).oninput=render;
+$('reset').onclick=()=>openSection('');
+openSection(location.hash.slice(1));
+</script>
+</html>

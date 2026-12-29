@@ -1,0 +1,49 @@
+# Bring each channel to Ready
+
+`IP-hbf-power_up` · [Guide](../guide.md) · [Design status](../../index.html)
+
+Apply power, clocks and resets in order. Hold traffic until the channel and link have both completed startup.
+
+**Review note** · A startup test stopped before the link was ready. Later startup tests covered a narrower setup. Repeat the original sequence across the stack.
+
+**Baseline · Blocked** · [Open in the dashboard](../../index.html#req/need/power_up)
+
+[ARD-06](ARD-06.md) → [SOC-06](SOC-06.md) → [SS-POWER](SS-POWER.md) → IP-hbf-power_up → [V-hbf-power_up](V-hbf-power_up.md)
+
+Physical design · [hbf_die_aon](PNR-hbf_die_aon.md) · [hbf_boot](PNR-hbf_boot.md)
+
+## 설계 기록 · 전원 인가와 READY 진입
+
+[홈](../../README.md) · [전체 목록](index.md) · [판정 기준](../method.md) · [원문 목록](../../raw/README.md)
+
+[ARD-06](ARD-06.md) → [SOC-06](SOC-06.md) → [SS-POWER](SS-POWER.md) → `need/power_up` → [검증 blocked](V-hbf-power_up.md)
+
+## 판정할 조건
+
+허용 전원 및 리셋 순서를 시도하여 READY와 실제 거래 가능 시점을 확인한다. 기동 교착 또는 준비 전 수락은 0건이어야 한다.
+
+## 출처
+
+ontology/hbf_requirements.toml:279
+
+[HBF 원문](https://www.opencompute.org/documents/ocp-hbf-architecture-specification-v0-7-0-final-pdf) · 관련 페이지 19, 20, 80, 82, 83, 84
+
+## 구현 기준선
+
+`full` · 전압 준비·초기화·리셋 해제 순서를 제어한다. 베이스 다이 READY와 링크 준비를 구분한다.
+
+- [rtl/hbf/hbf_aon.sv L160](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_aon.sv#L160)
+- [rtl/hbf/hbf_boot.sv L614](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_boot.sv#L614)
+- [rtl/hbf/hbf_rst.sv L139](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_rst.sv#L139)
+
+## 추적
+
+[시험·증거·보류 사유](V-hbf-power_up.md) → [hbf_die_aon · accepted](PNR-hbf_die_aon.md) / [hbf_boot · accepted](PNR-hbf_boot.md)
+
+## FW 레지스터
+
+[BUCSTS](../fw/registers.md#bucsts) · [STAT](../fw/registers.md#stat)
+
+## 관련 신규 조건
+
+[UCIE-GATE](IP-UCIE-GATE.md) · [UCIE-CLOCK](IP-UCIE-CLOCK.md)

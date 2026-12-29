@@ -1,0 +1,27 @@
+names	summary
+BUCCAP VS VID	Read the device ID, revision and supported speed grades before setting up the channel.
+BUCC	Preserve supported MOCS, SSG and WLS settings when you change EN.
+BUCSTS STAT	Poll with a timeout. Check whether the channel is ready, stopping or reporting a fault.
+BUCR	Check the reset key and which parts of the channel will reset. Account for any commands still in flight.
+TMON	Write zero to clear CES in the temperature history. Writing one leaves the flag set.
+SMEMSA SMEMSZ	Check BUCCAP.SMEMS first. If it is zero, skip scratchpad access.
+FIOSA FIOSZ GEO_R1 GEO_R2 GEO_R3 GEO_R4 GEO_R5 ZONES ZONESZ	Read the flash layout before calculating addresses. Check which values apply to one port and which cover the full address range.
+SMSZ VSTSZ ESZ ENC	Check the log format, revision and size before decoding entries.
+TMR0	Set the time limit and unit for collecting fragments of a page write.
+TMR1	Set how long reads can wait for a batch. Check STAT.RDWAIT for pending work.
+TMRX	Leave this reserved region untouched.
+LOCKOUT	Writing one locks direct access until the next power cycle.
+MAXPEC AVGPEC PECNOW	Compare the current program and erase counts with the block’s endurance limit.
+REDCAP BLOCKS SPARE	Check the map of retired blocks alongside the number of remaining spares.
+TTTEMP THCFG THPER THGAP TEMP	Check temperature and throttling together. Confirm the cooling limits before changing thresholds.
+MAXDLU WRCFG	Check the limits on unfinished pages and simultaneous program and erase operations.
+ADMID	Use the command ID to match the response to the correct management request.
+RDCFG	Choose who retries the read, set the retry limit and configure the correction warning. Then check that STAT.RDWAIT clears.
+BLKCFG	Choose how long to keep the old copy during a rewrite and set the loss threshold.
+RDLIM	Check the read count that triggers a warning or a data refresh.
+COPY	Find the most recent saved copy of the mapping table.
+JOB JOBZ	Check the job status and the bitmap of zones it covers.
+ISTAT IMASK	Record the cause first. Write one to clear only the bits you handled in ISTAT. In IMASK, one enables the interrupt.
+LOGKIND NERR NLINK NSNAP NLOST TIME	Read the error and telemetry counters. Check for missing entries and a timestamp that has wrapped around.
+CTRL	Issue one command at a time. Write CLEAR and RELEASE separately.
+SCRATCH	Use this register to save a host value. The scratchpad has its own address and size registers.

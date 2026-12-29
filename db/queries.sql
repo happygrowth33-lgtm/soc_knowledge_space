@@ -1,0 +1,65 @@
+-- Which HBF requirements still have a blocker?
+SELECT f.id,f.title,n.note,f.ard,f.soc,f.subsystem,f.ip,f.verification
+FROM hbf_requirements f JOIN review_en n USING(id)
+WHERE f.baseline='blocked' ORDER BY f.id;
+
+-- How much evidence do we have for sustained bandwidth?
+SELECT id,title,page,line,state FROM hbf_check WHERE requirement='need/rate' ORDER BY line,id;
+
+-- Which source entries still need a decision?
+SELECT id,page,section,category,kind FROM hbf_inventory WHERE linked=0 ORDER BY page,id;
+
+-- Which registers affect page retries, and which blocks implement them?
+SELECT DISTINCT f.reg,r.summary,t.id,e.title,t.baseline,t.block,t.stage
+FROM fw_status f JOIN register_en r ON f.reg=r.name JOIN trace t ON t.id=f.requirement
+JOIN requirement_en e ON e.id=t.id WHERE f.reg='RDCFG' ORDER BY t.id,t.block;
+
+-- What should firmware do for each meaning of 0x4?
+SELECT r.space,r.name,e.title,e.action FROM response r JOIN response_en e USING(name)
+WHERE r.code=4 ORDER BY r.space;
+
+-- 기준선에서 설계 영역별 구현과 검증의 분모를 확인한다.
+SELECT * FROM soc_status ORDER BY domain;
+
+-- FW가 만나는 차단 항목과 새로운 관찰을 찾는다.
+SELECT reg, offset_hex, requirement, title, baseline, observation, page
+FROM fw_status WHERE baseline = 'blocked' OR observation IS NOT NULL
+ORDER BY reg, requirement;
+
+-- 현재 HBF 검토 상태를 구분해 집계한다.
+SELECT hbf_review, COUNT(*) FROM requirement
+WHERE domain='HBF' GROUP BY hbf_review;
+
+-- 명령 공간에 따라 달라지는 코드 의미를 확인한다.
+SELECT * FROM response WHERE code=4;
+
+-- 인터럽트 처리가 다른 필드를 찾는다.
+SELECT reg,name,high,low,access,reset,meaning FROM field
+WHERE access IN ('W0C','W1C','W1S') ORDER BY reg;
+
+-- 변경 영향과 과거 배선 결과를 함께 비교한다.
+SELECT * FROM pnr_review ORDER BY block;
+SELECT ard,soc,subsystem,ip,verification,baseline,block,stage,impact
+FROM trace WHERE id='nand/N30';
+
+-- 관련 시험 기록을 찾는다.
+SELECT condition,test,outcome,command,path FROM evidence WHERE requirement='ucie/1014';
+SELECT suite,command,scope,passed,failures,note FROM run ORDER BY suite,scope;
+
+-- 신규 검증 계획과 NAND 후보별 차단 원인을 분리한다.
+SELECT * FROM proposal_status ORDER BY ard;
+SELECT l.profile,n.read_us,n.read_basis,r.id,r.title,r.reason
+FROM profile_link l JOIN nand_profile n ON l.profile=n.id
+JOIN requirement r ON r.id=l.requirement
+WHERE r.verification_status='blocked' ORDER BY l.profile,r.id;
+
+-- UCIe 규격에서 시험과 물리 단계로 이동한다.
+SELECT u.id,u.first_page,t.ard,t.soc,t.subsystem,t.ip,t.verification,
+       t.verification_status,t.block,t.stage,t.historical_stage
+FROM ucie_trace u JOIN trace t ON u.requirement=t.id WHERE u.id='3.7';
+SELECT chapter,scope,count(*) AS needs_review
+FROM ucie_trace WHERE requirement IS NULL GROUP BY chapter,scope;
+
+-- 해당 CSR과 연결된 신규 요구만 확인한다.
+SELECT reg,requirement,title,verification_status,page FROM fw_status
+WHERE scope='proposal' AND reg='RDCFG';

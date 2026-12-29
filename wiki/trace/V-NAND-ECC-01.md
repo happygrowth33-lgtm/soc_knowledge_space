@@ -1,0 +1,37 @@
+# Make room for error correction
+
+`V-NAND-ECC-01` · [Guide](../guide.md) · [Design status](../../index.html)
+
+A 4 KiB page holds 64 codewords. Each needs eight extra bytes. Reject layouts with less than 512 spare bytes plus any required metadata.
+
+**Proposal · Test planned** · [Open in the dashboard](../../index.html#draft/NAND-ECC-01)
+
+[ARD-08](ARD-08.md) → [SOC-08](SOC-08.md) → [SS-MARGIN](SS-MARGIN.md) → [IP-NAND-ECC-01](IP-NAND-ECC-01.md) → V-NAND-ECC-01
+
+Physical design · [hbf_ecc_dec](PNR-hbf_ecc_dec.md) · [hbf_dat](PNR-hbf_dat.md) · [media](PNR-media.md)
+
+## 설계 기록 · BCH 저장 공간 경계
+
+[홈](../../README.md) · [전체 목록](index.md) · [판정 기준](../method.md) · [원문 목록](../../raw/README.md)
+
+[ARD-08](ARD-08.md) → [SOC-08](SOC-08.md) → [SS-MARGIN](SS-MARGIN.md) → [NAND-ECC-01](IP-NAND-ECC-01.md) → V-NAND-ECC-01
+
+**신규 검증 · 시험 예정**
+
+SLC 기준 부품은 현 형식의 직접 저장에 부족하다.
+
+## 시험과 합격 기준
+
+256 B와 512 B spare, 추가 메타데이터 0·1 B 경계에서 허용 조합만 쓰고 재독출한 데이터와 검사 비트를 대조한다.
+
+## 기존 시험을 조사할 출발점
+
+[nand/N19](V-nand-N19.md) · [nand/N28](V-nand-N28.md)
+
+이 조건의 신규 실행 결과는 아직 없다. 기존 시험의 구성과 적용 범위를 먼저 확인한다.
+
+## 물리 범위
+
+[hbf_ecc_dec · not_run](PNR-hbf_ecc_dec.md) / [hbf_dat · not_run](PNR-hbf_dat.md) / [media · external](PNR-media.md)
+
+[상태 해석](../method.md)

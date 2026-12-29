@@ -1,0 +1,6 @@
+id	name	read_basis	missing
+NAND-REF-01	SkyHigh S34ML04G3	A single plane takes 55 µs for a typical read. The specified maximum is 350 µs.	The spare area is 256 bytes short of the current ECC layout.
+NAND-REF-02	SK hynix 321-layer TLC	The part-specific read time is unknown.	Confirm page size, logical units, voltages, command sequences and the range of read times.
+NAND-REF-03	SK hynix V10 375-layer NAND	The part-specific read time is unknown.	Measure energy under the same workload and confirm whether the die is available for HBF.
+NAND-REF-04	KIOXIA XL-FLASH Gen3	The prototype averaged 3 µs per read. The guaranteed read time is unknown.	Check tail latency, workload, page layout and the number of independent operations.
+NAND-REF-05	HBF custom core die	The project assumes 2 µs per plane for the model.	Confirm the physical page size, ECC layout and measured timing with the supplier.

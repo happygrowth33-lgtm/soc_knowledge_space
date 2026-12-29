@@ -1,0 +1,161 @@
+prefix	title
+1	How devices work together
+1.1	How the protocol, adapter and PHY connect
+1.2.1	Keep channels independent in a single module
+1.2.2	Combine several modules
+1.2.3	Use a sideband-only link
+1.3	Extend a link with a retimer
+1.4	Where to measure link performance
+1.5	Check compatibility with a partner device
+2	Choose a protocol
+2.1	Carry PCIe traffic
+2.2	Carry CXL traffic in 256-byte flits
+2.3	Carry CXL traffic in 68-byte flits
+2.4	Send streaming data
+2.4.1	Send raw streaming data
+2.4.2	Stream 68-byte flits
+2.4.3	Use the standard 256-byte layout
+2.4.4	Stream low-latency 256-byte flits in Format 6
+2.5	Carry management traffic
+3	How the die-to-die adapter works
+3.1	Share a link across protocol stacks
+3.2	Start the link and open the FDI
+3.2.1.2	Exchange capabilities with the other device
+3.3	How the adapter handles each format
+3.3.1	Pass raw data through the adapter
+3.3.2	Handle 68-byte flits
+3.3.3	Handle standard 256-byte flits
+3.3.4	Lay out the header of a low-latency 256-byte flit
+3.3.5	Check which formats the adapter must support
+3.4	Agree on a protocol and a flit format
+3.5	How the link state machines interact
+3.6	Handle L1 and L2 requests and refusals
+3.7	Calculate the CRC for each flit
+3.8	Use sequence numbers, ACK and NAK to retry a transfer
+3.9	Check parity while the link is active
+4	How the logical PHY moves data
+4.1	Distribute data across lanes
+4.1.2	Mark where valid data begins and ends
+4.1.2.1	Frame data for a retimer
+4.1.3	Stop the clock when idle
+4.1.4	Keep the clock running
+4.1.5	Send serial data over the sideband
+4.1.5.1	Use PMO on the sideband
+4.1.5.2	Send high-priority packets
+4.2	Reverse the lane order
+4.3	Replace a faulty lane with a spare
+4.3.3.3.2	Repair one lane in an x32 link
+4.3.3.4.2	Repair two lanes in an x32 link
+4.3.7	Reduce link width in a standard package
+4.4	Generate and scramble training patterns
+4.5	Train the link at startup
+4.5.2	Train a link with a retimer
+4.5.3.1	Reset the link
+4.5.3.2	Start the sideband in SBINIT
+4.5.3.3	Set parameters and repair lanes in MBINIT
+4.5.3.4	Tune timing and reference voltage in MBTRAIN
+4.5.3.5	Prepare the link in LINKINIT
+4.5.3.6	Transfer data in ACTIVE
+4.5.3.7	Retrain the PHY in PHYRETRAIN
+4.5.3.8	Respond to a training failure in TRAINERROR
+4.5.3.9	Enter L1 and L2
+4.6	Recalibrate while the link is running
+4.7	Train more than one module
+4.8	Decide which management message goes first
+5	Electrical limits for 2D and 2.5D packages
+5.3	Set transmitter drive and equalization
+5.3.4	Transmit at 48 or 64 GT/s
+5.4	Set receiver termination and equalization
+5.4.2	Receive at 48 or 64 GT/s
+5.5	Check clock quality
+5.6	Account for supply noise and skew
+5.7	Check the electrical path through the package
+5.7.1	Measure voltage transfer
+5.7.2	Connect bumps and routes for UCIe-A
+5.7.2.2.1	Route bumps for 48 and 64 GT/s
+5.7.2.3	Lay out an x32 module
+5.7.2.4	Check x32 compatibility
+5.7.3	Route a standard package
+5.7.4	Use only the sideband in UCIe-S
+5.8	Use tightly coupled mode
+5.9	Repair a physical lane
+5.9.2	Repair lanes in a standard package
+5.10	Relate bit error rate to CRC and retry
+5.11	Stop the clock and signal valid data
+5.12	Enter electrical idle
+5.13	Check sideband signal levels
+5.14	Use open-drain signals
+6	Stack dies using UCIe-3D
+7	How sideband traffic works
+7.1.1	Identify the packet type
+7.1.2.1	Read and write registers
+7.1.2.2	Send messages without data
+7.1.2.3	Send messages with data
+7.1.2.4	Send management data
+7.1.2.5	Send management commands
+7.1.2.6	Prioritize urgent traffic
+7.1.3	Track credits and protect packet integrity
+7.1.4	Carry sideband traffic across RDI and FDI
+8	Manage and debug the system
+8.1	Access management functions
+8.2	Wrap a management message in MTP
+8.2.6	Handle management messages at a retimer
+8.3	Use UDA for debug and test
+8.4.1	Load firmware before startup
+8.4.2.1	Throttle traffic quickly
+8.4.2.2	Shut down in an emergency
+9	Configure and inspect the link
+9.1	What software can see
+9.2	Discover available links
+9.3	Find and access the right address
+9.4	Work through a sample configuration
+9.5	Check register access rules
+9.5.1	Find the link DVSEC
+9.5.1.4	Read link capabilities
+9.5.1.5	Change link settings
+9.5.1.6	Read link status
+9.5.2	Find the switch DVSEC
+9.5.3	Inspect adapter and PHY status and logs
+9.5.3.16	Advertise CXL capabilities
+9.5.3.17	Agree on CXL capabilities
+9.5.3.18	Advertise multiple protocols
+9.5.3.19	Confirm the selected protocols
+9.5.3.20	Advertise a second CXL stack
+9.5.3.21	Agree on a second CXL stack
+9.5.3.22	Read PHY capabilities
+9.5.3.23	Change PHY settings
+9.5.3.24	Read PHY status
+9.5.3.30	Inspect the lane map for module 0
+9.5.3.31	Inspect the lane map for module 1
+9.5.3.32	Inspect the lane map for module 2
+9.5.3.33	Inspect the lane map for module 3
+9.5.3.40	Read UHM status and eye margins
+9.5.4	Control compliance tests
+9.5.4.4.5	Test a second stack
+9.5.5	Use implementation-specific registers
+9.6	What firmware can see in streaming mode
+9.7	Send MSI and MSI-X interrupts
+9.8	Use UEDT
+10	Connect the interfaces
+10.1	Connect the adapter to the PHY over RDI
+10.1.7	Manage power states on RDI
+10.2	Connect the protocol to the adapter over FDI
+10.2.4.1	Carry PCIe and CXL.io DLLPs
+10.2.5	Time the pl_flit_cancel signal
+10.2.7	Complete the Rx_active handshake
+10.2.9	Manage power states on FDI
+10.3	Apply the rules shared by FDI and RDI
+10.3.1	Place bytes in the right order
+10.3.2	Pause and resume with Stallreq and Ack
+10.3.3	Request and acknowledge a state change
+10.3.3.3	Enter and leave a low-power state
+10.3.4	Connect vendor-specific signals
+10.3.5	Walk through state changes
+10.3.5.3	Handle retraining during a power transition
+10.3.5.4	Walk through a return from L2
+11	Test with an independent partner
+11.1	Define what to test above the adapter
+11.2	Set up the adapter test
+11.3	Set up the PHY test
+A	Apply the PCIe and CXL register rules
+B	Check compatibility with AIB

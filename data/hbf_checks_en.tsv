@@ -1,0 +1,327 @@
+id	title
+channels_554	Give each of the 16 channels its own pins and data path
+channels_625	Keep the other channels running through a reset or link fault
+channels_645	Prevent a request from reaching another channel’s data or registers
+channels_646	Run each channel on its own clock
+channels_983	Let each channel start even if another one fails
+channels_2654	Give every channel its own control registers
+rate_585	Move 256 GB/s of raw data in each direction
+rate_588	Deliver at least 192 GB/s of read data through the link
+rate_589	Keep 128 flash planes feeding the channel while firmware reads registers
+rate_589_2	Sustain 3.072 TB/s across all 16 channels at once
+grades_607	Allow one, two or four AXI ports per channel
+grades_607_2	Reach 48 GB/s per module at speed grade 1
+grades_608	Reach 96 GB/s per module at speed grade 2
+grades_616	Reach every address from any port
+grades_2768	Report the maximum speed and port count in UCONFIG
+grades_2976	Match the timer settings to the selected speed grade
+read_sizes_547	Return each beat once and mark only the last one
+read_sizes_547_2	Reject a read that starts between 64-byte boundaries
+read_sizes_548	Reject the entire burst if it crosses a page boundary
+read_sizes_616	Read a page from flash once when four ports share it
+read_sizes_2199	Combine 64 single reads into one flash access
+read_sizes_2199_2	Return exactly 64 bytes for a single beat
+read_sizes_2201	Reject a burst longer than 64 beats
+read_sizes_2202	Return all 14 ID bits with each beat
+read_sizes_2205	Let reads proceed when their IDs differ by just one bit
+write_sizes_546	Discard a write that starts between 64-byte boundaries
+write_sizes_546_2	Write a full page in one aligned burst
+write_sizes_553	Read back a full page through the complete UCIe path
+write_sizes_612	Assemble a page from different burst lengths and ports
+write_sizes_1435	Detect a mismatch between WLAST and AWLEN
+write_sizes_2270	Accept 64 single writes in any order
+write_sizes_2270_2	Write a page through one UCIe port in 64 transfers
+write_sizes_2270_3	Wait for all 4 KiB before programming the core die
+write_sizes_2447	Discard bursts that cross the page or exceed 64 beats
+types_1379	Send type 00 requests to flash in port order
+types_1380	Reject type 01 when the scratchpad is absent
+types_1381	Route type 10 to management during flash traffic
+types_1382	Reject reserved type 11
+types_1388	Reject requests with reserved user bits set
+types_1414	Allow AWUSER bit 2 on a flash write
+types_1439	Echo the request type in every response
+ucie_971	Report a dead link at both ends and recover after reset
+ucie_995	Require Streaming Format 6 at both ends
+ucie_999	Preserve pending commands during retraining
+ucie_999_2	Deliver each flit exactly once and in order after replay
+ucie_999_3	Manage the L1 and L2 power states
+ucie_1004	Retry lost setup messages and report a silent partner
+ucie_1012	Expose Format 6 support in Link Capability
+ucie_1014	Add the header and two CRCs without changing the payload
+ucie_1064	Hold early requests until both ends are active
+ucie_1314	Return the right ID, user bits, status and last beat
+ucie_3357	Track credits independently for every AXI channel
+ucie_3360	Support hosts with AXI data widths other than 512 bits
+ucie_3366	Carry the HBF profile fields and messages over AXI
+batch_1383	Keep the read data and status unchanged in batch mode
+batch_2199	Share one flash access across waiting reads of a page
+batch_2234	Release regular reads together when the timer expires
+batch_2240	Let a batch request bypass the timer
+batch_2240_2	Apply the host’s wait time to the whole channel
+batch_2241	Restart the timer for the first regular read after a batch
+batch_2244	Release waiting reads across ports and planes
+read_order_612	Keep other ports moving when one port stalls
+read_order_1461	Order flash and management responses that share an ID
+read_order_2214	Allow independent IDs to finish out of order
+read_order_2214_2	Return reads in order for each ID
+read_order_2217	Wait for the bank to finish before starting a new page read
+read_order_2219	Give all four ports a turn at the same bank
+read_order_2219_2	Read pages from a bank in request order
+read_order_2221	Keep a buffer until its last requested beat is delivered
+read_order_2224	Serve a buffer hit while the plane fetches another page
+read_order_2224_2	Let a buffer hit bypass a waiting read with a different ID
+read_status_1437	Return data only for read status 0x0 or 0x5
+read_status_2322	Return 0x1 for an address beyond capacity
+read_status_2325	Return 0x1 for a retired block
+read_status_2327	Explain why a channel returned 0x2
+read_status_2332	Return 0x3 for an invalid field
+read_status_2335	Report why a page could not be corrected with 0x4
+read_status_2341	Report the status of each beat separately after the final retry
+read_status_2352	Deliver corrected data with a 0x5 warning
+read_status_2380	Ask the host to retry with 0x6
+read_status_2387	Report an erased page with 0x7 without reading the cells
+read_status_2390	Keep unaffected pages readable after a failed read
+read_status_2401	Block new reads with 0x9 during severe throttling
+read_status_2408	Return 0xA for a write fragment that has yet to arrive
+read_status_5007	Warn when the block exceeds its read limit, even with clean data
+retry_1389	Reject a retry level above the configured limit
+retry_2226	Allow another attempt after a correction warning
+retry_2226_2	Keep device retries invisible to the host
+retry_2226_3	Let firmware choose who retries and how many times
+retry_2341	Report 0x4 if the final attempt fails
+retry_2380	Tell the host which level to try next
+retry_5086	Return 0x6 on every beat while a page still needs a retry
+retry_5094	Read the page again at the requested level
+raw_2305	Prevent a stale read after a write on the same port
+raw_2305_2	Protect an earlier read from a later write
+raw_2305_3	Discard stale buffers after programming completes
+raw_2305_4	Make the new data visible to other ports after completion
+raw_2305_5	Never return a mixture of old and new data as valid
+raw_2307	Read a fragment as soon as it arrives
+raw_2309	End the wait for a stalled write with 0xA
+raw_2309_2	Report missing data separately for each 64-byte fragment
+collect_2270	Collect fragments from several pages at once
+collect_2276	Report a timeout to every command for an incomplete page
+collect_2276_2	Start the timer when the first fragment arrives
+collect_2277	Disable the time limit when the host writes zero
+collect_2277_2	Let the host choose the collection time
+collect_2278	Keep a complete page safe from a timeout while it waits
+collect_2477	Report skipped pages after an earlier page times out
+collect_5174	Accept a complete page when the host resends it
+pending_2280	Let firmware reduce the number of pending pages
+pending_2452	Reject the first fragment beyond the page limit
+pending_2954	Protect queued work when the channel reaches 992 commands
+pending_5158	Report the 64-page capacity in MAXDLU
+pending_5164	Accept remaining fragments even when every slot is full
+pending_5164_2	Finish pending pages with 64-byte writes through UCIe
+pending_5167	Reuse a slot as soon as its write completes
+write_order_2274	Erase the block when a new page zero arrives
+write_order_2285	Program each block in sequence without gaps
+write_order_2285_2	Accept only page zero after page 1,023
+write_order_2442	Reject a duplicate fragment with 0x2
+write_order_2445	Preserve existing data after a rejected write
+write_order_2477	Report a skipped page to every affected command
+write_order_5145	Reject a page that was already written
+write_order_5177	Maintain a separate write order for each block
+write_order_5178	Queue the next page while the preceding one is busy
+write_order_5181	Resume after the host fills a gap in the sequence
+write_order_5184	Wait for page zero again if the first attempt hit the queue limit
+program_fail_2498	Report a program failure to every command for the page
+program_fail_2502	Block later pages until the host restarts at page zero
+program_fail_2509	Restart the write on a new physical block
+program_fail_2519	Report the last failed replacement with 0x8
+program_fail_2529	Recover from an erase failure using a spare block
+program_fail_2531	Reject all future requests to a retired block
+program_fail_5177	Keep unrelated blocks intact
+program_fail_5202	Keep pages written before the failure readable
+write_answer_612	Limit a response stall to the affected port
+write_answer_1449	Wait for the last beat before responding
+write_answer_1452	Return the correct ID, type, status and BRESP
+write_answer_1461	Keep write responses in order for each ID
+write_answer_2266	Send exactly one response for each write
+write_answer_2269	Wait for the core die to finish before reporting success
+write_answer_2437	Reject writes beyond the device capacity
+write_answer_2447	Preserve response order for rejected writes
+write_answer_2463	Return the same status for all commands on a page
+write_answer_2537	Block writes with 0x9 during severe throttling
+ecc_695	Correct up to six bad cells per 64-byte word
+ecc_695_2	Read back the codeword produced by the write path
+ecc_696	Report a lost page once with its address
+ecc_2341	Withhold uncorrectable data and report 0x4
+ecc_2352	Return valid data with a warning after many corrections
+ecc_2380	Retry at another voltage or tell the host which level to try
+ecc_2387	Distinguish an erased page from a programmed page
+ecc_4617	Check the bit error limit after 24 hours at 85 °C
+nand_cmd_694	Check the operation, address and read level at the die pins
+nand_cmd_694_2	Issue only legal commands to available planes
+nand_cmd_698	Keep data from different planes separate on the shared bus
+nand_cmd_698_2	Limit simultaneous program and erase operations
+nand_cmd_698_3	Let at most 17 reads pass a waiting program or erase
+nand_cmd_699	Report a failed operation and move to a replacement block
+read_count_702	Save read counts through shutdown and reset
+read_count_702_2	Count each physical page read once, even across busy planes
+read_count_5004	Reset the counter after rewriting a block
+read_count_5006	Let the host inspect the read count for each block
+read_count_5006_2	Report a newly exceeded limit within 64 more reads
+read_count_5007	Distinguish a read warning from lost data at the limit
+bad_blocks_560	Replace a failed block when the host restarts at page zero
+bad_blocks_560_2	Keep factory defects out of use
+bad_blocks_2527	Reject requests to retired blocks even on a buffer hit
+bad_blocks_2529	Report lost capacity only when the plane runs out of spares
+bad_blocks_2529_2	Notify the host when a plane uses its last spare
+bad_blocks_5103	Keep a damaged block accessible until its replacement is ready
+bad_blocks_5213	Keep a healthy block when no replacement is free yet
+bad_blocks_5217	Remember bad and retired blocks after a power loss
+reduced_1857	Return the full 8,192-bit map in 16 beats
+reduced_1858	Preserve the map across power cycles
+reduced_1899	Reject an unknown report type
+reduced_1901	Reject an invalid start address or length
+reduced_1921	Map each unusable block to the correct bit
+reduced_3310	Set REDCAP as soon as a block retires
+wear_3067	Reject both reserved wear leveling modes
+wear_3069	Choose the least worn free block for an automatic rewrite
+wear_3071	Keep the physical block fixed under host control
+wear_3295	Expose the rated endurance through read-only MAXPEC
+wear_3304	Report average wear across the whole channel
+wear_4621	Keep erase counts through shutdown, reset and power loss
+wear_4958	Use one erase per rewrite without extra data copies
+zones_1764	Allow zone swaps only under host wear leveling
+zones_1766	Swap the mappings and leave both zones empty
+zones_1811	Process up to 16 pairs in the order requested
+zones_1835	Reject the entire list if a zone is missing or repeated
+zones_1837	Reject unsupported swap types
+zones_4964	Report equal zones with the correct count and size
+zones_4965	Expose the cycle count for every zone
+zones_4969	Keep each zone’s data private during a swap or reset
+refresh_4607	Refresh saved tables before 24 hours elapse
+refresh_4996	Keep the old copy readable through a failed rewrite
+refresh_5001	Check retention times with power on and off
+refresh_5004	Read back the new data and reset the read count
+refresh_5007	Notify the host which blocks need a rewrite
+nand_init_560	Start a full channel with factory defects present
+nand_init_700	Ignore stale tables when a missing block comes back
+nand_init_700_2	Choose the newest complete table after corruption or power loss
+nand_init_700_3	Build the first mapping tables from factory marks
+nand_init_2968	Finish startup within 500 ms at full capacity
+nand_init_3088	Report an unresponsive die without delaying other channels
+nand_init_3094	Keep flash commands out until startup finishes
+nand_init_3551	Reset each die and wait for it to become ready
+nand_init_3607	Hold CATTRIP low during startup
+nand_init_5217	Recover all data after an orderly shutdown and power loss
+admin_feature_1488	Reject unknown commands, wrong channels and invalid types
+admin_feature_1495	Read back a setting after writing it
+admin_feature_1520	Reject writes to missing feature registers
+admin_feature_1521	Keep the old setting after an invalid value
+admin_feature_1522	Reject writes to read-only features
+admin_feature_1565	Reject reads from missing feature registers
+admin_erase_1586	Erase the whole device or only the selected zones
+admin_erase_1621	Report whether an erase finished before a stop or reset
+admin_erase_1622	Handle unsupported and reserved erase modes
+admin_erase_1624	Reject an empty or invalid zone map
+admin_erase_1625	Reject a second erase while one is running
+admin_erase_1625_2	Keep unrelated zones accessible during an erase
+admin_erase_1627	Report erase progress and the final result separately
+admin_erase_5267	Remove old data from spare and retired blocks too
+admin_erase_5268	Clear old data from read buffers and the write path
+admin_log_1647	Report the full set of health counters
+admin_log_1648	Record each error once, even if several arrive together
+admin_log_1648_2	Preserve logs through reset until power is lost
+admin_log_1649	Timestamp each UCIe link event
+admin_log_1650	Keep the last 16 telemetry snapshots and report log sizes
+admin_log_1676	Reject a request for a missing log page
+admin_log_1678	Reject an invalid log offset or length
+admin_log_1679	Report when a log has no valid entries
+admin_bist_1697	Reject every self-test command when BIST is absent
+admin_ucie_1486	Return all eight link counters in a single beat
+admin_ucie_1486_2	Match the counters to events on the link
+admin_reg_1627	Time out an unresponsive target without stalling other commands
+admin_reg_1933	Reach every Table 16 register through ADMIN 0x20
+admin_reg_1941	Reject an invalid address without changing a register
+admin_reg_1951	Read the same always-on values over both paths
+admin_reg_1970	Return a separate status for each register in a burst
+admin_reg_2926	Keep reads consistent during simultaneous access
+geometry_2562	Report the channel geometry and page spacing
+geometry_2573	Calculate a valid write sequence from the geometry registers
+geometry_2576	Restart a block at page zero after failure or refresh
+mmio_2882	Match the offsets, defaults and permissions in Table 16
+mmio_2926	Make mainband and sideband register accesses equivalent
+mmio_2954	Support 256 outstanding commands per channel
+mmio_3033	Apply one set of rules to each page when settings change
+mmio_3038	Preserve a field when the host selects an unsupported value
+mmio_3082	Use EN to start traffic or request an orderly shutdown
+mmio_3094	Clear RDY during shutdown or severe throttling
+mmio_3111	Require the correct key and reset type in BUCR
+mmio_3130	Show light throttling in TMON
+mmio_3137	Keep the trip flag across resets until cleared
+mmio_3189	Match the sum of the port sizes to channel capacity
+mmio_3266	Check both timers across the full range of units
+mmio_3320	Apply the programmed throttle and recovery thresholds
+mmio_3770	Keep direct access locked until power cycles
+mmio_5171	Time out an incomplete page without holding up others
+always_on_786	Capture the strap pins and chip ID at startup
+always_on_2661	Accept only the always-on address range
+always_on_2662	Check Table 15 offsets, reserved bits and write permissions
+always_on_2709	Distinguish register readiness from traffic readiness
+always_on_2721	Keep the registers available during reset or a stalled channel
+always_on_2744	Move the channel register window with MADDR
+always_on_2756	Read back the power management settings
+always_on_2867	Read the voltage table through VPR with the correct precision
+always_on_2926	Match register contents across both access paths
+sideband_2585	Keep the sideband running when the main link is down
+sideband_2598	Share the wire without losing packets or credits
+sideband_2607	Reach the other die’s registers through the mailbox
+sideband_2613	Return one completion per 32-bit or 64-bit access
+sideband_2619	Handle unsupported requests and parity errors separately
+irq_2137	Keep new causes that arrive while firmware clears an interrupt
+irq_2137_2	Assert the interrupt only for enabled causes
+irq_2137_3	Restore a pending interrupt after a channel reset
+irq_2137_4	Deliver each channel’s interrupt even after a lost message
+irq_2137_5	Check startup, link errors and heat at the host
+resets_771	Reset only the paths covered by each reset pin
+resets_3509	Preserve completed writes and avoid torn data after reset
+resets_3511	Restart automatically and signal readiness again
+resets_3524	Accept a 1 µs reset pulse
+resets_3527	Accept two resets separated by 1 µs
+resets_3530	Ignore reset pulses shorter than 100 ns
+resets_3769	Preserve LOCKOUT and the trip flag across resets
+soft_reset_3112	Require the correct BUCR key and a valid reset type
+soft_reset_3112_2	Honor each back-to-back reset request exactly once
+soft_reset_3112_3	Acknowledge the register write before resetting
+soft_reset_3115	Read back zero in the reset key field
+soft_reset_3118	Reset only the blocks the host selected
+soft_reset_3119	Resume AXI traffic without losing credits or commands
+power_up_983	Keep the die ready while one channel resets
+power_up_2968	Start a full channel within 500 ms
+power_up_3494	Start with reference clocks from 100 to 200 MHz
+power_up_3557	Keep a missing link from holding up the base die
+power_up_3593	Read the voltage list using only always-on power and clock
+power_up_3602	Wait for voltage confirmation and the reset sequence
+power_up_3604	Initialize the core dies before building the tables
+power_up_3605	Reject flash commands until the channel is ready
+power_up_3607	Keep CATTRIP low throughout startup
+power_up_3629	Restart the power sequence if a supply fails
+stop_2971	Stop within 500 ms under a full write load
+stop_3074	Keep registers available while I/O is disabled
+stop_3076	Resume safely if the host enables the channel again
+stop_3084	Finish pending pages and save state before reporting shutdown
+stop_3088	Stop a failed channel and set its fatal error bit
+stop_3094	Match the ready bit to mainband availability
+stop_3629	Detect an abrupt power loss and preserve wear counts
+stop_3629_2	Restore every page after a completed shutdown
+heat_555	Report the same temperature range on pins and registers
+heat_3330	Control light and severe throttling independently
+heat_4631	Read the stack temperature through IEEE 1500
+heat_4657	Clear the light throttle flag on return to normal
+heat_4659	Keep sideband registers available during severe throttling
+heat_4667	Run at full speed at normal temperatures
+heat_4671	Slow reads and writes safely and recover automatically
+heat_4679	Finish or reject pending work before lowering readiness
+heat_4683	Withhold credits until the stack cools
+heat_4688	Preserve data through an automatic thermal shutdown
+heat_4708	Check heating and cooling thresholds in both directions
+cattrip_784	Keep the shared trip pin stable through a channel reset
+cattrip_814	Let firmware set the trip temperature
+cattrip_816	Allow a core die sensor to trigger CATTRIP
+cattrip_3133	Keep the trip history until firmware writes zero
+cattrip_3607	Hold the trip pin low between reset and startup
+cattrip_4649	Keep the trip signal high through a thermal shutdown

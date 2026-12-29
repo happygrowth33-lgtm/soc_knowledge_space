@@ -1,0 +1,45 @@
+id	title	expectation
+SOC-01	Read from all channels at once	Measure useful bytes across all 16 independent channels. Verify that the host can read 3.072 TB/s from one stack at speed grade 3.
+SOC-02	Connect dies from different suppliers	Agree on Streaming Format 6 and the HBF profile for AXI over UCIe. Recover from errors without losing requests or sending responses to the wrong host.
+SOC-03	Keep NAND data intact during recovery	Return the correct version of each page across retries, block replacement and restarts. Tell the host when recovery fails.
+SOC-04	Keep the NPU supplied with data	Check that the same hardware and firmware can run the target models and keep up with their memory traffic.
+SOC-05	Build and repair the die stack	Find faulty vertical connections, apply repairs at both ends and confirm that the repair survives a restart. Verify the package under load.
+SOC-06	Start and operate the device safely	Check startup, shutdown, temperature limits and access rules. Isolate failures and define the tests each unit needs before shipment.
+SOC-07	Compare NAND devices on equal terms	Keep a separate profile for each device. Enable only the commands, timings and geometry that its data supports.
+SOC-08	Keep NAND fast and reliable over time	Measure how much data the flash can supply after retries, maintenance and thermal limits. Check how wear changes the result.
+SOC-09	Protect data in transit over UCIe	Send HBF requests over UCIe 3.0 and verify the data, order and number of completions after stalls, errors and retries.
+SOC-10	Qualify the physical UCIe link	Test the x64 link at 32 GT/s with an independent partner. Make capabilities, faults and recovery history available to firmware.
+SS-IO	Channel bandwidth	Count completed bytes on all active ports during one shared time window.
+SS-READ	Host reads	Preserve response order for each ID and return the correct page data and status after writes.
+SS-WRITE	Host writes	Assemble 4 KiB pages and wait for a final result before acknowledging each write.
+SS-ADAPTER	UCIe adapter and PHY	Agree on a mode, handle retries and retrain the link. Measure electrical limits on a physical link.
+SS-AOU	AXI over UCIe	Check field widths, flow control and HBF messages against an independent implementation.
+SS-CMD	NAND scheduling	Preserve command order and let other planes keep working when one stalls.
+SS-BOOT	Boot and recovery	Apply the factory defect map and load the latest complete mapping table after a power loss.
+SS-MEDIA	NAND device model	Match the chosen device’s layout, timing, pins and command rules. Record the assumptions behind the model.
+SS-ECC	Error correction and retry	Keep the same page version when changing the read voltage. Report warnings and failures accurately.
+SS-FTL	Block management	Replace bad blocks, track wear and refresh pages before the data becomes unreliable.
+SS-EXEC	Expert and attention engines	Check model dimensions and deliver the right weights, activations, keys and values to each engine.
+SS-NOC	Memory traffic	Check throughput, tail latency and timing when traffic flows in both directions.
+SS-FW	NPU firmware	Issue each layer on time, log data errors and compare the results of repeated runs.
+SS-TSV	Vertical connections	Keep data aligned with its tags and identify the type and location of a failed connection.
+SS-REPAIR	Lane repair	Apply the same repair map at both ends and check it again after a restart.
+SS-PKG	Die and package	Check the fit, timing, power and thermal limits of the assembled package.
+SS-MGMT	Device management	Expose settings, errors, interrupts and management commands to firmware.
+SS-POWER	Power and reset	Wait for stable power and clocks before startup. Preserve data across shutdown and reset.
+SS-THERM	Thermal control	Respond to heat and sensor failures by throttling traffic, raising an alarm or shutting down safely.
+SS-TEST	Test and access control	Check permissions for debug, tests and updates. Prevent conflicting operations.
+SS-QUAL	Product qualification	Check manufacturing records and isolate delayed responses and partial failures.
+SS-PROFILE	NAND selection	Distinguish measured device data from prototype results, announcements and project targets.
+SS-ONFI	ONFI discovery	Validate each parameter page before selecting a supported mode. Test the core bus separately.
+SS-SUPPLY	NAND bandwidth	Compare the limits of planes, logical units, the scheduler and the bus with measured throughput.
+SS-MARGIN	Read recovery	Verify the stored layout, correction limits and the version returned after a retry.
+SS-LIFE	Device lifetime	Measure the effects of wear, heat, read disturb and power loss. Check the warnings firmware receives.
+SS-STREAM	AXI streaming	Negotiate Format 6 and verify data, flow control and responses under the HBF profile.
+SS-REPLAY	Link retries	Check CRC coverage, sequence numbers and replay after a loss, duplicate or retraining event.
+SS-IFACE	FDI and RDI	Vary reset, cancellation and backpressure timing on both interfaces.
+SS-SB	Sideband traffic	Route requests, track credits and complete transactions in order even after an error.
+SS-TRAIN	Link training	Test successful startup, refusal, timeouts and lane repair through retraining.
+SS-SI	Signal integrity	Measure clock, power, receive margin and bit errors at the same speed on the same package.
+SS-LINKFW	Link management	Identify standard and local registers. Test discovery, setup and recovery through firmware.
+SS-COMPLY	Compliance testing	Record the independent partner, test equipment, protocols and options covered by each result.

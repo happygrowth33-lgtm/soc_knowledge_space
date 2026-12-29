@@ -1,0 +1,51 @@
+# SoC status database
+
+[Download SQLite](soc.sqlite) · [Example queries](queries.sql) · [HBF guide](../wiki/HBF.md) · [Dashboard](../index.html)
+
+Use `hbf_requirements` for the 50 baseline features. Join `hbf_check.requirement` to `hbf_requirements.id` for the 326 checks in the separate RTL review. Use `hbf_inventory` for source coverage. The source rows can point to several design areas. A link indicates where to look for evidence.
+
+English names and instructions are in `architecture_en`, `requirement_en`, `review_en`, `register_en`, `response_en`, `irq_en`, `layout_en`, `profile_en` and `ucie_topic_en`. The original review text stays in the corresponding design tables. The database contains no PDF body text.
+
+## 한국어 안내
+
+[SQLite 파일](soc.sqlite) · [스키마](schema.sql) · [전체 추적표](../wiki/trace/index.md) · [FW 가이드](../wiki/fw/README.md) · [홈](../README.md)
+
+**2026-12-29 기준 스냅샷**이다. 개발 서버에 실시간으로 연결하지 않는다. 도구는 설계 검토본, 레지스터 테이블과 후속 시험 요약을 읽어 로컬에서 재생성한다. PDF 원문은 이 DB에 들어 있지 않다.
+
+| 궁금한 점 | 테이블 또는 뷰 | 읽는 방법 |
+|---|---|---|
+| 영역별 진행률 | `soc_status` | 200개 조건을 분모로 쓴다. 모델에서만 검증한 1건은 따로 집계한다. |
+| 아키텍처에서 P&R까지 | `trace`, `node`, `edge` | 한 조건에 물리 블록이 여러 개일 수 있다. 조건 수는 DISTINCT id로 집계한다. |
+| 검증·누락·원인 | `requirement`, `open_items`, `evidence`, `source_line` | baseline은 고정 검토본, observation은 후속 관찰이다. hbf_review는 HBF 50개에만 적용되는 별도 RTL 검토다. |
+| 실행 요약 | `run` | 수정 전, 시뮬레이션, 진단, 기동 횟수, 보드 시험을 scope로 구분한다. 서로 다른 단위를 더하지 않는다. |
+| 변경으로 다시 볼 블록 | `pnr_review`, `pnr` | 기존 단계, 위반, 영향 범위를 함께 확인한다. separate는 개별 배선 결과가 없는 범위다. |
+| FW 레지스터·필드 | `register`, `field`, `fw_status` | 바이트 오프셋, 비트, 접근 방식, 리셋, HBF 페이지와 관련 기준으로 연결한다. reset이 NULL이면 고정값 미정이다. |
+| 제어기 ABI와 오류 | `hal`, `mailbox`, `enum`, `response`, `irq` | 코드와 주소 공간을 함께 지정한다. |
+| 판본과 후보 관계 | `metadata`, `document`, `candidate_link` | 원본 SHA-256과 리비전, 심사 후보 ID를 확인한다. |
+| 신규 요구사항 | `proposal_status`, `requirement`, `trace` | `scope='proposal'`인 62건은 `baseline`이 NULL이다. `verification_status`, `test_plan`, `stage`와 `historical_stage`를 분리한다. |
+| 매체 비교 | `nand_profile`, `profile_link`, `public_ref`, `requirement_ref` | `read_us`를 조회할 때 `read_basis`를 함께 읽는다. NULL은 미확정이다. |
+| UCIe 명세 | `ucie_section`, `section_link`, `ucie_trace` | `scope`는 해당 절의 적용 검토안이다. 직접 매핑이 없는 절도 LEFT JOIN으로 남긴다. |
+
+```sh
+python3 tools/status.py status
+python3 tools/status.py fw 0x330
+python3 tools/status.py fw ISTAT
+python3 tools/status.py code 0x4
+python3 tools/status.py trace hbf_rd_dir
+python3 tools/status.py trace ARD-09
+python3 tools/status.py section 3.8
+python3 tools/status.py profile NAND-REF-04
+```
+
+## 이번 릴리스에서 우선 검토할 것
+
+[실행 가능한 질의 모음](queries.sql)을 SQLite에서 사용한다. 다음 예시는 레지스터에서 변경 영향이 있는 P&R 기록으로 바로 연결한다.
+
+```sql
+SELECT f.reg, f.requirement, f.title, f.baseline, t.block, t.stage, t.impact
+FROM fw_status AS f JOIN trace AS t ON f.requirement = t.id
+WHERE f.reg = 'RDCFG' AND t.impact IS NOT NULL
+ORDER BY f.requirement, t.block;
+```
+
+[FW 점검](../wiki/fw/boot.md) · [검증 기록](../wiki/lab.md) · [갱신 지침](../AGENTS.md)

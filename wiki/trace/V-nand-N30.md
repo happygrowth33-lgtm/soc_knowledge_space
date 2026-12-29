@@ -1,0 +1,41 @@
+# Read the right copy when a page moves
+
+`V-nand-N30` · [Guide](../guide.md) · [Design status](../../index.html)
+
+If a page moves during a retry, keep reading the same version or restart safely. Never report a healthy page as lost or return data from another version.
+
+**Review note** · All three original retry cases passed after the fix. When the host rewrote the page between commands, 1 of 64 transfers still returned 0x4.
+
+**Baseline · Blocked** · [Open in the dashboard](../../index.html#req/nand/N30)
+
+[ARD-03](ARD-03.md) → [SOC-03](SOC-03.md) → [SS-ECC](SS-ECC.md) → [IP-nand-N30](IP-nand-N30.md) → V-nand-N30
+
+Physical design · [hbf_rd_dir](PNR-hbf_rd_dir.md) · [hbf_wr_dir](PNR-hbf_wr_dir.md) · [hbf_wr_ctl](PNR-hbf_wr_ctl.md) · [hbf_dat](PNR-hbf_dat.md)
+
+## 설계 기록 · 매핑 변경 중 재시도 데이터 일관성
+
+[홈](../../README.md) · [전체 목록](index.md) · [판정 기준](../method.md) · [원문 목록](../../raw/README.md)
+
+[ARD-03](ARD-03.md) → [SOC-03](SOC-03.md) → [SS-ECC](SS-ECC.md) → [nand/N30](IP-nand-N30.md) → V-nand-N30
+
+**검증 기준선 · blocked**
+
+문장별 근거 · need/ecc · finding/own.2 · tb/hbf_top/test_hbf_top_move.py::level_kept / tb/hbf_top/test_hbf_top_move.py::two_wait / tb/hbf_top/test_hbf_top_move.py::false_losses
+
+페이지 이동과 단계 변경을 겹치고 원본·오류 정보·이벤트를 비교한 뒤 own.2 종료 시험을 통과한다.
+
+## 후속 관찰
+
+수정 전 실패 3건을 재현했다. 수정 후 세 반례가 모두 통과했다. 호스트가 명령 사이에 같은 페이지를 다시 쓰는 경우는 미해결이다.
+
+[시험 조건 및 한계](../lab.md)
+
+## 실행 근거
+
+아래 항목은 검토본의 시험과 개별 조건이다. 파일 연결 하나로 전체 판정을 바꾸지 않는다.
+
+기준선에서 이 조건에 연결된 개별 실행 자료가 없다.
+
+## 관련 배치·배선
+
+[hbf_rd_dir · accepted · 재검토](PNR-hbf_rd_dir.md) / [hbf_wr_dir · accepted · 재검토](PNR-hbf_wr_dir.md) / [hbf_wr_ctl · accepted · 재검토](PNR-hbf_wr_ctl.md) / [hbf_dat · clock tree · 재검토](PNR-hbf_dat.md)

@@ -1,0 +1,51 @@
+# SoC knowledge space for LLMs
+
+Use this page to find evidence for a design question. The [dashboard](../index.html) shows the same snapshot. The working notes preserve the original Korean text, and each of the 639 linked design pages starts with an English summary.
+
+## Does one HBF stack sustain 3.072 TB/s?
+
+**The target is still open.** The adapter has test evidence for the raw data rate. Two channel checks need another run, and the full-stack check has limited evidence. The team still needs to measure useful bytes on all 16 channels during the same interval.
+
+| Step | Evidence | What it means |
+| --- | --- | --- |
+| Specification | [OCP HBF v0.7.0, page 16](https://www.opencompute.org/documents/ocp-hbf-architecture-specification-v0-7-0-final-pdf#page=16) | Table 2 gives 3,072 GB/s per stack. Table 4 lists a maximum of 3.072 TB/s at speed grade 3. The feature list on page 15 uses TiB/s. |
+| Extracted entries | [HBF source records](hbf-sources.csv) | Look up `HBF07.p016.t01.r09` and `HBF07.p016.t03.r05`. The first links directly to `need/rate`. The second also covers speed selection and the PHY. |
+| Architecture | [ARD-01](trace/ARD-01.md) → [SOC-01](trace/SOC-01.md) | The project turns that maximum into a sustained read target. |
+| Allocation | [SS-IO](trace/SS-IO.md) → [IP-hbf-rate](trace/IP-hbf-rate.md) | Each channel must sustain at least 192 GB/s in the same measurement window. |
+| Verification | [V-hbf-rate](trace/V-hbf-rate.md) → [rate_589_2](../index.html#hbf/rate_589_2) | The baseline needs evidence. The separate RTL review has a current result for one of four checks. |
+| Physical design | [Base die channel](trace/PNR-hbf_base_die_ch.md) · [FDI block](trace/PNR-hbf_base_die_fdi.md) · [System](trace/PNR-system.md) | The channel reached clock tree construction. The FDI block was accepted in its recorded run. The integrated system needs a separate review. |
+
+## Retrieve just the context you need
+
+Run these commands from the repository root with Python 3.11 or later. They use the checked-in SQLite database and the Python standard library.
+
+```sh
+python3 tools/context.py HBF07.p016.t01.r09 --full
+python3 tools/context.py need/rate
+python3 tools/context.py RDCFG
+python3 tools/context.py hbf_rd_dir
+python3 tools/context.py §3.7
+python3 tools/wiki.py trace nand/N30
+```
+
+The JSON result includes the snapshot revision, matching requirements, design page paths, register links, source IDs and physical stages. Add `--full` for RTL locations, source relationships, detailed HBF checks and recorded baseline evidence. A source entry can match several requirements. If it has no link yet, the result retains its source metadata and an empty list of requirements.
+
+## Where to look next
+
+| Question | Start here | Follow up |
+| --- | --- | --- |
+| Which requirement came from this HBF page? | [HBF guide](HBF.md) and [source links](hbf-sources.csv) | Match `hbf_source.id` with `candidate_link.source_id`. Check the relation and page before citing a number. |
+| What does firmware need to do? | [Firmware walkthrough](guide.md) | Use the register or response name to find the requirement. Compare the read, write and sideband meanings of an error code. |
+| Which proposal changes the baseline? | [Graph](trace/graph.json) | Follow `refines` from a proposal to an existing IP. Old test results stay with their original requirement. |
+| What did we actually test? | [HBF checks](hbf-checks.csv), [run summaries](../data/lab.json) and [lab notes](lab.md) | Keep the baseline, later tests and hardware measurements separate. Check the configuration, revision and scope of each result. |
+| Which routed blocks need another review? | [Database](../db/soc.sqlite) and [queries](../db/queries.sql) | Use `physical_link` and `layout_en` for each physical target. Check both the historical stage and any newer change. |
+
+## How the evidence fits together
+
+The [graph](trace/graph.json) has 639 nodes and 1,127 directed relationships. Each node has an ID, type, page path, English title and English summary. Edges are triples in the order `parent, relation, child`. Follow `allocated_to` from architecture to SoC, subsystem and IP. Follow `verified_by` to verification and `physical_context` to each physical target. Read the graph in reverse to assess the impact of a changed block.
+
+The [source catalog](../data/sources.json) identifies each PDF by edition, URL and hash. The shared wiki includes source locations and project interpretations. The [original HBF 0.7.0 PDF](../raw/hbf.pdf) is included. The [source catalog](../raw/README.md) describes the other documents. Extracted passages and the full-text search index stay local. With the original material installed, open `.local/hbf/index.html` to inspect a source row against the PDF. For UCIe, use `.local/ucie/index.html`.
+
+When answering a review question, cite the requirement ID, specification edition and page, test scope and remaining uncertainty. If the tests cover only a model or the source permits several interpretations, say so. A recorded physical stage cannot establish bandwidth or product approval on its own.
+
+[Editing and rebuild instructions](../AGENTS.md) · [Review history](log.md) · [Flat trace table](trace/trace.csv)

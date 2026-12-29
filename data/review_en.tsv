@@ -1,0 +1,33 @@
+id	note
+need/rate	The adapter moved raw data at the target rate. We still need to measure useful reads on all 16 channels at once.
+need/grades	Check all three speeds on the integrated link. A speed setting alone cannot confirm the physical rate.
+need/power_up	A startup test stopped before the link was ready. Later startup tests covered a narrower setup. Repeat the original sequence across the stack.
+need/soft_reset	The original startup test blocked reset verification. Repeat it with traffic in flight and check each channel after reset.
+need/ucie	A startup failure blocked the link review. Run the full sequence with both partners, including early requests and recovery.
+need/ecc	Moving a page during a retry caused the controller to report good data as lost. Verify the page version across retries.
+need/read_status	A read could report data loss during a page move. Repeat the test with a host rewrite between attempts.
+nand/N30	All three original retry cases passed after the fix. When the host rewrote the page between commands, 1 of 64 transfers still returned 0x4.
+npu/R3	The M4 and V4.1 run tables lack engine settings. Only two smaller models have run.
+ucie/1064	Startup sequencing blocked the original test. Repeat the early request with both partners and check that the request eventually completes.
+ucie/1014	The corrected CRC matched the reference on 1,008 single-bit inputs. The result covers the CRC unit. Link interoperability still needs a separate test.
+ucie/999_2	A later test found a problem. With no error signal from the partner, plain mode delivered bad data in all 20 drop trials and all 20 duplicate trials.
+NAND-REF-02	We need the exact part number, core die data sheet and measured cell distributions.
+NAND-REF-03	The comparison sample and measurement conditions are still unknown.
+NAND-REF-05	The core die is a project model. Confirm its interface with the supplier and test a physical sample.
+NAND-BW-03	We need a physical multichannel setup and measurements for the PHY, yield and thermal limits.
+NAND-ECC-03	In the host retry test, 1 of 64 transfers returned 0x4 after a rewrite. Agree on how to identify the page version across commands.
+NAND-LIFE-01	Define the sample size, cell distributions and acceptable failure rate for each device.
+NAND-LIFE-03	We need package thermal resistance, cooling conditions and a minimum sustained transfer rate.
+UCIE-GATE	The baseline still has an early request issue. Repeat that scenario after the startup fix.
+UCIE-AOU	The current link selects the Basic Profile. The HBF profile in Appendix D is still under development.
+UCIE-AXI	We need an HBF encoder and decoder plus a partner built by an independent team.
+UCIE-AOUERR	Appendix D of AoU 0.8 leaves the separate Error encoding unclear. Confirm the encoding before implementing it.
+UCIE-LOSS	With no error signal from the partner, plain mode delivered bad data in all 20 drop trials and all 20 duplicate trials.
+UCIE-BUMP	We need the package routes and their extracted electrical model.
+UCIE-TXRX	We need an analog PHY model and physical measurements.
+UCIE-CLOCK	We need power and clock models plus measurements on the target package.
+UCIE-SBPHY	Confirm the package load and I/O cell specifications.
+UCIE-BER	Fault injection exercises recovery. We still need enough measured bits to bound the raw error rate.
+UCIE-DISC	Map the project registers to the standard Link Capability fields.
+UCIE-GOLD	Loopback and the KV260 exercise one implementation. The compliance test needs an independent reference die.
+UCIE-PHYTEST	We need a physical PHY, a reference die and calibrated instruments.
