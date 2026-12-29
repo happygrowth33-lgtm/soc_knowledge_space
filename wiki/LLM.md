@@ -1,5 +1,9 @@
 # SoC knowledge space for LLMs
 
+## How do I follow an IP into Concept to GDS?
+
+Open the [SDD index](SDD.md), [crosswalk CSV](sdd.csv) or [DMA review](../index.html#sdd/sys/S31). Run `python3 tools/context.py gds:DMA_DONE --full`. Read the design paths, conditions, firmware steps and evidence URLs in `sdd` alongside the local verification status and physical review. Use `gds:SS-QUAL` for the design subsystem and `SS-QUAL` for the local allocation. A reused name can have different children. The [operating guide](SDD-workflow.md) explains the separate HBF observations and how to recheck both repositories.
+
 Use this page to find evidence for a design question. The [dashboard](../index.html) shows the same snapshot. The working notes preserve the original Korean text, and each of the 639 linked design pages starts with an English summary.
 
 ## What should I retrieve for an architecture review?

@@ -1,5 +1,11 @@
 # SoC status database
 
+## SDD joins with Concept to GDS
+
+Use `sdd_status` for a single row per IP and `sdd_progress` for hardware counts by domain. `sdd_path` preserves primary and shared design allocations. Join by the reviewed ID, never the subsystem name. `sdd_source` links to the exact RTL and evidence files. `sdd_evidence` retains the evaluated condition, test and result file digest. An empty approval field means no approval was linked.
+
+For firmware, `sdd_symbol` covers controller addresses and ABI fields. `sdd_guide`, `sdd_instruction` and `sdd_fw` connect procedures to their IPs. The local channel map remains in `register`. Use `sdd_operation` for read, write, erase and secure erase. Review differences in `sdd_check_diff` before interpreting a historical pass. See the [crosswalk](../wiki/SDD.md) and [refresh procedure](../wiki/SDD-workflow.md).
+
 [Download SQLite](soc.sqlite) · [Example queries](queries.sql) · [HBF guide](../wiki/HBF.md) · [Dashboard](../index.html)
 
 ## Trace a design decision

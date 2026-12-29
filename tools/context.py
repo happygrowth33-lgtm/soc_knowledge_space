@@ -19,6 +19,32 @@ def collect(db, key, full=False):
     def citations(subject):
         return rows("select locator,label,url from basis_link where subject=? order by rowid",subject)
 
+    def design_context(k, domain, ip):
+        status = rows("""select link_state,design_impl,design_result,approval,proposed_owner,activity,
+            next_action,verification_plan,external_task,lab,design_graph,feature_diff,check_diffs,
+            passed,conditions from sdd_status where id=?""", k)[0]
+        status["report"] = f"wiki/sdd/{domain}.md#{ip.lower()}"
+        if status["link_state"]=="proposal":
+            return status
+        status["paths"] = rows("select * from sdd_path where id=? order by role,subsystem", k)
+        status["operations"] = rows("select * from sdd_operation where id=? order by step",k)
+        status["issues"] = rows("select * from sdd_issue where id=? order by issue_id,condition_id", k)
+        status["guides"] = rows("select * from sdd_fw join sdd_guide using(guide) where id=? order by guide",k)
+        status["symbols"] = rows("select * from sdd_symbol where id=? order by symbol", k)
+        if full:
+            status["inputs"] = rows("""select distinct i.* from sdd_input i join sdd_input_ard using(name)
+                    join sdd_path using(ard) where id=? order by name""", k)
+            status["acceptance"] = rows("select * from sdd_condition where id=? order by condition_id",k)
+            status["differences"] = rows("select * from sdd_check_diff where id=? order by check_id",k)
+            status["files"] = rows("select * from sdd_source where id=? order by path,line", k)
+            status["layout_links"] = rows("select * from sdd_layout where id=? order by path,block", k)
+            for guide in status["guides"]:
+                guide["steps"] = rows("select * from sdd_instruction where guide=? order by seq",guide["guide"])
+                guide["symbols"] = [s["symbol"] for s in rows(
+                    "select symbol from sdd_guide_symbol where guide=? order by symbol",guide["guide"])]
+        return status
+
+
     ids = rows("""select id from requirement where ?1 in (id, ip, verification, ard, soc, subsystem)
         union select r.id from requirement r join basis_link b on b.subject in (r.ard,r.subsystem,r.ip)
               where b.locator=?1
@@ -28,6 +54,19 @@ def collect(db, key, full=False):
         union select requirement from candidate_link where source_id=?1
         union select requirement from section_link where section=ltrim(?1,'§')
         union select id from trace where ?1 in (physical_id,block) order by id""",key)
+    # Identical strings such as SS-QUAL can represent different subsystem allocations.
+    # Keep local lookups stable and explicitly scope reverse queries to the design tree.
+    if key.startswith("gds:") or not ids:
+        ids = rows("""select id from sdd_path where ?1 in (id,ard,soc,subsystem)
+            union select id from sdd_operation where ?1 in (step,operation)
+            union select id from sdd_symbol where symbol=?1 collate nocase
+            union select id from sdd_fw where guide=?1
+            union select id from sdd_issue where issue_id=?1
+            union select id from sdd_condition where condition_id=?1
+            union select id from sdd_source where path=?1
+            union select id from sdd_layout where block=?1
+            union select id from sdd_evidence where ?1 in (test,run)
+            order by id""", key.removeprefix("gds:"))
     entries = rows("select * from hbf_inventory where id=?",key)
     if not ids and not entries:
         raise ValueError("No matches for "+key)
@@ -50,6 +89,7 @@ def collect(db, key, full=False):
         if ss not in context["subsystems"]:
             plan = rows("select * from subsystem_plan where subsystem=?",ss)[0]
             context["subsystems"][ss] = dict(plan,sources=citations(ss))
+        item["sdd"] = design_context(k,item["domain"],item["ip"])
         item["sources"] = citations(item["ip"])
         item["pages"] = [f"wiki/trace/{item[level]}.md" for level in ("ard","soc","subsystem","ip","verification")]
         item["physical_design"] = rows("""select t.physical_id,t.block,e.title,t.stage,t.historical_stage,

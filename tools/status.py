@@ -14,6 +14,7 @@ from wiki import ROOT, DATA, OUT, table, records, read, require, ip, compile_spa
 import requirements as req
 import hbf
 import architecture
+import sdd
 
 DB = ROOT / "db/soc.sqlite"
 SCHEMA = DB.with_name("schema.sql")
@@ -23,7 +24,7 @@ HEADER = ROOT / "include/hbf_regs.h"
 
 def digest():
     files = [*sorted(DATA.iterdir()), SCHEMA, Path(__file__), ROOT / "tools/wiki.py", ROOT/"tools/requirements.py",
-             ROOT / "tools/hbf.py", ROOT / "tools/architecture.py"]
+             ROOT / "tools/hbf.py", ROOT / "tools/architecture.py", ROOT / "tools/sdd.py"]
     return hashlib.sha256(b"".join(p.read_bytes() for p in files if p.is_file() and not p.name.startswith("."))).hexdigest()
 
 
@@ -211,6 +212,7 @@ def prepare(db):
         insert("response_en", name, row["title"], row["action"])
     for bit, row in records("interrupts_en.tsv","bit").items():
         insert("irq_en", int(bit), row["cause"])
+    sdd.populate(db, design)
     db.commit()
 
 
@@ -264,11 +266,12 @@ def outputs(db):
              "근거 · " + " · ".join(f"[{path.split('/')[-1]}]({source}/{path}#L{ln})" for path,ln in
                     (("rtl/hbf/hbf_pkg.sv",14),("rtl/hbf/hbf_wr_pkg.sv",9),("rtl/hbf/hbf_sbreg_pkg.sv",29),
                      ("rtl/hbf/hbf_log.sv",102),("sw/ctl/flash.c",21)))]
-    return {**architecture.outputs(ROOT,db,table),**hbf.outputs(ROOT,db,table),FW/"registers.md": "\n\n".join(regs+sections)+"\n", FW/"hal.md": "\n\n".join(hal)+"\n",
+    return {**sdd.outputs(db),**architecture.outputs(ROOT,db,table),**hbf.outputs(ROOT,db,table),FW/"registers.md": "\n\n".join(regs+sections)+"\n", FW/"hal.md": "\n\n".join(hal)+"\n",
             FW/"faults.md": "\n\n".join(codes)+"\n", HEADER:"\n".join(header)+"\n"}
 
 
 def check(db):
+    sdd.check(db)
     require(db.execute("pragma integrity_check").fetchone()[0] == "ok", "invalid database")
     require(not db.execute("pragma foreign_key_check").fetchall(), "invalid relationship")
     require(db.execute("select value from metadata where key='input_sha256'").fetchone()[0] == digest(), "stale database")

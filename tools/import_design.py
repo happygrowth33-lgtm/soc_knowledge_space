@@ -13,16 +13,17 @@ REVIEW = "6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2"
 DESIGN = "c7a349799b765724603b5a0f43693a98dc12babf"
 
 
-def snapshot(repo):
+def snapshot(repo, revision=REVIEW):
     def git(*args):
         return subprocess.check_output(["git", "-C", repo, *args])
 
-    def read(path, commit=REVIEW):
+    def read(path, commit=revision):
         return git("show", f"{commit}:{path}")
 
-    files = set(git("ls-tree", "-r", "--name-only", REVIEW).decode().splitlines())
+    files = set(git("ls-tree", "-r", "--name-only", revision).decode().splitlines())
     db = sqlite3.connect(":memory:")
     db.deserialize(read("ontology/mapping/trace.sqlite"))
+    db.execute("pragma trusted_schema=off")
     db.row_factory = sqlite3.Row
     db.execute("pragma query_only=on")
     items = {}
@@ -77,7 +78,7 @@ def snapshot(repo):
     if not items or not layouts:
         raise ValueError("Review or layout table is empty")
     return dict(repository="https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds",
-                review=REVIEW, design=DESIGN, criteria=items, layout=layouts)
+                review=revision, design=DESIGN, criteria=items, layout=layouts)
 
 
 if __name__ == "__main__":

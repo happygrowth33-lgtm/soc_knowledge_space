@@ -1,5 +1,5 @@
 PRAGMA foreign_keys = ON;
-PRAGMA user_version = 4;
+PRAGMA user_version = 5;
 CREATE TABLE metadata(key TEXT PRIMARY KEY, value TEXT NOT NULL);
 CREATE TABLE node(id TEXT PRIMARY KEY, kind TEXT, title TEXT, page TEXT);
 CREATE TABLE edge(parent TEXT REFERENCES node, relation TEXT, child TEXT REFERENCES node, PRIMARY KEY(parent,relation,child));
@@ -138,3 +138,76 @@ CREATE VIEW architecture_trace AS
  JOIN architecture_basis a ON a.subject=r.ard JOIN architecture_basis b ON b.subject=r.subsystem
  JOIN architecture_basis f ON f.subject=r.ip JOIN layout_en l ON l.block=r.block
  JOIN layout_history h ON h.id=r.physical_id LEFT JOIN review_en n ON n.id=r.id;
+
+-- Concept-to-GDS is a second allocation tree. Only the reviewed IP ID crosses the boundary.
+CREATE TABLE sdd_input(name TEXT PRIMARY KEY, state TEXT, note TEXT, locator TEXT);
+CREATE TABLE sdd_ard(ard TEXT PRIMARY KEY, title TEXT, intent TEXT);
+CREATE TABLE sdd_input_ard(name TEXT REFERENCES sdd_input, ard TEXT REFERENCES sdd_ard, PRIMARY KEY(name,ard));
+CREATE TABLE sdd_soc(soc TEXT PRIMARY KEY, ard TEXT NOT NULL REFERENCES sdd_ard, title TEXT, requirement TEXT);
+CREATE TABLE sdd_subsystem(subsystem TEXT PRIMARY KEY, soc TEXT NOT NULL REFERENCES sdd_soc,
+ title TEXT, requirement TEXT, planned_target TEXT);
+CREATE TABLE sdd_work(id TEXT PRIMARY KEY REFERENCES requirement, design_impl TEXT NOT NULL,
+ design_result TEXT NOT NULL, approval TEXT, proposed_owner TEXT, activity TEXT, next_action TEXT,
+ verification_plan TEXT, external_task TEXT);
+CREATE TABLE sdd_allocation(id TEXT REFERENCES sdd_work, subsystem TEXT REFERENCES sdd_subsystem,
+ role TEXT NOT NULL CHECK(role IN ('primary','shared')), PRIMARY KEY(id,subsystem));
+CREATE UNIQUE INDEX sdd_primary ON sdd_allocation(id) WHERE role='primary';
+CREATE TABLE sdd_condition(id TEXT REFERENCES sdd_work, condition_id TEXT, statement TEXT, result TEXT,
+ basis TEXT, PRIMARY KEY(id,condition_id));
+CREATE TABLE sdd_issue(id TEXT, condition_id TEXT, issue_id TEXT, description TEXT, required_tests TEXT,
+ PRIMARY KEY(id,condition_id,issue_id), FOREIGN KEY(id,condition_id) REFERENCES sdd_condition);
+CREATE TABLE sdd_operation(step TEXT PRIMARY KEY, operation TEXT, stage TEXT, id TEXT, condition_id TEXT,
+ check_text TEXT, control_path TEXT, line INTEGER, FOREIGN KEY(id,condition_id) REFERENCES sdd_condition);
+CREATE TABLE sdd_guide(guide TEXT PRIMARY KEY, title TEXT, summary TEXT, sources TEXT);
+CREATE TABLE sdd_instruction(guide TEXT REFERENCES sdd_guide, seq INTEGER, title TEXT, instruction TEXT,
+ source TEXT, PRIMARY KEY(guide,seq));
+CREATE TABLE sdd_fw(id TEXT REFERENCES sdd_work, guide TEXT REFERENCES sdd_guide, PRIMARY KEY(id,guide));
+CREATE TABLE sdd_symbol(symbol TEXT PRIMARY KEY, id TEXT REFERENCES sdd_work, space TEXT, location TEXT,
+ access TEXT, reset_value TEXT, effect TEXT, caution TEXT, source TEXT, declaration TEXT);
+CREATE TABLE sdd_guide_symbol(guide TEXT REFERENCES sdd_guide, symbol TEXT REFERENCES sdd_symbol, PRIMARY KEY(guide,symbol));
+CREATE TABLE sdd_layout(id TEXT REFERENCES sdd_work, path TEXT, block TEXT REFERENCES pnr(block), relation TEXT,
+ PRIMARY KEY(id,path,block));
+CREATE TABLE sdd_artifact(path TEXT PRIMARY KEY, sha256 TEXT NOT NULL);
+CREATE TABLE sdd_graph_feature(id TEXT PRIMARY KEY REFERENCES hbf_feature, state TEXT NOT NULL);
+CREATE TABLE sdd_graph_check(id TEXT PRIMARY KEY REFERENCES hbf_check, state TEXT NOT NULL);
+
+CREATE VIEW sdd_path AS
+ SELECT l.id, l.role, a.ard, a.title AS goal, a.intent, s.soc, s.title AS spec, s.requirement AS soc_requirement,
+        b.subsystem, b.title, b.requirement AS subsystem_requirement, b.planned_target
+ FROM sdd_allocation l JOIN sdd_subsystem b USING(subsystem) JOIN sdd_soc s USING(soc) JOIN sdd_ard a USING(ard);
+CREATE VIEW sdd_check_diff AS
+ SELECT c.requirement AS id, c.id AS check_id, c.title, c.page, c.state AS lab, g.state AS design_graph
+ FROM hbf_check c JOIN sdd_graph_check g USING(id) WHERE c.state<>g.state;
+CREATE VIEW sdd_status AS
+ SELECT r.id, r.domain, e.title, r.scope, r.ard, r.soc, r.subsystem, r.ip, r.verification,
+        CASE WHEN w.id IS NULL THEN 'proposal' ELSE 'linked' END AS link_state,
+        p.ard AS design_ard, p.soc AS design_soc, p.subsystem AS design_subsystem,
+        r.implementation, r.verification_status, w.design_impl, w.design_result, w.approval,
+        w.proposed_owner, w.activity, w.next_action, w.verification_plan, w.external_task,
+        r.hbf_review AS lab, g.state AS design_graph,
+        CASE WHEN g.state IS NULL THEN NULL ELSE g.state<>r.hbf_review END AS feature_diff,
+        (SELECT count(*) FROM sdd_check_diff c WHERE c.id=r.id) AS check_diffs,
+        (SELECT count(*) FROM sdd_condition c WHERE c.id=r.id) AS conditions,
+        (SELECT count(*) FROM sdd_condition c WHERE c.id=r.id AND result='pass') AS passed,
+        (SELECT count(*) FROM evidence x WHERE x.requirement=r.id) AS evidence_rows
+ FROM requirement r JOIN requirement_en e USING(id) LEFT JOIN sdd_work w USING(id)
+ LEFT JOIN sdd_path p ON p.id=r.id AND p.role='primary' LEFT JOIN sdd_graph_feature g ON g.id=r.id;
+CREATE VIEW sdd_progress AS
+ SELECT domain, count(*) AS total, sum(link_state='linked') AS linked, sum(link_state='proposal') AS proposed,
+        sum(link_state='linked' AND implementation<>'model') AS hardware,
+        sum(link_state='linked' AND implementation='full') AS implemented,
+        sum(link_state='linked' AND implementation<>'model' AND verification_status='pass') AS verified,
+        sum(link_state='linked' AND verification_status='blocked') AS blocked,
+        sum(approval IS NOT NULL) AS approval_records, sum(coalesce(feature_diff,0)) AS feature_diffs,
+        sum(check_diffs) AS check_diffs FROM sdd_status GROUP BY domain;
+CREATE VIEW sdd_evidence AS
+ SELECT c.id, c.condition_id, c.result, e.evaluated_under, e.run, e.test, e.outcome, e.command, e.path, a.sha256
+ FROM sdd_condition c JOIN evidence e ON e.requirement=c.id AND e.condition=c.condition_id
+ JOIN sdd_artifact a ON a.path=e.path;
+CREATE VIEW sdd_source AS
+ SELECT 'implementation' AS kind, s.requirement AS id, s.path, s.line,
+        repo.value||'/blob/'||d.value||'/'||s.path||'#L'||s.line AS url
+ FROM source_line s JOIN metadata repo ON repo.key='repository' JOIN metadata d ON d.key='design'
+ UNION ALL
+ SELECT DISTINCT 'evidence', e.id, e.path, NULL, repo.value||'/blob/'||d.value||'/'||e.path
+ FROM sdd_evidence e JOIN metadata repo ON repo.key='repository' JOIN metadata d ON d.key='sdd_revision';

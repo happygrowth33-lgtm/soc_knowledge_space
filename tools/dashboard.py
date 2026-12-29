@@ -60,7 +60,7 @@ def tag(state):
 
 def render(db):
     db.row_factory = sqlite3.Row
-    data = {k:[] for k in ("arch","req","hbf","draft","spec","fw","fault","pnr")}
+    data = {k:[] for k in ("arch","req","hbf","draft","spec","fw","fault","pnr","sdd")}
 
     def query(sql,*args):
         return db.execute(sql,args).fetchall()
@@ -189,6 +189,7 @@ def render(db):
         state = state_for(r)
         extra = [r["name"],r["title"],r["acceptance"],r["expectation"],r["source_ref"] or "",r["note"] or ""]
         body = f'<p class="lead">{e(r["expectation"])}</p>'
+        body += jump("sdd",k,"SDD · Concept to GDS" if not proposal else "SDD · Design allocation")
         if k == "need/rate":
             body += ('<p><b>What the spec says</b> · HBF 0.7.0, page 16, Table 4 lists 3.072 TB/s as the '
                      'maximum user bandwidth for speed grade 3. Sustaining that rate is the project’s test target.</p>')
@@ -355,6 +356,97 @@ def render(db):
             "select requirement from physical_link where pnr=? order by requirement",r["id"])) or "No requirements linked yet.")
         body += f'<p>{link(r["id"],"Original block report in Korean")}</p>'
         add("pnr",title,desc["title"],"Needs review" if r["impact"] else "Baseline",r["stage"],body,desc["summary"]+" "+(r["run"] or ""))
+
+    # Both trees are meaningful in their own repository. Never infer a parent from the other tree.
+    review = query("select value from metadata where key='sdd_revision'")[0][0]
+    activities = {"구현 보완":"Complete the implementation", "근거 확보":"Collect evidence",
+                  "모델 검토":"Review the model", "범위 결정":"Decide the scope",
+                  "설계 할당":"Allocate the design", "재검증":"Repeat verification",
+                  "차단 해소":"Resolve the blocker", "판정 검토":"Review the decision"}
+    for r in query("select * from sdd_status order by id='sys/S31' desc,domain,id"):
+        k = r["id"]
+        proposal = r["link_state"]=="proposal"
+        diff = r["feature_diff"] or r["check_diffs"]
+        bucket = "Proposal only" if proposal else "Linked · review HBF" if diff else "Linked · no differences"
+        trail = " → ".join(jump("arch",r[level],r[level]) if level in ("ard","subsystem")
+                           else link(r[level]) for level in ("ard","soc","subsystem","ip"))
+        report = f'wiki/sdd/{r["domain"]}.md#{r["ip"].lower()}'
+        body = (f'<p class="lead">{e(req[k]["expectation"])}</p>'
+                +jump("draft" if proposal else "req",k,"Open local requirement")
+                +f' <a href="{e(report)}">Full SDD record (Korean)</a>'
+                +'<h3>Knowledge Space</h3><p class="trail">'+trail+'</p>')
+        terms = [k, r["ard"],r["soc"],r["subsystem"],r["ip"],req[k]["title"],req[k]["source_ref"] or "",
+                 r["implementation"],r["verification_status"]]
+        if proposal:
+            body += ('<aside><b>Awaiting design allocation</b><p>Keep this proposed test outside the '
+                     'reviewed hardware totals until an IP owner confirms the requirement and evidence plan.</p></aside>')
+        else:
+            body += (f'<h3>Concept to GDS · {e(review[:8])}</h3>'
+                     '<small>Each path ends at the same IP. Shared allocations count once.</small>')
+            for p in query("select * from sdd_path where id=? order by role,subsystem",k):
+                path = [p["ard"],p["soc"],p["subsystem"],k]
+                body += f'<p><b>{e(p["role"].title())}</b> · <code>{e(" → ".join(path))}</code></p>'
+                terms.extend([*path,p["spec"],p["title"],p["goal"]])
+            body += ('<p class="peer"></p><h3>Acceptance review</h3>'
+                     +table(["Implementation","Verification","Checks passed","Approval record"],[
+                         (e(r["implementation"]),tag(state_for(req[k])),
+                          f'{r["passed"]} / {r["conditions"]}' if r["conditions"] else "No conditions",
+                          e(r["approval"] or "None"))])
+                     +f'<p><b>Next step</b> · {activities[r["activity"]]}</p>')
+            if req[k]["note"]:
+                body += f'<p>{e(req[k]["note"])}</p>'
+            if r["lab"]:
+                body += (f'<aside><b>HBF observations</b><p>Lab · {e(r["lab"])} &nbsp; Design graph · '
+                         f'{e(r["design_graph"])} &nbsp; Different checks · {r["check_diffs"]}</p>'
+                         '<p>Keep these snapshots separate from the acceptance decision.</p></aside>')
+            if diff:
+                body += table(["Check","Lab","Design graph"],(
+                    (jump("hbf",c,c),e(a),e(b)) for c,a,b in query(
+                        "select check_id,lab,design_graph from sdd_check_diff where id=? order by check_id",k)))
+            issues = query("select distinct issue_id,required_tests from sdd_issue where id=?",k)
+            for issue, tests in issues:
+                terms += [issue,tests]
+                body += f'<h3>Open finding · {e(issue)}</h3><p>Required tests</p>'
+                body += "".join(f'<code>{e(t)}</code><br>' for t in json.loads(tests))
+            ops = query("""select step,operation,result from sdd_operation join sdd_condition using(id,condition_id)
+                           where id=? order by step""",k)
+            if ops:
+                body += "<h3>Operations</h3>"+"".join(
+                    f'<p><code>{e(step)}</code> · {e(name)} · {tag(result)}</p>' for step,name,result in ops)
+                terms.extend(f"{step} {name}" for step,name,_ in ops)
+            guides = [g for g, in query("select guide from sdd_fw where id=? order by guide",k)]
+            syms = query("select symbol,location,access from sdd_symbol where id=? order by symbol",k)
+            if guides or syms:
+                terms.extend(guides)
+                body += '<h3>Controller firmware</h3>'
+                if guides:
+                    body += f'<p>Guides · {e(" / ".join(guides))}</p>'
+                if k=="sys/S31":
+                    body += ('<p>Read DMA_DONE once per completion. Read DMA_ERR_PAGE before DMA_ERR_CODE. '
+                             'Reading the code removes the error entry.</p>')
+                if syms:
+                    body += table(["Symbol","Address or offset","Access"], [tuple(map(e,row)) for row in syms])
+                    terms.extend(f"{symbol} {addr}" for symbol,addr,_ in syms)
+                body += f'<p><code>python3 tools/context.py {e(k)} --full</code></p>'
+            body += f'<h3>Code and evidence</h3><p>{r["evidence_rows"]} evidence records · '+link(r["verification"],"Verification review")+"</p>"
+            for kind,file,line,url in query("select kind,path,line,url from sdd_source where id=? order by kind desc,path,line", k):
+                terms.append(file)
+                label = file+(f" L{line}" if line else "")
+                body += f'<p><small>{e(kind)}</small> · <a href="{e(url)}" rel="noopener" target="_blank">{e(label)}</a></p>'
+            checks = query("select condition_id,result from sdd_condition where id=? order by condition_id",k)
+            if checks:
+                terms.extend(code for code,_ in checks)
+                body += '<details><summary>Individual conditions</summary>'+table(
+                    ["Condition","Result"],[(e(code),tag(state)) for code,state in checks])+'</details>'
+        body += '<h3>Physical design</h3><p>Check the recorded stage and review notes for each target.</p>'
+        for block,hist in query("select block,historical_stage from trace where id=? order by block", k):
+            terms.append(block)
+            body += jump("pnr",block,block) if hist!="separate" else link("PNR-"+block,block)
+        add("sdd",k,r["title"],r["domain"],bucket,body," ".join(terms))
+        if not proposal and r["implementation"]!="model":
+            data["sdd"][-1].update(hardware=True, implemented=r["implementation"]=="full",
+                                    verified=r["verification_status"]=="pass")
+
 
     date = query("select value from metadata where key='updated'")[0][0]
     template = (ROOT / "tools/dashboard.html").read_text()

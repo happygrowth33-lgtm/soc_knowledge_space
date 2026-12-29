@@ -1,5 +1,9 @@
 # SoC Knowledge Space
 
+**[SDD · Concept to GDS](wiki/SDD.md)** · [Trace a DMA transfer](index.html#sdd/sys/S31) · [Download the crosswalk](wiki/sdd.csv) · [운영 가이드](wiki/SDD-workflow.md)
+
+Search **SDD trace** for `DMA_DONE`, `W15` or `finding/own.2`. Compare the two allocation paths, source locations and test records for the same IP. Hardware totals count each reviewed IP once. The [HBF comparison](wiki/SDD.md#hbf-review-differences) flags the different lab and graph observations for review.
+
 **[10 architecture goals and 34 subsystem reviews](wiki/ARD.md)** · [Full trace CSV](wiki/architecture.csv) · [Architecture dashboard](index.html#arch/ARD-01)
 
 Follow [read integrity](wiki/trace/ARD-03.md) from the [SoC requirement](wiki/trace/SOC-03.md) to the [ECC test](wiki/trace/SS-ECC.md), [IP requirement](wiki/trace/IP-nand-N30.md), [failed retry case](wiki/trace/V-nand-N30.md) and [read directory layout](wiki/trace/PNR-hbf_rd_dir.md). Each review links to the specification or design decision behind the test.

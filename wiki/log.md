@@ -1,5 +1,10 @@
 # 변경 이력
 
+## 2026-12-29 · SDD 연결과 HBF 관찰 차이
+
+- [설계 검토본 92dd1d85](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/tree/92dd1d8558c73d1dc5f15be883d966d068b454da/ontology/mapping)과 기존 검토본의 IP 200건, 소스 336곳, 실행 근거 658건 및 배치 기록을 대조했다. [통합 표](SDD.md)는 기존 제안 62건을 별도 표시한다.
+- HBF 공개 PDF와 추출문 해시, 기능 50개와 세부 점검 326개의 구성 및 문장을 확인했다. 설계의 그래프와 위키의 실험 기록은 기능 9개와 세부 점검 76개의 상태가 다르다. [차이 목록](SDD.md#hbf-review-differences)에 두 값을 보존했다. 실험 판본, 검증 판정과 승인 기록은 변경하지 않았다.
+
 ## 2026-12-29 · Architecture reviews
 
 - The [architecture index](ARD.md) covers 10 goals and 34 subsystems. Each subsystem records a setup, pass criterion, evidence list and source references for the allocated IP checks.

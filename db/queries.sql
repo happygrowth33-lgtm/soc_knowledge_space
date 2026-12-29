@@ -75,3 +75,23 @@ FROM architecture_trace WHERE id='nand/N30' ORDER BY block;
 -- Look up each original reference for one complete path.
 SELECT subject,label,url FROM basis_link
 WHERE subject IN ('ARD-03','SS-ECC','IP-nand-N30') ORDER BY subject,rowid;
+
+-- Count a hardware decision once, even when an IP serves several subsystems.
+SELECT domain, hardware, implemented, verified, blocked, proposed, approval_records
+FROM sdd_progress ORDER BY domain;
+
+-- Resolve a firmware access to both allocation trees and its outstanding conditions.
+SELECT f.symbol, f.access, f.location, r.ard, r.soc, r.subsystem,
+       p.role, p.ard AS design_ard, p.soc AS design_soc, p.subsystem AS design_subsystem,
+       r.id, c.condition_id, c.result, r.next_action
+FROM sdd_symbol f JOIN sdd_status r USING(id) JOIN sdd_path p USING(id)
+LEFT JOIN sdd_condition c USING(id)
+WHERE f.symbol='DMA_DONE' ORDER BY p.role, c.condition_id;
+
+-- A recorded test outcome is narrower than the IP decision.
+SELECT c.id, c.condition_id, c.result, e.run, e.test, e.outcome, e.path, e.sha256
+FROM sdd_condition c LEFT JOIN sdd_evidence e USING(id,condition_id)
+WHERE c.id='nand/N30' ORDER BY c.condition_id,e.run,e.test;
+
+-- The graph and lab snapshot use separate test configurations.
+SELECT id, check_id, lab, design_graph, page FROM sdd_check_diff ORDER BY id,check_id;
