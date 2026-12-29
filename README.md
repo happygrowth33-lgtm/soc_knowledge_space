@@ -1,5 +1,7 @@
 # SoC Knowledge Space
 
+**[30 December · Read directory experiment](runs/2026-12-30-directory/README.md)** · [RTL change](runs/2026-12-30-directory/directory.patch) · [GCP XSim results](runs/2026-12-30-directory/sim/xsim.log)
+
 **[Retests of the 28 blocked requirements](wiki/retests.md)** · [RTL changes and run report](runs/2026-12-29-retry/README.md) · [Filter by outcome](index.html#retest/nand/N30)
 
 The host retry fix returned all 64 replacement beats correctly. Five directed scenarios passed, four requirements have partial evidence and 19 still need new evidence. The KV260 diagnostic passed. In Google Cloud, the read plane met 900 ps in two ASAP7 corners. The read directory still misses setup. The original review remains available alongside these tests.

@@ -1,5 +1,9 @@
 # 변경 이력
 
+## 2026-12-30 · Read directory simulation
+
+The [one-hot selector experiment](../runs/2026-12-30-directory/README.md) passed the 128-plane read-path suite and nine page-move tests. Google Cloud XSim and Verilator agreed on 4,096 completions. This checkpoint covers simulation. The report tracks the independent FPGA and physical design steps.
+
 ## 2026-12-29 · Host retry, link startup and OpenROAD
 
 Added the [RTL patch and run report](../runs/2026-12-29-retry/README.md), direct links to the recorded tests and a [28-item retest ledger](retests.md). The marked cases cover data integrity, link startup, reset and read status. The read plane met timing in two ASAP7 corners. The parent directory still misses setup. The original decisions remain unchanged. Schema 6 and the Retests tab expose the new results.
