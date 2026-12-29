@@ -8,6 +8,7 @@ import re
 import sqlite3
 import sys
 
+import sdd_portal
 from status import ROOT, DB, check
 from hbf import RESULTS, STATES, reference
 from architecture import STAGES
@@ -457,11 +458,12 @@ def render(db):
 if __name__ == "__main__":
     with closing(sqlite3.connect(DB.as_uri()+"?mode=ro",uri=True)) as db:
         check(db)
-        page = render(db)
-    dest = ROOT / "index.html"
-    if "--check" in sys.argv:
-        if dest.read_text()!=page:
-            raise SystemExit("stale dashboard")
-    else:
-        dest.write_text(page,encoding="utf8")
-    print(f"{dest.name}: {len(page.encode()):,} bytes")
+        pages = {"index.html":render(db), "sdd.html":sdd_portal.render(db)}
+    for name,page in pages.items():
+        dest = ROOT / name
+        if "--check" in sys.argv:
+            if dest.read_text()!=page:
+                raise SystemExit("stale dashboard "+name)
+        else:
+            dest.write_text(page,encoding="utf8")
+        print(f"{dest.name}: {len(page.encode()):,} bytes")

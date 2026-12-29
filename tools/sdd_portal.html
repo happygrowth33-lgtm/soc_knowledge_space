@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'">
+<title>SoC 개발 현황 · SDD 요구사항 추적</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#172e44;background:#f3f6f8;font:15px/1.6 system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+header{background:#0d2638;color:#fff}main,.top{max-width:1240px;margin:auto;padding:0 26px}.top,.row,.links,.filters,.tiles{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.top{padding-block:16px;letter-spacing:.02em}.top strong{font-size:17px}.top strong:before{display:inline-block;content:"";height:13px;width:13px;background:#42c6b1;box-shadow:6px -5px #4897ae;margin-right:18px;border-radius:2px}.top a{font-size:13px;color:#ecfbff}.space{flex:1}.title{padding:26px 0 18px}
+h1,h2,h3,p{margin:0}h1{font-size:30px;letter-spacing:-1px}h2{font-size:22px;letter-spacing:-.6px;line-height:1.35;margin:9px 0 12px}h3{font-size:15px;margin:20px 0 7px}p{margin:6px 0}small,.sub{font-size:13px;color:#53697c}a{color:#00685f;text-underline-offset:3px}button,select,input{font:inherit;border:1px solid #d3dfe5;background:#fff;border-radius:7px;padding:9px 13px;color:inherit;cursor:pointer}
+.tiles{gap:0;background:white;border:1px solid #dce5ea;border-radius:12px;overflow:hidden}.tile{padding:17px 21px;flex:1;min-width:150px}.tile+.tile{border-left:1px solid #e3eaef}.tile b{display:block;font-size:26px;line-height:1.3;font-variant-numeric:tabular-nums}.tile i{font-style:normal;font-size:14px;color:#627689}.tile span{font-size:13px;color:#516579}.tile:nth-child(3) b,.tile:nth-child(4) b{color:#007465}
+.filters{margin:19px 0 13px}input{flex:1;min-width:165px;cursor:text}button:hover,a:hover{color:#0b9383}:focus-visible{outline:3px solid #31ae9a;outline-offset:-3px}
+.layout{display:grid;grid-template-columns:minmax(250px,33%) minmax(0,1fr);gap:16px;align-items:start}.pane{background:#fff;border:1px solid #dbe4eb;border-radius:12px;overflow:hidden}.head{padding:11px 16px;color:#536777;font-size:13px;background:#f8fafc}.items{max-height:78vh;overflow:auto}.items button{display:block;text-align:left;width:100%;padding:14px 16px;border:0;border-radius:0;border-top:1px solid #e4e9ef;font-size:14px;font-weight:600}.items button[aria-pressed=true]{box-shadow:inset 4px 0 #078674;background:#e8f6f3;color:#006258}.items .row{margin-top:5px;font-weight:400}.items code{color:#536477}
+code{font:13px/1.55 ui-monospace,monospace}article{padding:21px 24px 26px}.badge{font-size:12px;font-weight:600;color:#42596e;background:#eaf0f6;padding:3px 9px;border-radius:5px}.gap,.diff{color:#915209;background:#fff1d9}.blocked{color:#ab3441;background:#fdebee}.pass{color:#096755;background:#dff4eb}.links{margin-top:16px;gap:9px}.links a{display:block;text-decoration:none;border-radius:6px;font-size:14px;padding:8px 12px;border:1px solid #afcdc9}.links a:first-child{background:#006e65;border-color:#006e65;color:white}.paths{display:grid;gap:6px;margin-top:18px;padding:14px 16px;background:#f4f8fa;border-radius:8px}.paths div{display:grid;grid-template-columns:150px minmax(0,1fr);align-items:baseline;gap:7px}.paths b{font-size:13px;color:#536779}.next{padding:13px 16px;border-left:3px solid #278a83;background:#f0f8f7;margin-top:13px;font-size:14px}
+details{padding:11px 0;border-top:1px solid #e1e8ee;font-size:14px}summary{font-weight:600;cursor:pointer}details p{margin:10px 0}footer{margin:22px 0 34px}.empty{padding:18px}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.items{max-height:230px}.tile{flex-basis:33%;min-width:116px;padding:12px}.tile b{font-size:21px}.top,main{padding-inline:14px}.top{gap:8px}.top strong{width:100%}article{padding:16px}h1{font-size:24px}.title{padding:13px 0}.paths div{grid-template-columns:1fr;gap:0}.filters{gap:6px}.filters input{flex-basis:100%}.filters select,.filters button{font-size:13px;padding:9px}.links{gap:6px}.links a{font-size:13px}h2{font-size:20px}}
+</style></head>
+<body><header><div class="top"><strong>SoC Engineering</strong><span class="space"></span>
+<a href="https://github.com/happygrowth33-lgtm/soc_knowledge_space/blob/main/wiki/SDD.md">Knowledge Space</a>
+<span>·</span><a href="https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/main/ontology/mapping/README.md">Concept to GDS</a></div></header>
+<main><div class="title"><h1>SDD 요구사항 추적</h1>
+<p class="sub">IP별로 사양과 설계 배정, 수용 조건, FW 동작, 구현 코드와 검증 근거를 확인합니다.</p></div>
+<div id="tiles" class="tiles"></div>
+<p class="sub">구현률과 검증 충족률은 설계에 배정된 하드웨어 기준입니다. 모델 전용 항목과 신규 제안은 제외하고 공유 IP는 한 번만 집계합니다.</p>
+<div class="filters"><input type="search" id="query" aria-label="요구사항 검색" placeholder="ID, 동작, 레지스터, 파일명 검색   ·   DMA_DONE, W15, need/ecc">
+<select id="area" aria-label="영역"><option value="">전체 영역</option></select>
+<select id="filter" aria-label="검토 상태"><option value="">전체 상태</option><option value="diff">HBF 기록 차이</option><option value="blocked">검증 차단</option><option value="gap">근거 부족</option><option value="none">조건 미등록</option><option value="pass">HW 검증 충족</option><option value="proposal">신규 제안</option></select><button id="reset">초기화</button></div>
+<div class="layout"><section class="pane"><div class="head" id="count"></div><div class="items" id="items"></div></section>
+<article class="pane" id="detail"></article></div>
+<footer class="sub">설계 기준 __DESIGN__ · 설계 검토본 __REVIEW__ · 위키 실험 기록 __LAB__<br>
+고정 검토본입니다. 조건 통과와 최종 승인은 별도로 관리합니다. GitHub 위키는 최신 문서로, 코드와 실행 근거는 고정 커밋으로 연결됩니다.</footer>
+</main>
+<script type="application/json" id="payload">__DB__</script>
+<script>
+const $=id=>document.getElementById(id),[stats,records]=JSON.parse($('payload').textContent),paired=new URLSearchParams(location.search).get('paired')==='1';
+const root='https://github.com/happygrowth33-lgtm/soc_knowledge_space/blob/main/wiki/';
+const esc=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const labels={full:'구현 완료',partial:'부분 구현',absent:'미구현',unknown:'구현 미확인',deferred:'범위 보류',model:'모델 전용',pass:'검증 충족',blocked:'검증 차단',gap:'근거 부족',planned:'시험 계획',conditional:'조건부',unassessed:'미평가'};
+const tag=(state,text)=>`<span class="badge ${esc(state)}">${esc(text||labels[state]||state)}</span>`;
+const verdict=r=>r.link_state==='proposal'?tag('proposal','신규 제안'):r.implementation==='model'?tag('model'):tag(r.verification_status);
+const link=(s,url)=>`<a href="${esc(url)}">${esc(s)}</a>`;
+const subsection=(label,arr,fn)=>arr.length?`<details><summary>${label} · ${arr.length}</summary>${arr.map(x=>'<p>'+fn(x)+'</p>').join('')}</details>`:'';
+const indexed=new Map(records.map(r=>[r.id,JSON.stringify(Object.values(r)).toLowerCase()]));
+let active=location.hash.slice(1)||'sys/S31';
+for(const d of stats)$('area').add(new Option(d.domain,d.domain));
+function show(r){
+ active=r.id;
+ if(location.hash.slice(1)!==active)history.replaceState(null,'','#'+active);
+ for(const button of $('items').children)button.setAttribute('aria-pressed',button.dataset.id===active);
+ const k=r.id,proposal=r.link_state==='proposal';
+ const wiki=root+'sdd/'+r.domain+'.md#'+r.ip.toLowerCase();
+ const main=paired?link('Knowledge Space','../soc_knowledge_space/index.html?paired=1#sdd/'+k):link('위키에서 보기',wiki);
+ const peer=paired&&!proposal?link('Concept to GDS','../Anthropic_concept_to_gds/ontology/mapping/index.html?paired=1#sdd/'+k):'';
+ const trail=(label,parts)=>`<div><b>${label}</b><code>${esc(parts.join(' → '))}</code></div>`;
+ const grade=proposal?'설계 배정 전':(r.conditions?'조건 '+r.passed+' / '+r.conditions+' 통과':'조건 미등록');
+ $('detail').innerHTML=`<div class="row"><code>${esc(k)}</code>${tag('',r.domain)}${tag('',labels[r.implementation]||r.implementation)}${verdict(r)}</div>
+ <h2>${esc(r.ko)}</h2><p>${esc(r.acceptance)}</p>
+ <div class="links">${main}${peer}${link('검증 기록',root+'trace/'+r.verification+'.md')}</div>
+ <div class="paths">${trail('Knowledge Space',[r.ard,r.soc,r.subsystem,r.ip])}
+ ${r.paths.map(([a,s,b,role])=>trail(role==='primary'?'설계 · 주관':'설계 · 공유',[a,s,b,k])).join('')}</div>
+ <h3>${grade} · 실행 근거 ${r.evidence_rows}건</h3>
+ <p class="sub">최종 승인 ${esc(r.approval||'기록 없음')} ${r.proposed_owner?' · 담당 제안 '+esc(r.proposed_owner):''}</p>
+ ${r.lab?`<p><b>HBF</b> &nbsp; 실험 기록 <code>${esc(r.lab)}</code> · 설계 그래프 <code>${esc(r.design_graph)}</code> &nbsp; ${r.check_diffs?tag('diff','세부 차이 '+r.check_diffs+'건'):''}</p>`:''}
+ <div class="next"><strong>${proposal?'제안된 시험':'다음 조치'}</strong><p>${esc(proposal?r.test_plan:r.next_action)}</p></div>
+ <p class="sub">${esc(r.issues.flat().join(' · '))}</p>
+ ${subsection('세부 기록 차이',r.diffs,([id,lab,graph])=>`<code>${esc(id)}</code> &nbsp; 실험 ${esc(lab)} · 설계 ${esc(graph)}`)}
+ ${subsection('동작 점검',r.steps,([id,op,t])=>`<b>${esc(id)} · ${esc(op)}</b> &nbsp; ${esc(t)}`)}
+ ${subsection('FW 레지스터와 ABI',r.fw,([symbol,loc,access,effect])=>`<b>${esc(symbol)}</b> <code>${esc(loc)} · ${esc(access)}</code><br>${esc(effect)}`)}
+ ${subsection('수용 조건',r.checks,([id,result,t])=>`<code>${esc(id)}</code> ${tag(result,result)}<br>${esc(t)}`)}
+ ${subsection('코드와 실행 근거 파일',r.files,([kind,f,n,url])=>(kind==='implementation'?'구현':'근거')+' · '+link(f+(n?' L'+n:''),url))}
+ `;
+}
+function render(){
+ const area=$('area').value,scope=$('filter').value,q=$('query').value.toLowerCase().trim();
+ const domains=stats.filter(d=>!area||d.domain===area),sum=k=>domains.reduce((n,d)=>n+d[k],0),hw=sum('hardware');
+ const score=k=>hw?(100*sum(k)/hw).toFixed(1)+'%':'—';
+ const data=[['공통 IP',sum('linked'),'건'],['신규 제안',sum('proposed'),'건'],['구현 완료',score('implemented'),sum('implemented')+'/'+hw],['검증 충족',score('verified'),sum('verified')+'/'+hw],['HW 검증 차단',sum('blocked'),'건'],['승인 기록',sum('approval_records'),'건']];
+ $('tiles').innerHTML=data.map(([label,n,units])=>`<div class="tile"><span>${label}</span><b>${n} <i>${units}</i></b></div>`).join('');
+ const selected=records.filter(r=>(!area||r.domain===area)&&indexed.get(r.id).includes(q)&&(!scope||(scope==='diff'?r.check_diffs||r.feature_diff:scope==='proposal'?r.link_state==='proposal':r.link_state==='linked'&&(scope==='none'?!r.conditions:r.implementation!=='model'&&scope===r.verification_status))));
+ $('count').textContent='검색 결과 '+selected.length+'건 · 영역 전체 '+sum('total')+'건';
+ $('items').innerHTML=selected.map(r=>`<button data-id="${esc(r.id)}">${esc(r.ko)}<div class="row"><code>${esc(r.id)}</code>${verdict(r)}${r.check_diffs?tag('diff','기록 차이'):''}</div></button>`).join('');
+ if(selected.length){
+   show(selected.find(r=>r.id.toLowerCase()===q)||selected.find(r=>r.id===active)||selected[0]);
+   const current=$('items').querySelector('[aria-pressed=true]');
+   $('items').scrollTop=current.offsetTop-$('items').offsetTop;
+ }else $('detail').innerHTML='<div class="empty">일치하는 항목이 없습니다. 검색어나 필터를 변경해 주세요.</div>';
+}
+$('items').onclick=ev=>{const b=ev.target.closest('[data-id]');if(b){show(records.find(r=>r.id===b.dataset.id));if(innerWidth<=800)$('detail').scrollIntoView()}};
+for(const id of ['query','area','filter']) $(id).oninput=render;
+$('reset').onclick=()=>{active='sys/S31';for(const id of ['query','area','filter'])$(id).value='';render()};
+render();
+</script></body></html>

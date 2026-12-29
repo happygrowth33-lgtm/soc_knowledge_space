@@ -1,6 +1,8 @@
 # SoC Knowledge Space
 
-**[SDD · Concept to GDS](wiki/SDD.md)** · [Trace a DMA transfer](index.html#sdd/sys/S31) · [Download the crosswalk](wiki/sdd.csv) · [운영 가이드](wiki/SDD-workflow.md)
+**[한국어 SDD 대시보드](sdd.html)** · [SDD · Concept to GDS](wiki/SDD.md) · [Trace a DMA transfer](index.html#sdd/sys/S31) · [Download the crosswalk](wiki/sdd.csv) · [운영 가이드](wiki/SDD-workflow.md)
+
+Download [sdd.html](sdd.html) and open it locally for the Korean view. With both repositories checked out side by side, open `sdd.html?paired=1#sys/S31` to compare the same IP in both dashboards.
 
 Search **SDD trace** for `DMA_DONE`, `W15` or `finding/own.2`. Compare the two allocation paths, source locations and test records for the same IP. Hardware totals count each reviewed IP once. The [HBF comparison](wiki/SDD.md#hbf-review-differences) flags the different lab and graph observations for review.
 

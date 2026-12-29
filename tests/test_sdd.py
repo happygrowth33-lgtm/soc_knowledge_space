@@ -66,6 +66,18 @@ class SDDTests(unittest.TestCase):
             with self.assertRaises(sqlite3.IntegrityError):
                 db.execute("update sdd_operation set id='nand/N30' where step='W15'")
 
+    def test_korean_summary_matches_the_same_review(self):
+        page = (ROOT/"sdd.html").read_text()
+        metrics, items = json.loads(page.split('id="payload">',1)[1].split("</script>",1)[0])
+        self.assertEqual({r["id"] for r in items},self.panels.keys())
+        self.assertEqual(sum(s["hardware"] for s in metrics),199)
+        self.assertEqual(sum(len(r["checks"]) for r in items),578)
+        self.assertEqual(sum(len(r["diffs"]) for r in items),76)
+        self.assertEqual(sum(len(r["paths"]) for r in items),259)
+        self.assertEqual(sum(len(r["fw"]) for r in items),209)
+        self.assertEqual(sum(len(r["steps"]) for r in items),44)
+        self.assertTrue(all(bool(r["paths"])==(r["scope"]=="baseline") for r in items))
+
     def test_all_exports(self):
         with (ROOT/"wiki/sdd.csv").open() as stream:
             records = list(csv.DictReader(stream))
