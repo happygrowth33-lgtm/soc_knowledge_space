@@ -1,0 +1,30 @@
+{
+  "id": "example-new-layout",
+  "block": "hbf_rd_dir",
+  "stage": "routed",
+  "rtl_paths": [
+    "rtl/hbf/hbf_pkg.sv",
+    "rtl/hbf/hbf_rr.sv",
+    "rtl/hbf/hbf_fifo.sv",
+    "rtl/hbf/hbf_rd_plane.sv",
+    "rtl/hbf/hbf_rd_dir.sv"
+  ],
+  "requirements": [
+    "need/retry",
+    "nand/N29"
+  ],
+  "archive": "replace-with-verified-run-id",
+  "member": "ss/routed.def",
+  "artifact_sha256": "replace-with-actual-def-sha256",
+  "config": {
+    "tool": "OpenROAD <version>",
+    "target": "ASAP7 RVT",
+    "parameters": {
+      "PL_LG": 7,
+      "NP_Q": 0,
+      "LAT_Q": 0
+    },
+    "period_ps": 900,
+    "constraints_sha256": "replace-with-actual-sdc-sha256"
+  }
+}

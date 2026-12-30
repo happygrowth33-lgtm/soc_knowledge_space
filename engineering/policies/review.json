@@ -1,0 +1,26 @@
+[
+  {
+    "eco": "F-01",
+    "build": "plane-after",
+    "check": "Tag eviction",
+    "reason": "Preserve the page version after replacing the original tag."
+  },
+  {
+    "eco": "F-01",
+    "build": "plane-after",
+    "check": "Firmware compatibility",
+    "reason": "Confirm level-zero restart for concurrent writes."
+  },
+  {
+    "eco": "P-01",
+    "build": "route-local_both",
+    "check": "Power comparison",
+    "reason": "No matched power estimate for this route pair."
+  },
+  {
+    "eco": "P-01",
+    "build": "route-local_both",
+    "check": "Equivalence",
+    "reason": "Gate replay covers the recorded workload only."
+  }
+]

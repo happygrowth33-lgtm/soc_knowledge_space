@@ -113,6 +113,7 @@ function show(r){
  <h3>${grade} · Evidence records · ${r.evidence_rows}</h3>
  <p class="sub">Final approval · ${esc(r.approval||'No record')} ${r.proposed_owner?' · Proposed owner · '+esc(r.proposed_owner):''}</p>
  ${r.lab?`<p><b>HBF</b> &nbsp; Lab review <code>${esc(r.lab)}</code> · Design graph <code>${esc(r.design_graph)}</code> &nbsp; ${r.check_diffs?tag('diff',r.check_diffs+' discrepancies'):''}</p>`:''}
+ <p><a href="engineering.html#req/${esc(r.id)}">V10 · RTL versions, ECO and builds</a></p>
  <h3>FPGA · KV260</h3>
  ${r.fpga.length?r.fpga.map(([id,coverage,observed,remaining,log,timing,latest])=>
     '<div class="next"><strong>'+esc(id)+' · '+(log?esc(coverage)+' passed':'Build only')+'</strong>'+

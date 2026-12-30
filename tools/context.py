@@ -49,6 +49,7 @@ def collect(db, key, full=False):
         union select r.id from requirement r join basis_link b on b.subject in (r.ard,r.subsystem,r.ip)
               where b.locator=?1
         union select requirement from ma_allocation where plan=?1
+        union select requirement from eng_lookup where key=?1
         union select requirement from register_link where reg=upper(?1)
         union select requirement from response where name=upper(?1)
         union select requirement from hbf_check where id=?1
@@ -117,6 +118,23 @@ def collect(db, key, full=False):
             v8["missing_tests"] = rows("select * from v8_pending where id=? order by condition_id,run,test",k)
         item["revalidation"] = v8
         item["followup"] = rows("select * from blocker_review where id=?",k)
+        item["release"] = rows("select * from eng_release_trace where id=?",k)[0]
+        item["rtl_versions"] = rows("""select v.*,m.basis from rtl_requirement m join rtl_version v on v.id=m.version
+                where m.requirement=? order by v.label""",k)
+        item["engineering_changes"] = rows("""select t.*,d.status as gate_status from eng_eco_trace t
+                join eng_review d using(eco) where requirement=? order by t.eco""",k)
+        item["lessons"] = rows("select * from eng_lesson_trace where requirement=? order by lesson",k)
+        item["power"] = rows("select * from eng_power_by_requirement where requirement=? order by record_key",k)
+        item["builds"] = rows("""select h.* from eng_history h join eng_build_scope s using(build)
+                 where s.requirement=? order by h.build""",k)
+        if full:
+            item["job_attempts"]=rows("""select a.* from eng_attempt a join eng_build_scope s using(build)
+                                where s.requirement=? order by started""",k)
+            item["coverage"]=rows("""select c.* from eng_coverage c join eng_build_scope s using(build)
+                                where s.requirement=? order by build,metric""",k)
+            item["archive"]=rows("""select l.build,a.label,a.key,a.generation,a.sha256 from eng_archive a
+                join eng_storage_link l on l.archive=a.label join eng_build_scope s using(build)
+                where s.requirement=? order by l.build,a.label""",k)
         item["experiments"] = rows("select * from requirement_run where requirement=? order by run_date desc,id",k)
         item["fpga"] = rows("select fpga_status,board_runs,builds,strongest_coverage from fpga_status where id=?",k)[0]
         item["fpga"]["evidence"] = rows("select * from fpga_evidence where requirement=? order by latest desc,probe",k)

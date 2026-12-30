@@ -1,0 +1,53 @@
+[
+  {
+    "id": "F-01",
+    "kind": "functional",
+    "block": "hbf_rd_plane",
+    "before": "plane-before",
+    "after": "plane-after",
+    "cause": "A stale host retry level carried over to the replacement page after invalidation.",
+    "summary": "Restart from level zero for a later host retry while the invalidated failed row tag is still resident.",
+    "risk": "Tag eviction, concurrent callers and page identity at the firmware boundary remain open.",
+    "artifact": "retry-fix",
+    "requirements": {
+      "nand/N30": "affected",
+      "need/read_status": "affected",
+      "NAND-ECC-03": "review"
+    },
+    "lesson": {
+      "id": "L-01",
+      "applies": "Read recovery after a same-page rewrite",
+      "symptom": "A healthy replacement page produced a false 0x4 and incorrect data.",
+      "cause": "The request used recovery state from an earlier page version.",
+      "prevention": "Invalidate retry state on replacement. Firmware should discard the old level and restart at zero after a completed write. Exercise eviction before generalizing.",
+      "guard": "host_repeats and host_new_data. Compare all 64 beats and both loss counters.",
+      "source": "retry-report"
+    }
+  },
+  {
+    "id": "P-01",
+    "kind": "physical",
+    "block": "hbf_rd_dir",
+    "before": "route-both_timing",
+    "after": "route-local_both",
+    "cause": "The parent route had negative FF hold slack and electrical violations.",
+    "summary": "Split four nets using 22 buffers and add 43 hold buffers after CTS.",
+    "risk": "SS and FF setup remain open at 900 ps. Power change is unknown.",
+    "artifact": "repair-recipe",
+    "requirements": {
+      "need/retry": "regression",
+      "nand/N29": "regression",
+      "NAND-BW-02": "regression",
+      "need/read_status": "regression"
+    },
+    "lesson": {
+      "id": "L-02",
+      "applies": "Post-CTS hold and fanout repair on the standalone directory",
+      "symptom": "FF hold recovered but worst SS setup slack worsened.",
+      "cause": "The repair changed the buffer network. The timing comparison alone cannot isolate the delay contribution of each buffer.",
+      "prevention": "Recheck SS and FF with the same constraints. Keep setup, hold, electrical checks and power impact visible together.",
+      "guard": "eng_route_delta and zero-delay replay for both routes. Preserve the 900 ps target.",
+      "source": "cloud-report"
+    }
+  }
+]

@@ -1,0 +1,26 @@
+{
+  "onehot": {
+    "cells": 24311,
+    "area_um2": 2776.07574,
+    "mapped_sha256": "9a6739156f0730fdc80f9ca253d2299ddb71ac68830a669c62d7302d0ee6a9aa",
+    "log_sha256": "d34827cbb7ab35d034a738c3435596f7c51705eacb1014a36e94539f84a05472"
+  },
+  "both": {
+    "cells": 24840,
+    "area_um2": 2851.49808,
+    "mapped_sha256": "c7dd6e93cf13538f9644d24a857f657a82c042994ec144a21d864b2d38abb4b5",
+    "log_sha256": "e0cf9a50696161e810de71201f24915c007602057d205e8d5942e347feb7037d"
+  },
+  "predecode": {
+    "cells": 24802,
+    "area_um2": 2844.71838,
+    "mapped_sha256": "cda903c711984c6530cd510c7b5c6d0e2201733e87c1afed2d897928bd779527",
+    "log_sha256": "a0b1646ef8a29b62e8c476882fd5459ee5db285f2e11bd51fc61d9e952c6637f"
+  },
+  "fill": {
+    "cells": 24476,
+    "area_um2": 2798.79138,
+    "mapped_sha256": "da77b348d27c62fef5c27355aa22f2dea7895b09de76a2634a4fdafcd66298d3",
+    "log_sha256": "72e1fb6e69e341ff002fd4ad8618c4cf632dd86723e6f65e94994c6adf83382e"
+  }
+}

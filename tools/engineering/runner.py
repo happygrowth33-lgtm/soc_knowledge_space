@@ -1,0 +1,204 @@
+"""Bounded, opt-in hardware and cloud replays of the pinned stress workload.
+No credentials or host names are written into the portable receipt.
+"""
+import argparse
+import datetime
+import getpass
+import hashlib
+import io
+import json
+from pathlib import Path
+import re
+import shlex
+import subprocess
+import tarfile
+import time
+
+ROOT=Path(__file__).resolve().parents[2]
+RUN=ROOT/'runs/2026-12-30-cloud'
+GATE="""set -euo pipefail
+iverilog -g2012 -s gate_tb -o sim cells.v ff.v routed.v probe.sv gate_tb.sv
+for i in 0 1 2 3 4 5 6 7; do
+  cp "v$i.hex" vectors.hex
+  timeout 240 vvp ./sim
+done
+"""
+TEMP="""set -eu
+d=$(mktemp -d)
+trap 'rm -rf -- "$d"' EXIT
+cd "$d"
+tar xzf -
+sha256sum -c inputs.sha256 >/dev/null
+"""
+def now():
+    return datetime.datetime.now(datetime.timezone.utc).isoformat(timespec='seconds')
+
+def sha(b):
+    return hashlib.sha256(b).hexdigest()
+
+def run(cmd,data=None,timeout=180):
+    return subprocess.run(cmd,input=data,stdout=subprocess.PIPE,timeout=timeout,check=True).stdout
+
+def expected():
+    text=(RUN/'sim/xsim.log').read_text()
+    words=re.findall(r'^DIR_CASE seed=(\w{4}) status=(\w{8})$',text,re.M)
+    if len(words)!=512 or len(set(s for s,v in words))!=512:
+        raise ValueError('Bad stress reference')
+    return words
+
+def compare(raw,board):
+    text=raw.decode()
+    words=re.findall(r'^DIR_CASE seed=(\w{4}) status=(\w{8})$',text,re.M)
+    if words!=expected():
+        raise ValueError('Mismatch or missing vector')
+    if board:
+        required=['BOARD_PASS seeds=512 completions=32768 cycles=169677',
+                  'RESTORED k26-starter-kits.bit.bin operating','BOOT_UNCHANGED','PACKAGE_REMOVED']
+        if not all(m in text.splitlines() for m in required):
+            raise ValueError('Missing hardware or restoration evidence')
+    elif len(re.findall(r'^GATE_PASS seeds=64 completions=4096 cycles=\d+$',text,re.M))!=8:
+        raise ValueError('Incomplete replay')
+    return sha(('\n'.join(s+' '+w for s,w in words)+'\n').encode())
+
+def payload(files):
+    memory=io.BytesIO()
+    sums=''.join(f'{sha(value)}  {name}\n' for name,value in sorted(files.items()))
+    with tarfile.open(fileobj=memory,mode='w:gz') as tar:
+        for n,data in {**files,'inputs.sha256':sums.encode()}.items():
+            if not re.fullmatch(r'[a-zA-Z0-9_.-]+',n) or n in {'.','..'}:
+                raise ValueError('Bad input name')
+            info=tarfile.TarInfo(n)
+            info.size=len(data)
+            info.mode=0o600
+            tar.addfile(info,io.BytesIO(data))
+    return memory.getvalue()
+
+def verified(folder,manifest):
+    files={}
+    for line in manifest.read_text().splitlines():
+        digest,filename=line.split()
+        name=Path(filename).name
+        if name in files or not re.fullmatch(r'[a-zA-Z0-9_.-]+',name):
+            raise ValueError('Invalid file list')
+        data=(folder/name).read_bytes()
+        if digest!=sha(data):
+            raise ValueError('Unexpected input '+name)
+        files[name]=data
+    return files
+
+def gate(a,r):
+    if not re.fullmatch(r'[a-z_]+',a.route):
+        raise ValueError('Invalid route')
+    files=verified(a.inputs,RUN/f'asap7/{a.route}/gate-inputs.sha256')
+    r.update(build='route-'+a.route,input_sha256=sha(files['routed.v']))
+    words=expected()
+    for i in range(8):
+        files[f'v{i}.hex']=''.join(s+w+'\n' for s,w in words[i*64:i*64+64]).encode()
+    data=payload(files)
+    command=['gcloud','compute','instances']
+    options=['--project='+a.project,'--zone='+a.zone,'--quiet']
+    instance=a.target.split('@')[-1]
+    def state():
+        return run(command+['describe',instance,'--format=value(status)']+options).decode().strip()
+    status=state()
+    manage=status=='TERMINATED' and a.manage_vm
+    if status!='RUNNING' and not manage:
+        raise RuntimeError('Worker must be running or stopped with --manage-vm')
+    if not manage:
+        r['restored']='RUNNING (unchanged)'
+    try:
+        if manage:
+            run(command+['start',instance]+options,timeout=420)
+        ssh=['gcloud','compute','ssh',a.target,*options,'--ssh-flag=-T']
+        for i in range(12):
+            try:
+                run(ssh+['--command=command -v iverilog && command -v vvp'],timeout=45)
+                break
+            except (subprocess.CalledProcessError,subprocess.TimeoutExpired):
+                if i==11: raise
+                time.sleep(5)
+        return run(ssh+['--command=bash -c '+shlex.quote(TEMP+GATE)],data,timeout=2100)
+    finally:
+        if manage:
+            run(command+['stop',instance]+options,timeout=500)
+            if state()!='TERMINATED':
+                raise RuntimeError('Worker still active')
+            r['restored']='TERMINATED'
+
+def kv260(a,r):
+    # Pass only the explicitly supplied package. The reference lives in this checkout.
+    m=RUN/'fpga/package.sha256'
+    files=verified(a.inputs,m)
+    files['SHA256SUMS']=m.read_bytes()
+    r.update(build='kv260-stress',input_sha256=sha(files['kv260-hbf-probe.bit.bin']))
+    ssh=['ssh',*shlex.split(a.ssh_args),'-o','BatchMode=yes','-o','StrictHostKeyChecking=yes',a.target]
+    pre="""set -eu
+grep -aq KV260 /proc/device-tree/model
+test "$(tr -d '\\000' </proc/device-tree/fpga-full/firmware-name)" = k26-starter-kits.bit.bin
+grep -qx operating /sys/class/fpga_manager/fpga0/state
+test ! -e /lib/firmware/xilinx/kv260-hbf-probe
+"""
+    run(ssh+[pre])
+    # Separate the package upload from authentication. Keep sudo input out of logs and arguments.
+    remote=run(ssh+["set -eu; d=$(mktemp -d /tmp/ks10.XXXXXXXXXX); cd \"$d\"; tar xzf -; sha256sum -c inputs.sha256 >/dev/null; printf '%s' \"$d\""],payload(files)).decode()
+    if not re.fullmatch('/tmp/ks10[.][a-zA-Z0-9]{10}',remote):
+        raise RuntimeError('Unexpected staging path')
+    try:
+        run(ssh+['cd '+remote+' && cc -O2 -Wall test_probe.c -o test_probe && test -x ./test_probe'])
+        pwd=(getpass.getpass('KV260 sudo: ')+'\n').encode() if a.prompt else None
+        sudo="sudo -S -p ''" if a.prompt else 'sudo -n'
+        command=pre+f"""
+cd {remote}
+boot_hash() {{ find /boot -type f -readable -exec sha256sum {{}} + | LC_ALL=C sort | sha256sum; }}
+before=$(boot_hash)
+{sudo} bash ./run_board_test.sh
+test "$before" = "$(boot_hash)"
+echo BOOT_UNCHANGED
+test ! -e /lib/firmware/xilinx/kv260-hbf-probe
+echo PACKAGE_REMOVED
+"""
+        raw=run(ssh+[command],pwd,timeout=300)
+    finally:
+        run(ssh+[pre+'rm -rf -- '+remote])
+    r['restored']='k26-starter-kits.bit.bin operating'
+    return raw
+
+def main():
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument('job',choices=['gate','kv260'])
+    p.add_argument('inputs',type=Path)
+    p.add_argument('out',type=Path)
+    p.add_argument('--target',required=True)
+    p.add_argument('--route',default='local_both')
+    p.add_argument('--project')
+    p.add_argument('--zone')
+    p.add_argument('--manage-vm',action='store_true')
+    p.add_argument('--ssh-args',default='')
+    p.add_argument('--prompt',action='store_true')
+    a=p.parse_args()
+    if a.job=='gate' and not (a.project and a.zone):
+        p.error('Supply --project and --zone')
+    if not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_@.-]*',a.target):
+        p.error('Invalid target')
+    a.out.mkdir()
+    receipt={'job':a.job,'started':now(),'state':'running','reference_sha256':sha((RUN/'sim/xsim.log').read_bytes())}
+    def save():
+        tmp=a.out/'state.tmp'
+        tmp.write_text(json.dumps(receipt,indent=2,sort_keys=True)+'\n')
+        tmp.replace(a.out/'job.json')
+    save()
+    try:
+        raw=gate(a,receipt) if a.job=='gate' else kv260(a,receipt)
+        (a.out/'run.log').write_bytes(raw)
+        proof=compare(raw,a.job=='kv260')
+        receipt.update(state='pass',vectors_sha256=proof,log_sha256=sha(raw),seeds=512,reads=32768)
+    except BaseException as error:
+        receipt.update(state='failed',reason=type(error).__name__)
+        raise
+    finally:
+        receipt['ended']=now()
+        save()
+    print('PASS',receipt['job'],receipt['seeds'],receipt['reads'])
+
+if __name__=='__main__':
+    main()

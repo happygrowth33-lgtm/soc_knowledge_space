@@ -1,0 +1,70 @@
+"""Offline release browser and compact wiki index. SQL remains the source for all counts."""
+from pathlib import Path
+import json
+from .advice import rows,cards
+from .history import ROOT,catalogs
+
+def data(db):
+    q=lambda s:rows(db,s)
+    return dict(
+        versions=q('SELECT v.*,count(f.path) AS files FROM rtl_version v LEFT JOIN rtl_file f ON f.version=v.id GROUP BY v.id ORDER BY label'),
+        files=q('SELECT * FROM rtl_file ORDER BY version,path'),
+        history=q("""SELECT h.*,b.configuration,x.variant,x.digest_kind,x.digest FROM eng_history h
+                   JOIN rtl_build b USING(build) JOIN eng_build x ON x.id=b.build ORDER BY h.build"""),
+        synthesis=q('SELECT * FROM eng_synthesis ORDER BY version'),
+        original=q('''SELECT p.id,p.block,p.stage,p.run,p.impact,p.violations,l.cells,l.macros
+                      FROM pnr p LEFT JOIN eng_original_layout l ON p.id=l.target ORDER BY p.block'''),
+        traces=q("""SELECT t.*,e.title FROM eng_release_trace t JOIN requirement_en e USING(id) ORDER BY t.id"""),
+        mapping=q('SELECT * FROM rtl_requirement ORDER BY requirement,version'),
+        scope=q('SELECT * FROM eng_build_scope ORDER BY build,requirement'),
+        observations=q('SELECT * FROM eng_observation ORDER BY build,test'),
+        attempts=q('SELECT * FROM eng_attempt ORDER BY started DESC'),
+        routes=q('''SELECT s.*,p.corner,p.setup_ps,p.hold_ps,p.report,p.period_ps,p.drc,p.electrical,p.setup_tns_ps
+                  FROM eng_route_summary s JOIN eng_corner c ON c.build=s.id JOIN physical_trial p ON c.trial=p.name
+                  ORDER BY s.selected DESC,s.variant,p.corner DESC'''),
+        eco=q('SELECT e.*,r.status,r.passed,r.failed,r.pending FROM eng_eco e JOIN eng_review r ON e.id=r.eco ORDER BY e.id'),
+        checks=q('SELECT * FROM eng_change_checks ORDER BY eco,test'),
+        gates=q('SELECT * FROM eng_gate ORDER BY eco,criterion'),
+        issues=q('SELECT * FROM eng_issue ORDER BY id'),
+        decisions=q('SELECT * FROM eng_decision ORDER BY reviewed_utc DESC'),
+        lessons=q('SELECT * FROM eng_lesson ORDER BY id'),
+        links=q('SELECT * FROM eng_impact ORDER BY eco,requirement'),
+        power=q('SELECT * FROM eng_power_by_requirement ORDER BY record_key'),
+        delta=q('SELECT * FROM eng_power_comparison ORDER BY bit_error_rate'),
+        storage=q('SELECT * FROM eng_storage_summary ORDER BY label'),
+        archive=list(catalogs()),
+        coverage=q('SELECT * FROM eng_coverage ORDER BY metric'),
+        missing=q('SELECT * FROM eng_coverage_point WHERE hits=0 ORDER BY path,line,col'),
+        advice=cards(db))
+
+def render(db):
+    template=Path(__file__).with_name('portal.html').read_text()
+    return template.replace('__V10_DATA__',json.dumps(data(db),separators=(',',':'),ensure_ascii=False)
+                            .replace('<',r'\u003c').replace('>',r'\u003e'))
+
+def outputs(db):
+    q=lambda s:rows(db,s)
+    summary=q("""SELECT count(*) AS packages,sum(files) AS files,sum(original_bytes) AS raw,
+        sum(compressed_bytes) AS compressed FROM eng_storage_summary""")[0]
+    lines=['# Engineering status by RTL version','',
+        '[Open the offline release dashboard](../engineering.html) · [Operating guide](Engineering.md) · [SQL queries](../db/engineering_queries.sql)','',
+        'The version identifies the listed source bytes. The build adds a recipe and artifact. Each attempt has its own outcome. The original IP decisions remain independent.','',
+        '## Implementations','','| RTL | Build | Block | Stage | Inputs vs captured commit | Cell count | Setup / hold (ps) |',
+        '|---|---|---|---|---|---:|---|']
+    for r in q("SELECT * FROM eng_history ORDER BY label,build"):
+        cells=f"{r['routed_instances']:,}" if r['routed_instances'] else '—'
+        slacks=f"{r['worst_setup_ps']:+.3f} / {r['worst_hold_ps']:+.3f}" if r['worst_setup_ps'] is not None else '—'
+        lines.append(f"| {r['label']} | [{r['build']}](../engineering.html#build/{r['build']}) | {r['block']} | {r['stage']} | {r['inputs_vs_snapshot']} | {cells} | {slacks} |")
+    lines+=['','## Changes and review','','| Change | Target | Passed | Failed | Open | Review |','|---|---|---:|---:|---:|---|']
+    for r in q('SELECT * FROM eng_review ORDER BY eco'):
+        lines.append(f"| [{r['eco']}](../engineering.html#eco/{r['eco']}) | {r['build']} | {r['passed']} | {r['failed']} | {r['pending']} | {r['status']} |")
+    lines+=['','## Regression attempts','','| Attempt | Target | Outcome | Restoration | Evidence |','|---|---|---|---|---|']
+    for r in q('SELECT * FROM eng_attempt ORDER BY started'):
+        log=f"[log](../{r['log_path']})" if r['log_path'] else r['notes']
+        lines.append(f"| [{r['id']}](../engineering/records/jobs/{r['id']}/job.json) | {r['build']} | {r['outcome']} | {r['restored'] or 'No receipt'} | {log} |")
+    lines+=['','## Coverage','','The combined directory and plane ran under Verilator with 512 shared seeds. Counts refer to instrumented points. Activation records assertion prerequisites.','']
+    for r in q('SELECT * FROM eng_coverage ORDER BY metric'):
+        lines.append(f"- {r['metric']} · {r['covered']}/{r['total']} ({r['percent']}%)")
+    lines+=['','## Private archive','',
+        f"{summary['files']:,} original files in {summary['packages']} archives. {summary['raw']:,} original bytes and {summary['compressed']:,} compressed bytes. See the [object catalog](../engineering/inputs/archive.json) and [restore procedure](Engineering.md#restore-one-file)."]
+    return {ROOT/'wiki/V10.md':'\n'.join(lines)+'\n'}

@@ -10,3 +10,16 @@ __pycache__/
 *.pyc
 .DS_Store
 !/db/soc.sqlite
+
+# Store physical and waveform artifacts in the private archive.
+/engineering/**/*.def
+/engineering/**/*.odb
+/engineering/**/*.spef
+/engineering/**/*.dcp
+/engineering/**/*.gds
+/engineering/**/*.vcd
+/engineering/**/*.fst
+/engineering/**/*.saif
+/engineering/**/*.bit
+/engineering/**/*.bit.bin
+/engineering/**/*.gz

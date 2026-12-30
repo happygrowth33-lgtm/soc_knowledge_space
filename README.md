@@ -1,5 +1,9 @@
 # SoC Knowledge Space
 
+**[V10 · RTL versions and engineering](engineering.html)** · [Run history](wiki/V10.md) · [Trace and restore guide](wiki/Engineering.md) · [SQL](db/engineering_queries.sql)
+
+Compare RTL manifests, investigate a failed test and open the implementation behind a timing result. The engineering view separates design changes, physical layouts, board results, estimates and approval decisions. Open the downloaded HTML locally for interactive views.
+
 **[Micro Architecture Planning](wiki/microarchitecture/index.md)** · [English dashboard](index.html#ma/MA-READ-ECC) · [SDD tracker](sdd.html#need/ecc) · [Plan allocations](wiki/microarchitecture/trace.csv)
 
 Follow an IP requirement through its design plan, RTL, verification and PnR. Browse 52 draft plans for the 200 reviewed requirements and 13 proposed plans for 62 additional requirements. Open [DMA recovery](wiki/microarchitecture/MA-DMA.md) to see how one IP participates in several plans.

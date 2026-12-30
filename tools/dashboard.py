@@ -5,6 +5,7 @@ from collections import Counter, defaultdict
 from html import escape
 import json
 import sync_view
+from engineering import portal
 import re
 import sqlite3
 import sys
@@ -201,7 +202,7 @@ def render(db):
         text = row["fpga_status"]
         if row["board_runs"]:
             text += " · "+row["strongest_coverage"].lower()+" passed"
-        return jump("fpga", k, "FPGA · "+text)
+        return jump("fpga", k, "FPGA · "+text)+f' <a href="engineering.html#req/{e(k)}">V10 · RTL &amp; ECO</a>'
     for k,row in fpga.items():
         r = req[k]
         body = f'<p class="lead">{e(r["expectation"])}</p>'
@@ -596,7 +597,7 @@ def render(db):
 if __name__ == "__main__":
     with closing(sqlite3.connect(DB.as_uri()+"?mode=ro",uri=True)) as db:
         check(db)
-        pages = {"index.html":render(db), "sdd.html":sdd_portal.render(db)}
+        pages = {"index.html":render(db), "sdd.html":sdd_portal.render(db), "engineering.html":portal.render(db)}
     for name,page in pages.items():
         dest = ROOT / name
         if "--check" in sys.argv:

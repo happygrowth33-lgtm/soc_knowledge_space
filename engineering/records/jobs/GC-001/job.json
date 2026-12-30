@@ -1,0 +1,14 @@
+{
+  "build": "route-local_both",
+  "ended": "2026-12-30T02:46:12+00:00",
+  "input_sha256": "6a848ae3ed777baff423d0f26f37b58813bacb221325dcfe937a3057fd31351c",
+  "job": "gate",
+  "log_sha256": "132bc04ad8893da0bde37d6e3aacee96e6c17b0e567a445a2399bf0f5de4a488",
+  "reads": 32768,
+  "reference_sha256": "c448bea6a90fc688b07c0e0d46cc9dea05288beeaeebfbd948548715171aa5a6",
+  "restored": "TERMINATED",
+  "seeds": 512,
+  "started": "2026-12-30T02:38:35+00:00",
+  "state": "pass",
+  "vectors_sha256": "ba6d55cc1c5053731fe8dbff5e649ed239bb6a8cd4b0c1a9ee7f71002ba03606"
+}

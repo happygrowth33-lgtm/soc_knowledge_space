@@ -1,5 +1,9 @@
 # 변경 이력
 
+## 2026-12-30 · V10 engineering history
+
+Added [versioned builds](V10.md), draft ECO and lesson records, verification attempts and coverage, historical power estimates, approval gates and the [private archive workflow](Engineering.md). A new KV260 run and cloud gate replay returned the same 512 vectors. The 900 ps setup target remains open.
+
 ## 2026-12-30 · Micro Architecture Planning
 
 Added [65 design plans](microarchitecture/index.md) and 322 explicit IP assignments. The four-level requirement tree and existing approval decisions are unchanged. The two dashboards use the same IP-scoped catalog. Shared plans keep their own revision and preserve each requirement’s RTL anchors, test scope and physical context.

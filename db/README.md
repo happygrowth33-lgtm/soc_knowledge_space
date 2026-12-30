@@ -1,5 +1,7 @@
 # SoC status database
 
+**Schema 12 · V10** joins the existing microarchitecture allocations to RTL versions, configured builds, run attempts, engineering changes and physical evidence. See [engineering schema](engineering.sql), [example queries](engineering_queries.sql) and [build procedure](../wiki/Engineering.md). The SQLite file is regenerated. Keep source records in `engineering/`. `eng_release_trace` is one row per IP, while `eng_history` is one row per configured build.
+
 Schema 11 adds [Micro Architecture Planning](../planning/README.md). Use `micro_architecture` for independent plans and `ma_allocation` for primary, shared and proposed links. `ma_trace` contains one row per plan and IP. Query `ma_rtl`, `ma_evidence` and `ma_physical` separately using both `plan` and `requirement`. Use `sdd_progress` for coverage to avoid counting shared IPs more than once.
 
 [V8](../wiki/V8-guide.md) adds `v8_status` for one revalidation decision per IP, `v8_queue` for affected IPs, `v8_change` and `v8_impact` for Git changes, `v8_result` for run provenance and `v8_pending` for tests without current passing evidence. Review `v8_unmapped` before concluding that a change has no impact.

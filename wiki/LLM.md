@@ -1,5 +1,7 @@
 # SoC knowledge space for LLMs
 
+Start a revision-specific review with [V10](Engineering.md). Use `python3 tools/context.py P-01 --full` for the ECO links or `python3 tools/engineering/advice.py onehot --compare both` to retrieve changed source hashes. Bind the answer to an explicit version, build and job. Report open conditions and unknown provenance. The [review suggestions](../engineering.html#advice) are proposals only.
+
 For FPGA coverage, read [FPGA.md](FPGA.md) or query `fpga_status` and `fpga_evidence`. Use `python3 tools/context.py K26-STRESS --full` to inspect the latest probe. Report the IP ID, scope, board revision, measured behavior, remaining conditions and log path. Keep physical evidence separate from simulation, FPGA implementation, ASIC timing, formal acceptance and design freshness. Count distinct requirements once across overlapping runs.
 
 For cross-repository drift or new IDs, check [V8.1](V8.1.md). Report the versions from each source, the mapping method, pending changes and DB differences. A candidate mapping carries no acceptance credit.

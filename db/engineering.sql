@@ -1,0 +1,280 @@
+-- Engineering history. Loaded after the base knowledge schema.
+PRAGMA foreign_keys = ON;
+CREATE TABLE eng_source(
+  id TEXT PRIMARY KEY, repository TEXT NOT NULL, revision TEXT NOT NULL CHECK(length(revision)=40),
+  path TEXT NOT NULL, sha256 TEXT NOT NULL CHECK(length(sha256)=64),
+  UNIQUE(repository, revision, path)
+);
+CREATE TABLE eng_build(
+  id TEXT PRIMARY KEY, block TEXT NOT NULL, stage TEXT NOT NULL,
+  variant TEXT NOT NULL, source TEXT REFERENCES eng_source,
+  digest_kind TEXT NOT NULL, digest TEXT CHECK(length(digest)=64),
+  CHECK(source IS NOT NULL OR digest_kind='archived output'),
+  UNIQUE(id,block)
+);
+CREATE TABLE eng_eco(
+  id TEXT PRIMARY KEY, kind TEXT NOT NULL CHECK(kind IN ('functional','physical','power','test')),
+  block TEXT NOT NULL, before_id TEXT NOT NULL, after_id TEXT NOT NULL,
+  cause TEXT NOT NULL, change_summary TEXT NOT NULL, residual_risk TEXT NOT NULL,
+  change_source TEXT NOT NULL REFERENCES eng_source, owner TEXT,
+  CHECK(before_id<>after_id), UNIQUE(id,after_id),
+  FOREIGN KEY(before_id,block) REFERENCES eng_build(id,block),
+  FOREIGN KEY(after_id,block) REFERENCES eng_build(id,block)
+);
+-- 'affected' and 'regression' describe links, never an individual acceptance decision.
+CREATE TABLE eng_impact(
+  eco TEXT REFERENCES eng_eco, requirement TEXT REFERENCES requirement(id),
+  relation TEXT NOT NULL CHECK(relation IN ('affected','regression','review')),
+  PRIMARY KEY(eco,requirement)
+) WITHOUT ROWID;
+CREATE TABLE eng_observation(
+  build TEXT REFERENCES eng_build, test TEXT NOT NULL, scenario TEXT NOT NULL,
+  outcome TEXT NOT NULL CHECK(outcome IN ('pass','fail','incomplete')),
+  scope TEXT NOT NULL, source TEXT NOT NULL REFERENCES eng_source,
+  experiment TEXT REFERENCES experiment(id), PRIMARY KEY(build,test,scenario,source)
+) WITHOUT ROWID;
+CREATE TABLE eng_decision(
+  eco TEXT NOT NULL, build TEXT NOT NULL, review_scope TEXT NOT NULL,
+  outcome TEXT NOT NULL CHECK(outcome IN ('approved','rejected','waived')),
+  reviewer TEXT NOT NULL CHECK(length(trim(reviewer))>0), reviewed_utc TEXT NOT NULL,
+  rationale TEXT NOT NULL, source TEXT NOT NULL REFERENCES eng_source, expires_utc TEXT,
+  PRIMARY KEY(eco,build,review_scope,reviewed_utc),
+  FOREIGN KEY(eco,build) REFERENCES eng_eco(id,after_id),
+  CHECK(outcome<>'waived' OR expires_utc IS NOT NULL)
+);
+CREATE TABLE eng_lesson(
+  id TEXT PRIMARY KEY, eco TEXT NOT NULL REFERENCES eng_eco, applicability TEXT NOT NULL,
+  symptom TEXT NOT NULL, cause TEXT NOT NULL, prevention TEXT NOT NULL,
+  guard_test TEXT NOT NULL, evidence TEXT NOT NULL REFERENCES eng_source,
+  review_state TEXT NOT NULL CHECK(review_state IN ('draft','reviewed','retired'))
+);
+CREATE TABLE eng_layout(
+  build TEXT PRIMARY KEY REFERENCES eng_build,
+  netlist_sha256 TEXT NOT NULL CHECK(length(netlist_sha256)=64),
+  spef_sha256 TEXT NOT NULL CHECK(length(spef_sha256)=64)
+);
+CREATE TABLE eng_corner(
+  build TEXT NOT NULL REFERENCES eng_layout, trial TEXT NOT NULL UNIQUE REFERENCES physical_trial(name),
+  source TEXT NOT NULL REFERENCES eng_source, PRIMARY KEY(build,trial)
+);
+CREATE VIEW eng_eco_trace AS
+SELECT i.eco,e.kind,e.block,r.ard,r.soc,r.subsystem,i.requirement,r.ip,r.verification,
+       i.relation,r.verification_status AS original_status,v.state AS change_review,
+       e.before_id,e.after_id,e.residual_risk,
+       (SELECT count(*) FROM eng_decision d WHERE d.eco=e.id AND d.build=e.after_id) AS decisions
+FROM eng_impact i JOIN eng_eco e ON e.id=i.eco JOIN requirement r ON r.id=i.requirement
+LEFT JOIN v8_status v ON v.id=r.id;
+-- Compare both corners of the same routed pair. Never count one layout twice.
+CREATE VIEW eng_route_delta AS
+SELECT e.id AS eco,e.block,b.corner,b.period_ps,a.name AS before_trial,b.name AS after_trial,
+       a.setup_ps AS before_setup_ps,b.setup_ps AS after_setup_ps,
+       round(b.setup_ps-a.setup_ps,3) AS delta_setup_ps,
+       a.hold_ps AS before_hold_ps,b.hold_ps AS after_hold_ps,
+       a.electrical AS before_electrical,b.electrical AS after_electrical,
+       a.drc AS before_drc,b.drc AS after_drc,a.area_um2 AS before_area_um2,b.area_um2 AS after_area_um2
+FROM eng_eco e JOIN eng_corner c1 ON c1.build=e.before_id
+JOIN physical_trial a ON a.name=c1.trial JOIN eng_corner c2 ON c2.build=e.after_id
+JOIN physical_trial b ON b.name=c2.trial AND (a.block,a.corner,a.period_ps)=(b.block,b.corner,b.period_ps)
+WHERE e.kind='physical' AND e.block=b.block;
+-- Workload and tool assumptions are part of the context. Missing identity is preserved.
+CREATE TABLE eng_power_context(
+  id TEXT PRIMARY KEY,build TEXT NOT NULL REFERENCES eng_build,method TEXT NOT NULL,
+  technology TEXT NOT NULL,corner TEXT NOT NULL,voltage_v REAL CHECK(voltage_v>0),temp_c REAL,
+  frequency_hz INTEGER NOT NULL CHECK(frequency_hz>0),workload TEXT NOT NULL,
+  bit_error_rate REAL CHECK(bit_error_rate BETWEEN 0 AND 1),
+  words_per_cycle REAL NOT NULL CHECK(words_per_cycle>=0),word_bytes INTEGER CHECK(word_bytes>0),
+  activity_method TEXT NOT NULL,activity_source TEXT REFERENCES eng_source,
+  clock_tree_included INTEGER NOT NULL CHECK(clock_tree_included IN (0,1)),
+  wires_included INTEGER NOT NULL CHECK(wires_included IN (0,1)),
+  glitches_included INTEGER NOT NULL CHECK(glitches_included IN (0,1)),
+  recipe TEXT NOT NULL REFERENCES eng_source
+);
+CREATE TABLE eng_power_sample(
+  context TEXT REFERENCES eng_power_context, mode TEXT NOT NULL,
+  source TEXT NOT NULL REFERENCES eng_source, record_key TEXT NOT NULL,
+  internal_w REAL NOT NULL CHECK(internal_w>=0),switching_w REAL NOT NULL CHECK(switching_w>=0),
+  leakage_w REAL NOT NULL CHECK(leakage_w>=0), total_w REAL NOT NULL CHECK(total_w>=0),
+  cycles INTEGER CHECK(cycles>0), PRIMARY KEY(context,mode,source,record_key),
+  UNIQUE(source,record_key)
+);
+CREATE TABLE eng_power_budget(
+  id TEXT PRIMARY KEY,context TEXT NOT NULL REFERENCES eng_power_context,mode TEXT NOT NULL,
+  requirement TEXT NOT NULL REFERENCES requirement(id), limit_w REAL NOT NULL CHECK(limit_w>0),
+  approved_by TEXT NOT NULL,source TEXT NOT NULL REFERENCES eng_source
+);
+CREATE VIEW eng_power AS
+SELECT b.block,b.stage,b.variant,c.*,s.mode,s.source,s.record_key,s.cycles,
+       s.internal_w,s.switching_w,s.leakage_w,s.total_w,
+       round(s.total_w*1000,5) AS total_mw,
+       round(s.total_w*1e12/nullif(c.frequency_hz*c.words_per_cycle,0),4) AS pj_per_word,
+       CASE WHEN b.digest IS NULL OR c.voltage_v IS NULL OR c.temp_c IS NULL
+       THEN 'incomplete provenance' ELSE 'review required' END AS provenance,
+       (SELECT count(*) FROM eng_power_budget t WHERE t.context=c.id AND t.mode=s.mode) AS applicable_budgets
+FROM eng_power_context c JOIN eng_build b ON b.id=c.build JOIN eng_power_sample s ON s.context=c.id;
+-- One archived report, same operating point, different HOLD mode. Descriptive only.
+CREATE VIEW eng_power_comparison AS
+SELECT a.block,a.stage,a.id AS context_id,a.bit_error_rate,a.frequency_hz,
+       a.total_mw AS hold0_mw,b.total_mw AS hold1_mw,
+       round(100*(b.total_w-a.total_w)/nullif(a.total_w,0),2) AS delta_percent,
+       a.pj_per_word AS hold0_pj_per_word,b.pj_per_word AS hold1_pj_per_word,a.provenance,a.source
+FROM eng_power a JOIN eng_power b ON a.id=b.id AND a.source=b.source
+WHERE a.mode='HOLD0' AND b.mode='HOLD1';
+CREATE TABLE eng_original_layout(
+  target TEXT PRIMARY KEY REFERENCES pnr(id), cells INTEGER CHECK(cells>=0),
+  macros INTEGER CHECK(macros>=0), source TEXT NOT NULL REFERENCES eng_source
+);
+CREATE TABLE eng_route_size(
+  build TEXT PRIMARY KEY REFERENCES eng_layout, routed_instances INTEGER NOT NULL CHECK(routed_instances>0),
+  utilization_percent REAL NOT NULL CHECK(utilization_percent BETWEEN 0 AND 100),
+  source TEXT NOT NULL REFERENCES eng_source
+);
+CREATE VIEW eng_lesson_trace AS
+SELECT DISTINCT l.id AS lesson,l.review_state,l.applicability,l.symptom,l.cause,l.prevention,
+       l.guard_test,l.evidence,t.eco,t.block,t.ard,t.soc,t.subsystem,t.requirement,t.relation
+FROM eng_lesson l JOIN eng_eco_trace t ON l.eco=t.eco;
+CREATE VIEW eng_route_summary AS
+SELECT b.id,b.block,b.variant,s.routed_instances,s.utilization_percent,
+       count(DISTINCT p.corner) AS corner_count, min(p.setup_ps) AS worst_setup_ps,
+       min(p.hold_ps) AS worst_hold_ps,max(p.drc) AS worst_drc,max(p.electrical) AS worst_electrical,
+       max(p.area_um2) AS area_um2,min(p.selected) AS selected
+FROM eng_build b JOIN eng_route_size s ON b.id=s.build JOIN eng_corner c ON c.build=b.id
+JOIN physical_trial p ON p.name=c.trial GROUP BY b.id;
+-- Explicit component boundary. A child estimate is never a proxy for the parent total.
+CREATE TABLE eng_component_scope(
+  build TEXT REFERENCES eng_build, requirement TEXT REFERENCES requirement(id),
+  parent_block TEXT NOT NULL, instance_path TEXT NOT NULL, source TEXT NOT NULL REFERENCES eng_source,
+  source_line INTEGER NOT NULL CHECK(source_line>0), boundary TEXT NOT NULL,
+  PRIMARY KEY(build,requirement,parent_block,instance_path)
+) WITHOUT ROWID;
+CREATE VIEW eng_power_by_requirement AS
+SELECT r.ard,r.soc,r.subsystem,r.id AS requirement,r.ip,r.verification_status,
+       l.parent_block,l.instance_path,l.boundary,p.*
+FROM eng_component_scope l JOIN requirement r ON l.requirement=r.id JOIN eng_power p ON p.build=l.build;
+CREATE VIEW eng_change_checks AS
+SELECT e.id AS eco,o.test,o.scenario,a.outcome AS before_result,o.outcome AS after_result,
+       a.source AS before_source,o.source AS after_source,o.scope
+FROM eng_eco e JOIN eng_observation o ON o.build=e.after_id
+LEFT JOIN eng_observation a ON a.build=e.before_id AND a.scenario=o.scenario AND a.test=o.test
+WHERE (SELECT count(*) FROM eng_observation x WHERE x.build=e.before_id AND x.test=o.test
+       AND x.scenario=o.scenario)<=1
+  AND (SELECT count(*) FROM eng_observation x WHERE x.build=e.after_id AND x.test=o.test
+       AND x.scenario=o.scenario)=1;
+
+-- V10 engineering history. RTL source, configured build and run attempts have distinct keys.
+CREATE TABLE rtl_version(
+ id TEXT PRIMARY KEY, label TEXT NOT NULL UNIQUE, origin TEXT NOT NULL,
+ base_commit TEXT CHECK(length(base_commit)=40), scope TEXT NOT NULL,
+ files_sha256 TEXT CHECK(length(files_sha256)=64), notes TEXT NOT NULL
+);
+CREATE TABLE rtl_file(
+ version TEXT REFERENCES rtl_version,path TEXT,sha256 TEXT NOT NULL CHECK(length(sha256)=64),
+ PRIMARY KEY(version,path)
+) WITHOUT ROWID;
+CREATE TABLE rtl_build(
+ build TEXT PRIMARY KEY REFERENCES eng_build, version TEXT NOT NULL REFERENCES rtl_version,
+ build_sha256 TEXT NOT NULL UNIQUE CHECK(length(build_sha256)=64), configuration TEXT NOT NULL,
+ status TEXT NOT NULL CHECK(status IN ('different','matches listed inputs','unknown'))
+);
+CREATE TABLE rtl_requirement(
+ version TEXT REFERENCES rtl_version, requirement TEXT REFERENCES requirement(id),
+ basis TEXT NOT NULL, PRIMARY KEY(version,requirement)
+) WITHOUT ROWID;
+CREATE TABLE eng_archive(
+ label TEXT PRIMARY KEY,key TEXT NOT NULL UNIQUE, sha256 TEXT NOT NULL UNIQUE CHECK(length(sha256)=64),
+ compressed_bytes INTEGER NOT NULL CHECK(compressed_bytes>0),generation TEXT NOT NULL,md5 TEXT NOT NULL
+);
+CREATE TABLE eng_member(
+ archive TEXT REFERENCES eng_archive, path TEXT, bytes INTEGER NOT NULL CHECK(bytes>=0),
+ sha256 TEXT NOT NULL CHECK(length(sha256)=64), PRIMARY KEY(archive,path)
+) WITHOUT ROWID;
+CREATE INDEX member_hash ON eng_member(sha256);
+CREATE TABLE eng_storage_link(
+ build TEXT REFERENCES eng_build, archive TEXT REFERENCES eng_archive, purpose TEXT NOT NULL,
+ PRIMARY KEY(build,archive)
+) WITHOUT ROWID;
+CREATE TABLE eng_attempt(
+ id TEXT PRIMARY KEY,build TEXT NOT NULL REFERENCES eng_build,platform TEXT NOT NULL,started TEXT NOT NULL,
+ ended TEXT NOT NULL CHECK(ended>=started),outcome TEXT NOT NULL CHECK(outcome IN ('pass','failed')),
+ input_sha256 TEXT NOT NULL CHECK(length(input_sha256)=64),proof_sha256 TEXT,log_path TEXT,
+ log_sha256 TEXT,restored TEXT,notes TEXT NOT NULL,
+ CHECK(outcome!='pass' OR (log_sha256 IS NOT NULL AND length(log_sha256)=64 AND
+        proof_sha256 IS NOT NULL AND length(proof_sha256)=64 AND restored IS NOT NULL))
+);
+CREATE TABLE eng_coverage_point(
+ build TEXT REFERENCES eng_build,metric TEXT,path TEXT,line INTEGER,col INTEGER,name TEXT,
+ hits INTEGER NOT NULL CHECK(hits>=0),PRIMARY KEY(build,metric,path,line,col,name)
+) WITHOUT ROWID;
+CREATE VIEW eng_coverage AS
+ SELECT build,metric,sum(hits>0) AS covered,count(*) AS total,
+        round(100.0*sum(hits>0)/count(*),2) AS percent
+ FROM eng_coverage_point GROUP BY build,metric;
+CREATE VIEW eng_storage_summary AS
+ SELECT label,compressed_bytes,generation,count(*) AS files,sum(m.bytes) AS original_bytes
+ FROM eng_archive a JOIN eng_member m ON m.archive=a.label GROUP BY label;
+CREATE TABLE eng_issue(
+ id TEXT PRIMARY KEY,eco TEXT NOT NULL REFERENCES eng_eco,description TEXT NOT NULL,
+ state TEXT NOT NULL CHECK(state IN ('open','retest','resolved')),owner TEXT
+);
+CREATE TABLE eng_gate(
+ eco TEXT,build TEXT,criterion TEXT,result TEXT NOT NULL CHECK(result IN ('pass','fail','pending')),
+ evidence TEXT NOT NULL,PRIMARY KEY(eco,build,criterion),
+ FOREIGN KEY(eco,build) REFERENCES eng_eco(id,after_id)
+) WITHOUT ROWID;
+CREATE VIEW eng_review AS
+ SELECT e.id AS eco,e.after_id AS build,e.block,
+        (SELECT count(*) FROM eng_gate g WHERE g.eco=e.id AND g.result='pass') AS passed,
+        (SELECT count(*) FROM eng_gate g WHERE g.eco=e.id AND g.result='fail') AS failed,
+        (SELECT count(*) FROM eng_gate g WHERE g.eco=e.id AND g.result='pending') AS pending,
+        CASE WHEN EXISTS (SELECT 1 FROM eng_gate g WHERE g.eco=e.id AND g.result='fail') THEN 'failed checks'
+             WHEN NOT EXISTS(SELECT 1 FROM eng_gate g WHERE g.eco=e.id)
+               OR EXISTS (SELECT 1 FROM eng_gate g WHERE g.eco=e.id AND g.result='pending')
+               OR EXISTS (SELECT 1 FROM eng_issue i WHERE i.eco=e.id AND i.state<>'resolved') THEN 'evidence needed'
+             WHEN (SELECT outcome FROM eng_decision d WHERE d.eco=e.id AND d.build=e.after_id
+                   AND d.review_scope='release' ORDER BY reviewed_utc DESC LIMIT 1)='approved' THEN 'approved'
+             ELSE 'awaiting review' END AS status
+ FROM eng_eco e;
+CREATE VIEW eng_release_trace AS
+ SELECT r.id,r.ard,r.soc,r.subsystem,r.ip,r.verification,r.verification_status,
+        (SELECT group_concat(plan,', ') FROM (SELECT plan FROM ma_allocation WHERE requirement=r.id ORDER BY plan)) AS plans,
+        (SELECT count(*) FROM rtl_requirement x WHERE x.requirement=r.id) AS versions,
+        (SELECT count(DISTINCT path) FROM ma_rtl WHERE requirement=r.id) AS rtl_anchors,
+        f.fpga_status,v.state AS retest,
+        (SELECT group_concat(eco,', ') FROM (SELECT eco FROM eng_impact WHERE requirement=r.id ORDER BY eco)) AS changes
+ FROM requirement r JOIN fpga_status f ON r.id=f.id JOIN v8_status v ON v.id=r.id;
+CREATE VIEW eng_history AS
+ SELECT v.id AS rtl,v.label,b.build,b.build_sha256,x.block,x.stage,b.status AS inputs_vs_snapshot,
+        m.routed_instances,m.worst_setup_ps,m.worst_hold_ps,m.area_um2,m.selected,
+        (SELECT count(*) FROM eng_attempt a WHERE a.build=b.build) AS attempts
+ FROM rtl_version v JOIN rtl_build b ON b.version=v.id JOIN eng_build x ON x.id=b.build
+ LEFT JOIN eng_route_summary m ON m.id=b.build;
+
+CREATE TABLE eng_trial_archive(
+ trial TEXT PRIMARY KEY REFERENCES physical_trial(name),
+ archive TEXT NOT NULL,path TEXT NOT NULL,FOREIGN KEY(archive,path) REFERENCES eng_member(archive,path)
+);
+CREATE TABLE eng_build_scope(
+ build TEXT REFERENCES eng_build,requirement TEXT REFERENCES requirement(id),PRIMARY KEY(build,requirement)
+) WITHOUT ROWID;
+CREATE TABLE eng_synthesis(
+ version TEXT PRIMARY KEY REFERENCES rtl_version,cells INTEGER NOT NULL CHECK(cells>0),
+ area_um2 REAL NOT NULL CHECK(area_um2>0),mapped_sha256 TEXT NOT NULL CHECK(length(mapped_sha256)=64),
+ log_sha256 TEXT NOT NULL CHECK(length(log_sha256)=64)
+);
+CREATE VIEW eng_lookup AS
+ SELECT eco AS key,requirement FROM eng_impact
+ UNION SELECT lesson,requirement FROM eng_lesson_trace
+ UNION SELECT i.id,m.requirement FROM eng_issue i JOIN eng_impact m ON i.eco=m.eco
+ UNION SELECT version,requirement FROM rtl_requirement
+ UNION SELECT v.label,m.requirement FROM rtl_version v JOIN rtl_requirement m ON v.id=m.version
+ UNION SELECT v.base_commit,m.requirement FROM rtl_version v JOIN rtl_requirement m ON v.id=m.version WHERE v.origin='commit'
+ UNION SELECT build,requirement FROM eng_build_scope
+ UNION SELECT b.block,s.requirement FROM eng_build b JOIN eng_build_scope s ON b.id=s.build
+ UNION SELECT a.id,s.requirement FROM eng_attempt a JOIN eng_build_scope s ON a.build=s.build
+ UNION SELECT b.build_sha256,s.requirement FROM rtl_build b JOIN eng_build_scope s ON b.build=s.build
+ UNION SELECT p.id,p.requirement FROM eng_power_by_requirement p;
+CREATE VIEW eng_power_budget_status AS
+ SELECT b.id,b.requirement,b.context,b.mode,p.total_w,b.limit_w,b.limit_w-p.total_w AS margin_w,
+        CASE WHEN p.total_w IS NULL THEN 'missing'
+             WHEN p.provenance='incomplete provenance' THEN 'incomplete provenance'
+             WHEN p.total_w>b.limit_w THEN 'over' ELSE 'within' END AS comparison
+ FROM eng_power_budget b LEFT JOIN eng_power p ON p.id=b.context AND p.mode=b.mode;

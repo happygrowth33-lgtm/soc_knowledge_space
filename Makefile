@@ -35,3 +35,22 @@ v8-check:
 
 sync-check: v8-check
 	$(SYNC81) --check --strict
+
+.PHONY: v10 v10-check v10-coverage v10-gate v10-board
+v10:
+	$(PYTHON) -m tools.engineering.revision "$(DESIGN)"
+	$(MAKE) v8 DESIGN="$(DESIGN)"
+
+v10-check:
+	$(MAKE) sync-check DESIGN="$(DESIGN)"
+	$(PYTHON) tools/engineering/advice.py onehot --compare both >/dev/null
+
+# Hardware and paid compute are explicit targets. The offline build never opens a network connection.
+v10-coverage:
+	$(PYTHON) tools/engineering/coverage_run.py "$(SOURCE)" "$(OUTPUT)"
+
+v10-gate:
+	$(PYTHON) tools/engineering/runner.py gate "$(SOURCE)" "$(OUTPUT)" --project "$(PROJECT)" --zone "$(ZONE)" --target "$(WORKER)" --manage-vm
+
+v10-board:
+	$(PYTHON) tools/engineering/runner.py kv260 "$(SOURCE)" "$(OUTPUT)" --target "$(BOARD)" --prompt
