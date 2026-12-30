@@ -50,7 +50,7 @@ class Cloud(unittest.TestCase):
                          {'Latest board run': 4, 'Earlier board run': 5, 'No board record': 253})
         self.assertEqual({r['id'] for r in rows if r['board_runs']}, LATEST | EARLIER)
         probes = list(self.db.execute('SELECT * FROM fpga_evidence WHERE board_log IS NOT NULL'))
-        self.assertEqual(len(probes), 19)
+        self.assertEqual(len(probes), 23)
         self.assertEqual({r['requirement'] for r in probes if r['latest']}, LATEST)
         self.assertEqual({r['requirement'] for r in probes if r['latest'] and r['coverage']=='Scenario'},
                          {'nand/N29', 'need/retry'})
@@ -65,7 +65,8 @@ class Cloud(unittest.TestCase):
         context = collect(self.db, 'K26-STRESS', full=True)['requirements']
         self.assertEqual(len(context), 4)
         for r in context:
-            self.assertEqual(r['fpga']['evidence'][0]['probe'], 'K26-RESET')
+            self.assertEqual(r['fpga']['evidence'][0]['probe'], 'K26-DIRECT')
+            self.assertIn('K26-RESET', {e['probe'] for e in r['fpga']['evidence']})
             self.assertIn('K26-STRESS', {e['probe'] for e in r['fpga']['evidence']})
         self.assertEqual(self.db.execute('SELECT count(*) FROM architecture_trace').fetchone()[0], 425)
 

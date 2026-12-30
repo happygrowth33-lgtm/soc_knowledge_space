@@ -2821,7 +2821,8 @@
     "K26-RETRY",
     "K26-GRANT",
     "K26-STRESS",
-    "K26-RESET"
+    "K26-RESET",
+    "K26-DIRECT"
    ],
    "experiments": [
     "CLOUD-BOARD",
@@ -2866,7 +2867,8 @@
     "K26-RETRY",
     "K26-GRANT",
     "K26-STRESS",
-    "K26-RESET"
+    "K26-RESET",
+    "K26-DIRECT"
    ],
    "experiments": [
     "CLOUD-BOARD",
@@ -5175,7 +5177,8 @@
    "fpga_probes": [
     "K26-RETRY",
     "K26-STRESS",
-    "K26-RESET"
+    "K26-RESET",
+    "K26-DIRECT"
    ],
    "experiments": [
     "CLOUD-BOARD",
@@ -5221,7 +5224,8 @@
    "fpga_probes": [
     "K26-RETRY",
     "K26-STRESS",
-    "K26-RESET"
+    "K26-RESET",
+    "K26-DIRECT"
    ],
    "experiments": [
     "CLOUD-BOARD",
@@ -5439,7 +5443,8 @@
     "K26-RETRY",
     "K26-GRANT",
     "K26-STRESS",
-    "K26-RESET"
+    "K26-RESET",
+    "K26-DIRECT"
    ],
    "experiments": [
     "CLOUD-BOARD",
@@ -5487,7 +5492,8 @@
     "K26-RETRY",
     "K26-GRANT",
     "K26-STRESS",
-    "K26-RESET"
+    "K26-RESET",
+    "K26-DIRECT"
    ],
    "experiments": [
     "CLOUD-BOARD",
@@ -9871,7 +9877,8 @@
    "fpga_probes": [
     "K26-GRANT",
     "K26-STRESS",
-    "K26-RESET"
+    "K26-RESET",
+    "K26-DIRECT"
    ],
    "experiments": [
     "CLOUD-BOARD",
@@ -9916,7 +9923,8 @@
    "fpga_probes": [
     "K26-GRANT",
     "K26-STRESS",
-    "K26-RESET"
+    "K26-RESET",
+    "K26-DIRECT"
    ],
    "experiments": [
     "CLOUD-BOARD",

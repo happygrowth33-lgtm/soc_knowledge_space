@@ -31,7 +31,8 @@ FROM eng_gds_status ORDER BY kind DESC,build;
 SELECT requirement,build,archive,member,gds_sha256 FROM eng_gds_trace
 WHERE requirement='need/retry' ORDER BY build;
 SELECT s.build,s.corner,c.period_ps AS target_ps,s.period_ps AS measured_ps,
-       s.setup_ps,s.hold_ps,s.electrical,s.report
+       s.setup_ps,s.hold_ps,s.electrical,s.archive,s.report,
+       CASE WHEN s.corner='FF' AND s.archive<>'gds-pvt' THEN 'historical mixed FF' ELSE 'aligned' END AS conditions
 FROM eng_gds_sweep s JOIN eng_gds_corner c USING(build,corner)
 WHERE s.period_ps<>c.period_ps ORDER BY s.build,s.period_ps,s.corner;
 
@@ -46,6 +47,7 @@ FROM eng_attempt a JOIN rtl_build r USING(build) JOIN eng_build_scope s USING(bu
 JOIN fpga_evidence e ON e.requirement=s.requirement AND e.bitstream_sha256=a.input_sha256
 WHERE a.id='KV-003' AND r.version=(SELECT version FROM rtl_build WHERE build='gds-reset-guard-p2via');
 
+-- These are the first observations. For current inputs see eng_aligned_liberty below.
 SELECT * FROM eng_corner_conditions;
 SELECT corner,nominal_v,nominal_c,path FROM eng_liberty ORDER BY corner,path;
 
@@ -57,3 +59,20 @@ WHERE s.requirement='need/retry' ORDER BY g.build,corner;
 -- These are instances in the older base die, separate from block trials.
 SELECT d.top,d.status,d.channels,m.cell,m.per_channel,m.placements,m.replaced,m.xor_dbu2
 FROM eng_die d JOIN eng_die_macro m USING(top) ORDER BY m.cell;
+
+-- Compare the initial FF reading with its repeat on the same layout.
+SELECT corner,nominal_v,nominal_c,path FROM eng_aligned_liberty ORDER BY corner,path;
+SELECT build,corner,first_hold_ps,hold_ps,evidence,source
+FROM eng_latest_corner WHERE first_hold_ps>=0 AND hold_ps<0 ORDER BY build;
+
+-- Both the candidate and the reference must have the same target and footprint.
+SELECT build,prior,version,previous_version,period_ps,cells,old_setup_ps,worst_setup_ps,
+       old_hold_ps,worst_hold_ps,max_electrical,replay,check_status,review
+FROM eng_candidate_delta ORDER BY build;
+
+-- Match the diagnostic version and exact hardware payload to the requirements it exercised.
+SELECT a.id,r.version,a.build,s.requirement,e.coverage,a.outcome,a.restored
+FROM eng_attempt a JOIN rtl_build r USING(build) JOIN eng_build_scope s USING(build)
+JOIN fpga_evidence e ON e.requirement=s.requirement AND e.bitstream_sha256=a.input_sha256
+WHERE a.id='KV-004' AND r.version=(SELECT version FROM rtl_build WHERE build='gds-direct-guard-p2via')
+ORDER BY s.requirement;

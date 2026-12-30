@@ -128,9 +128,9 @@ def gate(a,r):
 def kv260(a,r):
     # Pass only the explicitly supplied package. The reference lives in this checkout.
     build=getattr(a,'build','kv260-stress')
-    if build not in ('kv260-stress','kv260-reset'):
+    if build not in ('kv260-stress','kv260-reset','kv260-direct'):
         raise ValueError('Unknown KV260 build')
-    m=RUN/'fpga/package.sha256' if build=='kv260-stress' else ROOT/'engineering/records/board/kv260-reset.sha256'
+    m=RUN/'fpga/package.sha256' if build=='kv260-stress' else ROOT/'engineering/records/board'/(build+'.sha256')
     files=verified(a.inputs,m)
     files['SHA256SUMS']=m.read_bytes()
     r.update(build=build,input_sha256=sha(files['kv260-hbf-probe.bit.bin']))
@@ -173,7 +173,7 @@ def main():
     p.add_argument('out',type=Path)
     p.add_argument('--target',required=True)
     p.add_argument('--route',default='local_both')
-    p.add_argument('--build',choices=['kv260-stress','kv260-reset'],default='kv260-stress')
+    p.add_argument('--build',choices=['kv260-stress','kv260-reset','kv260-direct'],default='kv260-stress')
     p.add_argument('--project')
     p.add_argument('--zone')
     p.add_argument('--manage-vm',action='store_true')

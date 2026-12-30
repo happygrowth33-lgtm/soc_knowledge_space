@@ -26,34 +26,38 @@ def populate(db, add):
                 'Incompatible route baseline ' + build)
 
     # Validate matching design inputs before showing cross-platform results together.
-    board = load('records/builds/kv260-reset.json')
-    fp = board['archive']
-    run = ROOT/'runs/2026-12-31-reset'
-    inputs = (run/'fpga/inputs.sha256').read_bytes()
-    require(sha(inputs) == board['config']['inputs_manifest'] == member(fp, 'results/fpga_reset/inputs.sha256'),
-            'Different FPGA inputs')
-    expected = {Path(p).name: h for p, h in board['files'].items()}
-    expected.update({'probe.sv': board['config']['probe_sha256'],
-                     'build.tcl': board['config']['constraints_sha256'],
-                     'kv260_probe.v': member(fp, 'fpga/kv260_probe.v')})
-    require(expected == manifest(inputs.decode()), 'Incomplete reset build manifest')
-    for p, h in expected.items():
-        prefix = 'stages/reset/' if p.startswith('hbf_') else 'fpga/'
-        require(member(fp, prefix + p) == h, 'Different board input ' + p)
-    for build in ('gds-reset', 'gds-reset-eco', 'gds-reset-guard-p2via'):
-        route = load('records/builds/' + build + '.json')
-        require(route['files'] == board['files'] and all(route['config'][key] == board['config'][key]
-                for key in ('probe_sha256','parameters')), 'Different probe inputs ' + build)
-    package = 'results/fpga_reset/out/package/'
-    require(member(fp, package + 'SHA256SUMS') == sha((run/'fpga/MANIFEST').read_bytes()),
-            'Wrong board manifest')
-    for p, h in manifest((run/'fpga/MANIFEST').read_text()).items():
-        require(member(fp, package + p) == h, 'Wrong FPGA payload ' + p)
-    require(member(fp, 'KV-003/run.log') == sha((run/'fpga/board.log').read_bytes())
-            == sha((ENG/'records/jobs/KV-003/run.log').read_bytes()), 'Different board evidence')
-    for sim in ('verilator.log', 'xsim.log'):
-        require(member(fp, sim) == sha((run/sim).read_bytes())
-                == load('records/jobs/KV-003/job.json')['reference_sha256'], 'Simulator mismatch ' + sim)
+    def check_board(variant, job, builds):
+        board = load(f'records/builds/kv260-{variant}.json')
+        fp = board['archive']
+        run = ROOT/f'runs/2026-12-31-{variant}'
+        inputs = (run/'fpga/inputs.sha256').read_bytes()
+        require(sha(inputs) == board['config']['inputs_manifest'] == member(fp, f'results/fpga_{variant}/inputs.sha256'),
+                'Different FPGA inputs')
+        expected = {Path(p).name: h for p, h in board['files'].items()}
+        expected.update({'probe.sv': board['config']['probe_sha256'],
+                         'build.tcl': board['config']['constraints_sha256'],
+                         'kv260_probe.v': member(fp, 'fpga/kv260_probe.v')})
+        require(expected == manifest(inputs.decode()), 'Incomplete FPGA build manifest')
+        for p, h in expected.items():
+            prefix = f'stages/{variant}/' if p.startswith('hbf_') else 'fpga/'
+            require(member(fp, prefix + p) == h, 'Different board input ' + p)
+        for build in builds:
+            route = load('records/builds/' + build + '.json')
+            require(route['files'] == board['files'] and all(route['config'][key] == board['config'][key]
+                    for key in ('probe_sha256','parameters')), 'Different probe inputs ' + build)
+        package = f'results/fpga_{variant}/out/package/'
+        require(member(fp, package + 'SHA256SUMS') == sha((run/'fpga/MANIFEST').read_bytes()),
+                'Wrong board manifest')
+        for p, h in manifest((run/'fpga/MANIFEST').read_text()).items():
+            require(member(fp, package + p) == h, 'Wrong FPGA payload ' + p)
+        require(member(fp, f'{job}/run.log') == sha((run/'fpga/board.log').read_bytes())
+                == sha((ENG/f'records/jobs/{job}/run.log').read_bytes()), 'Different board evidence')
+        for sim in ('verilator.log', 'xsim.log'):
+            require(member(fp, sim) == sha((run/sim).read_bytes())
+                    == load(f'records/jobs/{job}/job.json')['reference_sha256'], 'Simulator mismatch ' + sim)
+
+    check_board('reset', 'KV-003', ('gds-reset', 'gds-reset-eco', 'gds-reset-guard-p2via'))
+    check_board('direct', 'KV-004', ('gds-direct-guard-p2via',))
 
     die = load('records/die-detail.json')
     refs = load('records/die-placements.json')
@@ -81,10 +85,13 @@ def populate(db, add):
             macro['per_channel'], macro['placements'], int(macro['replaced']), canonical(delta), macro['outline_um'])
     require(count == die['macro_placements'], 'Wrong number of placements')
 
-    for row in load('records/grid.json'):
+    for row in load('records/grid.json') + load('records/pvt-grid.json'):
         build, corner, label = row['build'], row['corner'], row['archive']
         path = 'power/' + corner.lower() + '/'
-        require(label == 'gds-grid-' + build.removeprefix('gds-')
+        aligned = label.startswith('gds-pvt-grid-')
+        prefix = 'gds-pvt-grid-' if aligned else 'gds-grid-'
+        expected_v = 0.63 if corner == 'SS' else (0.77 if aligned else 0.70)
+        require(label == prefix + build.removeprefix('gds-') and row['voltage_v'] == expected_v
                 and row['odb'] == member(build,'route/ss/routed.odb')
                 and row['spef'] == member(build,'route/' + corner.lower() + '/routed.spef'),
                 'Wrong grid inputs ' + build)
@@ -97,9 +104,9 @@ def populate(db, add):
             for f in ('activity.vcd','vectors.hex','sim.log','logic.v'):
                 member(label, 'power/' + f)
             require(row['seeds'] == 8 and path + 'activity.rpt' in reports, 'Missing activity evidence')
-        add('eng_grid', build, corner, label, row['voltage_v'], 'VCD' if row['seeds'] else 'vectorless',
+        add('eng_grid_history', build, corner, label, row['voltage_v'], 'VCD' if row['seeds'] else 'vectorless',
             row['seeds'], row['annotated'], row['unannotated'], row['warning'], *row['power_mw'],
             *row['drop_mv'], *row['peak_ua'], path + 'power.rpt', path + 'ir.log')
         db.execute("INSERT OR IGNORE INTO eng_storage_link VALUES(?,?,'Power and IR drop')", (build,label))
-    require(not db.execute('SELECT build FROM eng_grid GROUP BY build HAVING count(*)<>2').fetchone(),
+    require(not db.execute('SELECT archive FROM eng_grid_history GROUP BY archive HAVING count(*)<>2').fetchone(),
             'Expected two grid corners per build')

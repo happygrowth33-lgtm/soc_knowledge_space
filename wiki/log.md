@@ -1,5 +1,9 @@
 # 변경 이력
 
+## 2026-12-31 · Fast-corner recheck and direct grants
+
+The [timing recheck](Retiming.md) preserves all 92 earlier corner measurements and identifies five new hold failures. Six additional routes bring the total to 52 block layouts. Two RX netlists each matched 32,768 cycles. [KV-004](../runs/2026-12-31-direct/README.md) verified the corrected probe with the same four requirement links. Its predecessor failed XSim. The private catalog adds 16 packages. The base die and approval decisions remain unchanged.
+
 ## 2026-12-31 · HBF hierarchy, reset hardware and physical experiments
 
 [KV-003](../runs/2026-12-31-reset/README.md) validated the reset candidate on a physical KV260 with 512 seeds. The [follow-up](Closure.md) adds 21 routes, 42 target corners, 22 sensitivity measurements and 12 grid estimates. A partial HBF GDS includes 160 detailed placements. The independent coordinate comparison used the restored file. ECC geometry, full-die integration, target timing and geometry review remain open. The board run repeats four requirement observations and preserves the previous approval decisions.

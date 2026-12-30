@@ -1,0 +1,170 @@
+{
+  "stream": {
+    "bounds_um": [
+      [
+        0.0,
+        0.0
+      ],
+      [
+        139.0,
+        139.0
+      ]
+    ],
+    "cells": 93,
+    "components": 561442,
+    "dbu_um": 0.00025,
+    "def_sha256": "cb457755fa1c0a62e1974319f8462d9781f50d92986c18f599167191f74a4a9d",
+    "empty": 0,
+    "fillers": 528477,
+    "gds_bytes": 76035112,
+    "gds_file": "ucie_adapter_rx.gds",
+    "gds_sha256": "1cde6ea4cef823d777e00ccf29ccf25b4fb65ffbcd6fa5304e4fc19d0de2737e",
+    "gdstk": "1.0.3",
+    "kit": {
+      "asap7.lyt": "c0d9587a636ca54246cdbdbded3919a7e49efcf50904700335432017a6d8fba2",
+      "asap7_drc.py": "82bfbbb72fd1f7dd447dcbb6fbcf162f16708d41d16110f6e25dadd93e15a6cd",
+      "asap7_tech_1x_201209.lef": "7694bf4f8ef2f9745e4579f454788a0cf048e8605320f32d1d83ec540ed4ca41",
+      "asap7sc7p5t_28_R_1x_220121a.lef": "4eb73f825720d95eba4da455c7b2e7a28e444e88e9d8595d13492cf5eecfc0d1",
+      "asap7sc7p5t_28_R_220121a.gds": "f43d5b33df635cf9e66cbca66b6bdd05364f824d8040cd21528b9e12808b9263",
+      "def2stream.py": "85329ed204e018a8c74ec19dcca9f7dfaa062c7f984c24110fd511e29cb597e7"
+    },
+    "klayout": "0.30.4-1",
+    "layers": {
+      "19/0": 4717,
+      "20/0": 130116,
+      "235/0": 1,
+      "30/0": 108038,
+      "40/0": 51524,
+      "40/251": 1424,
+      "50/0": 12516,
+      "50/251": 2808,
+      "60/0": 1858,
+      "70/0": 118
+    },
+    "masters": 85,
+    "matched_labels": 4132,
+    "pins": 4132,
+    "status": "pass",
+    "taps": 2536,
+    "top": "ucie_adapter_rx",
+    "unresolved": 0
+  },
+  "connect": {
+    "top": "ucie_adapter_rx",
+    "instances": 561442,
+    "of_them_in_netlist": 561442,
+    "pins": 1207717,
+    "nets": 32486,
+    "ports": 4130,
+    "polygons": 448791,
+    "wires": 308887,
+    "pieces_vdd": 1,
+    "pieces_vss": 1,
+    "vias_without_metal": 0,
+    "wires_with_another_name": 0,
+    "pins_on_constants": 0,
+    "crumbs": 0,
+    "longest_crumb_um": 0.0,
+    "crumbs_at": [],
+    "faults": {},
+    "examples": {},
+    "layout": "de41c9c4a6515a68",
+    "own_pins_in_lef": 0,
+    "macros": {},
+    "clean": true,
+    "seconds": 13,
+    "memory_mb": 1288
+  },
+  "deck": {
+    "top": "ucie_adapter_rx",
+    "rules_checked": 266,
+    "violations": 5332,
+    "wires": 158,
+    "by_rule": {
+      "V1.S.4": 2447,
+      "LIG.S.4-5": 2335,
+      "LIG.LISD.S.7": 224,
+      "M5.S.5": 114,
+      "V0.S.1": 112,
+      "LIG.SDT.S.8": 56,
+      "M4.S.3": 42,
+      "M4.S.4": 2
+    },
+    "origin": {
+      "cells": {
+        "V1.S.4": 2447,
+        "LIG.S.4-5": 2335,
+        "LIG.LISD.S.7": 224,
+        "V0.S.1": 112,
+        "LIG.SDT.S.8": 56
+      },
+      "wires": {
+        "M5.S.5": 114,
+        "M4.S.3": 42,
+        "M4.S.4": 2
+      }
+    },
+    "latchup": {
+      "nmos": {
+        "devices": 49509,
+        "taps": 2536,
+        "farthest_um": 9.96,
+        "beyond_30_um": 0
+      },
+      "pmos": {
+        "devices": 49447,
+        "taps": 2536,
+        "farthest_um": 9.96,
+        "beyond_30_um": 0
+      }
+    },
+    "windows": 25,
+    "upper_metals_only": 0,
+    "inside": {},
+    "seconds": 47,
+    "processor_seconds": 117,
+    "memory_mb": 628
+  },
+  "build": "gds-rx128-guard-p2via",
+  "run": {
+    "name": "rx128-guard-p2via",
+    "top": "ucie_adapter_rx",
+    "size": 139,
+    "period": 1000,
+    "started": 1798669358.5822709,
+    "ended": 1798669583.698775
+  },
+  "corners": {
+    "SS": {
+      "setup_ps": -177.742,
+      "hold_ps": 42.551,
+      "electrical": 8,
+      "drc": 0,
+      "grid_checked": 1
+    },
+    "FF": {
+      "setup_ps": 310.923,
+      "hold_ps": 1.289,
+      "electrical": 0,
+      "drc": 0,
+      "grid_checked": 1
+    }
+  },
+  "rx_replay": {
+    "key": "rx128-guard-p2via",
+    "removed_fill_tap": 531013,
+    "net_sha256": "1d1dab3afbda1fa4f280d5cbf10b68000d47b50809434b70557a96cb2d83cd2e",
+    "frames": [
+      "1f2668be08d31d0787c89fcd5054cf9d76bc3f2dc20983898f19e6eb690239f3",
+      "5ad5d86a7173141c8c399c2cf955b07333386ee20d4197b6289f969d75ac7e38",
+      "b9cbc4481f77fa1bc114bca9d441357fb9afc82eacc28ecc132fa82e653f4639",
+      "06842d0fd7fd65fba915904dc61782309dcf8bb60757aa43975af2e82af7fa8f",
+      "440520a88006c4d6dd91deb5a8a3c3f19fddb08c1ca7905c184fd6a2243c4212",
+      "50a6ee44f2706113bb1bd64138214795ef36628ed94ca52d177211978b2dc175",
+      "dd5a5ba9436c725e1e4e9b2b1b43ff7ed191f78b1129e329ec5b9ca05db01cf2",
+      "d0716db3901c2356aea1e1123be90b87124bb174326a6eb32fbace336ae1d212"
+    ],
+    "cycles": 32768,
+    "status": "pass"
+  }
+}

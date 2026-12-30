@@ -1,0 +1,96 @@
+--- a/hbf_rd_dir.sv
++++ b/hbf_rd_dir.sv
+@@ -212,20 +212,25 @@
+     lp_t    ck_p, sn_p, xf_p;
+     logic   ck_any, sn_any, xf_ld, xf_rdy, ck_ld, sn_ld, xq_v, xf_free;
+     b_t     xq_b;
+-    hbf_rr #(.N(NP)) u_ck (.clk, .rst_n, .req(ck_rq), .any(ck_any), .idx(ck_p), .done(ck_ld), .done_idx(ck_p));
+-    hbf_rr #(.N(NP)) u_sn (.clk, .rst_n, .req(sn_rq), .any(sn_any), .idx(sn_p), .done(sn_ld), .done_idx(sn_p));
+-    hbf_rr #(.N(NP)) u_xf (.clk, .rst_n, .req(xf_rq), .any(xf_ld), .idx(xf_p), .done(xf_ld), .done_idx(xf_p));
++    // Direct grants avoid decoding a late binary winner back into 32 plane selects.
++    logic [NP-1:0] ck_pick, sn_pick, xf_pick;
++    hbf_dir_grant #(.N(NP)) u_ck (.clk, .rst_n, .req(ck_rq), .any(ck_any),
++        .idx(ck_p), .pick(ck_pick), .advance(ck_ld));
++    hbf_dir_grant #(.N(NP)) u_sn (.clk, .rst_n, .req(sn_rq), .any(sn_any),
++        .idx(sn_p), .pick(sn_pick), .advance(sn_ld));
++    hbf_dir_grant #(.N(NP)) u_xf (.clk, .rst_n, .req(xf_rq), .any(xf_ld),
++        .idx(xf_p), .pick(xf_pick), .advance(xf_ld));
+     hbf_fifo #(.W(LP_LG+1), .LG(LP_LG)) u_xq (
+-        .clk, .rst_n, .i_valid(xf_ld && (xq_v || !xf_free)), .i_ready(xf_rdy), .i_data({xf_p, xf_e[xf_p]}),
++        .clk, .rst_n, .i_valid(xf_ld && (xq_v || !xf_free)), .i_ready(xf_rdy), .i_data({xf_p, |(xf_e & xf_pick)}),
+         .o_valid(xq_v), .o_ready(xf_free), .o_data(xq_b));
+     assign xf_free = !xf_valid || xf_take;
+     assign ck_ld = ck_any && !ck_valid;
+     assign sn_ld = sn_any && !sn_valid;
+     always_comb
+         for (int p = 0; p < NP; p++) begin
+-            ck_go[p] = ck_ld && ck_p == lp_t'(p);
+-            sn_go[p] = sn_ld && sn_p == lp_t'(p);
+-            xf_go[p] = xf_ld && xf_p == lp_t'(p);
++            ck_go[p] = ck_ld && ck_pick[p];
++            sn_go[p] = sn_ld && sn_pick[p];
++            xf_go[p] = xf_ld && xf_pick[p];
+         end
+     always_ff @(posedge clk or negedge rst_n)
+         if (!rst_n) begin
+@@ -240,9 +245,9 @@
+     always_ff @(posedge clk) begin
+         if (!rst_n) {ck_b, sn_b, xf_b} <= '0;
+         else begin
+-        if (ck_ld) ck_b <= {ck_p, ck_e[ck_p]};
+-        if (sn_ld) sn_b <= {sn_p, sn_e[sn_p]};
+-        if (xf_free) xf_b <= xq_v ? xq_b : {xf_p, xf_e[xf_p]};
++        if (ck_ld) ck_b <= {ck_p, |(ck_e & ck_pick)};
++        if (sn_ld) sn_b <= {sn_p, |(sn_e & sn_pick)};
++        if (xf_free) xf_b <= xq_v ? xq_b : {xf_p, |(xf_e & xf_pick)};
+         end
+     end
+     // Decode the grant alongside its binary tag. A late binary bit would
+@@ -254,10 +259,10 @@
+         always_ff @(posedge clk) begin
+             if (!rst_n) {ck_sel[b], sn_sel[b], xf_sel[b]} <= '0;
+             else begin
+-            if (ck_ld) ck_sel[b] <= ck_p == lp_t'(P) && ck_e[P] == 1'(b);
+-            if (sn_ld) sn_sel[b] <= sn_p == lp_t'(P) && sn_e[P] == 1'(b);
++            if (ck_ld) ck_sel[b] <= ck_pick[P] && ck_e[P] == 1'(b);
++            if (sn_ld) sn_sel[b] <= sn_pick[P] && sn_e[P] == 1'(b);
+             if (xf_free)
+-                xf_sel[b] <= xq_v ? xq_b == b_t'(b) : xf_p == lp_t'(P) && xf_e[P] == 1'(b);
++                xf_sel[b] <= xq_v ? xq_b == b_t'(b) : xf_pick[P] && xf_e[P] == 1'(b);
+             end
+         end
+     end
+@@ -316,4 +321,33 @@
+     /* verilator lint_on SYNCASYNCNET */
+ `endif
+ endmodule
++
++// This local arbiter is used only where advance retires the current winner.
++// With no requests the original tree reports N-1. Preserve the inactive tag.
++module hbf_dir_grant #(parameter int N=32) (
++    input wire clk, rst_n, advance,
++    input wire [N-1:0] req,
++    output wire any,
++    output wire [N-1:0] pick,
++    output logic [$clog2(N)-1:0] idx
++);
++    localparam int LG = $clog2(N);
++    logic [N-1:0] behind;
++    wire [N-1:0] masked = req & behind;
++    wire wrap = !(|masked);
++    assign any = |req;
++    for (genvar i=0; i<N; i++) begin : winner
++        localparam logic [N-1:0] LOWER = (N'(1) << i) - 1'b1;
++        wire first = req[i] && !(|(req & LOWER));
++        wire later = masked[i] && !(|(masked & LOWER));
++        assign pick[i] = later || (wrap && first) || (i == N-1 && !any);
++        always_ff @(posedge clk or negedge rst_n)
++            if (!rst_n) behind[i] <= 1'b0;
++            else if (advance) behind[i] <= |(pick & LOWER);
++    end
++    always_comb begin
++        idx = '0;
++        for (int i=0; i<N; i++) idx |= {LG{pick[i]}} & LG'(i);
++    end
++endmodule
+ `default_nettype wire

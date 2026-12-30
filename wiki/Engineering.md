@@ -2,6 +2,8 @@
 
 [RTL comparison](../engineering.html#rtl/both) · [IP trace](../engineering.html#req/need/retry) · [Latest report](V10.md) · [SQL](../db/engineering_queries.sql) · [Engineering schema](../db/engineering.sql)
 
+Start with the [latest block comparisons](Retiming.md) and [KV-004 evidence](../runs/2026-12-31-direct/README.md). The diagnostic runner accepts `--build kv260-direct` for this package. Compare `eng_latest_corner` with the first measurement before quoting historical slack. Use `eng_candidate_delta` for RTL changes and `eng_gds_delta` for same-netlist routing work.
+
 ## What makes two results comparable?
 
 A requirement keeps its ID across changes. The physical implementation and the evidence have their own identities.
@@ -71,7 +73,7 @@ Issues, ECO labels and two draft lessons are proposed records based on existing 
 
 ## Power boundaries
 
-The [routed grid analysis](Closure.md) records separate SS and FF estimates in `eng_grid`. These columns carry explicit units in their names. Check `activity`, `seeds` and `warning` before quoting power or IR drop. The six vectorless reports carry a convergence warning.
+The [routed grid analysis](Retiming.md) records separate SS and FF estimates in `eng_grid`. These columns carry explicit units in their names. Check `activity`, `seeds` and `warning` before quoting power or IR drop. The six vectorless reports carry a convergence warning.
 
 The [power view](../engineering.html#power) links `need/ecc` to `hbf_ecc_dec.u_dec` and the archived `bch_dec` study. Five OpenSTA estimates cover ASAP7 TT at 1 GHz. Busy cases assume 0.75 words per cycle and 64 bytes per word. Register-group toggles come from RTL traffic. Wire, clock tree and glitch power are excluded. Exact voltage, temperature and netlist hash are unavailable. The estimates give no power credit for a directory, die or board.
 

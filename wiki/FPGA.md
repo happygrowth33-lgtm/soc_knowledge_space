@@ -10,10 +10,20 @@ A **scenario** checks one defined behavior on a physical KV260. A **component** 
 
 | Probe | Build at 100 MHz | Setup / hold (ns) | Physical log | Bitstream SHA-256 prefix |
 | --- | --- | --- | --- | --- |
+| [K26-DIRECT](../runs/2026-12-31-direct/README.md) | [Direct grants on the 32-plane directory](../runs/2026-12-31-direct/fpga/timing.rpt) | +3.548 / +0.019 | [KV260 pass](../runs/2026-12-31-direct/fpga/board.log) | `3a024bcd8519` |
 | [K26-RESET](../runs/2026-12-31-reset/README.md) | [Reset candidate on the 32-plane directory](../runs/2026-12-31-reset/fpga/timing.rpt) | +3.658 / +0.011 | [KV260 pass](../runs/2026-12-31-reset/fpga/board.log) | `33ea2527a20b` |
 | [K26-STRESS](../runs/2026-12-30-cloud/README.md) | [Cancellation and retry](../runs/2026-12-30-cloud/fpga/timing.rpt) | +3.756 / +0.020 | [KV260 pass](../runs/2026-12-30-cloud/fpga/board.log) | `cc9c67fd8f31` |
 | [K26-GRANT](../runs/2026-12-30-directory/README.md) | [Directory grant and queue](../runs/2026-12-30-directory/fpga/timing.rpt) | +4.100 / +0.021 | [KV260 pass](../runs/2026-12-30-directory/fpga/board.log) | `58eb24031329` |
 | [K26-RETRY](../runs/2026-12-29-retry/README.md) | [Retry state and Format 6](../runs/2026-12-29-retry/fpga/timing.rpt) | +5.469 / +0.020 | [KV260 pass](../runs/2026-12-29-retry/fpga/board.log) | `ad5c3e47b15f` |
+
+## K26-DIRECT · Direct grants on the 32-plane directory
+
+| Requirement | Scope | Passed on KV260 | Still unverified on this probe |
+| --- | --- | --- | --- |
+| [nand/N29](trace/V-nand-N29.md) | Scenario | For 512 seeds the directory discarded cancelled offers, retried the right buffer once and stopped after success. | Check exhausted retries, host-directed levels, terminal errors and requester-visible data in the full path. |
+| [need/retry](trace/V-hbf-retry.md) | Scenario | All 32,768 first fills failed as intended. The hardware checked a one-level increase and successful second fill on both buffers of all 32 planes. | The probe models the flash response. It does not measure physical voltage, payload integrity, host mode or retry exhaustion. |
+| [NAND-BW-02](trace/V-NAND-BW-02.md) | Component | The probe exercised 32 planes and checked stalled grant payloads through retry and transfer. | Measure bus ownership, independent physical LUN progress and sustained throughput with a stalled LUN. |
+| [need/read_status](trace/V-hbf-read_status.md) | Component | After retry the directory returned the incremented level and zero error fields in g2_info on 32,768 reads. | This is the directory status. Check all final host response codes and data in the channel. |
 
 ## K26-RESET · Reset candidate on the 32-plane directory
 

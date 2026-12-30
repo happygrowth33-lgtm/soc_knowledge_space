@@ -1,6 +1,8 @@
 # HBF base die and block results · 31 December 2026
 
-[Browse the layouts](../engineering.html#gds) · [All 46 block results](gds.csv) · [KV260 run](../runs/2026-12-31-reset/README.md) · [PDNSim data](../engineering/records/grid.json) · [Private archive catalog](../engineering/records/archives/gds-20261231-followup.json) · [First run](GDS.md)
+> This page preserves the second run. The [latest recheck](Retiming.md) replaces its FF values for current comparisons, adds six layouts and documents a later KV260 test.
+
+[Browse the layouts](../engineering.html#gds) · [Current block results](gds.csv) · [KV260 run](../runs/2026-12-31-reset/README.md) · [PDNSim data](../engineering/records/grid.json) · [Private archive catalog](../engineering/records/archives/gds-20261231-followup.json) · [First run](GDS.md)
 
 **The reset candidate passed on the KV260 and in two more routed gate replays.** The 900 ps ASIC target remains open. The HBF base die now contains detailed layouts at 160 positions. It still needs channel routing, hard interfaces and full-die verification.
 

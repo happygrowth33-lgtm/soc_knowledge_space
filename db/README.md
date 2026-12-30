@@ -1,8 +1,10 @@
 # SoC status database
 
+The [current timing review](../wiki/Retiming.md) uses `eng_latest_corner` for target slack, `eng_retime` for the recheck reports, `eng_aligned_liberty` for the ten libraries and `eng_candidate_delta` for six RTL comparisons. `eng_grid` exposes current power estimates and `eng_grid_history` includes prior measurements. Check `eng_attempt` for KV-004. Use the [new archive catalog](../engineering/records/archives/gds-20261231-pvt.json) for the raw evidence.
+
 The [physical follow-up](../wiki/Closure.md) adds `eng_gds_delta` for same-input comparisons and `eng_grid` for block power, rail drops, branch current and workload warnings. Join `eng_build_scope` on build to find affected requirements. Use `eng_die` and `eng_die_macro` for the partial hierarchy and its earlier routed macros. Query `eng_attempt` for KV-003. The [second catalog](../engineering/records/archives/gds-20261231-followup.json) indexes the originals.
 
-The [GDS extension](../wiki/GDS.md) adds `eng_gds_status` for one row per block layout, `eng_gds_trace` for requirement links, `eng_gds_corner` for target timing and `eng_gds_sweep` for separate period experiments. Use [engineering queries](engineering_queries.sql) and the [archive catalog](../engineering/records/archives/gds-20261231.json). The existing package inventory excludes these experiments.
+The [GDS extension](../wiki/GDS.md) adds `eng_gds_status` for one row per block layout, `eng_gds_trace` for requirement links, `eng_gds_corner` for first observations and `eng_gds_sweep` for separate period experiments. Use [engineering queries](engineering_queries.sql) and the [archive catalog](../engineering/records/archives/gds-20261231.json). The existing package inventory excludes these experiments.
 
 **Schema 13 · V10.1** adds a [physical inventory](physical.sql) for the NPU and HBF, including stage reports, build inputs, memory capacity, gaps and change comparisons. See [SQL queries](physical_queries.sql) and the [counting rules](../physical/README.md). Use `ppa_die_totals` or `ppa_package_totals` for totals and `ppa_trace` for relationships.
 

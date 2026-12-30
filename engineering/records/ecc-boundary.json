@@ -1,0 +1,289 @@
+{
+  "source": "223a15a463605253036cfb6ac2cfd9ab6c1e01cc8bc1d6f980f73d55d7951e8e",
+  "die": "e321037210a5fe5c00d7fbf66d9171e8037526133468023a2a4c92a7e0f1f134",
+  "dbu_um": 0.00025,
+  "outline": "(0,0;423360,950400)",
+  "cell": "hbf_ecc_dec",
+  "layers": [
+    {
+      "layer": 40,
+      "xor_dbu2": 51240057984,
+      "shapes": 152187,
+      "bounds": "(532,192;421316,950304)",
+      "bands": [
+        {
+          "band_um": 0.048,
+          "changed_dbu2": 15079680
+        },
+        {
+          "band_um": 0.144,
+          "changed_dbu2": 81149952
+        },
+        {
+          "band_um": 0.432,
+          "changed_dbu2": 249067776
+        },
+        {
+          "band_um": 1.08,
+          "changed_dbu2": 459743616
+        },
+        {
+          "band_um": 2.16,
+          "changed_dbu2": 877094016
+        }
+      ]
+    },
+    {
+      "layer": 45,
+      "xor_dbu2": 748892160,
+      "shapes": 81260,
+      "bounds": "(1152,192;419040,950304)",
+      "bands": [
+        {
+          "band_um": 0.048,
+          "changed_dbu2": 73728
+        },
+        {
+          "band_um": 0.144,
+          "changed_dbu2": 3907584
+        },
+        {
+          "band_um": 0.432,
+          "changed_dbu2": 9658368
+        },
+        {
+          "band_um": 1.08,
+          "changed_dbu2": 12708864
+        },
+        {
+          "band_um": 2.16,
+          "changed_dbu2": 21740544
+        }
+      ]
+    },
+    {
+      "layer": 50,
+      "xor_dbu2": 62858825088,
+      "shapes": 38230,
+      "bounds": "(1152,148;419040,950348)",
+      "bands": [
+        {
+          "band_um": 0.048,
+          "changed_dbu2": 153984
+        },
+        {
+          "band_um": 0.144,
+          "changed_dbu2": 2060544
+        },
+        {
+          "band_um": 0.432,
+          "changed_dbu2": 113389056
+        },
+        {
+          "band_um": 1.08,
+          "changed_dbu2": 588388992
+        },
+        {
+          "band_um": 2.16,
+          "changed_dbu2": 1827024768
+        }
+      ]
+    },
+    {
+      "layer": 55,
+      "xor_dbu2": 0,
+      "shapes": 0,
+      "bounds": "()",
+      "bands": [
+        {
+          "band_um": 0.048,
+          "changed_dbu2": 0
+        },
+        {
+          "band_um": 0.144,
+          "changed_dbu2": 0
+        },
+        {
+          "band_um": 0.432,
+          "changed_dbu2": 0
+        },
+        {
+          "band_um": 1.08,
+          "changed_dbu2": 0
+        },
+        {
+          "band_um": 2.16,
+          "changed_dbu2": 0
+        }
+      ]
+    },
+    {
+      "layer": 60,
+      "xor_dbu2": 0,
+      "shapes": 0,
+      "bounds": "()",
+      "bands": [
+        {
+          "band_um": 0.048,
+          "changed_dbu2": 0
+        },
+        {
+          "band_um": 0.144,
+          "changed_dbu2": 0
+        },
+        {
+          "band_um": 0.432,
+          "changed_dbu2": 0
+        },
+        {
+          "band_um": 1.08,
+          "changed_dbu2": 0
+        },
+        {
+          "band_um": 2.16,
+          "changed_dbu2": 0
+        }
+      ]
+    },
+    {
+      "layer": 65,
+      "xor_dbu2": 0,
+      "shapes": 0,
+      "bounds": "()",
+      "bands": [
+        {
+          "band_um": 0.048,
+          "changed_dbu2": 0
+        },
+        {
+          "band_um": 0.144,
+          "changed_dbu2": 0
+        },
+        {
+          "band_um": 0.432,
+          "changed_dbu2": 0
+        },
+        {
+          "band_um": 1.08,
+          "changed_dbu2": 0
+        },
+        {
+          "band_um": 2.16,
+          "changed_dbu2": 0
+        }
+      ]
+    },
+    {
+      "layer": 70,
+      "xor_dbu2": 0,
+      "shapes": 0,
+      "bounds": "()",
+      "bands": [
+        {
+          "band_um": 0.048,
+          "changed_dbu2": 0
+        },
+        {
+          "band_um": 0.144,
+          "changed_dbu2": 0
+        },
+        {
+          "band_um": 0.432,
+          "changed_dbu2": 0
+        },
+        {
+          "band_um": 1.08,
+          "changed_dbu2": 0
+        },
+        {
+          "band_um": 2.16,
+          "changed_dbu2": 0
+        }
+      ]
+    },
+    {
+      "layer": 75,
+      "xor_dbu2": 0,
+      "shapes": 0,
+      "bounds": "()",
+      "bands": [
+        {
+          "band_um": 0.048,
+          "changed_dbu2": 0
+        },
+        {
+          "band_um": 0.144,
+          "changed_dbu2": 0
+        },
+        {
+          "band_um": 0.432,
+          "changed_dbu2": 0
+        },
+        {
+          "band_um": 1.08,
+          "changed_dbu2": 0
+        },
+        {
+          "band_um": 2.16,
+          "changed_dbu2": 0
+        }
+      ]
+    },
+    {
+      "layer": 80,
+      "xor_dbu2": 0,
+      "shapes": 0,
+      "bounds": "()",
+      "bands": [
+        {
+          "band_um": 0.048,
+          "changed_dbu2": 0
+        },
+        {
+          "band_um": 0.144,
+          "changed_dbu2": 0
+        },
+        {
+          "band_um": 0.432,
+          "changed_dbu2": 0
+        },
+        {
+          "band_um": 1.08,
+          "changed_dbu2": 0
+        },
+        {
+          "band_um": 2.16,
+          "changed_dbu2": 0
+        }
+      ]
+    },
+    {
+      "layer": 235,
+      "xor_dbu2": 0,
+      "shapes": 0,
+      "bounds": "()",
+      "bands": [
+        {
+          "band_um": 0.048,
+          "changed_dbu2": 0
+        },
+        {
+          "band_um": 0.144,
+          "changed_dbu2": 0
+        },
+        {
+          "band_um": 0.432,
+          "changed_dbu2": 0
+        },
+        {
+          "band_um": 1.08,
+          "changed_dbu2": 0
+        },
+        {
+          "band_um": 2.16,
+          "changed_dbu2": 0
+        }
+      ]
+    }
+  ]
+}

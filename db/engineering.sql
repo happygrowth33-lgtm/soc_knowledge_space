@@ -243,9 +243,9 @@ CREATE VIEW eng_release_trace AS
  FROM requirement r JOIN fpga_status f ON r.id=f.id JOIN v8_status v ON v.id=r.id;
 CREATE VIEW eng_history AS
  SELECT v.id AS rtl,v.label,b.build,b.build_sha256,x.block,x.stage,b.status AS inputs_vs_snapshot,
-        coalesce(m.routed_instances,g.components) AS routed_instances,
-        coalesce(m.worst_setup_ps,g.worst_setup_ps) AS worst_setup_ps,
-        coalesce(m.worst_hold_ps,g.worst_hold_ps) AS worst_hold_ps,m.area_um2,m.selected,
+        coalesce(m.routed_instances,g.components) AS routed_instances,g.non_fill_tap AS layout_cells,
+        coalesce(g.worst_setup_ps,m.worst_setup_ps) AS worst_setup_ps,
+        coalesce(g.worst_hold_ps,m.worst_hold_ps) AS worst_hold_ps,m.area_um2,m.selected,
         (SELECT count(*) FROM eng_attempt a WHERE a.build=b.build) AS attempts
  FROM rtl_version v JOIN rtl_build b ON b.version=v.id JOIN eng_build x ON x.id=b.build
  LEFT JOIN eng_route_summary m ON m.id=b.build LEFT JOIN eng_gds_status g ON g.build=b.build;
@@ -310,6 +310,30 @@ CREATE VIEW eng_corner_conditions AS
         CASE WHEN count(DISTINCT operating_conditions)>1 OR min(nominal_v)<>max(nominal_v)
                OR min(nominal_c)<>max(nominal_c) THEN 'mixed PVT' ELSE 'uniform headers' END AS qualification
  FROM eng_liberty GROUP BY corner;
+-- Preserve the first observation while using the aligned corners for current comparisons.
+CREATE TABLE eng_retime(
+ build TEXT,corner TEXT,period_ps INTEGER NOT NULL,setup_ps REAL NOT NULL,hold_ps REAL NOT NULL,
+ setup_tns_ps REAL NOT NULL,hold_tns_ps REAL NOT NULL,electrical INTEGER NOT NULL CHECK(electrical>=0),
+ archive TEXT NOT NULL,report TEXT NOT NULL,PRIMARY KEY(build,corner),
+ FOREIGN KEY(build,corner) REFERENCES eng_gds_corner(build,corner),
+ FOREIGN KEY(archive,report) REFERENCES eng_member(archive,path)
+) WITHOUT ROWID;
+CREATE TABLE eng_aligned_liberty(
+ path TEXT PRIMARY KEY,sha256 TEXT NOT NULL CHECK(length(sha256)=64),corner TEXT NOT NULL,
+ nominal_v REAL NOT NULL,nominal_c REAL NOT NULL,operating_conditions TEXT NOT NULL,
+ CHECK((corner='SS' AND nominal_v=0.63 AND nominal_c=100) OR (corner='FF' AND nominal_v=0.77 AND nominal_c=0))
+);
+CREATE VIEW eng_latest_corner AS
+ SELECT c.build,c.corner,c.period_ps,coalesce(r.setup_ps,c.setup_ps) AS setup_ps,
+        coalesce(r.hold_ps,c.hold_ps) AS hold_ps,coalesce(r.electrical,c.electrical) AS electrical,
+        c.drc,c.grid_checked,coalesce(r.archive,c.build) AS evidence,
+        c.setup_ps AS first_setup_ps,c.hold_ps AS first_hold_ps,c.electrical AS first_electrical,
+        CASE WHEN r.build IS NULL THEN 'new route' ELSE 'extracted replay' END AS source
+ FROM eng_gds_corner c LEFT JOIN eng_retime r USING(build,corner);
+CREATE TABLE eng_candidate(
+ build TEXT PRIMARY KEY REFERENCES eng_gds,prior TEXT NOT NULL REFERENCES eng_gds,
+ check_status TEXT NOT NULL,scope TEXT NOT NULL,detail TEXT NOT NULL,review TEXT NOT NULL
+);
 CREATE VIEW eng_gds_status AS
  SELECT g.*,b.version,m.sha256 AS gds_sha256,m.bytes AS gds_bytes,e.digest AS def_sha256,
    g.components-g.fillers-g.taps AS non_fill_tap,c.period_ps,c.ss_setup_ps,c.ss_hold_ps,c.ff_setup_ps,c.ff_hold_ps,
@@ -317,10 +341,11 @@ CREATE VIEW eng_gds_status AS
    CASE WHEN c.corners=2 AND c.worst_setup_ps>=0 AND c.worst_hold_ps>=0 THEN 'met' ELSE 'open' END AS timing,
    CASE WHEN g.faults=0 THEN 'pass' ELSE 'review' END AS connectivity,
    CASE WHEN g.markers>0 THEN 'review' ELSE 'clear' END AS geometry,
-   (SELECT qualification FROM eng_corner_conditions WHERE corner='SS') AS ss_library,
-   (SELECT qualification FROM eng_corner_conditions WHERE corner='FF') AS ff_library,
+   '0.63 V / 100 C' AS ss_library,'0.77 V / 0 C' AS ff_library,
+   coalesce(t.check_status,'see original evidence') AS rtl_check,coalesce(t.review,'screen only') AS review,
    'not assessed' AS signoff
  FROM eng_gds g JOIN rtl_build b USING(build) JOIN eng_build e ON e.id=g.build
+ LEFT JOIN eng_candidate t ON t.build=g.build
  JOIN eng_member m ON m.archive=g.archive AND m.path=g.member
  JOIN (SELECT build,count(*) AS corners,min(period_ps) AS period_ps,
    max(CASE WHEN corner='SS' THEN setup_ps END) AS ss_setup_ps,
@@ -329,7 +354,7 @@ CREATE VIEW eng_gds_status AS
    max(CASE WHEN corner='FF' THEN hold_ps END) AS ff_hold_ps,
    min(setup_ps) AS worst_setup_ps,min(hold_ps) AS worst_hold_ps,
    max(drc) AS router_drc,max(electrical) AS max_electrical
-   FROM eng_gds_corner GROUP BY build) c USING(build);
+   FROM eng_latest_corner GROUP BY build) c USING(build);
 CREATE VIEW eng_gds_trace AS
  SELECT r.requirement,g.* FROM eng_gds_status g JOIN eng_build_scope r USING(build);
 
@@ -357,7 +382,7 @@ CREATE VIEW eng_gds_delta AS
  WHERE n.top=b.top AND n.version=b.version AND n.period_ps=b.period_ps
  AND json_extract(r.configuration,'$.mapped_sha256')=json_extract(s.configuration,'$.mapped_sha256');
 
-CREATE TABLE eng_grid(
+CREATE TABLE eng_grid_history(
  build TEXT,corner TEXT,archive TEXT NOT NULL REFERENCES eng_archive,rail_v REAL NOT NULL,
  activity TEXT NOT NULL CHECK(activity IN ('VCD','vectorless')),seeds INTEGER NOT NULL,
  annotated INTEGER,unannotated INTEGER,warning TEXT,
@@ -368,10 +393,19 @@ CREATE TABLE eng_grid(
  CHECK(min(rail_v,total_mw)>0 AND min(vdd_drop_mv,vss_drop_mv,vdd_peak_ua,vss_peak_ua)>=0),
  CHECK((activity='VCD' AND seeds>0 AND annotated IS NOT NULL AND annotated>0 AND unannotated>=0)
     OR (activity='vectorless' AND seeds=0 AND annotated IS NULL AND unannotated IS NULL)),
- PRIMARY KEY(build,corner),FOREIGN KEY(build,corner) REFERENCES eng_gds_corner(build,corner),
+ PRIMARY KEY(build,corner,archive),FOREIGN KEY(build,corner) REFERENCES eng_gds_corner(build,corner),
  FOREIGN KEY(archive,power_report) REFERENCES eng_member(archive,path),
  FOREIGN KEY(archive,ir_report) REFERENCES eng_member(archive,path)
 ) WITHOUT ROWID;
+
+CREATE VIEW eng_grid AS SELECT * FROM eng_grid_history WHERE archive LIKE 'gds-pvt-grid-%';
+
+CREATE VIEW eng_candidate_delta AS
+ SELECT t.*,n.top,n.period_ps,n.version,b.version AS previous_version,
+ b.non_fill_tap AS old_cells,n.non_fill_tap AS cells,b.wire_markers AS old_wires,n.wire_markers,
+ b.worst_setup_ps AS old_setup_ps,n.worst_setup_ps,b.worst_hold_ps AS old_hold_ps,n.worst_hold_ps,
+ b.max_electrical AS old_electrical,n.max_electrical,n.replay,n.cycles
+ FROM eng_candidate t JOIN eng_gds_status n USING(build) JOIN eng_gds_status b ON b.build=t.prior;
 
 -- This separate hierarchy uses older, footprint-compatible macros only.
 CREATE TABLE eng_die(

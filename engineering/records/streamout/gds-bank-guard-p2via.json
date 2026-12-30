@@ -1,0 +1,162 @@
+{
+  "stream": {
+    "bounds_um": [
+      [
+        0.0,
+        0.0
+      ],
+      [
+        97.0,
+        97.0
+      ]
+    ],
+    "cells": 132,
+    "components": 223025,
+    "dbu_um": 0.00025,
+    "def_sha256": "04fceaddc4f62f699015a97f0d2bb36b3d0184c4a1182ed435482e53eb33dd8b",
+    "empty": 0,
+    "fillers": 190990,
+    "gds_bytes": 57236948,
+    "gds_file": "probe.gds",
+    "gds_sha256": "fce2dc092db56251ba6c2f6b7e6ac3142eef8d7f277b2a8670a7b1c33722159b",
+    "gdstk": "1.0.3",
+    "kit": {
+      "asap7.lyt": "c0d9587a636ca54246cdbdbded3919a7e49efcf50904700335432017a6d8fba2",
+      "asap7_drc.py": "82bfbbb72fd1f7dd447dcbb6fbcf162f16708d41d16110f6e25dadd93e15a6cd",
+      "asap7_tech_1x_201209.lef": "7694bf4f8ef2f9745e4579f454788a0cf048e8605320f32d1d83ec540ed4ca41",
+      "asap7sc7p5t_28_R_1x_220121a.lef": "4eb73f825720d95eba4da455c7b2e7a28e444e88e9d8595d13492cf5eecfc0d1",
+      "asap7sc7p5t_28_R_220121a.gds": "f43d5b33df635cf9e66cbca66b6bdd05364f824d8040cd21528b9e12808b9263",
+      "def2stream.py": "85329ed204e018a8c74ec19dcca9f7dfaa062c7f984c24110fd511e29cb597e7"
+    },
+    "klayout": "0.30.4-1",
+    "layers": {
+      "19/0": 5908,
+      "20/0": 163077,
+      "235/0": 1,
+      "30/0": 135135,
+      "40/0": 42730,
+      "50/0": 13286,
+      "50/251": 138,
+      "60/0": 5020,
+      "70/0": 713
+    },
+    "masters": 124,
+    "matched_labels": 68,
+    "pins": 68,
+    "status": "pass",
+    "taps": 1408,
+    "top": "probe",
+    "unresolved": 0
+  },
+  "connect": {
+    "top": "probe",
+    "instances": 223025,
+    "of_them_in_netlist": 223025,
+    "pins": 551289,
+    "nets": 30663,
+    "ports": 66,
+    "polygons": 524133,
+    "wires": 365869,
+    "pieces_vdd": 1,
+    "pieces_vss": 1,
+    "vias_without_metal": 0,
+    "wires_with_another_name": 0,
+    "pins_on_constants": 0,
+    "crumbs": 0,
+    "longest_crumb_um": 0.0,
+    "crumbs_at": [],
+    "faults": {},
+    "examples": {},
+    "layout": "9fac28ebb1d263ea",
+    "own_pins_in_lef": 0,
+    "macros": {},
+    "clean": true,
+    "seconds": 7,
+    "memory_mb": 721
+  },
+  "deck": {
+    "top": "probe",
+    "rules_checked": 266,
+    "violations": 18270,
+    "wires": 570,
+    "by_rule": {
+      "LIG.LISD.S.7": 5520,
+      "V1.S.4": 5400,
+      "V0.S.1": 2760,
+      "LIG.S.4-5": 2640,
+      "LIG.SDT.S.8": 1380,
+      "M5.S.5": 474,
+      "M4.S.3": 76,
+      "M4.S.4": 20
+    },
+    "origin": {
+      "cells": {
+        "LIG.LISD.S.7": 5520,
+        "V1.S.4": 5400,
+        "V0.S.1": 2760,
+        "LIG.S.4-5": 2640,
+        "LIG.SDT.S.8": 1380
+      },
+      "wires": {
+        "M5.S.5": 474,
+        "M4.S.3": 76,
+        "M4.S.4": 20
+      }
+    },
+    "latchup": {
+      "nmos": {
+        "devices": 50390,
+        "taps": 1408,
+        "farthest_um": 9.96,
+        "beyond_30_um": 0
+      },
+      "pmos": {
+        "devices": 48933,
+        "taps": 1408,
+        "farthest_um": 9.96,
+        "beyond_30_um": 0
+      }
+    },
+    "windows": 9,
+    "upper_metals_only": 0,
+    "inside": {},
+    "seconds": 34,
+    "processor_seconds": 2,
+    "memory_mb": 388
+  },
+  "build": "gds-bank-guard-p2via",
+  "run": {
+    "name": "bank-guard-p2via",
+    "top": "probe",
+    "size": 97,
+    "period": 900,
+    "started": 1798669358.5822463,
+    "ended": 1798669773.503813
+  },
+  "corners": {
+    "SS": {
+      "setup_ps": -353.95,
+      "hold_ps": 34.894,
+      "electrical": 0,
+      "drc": 0,
+      "grid_checked": 1
+    },
+    "FF": {
+      "setup_ps": 218.575,
+      "hold_ps": -2.929,
+      "electrical": 0,
+      "drc": 0,
+      "grid_checked": 1
+    }
+  },
+  "replay": {
+    "key": "bank-guard-p2via",
+    "net_sha256": "8a2577909ce9d853e7e3ce14dfbff8c0ddf60c4e563f42d8e0040b30857e12ec",
+    "omitted_no_port_fill_or_tap": 192398,
+    "reference_sha256": "02ca9a994a1d3cc6df7996f276a0801c74ae0b3e213f24fee159bc4d855d8a8a",
+    "seeds": 512,
+    "completions": 32768,
+    "cycles": 169677,
+    "status": "pass"
+  }
+}

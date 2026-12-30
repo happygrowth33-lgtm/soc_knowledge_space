@@ -24,6 +24,7 @@ The scenarios below passed on the board. Product acceptance remains separate.
 
 | Board log | Scope | What passed | What remains |
 | --- | --- | --- | --- |
+| [K26-DIRECT](../../runs/2026-12-31-direct/fpga/board.log) | Component | The probe exercised 32 planes and checked stalled grant payloads through retry and transfer. | Measure bus ownership, independent physical LUN progress and sustained throughput with a stalled LUN. |
 | [K26-RESET](../../runs/2026-12-31-reset/fpga/board.log) | Component | The probe exercised 32 planes and checked stalled grant payloads through retry and transfer. | Measure bus ownership, independent physical LUN progress and sustained throughput with a stalled LUN. |
 | [K26-STRESS](../../runs/2026-12-30-cloud/fpga/board.log) | Component | The probe exercised 32 planes and checked stalled grant payloads through retry and transfer. | Measure bus ownership, independent physical LUN progress and sustained throughput with a stalled LUN. |
 | [K26-GRANT](../../runs/2026-12-30-directory/fpga/board.log) | Component | Exercised 32 independent planes, queue drain and bypass for 64 seeds. | Test physical NAND units and bus ownership under a controlled long stall. |

@@ -1,0 +1,500 @@
+[
+  {
+    "build": "gds-direct-guard-p2via",
+    "corner": "SS",
+    "archive": "gds-pvt-grid-direct-guard-p2via",
+    "voltage_v": 0.63,
+    "odb": "b0eccc553f7ad3a5e98211dcf7908ebebd24c6ffed080c993fa3001fdaa75b1f",
+    "spef": "e01dc1db2f8a5f41f0292040388e5bf6acd81feb85ead6e8c1c37eb6becb7ccc",
+    "seeds": 8,
+    "annotated": 105110,
+    "unannotated": 2,
+    "warning": null,
+    "power_mw": [
+      6.5659797,
+      2.3151715,
+      0.049727572,
+      8.9308796
+    ],
+    "drop_mv": [
+      0.758,
+      0.801
+    ],
+    "peak_ua": [
+      13.5,
+      14.4
+    ],
+    "reports": {
+      "power/ss/VDD-em.rpt": "2a3ba485ded02d0e6cefb326a77c3012883751eabcc8b4a01e0f1f266f196178",
+      "power/ss/VDD.csv": "e72627971ba2f1ed466c8b873856c1032b3ab515784897734f67d86b89d5efd0",
+      "power/ss/VSS-em.rpt": "110ac34decfb4ac8bbee165bb3edf9a8d8382a1c1794350bc47b77bc24f16dca",
+      "power/ss/VSS.csv": "1b69a16f0f54aa7ab078694db7ba21d491798c85d30b4a56e39b5d472e65ed56",
+      "power/ss/activity.rpt": "9f1f5299a10692543c5959fb23e7fabcbe4e5fc200218559330fe01cac7198c6",
+      "power/ss/ir.log": "35a1ab047fff0aa40218aef20fbb106fba0643b734b5d9dc0dea3fc0e6c09dea",
+      "power/ss/power.rpt": "ef01c0d0fc84c559be7afe2aeb9dcc09e12f5c28f4b18ff1e545363efeb3da3f",
+      "power/ss/power.tcl": "b58730eeaf2f8a4cc5b245738ffb962b58c6da47cf6d16034e49ff7b8767e198"
+    }
+  },
+  {
+    "build": "gds-direct-guard-p2via",
+    "corner": "FF",
+    "archive": "gds-pvt-grid-direct-guard-p2via",
+    "voltage_v": 0.77,
+    "odb": "b0eccc553f7ad3a5e98211dcf7908ebebd24c6ffed080c993fa3001fdaa75b1f",
+    "spef": "caaac90bbc698f8ad2436859bc6264b827248bdaa066374fe2c7d1d6a82f7322",
+    "seeds": 8,
+    "annotated": 105110,
+    "unannotated": 2,
+    "warning": null,
+    "power_mw": [
+      10.851286,
+      3.8435152,
+      0.0023938942,
+      14.697195
+    ],
+    "drop_mv": [
+      1.03,
+      1.07
+    ],
+    "peak_ua": [
+      18.4,
+      19.2
+    ],
+    "reports": {
+      "power/ff/VDD-em.rpt": "83c55fbd4aa00600228b884030c9f91cfab208c8a866448075fd03fbf0ce5bf7",
+      "power/ff/VDD.csv": "7977f8d378802abec5d364c1eebba199d4f887ebe65c2f2bf8b0dabeeacab8db",
+      "power/ff/VSS-em.rpt": "44b12b6111deba03c231037b870ca1b43c25fceaa31a48f895d164b5de277a5e",
+      "power/ff/VSS.csv": "54b72088c807df114bb81d528bb407b0cf5daaf66c5f65b717b35e0b9bc1c6c9",
+      "power/ff/activity.rpt": "9f1f5299a10692543c5959fb23e7fabcbe4e5fc200218559330fe01cac7198c6",
+      "power/ff/ir.log": "5e012259766a8e8fc6fbf289a31d33ae187c20abeb93e8a2e2512ecd3a49f94f",
+      "power/ff/power.rpt": "73db1fd7f452dfa36270e1138d2dc067ee710c9474bbc167779b3ca774a6fc5b",
+      "power/ff/power.tcl": "eb32660496ace4bcf499631b79fdefd4aac257d0ead734abd6b1c07646ea2b8a"
+    }
+  },
+  {
+    "build": "gds-link-guard-p2via",
+    "corner": "SS",
+    "archive": "gds-pvt-grid-link-guard-p2via",
+    "voltage_v": 0.63,
+    "odb": "ba9d29936c9eb20b2050fbc6c29b06752d5a73a88b0c4d64986cbe859e571636",
+    "spef": "e517adfeec29f36372881ec4a82418fe62c3aa443afd41745aec8c782e25f700",
+    "seeds": 0,
+    "annotated": null,
+    "unannotated": null,
+    "warning": "STA-2402",
+    "power_mw": [
+      0.19914351,
+      0.059257651,
+      0.0011685585,
+      0.2595697
+    ],
+    "drop_mv": [
+      0.543,
+      0.622
+    ],
+    "peak_ua": [
+      9.75,
+      10.7
+    ],
+    "reports": {
+      "power/ss/VDD-em.rpt": "7124c0e3ea009481c80b71eaa24be00ab0a1269d218a350b9e7f9de3fd310426",
+      "power/ss/VDD.csv": "a209a0d78dace40c0585e5a0137bace08af79ebecd2367a432350938f4e35f1c",
+      "power/ss/VSS-em.rpt": "88d0be79eb0b297a7b18aace1cc728c55a615f38dc173cc0691763135ed880b5",
+      "power/ss/VSS.csv": "be5c488ee7d5c286e37acab02c5be5c920fb9dcd811b5035f1880ed33baf7130",
+      "power/ss/ir.log": "763534c53169a0bc229aa2dab3d16061196bd5725bc6d66759335ae22134e674",
+      "power/ss/power.rpt": "f733f51b93e4505b5c17d759fe6fcfb0141e8a48b512f3cdc4e96a35a11689e7",
+      "power/ss/power.tcl": "e5b573ac1b632b1dfe83e6193ded6bc02470b96ae16c8d8ba7ccb437e0e9723c"
+    }
+  },
+  {
+    "build": "gds-link-guard-p2via",
+    "corner": "FF",
+    "archive": "gds-pvt-grid-link-guard-p2via",
+    "voltage_v": 0.77,
+    "odb": "ba9d29936c9eb20b2050fbc6c29b06752d5a73a88b0c4d64986cbe859e571636",
+    "spef": "86965d15527f6b4dfed9df514d45204287aa1f8cc2106932207ebc15c6fa3b65",
+    "seeds": 0,
+    "annotated": null,
+    "unannotated": null,
+    "warning": "STA-2402",
+    "power_mw": [
+      0.32885492,
+      0.099711528,
+      5.50769e-05,
+      0.42862151
+    ],
+    "drop_mv": [
+      0.749,
+      0.858
+    ],
+    "peak_ua": [
+      13.5,
+      14.7
+    ],
+    "reports": {
+      "power/ff/VDD-em.rpt": "4acfb1d15a1b1a039cc470757615b62cf92932fe78d58c6195f38eb6063ed1d0",
+      "power/ff/VDD.csv": "d426a052132e619c8e70c55cd8070b341b64b20f37141cdc537e4a405783f732",
+      "power/ff/VSS-em.rpt": "2c6db37048d698c18f72ee7bbaf3022c28ee8c621da7ab4abe12b35a681432ed",
+      "power/ff/VSS.csv": "5b55fee734da699e34329ad54947f582a039ef3a6f6152ed1db8d60ee3f911c8",
+      "power/ff/ir.log": "8b5c9d6d184dbf3b453142664cc8401ba2386d91b355271b0619cce8189ef4b0",
+      "power/ff/power.rpt": "3eb68b69e0ef9c94ae8a694c4afb5e9d2f6327580d7b8652f5751c95818a7f2a",
+      "power/ff/power.tcl": "2f8ce114eb2d2a93c7a03be8e2be344474c143fcb9d522d40c8cb1e515f6ee0a"
+    }
+  },
+  {
+    "build": "gds-plane-guard-p2via",
+    "corner": "SS",
+    "archive": "gds-pvt-grid-plane-guard-p2via",
+    "voltage_v": 0.63,
+    "odb": "7515d32c66c029d994b9c0f065ffd7464c62d0c8f4ac82674661b60b523fa3a2",
+    "spef": "7a0f03c309375e267c57c1c7be92286cacd89fdc8c8c067b8065283ef9d7a846",
+    "seeds": 0,
+    "annotated": null,
+    "unannotated": null,
+    "warning": "STA-2402",
+    "power_mw": [
+      0.15181339,
+      0.066766006,
+      0.0011202551,
+      0.21969965
+    ],
+    "drop_mv": [
+      0.478,
+      0.464
+    ],
+    "peak_ua": [
+      8.94,
+      7.57
+    ],
+    "reports": {
+      "power/ss/VDD-em.rpt": "8d68e0f7d44f06d0dd90e5b6107da62390ca1d40d955fb5c17f481d938ad2684",
+      "power/ss/VDD.csv": "bbbf87cd9496a7ab5c71ac4fd2379fa2f16d25b869f8794c9a2a26072bddf6ef",
+      "power/ss/VSS-em.rpt": "f036c90595324cd5190de9f527a9821b0fc46d0ab9a8a93bbcfe57f89297de6f",
+      "power/ss/VSS.csv": "2ded44e5af514de9baf72d7d5b4e2f46ec36dda0cede86581b2bbbf85174b265",
+      "power/ss/ir.log": "3ee5dcfffc20c20a6c95ae49d1cb6b4f875c387691a5295ea13b252fa19ccbc3",
+      "power/ss/power.rpt": "76ea1073b528178b998efb95fe20c756236b88cec2dc16b1ac1dd993a83003b5",
+      "power/ss/power.tcl": "2f5f10c2b9c52a5d0c4a308681bdc24e5268bc76c73b6a1216c0738c927ea399"
+    }
+  },
+  {
+    "build": "gds-plane-guard-p2via",
+    "corner": "FF",
+    "archive": "gds-pvt-grid-plane-guard-p2via",
+    "voltage_v": 0.77,
+    "odb": "7515d32c66c029d994b9c0f065ffd7464c62d0c8f4ac82674661b60b523fa3a2",
+    "spef": "1bb532cafeeedbe37fcfaa0125382527fbe4912d86b33b11f53b37f0d6213896",
+    "seeds": 0,
+    "annotated": null,
+    "unannotated": null,
+    "warning": "STA-2402",
+    "power_mw": [
+      0.24971776,
+      0.11196255,
+      5.62971e-05,
+      0.3617366
+    ],
+    "drop_mv": [
+      0.661,
+      0.636
+    ],
+    "peak_ua": [
+      12.3,
+      10.4
+    ],
+    "reports": {
+      "power/ff/VDD-em.rpt": "953a5ab3381df8f1d4f6573ba73f2836c9ca0178aeafa28f728a7f11276268ef",
+      "power/ff/VDD.csv": "4c8c6299a6d79e9dc477f384b9c1f8c2b0a258ba7f58536811501016ac371c75",
+      "power/ff/VSS-em.rpt": "7395685159117fbdb119bdca5a51f5308dc8ef0492910ed65b4052b8b6d8e87d",
+      "power/ff/VSS.csv": "ab8dfb6c9ac3584ee1d869f265194e6860efeb7a3e05438d3266b8a495c60505",
+      "power/ff/ir.log": "fae53587f10edc9cf341aa602693204e70f6da6f456705357fc35596b07c1861",
+      "power/ff/power.rpt": "45efd02ec7810e99945f09a312b0d8203f7124d9cf8a34f4039ff7fea724bf1d",
+      "power/ff/power.tcl": "bb2e43f2112fed06a9882ee2628c39552e6730014686456d9304c71b7e3453ad"
+    }
+  },
+  {
+    "build": "gds-read_q-guard-p2via",
+    "corner": "SS",
+    "archive": "gds-pvt-grid-read_q-guard-p2via",
+    "voltage_v": 0.63,
+    "odb": "74c1bacc0f99ab8b9fcf9325451ee2c718535e3f503fe638e0ceb5a60babc561",
+    "spef": "47fc1926f901b757b9ed68d31d94fd86a54d2a0a938b3a50b8f0f4dd1bf11722",
+    "seeds": 0,
+    "annotated": null,
+    "unannotated": null,
+    "warning": "STA-2402",
+    "power_mw": [
+      7.2138389,
+      3.1926257,
+      0.058578633,
+      10.465043
+    ],
+    "drop_mv": [
+      0.928,
+      0.883
+    ],
+    "peak_ua": [
+      17.9,
+      15.7
+    ],
+    "reports": {
+      "power/ss/VDD-em.rpt": "32b78a419e510c552cdde10bb237f30bfc3be206218173a00e16c9c7e447af89",
+      "power/ss/VDD.csv": "cf4a616dfefccc7038dbf0cecce7630f1f7b1bea055adc22f97f0a885cf45575",
+      "power/ss/VSS-em.rpt": "55b7590ec70582e8b33b9befae3f29c3969cfb1e438d0ec57afb6474f7a63216",
+      "power/ss/VSS.csv": "b9f1c35a955280be3da627dbbb96bdbdda69a73f66fe192b0ebbaf586d414f72",
+      "power/ss/ir.log": "c427336899c3394b12fbe0149be76990ab7748f076b2d3e851f5bc9841f6e4d2",
+      "power/ss/power.rpt": "ad4fcb6c229959d5bfc1226237aa891a9bae379b7c4aea76a943c52d054ac6fb",
+      "power/ss/power.tcl": "f3425e7f9834be6939068aa923cca4b8a26b5e25372ce5bdde0753962f152fe7"
+    }
+  },
+  {
+    "build": "gds-read_q-guard-p2via",
+    "corner": "FF",
+    "archive": "gds-pvt-grid-read_q-guard-p2via",
+    "voltage_v": 0.77,
+    "odb": "74c1bacc0f99ab8b9fcf9325451ee2c718535e3f503fe638e0ceb5a60babc561",
+    "spef": "24062661cdb2ff4d4e605a59b6b39cb02281ce293981b2dfd1a9783ae882cc54",
+    "seeds": 0,
+    "annotated": null,
+    "unannotated": null,
+    "warning": "STA-2402",
+    "power_mw": [
+      11.936114,
+      5.2843494,
+      0.0028503239,
+      17.223313
+    ],
+    "drop_mv": [
+      1.27,
+      1.2
+    ],
+    "peak_ua": [
+      24.5,
+      21.3
+    ],
+    "reports": {
+      "power/ff/VDD-em.rpt": "667b41ca3aea1f2490606f64f3731c7ad947e1a65e0e9a9b3c67d015db790e93",
+      "power/ff/VDD.csv": "6632d63e285d1ccc4bee7882d7a846914a7e79b1acb47c9b6bc540f9ed11dd45",
+      "power/ff/VSS-em.rpt": "877859ae01845581bdfa9c9b43b73f6e8e6953641de8f979c9e59cd88f637e42",
+      "power/ff/VSS.csv": "08d7cc14337b2c56f45c4a9bd5dacd2021f4e72f579bdaa8046f0c101e016fda",
+      "power/ff/ir.log": "efb3a7457b3509e761f055c0180c7a582fe14d1159912ec54b1096f9d86446ca",
+      "power/ff/power.rpt": "e119214fcb7bc8cbba0e231d487ac21b0fedbd78f88e517b79987230461fb429",
+      "power/ff/power.tcl": "490e919a6bf2ce962faa1a61576043a62b3383c2ce900df558e0321336e5a2f9"
+    }
+  },
+  {
+    "build": "gds-reset",
+    "corner": "SS",
+    "archive": "gds-pvt-grid-reset",
+    "voltage_v": 0.63,
+    "odb": "618477bbe105bd58b3e1605deeff18f13c4af0872e87609b5f4ea5b5e916e234",
+    "spef": "4f0d4c932b9848fd66ee324e76800f43bbba03d8f54b034a7a1f726780b76218",
+    "seeds": 8,
+    "annotated": 104541,
+    "unannotated": 2,
+    "warning": null,
+    "power_mw": [
+      6.5592537,
+      2.3332401,
+      0.049242575,
+      8.9417361
+    ],
+    "drop_mv": [
+      0.713,
+      0.749
+    ],
+    "peak_ua": [
+      12.1,
+      12.6
+    ],
+    "reports": {
+      "power/ss/VDD-em.rpt": "3fa32569456ea0543ac26dc7ea17d09aa2c5b7d6cecf392685cc74667d89c0ac",
+      "power/ss/VDD.csv": "cc5bdc44eae65ef91b7c3763ce2d90650631aff208a908e8165a30d89bef0278",
+      "power/ss/VSS-em.rpt": "00a75e442bf42cb31378d97ea2cb75fcac8d9251d604f7e63cb69bf17ec97a20",
+      "power/ss/VSS.csv": "a34698c2c7e787fc4e105ee72986730513ca3d06772d496b5d66e8ac658fd265",
+      "power/ss/activity.rpt": "d372de38dabe0a5d56b17bf78f7af15af0cdcabd730da99b8e7e3307ca0757b0",
+      "power/ss/ir.log": "c91b55a4b11b7881ff2ffbb36c79cad30deb91aaf5f779efd08aab616b436bc1",
+      "power/ss/power.rpt": "93b92adf0a2f36dfe2eb8e7d1f9d79825fa6d107dacdc6cbc87fcb82c66747eb",
+      "power/ss/power.tcl": "00c3323da1662e0da9d46355b430e58c8bccd7bb4dd44fe6b81252e5a519db7f"
+    }
+  },
+  {
+    "build": "gds-reset",
+    "corner": "FF",
+    "archive": "gds-pvt-grid-reset",
+    "voltage_v": 0.77,
+    "odb": "618477bbe105bd58b3e1605deeff18f13c4af0872e87609b5f4ea5b5e916e234",
+    "spef": "4a3c321afca50787532d3c84afdd1639e27975f1dca0d668cb1af011f4d0918f",
+    "seeds": 8,
+    "annotated": 104541,
+    "unannotated": 2,
+    "warning": null,
+    "power_mw": [
+      10.840173,
+      3.8731652,
+      0.0023877144,
+      14.715726
+    ],
+    "drop_mv": [
+      0.986,
+      1.03
+    ],
+    "peak_ua": [
+      16.7,
+      17.3
+    ],
+    "reports": {
+      "power/ff/VDD-em.rpt": "78fbaf86ff066dacba829cadb7e50c333a1d058d44500f0a7fbdeb0bcd8ea6e6",
+      "power/ff/VDD.csv": "443f2e4835bc59e48cc94130f27f6499c0a4b024529e0f4fcb59b8f6ed436d15",
+      "power/ff/VSS-em.rpt": "8abe7ca9ab9de34b20b20a2287ab9f0c80fb23aae867ec9276dc339f4b42b68e",
+      "power/ff/VSS.csv": "b0413a295de51046e6445129a02d04ca1d354b40c8b0060597c395f05abef1a4",
+      "power/ff/activity.rpt": "d372de38dabe0a5d56b17bf78f7af15af0cdcabd730da99b8e7e3307ca0757b0",
+      "power/ff/ir.log": "9e6c6ece0d98f1e6a7fdcfe3d7029e50fd0467d0c8893c19463510c8eeb1b37f",
+      "power/ff/power.rpt": "6ca2e2deb6212cb3dbe85865af1ccd75aafbee8b7122e692a52af9b10dd6bc5d",
+      "power/ff/power.tcl": "16ff49a01916084af85b922c677955314e435cbcbf0cea4463aedc3df2ed0578"
+    }
+  },
+  {
+    "build": "gds-reset-eco",
+    "corner": "SS",
+    "archive": "gds-pvt-grid-reset-eco",
+    "voltage_v": 0.63,
+    "odb": "b6ac003cb70de97bc41ce8a0afe7e08fab19cde01399ebd54f602cd64e8fdea1",
+    "spef": "3293c6895302ba3d4d2a1ac6665d7ca261eda5607df707198a9b27536f44d92f",
+    "seeds": 8,
+    "annotated": 104871,
+    "unannotated": 2,
+    "warning": null,
+    "power_mw": [
+      6.5835835,
+      2.3517529,
+      0.050352093,
+      8.985688
+    ],
+    "drop_mv": [
+      0.713,
+      0.749
+    ],
+    "peak_ua": [
+      12.1,
+      12.6
+    ],
+    "reports": {
+      "power/ss/VDD-em.rpt": "e7dc5dc9c9eacd7757848b5e20330ef38bf42e78c76a5470a06dfa52a66213c8",
+      "power/ss/VDD.csv": "7bf6f125fd37486f568996dce850cc5bc349ff8ae8b64ec0d9fb14ce73df81da",
+      "power/ss/VSS-em.rpt": "3e3b8acb5fe7ed028f8a25b0ba17ca1c8f4d160a4438fcb2e0fce5937c0f9abf",
+      "power/ss/VSS.csv": "9e55d7320e7e1ef7108af9ccf19ecae22e27b8934460f1b0ba829f89612899c9",
+      "power/ss/activity.rpt": "aa4e637489b2736c5d4d92031734f0842f19ea46a1bbe2d19a4749ba1b65698c",
+      "power/ss/ir.log": "4eeab666b879900459951f078a0c812d17207ed1ee8e42fb4d690a54653fe2a0",
+      "power/ss/power.rpt": "71f97f5dd2a92cb990f0103364fa44b71bab65e36cc77f6589278c8edb220e48",
+      "power/ss/power.tcl": "c9b3d15a6382e3acc153a340ead6ae5ce90adf2e7a6a0c05dce16f80680cf891"
+    }
+  },
+  {
+    "build": "gds-reset-eco",
+    "corner": "FF",
+    "archive": "gds-pvt-grid-reset-eco",
+    "voltage_v": 0.77,
+    "odb": "b6ac003cb70de97bc41ce8a0afe7e08fab19cde01399ebd54f602cd64e8fdea1",
+    "spef": "67cfbb52ca2a5309eccb8d24ee7abf6fc54fc113dff5e0fb93f34cb1022f0549",
+    "seeds": 8,
+    "annotated": 104871,
+    "unannotated": 2,
+    "warning": null,
+    "power_mw": [
+      10.881538,
+      3.9041762,
+      0.0024386773,
+      14.788153
+    ],
+    "drop_mv": [
+      0.986,
+      1.03
+    ],
+    "peak_ua": [
+      16.6,
+      17.3
+    ],
+    "reports": {
+      "power/ff/VDD-em.rpt": "8094569c3d7353b98b83d1944c172fa8aee149c372520a062fa7cc24f0e26f52",
+      "power/ff/VDD.csv": "a019ddd025b0109d2a20489d37447e619ae3acbc9fda11d51f5c8d0eab9ee8fa",
+      "power/ff/VSS-em.rpt": "12c874b789c7698ed788826ef20af9a0542f49b610c97c9dd8f1b02f3a60818c",
+      "power/ff/VSS.csv": "5dd5dbcf649e32fc3bea47d8af309509ac21838f5537d3b73db9f23018a7402a",
+      "power/ff/activity.rpt": "aa4e637489b2736c5d4d92031734f0842f19ea46a1bbe2d19a4749ba1b65698c",
+      "power/ff/ir.log": "b24a7118f9beeb553a5a566485818ee19be377752303a5bed0c1530c8c0daf55",
+      "power/ff/power.rpt": "884a113e23aaf29a8558e859b379f0c29c43aa433f4a55a4a2df795c6528818c",
+      "power/ff/power.tcl": "6b032757a72659deab3af43fe144d09aef415f225240a0ee90a0fe20f28ddcf4"
+    }
+  },
+  {
+    "build": "gds-reset-guard-p2via",
+    "corner": "SS",
+    "archive": "gds-pvt-grid-reset-guard-p2via",
+    "voltage_v": 0.63,
+    "odb": "d5e159a7e76476956ba3f0be6763a6b1804900ca2929be52bb57b78d119b4fc7",
+    "spef": "efdec5ba964d1c3bbd1c416a029aaec054a8ae54f15c5f2d11bd93fbbe199b58",
+    "seeds": 8,
+    "annotated": 104945,
+    "unannotated": 2,
+    "warning": null,
+    "power_mw": [
+      6.587157,
+      2.3498472,
+      0.050757477,
+      8.9877611
+    ],
+    "drop_mv": [
+      0.75,
+      0.801
+    ],
+    "peak_ua": [
+      12.6,
+      12.9
+    ],
+    "reports": {
+      "power/ss/VDD-em.rpt": "14748bfe08d8aac3e1dab9e5772628639d795d7aab99e0bc612d909ab45cc0fb",
+      "power/ss/VDD.csv": "bcbf3bd77f0113d1057eb8da673494dd11fd65ec4a31d1400bc3e3d78e5c2cc8",
+      "power/ss/VSS-em.rpt": "04e08f882e9db2b8357d4f8d1e52a3513917937d3863aca1fe03690d90e88c58",
+      "power/ss/VSS.csv": "8f2a7e491530e89c899b6e6870c57a06e5b9eccb99791f51c57c9c1d695b3cf6",
+      "power/ss/activity.rpt": "7beff19bb2a6f97d9c386f622b74a43a29859e55217e9f8997450803442934eb",
+      "power/ss/ir.log": "f45635f73dc7333e29c14da1d1c36596e7afd3c9f37afa0ff4e48ce203ac3eb3",
+      "power/ss/power.rpt": "d36142a5088ba6084932cf8c203c0c072959c23bb6be45811b22b665f11533e7",
+      "power/ss/power.tcl": "097c94611a17758cd84236e6f90ae274b8601ae33db8b2b08e786fc31c047f5f"
+    }
+  },
+  {
+    "build": "gds-reset-guard-p2via",
+    "corner": "FF",
+    "archive": "gds-pvt-grid-reset-guard-p2via",
+    "voltage_v": 0.77,
+    "odb": "d5e159a7e76476956ba3f0be6763a6b1804900ca2929be52bb57b78d119b4fc7",
+    "spef": "3a41f1669b8c06160292a2a9a9465c552d4f42dff7ce497f87ad7fc9665084dc",
+    "seeds": 8,
+    "annotated": 104945,
+    "unannotated": 2,
+    "warning": null,
+    "power_mw": [
+      10.887519,
+      3.9020677,
+      0.002457055,
+      14.792043
+    ],
+    "drop_mv": [
+      1.04,
+      1.1
+    ],
+    "peak_ua": [
+      17.3,
+      17.7
+    ],
+    "reports": {
+      "power/ff/VDD-em.rpt": "bd7a0b103998b578a865cb047e7e6ddae928ffb62d60dc1f76207e228e5cc976",
+      "power/ff/VDD.csv": "616804b2476fb0294019044cbd93b83889ee7853984ae3d4167b7a75b023972c",
+      "power/ff/VSS-em.rpt": "4e24401327854d92a05900e528712357aeeda15071a0dc54c76ef4782873fdc9",
+      "power/ff/VSS.csv": "f299fe6e0029cb882b8406157bed2f7d0e872bb4c0169edd9d67b139e9ee8a23",
+      "power/ff/activity.rpt": "7beff19bb2a6f97d9c386f622b74a43a29859e55217e9f8997450803442934eb",
+      "power/ff/ir.log": "b6fd43c0cfcda95264144a715025e982768e1542390d4adbc188a0c7b7149e6a",
+      "power/ff/power.rpt": "8779495bcead2d306163f996a2fcc9d29652bf813a1334930e0598c679b8aadd",
+      "power/ff/power.tcl": "0efd9e8830d055a4ce366baaaeb06b576dcb5cd9ed19293b4fa238cb2c04f4f8"
+    }
+  }
+]

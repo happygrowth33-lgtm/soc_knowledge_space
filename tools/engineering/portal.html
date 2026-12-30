@@ -54,8 +54,8 @@ const menu=(name,title,options,v)=>'<label>'+esc(title)+'<select id="'+name+'">'
 const tabs={rtl:'RTL versions',req:'Requirements',build:'Builds & P&R',gds:'GDS',eco:'ECO & lessons',power:'Power',coverage:'Verification',archive:'Archive',advice:'Design review'};
 const jobTable=items=>table(['Run','Build','Result','Started UTC','Restored','Evidence'],items.map(r=>[
  esc(r.id),build(r.build),tag(r.outcome),esc(r.started.slice(0,19).replace('T',' ')),esc(r.restored),r.log_path?link(r.log_path,'Log'):link('engineering/records/jobs/'+r.id+'/job.json',r.notes)]));
-const buildTable=items=>table(['Build','RTL','Stage','Inputs vs snapshot','Post-route cells','Worst setup (ps)','Worst hold (ps)'],items.map(x=>[
- build(x.build),go('rtl',x.label),esc(x.stage),tag(x.inputs_vs_snapshot),fmt(x.routed_instances),slack(x.worst_setup_ps),slack(x.worst_hold_ps)]));
+const buildTable=items=>table(['Build','RTL','Stage','Inputs vs snapshot','GDS cells excl. fillers and taps','Worst setup (ps)','Worst hold (ps)'],items.map(x=>[
+ build(x.build),go('rtl',x.label),esc(x.stage),tag(x.inputs_vs_snapshot),fmt(x.layout_cells),slack(x.worst_setup_ps),slack(x.worst_hold_ps)]));
 function versionPage(id){
  const vs=d.versions,options=vs.map(v=>[v.label,v.label+' · '+v.scope]);
  const v=vs.find(x=>[x.label,x.id].includes(id))||vs.find(x=>x.label==='both');
@@ -94,6 +94,7 @@ function requirementPage(id){
       (links.length?links.map(l=>go('eco',l.eco)+' · '+esc(l.relation)).join(' &nbsp; '):'');
     $('checks').innerHTML=card('Linked RTL versions',table(['Scope','Version','Basis'],vers.map(x=>{const v=d.versions.find(t=>t.id===x.version);return [esc(v.scope),go('rtl',v.label),esc(x.basis)]})))+
       (d.streams.some(x=>scope.includes(x.build))?card('GDS evidence',streamTable(d.streams.filter(x=>scope.includes(x.build)))):'')+
+      candidateCard(d.candidates.filter(x=>scope.includes(x.build)))+
       gridCard(d.grid.filter(x=>scope.includes(x.build)))+
       card('Build history',buildTable(d.history.filter(x=>scope.includes(x.build))))+card('Regression attempts',jobTable(d.attempts.filter(x=>scope.includes(x.build))))+
       (r.id==='need/ecc'?card('Child component',go('power','bch_dec','Inspect the decoder estimates')):'');
@@ -114,7 +115,7 @@ function streamTable(items){
 function gridCard(rows){
  if(!rows.length)return '';
  return card('Routed block power and static IR drop',
-  '<p>PDNSim with strap sources. Voltage is the rail setting. FF combines different library conditions. The reset builds use eight zero-delay gate vectors at 900 ps. All vectorless runs reported a convergence warning. No project limit has been approved.</p>'+
+  '<p>PDNSim with strap sources. SS uses 0.63 V at 100 °C and FF uses 0.77 V at 0 °C. VCD estimates use eight gate simulation seeds normalized to 900 ps, even when setup fails. All vectorless runs reported a convergence warning. No project limit has been approved.</p>'+
   table(['Build','Corner','Source','Total (mW)','VDD / VSS drop (mV)','Peak branch current (µA)','Evidence'],
   rows.map(x=>[build(x.build),esc(x.corner)+' · '+fmt(x.rail_v)+' V',
    x.warning?chip(x.activity+' · '+x.warning,'bad'):esc(x.activity)+' · '+fmt(x.annotated)+' pins',
@@ -140,24 +141,36 @@ function changesCard(){
     build(x.build),build(x.baseline),diff(x.before_wires,x.after_wires),diff(x.before_electrical,x.after_electrical),
     slack(x.after_setup_ps),slack(x.after_hold_ps)])));
 }
+function candidateCard(rows){
+ if(!rows.length)return '';
+ return card('RTL candidates and verification',
+  '<p>Each row compares one new layout with its reference at the same clock and footprint. The hold repair margin also changed. A passing gate replay can coexist with an RTL mismatch.</p>'+
+  table(['Candidate / reference','Configuration','Verification','Worst setup (ps)','Worst hold (ps)','Decision'],
+   rows.map(x=>[build(x.build)+'<small>'+build(x.prior)+'</small>',esc(x.scope),
+    chip(x.check_status,x.check_status==='XSim failed'?'bad':x.check_status==='Not tested'?'open':'ok')+
+    (x.check_status==='KV-004 passed'?' '+go('build','kv260-direct','Board run'):''),
+    slack(x.old_setup_ps)+' → '+slack(x.worst_setup_ps),slack(x.old_hold_ps)+' → '+slack(x.worst_hold_ps),
+    esc(x.review)+'<small>'+esc(x.detail)+'</small>']))+
+  '<p>'+link('wiki/Retiming.md','Read the findings')+' · '+link('engineering/records/archives/gds-20261231-pvt.json','Archive catalog')+'</p>');
+}
 function gdsPage(){
  const a=d.streams,s=a.filter(x=>x.kind==='new route');
  $('panel').innerHTML=heading('ASAP7 block layouts','Open each build for both timing corners, the GDS hash and requirement links. A successful stream or gate replay does not establish signoff.')+
-  '<aside><strong>FF uses mixed library conditions.</strong> Four files declare 0.77 V at 0 °C. SIMPLE declares 0.70 V at 25 °C. Treat slack as a screening result. '+link('engineering/records/conditions.json','Inspect library headers')+'</aside>'+
+  '<aside><strong>Five earlier layouts now fail hold.</strong> Rechecking 46 layouts with the corrected FF library exposed five hold violations. All 52 layouts use SS at 0.63 V and 100 °C and FF at 0.77 V and 0 °C for this screen. '+link('engineering/records/pvt-libraries.json','Inspect the libraries')+'</aside>'+
   metrics([['New routes',s.length],['Existing DEF exports',a.length-s.length],['Connected',a.filter(x=>x.faults===0).length],['Met in timing screen',a.filter(x=>x.timing==='met').length]])+
-  dieCard()+changesCard()+
+  candidateCard(d.candidates)+dieCard()+changesCard()+
   card('New routes',streamTable(s))+
-  card('Independent checks','<p>Router DRC covers detailed routing. The geometry check also sees the cell library, power grid and final metal. Every layout with markers needs review. Gate replay uses archived board responses and zero-delay cells.</p>'+link('wiki/GDS.md','Read the results and limitations'))+
+  card('Independent checks','<p>Router DRC covers detailed routing. The geometry check also sees the cell library, power grid and final metal. Every layout with markers needs review. The zero-delay gate tests use archived board responses for HBF and reference RTL frames for RX.</p>'+link('wiki/GDS.md','Read the results and limitations'))+
   card('Earlier V10 routes',streamTable(a.filter(x=>x.kind==='existing DEF')));
 }
 function streamDetails(id){
  const x=d.streams.find(x=>x.build===id);
  if(!x)return '';
  const times=d.sensitivity.filter(r=>r.build===id&&r.period_ps!==x.period_ps);
- return card('GDS · '+x.top,streamTable([x])+
-  '<p>Library conditions · SS '+esc(x.ss_library)+' · FF '+chip(x.ff_library,'open')+' · '+link('engineering/records/conditions.json','Input report')+'</p>'+
+ return candidateCard(d.candidates.filter(c=>c.build===id))+card('GDS · '+x.top,streamTable([x])+
+  '<p>Library conditions · SS '+esc(x.ss_library)+' · FF '+chip(x.ff_library,'open')+' · '+link('engineering/records/pvt-libraries.json','Input report')+'</p>'+
   (times.length?'<details><summary>Other periods on this same route</summary>'+
-    table(['Period (ps)','Corner','Setup (ps)','Hold (ps)','Electrical'],times.map(r=>[r.period_ps,r.corner,slack(r.setup_ps),slack(r.hold_ps),r.electrical]))+
+    table(['Period (ps)','Corner','Setup (ps)','Hold (ps)','Electrical'],times.map(r=>[r.period_ps,r.corner+(r.corner==='FF'&&r.archive!=='gds-pvt'?' (historical mixed FF)':''),slack(r.setup_ps),slack(r.hold_ps),r.electrical]))+
     '<small>These experiments leave the original target unchanged.</small></details>':'')+
   table(['Corner','Setup (ps)','Hold (ps)'],[['SS',slack(x.ss_setup_ps),slack(x.ss_hold_ps)],['FF',slack(x.ff_setup_ps),slack(x.ff_hold_ps)]])+
   '<p>'+fmt(x.width_um)+' × '+fmt(x.height_um)+' µm · '+fmt(x.components)+' components · '+fmt(x.fillers)+' fillers · '+fmt(x.taps)+' taps · '+fmt(x.pins)+' pins</p>'+
@@ -172,11 +185,12 @@ function buildPage(id){
  const selected=card(b.block+' · '+b.build,'<div class="bar">'+menu('pick','Build',d.history.map(x=>[x.build,x.build]),b.build)+go('rtl',b.label,'RTL · '+b.label)+tag(b.inputs_vs_snapshot)+'</div>'+
   '<p>'+esc(b.stage)+' · '+esc(b.digest_kind)+' '+short(b.digest)+'</p>'+
   '<p>'+scope.map(x=>req(x.requirement)).join(' · ')+'</p>'+
-  (runs.length?metrics([['Synthesis cells',fmt(synth?.cells)],['Routed instances',fmt(b.routed_instances)],['Area (µm²)',fmt(b.area_um2)],['Period (ps)',runs[0].period_ps]])+
+  (runs.length?'<p>Original route reports · historical mixed FF. The GDS section below shows the rechecked target corners.</p>'+metrics([['Synthesis cells',fmt(synth?.cells)],['Routed instances',fmt(b.routed_instances)],['Area (µm²)',fmt(b.area_um2)],['Period (ps)',runs[0].period_ps]])+
     table(['Corner','Setup (ps)','Hold (ps)','TNS (ps)','DRC','Electrical','Report'],runs.map(x=>[x.corner,slack(x.setup_ps),slack(x.hold_ps),fmt(x.setup_tns_ps),x.drc,x.electrical,link(x.report,'Open')]))+
     '<p>'+go('archive',b.build,'Find the original files')+'</p>':'')+
   '<details><summary>Build identity and configuration</summary><pre>'+esc(b.build_sha256+'\n'+JSON.stringify(data,null,2))+'</pre></details>');
  $('panel').innerHTML=heading('Builds and physical design','A routed block has one implementation and several corner reports. The original block review is listed separately.')+selected+streamDetails(b.build)+gridCard(d.grid.filter(x=>x.build===b.build))+
+ (b.build==='kv260-direct'?card('KV260 direct grant regression','<p>'+link('runs/2026-12-31-direct/README.md','512 seeds on hardware')+' · '+go('archive','gds-fpga-direct','Implementation package')+'</p>'+jobTable(d.attempts.filter(x=>x.build===b.build))):'')+
  (b.build==='kv260-reset'?card('KV260 reset regression','<p>'+link('runs/2026-12-31-reset/README.md','512 seeds on hardware')+' · '+go('archive','gds-fpga-reset','Implementation package')+'</p>'+jobTable(d.attempts.filter(x=>x.build===b.build))):'')+
  card('Build observations',table(['Test','Scenario','Result','Scope'],d.observations.filter(x=>x.build===b.build).map(x=>[esc(x.test),esc(x.scenario),tag(x.outcome),esc(x.scope)])))+
  card('Implementation history',buildTable(d.history))+
@@ -193,7 +207,7 @@ function ecoPage(id){
   d.links.filter(x=>x.eco===e.id).map(x=>req(x.requirement)+' '+chip(x.relation)).join(' &nbsp; ')+
   '<aside>'+esc(e.residual_risk)+'</aside>'+
   table(['Test','Before','After','Scope'],d.checks.filter(x=>x.eco===e.id).map(x=>[esc(x.test),tag(x.before_result),tag(x.after_result),esc(x.scope)]))+
-  (e.kind==='physical'?table(['Layout','Corner','Setup (ps)','Hold (ps)','Electrical','Routed cells'],d.routes.filter(x=>[e.before_id,e.after_id].includes(x.id)).map(x=>[build(x.id),x.corner,slack(x.setup_ps),slack(x.hold_ps),x.electrical,fmt(x.routed_instances)])):'')+
+  (e.kind==='physical'?'<p>Original ECO reports · historical mixed FF. Open a layout for current timing.</p>'+table(['Layout','Corner','Setup (ps)','Hold (ps)','Electrical','Routed cells'],d.routes.filter(x=>[e.before_id,e.after_id].includes(x.id)).map(x=>[build(x.id),x.corner,slack(x.setup_ps),slack(x.hold_ps),x.electrical,fmt(x.routed_instances)])):'')+
   '<p>'+d.issues.filter(x=>x.eco===e.id).map(x=>esc(x.id)+' · '+esc(x.description)+' '+tag(x.state)).join('<br>')+'</p>')+
  card('Review gates',table(['Criterion','Result','Evidence or remaining work'],d.gates.filter(x=>x.eco===e.id).map(x=>[esc(x.criterion),tag(x.result),esc(x.evidence)]))+
  '<p>Recorded decisions · '+d.decisions.filter(x=>x.eco===e.id).length+'</p>')+
@@ -221,7 +235,7 @@ function archivePage(id){
  const total=k=>d.storage.reduce((v,x)=>v+x[k],0);
  $('panel').innerHTML=heading('Private run archive','Originals are compressed by run. Git retains the catalog, identities and review evidence. Set SOC_PNR_BUCKET to the private bucket URI in your environment.')+
  metrics([['Packages',d.storage.length],['Files',total('files')],['Original GB',(total('original_bytes')/1e9).toFixed(3)],['Stored MB',(total('compressed_bytes')/1e6).toFixed(1)]])+
- card('Restore a file','<div class="bar">'+menu('pick','Archive',d.archive.map(x=>[x.label,x.label]),rec.label)+menu('member','Original file',rec.members.map(x=>[x[0],x[0]]),rec.members.find(x=>x[0]===d.die.member||x[0]==='results/fpga_reset/out/kv260-hbf-probe.bit.bin'||x[0]==='power/ss/power.rpt'||(x[0].startsWith('layout/')&&x[0].endsWith('.gds')))?.[0]??rec.members.find(x=>x[0]==='ss/route.log')?.[0]??rec.members[0][0])+'</div>'+
+ card('Restore a file','<div class="bar">'+menu('pick','Archive',d.archive.map(x=>[x.label,x.label]),rec.label)+menu('member','Original file',rec.members.map(x=>[x[0],x[0]]),rec.members.find(x=>x[0]===d.die.member||x[0]==='results/fpga_reset/out/kv260-hbf-probe.bit.bin'||x[0]==='results/fpga_direct/out/kv260-hbf-probe.bit.bin'||x[0]==='power/ss/power.rpt'||(x[0].startsWith('layout/')&&x[0].endsWith('.gds')))?.[0]??rec.members.find(x=>x[0]==='ss/route.log')?.[0]??rec.members[0][0])+'</div>'+
  '<p>Generation '+esc(rec.generation)+' · '+fmt(rec.bytes)+' bytes</p><code>'+esc(rec.key)+'</code><div id="command"></div><small>The client downloads one package, verifies SHA-256 and restores only the selected member into a new file.</small>')+
  card('Archive catalog',table(['Package','Files','Original bytes','Stored bytes','Generation'],d.storage.map(x=>[go('archive',x.label),x.files,fmt(x.original_bytes),fmt(x.compressed_bytes),esc(x.generation)])));
  $('pick').onchange=()=>location.hash='archive/'+$('pick').value;

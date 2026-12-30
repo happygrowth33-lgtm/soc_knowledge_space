@@ -1,0 +1,29 @@
+--- a/ucie_adapter_rx.sv
++++ b/ucie_adapter_rx.sv
+@@ -73,8 +73,24 @@
+ 
+     assign c_kind = hdr_kind(pl_data[HDR_W-1:0]);
+     assign c_num  = hdr_num(pl_data[HDR_W-1:0]);
+-    assign rem0   = crc_body(pl_data[0 +: BODY_W])      ^ pl_data[BODY_W +: CRC_W];
+-    assign rem1   = crc_body(pl_data[HALF_W +: BODY_W]) ^ pl_data[HALF_W + BODY_W +: CRC_W];
++    // Split the two existing parity trees across the data capture edge.
++    // Hold the partials on exactly the same cycles as the output flit.
++    localparam int CHUNK = 128;
++    localparam int GROUPS = HALF_W / CHUNK;
++    for (genvar h = 0; h < 2; h++) begin : split_crc
++        wire [HALF_W-1:0] data_in = r_pl_data[h*HALF_W +: HALF_W];
++        for (genvar j = 0; j < CRC_W; j++) begin : parity
++            localparam logic [CRC_W-1:0] CRC_BIT = CRC_W'(1) << j;
++            localparam logic [HALF_W-1:0] MASK = {CRC_BIT, CRC_ROWS[j][BODY_W-1:0]};
++            logic [GROUPS-1:0] partial;
++            for (genvar g = 0; g < GROUPS; g++) begin : slice
++                always_ff @(posedge clk)
++                    if (rx_open) partial[g] <= ^(data_in[g*CHUNK +: CHUNK] & MASK[g*CHUNK +: CHUNK]);
++            end
++            if (h == 0) assign rem0[j] = ^partial;
++            else        assign rem1[j] = ^partial;
++        end
++    end
+     assign plain  = rem0 == '0 && rem1 == '0;
+     assign is_e   = (rem0 == ref_e && rem1 == ref_e) || (plain && (c_kind == K_EXPL ? c_num == want : step && !c_nop));
+     assign is_p   = (rem0 == ref_p && rem1 == ref_p) || (plain && (c_kind == K_EXPL ? c_num == last : step && c_nop));

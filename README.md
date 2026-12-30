@@ -1,8 +1,8 @@
 # SoC Knowledge Space
 
-**[HBF base die and block results](wiki/Closure.md)** · [Placement map](wiki/hbf-placement.svg) · [Interactive results](engineering.html#gds) · [46 layouts and checks](wiki/gds.csv) · [Private archive catalog](engineering/records/archives/gds-20261231-followup.json)
+**[Timing recheck and six new RTL candidates](wiki/Retiming.md)** · [Partial HBF die](wiki/Closure.md) · [Placement map](wiki/hbf-placement.svg) · [Interactive results](engineering.html#gds) · [52 layouts and checks](wiki/gds.csv) · [Private archive catalog](engineering/records/archives/gds-20261231-pvt.json)
 
-The partial HBF base die contains 160 detailed placements across 16 channels. The 64 ECC positions retain their previous upper-metal views. The [first run](wiki/GDS.md) and [follow-up](wiki/Closure.md) cover 34 fresh routes and 12 existing DEF exports. Sixteen layouts across two blocks met the timing screen. The FF library headers declare different operating conditions. All 46 passed connectivity screening and have geometry markers under review. Full-die routing and signoff remain open.
+The 128-bit UCIe RX change reduced the setup deficit from 667.652 to 177.742 ps at 1,000 ps. Eight electrical violations remain. The corrected FF library exposed five hold failures in earlier layouts. Of 40 new routes and 12 earlier DEF exports, 16 layouts across two blocks met the timing screen. All 52 passed connectivity screening. Geometry markers remain on every layout. The partial HBF die has 160 detailed placements across 16 channels. The 64 ECC positions retain the earlier views. Full-die routing and signoff remain open.
 
 **[V10.1 · Physical design and PPA](wiki/physical/index.md)** · [NPU](wiki/physical/compute.md) · [HBF](wiki/physical/base.md) · [English dashboard](physical.html) · [SQL queries](db/physical_queries.sql)
 
@@ -53,7 +53,7 @@ Follow an IP requirement through its design plan, RTL, verification and PnR. Bro
 
 Four requirements have evidence from the latest KV260 run. Five more have evidence only from earlier probes. The other 253 have no recorded board test. Open a requirement to see the tested behavior, remaining work, board log and Vivado timing report.
 
-The [latest KV260 run](runs/2026-12-31-reset/README.md) matched 512 seeds across Verilator, XSim and the board. Three routed probes with the same reset change passed gate replay. The guarded probe misses its 900 ps ASIC target by 172.827 ps at SS. See the [earlier stress run](runs/2026-12-30-cloud/README.md) for the twelve directory layouts.
+The [latest KV260 run](runs/2026-12-31-direct/README.md) matched 512 seeds across Verilator, XSim, gate simulation and the physical board. Its 100 MHz diagnostic passed. ASIC setup slack worsened from −172.827 to −425.404 ps at 900 ps versus the [reset probe](runs/2026-12-31-reset/README.md). The [earlier stress run](runs/2026-12-30-cloud/README.md) covers the twelve directory layouts.
 
 **[V8.1 · Sync Status](wiki/V8.1.md)** · [English dashboard](sdd.html#sys/S31) · [Version and mapping ledger](sync/state.json)
 

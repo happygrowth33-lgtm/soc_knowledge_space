@@ -44,9 +44,11 @@ Stall one logical unit. Check that another unit can make progress while shared b
 
 **Verification** · [V-NAND-BW-02](../trace/V-NAND-BW-02.md) · planned · No reviewed criteria · 0 evidence records · [Revalidation · review](../../sdd.html#NAND-BW-02)
 
-**KV260** · K26-RESET · [Component · physical log](../../runs/2026-12-31-reset/fpga/board.log) · The probe exercised 32 planes and checked stalled grant payloads through retry and transfer. Still open · Measure bus ownership, independent physical LUN progress and sustained throughput with a stalled LUN. · [Timing](../../runs/2026-12-31-reset/fpga/timing.rpt)
+**KV260** · K26-DIRECT · [Component · physical log](../../runs/2026-12-31-direct/fpga/board.log) · The probe exercised 32 planes and checked stalled grant payloads through retry and transfer. Still open · Measure bus ownership, independent physical LUN progress and sustained throughput with a stalled LUN. · [Timing](../../runs/2026-12-31-direct/fpga/timing.rpt)
 
 **KV260** · K26-GRANT · [Component · physical log](../../runs/2026-12-30-directory/fpga/board.log) · Exercised 32 independent planes, queue drain and bypass for 64 seeds. Still open · Test physical NAND units and bus ownership under a controlled long stall. · [Timing](../../runs/2026-12-30-directory/fpga/timing.rpt)
+
+**KV260** · K26-RESET · [Component · physical log](../../runs/2026-12-31-reset/fpga/board.log) · The probe exercised 32 planes and checked stalled grant payloads through retry and transfer. Still open · Measure bus ownership, independent physical LUN progress and sustained throughput with a stalled LUN. · [Timing](../../runs/2026-12-31-reset/fpga/timing.rpt)
 
 **KV260** · K26-STRESS · [Component · physical log](../../runs/2026-12-30-cloud/fpga/board.log) · The probe exercised 32 planes and checked stalled grant payloads through retry and transfer. Still open · Measure bus ownership, independent physical LUN progress and sustained throughput with a stalled LUN. · [Timing](../../runs/2026-12-30-cloud/fpga/timing.rpt)
 

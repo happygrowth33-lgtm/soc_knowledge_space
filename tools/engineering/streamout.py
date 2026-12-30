@@ -71,7 +71,24 @@ def populate(db,add):
         add('eng_storage_link',build,'gds-methods','Stream and check methods')
         replay=row.get('replay',{})
         result=replay.get('status','not run')
-        if result=='pass':
+        if 'rx_replay' in row:
+            replay=row['rx_replay']
+            key=replay['key']
+            target='gates/'+key+'/'
+            ar='gds-rx-compare'
+            require(build=='gds-'+key and a['top']=='ucie_adapter_rx' and replay['status']=='pass'
+                    and replay['cycles']==32768 and len(replay['frames'])==8
+                    and replay['net_sha256']==member('route/ss/routed.v')
+                    and sha((json.dumps(replay,indent=2)+'\n').encode())==member(target+'result.json',ar),
+                    'RX gate replay mismatch')
+            for i,digest in enumerate(replay['frames'],1):
+                require(digest==member('compare/frames_'+str(i)+'.hex',ar) and
+                        member(target+str(i)+'/run.log',ar)==sha(b'GATE_RX_PASS cycles=4096 pins=2075\n'),
+                        'RX gate vector mismatch')
+            result='pass'
+            replay=dict(replay,seeds=8)
+            add('eng_storage_link',build,ar,'RX cycle comparison and netlist simulation')
+        elif result=='pass':
             proof('replay/result.json',replay,2)
             require(replay['net_sha256']==member('route/ss/routed.v') and
                     replay['reference_sha256']==member('stage/bench/reference.hex','gds-methods')
@@ -113,7 +130,10 @@ def populate(db,add):
                 'Follow-up STA report mismatch')
     else:
         more=[]
-    for source,row in [('gds-sweep',r) for r in rows]+[('gds-clock',r) for r in more]:
+    latest=ENG/'records/pvt-clock.json'
+    require(sha(latest.read_bytes())==digest('gds-pvt','sweep/summary.json'),'Aligned clock report mismatch')
+    sources=[('gds-sweep',r) for r in rows]+[('gds-clock',r) for r in more]
+    for source,row in sources+[('gds-pvt',r) for r in json.loads(latest.read_text())]:
         c=row['corner']
         b='gds-'+row['key']
         p=row['period_ps']

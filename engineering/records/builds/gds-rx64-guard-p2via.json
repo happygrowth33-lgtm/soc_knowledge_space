@@ -1,0 +1,43 @@
+{
+  "archive": "gds-rx64-guard-p2via",
+  "artifact_sha256": "7238593e05f44ae5831bba8d0fdb4086d924562662128dc1a7a9eb413031fe35",
+  "base": "6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2",
+  "block": "ucie_adapter_rx",
+  "config": {
+    "candidate_patch": "64e6ff1f952c2e352986353b50f5a19ba6f0608bb8125a8d8c011b23f0a8953f",
+    "constraints_sha256": "b9bb50499136c8d615a6cee3664a5ecb3afd0fdbd56c7116ca35a0f1a322bced",
+    "crc_chunk_bits": 64,
+    "flow_sha256": "b9bb50499136c8d615a6cee3664a5ecb3afd0fdbd56c7116ca35a0f1a322bced",
+    "global_repair": true,
+    "hold_margin_ps": 58,
+    "host": "Google Cloud Seoul",
+    "libraries": "42129a70aad3d17ba22f297fa751b0f0ac067411397fa26ce0f4d454621e3554",
+    "m4_pitch_um": 0.096,
+    "mapped_sha256": "c18dc36cbf77baf2378c1dc88caee1a41ef6cd8754ce6e40e6435fd2983e4f26",
+    "parameters": [
+      "module defaults"
+    ],
+    "period_ps": 1000,
+    "routing_lef_sha256": "f5c2eaaedb3d5dc4c0c9633993d5c7e1629d602c2bdf57d8e4acc68840de25e7",
+    "rtl_parent": "gds-rx-139-guard-p2via",
+    "size_um": 139,
+    "target": "ASAP7 RVT 7.5t",
+    "tool": "OpenROAD 26Q4-5064-g53b84b1bfd",
+    "via_in_m1_pin": true
+  },
+  "files": {
+    "rtl/ucie/ucie_adapter_pkg.sv": "98c011652d2ab1dc5f0c9957bd71b1441c5aac4f0a41f85e5d2a39011b5c584c",
+    "rtl/ucie/ucie_adapter_rx.sv": "317a03c4ca116b5d81d248464e8bef2f1b027c73b43cb9955159d5438d465952"
+  },
+  "id": "gds-rx64-guard-p2via",
+  "member": "route/ss/routed.def",
+  "origin": "working",
+  "requirements": [
+    "ucie/1014",
+    "ucie/999_2",
+    "UCIE-HDR",
+    "UCIE-CRC",
+    "UCIE-CANCEL"
+  ],
+  "stage": "routed"
+}

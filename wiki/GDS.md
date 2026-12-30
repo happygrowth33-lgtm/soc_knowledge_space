@@ -1,6 +1,6 @@
 # ASAP7 block layouts · 31 December 2026 · first batch
 
-The [follow-up](Closure.md) adds the partial die, 21 routing trials, power analysis and a new board test. This page preserves the initial results. The [library audit](../engineering/records/conditions.json) found mixed nominal conditions within the FF set. Read FF slack as a screening result.
+The [current results](Retiming.md) include the fast-corner recheck and six additional candidates. The [follow-up](Closure.md) adds the partial die, 21 routing trials, power analysis and a new board test. This page preserves the initial results. The [library audit](../engineering/records/conditions.json) found mixed nominal conditions within the FF set. Read FF slack as a screening result.
 
 [Interactive results](../engineering.html#gds) · [Current layout ledger](gds.csv) · [Archive catalog](../engineering/records/archives/gds-20261231.json) · [Queries](../db/engineering_queries.sql) · [Package inventory](physical/index.md)
 

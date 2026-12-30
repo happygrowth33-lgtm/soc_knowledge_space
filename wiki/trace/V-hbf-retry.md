@@ -28,6 +28,7 @@ The scenarios below passed on the board. Product acceptance remains separate.
 
 | Board log | Scope | What passed | What remains |
 | --- | --- | --- | --- |
+| [K26-DIRECT](../../runs/2026-12-31-direct/fpga/board.log) | Scenario | All 32,768 first fills failed as intended. The hardware checked a one-level increase and successful second fill on both buffers of all 32 planes. | The probe models the flash response. It does not measure physical voltage, payload integrity, host mode or retry exhaustion. |
 | [K26-RESET](../../runs/2026-12-31-reset/fpga/board.log) | Scenario | All 32,768 first fills failed as intended. The hardware checked a one-level increase and successful second fill on both buffers of all 32 planes. | The probe models the flash response. It does not measure physical voltage, payload integrity, host mode or retry exhaustion. |
 | [K26-STRESS](../../runs/2026-12-30-cloud/fpga/board.log) | Scenario | All 32,768 first fills failed as intended. The hardware checked a one-level increase and successful second fill on both buffers of all 32 planes. | The probe models the flash response. It does not measure physical voltage, payload integrity, host mode or retry exhaustion. |
 | [K26-GRANT](../../runs/2026-12-30-directory/fpga/board.log) | Component | Checked stage propagation during 4,096 transfers. | Exercise retry decisions and physical voltage selection. |

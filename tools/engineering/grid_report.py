@@ -7,12 +7,12 @@ from .history import catalogs, require, sha, ENG
 from .runner import expected
 
 
-def collect(root):
+def collect(root, aligned=False):
     index = {rec['label']: {p: h for p, _, h in rec['members']}
              for rec in catalogs() if rec['label'].startswith('gds-')}
     rows = []
     for folder in sorted(root.iterdir()):
-        label = 'gds-grid-' + folder.name
+        label = ('gds-pvt-grid-' if aligned else 'gds-grid-') + folder.name
         if label not in index:
             continue
         build = 'gds-' + folder.name
@@ -31,7 +31,7 @@ def collect(root):
         for corner in ('ss', 'ff'):
             report = read(corner + '/power.rpt')
             grid = read(corner + '/ir.log')
-            voltage = 0.63 if corner == 'ss' else 0.70
+            voltage = 0.63 if corner == 'ss' else (0.77 if aligned else 0.70)
             require(f'set_pdnsim_net_voltage -net VDD -voltage {voltage}' in read(corner + '/power.tcl'),
                     'Unexpected voltage')
             power, = re.findall(r'^Total\s+(\S+)\s+(\S+)\s+(\S+)\s+(\S+)', report, re.M)
@@ -64,9 +64,10 @@ if __name__ == '__main__':
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument('root', type=Path)
     cli.add_argument('--check', action='store_true')
+    cli.add_argument('--aligned', action='store_true', help='Use the corrected 0.77 V FF inputs')
     args = cli.parse_args()
-    record = ENG/'records/grid.json'
-    data = json.dumps(collect(args.root), indent=2) + '\n'
+    record = ENG/'records'/('pvt-grid.json' if args.aligned else 'grid.json')
+    data = json.dumps(collect(args.root, args.aligned), indent=2) + '\n'
     if args.check:
         require(data == record.read_text(), 'Grid summary is stale')
     else:
