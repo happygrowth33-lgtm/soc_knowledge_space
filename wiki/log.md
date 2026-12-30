@@ -1,5 +1,9 @@
 # 변경 이력
 
+## 2026-12-31 · HBF die assembly
+
+[Checkpoint 2](P0.md) adds 128 channel placements, the pin chain and 21 LEF memory abstracts. Two readers checked the serialized file. Signal routing and device geometry remain open.
+
 ## 2026-12-31 · P0 RTL and pin checks
 
 [Checkpoint 1](P0.md) records independent XSim and Verilator comparisons, a 512-bit CRC timing experiment and the interface checks for the full HBF die assembly.

@@ -1,0 +1,347 @@
+{
+  "source": "e321037210a5fe5c00d7fbf66d9171e8037526133468023a2a4c92a7e0f1f134",
+  "pin_check": "29ea53eb5db362fb351750d0c0e0b2c8ae6bc2ca7311cdaa82c3b779e328c5f3",
+  "top": "hbf_base_die",
+  "bounds_um": "(-5487.5,-8000;5487.5,8000)",
+  "dbu": 0.00025,
+  "channels": 16,
+  "macros": [
+    {
+      "cell": "hbf_ecc_dec",
+      "file": "hbf_ecc_dec_7nm_asap7.gds.gz",
+      "sha256": "223a15a463605253036cfb6ac2cfd9ab6c1e01cc8bc1d6f980f73d55d7951e8e",
+      "signals": 1111,
+      "outline": "(0,0;423360,950400)",
+      "pins_on_metal": 1111,
+      "placements": 64,
+      "locations": [
+        "(6912,561600;430272,1512000)",
+        "(437184,561600;860544,1512000)",
+        "(867456,561600;1290816,1512000)",
+        "(1297728,561600;1721088,1512000)"
+      ],
+      "previous_signal_centers_without_metal": 0,
+      "old_named_pins": 0,
+      "parent_m3_m7_contacts": 0,
+      "new_view_xor_dbu2": {
+        "40": 0,
+        "45": 0,
+        "50": 0,
+        "55": 0,
+        "60": 0,
+        "65": 0,
+        "70": 0,
+        "75": 0,
+        "80": 0,
+        "235": 0
+      },
+      "abstract_sha256": "c91dc42462465fad76f4e89b5e893cb46bb7b358c0a75a2b539bd06bcb3a05f8",
+      "reopened": true
+    },
+    {
+      "cell": "hbf_link_dev",
+      "file": "hbf_link_dev_7nm_asap7.gds.gz",
+      "sha256": "afdc7fc62e8b6550dba030566fa6da2ab99eeb015d68cfeb8f824082669bfdd8",
+      "signals": 9095,
+      "outline": "(0,0;2509056,1175040)",
+      "pins_on_metal": 9095,
+      "placements": 16,
+      "locations": [
+        "(3456,8370432;2512512,9545472)"
+      ],
+      "reopened": true
+    },
+    {
+      "cell": "hbf_mgt",
+      "file": "hbf_mgt_7nm_asap7.gds.gz",
+      "sha256": "724db610295043d16de4dd498fe694a9a64406503bdb6abdb8c5f5c091f4c89d",
+      "signals": 1584,
+      "outline": "(0,0;587520,380160)",
+      "pins_on_metal": 1584,
+      "placements": 16,
+      "locations": [
+        "(1731456,6566400;2318976,6946560)"
+      ],
+      "reopened": true
+    },
+    {
+      "cell": "hbf_boot",
+      "file": "hbf_boot_7nm_asap7.gds.gz",
+      "sha256": "376dfc4262626072614edcdee647277bfecd7dffe35300cfee1ed4c49ce9399a",
+      "signals": 397,
+      "outline": "(0,0;587520,656640)",
+      "pins_on_metal": 397,
+      "placements": 16,
+      "locations": [
+        "(1731456,3767040;2318976,4423680)"
+      ],
+      "reopened": true
+    },
+    {
+      "cell": "hbf_route",
+      "file": "hbf_route_7nm_asap7.gds.gz",
+      "sha256": "580681bdb99e6e96ac6939e917a212f71bb9040e3691a08852e9e1303b9ee5a1",
+      "signals": 9890,
+      "outline": "(0,0;2509056,181440)",
+      "pins_on_metal": 9890,
+      "placements": 16,
+      "locations": [
+        "(3456,8156160;2512512,8337600)"
+      ],
+      "reopened": true
+    },
+    {
+      "cell": "hbf_die_pins",
+      "file": "hbf_die_pins_7nm_asap7.gds.gz",
+      "sha256": "d74cb5c5697e8687aebf8d0db262eff142336d7ec43b8946fe78b68aa3ef8e39",
+      "signals": 5118,
+      "outline": "(0,0;1287360,2419200)",
+      "pins_on_metal": 5118,
+      "old_m5": 5118,
+      "old_m5_uncovered_dbu2": 0,
+      "placements": 128,
+      "reopened": true
+    }
+  ],
+  "sha256": "b555a45c659d91ae3015d3950230d406a2ec05ff718d44b662b1235d17c3072e",
+  "file": "hbf_base_die_ram.gds.gz",
+  "bytes": 161760674,
+  "cells": 1162,
+  "top_references": 37770,
+  "placements_per_channel": {
+    "hbf_ecc_dec_detail": 4,
+    "hbf_rd_dir_detail": 4,
+    "hbf_rd_port_detail": 4,
+    "hbf_wr_ctl_detail": 1,
+    "hbf_blk_detail": 1,
+    "hbf_link_dev_detail": 1,
+    "hbf_mgt_detail": 1,
+    "hbf_boot_detail": 1,
+    "hbf_route_detail": 1
+  },
+  "detailed_channel_placements": 288,
+  "pin_chain_placements": 128,
+  "open": [
+    "channel signal routing",
+    "channel power hookup and extraction",
+    "read-core and data logic around the macros",
+    "UCIe adapter wrapper and PHY",
+    "odd band",
+    "stack pads, analog and vertical interfaces",
+    "top-level LVS, DRC and timing",
+    "memory compiler GDS for 21 LEF abstracts"
+  ],
+  "prior_sha256": "0e152a8edf9bfa76a6b39ddb2583de7fb1838342a5151f2a66c7e90d6c76971a",
+  "ram_abstracts": [
+    {
+      "name": "ram2p_1024x10",
+      "lef": "78aa7eb717416f75d155c1f795defab13845bbbae38103012719547726ae7aa1",
+      "size_um": [
+        21.168,
+        34.56
+      ],
+      "pins": 45,
+      "rectangles": 133
+    },
+    {
+      "name": "ram2p_1024x16",
+      "lef": "8b505a25b4d3d13333f25e26ca8c0510281f2db965ffb1073d3bdd77c03f1237",
+      "size_um": [
+        26.352,
+        43.2
+      ],
+      "pins": 57,
+      "rectangles": 168
+    },
+    {
+      "name": "ram2p_1024x9",
+      "lef": "3b6bc6e061464bdfba39812dccc13b6faa47cbcef71d8ce519cdc6bc5cc48109",
+      "size_um": [
+        20.304,
+        32.832
+      ],
+      "pins": 43,
+      "rectangles": 127
+    },
+    {
+      "name": "ram2p_128x54",
+      "lef": "5d11e22d04399783fd65d1d9dbaf7549b94e8a163558beebc25b35ce4453c2f3",
+      "size_um": [
+        17.28,
+        29.376
+      ],
+      "pins": 127,
+      "rectangles": 202
+    },
+    {
+      "name": "ram2p_16x128",
+      "lef": "2b510903cdf170513e28ccdf29d3c24a857f955ce7f7005cd29cc949965130aa",
+      "size_um": [
+        5.616,
+        27.648
+      ],
+      "pins": 269,
+      "rectangles": 339
+    },
+    {
+      "name": "ram2p_256x128",
+      "lef": "857ff11849c1a1f5f42286e4fcf0d02a94f51c3dd6111752daf94d6a89c51705",
+      "size_um": [
+        35.424,
+        58.752
+      ],
+      "pins": 277,
+      "rectangles": 428
+    },
+    {
+      "name": "ram2p_32x70",
+      "lef": "c41252d80f17066726a408f79356a4857aa02513e780d6c16092a15ddd8b1670",
+      "size_um": [
+        9.504,
+        17.28
+      ],
+      "pins": 155,
+      "rectangles": 198
+    },
+    {
+      "name": "ram2p_4096x11",
+      "lef": "b37e66a2a0edc8a57b1c7f80924a6c07d4d1a0a73cf73ac5a1eb4703a608bf87",
+      "size_um": [
+        41.472,
+        69.12
+      ],
+      "pins": 51,
+      "rectangles": 229
+    },
+    {
+      "name": "ram2p_4096x20",
+      "lef": "ebfed54d3d8f7baa03d9eb256250829e9358e5087d68ed328b750bab2264ab70",
+      "size_um": [
+        57.024,
+        91.584
+      ],
+      "pins": 69,
+      "rectangles": 306
+    },
+    {
+      "name": "ram2p_4096x21",
+      "lef": "7123e40b0a77c51d9ade7776a8cb3b97c1e8f37bdd777e3c5c80bc23f2bd9e8b",
+      "size_um": [
+        57.456,
+        95.04
+      ],
+      "pins": 71,
+      "rectangles": 317
+    },
+    {
+      "name": "ram2p_4096x26",
+      "lef": "7ee0f8cc452b5f411601d76ece0d32d5d97c0cdc319b454bf2bc2fce36cc405f",
+      "size_um": [
+        64.368,
+        105.408
+      ],
+      "pins": 81,
+      "rectangles": 354
+    },
+    {
+      "name": "ram2p_4096x3",
+      "lef": "0905879415166b4d289428ddfe6044880f34d7d3683a631b3c0f195b35db2429",
+      "size_um": [
+        22.896,
+        38.016
+      ],
+      "pins": 35,
+      "rectangles": 132
+    },
+    {
+      "name": "ram2p_4096x31",
+      "lef": "768837faab7e942579659487397cb5d472d93fdb8a536dd16c35f2bd04c2b94f",
+      "size_um": [
+        70.848,
+        114.048
+      ],
+      "pins": 91,
+      "rectangles": 386
+    },
+    {
+      "name": "ram2p_512x20",
+      "lef": "9f913a2298ef207a1c048ff4c3b33414fe3fcae2a6ad8b84aebbf05726fc7d55",
+      "size_um": [
+        21.168,
+        34.56
+      ],
+      "pins": 63,
+      "rectangles": 151
+    },
+    {
+      "name": "ram2p_512x21",
+      "lef": "b4b7884c8cf0fbdcaa698e34078fb3b0ddcce261e2e2c66f24c8034ed1730871",
+      "size_um": [
+        21.168,
+        36.288
+      ],
+      "pins": 65,
+      "rectangles": 158
+    },
+    {
+      "name": "ram2p_64x10",
+      "lef": "f22bc990edb2c90f95647a6529a8a0f53f0d3a542b0d642e1d5a0cb6ab31e29c",
+      "size_um": [
+        4.752,
+        10.368
+      ],
+      "pins": 37,
+      "rectangles": 62
+    },
+    {
+      "name": "ram2p_64x121",
+      "lef": "6545aae0a4dde4922c4ddd6dceb6a2648236739ea77389034b3c212707a75aa2",
+      "size_um": [
+        18.144,
+        31.104
+      ],
+      "pins": 259,
+      "rectangles": 338
+    },
+    {
+      "name": "ram2p_64x20",
+      "lef": "173da2cc975c9f0ce70aa28594d394b4f83f193d7f9a16eb6fd8e0cffd3356ae",
+      "size_um": [
+        6.912,
+        13.824
+      ],
+      "pins": 57,
+      "rectangles": 91
+    },
+    {
+      "name": "ram2p_64x32",
+      "lef": "b5f02d9a8c76e92da8ce2b0dca7a8bdc5c8fd4c180da74fd474013dc84179fa6",
+      "size_um": [
+        9.936,
+        15.552
+      ],
+      "pins": 81,
+      "rectangles": 120
+    },
+    {
+      "name": "ram2p_64x67",
+      "lef": "aa75ad0d03d4baa2631437054ed9fd917de62175b17eb5e50591d480b478027f",
+      "size_um": [
+        14.256,
+        22.464
+      ],
+      "pins": 151,
+      "rectangles": 208
+    },
+    {
+      "name": "ram2p_64x74",
+      "lef": "df2d17a48a1c2eb245728ac6fd991a39b00623ef18f6daf4eabf2f7d3a4236e5",
+      "size_um": [
+        14.256,
+        24.192
+      ],
+      "pins": 165,
+      "rectangles": 226
+    }
+  ]
+}

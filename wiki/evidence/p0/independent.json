@@ -1,0 +1,126 @@
+{
+  "unresolved": 0,
+  "ram_abstracts": 21,
+  "file": "hbf_base_die_ram.gds.gz",
+  "sha256": "b555a45c659d91ae3015d3950230d406a2ec05ff718d44b662b1235d17c3072e",
+  "reader": "gdstk 1.0.3",
+  "top": "hbf_base_die",
+  "cells": 1162,
+  "top_references": 37770,
+  "channels": 16,
+  "pin_chain": 128,
+  "channel_children": {
+    "hbf_ecc_dec_detail": 4,
+    "hbf_rd_dir_detail": 4,
+    "hbf_rd_port_detail": 4,
+    "hbf_wr_ctl_detail": 1,
+    "hbf_blk_detail": 1,
+    "hbf_link_dev_detail": 1,
+    "hbf_mgt_detail": 1,
+    "hbf_boot_detail": 1,
+    "hbf_route_detail": 1
+  },
+  "outline": [
+    [
+      -5487.5,
+      -8000.0
+    ],
+    [
+      5487.5,
+      8000.0
+    ]
+  ],
+  "locations": {
+    "hbf_ecc_dec_detail": [
+      [
+        1.728,
+        140.4
+      ],
+      [
+        109.296,
+        140.4
+      ],
+      [
+        216.864,
+        140.4
+      ],
+      [
+        324.432,
+        140.4
+      ]
+    ],
+    "hbf_rd_dir_detail": [
+      [
+        11.232,
+        1727.136
+      ],
+      [
+        118.8,
+        1727.136
+      ],
+      [
+        226.368,
+        1727.136
+      ],
+      [
+        333.936,
+        1727.136
+      ]
+    ],
+    "hbf_rd_port_detail": [
+      [
+        1.728,
+        1830.816
+      ],
+      [
+        109.296,
+        1830.816
+      ],
+      [
+        216.864,
+        1830.816
+      ],
+      [
+        324.432,
+        1830.816
+      ]
+    ],
+    "hbf_wr_ctl_detail": [
+      [
+        432.864,
+        1788.48
+      ]
+    ],
+    "hbf_blk_detail": [
+      [
+        432.864,
+        1114.56
+      ]
+    ],
+    "hbf_link_dev_detail": [
+      [
+        0.864,
+        2092.608
+      ]
+    ],
+    "hbf_mgt_detail": [
+      [
+        432.864,
+        1641.6
+      ]
+    ],
+    "hbf_boot_detail": [
+      [
+        432.864,
+        941.76
+      ]
+    ],
+    "hbf_route_detail": [
+      [
+        0.864,
+        2039.04
+      ]
+    ]
+  },
+  "status": "pass"
+}
