@@ -27,6 +27,8 @@ pre,code{font:13px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace;word-brea
 .hash{font-size:12px;color:var(--muted)}.num{font-variant-numeric:tabular-nums}
 footer{font-size:13px;color:var(--muted);margin:26px 0}
 @media(max-width:760px){.stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.tile{padding:12px}.split{grid-template-columns:minmax(0,1fr)}.bar label{flex:1 1 190px}.top a{margin:0 12px 0 0}nav{gap:5px}button{padding:7px 10px}section{padding:14px}main{padding-top:14px}select{width:100%}}
+.streams .chip{white-space:nowrap;overflow-wrap:normal}.streams td,.streams th{padding:8px 7px}.streams .grid{max-height:610px}.streams td:first-child{line-height:1.35}.streams td small{display:block;font-size:12px}.streams th{z-index:1}.streams table{font-size:13px}
+@media(max-width:800px){.streams td:first-child,.streams th:first-child{position:sticky;left:0;background:#f6fafb;border-right:1px solid #dfebef}.streams th:first-child{z-index:2}}
 </style></head>
 <body>
 <header><div class="top"><strong>SoC Engineering &nbsp;·&nbsp; V10</strong>
@@ -49,7 +51,7 @@ const slack=n=>n==null?'—':chip((n>=0?'+':'')+n.toFixed(3),n>=0?'ok':'bad');
 const short=h=>h?'<code title="'+esc(h)+'">'+esc(h.slice(0,12))+'</code>':'—';
 const table=(labels,rows)=>rows.length?'<div class="grid"><table><thead><tr>'+labels.map(x=>'<th>'+esc(x)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>':'<p class="sub">No linked records.</p>';
 const menu=(name,title,options,v)=>'<label>'+esc(title)+'<select id="'+name+'">'+options.map(([k,t])=>'<option value="'+esc(k)+'"'+(k===v?' selected':'')+'>'+esc(t)+'</option>').join('')+'</select></label>';
-const tabs={rtl:'RTL versions',req:'Requirements',build:'Builds & P&R',eco:'ECO & lessons',power:'Power',coverage:'Verification',archive:'Archive',advice:'Design review'};
+const tabs={rtl:'RTL versions',req:'Requirements',build:'Builds & P&R',gds:'GDS',eco:'ECO & lessons',power:'Power',coverage:'Verification',archive:'Archive',advice:'Design review'};
 const jobTable=items=>table(['Run','Build','Result','Started UTC','Restored','Evidence'],items.map(r=>[
  esc(r.id),build(r.build),tag(r.outcome),esc(r.started.slice(0,19).replace('T',' ')),esc(r.restored),r.log_path?link(r.log_path,'Log'):link('engineering/records/jobs/'+r.id+'/job.json',r.notes)]));
 const buildTable=items=>table(['Build','RTL','Stage','Inputs vs snapshot','Post-route cells','Worst setup (ps)','Worst hold (ps)'],items.map(x=>[
@@ -91,6 +93,7 @@ function requirementPage(id){
       '<p>'+link('physical.html#req/'+r.id,'Physical design & PPA')+' · '+link('sdd.html#'+r.id,'SDD review')+' · '+link('index.html#fpga/'+r.id,'Board evidence')+'</p>'+
       (links.length?links.map(l=>go('eco',l.eco)+' · '+esc(l.relation)).join(' &nbsp; '):'');
     $('checks').innerHTML=card('Linked RTL versions',table(['Scope','Version','Basis'],vers.map(x=>{const v=d.versions.find(t=>t.id===x.version);return [esc(v.scope),go('rtl',v.label),esc(x.basis)]})))+
+      (d.streams.some(x=>scope.includes(x.build))?card('GDS evidence',streamTable(d.streams.filter(x=>scope.includes(x.build)))):'')+
       card('Build history',buildTable(d.history.filter(x=>scope.includes(x.build))))+card('Regression attempts',jobTable(d.attempts.filter(x=>scope.includes(x.build))))+
       (r.id==='need/ecc'?card('Child component',go('power','bch_dec','Inspect the decoder estimates')):'');
  }
@@ -98,6 +101,30 @@ function requirementPage(id){
     $('pick').innerHTML=a.map(x=>'<option value="'+esc(x.id)+'">'+esc(x.id)+'</option>').join('');
     $('pick').value=(a.find(x=>x.id.toLowerCase()===q)||a.find(x=>x.id===item.id)||a[0]||{}).id||''; $('pick').onchange()}
  $('q').oninput=list;$('pick').onchange=()=>show(d.traces.find(x=>x.id===$('pick').value));list();
+}
+function streamTable(items){
+ if(!items.length)return '';
+ return '<div class="streams">'+table(['Build / top','Period (ps)','Cells¹','Setup (ps)','Hold (ps)','Route DRC','Electrical','Nets','Markers (wire)','Gate replay','Archive'],
+  items.map(x=>[build(x.build)+'<small>'+esc(x.top)+'</small>',fmt(x.period_ps),fmt(x.non_fill_tap),slack(x.worst_setup_ps),slack(x.worst_hold_ps),
+   fmt(x.router_drc),fmt(x.max_electrical),tag(x.connectivity),chip(fmt(x.markers)+' ('+fmt(x.wire_markers)+')',x.markers?'bad':'ok'),
+   tag(x.replay)+(x.seeds?' · '+x.seeds:''),go('archive',x.archive,'Restore')]))+
+   '</div><small>¹ All placed components except fillers and taps. Slack is the minimum over SS and FF. Electrical shows the higher of the two corner counts.</small>';
+}
+function gdsPage(){
+ const a=d.streams,s=a.filter(x=>x.kind==='new route');
+ $('panel').innerHTML=heading('ASAP7 block layouts','Open each build for both timing corners, the GDS hash and requirement links. A successful stream or gate replay does not establish signoff.')+
+  metrics([['New routes',s.length],['Existing DEF exports',a.length-s.length],['Connected',a.filter(x=>x.faults===0).length],['Timing met',a.filter(x=>x.timing==='met').length]])+
+  card('New routes',streamTable(s))+
+  card('Independent checks','<p>Router DRC covers detailed routing. The geometry check also sees the cell library, power grid and final metal. Every layout with markers needs review. Gate replay uses archived board responses and zero-delay cells.</p>'+link('wiki/GDS.md','Read the results and limitations'))+
+  card('Earlier V10 routes',streamTable(a.filter(x=>x.kind==='existing DEF')));
+}
+function streamDetails(id){
+ const x=d.streams.find(x=>x.build===id);
+ if(!x)return '';
+ return card('GDS · '+x.top,streamTable([x])+
+  table(['Corner','Setup (ps)','Hold (ps)'],[['SS',slack(x.ss_setup_ps),slack(x.ss_hold_ps)],['FF',slack(x.ff_setup_ps),slack(x.ff_hold_ps)]])+
+  '<p>'+fmt(x.width_um)+' × '+fmt(x.height_um)+' µm · '+fmt(x.components)+' components · '+fmt(x.fillers)+' fillers · '+fmt(x.taps)+' taps · '+fmt(x.pins)+' pins</p>'+
+  '<p>'+link('engineering/records/streamout/'+x.archive+'.json','Check reports')+' · '+go('archive',x.archive,x.member)+'</p><code>'+esc(x.gds_sha256)+'</code>');
 }
 function buildPage(id){
  const b=d.history.find(x=>x.build===id)||d.history.find(x=>x.selected);
@@ -112,7 +139,7 @@ function buildPage(id){
     table(['Corner','Setup (ps)','Hold (ps)','TNS (ps)','DRC','Electrical','Report'],runs.map(x=>[x.corner,slack(x.setup_ps),slack(x.hold_ps),fmt(x.setup_tns_ps),x.drc,x.electrical,link(x.report,'Open')]))+
     '<p>'+go('archive',b.build,'Find the original files')+'</p>':'')+
   '<details><summary>Build identity and configuration</summary><pre>'+esc(b.build_sha256+'\n'+JSON.stringify(data,null,2))+'</pre></details>');
- $('panel').innerHTML=heading('Builds and physical design','A routed block has one implementation and several corner reports. The original block review is listed separately.')+selected+
+ $('panel').innerHTML=heading('Builds and physical design','A routed block has one implementation and several corner reports. The original block review is listed separately.')+selected+streamDetails(b.build)+
  card('Build observations',table(['Test','Scenario','Result','Scope'],d.observations.filter(x=>x.build===b.build).map(x=>[esc(x.test),esc(x.scenario),tag(x.outcome),esc(x.scope)])))+
  card('Implementation history',buildTable(d.history))+
  card('Original block reviews','<p>Blank counts are unknown. Hierarchical blocks overlap. Do not sum the rows.</p>'+table(['Block','Recorded stage','Cells','Macros','Impact','Violations'],d.original.map(x=>[
@@ -155,7 +182,7 @@ function archivePage(id){
  const total=k=>d.storage.reduce((v,x)=>v+x[k],0);
  $('panel').innerHTML=heading('Private run archive','Originals are compressed by run. Git retains the catalog, identities and review evidence. Set SOC_PNR_BUCKET to the private bucket URI in your environment.')+
  metrics([['Packages',d.storage.length],['Files',total('files')],['Original GB',(total('original_bytes')/1e9).toFixed(3)],['Stored MB',(total('compressed_bytes')/1e6).toFixed(1)]])+
- card('Restore a file','<div class="bar">'+menu('pick','Archive',d.archive.map(x=>[x.label,x.label]),rec.label)+menu('member','Original file',rec.members.map(x=>[x[0],x[0]]),rec.members.some(x=>x[0]==='ss/route.log')?'ss/route.log':rec.members[0][0])+'</div>'+
+ card('Restore a file','<div class="bar">'+menu('pick','Archive',d.archive.map(x=>[x.label,x.label]),rec.label)+menu('member','Original file',rec.members.map(x=>[x[0],x[0]]),rec.members.find(x=>x[0].startsWith('layout/')&&x[0].endsWith('.gds'))?.[0]??rec.members.find(x=>x[0]==='ss/route.log')?.[0]??rec.members[0][0])+'</div>'+
  '<p>Generation '+esc(rec.generation)+' · '+fmt(rec.bytes)+' bytes</p><code>'+esc(rec.key)+'</code><div id="command"></div><small>The client downloads one package, verifies SHA-256 and restores only the selected member into a new file.</small>')+
  card('Archive catalog',table(['Package','Files','Original bytes','Stored bytes','Generation'],d.storage.map(x=>[go('archive',x.label),x.files,fmt(x.original_bytes),fmt(x.compressed_bytes),esc(x.generation)])));
  $('pick').onchange=()=>location.hash='archive/'+$('pick').value;
@@ -184,7 +211,7 @@ function render(){
  let id='';try{id=decodeURIComponent(raw.slice(1).join('/'))}catch{}
  $('tabs').innerHTML=Object.entries(tabs).map(([k,v])=>'<button id="tab-'+k+'" aria-pressed="'+(k===tab)+'">'+v+'</button>').join('');
  for(const k of Object.keys(tabs))$('tab-'+k).onclick=()=>{location.hash=k};
- ({rtl:versionPage,req:requirementPage,build:buildPage,eco:ecoPage,power:powerPage,coverage:verificationPage,archive:archivePage,advice:advicePage})[tab](id);
+ ({rtl:versionPage,req:requirementPage,build:buildPage,gds:gdsPage,eco:ecoPage,power:powerPage,coverage:verificationPage,archive:archivePage,advice:advicePage})[tab](id);
  window.scrollTo(0,0);
 }
 window.onhashchange=render;render();

@@ -175,6 +175,8 @@ def insert_records(db):
     attach_scope(db,add,archive["snapshots"][-1]["files"])
     load_jobs(db,add)
     load_review(db,add)
+    from .streamout import populate as load_streams
+    load_streams(db,add)
 
 def manifest(data):
     return {line.split()[1]:line.split()[0] for line in data.splitlines() if line.strip()}

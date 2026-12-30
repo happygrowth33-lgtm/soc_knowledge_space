@@ -1,5 +1,7 @@
 """Offline release browser and compact wiki index. SQL remains the source for all counts."""
 from pathlib import Path
+import csv
+import io
 import json
 from .advice import rows,cards
 from .history import ROOT,catalogs
@@ -9,6 +11,7 @@ def data(db):
     return dict(
         versions=q('SELECT v.*,count(f.path) AS files FROM rtl_version v LEFT JOIN rtl_file f ON f.version=v.id GROUP BY v.id ORDER BY label'),
         files=q('SELECT * FROM rtl_file ORDER BY version,path'),
+        streams=q("SELECT * FROM eng_gds_status ORDER BY kind DESC,build"),
         history=q("""SELECT h.*,b.configuration,x.variant,x.digest_kind,x.digest FROM eng_history h
                    JOIN rtl_build b USING(build) JOIN eng_build x ON x.id=b.build ORDER BY h.build"""),
         synthesis=q('SELECT * FROM eng_synthesis ORDER BY version'),
@@ -47,7 +50,7 @@ def outputs(db):
     summary=q("""SELECT count(*) AS packages,sum(files) AS files,sum(original_bytes) AS raw,
         sum(compressed_bytes) AS compressed FROM eng_storage_summary""")[0]
     lines=['# Engineering status by RTL version','',
-        '[Open the offline release dashboard](../engineering.html) · [Operating guide](Engineering.md) · [SQL queries](../db/engineering_queries.sql)','',
+        '[Open the offline release dashboard](../engineering.html) · [GDS checks](GDS.md) · [Operating guide](Engineering.md) · [SQL queries](../db/engineering_queries.sql)','',
         'The version identifies the listed source bytes. The build adds a recipe and artifact. Each attempt has its own outcome. The original IP decisions remain independent.','',
         '## Implementations','','| RTL | Build | Block | Stage | Inputs vs captured commit | Cell count | Setup / hold (ps) |',
         '|---|---|---|---|---|---:|---|']
@@ -66,5 +69,13 @@ def outputs(db):
     for r in q('SELECT * FROM eng_coverage ORDER BY metric'):
         lines.append(f"- {r['metric']} · {r['covered']}/{r['total']} ({r['percent']}%)")
     lines+=['','## Private archive','',
-        f"{summary['files']:,} original files in {summary['packages']} archives. {summary['raw']:,} original bytes and {summary['compressed']:,} compressed bytes. See the [object catalog](../engineering/inputs/archive.json) and [restore procedure](Engineering.md#restore-one-file)."]
-    return {ROOT/'wiki/V10.md':'\n'.join(lines)+'\n'}
+        f"{summary['files']:,} original files in {summary['packages']} archives. {summary['raw']:,} original bytes and {summary['compressed']:,} compressed bytes. See the [original catalog](../engineering/inputs/archive.json), [GDS catalog](../engineering/records/archives/gds-20261231.json) and [restore procedure](Engineering.md#restore-one-file)."]
+    summary=q("SELECT * FROM eng_gds_status ORDER BY kind DESC,build")
+    out=io.StringIO()
+    cols=[*summary[0],'requirements']
+    writer=csv.DictWriter(out,fieldnames=cols,lineterminator='\n')
+    writer.writeheader()
+    for r in summary:
+        reqs=[req for req, in db.execute("SELECT requirement FROM eng_build_scope WHERE build=? ORDER BY requirement",(r['build'],))]
+        writer.writerow(dict(r,requirements=' '.join(reqs)))
+    return {ROOT/'wiki/gds.csv':out.getvalue(),ROOT/'wiki/V10.md':'\n'.join(lines)+'\n'}

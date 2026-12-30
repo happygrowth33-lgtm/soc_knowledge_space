@@ -22,3 +22,15 @@ FROM eng_power_by_requirement WHERE requirement='need/ecc';
 -- Match operating conditions within the same source report.
 SELECT * FROM eng_power_comparison ORDER BY bit_error_rate;
 SELECT repository,revision,path,sha256 FROM eng_source WHERE id='ecc-power';
+
+-- Final block artwork, separate from package totals and the original review.
+SELECT build, top, kind, non_fill_tap, fillers, taps, period_ps,
+       worst_setup_ps, worst_hold_ps, max_electrical, router_drc, connectivity,
+       markers, wire_markers, replay, seeds, signoff
+FROM eng_gds_status ORDER BY kind DESC,build;
+SELECT requirement,build,archive,member,gds_sha256 FROM eng_gds_trace
+WHERE requirement='need/retry' ORDER BY build;
+SELECT s.build,s.corner,c.period_ps AS target_ps,s.period_ps AS measured_ps,
+       s.setup_ps,s.hold_ps,s.electrical,s.report
+FROM eng_gds_sweep s JOIN eng_gds_corner c USING(build,corner)
+WHERE s.period_ps<>c.period_ps ORDER BY s.build,s.period_ps,s.corner;

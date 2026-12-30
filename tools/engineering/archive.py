@@ -14,7 +14,8 @@ import tarfile
 import tempfile
 
 SUFFIXES = {'.def','.odb','.spef','.v','.sv','.sdc','.rpt','.log','.jsonl','.sha256',
-            '.tcl','.out','.rc','.utc','.dat','.xml','.txt','.csv','.bin','.dcp','.dtbo'}
+            '.tcl','.out','.rc','.utc','.dat','.xml','.txt','.csv','.bin','.dcp','.dtbo',
+            '.gds','.json','.hex','.guide','.patch','.ys','.py','.sh','.cpp','.lyrdb'}
 CHUNK = 1024*1024
 
 def digest(p, factory=hashlib.sha256):
@@ -42,7 +43,7 @@ def pack(files, output, label):
                 for rel,p in sorted(files.items()):
                     name_check(rel)
                     if (p.is_symlink() or not p.is_file() or
-                        (p.suffix not in SUFFIXES and p.name not in ('SHA256SUMS','MANIFEST'))):
+                        (p.suffix not in SUFFIXES and p.name not in ('SHA256SUMS','MANIFEST','deck.lyrdb.gz','LICENSE.ASAP7'))):
                         raise ValueError('Unsupported or linked artifact '+rel)
                     info=tarfile.TarInfo(rel)
                     info.size=p.stat().st_size
@@ -115,9 +116,22 @@ def receipt(bucket,p,rec):
     obj=json.loads(gcs('objects','describe',uri,'--format=json'))
     # Server metadata and locally computed checksum must agree, including on skipped uploads.
     expected=base64.b64encode(digest(p,hashlib.md5).digest()).decode()
-    if obj.get('md5_hash',obj.get('md5Hash'))!=expected or int(obj['size'])!=rec['bytes']:
+    generation=str(int(obj['generation']))
+    if int(obj['size'])!=rec['bytes']:
         raise ValueError('Remote object verification failed')
-    return {**rec,'generation':str(int(obj['generation'])),'md5':expected}
+    advertised=obj.get('md5_hash',obj.get('md5Hash'))
+    if advertised==expected:
+        return {**rec,'generation':generation,'md5':expected}
+    # A composite GCS object has no server MD5. Verify the entire pinned generation.
+    if advertised is not None or int(obj.get('component_count',0))<2:
+        raise ValueError('Remote object verification failed')
+    with tempfile.TemporaryDirectory() as root:
+        saved=Path(root)/'original.tar.gz'
+        gcs('cp',uri+'#'+generation,str(saved))
+        validate(saved,rec)
+        if base64.b64encode(digest(saved,hashlib.md5).digest()).decode()!=expected:
+            raise ValueError('Remote object verification failed')
+    return {**rec,'generation':generation,'md5':expected,'verification':'generation download and SHA-256'}
 
 def publish(bucket,folder,rec):
     check_bucket(bucket)

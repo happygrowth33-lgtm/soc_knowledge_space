@@ -1,0 +1,40 @@
+{
+  "archive": "gds-program",
+  "artifact_sha256": "af34e6745d6da8bde9aff9921407e18b105cb2b44996a46bd35d7f0f5e6cd042",
+  "base": "6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2",
+  "block": "hbf_wr_pln",
+  "config": {
+    "constraints_sha256": "146067ee59214b302da9afd808c5afaf887a05c1f406724517a64e92659424aa",
+    "flow_sha256": "f8b300f1908e30edc755ba35f315431deacaadde9eebbe0ab73835f716adae28",
+    "hold_margin_ps": 24,
+    "host": "Google Cloud Seoul",
+    "mapped_sha256": "b78db480efd3d24b0f7a7756e625b9bcede4b62152bc34238cebca9e70c87baa",
+    "parameters": [
+      "module defaults"
+    ],
+    "period_ps": 900,
+    "size_um": 100,
+    "target": "ASAP7 RVT 7.5t",
+    "tool": "OpenROAD 26Q4-5064-g53b84b1bfd"
+  },
+  "files": {
+    "rtl/hbf/hbf_fifo.sv": "d5ffd88fe29d2632ec9f9eee3d7d4470746eb8cc37a36d46ab856beed31dec85",
+    "rtl/hbf/hbf_mgt_pkg.sv": "25166d620a01b9f58548f34cd1d0306fbfc9769d620f9cb6528954d95626c723",
+    "rtl/hbf/hbf_pkg.sv": "d8ebbfdde12aa02bab22a58a3a027bd2b1a257ddb5a8dc8ded9f0a9713759bff",
+    "rtl/hbf/hbf_rr.sv": "ad3aa4bd7f9462f4ce1af43e40f475bfe06c4f53a6757a1ba36cacd1338ef365",
+    "rtl/hbf/hbf_wr_pkg.sv": "c75f0d84b1cf828f10ad06869c637a3f451cdbcb7a0cc3db36a9ada2dd1029a5",
+    "rtl/hbf/hbf_wr_pln.sv": "e229dde79b8dfdf879aa79f9fa501230295bb10396252e69380eeec84ea3d5d9"
+  },
+  "id": "gds-program",
+  "member": "route/ss/routed.def",
+  "origin": "working",
+  "requirements": [
+    "nand/N34",
+    "need/nand_cmd",
+    "need/program_fail",
+    "need/refresh",
+    "need/write_answer",
+    "need/write_order"
+  ],
+  "stage": "routed"
+}

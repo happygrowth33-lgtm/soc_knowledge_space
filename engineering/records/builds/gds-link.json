@@ -1,0 +1,37 @@
+{
+  "archive": "gds-link",
+  "artifact_sha256": "19fb2b07ddeae3b33f23552f6a6a821f58a4cb94065b5a920e56ae72c586b050",
+  "base": "6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2",
+  "block": "ucie_adapter_lsm",
+  "config": {
+    "constraints_sha256": "e516d32cd4c9a6b1f99fd151ff66d7c4286400da94e2c85abcd25e934e439006",
+    "flow_sha256": "e516d32cd4c9a6b1f99fd151ff66d7c4286400da94e2c85abcd25e934e439006",
+    "hold_margin_ps": 24,
+    "host": "Google Cloud Seoul",
+    "mapped_sha256": "efd6b5adf51b93d1d1a90cbee9e02bdc3c129e392a267d65bc9673f52eec8ac3",
+    "parameters": [
+      "module defaults"
+    ],
+    "period_ps": 1000,
+    "size_um": 25,
+    "target": "ASAP7 RVT 7.5t",
+    "tool": "OpenROAD 26Q4-5064-g53b84b1bfd"
+  },
+  "files": {
+    "rtl/ucie/ucie_adapter_lsm.sv": "ec7803a240e3293eeedc0c4fb3e6b57c0c833167ac3ece2b677c56a7b4a1557a",
+    "rtl/ucie/ucie_adapter_pkg.sv": "98c011652d2ab1dc5f0c9957bd71b1441c5aac4f0a41f85e5d2a39011b5c584c"
+  },
+  "id": "gds-link",
+  "member": "route/ss/routed.def",
+  "origin": "working",
+  "requirements": [
+    "ucie/1004",
+    "ucie/1064",
+    "ucie/971",
+    "ucie/995",
+    "ucie/999",
+    "ucie/999_3",
+    "UCIE-GATE"
+  ],
+  "stage": "routed"
+}

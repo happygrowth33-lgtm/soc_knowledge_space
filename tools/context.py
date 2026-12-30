@@ -50,6 +50,7 @@ def collect(db, key, full=False):
               where b.locator=?1
         union select requirement from ma_allocation where plan=?1
         union select requirement from eng_lookup where key=?1
+        union select requirement from eng_gds_trace where ?1 in (archive,gds_sha256,def_sha256)
         union select requirement from register_link where reg=upper(?1)
         union select requirement from response where name=upper(?1)
         union select requirement from hbf_check where id=?1
@@ -148,9 +149,12 @@ def collect(db, key, full=False):
                 join eng_review d using(eco) where requirement=? order by t.eco""",k)
         item["lessons"] = rows("select * from eng_lesson_trace where requirement=? order by lesson",k)
         item["power"] = rows("select * from eng_power_by_requirement where requirement=? order by record_key",k)
+        item["gds"] = rows("select * from eng_gds_trace where requirement=? order by kind desc,build",k)
         item["builds"] = rows("""select h.* from eng_history h join eng_build_scope s using(build)
                  where s.requirement=? order by h.build""",k)
         if full:
+            item["gds_sensitivity"]=rows("""select a.* from eng_gds_sweep a join eng_build_scope s using(build)
+                             where s.requirement=? order by build,period_ps,corner""",k)
             item["job_attempts"]=rows("""select a.* from eng_attempt a join eng_build_scope s using(build)
                                 where s.requirement=? order by started""",k)
             item["coverage"]=rows("""select c.* from eng_coverage c join eng_build_scope s using(build)

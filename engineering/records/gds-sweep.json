@@ -1,0 +1,142 @@
+[
+  {
+    "key": "reset",
+    "period_ps": 900,
+    "corner": "SS",
+    "setup_ps": -206.361,
+    "hold_ps": 48.271,
+    "electrical": 13,
+    "spef": "4f0d4c932b9848fd66ee324e76800f43bbba03d8f54b034a7a1f726780b76218",
+    "odb": "618477bbe105bd58b3e1605deeff18f13c4af0872e87609b5f4ea5b5e916e234"
+  },
+  {
+    "key": "reset",
+    "period_ps": 900,
+    "corner": "FF",
+    "setup_ps": 248.563,
+    "hold_ps": 15.546,
+    "electrical": 0,
+    "spef": "4a3c321afca50787532d3c84afdd1639e27975f1dca0d668cb1af011f4d0918f",
+    "odb": "618477bbe105bd58b3e1605deeff18f13c4af0872e87609b5f4ea5b5e916e234"
+  },
+  {
+    "key": "reset",
+    "period_ps": 1150,
+    "corner": "SS",
+    "setup_ps": 43.639,
+    "hold_ps": 48.271,
+    "electrical": 13,
+    "spef": "4f0d4c932b9848fd66ee324e76800f43bbba03d8f54b034a7a1f726780b76218",
+    "odb": "618477bbe105bd58b3e1605deeff18f13c4af0872e87609b5f4ea5b5e916e234"
+  },
+  {
+    "key": "reset",
+    "period_ps": 1150,
+    "corner": "FF",
+    "setup_ps": 498.562,
+    "hold_ps": 15.546,
+    "electrical": 0,
+    "spef": "4a3c321afca50787532d3c84afdd1639e27975f1dca0d668cb1af011f4d0918f",
+    "odb": "618477bbe105bd58b3e1605deeff18f13c4af0872e87609b5f4ea5b5e916e234"
+  },
+  {
+    "key": "probe-eco",
+    "period_ps": 900,
+    "corner": "SS",
+    "setup_ps": -130.291,
+    "hold_ps": 63.504,
+    "electrical": 0,
+    "spef": "e14aec2c183963e2a7237c3ff9f2ad588499ed2e3e25c3286f18323279877af5",
+    "odb": "2a5b399a55eaea314b1833bbc70ca9bba0f07283ccd60e53a738a442835d93fd"
+  },
+  {
+    "key": "probe-eco",
+    "period_ps": 900,
+    "corner": "FF",
+    "setup_ps": 332.952,
+    "hold_ps": 24.486,
+    "electrical": 0,
+    "spef": "12f7fc1e122e2d937861617790876ee80433008a1a6617dfe78f912666574e8c",
+    "odb": "2a5b399a55eaea314b1833bbc70ca9bba0f07283ccd60e53a738a442835d93fd"
+  },
+  {
+    "key": "probe-eco",
+    "period_ps": 1100,
+    "corner": "SS",
+    "setup_ps": 69.708,
+    "hold_ps": 63.504,
+    "electrical": 0,
+    "spef": "e14aec2c183963e2a7237c3ff9f2ad588499ed2e3e25c3286f18323279877af5",
+    "odb": "2a5b399a55eaea314b1833bbc70ca9bba0f07283ccd60e53a738a442835d93fd"
+  },
+  {
+    "key": "probe-eco",
+    "period_ps": 1100,
+    "corner": "FF",
+    "setup_ps": 532.952,
+    "hold_ps": 24.486,
+    "electrical": 0,
+    "spef": "12f7fc1e122e2d937861617790876ee80433008a1a6617dfe78f912666574e8c",
+    "odb": "2a5b399a55eaea314b1833bbc70ca9bba0f07283ccd60e53a738a442835d93fd"
+  },
+  {
+    "key": "read_q-eco",
+    "period_ps": 900,
+    "corner": "SS",
+    "setup_ps": -410.586,
+    "hold_ps": 37.904,
+    "electrical": 0,
+    "spef": "4699ff6259a0626a494857e899f6a69f9246437fd835847df6a3902cfec81654",
+    "odb": "d0a9db7aa47491e2bfd08b4bb4bccb19756f1ddbbd5f138c51421ab548fd3603"
+  },
+  {
+    "key": "read_q-eco",
+    "period_ps": 900,
+    "corner": "FF",
+    "setup_ps": -75.439,
+    "hold_ps": 8.988,
+    "electrical": 0,
+    "spef": "1d15a773818e1102c999d8cdc623da8372f20fec4b8ed1d8fddf9b1cae76a123",
+    "odb": "d0a9db7aa47491e2bfd08b4bb4bccb19756f1ddbbd5f138c51421ab548fd3603"
+  },
+  {
+    "key": "read_q-eco",
+    "period_ps": 2100,
+    "corner": "SS",
+    "setup_ps": -53.543,
+    "hold_ps": 37.904,
+    "electrical": 0,
+    "spef": "4699ff6259a0626a494857e899f6a69f9246437fd835847df6a3902cfec81654",
+    "odb": "d0a9db7aa47491e2bfd08b4bb4bccb19756f1ddbbd5f138c51421ab548fd3603"
+  },
+  {
+    "key": "read_q-eco",
+    "period_ps": 2100,
+    "corner": "FF",
+    "setup_ps": 212.561,
+    "hold_ps": 8.988,
+    "electrical": 0,
+    "spef": "1d15a773818e1102c999d8cdc623da8372f20fec4b8ed1d8fddf9b1cae76a123",
+    "odb": "d0a9db7aa47491e2bfd08b4bb4bccb19756f1ddbbd5f138c51421ab548fd3603"
+  },
+  {
+    "key": "read_q-eco",
+    "period_ps": 2500,
+    "corner": "SS",
+    "setup_ps": 42.457,
+    "hold_ps": 37.904,
+    "electrical": 0,
+    "spef": "4699ff6259a0626a494857e899f6a69f9246437fd835847df6a3902cfec81654",
+    "odb": "d0a9db7aa47491e2bfd08b4bb4bccb19756f1ddbbd5f138c51421ab548fd3603"
+  },
+  {
+    "key": "read_q-eco",
+    "period_ps": 2500,
+    "corner": "FF",
+    "setup_ps": 308.561,
+    "hold_ps": 8.988,
+    "electrical": 0,
+    "spef": "1d15a773818e1102c999d8cdc623da8372f20fec4b8ed1d8fddf9b1cae76a123",
+    "odb": "d0a9db7aa47491e2bfd08b4bb4bccb19756f1ddbbd5f138c51421ab548fd3603"
+  }
+]

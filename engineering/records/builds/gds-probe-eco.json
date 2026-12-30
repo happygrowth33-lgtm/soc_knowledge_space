@@ -1,0 +1,45 @@
+{
+  "archive": "gds-probe-eco",
+  "artifact_sha256": "c751d190396ae04817f09e43232c7845584fb4d8059deaf8c53c211180439781",
+  "base": "6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2",
+  "block": "probe",
+  "config": {
+    "constraints_sha256": "4fb7cccf15706b07572e2f5cb2391a1b4331864d7c59f77b25c1529d7e310cc2",
+    "flow_sha256": "4fb7cccf15706b07572e2f5cb2391a1b4331864d7c59f77b25c1529d7e310cc2",
+    "hold_margin_ps": 12,
+    "host": "Google Cloud Seoul",
+    "mapped_sha256": "cd2f07ef8ed0d50f68a5afd34fec836bf879d32500f554088e44dc1ed8cce41b",
+    "parameters": [
+      "PL_LG=7",
+      "BLK_LG=10",
+      "NP_Q=0",
+      "LAT_Q=0"
+    ],
+    "period_ps": 900,
+    "probe_sha256": "32f118e285d8dd204cc2f2cac23be415f8cb0d8e71e29f39a54f2f4680a24190",
+    "resume": {
+      "build": "gds-probe",
+      "grt_odb": "837ce4dc7dbd26397efc43726bd4b785152586ef78bc866599f3c8a568b394e0"
+    },
+    "size_um": 97,
+    "target": "ASAP7 RVT 7.5t",
+    "tool": "OpenROAD 26Q4-5064-g53b84b1bfd"
+  },
+  "files": {
+    "rtl/hbf/hbf_fifo.sv": "d5ffd88fe29d2632ec9f9eee3d7d4470746eb8cc37a36d46ab856beed31dec85",
+    "rtl/hbf/hbf_pkg.sv": "d8ebbfdde12aa02bab22a58a3a027bd2b1a257ddb5a8dc8ded9f0a9713759bff",
+    "rtl/hbf/hbf_rd_dir.sv": "8527158b4b08c2db052c3cefd00926354dbf138bfb06fcf5263280d5ac374212",
+    "rtl/hbf/hbf_rd_plane.sv": "eba27e4db06a168ac23eec8b37aae6bbd15228ce4d8452c95ec55f6c9d1ada18",
+    "rtl/hbf/hbf_rr.sv": "ad3aa4bd7f9462f4ce1af43e40f475bfe06c4f53a6757a1ba36cacd1338ef365"
+  },
+  "id": "gds-probe-eco",
+  "member": "route/ss/routed.def",
+  "origin": "working",
+  "requirements": [
+    "NAND-BW-02",
+    "nand/N29",
+    "need/read_status",
+    "need/retry"
+  ],
+  "stage": "routed"
+}

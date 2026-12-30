@@ -243,10 +243,12 @@ CREATE VIEW eng_release_trace AS
  FROM requirement r JOIN fpga_status f ON r.id=f.id JOIN v8_status v ON v.id=r.id;
 CREATE VIEW eng_history AS
  SELECT v.id AS rtl,v.label,b.build,b.build_sha256,x.block,x.stage,b.status AS inputs_vs_snapshot,
-        m.routed_instances,m.worst_setup_ps,m.worst_hold_ps,m.area_um2,m.selected,
+        coalesce(m.routed_instances,g.components) AS routed_instances,
+        coalesce(m.worst_setup_ps,g.worst_setup_ps) AS worst_setup_ps,
+        coalesce(m.worst_hold_ps,g.worst_hold_ps) AS worst_hold_ps,m.area_um2,m.selected,
         (SELECT count(*) FROM eng_attempt a WHERE a.build=b.build) AS attempts
  FROM rtl_version v JOIN rtl_build b ON b.version=v.id JOIN eng_build x ON x.id=b.build
- LEFT JOIN eng_route_summary m ON m.id=b.build;
+ LEFT JOIN eng_route_summary m ON m.id=b.build LEFT JOIN eng_gds_status g ON g.build=b.build;
 
 CREATE TABLE eng_trial_archive(
  trial TEXT PRIMARY KEY REFERENCES physical_trial(name),
@@ -278,3 +280,54 @@ CREATE VIEW eng_power_budget_status AS
              WHEN p.provenance='incomplete provenance' THEN 'incomplete provenance'
              WHEN p.total_w>b.limit_w THEN 'over' ELSE 'within' END AS comparison
  FROM eng_power_budget b LEFT JOIN eng_power p ON p.id=b.context AND p.mode=b.mode;
+
+-- One physical stream per implementation. Repeat exports use the original DEF build.
+CREATE TABLE eng_gds(
+ build TEXT PRIMARY KEY REFERENCES eng_layout, archive TEXT NOT NULL, member TEXT NOT NULL,
+ kind TEXT NOT NULL CHECK(kind IN ('new route','existing DEF')),
+ top TEXT NOT NULL, width_um REAL NOT NULL CHECK(width_um>0), height_um REAL NOT NULL CHECK(height_um>0),
+ components INTEGER NOT NULL, fillers INTEGER NOT NULL, taps INTEGER NOT NULL, pins INTEGER NOT NULL,
+ masters INTEGER NOT NULL, matched_labels INTEGER NOT NULL, faults INTEGER NOT NULL,
+ deck_rules INTEGER NOT NULL, markers INTEGER NOT NULL, wire_markers INTEGER NOT NULL,
+ replay TEXT NOT NULL CHECK(replay IN ('pass','fail','not run')), seeds INTEGER NOT NULL, cycles INTEGER,
+ CHECK(components>fillers+taps AND fillers>=0 AND taps>=0 AND pins=matched_labels AND pins>0),
+ CHECK(markers>=wire_markers AND wire_markers>=0 AND deck_rules>0 AND faults>=0),
+ CHECK((replay='pass' AND seeds>0 AND cycles>0) OR (replay<>'pass' AND seeds=0 AND cycles IS NULL)),
+ FOREIGN KEY(archive,member) REFERENCES eng_member(archive,path)
+);
+CREATE TABLE eng_gds_corner(
+ build TEXT REFERENCES eng_gds, corner TEXT CHECK(corner IN ('SS','FF')), period_ps INTEGER NOT NULL CHECK(period_ps>0),
+ setup_ps REAL NOT NULL, hold_ps REAL NOT NULL, drc INTEGER NOT NULL CHECK(drc>=0),
+ electrical INTEGER NOT NULL CHECK(electrical>=0), grid_checked INTEGER CHECK(grid_checked IN (0,1)),
+ PRIMARY KEY(build,corner)
+) WITHOUT ROWID;
+CREATE VIEW eng_gds_status AS
+ SELECT g.*,b.version,m.sha256 AS gds_sha256,m.bytes AS gds_bytes,e.digest AS def_sha256,
+   g.components-g.fillers-g.taps AS non_fill_tap,c.period_ps,c.ss_setup_ps,c.ss_hold_ps,c.ff_setup_ps,c.ff_hold_ps,
+   c.worst_setup_ps,c.worst_hold_ps,c.router_drc,c.max_electrical,
+   CASE WHEN c.corners=2 AND c.worst_setup_ps>=0 AND c.worst_hold_ps>=0 THEN 'met' ELSE 'open' END AS timing,
+   CASE WHEN g.faults=0 THEN 'pass' ELSE 'review' END AS connectivity,
+   CASE WHEN g.markers>0 THEN 'review' ELSE 'clear' END AS geometry,
+   'not assessed' AS signoff
+ FROM eng_gds g JOIN rtl_build b USING(build) JOIN eng_build e ON e.id=g.build
+ JOIN eng_member m ON m.archive=g.archive AND m.path=g.member
+ JOIN (SELECT build,count(*) AS corners,min(period_ps) AS period_ps,
+   max(CASE WHEN corner='SS' THEN setup_ps END) AS ss_setup_ps,
+   max(CASE WHEN corner='FF' THEN setup_ps END) AS ff_setup_ps,
+   max(CASE WHEN corner='SS' THEN hold_ps END) AS ss_hold_ps,
+   max(CASE WHEN corner='FF' THEN hold_ps END) AS ff_hold_ps,
+   min(setup_ps) AS worst_setup_ps,min(hold_ps) AS worst_hold_ps,
+   max(drc) AS router_drc,max(electrical) AS max_electrical
+   FROM eng_gds_corner GROUP BY build) c USING(build);
+CREATE VIEW eng_gds_trace AS
+ SELECT r.requirement,g.* FROM eng_gds_status g JOIN eng_build_scope r USING(build);
+
+
+-- Sensitivity measurements use the same extracted layout and cannot change the target period.
+CREATE TABLE eng_gds_sweep(
+ build TEXT, corner TEXT, period_ps INTEGER CHECK(period_ps>0), setup_ps REAL NOT NULL, hold_ps REAL NOT NULL,
+ electrical INTEGER NOT NULL CHECK(electrical>=0), archive TEXT NOT NULL, report TEXT NOT NULL,
+ FOREIGN KEY(build,corner) REFERENCES eng_gds_corner(build,corner),
+ FOREIGN KEY(archive,report) REFERENCES eng_member(archive,path),
+ PRIMARY KEY(build,corner,period_ps)
+) WITHOUT ROWID;

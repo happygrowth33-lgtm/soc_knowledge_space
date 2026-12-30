@@ -1,5 +1,9 @@
 # SoC Knowledge Space
 
+**[ASAP7 block GDS](wiki/GDS.md)** · [Interactive results](engineering.html#gds) · [25 layouts and checks](wiki/gds.csv) · [Private archive index](engineering/records/archives/gds-20261231.json)
+
+The 31 December run added 13 new routes and exported 12 existing DEFs. All 25 pass the connectivity screen. Two meet target timing. All have geometry markers under review. Follow each build back to its RTL and forward to its gate replay and archive.
+
 **[V10.1 · Physical design and PPA](wiki/physical/index.md)** · [NPU](wiki/physical/compute.md) · [HBF](wiki/physical/base.md) · [English dashboard](physical.html) · [SQL queries](db/physical_queries.sql)
 
 The block inventory projects **686,868,742 standard cells per compute die** and **28,031,056 per HBF base die**. Two compute dies and four base dies account for **1,485,861,708** cells. See the [counting rules](physical/README.md) for excluded logic, macros and source revisions.

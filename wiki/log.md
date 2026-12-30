@@ -1,5 +1,9 @@
 # 변경 이력
 
+## 2026-12-31 · Block GDS and gate replay
+
+Added [25 GDS exports](GDS.md), 50 target-corner records, 14 STA sensitivity measurements and 29 private archive receipts. The original diagnostic shell reproduced unknown status bits. The isolated reset candidate matched the existing KV-002 vectors after routing. Geometry markers and electrical violations remain visible. The package tally, hardware run count and requirement decisions are unchanged.
+
 ## V10.1 · Package inventory and physical evidence
 
 Added the [physical design inventory](physical/index.md) from the design revision `0b531130a9` and the associated [English dashboard](../physical.html). The database distinguishes replicated logic, hard children, memory and uncounted work. It retains the original review status and separately reports V10 build comparisons.

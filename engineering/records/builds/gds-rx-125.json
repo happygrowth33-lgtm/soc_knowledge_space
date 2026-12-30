@@ -1,0 +1,35 @@
+{
+  "archive": "gds-rx-125",
+  "artifact_sha256": "d75df5131912b5ef3ec791b7276f34135c4004f3bd700b4516224a870fd065f4",
+  "base": "6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2",
+  "block": "ucie_adapter_rx",
+  "config": {
+    "constraints_sha256": "ea3e73c1a64fb691a7c3493223a16d062f08866524d6f99e188a3491fc5a306c",
+    "flow_sha256": "ea3e73c1a64fb691a7c3493223a16d062f08866524d6f99e188a3491fc5a306c",
+    "hold_margin_ps": 10,
+    "host": "Google Cloud Seoul",
+    "mapped_sha256": "78019af802e41e7daa0e52b37773a114dc70cdd7284963cca9f8449c40121354",
+    "parameters": [
+      "module defaults"
+    ],
+    "period_ps": 1000,
+    "size_um": 125,
+    "target": "ASAP7 RVT 7.5t",
+    "tool": "OpenROAD 26Q4-5064-g53b84b1bfd"
+  },
+  "files": {
+    "rtl/ucie/ucie_adapter_pkg.sv": "98c011652d2ab1dc5f0c9957bd71b1441c5aac4f0a41f85e5d2a39011b5c584c",
+    "rtl/ucie/ucie_adapter_rx.sv": "513a5fe72aede6107419496298122cc421572d91fcff83fc4477964745804773"
+  },
+  "id": "gds-rx-125",
+  "member": "route/ss/routed.def",
+  "origin": "working",
+  "requirements": [
+    "ucie/1014",
+    "ucie/999_2",
+    "UCIE-HDR",
+    "UCIE-CRC",
+    "UCIE-CANCEL"
+  ],
+  "stage": "routed"
+}

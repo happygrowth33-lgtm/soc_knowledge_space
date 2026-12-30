@@ -1,0 +1,148 @@
+{
+ "build": "route-pre_timing",
+ "stream": {
+  "bounds_um": [
+   [
+    0.0,
+    0.0
+   ],
+   [
+    94.0,
+    94.0
+   ]
+  ],
+  "cells": 133,
+  "components": 33173,
+  "dbu_um": 0.00025,
+  "def_sha256": "def969c92d0b5cf1d62d25ab2d23529d7138c4e43cac1ebf824d8a2506a10d42",
+  "empty": 0,
+  "fillers": 0,
+  "gds_bytes": 44860944,
+  "gds_file": "hbf_rd_dir.gds",
+  "gds_sha256": "86dd63e67a3f6740ce07d8f766f77cf423f2b95606461243e10367bbeb4094e1",
+  "gdstk": "1.0.3",
+  "kit": {
+   "asap7.lyt": "c0d9587a636ca54246cdbdbded3919a7e49efcf50904700335432017a6d8fba2",
+   "asap7_drc.py": "82bfbbb72fd1f7dd447dcbb6fbcf162f16708d41d16110f6e25dadd93e15a6cd",
+   "asap7_tech_1x_201209.lef": "7694bf4f8ef2f9745e4579f454788a0cf048e8605320f32d1d83ec540ed4ca41",
+   "asap7sc7p5t_28_R_1x_220121a.lef": "4eb73f825720d95eba4da455c7b2e7a28e444e88e9d8595d13492cf5eecfc0d1",
+   "asap7sc7p5t_28_R_220121a.gds": "f43d5b33df635cf9e66cbca66b6bdd05364f824d8040cd21528b9e12808b9263",
+   "def2stream.py": "85329ed204e018a8c74ec19dcca9f7dfaa062c7f984c24110fd511e29cb597e7"
+  },
+  "klayout": "0.30.4-1",
+  "layers": {
+   "19/0": 341,
+   "20/0": 166053,
+   "235/0": 1,
+   "30/0": 152325,
+   "40/0": 36669,
+   "40/251": 195,
+   "50/0": 10953,
+   "50/251": 267,
+   "60/0": 2913,
+   "70/0": 657
+  },
+  "masters": 121,
+  "matched_labels": 398,
+  "pins": 398,
+  "status": "pass",
+  "taps": 0,
+  "top": "hbf_rd_dir",
+  "unresolved": 0
+ },
+ "connect": {
+  "top": "hbf_rd_dir",
+  "instances": 33173,
+  "of_them_in_netlist": 33173,
+  "pins": 177446,
+  "nets": 33354,
+  "ports": 396,
+  "polygons": 534001,
+  "wires": 369911,
+  "pieces_vdd": 1,
+  "pieces_vss": 1,
+  "vias_without_metal": 0,
+  "wires_with_another_name": 0,
+  "pins_on_constants": 0,
+  "crumbs": 1,
+  "longest_crumb_um": 0.046,
+  "crumbs_at": [
+   "net14405 on M5 at 17.088,76.895"
+  ],
+  "faults": {},
+  "examples": {},
+  "layout": "509562b2dcd25c7b",
+  "own_pins_in_lef": 0,
+  "macros": {},
+  "clean": true,
+  "seconds": 6,
+  "memory_mb": 357
+ },
+ "deck": {
+  "top": "hbf_rd_dir",
+  "rules_checked": 266,
+  "violations": 157276,
+  "wires": 3786,
+  "by_rule": {
+   "ACTIVE.LUP.1": 100741,
+   "V4.M5.AUX.2": 21670,
+   "V2.M3.AUX.2": 10571,
+   "LIG.LISD.S.7": 5780,
+   "V1.S.4": 5554,
+   "GATE.S.1": 2997,
+   "V0.S.1": 2890,
+   "M4.S.5": 2770,
+   "LIG.S.4-5": 2253,
+   "LIG.SDT.S.8": 1445,
+   "M5.S.5": 388,
+   "M1.S.6": 92,
+   "M1.S.2": 55,
+   "M4.S.3": 45,
+   "M4.S.4": 25
+  },
+  "origin": {
+   "cells": {
+    "ACTIVE.LUP.1": 100741,
+    "LIG.LISD.S.7": 5780,
+    "V1.S.4": 5143,
+    "GATE.S.1": 2997,
+    "V0.S.1": 2890,
+    "LIG.S.4-5": 2253,
+    "LIG.SDT.S.8": 1445
+   },
+   "wires": {
+    "M4.S.5": 2770,
+    "V1.S.4": 411,
+    "M5.S.5": 388,
+    "M1.S.6": 92,
+    "M1.S.2": 55,
+    "M4.S.3": 45,
+    "M4.S.4": 25
+   },
+   "power": {
+    "V4.M5.AUX.2": 21670,
+    "V2.M3.AUX.2": 10571
+   }
+  },
+  "latchup": {
+   "nmos": {
+    "devices": 51164,
+    "taps": 0,
+    "farthest_um": null,
+    "beyond_30_um": 51164
+   },
+   "pmos": {
+    "devices": 49577,
+    "taps": 0,
+    "farthest_um": null,
+    "beyond_30_um": 49577
+   }
+  },
+  "windows": 9,
+  "upper_metals_only": 0,
+  "inside": {},
+  "seconds": 53,
+  "processor_seconds": 2,
+  "memory_mb": 272
+ }
+}
