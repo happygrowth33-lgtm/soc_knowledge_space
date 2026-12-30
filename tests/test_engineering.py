@@ -28,7 +28,7 @@ class Engineering(unittest.TestCase):
         return self.db.execute(sql).fetchall()
 
     def test_joins_preserve_original_counts(self):
-        self.assertEqual(self.rows('pragma user_version'),[(12,)])
+        self.assertEqual(self.rows('pragma user_version'),[(13,)])
         self.assertEqual(self.rows('pragma foreign_key_check'),[])
         self.assertEqual(self.rows('select count(*),count(distinct id) from eng_release_trace'),[(262,262)])
         self.assertEqual(self.rows('select count(*) from architecture_trace'),[(425,)])

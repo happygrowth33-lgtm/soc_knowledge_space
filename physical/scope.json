@@ -1,0 +1,55 @@
+{
+ "package": "NPU + HBF",
+ "dies": {
+  "compute": ["NPU compute die", 2, 33, 26, "flow/plan/npu_die.json"],
+  "base": ["HBF base die", 4, 10.975, 16, "docs/design/layout.md"]
+ },
+ "outside": [
+  ["HBM4",8,"Memory stacks. Controller logic on the NPU is counted separately."],
+  ["NAND core die",null,"Flash array, peripheral circuitry and media in the four HBF stacks."],
+  ["Analog PHY",null,"High-speed analog macros and package interfaces without standard-cell reports."],
+  ["Filler",null,"Excluded from the reported standard-cell count."],
+  ["SRAM bit cells",null,"Macro internals stay outside the logical standard-cell sum."]
+ ],
+ "groups": {
+  "base": {
+   "Read and ECC": "hbf_rd_core_c3 hbf_rd_port hbf_rd_dir hbf_ecc_dec",
+   "Link and routing": "ucie_adapter_wrap hbf_link_dev hbf_route",
+   "Write and data path": "hbf_wr_ctl hbf_dat hbf_wr_dir",
+   "Channel control": "hbf_blk hbf_mgt hbf_boot hbf_base_die_ch",
+   "Vertical I/O registers": "hbf_die_pins",
+   "Shared control and wiring": "hbf_die_band0 hbf_die_band1 hbf_die_aon"
+  },
+  "compute": {
+   "Flash interface": "ucie_adapter_wrap npu_link_host npu_rd_lane npu_flash_end",
+   "Expert FP4": "pe_row_fp4 pe_group_fp4 mac_tile_fp4_core eng_reduce swiglu_lane",
+   "Attention FP8": "fp8_row_core attn_group attn_head attn_turn attn_spine attn_trunk attn_tile",
+   "Activation storage": "npu_act_seg",
+   "HBM interface": "npu_hbm_end hbm_ctrl_ram",
+   "Channel data and control": "weight_stage_ctl npu_mid_core npu_disp npu_edge_a npu_edge_b npu_spine npu_strip npu_channel"
+  }
+ },
+ "memory_shapes": {
+  "ucie_adapter_wrap": ["host/rams_adapter", [16,64,127]],
+  "npu_rd_lane": ["npu_rams/rd", [4,4096,128]],
+  "npu_act_seg": ["npu_rams/act",[32,1024,72]],
+  "npu_hbm_end": ["npu_rams/hbm",[16,16,128],[4,32,128],[2,16,73],[2,16,74]],
+  "npu_edge_a": ["npu_rams/mid",[16,64,128],[15,64,125]],
+  "npu_edge_b": ["npu_rams/mid",[16,512,128],[4,32,128],[15,64,125]],
+  "npu_disp": ["npu_rams/disp",[2,128,24],[2,8192,30],[2,1024,4],[1,256,13]],
+  "hbm_ctrl_ram": ["npu_rams/hbm_ctrl",[32,128,128],[64,16,128]],
+  "attn_group": ["npu_rams/attn",[64,64,128]],
+  "attn_head": ["npu_rams/head",[64,128,32],[2,128,52],[1,64,64]]
+ },
+ "link_logical": [[16,64,121],[16,32,70],[8,64,67],[4,16,512],[1,64,20]],
+ "estimated_logic_mm2": {"dma":0.0077,"mcu":0.0376},
+ "candidate_links": {
+  "dma":["sys/S31","MA-DMA"],"tile_net":["npu/R9","MA-MEM"],
+  "far_port":["npu/R11","MA-MEM"],"near_end":["npu/R2","MA-MEM"],"near_node":["npu/R10","MA-MEM"],
+  "vector":["npu/R6","MA-VECTOR"],"store":["npu/R1","MA-WEIGHT"],
+  "controller":["npu/R16","MA-ISSUE"],"bridge":["npu/R12","MA-BRIDGE"],
+  "host":["npu/R22","MA-HOST"],"mcu":["need/firmware","MA-UPDATE"],
+  "test":["sys/S15","MA-TEST"],"bist":["need/admin_bist","MA-BIST"]
+ },
+ "excluded_layouts": "hbf_cmd hbf_sbreg hbf_sync_all hbf_base_die_fdi hbf_sbreg_host router_top4 block_topk norm_rope_unit router_unit"
+}

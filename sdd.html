@@ -64,7 +64,7 @@ details.sx-record summary{font-weight:600;cursor:pointer;color:#22576a}
 .ma-picker select{min-width:0;width:min(100%,460px);max-width:100%;padding:8px;font:14px system-ui,sans-serif;color:#173e4d;background:white;border:1px solid #b3cbd2;border-radius:7px}
 @media(max-width:660px){.ma-steps summary span{display:block;padding-left:15px}.ma-card{padding:10px}.ma-picker label{display:block;margin-bottom:5px}}
 </style></head>
-<body><header><div class="top"><strong>SoC Engineering</strong><span class="space"></span>
+<body><header><div class="top"><strong>SoC Engineering</strong><span class="space"></span><a href="physical.html">V10.1 · PPA</a>
 <a href="https://github.com/happygrowth33-lgtm/soc_knowledge_space/blob/main/wiki/SDD.md">Knowledge Space</a>
 <span>·</span><a href="https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/main/ontology/mapping/README.md">Concept to GDS</a></div></header>
 <main><div class="title"><h1>SDD requirement tracker</h1>
@@ -19714,7 +19714,7 @@ function show(r){
  <h3>${grade} · Evidence records · ${r.evidence_rows}</h3>
  <p class="sub">Final approval · ${esc(r.approval||'No record')} ${r.proposed_owner?' · Proposed owner · '+esc(r.proposed_owner):''}</p>
  ${r.lab?`<p><b>HBF</b> &nbsp; Lab review <code>${esc(r.lab)}</code> · Design graph <code>${esc(r.design_graph)}</code> &nbsp; ${r.check_diffs?tag('diff',r.check_diffs+' discrepancies'):''}</p>`:''}
- <p><a href="engineering.html#req/${esc(r.id)}">V10 · RTL versions, ECO and builds</a></p>
+ <p><a href="engineering.html#req/${esc(r.id)}">V10 · RTL versions, ECO and builds</a> · <a href="physical.html#req/${esc(r.id)}">Physical design &amp; PPA</a></p>
  <h3>FPGA · KV260</h3>
  ${r.fpga.length?r.fpga.map(([id,coverage,observed,remaining,log,timing,latest])=>
     '<div class="next"><strong>'+esc(id)+' · '+(log?esc(coverage)+' passed':'Build only')+'</strong>'+

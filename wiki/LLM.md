@@ -1,5 +1,7 @@
 # SoC knowledge space for LLMs
 
+For physical design and PPA, start with [the package](physical/index.md), [NPU](physical/compute.md) and [HBF](physical/base.md). Query `python3 tools/context.py PPA`, `PPA-base`, `PPA-compute` or a block such as `pe_row_fp4`. For one requirement, inspect `ppa`, `ppa_gap_candidates` and `ppa_changes`. State the design revision, die count, measurement stage, coverage and exclusions. Use the [SQL views](../db/physical_queries.sql) to distinguish per-block, per-die and package counts. Keep scenarios, physical instances, leaf macros and standard cells separate. Shared requirement links cannot be summed.
+
 For [architecture and diagrams](../architecture/README.md), distinguish the current [V10 relationships](../architecture/database_erd.md) from the [enterprise integration proposal](Integration.md). The [Korean report](../reports/V10.0/README.md) is pinned to `d639a81`. External systems, fictional ticket IDs and proposed private tables provide design context only. Never treat them as evidence of a live connection or a passed requirement.
 
 Start a revision-specific review with [V10](Engineering.md). Use `python3 tools/context.py P-01 --full` for the ECO links or `python3 tools/engineering/advice.py onehot --compare both` to retrieve changed source hashes. Bind the answer to an explicit version, build and job. Report open conditions and unknown provenance. The [review suggestions](../engineering.html#advice) are proposals only.

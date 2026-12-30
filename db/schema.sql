@@ -1,5 +1,5 @@
 PRAGMA foreign_keys = ON;
-PRAGMA user_version = 12;
+PRAGMA user_version = 13;
 CREATE TABLE metadata(key TEXT PRIMARY KEY, value TEXT NOT NULL);
 CREATE TABLE node(id TEXT PRIMARY KEY, kind TEXT, title TEXT, page TEXT);
 CREATE TABLE edge(parent TEXT REFERENCES node, relation TEXT, child TEXT REFERENCES node, PRIMARY KEY(parent,relation,child));

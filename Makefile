@@ -54,3 +54,7 @@ v10-gate:
 
 v10-board:
 	$(PYTHON) tools/engineering/runner.py kv260 "$(SOURCE)" "$(OUTPUT)" --target "$(BOARD)" --prompt
+
+.PHONY: v101-check
+v101-check: v10-check
+	$(PYTHON) tools/physical/capture.py "$(DESIGN)" --check

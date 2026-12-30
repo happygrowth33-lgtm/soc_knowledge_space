@@ -486,7 +486,7 @@ def render(db):
             body += jump("retest",k,"Follow-up · "+outcomes[k]["retest_status"])
         decision = query("select state from v8_status where id=?",k)[0][0]
         label = revalidation.LABELS[decision]
-        body += f'<aside><b>V8 · {label}</b> · <a href="sdd.html#{e(k)}">Change details</a>'
+        body += f'<aside><b>V8 · {label}</b> · <a href="sdd.html#{e(k)}">Change details</a> · <a href="physical.html#req/{e(k)}">Physical design &amp; PPA</a>'
         for path,kind,detail in query("select path,kind,detail from v8_impact where id=? order by path",k):
             body += f'<p>{e(kind)} · <code>{e(path)}</code> {e(detail)}</p>'
         for test,result,validity in query("select test,outcome,validity from v8_result where id=? order by test",k):

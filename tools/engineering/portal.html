@@ -30,7 +30,7 @@ footer{font-size:13px;color:var(--muted);margin:26px 0}
 </style></head>
 <body>
 <header><div class="top"><strong>SoC Engineering &nbsp;·&nbsp; V10</strong>
-<div><a href="index.html">Knowledge Space</a><a href="sdd.html">SDD tracker</a><a href="wiki/Engineering.md">Guide</a></div></div></header>
+<div><a href="index.html">Knowledge Space</a><a href="sdd.html">SDD tracker</a><a href="physical.html">V10.1 · PPA</a><a href="wiki/Engineering.md">Guide</a></div></div></header>
 <main><nav id="tabs" aria-label="Engineering views"></nav><div id="panel"></div>
 <footer>Offline snapshot · A successful run applies to the linked build and workload. Original review decisions are preserved.</footer></main>
 <script>
@@ -88,7 +88,7 @@ function requirementPage(id){
     const links=d.links.filter(x=>x.requirement===r.id);
     $('target').innerHTML='<h3>'+esc(r.id)+' · '+esc(r.title)+'</h3><p>'+[r.ard,r.soc,r.subsystem,r.ip,r.verification].map(x=>link('wiki/trace/'+x+'.md',x)).join(' → ')+'</p>'+
       '<p>'+r.plans.split(', ').map(x=>link('index.html#ma/'+x,x)).join(' · ')+'</p><p>Original review '+tag(r.verification_status)+' &nbsp; '+chip(r.fpga_status)+' &nbsp; Retest '+tag(r.retest)+'</p>'+
-      '<p>'+link('sdd.html#'+r.id,'SDD review')+' · '+link('index.html#fpga/'+r.id,'Board evidence')+'</p>'+
+      '<p>'+link('physical.html#req/'+r.id,'Physical design & PPA')+' · '+link('sdd.html#'+r.id,'SDD review')+' · '+link('index.html#fpga/'+r.id,'Board evidence')+'</p>'+
       (links.length?links.map(l=>go('eco',l.eco)+' · '+esc(l.relation)).join(' &nbsp; '):'');
     $('checks').innerHTML=card('Linked RTL versions',table(['Scope','Version','Basis'],vers.map(x=>{const v=d.versions.find(t=>t.id===x.version);return [esc(v.scope),go('rtl',v.label),esc(x.basis)]})))+
       card('Build history',buildTable(d.history.filter(x=>scope.includes(x.build))))+card('Regression attempts',jobTable(d.attempts.filter(x=>scope.includes(x.build))))+

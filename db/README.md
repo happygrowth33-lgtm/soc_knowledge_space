@@ -1,5 +1,7 @@
 # SoC status database
 
+**Schema 13 · V10.1** adds a [physical inventory](physical.sql) for the NPU and HBF, including stage reports, build inputs, memory capacity, gaps and change comparisons. See [SQL queries](physical_queries.sql) and the [counting rules](../physical/README.md). Use `ppa_die_totals` or `ppa_package_totals` for totals and `ppa_trace` for relationships.
+
 [View the V10 ER diagrams and example queries](../architecture/database_erd.md). The [proposed integration tables](../integrations/README.md) belong to a separate private store.
 
 **Schema 12 · V10** joins the existing microarchitecture allocations to RTL versions, configured builds, run attempts, engineering changes and physical evidence. See [engineering schema](engineering.sql), [example queries](engineering_queries.sql) and [build procedure](../wiki/Engineering.md). The SQLite file is regenerated. Keep source records in `engineering/`. `eng_release_trace` is one row per IP, while `eng_history` is one row per configured build.

@@ -1,5 +1,9 @@
 # 변경 이력
 
+## V10.1 · Package inventory and physical evidence
+
+Added the [physical design inventory](physical/index.md) from the design revision `0b531130a9` and the associated [English dashboard](../physical.html). The database distinguishes replicated logic, hard children, memory and uncounted work. It retains the original review status and separately reports V10 build comparisons.
+
 ## 2026-12-30 · V10 architecture and integration proposal
 
 Published the [Korean report](../reports/V10.0/README.md), [editable diagrams](../diagrams/README.md) and [enterprise integration design](Integration.md). The schema and verification decisions are unchanged. The new design describes a read-only pilot and keeps private records separate from the distributed snapshot.

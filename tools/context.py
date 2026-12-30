@@ -76,12 +76,35 @@ def collect(db, key, full=False):
             order by id""", key.removeprefix("gds:"))
     entries = rows("select * from hbf_inventory where id=?",key)
     incoming=rows('select * from sync_requirement where id=?', key)
-    if not ids and not entries and not incoming:
+    scope = {"PPA":None,"PPA-compute":"compute","PPA-base":"base"}
+    physical = rows("select * from ppa_block_status where ?1 in (block,design_key,target)",key)
+    if not ids and not entries and not incoming and not physical and key not in scope:
         raise ValueError("No matches for "+key)
     context = {"query":key, "snapshot":dict(db.execute("select key,value from metadata")),
                "citation_matches":rows("select * from basis_link where locator=? order by subject",key),
                "source_match":entries, "goals":{}, "subsystems":{}, "requirements":[]}
     context["sync_snapshot"] = rows("select * from sync_snapshot")[0]
+    if physical or key in scope:
+        die = scope.get(key)
+        block = physical[0]["block"] if physical else None
+        inventory = context["physical_inventory"] = {
+            "source":rows("select * from ppa_package")[0],
+            "package":rows("select * from ppa_package_totals")[0],
+            "dies":rows("select * from ppa_die_totals where ?1 is null or die=?1 order by die",die),
+            "memory":rows("select * from ppa_memory_totals where ?1 is null or die=?1 order by die",die),
+            "exclusions":rows("select * from ppa_exclusion order by name"),
+            "blocks":rows("""select * from ppa_inventory where (?1 is null or die=?1)
+                      and (?2 is null or block=?2) order by die,die_cells desc""",die,block),
+            "gaps":rows("select * from ppa_gap_estimate where ?1 is null or die=?1 order by id",die),
+        }
+        if physical:
+            inventory["layout"]=physical[0]
+            inventory["phases"]=rows("select * from ppa_stage where block=? order by phase",block)
+            inventory["corners"]=rows("select * from ppa_corner where block=? order by corner",block)
+            inventory["parent_context"]=rows("select * from ppa_parent_context where block=? order by parent,requirement",block)
+            inventory["links"]=rows("select * from ppa_link where block=? order by requirement,rtl",block)
+        elif die is None:
+            inventory["reference_only"]=rows("select * from ppa_unplaced order by block")
     if incoming:
         context["sync_requirement"]=incoming[0]
         context["versions"]=rows("select * from sync_version where id=? order by repo,version",key)
@@ -135,6 +158,12 @@ def collect(db, key, full=False):
             item["archive"]=rows("""select l.build,a.label,a.key,a.generation,a.sha256 from eng_archive a
                 join eng_storage_link l on l.archive=a.label join eng_build_scope s using(build)
                 where s.requirement=? order by l.build,a.label""",k)
+        item["ppa"]=rows("""select * from ppa_inventory where block in
+                  (select block from ppa_link where requirement=?) order by die,block""",k)
+        item["ppa_parent_context"]=rows("select * from ppa_parent_context where requirement=? order by parent,block",k)
+        item["ppa_gap_candidates"]=rows("""select g.*,c.plan from ppa_gap_estimate g
+                  join ppa_candidate c on g.id=c.gap where c.requirement=? order by g.id""",k)
+        item["ppa_changes"]=rows("select * from ppa_change_trace where requirement=? order by id",k)
         item["experiments"] = rows("select * from requirement_run where requirement=? order by run_date desc,id",k)
         item["fpga"] = rows("select fpga_status,board_runs,builds,strongest_coverage from fpga_status where id=?",k)[0]
         item["fpga"]["evidence"] = rows("select * from fpga_evidence where requirement=? order by latest desc,probe",k)

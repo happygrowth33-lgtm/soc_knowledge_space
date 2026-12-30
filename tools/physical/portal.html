@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Physical design &amp; PPA · SoC Knowledge Space</title>
+<style>
+:root{--navy:#102c41;--muted:#50687b;--green:#006e60;--line:#d6e1e8;--teal:#038776;--blue:#3765a6;--amber:#87500b}
+*{box-sizing:border-box}body{margin:0;color:var(--navy);background:#f1f5f7;font:14px/1.5 system-ui,sans-serif;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+main,.top{max-width:1450px;margin:auto;padding:0 32px}header{background:var(--navy);color:#fff}.top,.line,nav,.filter{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.top{padding-block:16px}.top strong{font-size:17px}.top a{color:#d2ecec}.mark{border:2px solid #75dcca;padding:3px;display:grid;grid-template-columns:10px 5px;gap:3px;border-radius:4px}.mark i{height:14px;background:#a5f1de}.mark i+i{background:#fff}.grow{flex:1}
+a{color:var(--green);text-underline-offset:3px}button,input,select{font:inherit;color:inherit;cursor:pointer;border:1px solid #beccd7;border-radius:7px;background:#fff;padding:8px 13px;max-width:100%}button:hover,a:hover{color:var(--teal)}:focus-visible{outline:3px solid #258fc5;outline-offset:2px}
+h1,h2,h3,p{margin:0}h1{font-size:29px;letter-spacing:-.8px}h2{font-size:19px;letter-spacing:-.3px}h3{font-size:15px;margin:13px 0 7px}p{margin:6px 0}small,.muted{color:var(--muted);font-size:13px}code{font:13px ui-monospace,monospace}main{padding-block:22px 40px}
+.cards{display:grid;grid-template-columns:1.1fr 1fr 1fr .74fr;gap:12px;margin:18px 0}
+.card,article,.box,.band{padding:17px 19px;border-radius:11px;border:1px solid var(--line);background:white;min-width:0}
+.card{text-align:left;overflow:hidden}.card strong{font-size:clamp(19px,2vw,29px);display:block;letter-spacing:-.5px;margin:4px 0}.card span,.card small{display:block}
+.card:first-child{background:var(--navy);color:#fff}.card:first-child small{color:#bbd5e4}.card:last-child strong{color:var(--amber)}
+.band{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);gap:32px}.bar{height:15px;border-radius:4px;display:flex;overflow:hidden;background:#dae6eb;margin:11px 0}.bar i{background:var(--teal)}.bar i+i{background:var(--blue)}.dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;background:var(--teal)}.blue{background:var(--blue)}
+nav{margin:17px 0;gap:6px}nav button{background:transparent;border:0;font-weight:600;padding:8px 12px;color:#475e70}nav button[aria-pressed=true]{background:var(--navy);color:white}
+.filter{gap:8px;margin-bottom:13px}.filter input{min-width:180px;flex:1;cursor:text}
+.split{display:grid;grid-template-columns:minmax(300px,36%) minmax(0,1fr);gap:16px;align-items:start}
+.box{padding:0;overflow:hidden;position:sticky;top:10px}#count{padding:11px 16px;color:var(--muted);font-size:13px}#list{overflow:auto;max-height:66vh;position:relative}.item{display:block;border:0;border-radius:0;border-top:1px solid var(--line);width:100%;padding:12px 16px;text-align:left}.item .line{gap:5px;justify-content:space-between}.item small{display:block;margin-top:4px}.item[aria-pressed=true]{background:#e6f5f1;box-shadow:inset 4px 0 var(--teal)}.item b{font-size:14px}
+.badge{display:inline-block;background:#e4f3ef;color:var(--green);font-size:12px;padding:3px 8px;border-radius:5px;font-weight:600}.warn{background:#fff2d9;color:var(--amber)}.note{background:#eff4f8;border-radius:6px;padding:9px 12px;margin:10px 0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}.stats div{background:#f1f6f8;border-radius:7px;padding:9px 12px}.stats b{display:block;font-size:17px}
+details{border-top:1px solid var(--line);padding:12px 0;margin-top:4px}summary{font-weight:650;cursor:pointer}details>p{font-size:13px}.scroll{overflow:auto;margin:9px 0}
+table{border-collapse:collapse;font-size:13px;text-align:left;min-width:100%}th{color:var(--muted);background:#f1f5f8}th,td{padding:7px 10px;vertical-align:top;border-bottom:1px solid #e3ebef;overflow-wrap:normal}td:first-child{min-width:88px}td code{overflow-wrap:anywhere}tr:last-child td{border:0}.chip{border:1px solid #bcd9d4;padding:3px 8px;font-size:13px;border-radius:5px;color:var(--green);text-decoration:none;display:inline-block;margin:2px 2px 2px 0}.chip:hover{background:#eef8f5}
+.chart{margin:13px 0}.chart b{font-size:13px}.rail{height:8px;background:#e6eef1;border-radius:3px;margin:5px 0;overflow:hidden}.rail i{display:block;height:100%;background:var(--teal)}footer{margin-top:19px;color:var(--muted);font-size:13px}
+@media(max-width:960px){.cards{grid-template-columns:1fr 1fr}.band{grid-template-columns:1fr;gap:10px}.split{grid-template-columns:minmax(0,1fr)}.box{position:static}#list{max-height:240px}main,.top{padding-inline:16px}}
+@media(max-width:580px){.cards{gap:7px}.card,article,.band{padding:12px}.card small{font-size:12px}.stats{grid-template-columns:1fr 1fr}.card strong{font-size:17px}h1{font-size:24px}.top{gap:8px}.top strong{font-size:15px}.filter input{flex-basis:100%}nav{gap:2px}nav button{padding:6px 8px}.stats div{min-width:0}.stats b{font-size:15px}.top .grow{display:none}.top a{font-size:12px}}
+</style></head>
+<body>
+<header><div class="top"><div class="mark" aria-hidden="true"><i></i><i></i></div><strong>SoC Knowledge Space</strong><span> / &nbsp; V10.1</span><span class="grow"></span><a id="sdd">SDD trace</a><a id="history">Build history</a><a id="wiki">LLM wiki</a><a id="db" download>SQLite ↓</a></div></header>
+<main>
+<div class="line"><h1>Physical design &amp; PPA</h1><span class="grow"></span><small id="pin"></small></div>
+<p class="muted">Block estimates for two compute dies and four HBF base dies. Full-die routing remains open.</p>
+<div class="cards" id="cards"></div><div class="band" id="band"></div>
+<nav id="tabs" aria-label="Physical views"></nav>
+<div class="filter"><input type="search" id="q" aria-label="Search design" placeholder="Block, IP, plan, RTL file or build"><select id="stage" aria-label="Implementation stage"></select><button id="reset">Reset</button><button id="export">Export CSV ↓</button></div>
+<div class="split"><section class="box"><div id="count" aria-live="polite"></div><div id="list"></div></section><article id="detail" aria-live="polite"></article></div>
+<footer>ASAP7 is a predictive technology. Cell area omits routing whitespace and hard macros. A dash means no result in the selected source. Timing and power remain specific to each configuration.</footer>
+</main>
+<script type="application/json" id="physical-data">__PPA__</script>
+<script>
+'use strict';
+const $=k=>document.getElementById(k),d=JSON.parse($('physical-data').textContent);
+const peer=false;
+const base='https://github.com/happygrowth33-lgtm/',rev=d.package[0].design_commit;
+const gds=base+'Anthropic_concept_to_gds/blob/'+rev+'/',ks=base+'soc_knowledge_space/blob/main/';
+const eng=peer?ks+'wiki/V10.md':'engineering.html',sdd=peer?'index.html#sdd/':'sdd.html#';
+$('history').href=eng;$('sdd').href=peer?'index.html#sdd/need/ecc':'sdd.html';
+$('wiki').href=(peer?ks:'')+'wiki/physical/index.md';$('db').href=peer?'physical.sqlite':'db/soc.sqlite';
+const esc=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const num=(x,dp=0)=>x==null?'—':x.toLocaleString('en-US',{maximumFractionDigits:dp});
+const pct=x=>x==null?'—':num(x*100,2)+'%';
+const link=(url,txt,cls='')=>`<a class="${cls}" href="${esc(url)}">${esc(txt)}</a>`;
+const chip=(url,txt)=>link(url,txt,'chip');
+const src=(file,txt=file)=>link(gds+file,txt);
+const badge=(s,warn=false)=>`<span class="badge ${warn?'warn':''}">${esc(s)}</span>`;
+const table=(headers,rows)=>rows.length?`<div class="scroll"><table><thead><tr>${headers.map(v=>'<th>'+v+'</th>').join('')}</tr></thead><tbody>${rows.map(r=>'<tr>'+r.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')}</tbody></table></div>`:'<p class="muted">No record for this scope.</p>';
+const stats=pairs=>`<div class="stats">${pairs.map(([k,v])=>`<div><small>${esc(k)}</small><b>${esc(v)}</b></div>`).join('')}</div>`;
+const section=(title,body,open=false)=>`<details ${open?'open':''}><summary>${esc(title)}</summary>${body}</details>`;
+const byID=new Map(d.profiles.map(r=>[r.id,r])), blocks=new Map(d.blocks.map(b=>[b.block,b])), dies=new Map(d.dies.map(t=>[t.die,t]));
+const blockLink=k=>chip('#block/'+blocks.get(k).design_key,k);
+const ipLink=id=>chip(peer&&byID.get(id).implementation==='unassessed'?ks+'wiki/trace/'+byID.get(id).ip+'.md':sdd+id,id);
+const planLink=mid=>chip(peer?'index.html#sdd/'+mid:'index.html#ma/'+mid,mid);
+const byBlock=(rows,b)=>rows.filter(r=>r.block===b.block);
+const total=d.totals[0],npu=dies.get('compute'),hbf=dies.get('base');
+$('pin').innerHTML=esc(d.package[0].technology)+' · '+src('tools/block_status/stages.json',rev.slice(0,9)+' ↗');
+function card(title,value,caption,view){
+ return `<button class="card" data-target="${view}"><span>${title}</span><strong>${value}</strong><small>${caption}</small></button>`
+}
+$('cards').innerHTML=card('Package · known cells',num(total.standard_cells),'Standard cells · six logic dies','package')+
+ d.dies.map(t=>card(t.title,num(t.die_cells),t.copies+' dies × '+t.types+' block types per die',t.die)).join('')+
+ card('Uncounted items',total.gaps,npu.gaps+' compute · '+hbf.gaps+' base die','gaps');
+$('band').innerHTML=`<div><b>Share of package cells</b><div class="bar"><i style="width:${100*npu.package_cells/total.standard_cells}%"></i><i style="flex:1"></i></div>
+ <div class="line"><span><i class="dot"></i>NPU · ${pct(npu.package_cells/total.standard_cells)}</span><span><i class="dot blue"></i>HBF · ${pct(hbf.package_cells/total.standard_cells)}</span></div></div>
+ <div><b>Source comparison</b><p>${['Matched','Changed','Unknown'].map(v=>badge(d.blocks.filter(b=>b.freshness===v).length+' '+v.toLowerCase(),v==='Changed')).join(' ')}</p><small>Build input files vs. design snapshot</small></div>`;
+const chart=(name,value,limit)=>`<div class="chart"><div class="line"><span>${esc(name)}</span><span class="grow"></span><b>${num(value)} · ${pct(value/limit)}</b></div><div class="rail"><i style="width:${100*value/limit}%"></i></div></div>`;
+function dieView(t){
+ const m=d.memory.find(r=>r.die===t.die);
+ return `<h2>${esc(t.title)}</h2><p>${num(t.die_cells)} cells per die × ${t.copies} dies = <b>${num(t.package_cells)}</b></p>`+
+ stats([['Outline · mm²',num(t.outline_mm2,3)],['Known cell area · mm²',num(t.known_cell_um2/1e6,3)],['Leaf macros per die',num(t.leaf_macros)],['Reported block types',t.types],['Uncounted items',t.gaps],[m.basis+' · bits',num(m.bits_per_die)]])+
+ `<p class="muted">${t.missing_areas?'HBM controller cell area is unavailable. ':''}${m.basis} capacity covers ${num(m.units)} units per die. HBF logical widths and NPU physical RAM widths have different scopes.</p>
+ <h3>Standard cells by function</h3>`+d.functions.filter(g=>g.die===t.die).map(g=>chart(g.function,g.die_cells,t.die_cells)).join('')+
+ `<button data-target="${t.die}">Explore ${t.types} blocks →</button>`;
+}
+function stepTrace(rows){
+ return table(['Phase','Cells','Macros','Cell µm²','Setup WS ps','Hold WS ps','Setup TNS ps','Hold TNS ps','Tool mW','Macro µm²','Utilization','DRC'],
+ rows.map(s=>[src(s.report,s.phase),num(s.cells),num(s.macros),num(s.cell_um2,2),num(s.setup_ws_ps,2),num(s.hold_ws_ps,2),num(s.setup_tns_ps,2),num(s.hold_tns_ps,2),num(s.power_w==null?null:1000*s.power_w,3),num(s.macro_um2,2),pct(s.utilization),num(s.drc)]))
+}
+function trace(ids){
+ return table(['IP requirement','Micro Architecture','Review'],[...new Set(ids)].map(id=>{
+  const r=byID.get(id);
+  return [ipLink(id)+'<br>'+esc(r.title),d.plans.filter(a=>a.requirement===id).map(a=>planLink(a.plan)).join(' '),
+  esc(r.implementation)+' · '+esc(r.verdict)+'<br>'+num(r.evidence_count)+' evidence records']
+ }))
+}
+function blockView(b){
+ const ps=byBlock(d.placements,b),stages=byBlock(d.stages,b),sign=byBlock(d.corners,b),files=byBlock(d.files,b),
+ links=byBlock(d.links,b),inherited=byBlock(d.parents,b),kids=d.children.filter(c=>c.parent===b.block),parents=d.children.filter(c=>c.child===b.block);
+ const caption=ps.length?'Reported own cells per instance':'Reference layout · no package allocation';
+ return `<div class="line">${badge(b.stage)}${badge('Inputs · '+b.freshness,b.freshness!=='Matched')}</div>
+ <h2>${esc(b.block)}</h2><p>${esc(b.description)}</p><small>${esc(caption)} · ${src(b.report,b.size_phase)}</small>`+
+ stats([['Standard cells',num(b.cells)],['Leaf macros',num(b.leaf_macros)],['Hard children',num(b.hard_children)],['Cell area · µm²',num(b.cell_um2,2)],['Outline · µm²',num(b.outline_um2,2)],['Utilization',pct(b.utilization)]])+
+ (ps.length?table(['Allocation','Copies / die','Cells / die','Package cells'],ps.map(p=>[esc(dies.get(p.die).title)+'<br>'+esc(p.function),num(p.copies),num(p.copies*b.cells),num(p.copies*b.cells*dies.get(p.die).copies)])):'')+
+ (b.notes||b.review?`<p class="note">${esc(b.notes)} ${esc(b.review)}</p>`:'')+
+ `<p>${parents.map(x=>'Inside '+blockLink(x.parent)).join(' ')} ${kids.map(x=>blockLink(x.child)+' × '+x.copies).join(' ')}</p>
+ <h3>Timing, power and physical checks</h3>`+
+ stats([['TT Fmax · MHz',num(b.tt_mhz,1)],['SS Fmax · MHz',num(b.ss_mhz,1)],['TT busy · mW',num(b.busy_mw,3)],['Setup WNS · TT ps',num(b.setup_wns_ps,2)],['Hold WNS · TT ps',num(b.hold_wns_ps,2)],['Routing DRC',num(b.drc)]])+
+ `<p>Stage clock estimate ${num(b.estimated_mhz,1)} MHz · Quick power estimate ${num(b.quick_mw,2)} mW</p>
+ <p>LVS · ${src('docs/parts/gds_section.md',b.lvs)} &nbsp; GDS · ${b.gds?src(b.gds,'Same-name artifact ↗'):'No matching file'}</p>
+ <small>File availability does not establish signoff. Busy power and tool estimates use different activity assumptions.</small>`+
+ section('Synthesis, placement, CTS and route reports · '+stages.length,stepTrace(stages)+'<small>WS and TNS are from each tool stage. Corner results use the separate timing checks below.</small>')+
+ section('Corner checks · '+sign.length,table(['Corner','Setup WNS ps','Hold WNS ps','MHz','Busy mW','Idle mW','Full RAM mW','Period ps'],sign.map(c=>[c.corner,num(c.setup_wns_ps,2),num(c.hold_wns_ps,2),num(c.fmax_mhz,1),num(c.busy_mw,2),num(c.idle_mw,2),num(c.full_memory_mw,2),num(c.period_ps,2)])))+
+ section('Memory and capacity',table(['Basis','Memory','Units','Words × bits','Bits each block'],byBlock(d.ram,b).map(m=>[m.basis,src(m.source,m.name),num(m.quantity),num(m.words)+' × '+m.bits,num(m.words*m.bits*m.quantity)])))+
+ section('Requirements and plans · '+new Set(links.map(x=>x.requirement)).size,
+ '<p>Physical scope can include enclosing blocks. Linked requirements share the hardware.</p>'+trace(links.map(x=>x.requirement))+
+ table(['IP','RTL','Relation'],links.filter(l=>l.rtl).map(l=>[esc(l.requirement),src(l.rtl),esc(l.relation)])))+
+ (inherited.length?section('Via enclosing blocks · '+inherited.length,
+ '<p>Containment provides design context only. These links do not verify this block.</p>'+
+ table(['Parent','Requirement'],inherited.map(i=>[blockLink(i.parent),ipLink(i.requirement)]))):'')+
+ section('Build provenance · '+files.length+' inputs',`<p><code>${esc(b.run)}</code></p><p>Placement source · ${src('results/floorplan_check.json',b.floorplan_run)}</p>`+
+ (files.length?'<p>'+src('results/layout_runs/'+b.run+'/sources.json','Build manifest')+'</p>':'')+
+ table(['Path','Build SHA-256','Design SHA-256'],files.map(f=>[f.design_sha256?src(f.path):esc(f.path),'<code>'+esc(f.build_sha256)+'</code>',f.design_sha256?'<code>'+esc(f.design_sha256)+'</code>':'Missing'])))+
+ (b.block==='hbf_rd_dir'?chip('#change/P-01','Compare P-01 builds'):'');
+}
+function gapView(x){
+ const a=d.suggestions.find(y=>y.gap===x.id);
+ return badge('Outside the cell total',true)+'<h2>'+esc(x.title)+'</h2><p>'+esc(dies.get(x.die).title)+' · '+esc(x.scope)+'</p>'+
+ stats([['Copies per die',x.copies],['Budget per unit · mm²',num(x.budget_mm2,5)],['Required · mm²',num(x.required_mm2,5)],['Reserved · mm²',num(x.reserved_mm2,5)],['Logic only · mm²',num(x.logic_mm2,5)],['Scenario · cells each',num(x.scenario_cells)]])+
+ '<p class="note">'+(x.scenario_cells?'Illustration using '+num(x.cells_per_mm2)+' cells/mm² from this die’s reported logic. '+(x.id==='mcu'?'The MCU budget is an upper limit. ':'')+'Actual density is unknown.':'No separate logic budget. A cell estimate would mix logic and other area.')+'</p>'+
+ '<p>'+src(x.source,'Floorplan budget')+' · '+esc(x.rationale)+'</p><h3>Candidate for review</h3><p>This proposed link does not count as implementation evidence.</p>'+ipLink(a.requirement)+planLink(a.plan);
+}
+const trialTable=ids=>table(['Run','Period ps','Setup ps','Hold ps','Setup TNS ps','DRC','Electrical'],
+ d.trials.filter(t=>ids.includes(t.build)).map(t=>[link((peer?ks:'')+t.report,t.build+' · '+t.corner),num(t.period_ps),num(t.setup_ps,3),num(t.hold_ps,3),num(t.setup_tns_ps,3),link((peer?ks:'')+t.routing_report,num(t.drc)),num(t.electrical)]));
+const buildLink=id=>chip('#build/'+id,id);
+const delta=x=>(x>0?'+':'')+num(x,3);
+function changeView(c){
+ const impact=d.impact.filter(i=>i.change_id===c.id);
+ return badge(c.kind)+'<h2>'+esc(c.id)+' · '+esc(c.block)+'</h2><p>'+esc(c.cause)+'</p><p>'+esc(c.description)+'</p>'+
+ table(['Measure',buildLink(c.before_id),buildLink(c.after_id),'Change'],[
+ ['Routed instances',num(c.before_instances),num(c.after_instances),delta(c.delta_instances)],
+ ['Outline µm²',num(c.before_um2),num(c.after_um2),delta(c.delta_um2)]])+
+ '<p class="note">'+(c.delta_instances==null?'No comparable pair of routed builds.':'Routed instances and catalog standard cells use different counting rules. Regression links do not attribute this change to individual requirements.')+'</p>'+
+ (c.delta_instances==null?'':trialTable([c.before_id,c.after_id]))+'<p><b>Residual risk</b> · '+esc(c.residual_risk)+'</p>'+
+ '<h3>Review scope</h3>'+table(['Requirement','Relation'],impact.map(i=>[ipLink(i.requirement),esc(i.relation)]))+trace(impact.map(i=>i.requirement));
+}
+function buildView(b){
+ const power=d.power.filter(x=>x.build===b.id);
+ return badge(b.stage)+' '+badge('V10 inputs · '+b.inputs_match,b.inputs_match!=='matched')+
+ '<h2>'+esc(b.id)+'</h2><p>'+esc(b.block)+' · '+esc(b.variant)+' · '+esc(b.rtl)+'</p>'+
+ stats([['Synthesis cells',num(b.synth_cells)],['Synthesis µm²',num(b.synth_area_um2,2)],['Routed instances',num(b.routed_instances)],['Outline · µm²',num(b.area_um2,2)],['Utilization · %',num(b.utilization_pct,2)],['Selected route',b.selected==null?'—':b.selected?'Yes':'No']])+
+ '<p class="muted">Build SHA-256 · <code>'+esc(b.build_sha256||'—')+'</code></p><p>These experiments are separate from the package baseline.</p>'+
+ (b.stage==='routed'?trialTable([b.id]):'')+
+ (power.length?'<h3>Power samples</h3><p>'+esc(power[0].method)+' · '+esc(power[0].activity_method)+' · '+esc(power[0].provenance)+'</p>'+
+ table(['Sample','Corner','MHz','mW','Source'],power.map(x=>[esc(x.record_key),x.corner,num(x.frequency_hz/1e6),num(x.total_mw,3),esc(x.source)])):'')+
+ '<h3>Linked review scope</h3>'+trace(d.coverage.filter(c=>c.build===b.id).map(c=>c.requirement))+
+ d.changes.filter(c=>[c.before_id,c.after_id].includes(b.id)).map(c=>chip('#change/'+c.id,c.id)).join('');
+}
+const modes={package:'Package',compute:'NPU blocks',base:'HBF blocks',all:'All layouts',gaps:'Uncounted',changes:'Changes',builds:'Builds'};
+const terms=ids=>ids.map(id=>{
+ const r=byID.get(id);
+ return [id,r.ard,r.soc,r.subsystem,r.ip,r.title,r.verification,...d.plans.filter(y=>y.requirement===id).map(y=>y.plan)].join(' ');
+}).join(' ');
+const entry=(id,title,info,value,render,row,search='')=>({id,title,info,value,render,row,search:[id,title,info,search].join(' ').toLowerCase()});
+function layouts(die){
+ return d.blocks.flatMap(b=>{
+  const ps=byBlock(d.placements,b),p=ps.find(p=>p.die===die);
+  if(die&&!p)return [];
+  const links=byBlock(d.links,b),desc=p?p.function+' · ×'+num(p.copies):ps.length?ps.map(p=>p.function).join(' / '):'Reference only';
+  return [entry('block/'+b.design_key,b.block,b.stage+' · '+desc,num(p?p.copies*b.cells:b.cells),()=>blockView(b),
+   {...b,...(p?{die,function:p.function,per_die:p.copies,die_cells:p.copies*b.cells}:{})},
+   [b.module,b.target,b.description,b.run,b.freshness,...links.map(l=>l.rtl),terms(links.concat(byBlock(d.parents,b)).map(l=>l.requirement)),...byBlock(d.files,b).map(f=>f.path)].join(' '))];
+ }).sort((a,b)=>(b.row.die_cells??b.row.cells)-(a.row.die_cells??a.row.cells));
+}
+const views={
+ package:d.dies.map(t=>entry('die/'+t.die,t.title,t.types+' types · '+t.copies+' dies',num(t.die_cells),()=>dieView(t)+section('Outside the package total',table(['Scope','Treatment'],d.excluded.map(x=>[esc(x.name),esc(x.scope)]))),t)),
+ compute:layouts('compute'),base:layouts('base'),all:layouts(),
+ gaps:d.gaps.map(x=>entry('gap/'+x.id,x.title,dies.get(x.die).title+' · '+x.copies+' per die','',()=>gapView(x),x,terms(d.suggestions.filter(a=>a.gap===x.id).map(a=>a.requirement)))),
+ changes:d.changes.map(c=>entry('change/'+c.id,c.id+' · '+c.block,c.kind,delta(c.delta_instances),()=>changeView(c),c,terms(d.impact.filter(x=>x.change_id===c.id).map(x=>x.requirement)))),
+ builds:d.builds.map(b=>entry('build/'+b.id,b.id,b.stage+' · '+b.block,b.selected?'Selected':'',()=>buildView(b),b,b.rtl+' '+terms(d.coverage.filter(x=>x.build===b.id).map(x=>x.requirement))))
+};
+let view='package',selected='',visible=[],focusIDs=null;
+function show(){
+ const q=$('q').value.toLowerCase().trim(),stage=$('stage').value;
+ visible=views[view].filter(x=>(focusIDs?focusIDs.has(x.id):x.search.includes(q))&&(!stage||x.row.stage===stage));
+ if(!visible.some(x=>x.id===selected))selected=visible[0]?.id||'';
+ $('tabs').innerHTML=Object.entries(modes).map(([k,name])=>`<button data-target="${k}" aria-pressed="${k===view}">${name}</button>`).join('');
+ const metric={package:'Cells per die',compute:'Cells per die',base:'Cells per die',all:'Cells per block',changes:'Instance delta'};
+ $('count').textContent=visible.length+' of '+views[view].length+' · '+(metric[view]||modes[view]);
+ $('list').innerHTML=visible.map(x=>`<button class="item" data-key="${esc(x.id)}" aria-pressed="${x.id===selected}"><span class="line"><b>${esc(x.title)}</b><strong>${esc(x.value)}</strong></span><small>${esc(x.info)}</small></button>`).join('');
+ const x=visible.find(x=>x.id===selected);
+ $('detail').innerHTML=x?x.render():'<h2>No matching records</h2><p>Try another view or reset the search. Some requirements have no physical allocation.</p>';
+ $('export').disabled=!x;
+ const active=$('list').querySelector('[aria-pressed=true]');
+ if(active&& (active.offsetTop<$('list').scrollTop||active.offsetTop+active.offsetHeight>$('list').scrollTop+$('list').clientHeight))$('list').scrollTop=active.offsetTop;
+}
+function choose(mode,key='',q=''){
+ view=mode;selected=key;$('q').value=q;$('list').scrollTop=0;
+ const stages=[...new Set(views[view].map(x=>x.row.stage).filter(Boolean))].sort();
+ $('stage').innerHTML='<option value="">All stages</option>'+stages.map(s=>'<option>'+esc(s)+'</option>').join('');
+ $('stage').hidden=!stages.length;
+ $('q').placeholder=view==='package'?'Search all layouts by block, IP, plan or RTL file':'Search '+modes[view].toLowerCase()+' by name or ID';
+ show();
+}
+function route(){
+ let key=location.hash.slice(1);
+ try{key=decodeURIComponent(key)}catch{key=''}
+ focusIDs=null;
+ const [kind,...parts]=key.split('/'),id=parts.join('/');
+ if(kind==='req'||kind==='plan'){
+  const reqs=new Set(kind==='req'?[id]:d.plans.filter(a=>a.plan===id).map(a=>a.requirement));
+  focusIDs=new Set(d.links.filter(l=>reqs.has(l.requirement)).map(l=>'block/'+blocks.get(l.block).design_key));
+  const first=[...focusIDs][0];
+  for(const p of d.parents)if(reqs.has(p.requirement))focusIDs.add('block/'+blocks.get(p.block).design_key);
+  if(!focusIDs.size){
+   d.suggestions.filter(a=>reqs.has(a.requirement)).forEach(a=>focusIDs.add('gap/'+a.gap));
+   if(focusIDs.size)return choose('gaps','',id);
+  }
+  return choose('all',first||'',id);
+ }
+ const mode={block:'all',die:'package',build:'builds',change:'changes',gap:'gaps'}[kind];
+ choose(mode||((Object.hasOwn(modes,key))?key:'package'),key);
+}
+document.addEventListener('click',ev=>{
+ const btn=ev.target.closest('button');
+ if(!btn)return;
+ if(btn.dataset.target){
+  focusIDs=null;choose(btn.dataset.target);history.replaceState(null,'','#'+view);
+ }else if(btn.dataset.key){
+  selected=btn.dataset.key;show();history.replaceState(null,'','#'+encodeURI(selected));
+  if(innerWidth<=960)$('detail').scrollIntoView({block:'start'});
+ }
+});
+$('q').oninput=()=>{focusIDs=null;if(view==='package')choose('all','',$('q').value);else show()};
+$('stage').onchange=show;
+$('reset').onclick=()=>{focusIDs=null;choose(view);history.replaceState(null,'','#'+view)};
+$('export').onclick=()=>{
+ const cols=Object.keys(visible[0].row);
+ const cell=x=>'"'+String(x??'').replaceAll('"','""')+'"';
+ const csv=[cols,...visible.map(x=>cols.map(k=>x.row[k]))].map(row=>row.map(cell).join(',')).join('\r\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
+ a.download='physical-'+view+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+};
+window.addEventListener('hashchange',route);route();
+</script>
+</body></html>

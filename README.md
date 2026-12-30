@@ -1,5 +1,9 @@
 # SoC Knowledge Space
 
+**[V10.1 · Physical design and PPA](wiki/physical/index.md)** · [NPU](wiki/physical/compute.md) · [HBF](wiki/physical/base.md) · [English dashboard](physical.html) · [SQL queries](db/physical_queries.sql)
+
+The block inventory projects **686,868,742 standard cells per compute die** and **28,031,056 per HBF base die**. Two compute dies and four base dies account for **1,485,861,708** cells. See the [counting rules](physical/README.md) for excluded logic, macros and source revisions.
+
 **[Architecture](architecture/README.md)** · [한국어 PDF · V10.0](reports/V10.0/SoC_Knowledge_Space_V10.pdf) · [통합 설계안](wiki/Integration.md) · [Mermaid sources](diagrams/README.md)
 
 Follow a requirement through the [current database](architecture/database_erd.md) or explore the [proposed integrations](architecture/integration_architecture.md). The report covers the V10 snapshot on pages 1–5 and the integration proposal on pages 6–9.
