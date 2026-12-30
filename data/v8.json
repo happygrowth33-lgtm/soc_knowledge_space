@@ -533,7 +533,27 @@
    "runs/2026-12-31-reset/fpga/timing.rpt": "A",
    "runs/2026-12-31-reset/fpga/utilization.rpt": "A",
    "runs/2026-12-31-reset/verilator.log": "A",
-   "runs/2026-12-31-reset/xsim.log": "A"
+   "runs/2026-12-31-reset/xsim.log": "A",
+   "runs/2026-12-31-tile/README.md": "A",
+   "runs/2026-12-31-tile/fpga/MANIFEST": "A",
+   "runs/2026-12-31-tile/fpga/board.log": "A",
+   "runs/2026-12-31-tile/fpga/drc.rpt": "A",
+   "runs/2026-12-31-tile/fpga/inputs.sha256": "A",
+   "runs/2026-12-31-tile/fpga/route.rpt": "A",
+   "runs/2026-12-31-tile/fpga/timing.rpt": "A",
+   "runs/2026-12-31-tile/fpga/utilization.rpt": "A",
+   "runs/2026-12-31-tile/verilator.log": "A",
+   "runs/2026-12-31-tile/xsim.log": "A",
+   "runs/2026-12-31-tileq/README.md": "A",
+   "runs/2026-12-31-tileq/fpga/MANIFEST": "A",
+   "runs/2026-12-31-tileq/fpga/board.log": "A",
+   "runs/2026-12-31-tileq/fpga/drc.rpt": "A",
+   "runs/2026-12-31-tileq/fpga/inputs.sha256": "A",
+   "runs/2026-12-31-tileq/fpga/route.rpt": "A",
+   "runs/2026-12-31-tileq/fpga/timing.rpt": "A",
+   "runs/2026-12-31-tileq/fpga/utilization.rpt": "A",
+   "runs/2026-12-31-tileq/verilator.log": "A",
+   "runs/2026-12-31-tileq/xsim.log": "A"
   }
  },
  "items": {
@@ -715,6 +735,126 @@
      "runs/2026-12-31-reset/xsim.log",
      "variant",
      "kv260-reset"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-tile/README.md",
+     "variant",
+     "kv260-tile"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-tile/fpga/MANIFEST",
+     "variant",
+     "kv260-tile"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-tile/fpga/board.log",
+     "variant",
+     "kv260-tile"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-tile/fpga/drc.rpt",
+     "variant",
+     "kv260-tile"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-tile/fpga/inputs.sha256",
+     "variant",
+     "kv260-tile"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-tile/fpga/route.rpt",
+     "variant",
+     "kv260-tile"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-tile/fpga/timing.rpt",
+     "variant",
+     "kv260-tile"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-tile/fpga/utilization.rpt",
+     "variant",
+     "kv260-tile"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-tile/verilator.log",
+     "variant",
+     "kv260-tile"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-tile/xsim.log",
+     "variant",
+     "kv260-tile"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-tileq/README.md",
+     "variant",
+     "kv260-tileq"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-tileq/fpga/MANIFEST",
+     "variant",
+     "kv260-tileq"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-tileq/fpga/board.log",
+     "variant",
+     "kv260-tileq"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-tileq/fpga/drc.rpt",
+     "variant",
+     "kv260-tileq"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-tileq/fpga/inputs.sha256",
+     "variant",
+     "kv260-tileq"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-tileq/fpga/route.rpt",
+     "variant",
+     "kv260-tileq"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-tileq/fpga/timing.rpt",
+     "variant",
+     "kv260-tileq"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-tileq/fpga/utilization.rpt",
+     "variant",
+     "kv260-tileq"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-tileq/verilator.log",
+     "variant",
+     "kv260-tileq"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-tileq/xsim.log",
+     "variant",
+     "kv260-tileq"
     ]
    ],
    "expected": 0,
@@ -1059,6 +1199,66 @@
      "pass",
      "variant",
      "c448bea6a90fc688b07c0e0d46cc9dea05288beeaeebfbd948548715171aa5a6"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-tile/fpga/board.log",
+     "2026-12-31-tile",
+     "experiment",
+     "KV-005 · KV260",
+     "pass",
+     "variant",
+     "dda9a0077c578a83625d5c1b4009fa4f0b78fd297064f4c91193a3dd770fe2bf"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-tile/verilator.log",
+     "2026-12-31-tile",
+     "experiment",
+     "KV-005 · Verilator",
+     "pass",
+     "variant",
+     "c448bea6a90fc688b07c0e0d46cc9dea05288beeaeebfbd948548715171aa5a6"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-tile/xsim.log",
+     "2026-12-31-tile",
+     "experiment",
+     "KV-005 · XSim",
+     "pass",
+     "variant",
+     "c448bea6a90fc688b07c0e0d46cc9dea05288beeaeebfbd948548715171aa5a6"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-tileq/fpga/board.log",
+     "2026-12-31-tileq",
+     "experiment",
+     "KV-006 · KV260",
+     "pass",
+     "variant",
+     "6005f35b09e42337ce67dbe08e28c6b0072b5685412895c6529a0453f57508ff"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-tileq/verilator.log",
+     "2026-12-31-tileq",
+     "experiment",
+     "KV-006 · Verilator",
+     "pass",
+     "variant",
+     "6f6efff0a558c826b30a3a2faf3d0bb97f6218dc5a820bc9c624fab7da74bf3f"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-tileq/xsim.log",
+     "2026-12-31-tileq",
+     "experiment",
+     "KV-006 · XSim",
+     "pass",
+     "variant",
+     "6f6efff0a558c826b30a3a2faf3d0bb97f6218dc5a820bc9c624fab7da74bf3f"
     ]
    ],
    "scope": "proposal",
@@ -2266,6 +2466,126 @@
      "runs/2026-12-31-reset/xsim.log",
      "variant",
      "kv260-reset"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-tile/README.md",
+     "variant",
+     "kv260-tile"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-tile/fpga/MANIFEST",
+     "variant",
+     "kv260-tile"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-tile/fpga/board.log",
+     "variant",
+     "kv260-tile"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-tile/fpga/drc.rpt",
+     "variant",
+     "kv260-tile"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-tile/fpga/inputs.sha256",
+     "variant",
+     "kv260-tile"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-tile/fpga/route.rpt",
+     "variant",
+     "kv260-tile"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-tile/fpga/timing.rpt",
+     "variant",
+     "kv260-tile"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-tile/fpga/utilization.rpt",
+     "variant",
+     "kv260-tile"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-tile/verilator.log",
+     "variant",
+     "kv260-tile"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-tile/xsim.log",
+     "variant",
+     "kv260-tile"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-tileq/README.md",
+     "variant",
+     "kv260-tileq"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-tileq/fpga/MANIFEST",
+     "variant",
+     "kv260-tileq"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-tileq/fpga/board.log",
+     "variant",
+     "kv260-tileq"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-tileq/fpga/drc.rpt",
+     "variant",
+     "kv260-tileq"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-tileq/fpga/inputs.sha256",
+     "variant",
+     "kv260-tileq"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-tileq/fpga/route.rpt",
+     "variant",
+     "kv260-tileq"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-tileq/fpga/timing.rpt",
+     "variant",
+     "kv260-tileq"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-tileq/fpga/utilization.rpt",
+     "variant",
+     "kv260-tileq"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-tileq/verilator.log",
+     "variant",
+     "kv260-tileq"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-tileq/xsim.log",
+     "variant",
+     "kv260-tileq"
     ]
    ],
    "expected": 5,
@@ -2636,6 +2956,66 @@
      "pass",
      "variant",
      "c448bea6a90fc688b07c0e0d46cc9dea05288beeaeebfbd948548715171aa5a6"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-tile/fpga/board.log",
+     "2026-12-31-tile",
+     "experiment",
+     "KV-005 · KV260",
+     "pass",
+     "variant",
+     "dda9a0077c578a83625d5c1b4009fa4f0b78fd297064f4c91193a3dd770fe2bf"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-tile/verilator.log",
+     "2026-12-31-tile",
+     "experiment",
+     "KV-005 · Verilator",
+     "pass",
+     "variant",
+     "c448bea6a90fc688b07c0e0d46cc9dea05288beeaeebfbd948548715171aa5a6"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-tile/xsim.log",
+     "2026-12-31-tile",
+     "experiment",
+     "KV-005 · XSim",
+     "pass",
+     "variant",
+     "c448bea6a90fc688b07c0e0d46cc9dea05288beeaeebfbd948548715171aa5a6"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-tileq/fpga/board.log",
+     "2026-12-31-tileq",
+     "experiment",
+     "KV-006 · KV260",
+     "pass",
+     "variant",
+     "6005f35b09e42337ce67dbe08e28c6b0072b5685412895c6529a0453f57508ff"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-tileq/verilator.log",
+     "2026-12-31-tileq",
+     "experiment",
+     "KV-006 · Verilator",
+     "pass",
+     "variant",
+     "6f6efff0a558c826b30a3a2faf3d0bb97f6218dc5a820bc9c624fab7da74bf3f"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-tileq/xsim.log",
+     "2026-12-31-tileq",
+     "experiment",
+     "KV-006 · XSim",
+     "pass",
+     "variant",
+     "6f6efff0a558c826b30a3a2faf3d0bb97f6218dc5a820bc9c624fab7da74bf3f"
     ]
    ],
    "scope": "baseline",
@@ -3855,6 +4235,126 @@
      "runs/2026-12-31-reset/xsim.log",
      "variant",
      "kv260-reset"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-tile/README.md",
+     "variant",
+     "kv260-tile"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-tile/fpga/MANIFEST",
+     "variant",
+     "kv260-tile"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-tile/fpga/board.log",
+     "variant",
+     "kv260-tile"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-tile/fpga/drc.rpt",
+     "variant",
+     "kv260-tile"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-tile/fpga/inputs.sha256",
+     "variant",
+     "kv260-tile"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-tile/fpga/route.rpt",
+     "variant",
+     "kv260-tile"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-tile/fpga/timing.rpt",
+     "variant",
+     "kv260-tile"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-tile/fpga/utilization.rpt",
+     "variant",
+     "kv260-tile"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-tile/verilator.log",
+     "variant",
+     "kv260-tile"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-tile/xsim.log",
+     "variant",
+     "kv260-tile"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-tileq/README.md",
+     "variant",
+     "kv260-tileq"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-tileq/fpga/MANIFEST",
+     "variant",
+     "kv260-tileq"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-tileq/fpga/board.log",
+     "variant",
+     "kv260-tileq"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-tileq/fpga/drc.rpt",
+     "variant",
+     "kv260-tileq"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-tileq/fpga/inputs.sha256",
+     "variant",
+     "kv260-tileq"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-tileq/fpga/route.rpt",
+     "variant",
+     "kv260-tileq"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-tileq/fpga/timing.rpt",
+     "variant",
+     "kv260-tileq"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-tileq/fpga/utilization.rpt",
+     "variant",
+     "kv260-tileq"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-tileq/verilator.log",
+     "variant",
+     "kv260-tileq"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-tileq/xsim.log",
+     "variant",
+     "kv260-tileq"
     ]
    ],
    "expected": 10,
@@ -4220,6 +4720,66 @@
      "pass",
      "variant",
      "c448bea6a90fc688b07c0e0d46cc9dea05288beeaeebfbd948548715171aa5a6"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-tile/fpga/board.log",
+     "2026-12-31-tile",
+     "experiment",
+     "KV-005 · KV260",
+     "pass",
+     "variant",
+     "dda9a0077c578a83625d5c1b4009fa4f0b78fd297064f4c91193a3dd770fe2bf"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-tile/verilator.log",
+     "2026-12-31-tile",
+     "experiment",
+     "KV-005 · Verilator",
+     "pass",
+     "variant",
+     "c448bea6a90fc688b07c0e0d46cc9dea05288beeaeebfbd948548715171aa5a6"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-tile/xsim.log",
+     "2026-12-31-tile",
+     "experiment",
+     "KV-005 · XSim",
+     "pass",
+     "variant",
+     "c448bea6a90fc688b07c0e0d46cc9dea05288beeaeebfbd948548715171aa5a6"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-tileq/fpga/board.log",
+     "2026-12-31-tileq",
+     "experiment",
+     "KV-006 · KV260",
+     "pass",
+     "variant",
+     "6005f35b09e42337ce67dbe08e28c6b0072b5685412895c6529a0453f57508ff"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-tileq/verilator.log",
+     "2026-12-31-tileq",
+     "experiment",
+     "KV-006 · Verilator",
+     "pass",
+     "variant",
+     "6f6efff0a558c826b30a3a2faf3d0bb97f6218dc5a820bc9c624fab7da74bf3f"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-tileq/xsim.log",
+     "2026-12-31-tileq",
+     "experiment",
+     "KV-006 · XSim",
+     "pass",
+     "variant",
+     "6f6efff0a558c826b30a3a2faf3d0bb97f6218dc5a820bc9c624fab7da74bf3f"
     ]
    ],
    "scope": "baseline",
@@ -4422,6 +4982,126 @@
      "runs/2026-12-31-reset/xsim.log",
      "variant",
      "kv260-reset"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-tile/README.md",
+     "variant",
+     "kv260-tile"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-tile/fpga/MANIFEST",
+     "variant",
+     "kv260-tile"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-tile/fpga/board.log",
+     "variant",
+     "kv260-tile"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-tile/fpga/drc.rpt",
+     "variant",
+     "kv260-tile"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-tile/fpga/inputs.sha256",
+     "variant",
+     "kv260-tile"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-tile/fpga/route.rpt",
+     "variant",
+     "kv260-tile"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-tile/fpga/timing.rpt",
+     "variant",
+     "kv260-tile"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-tile/fpga/utilization.rpt",
+     "variant",
+     "kv260-tile"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-tile/verilator.log",
+     "variant",
+     "kv260-tile"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-tile/xsim.log",
+     "variant",
+     "kv260-tile"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-tileq/README.md",
+     "variant",
+     "kv260-tileq"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-tileq/fpga/MANIFEST",
+     "variant",
+     "kv260-tileq"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-tileq/fpga/board.log",
+     "variant",
+     "kv260-tileq"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-tileq/fpga/drc.rpt",
+     "variant",
+     "kv260-tileq"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-tileq/fpga/inputs.sha256",
+     "variant",
+     "kv260-tileq"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-tileq/fpga/route.rpt",
+     "variant",
+     "kv260-tileq"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-tileq/fpga/timing.rpt",
+     "variant",
+     "kv260-tileq"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-tileq/fpga/utilization.rpt",
+     "variant",
+     "kv260-tileq"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-tileq/verilator.log",
+     "variant",
+     "kv260-tileq"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-tileq/xsim.log",
+     "variant",
+     "kv260-tileq"
     ]
    ],
    "expected": 8,
@@ -4837,6 +5517,66 @@
      "pass",
      "variant",
      "c448bea6a90fc688b07c0e0d46cc9dea05288beeaeebfbd948548715171aa5a6"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-tile/fpga/board.log",
+     "2026-12-31-tile",
+     "experiment",
+     "KV-005 · KV260",
+     "pass",
+     "variant",
+     "dda9a0077c578a83625d5c1b4009fa4f0b78fd297064f4c91193a3dd770fe2bf"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-tile/verilator.log",
+     "2026-12-31-tile",
+     "experiment",
+     "KV-005 · Verilator",
+     "pass",
+     "variant",
+     "c448bea6a90fc688b07c0e0d46cc9dea05288beeaeebfbd948548715171aa5a6"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-tile/xsim.log",
+     "2026-12-31-tile",
+     "experiment",
+     "KV-005 · XSim",
+     "pass",
+     "variant",
+     "c448bea6a90fc688b07c0e0d46cc9dea05288beeaeebfbd948548715171aa5a6"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-tileq/fpga/board.log",
+     "2026-12-31-tileq",
+     "experiment",
+     "KV-006 · KV260",
+     "pass",
+     "variant",
+     "6005f35b09e42337ce67dbe08e28c6b0072b5685412895c6529a0453f57508ff"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-tileq/verilator.log",
+     "2026-12-31-tileq",
+     "experiment",
+     "KV-006 · Verilator",
+     "pass",
+     "variant",
+     "6f6efff0a558c826b30a3a2faf3d0bb97f6218dc5a820bc9c624fab7da74bf3f"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-tileq/xsim.log",
+     "2026-12-31-tileq",
+     "experiment",
+     "KV-006 · XSim",
+     "pass",
+     "variant",
+     "6f6efff0a558c826b30a3a2faf3d0bb97f6218dc5a820bc9c624fab7da74bf3f"
     ]
    ],
    "scope": "baseline",
@@ -6443,7 +7183,7 @@
  },
  "revision": {
   "design": "92dd1d8558c73d1dc5f15be883d966d068b454da",
-  "knowledge": "9c31a1a6f8f98274ca0406a78de05b7127338716"
+  "knowledge": "3b9e3742d3b8fd797b7d3927297974cf6da03ea5"
  },
  "unmapped": [],
  "version": 8
