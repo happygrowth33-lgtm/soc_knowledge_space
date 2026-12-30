@@ -1,0 +1,8 @@
+RX_PASS seed=1 cycles=4096 plain=2048 numbered=2048 accepted=1268 crc_or_framing=545 cancels=1267 seq_errors=124 paused=470 repeats=373
+RX_PASS seed=2 cycles=4096 plain=2048 numbered=2048 accepted=1256 crc_or_framing=549 cancels=1225 seq_errors=117 paused=523 repeats=373
+RX_PASS seed=3 cycles=4096 plain=2048 numbered=2048 accepted=1264 crc_or_framing=566 cancels=1266 seq_errors=121 paused=501 repeats=373
+RX_PASS seed=4 cycles=4096 plain=2048 numbered=2048 accepted=1287 crc_or_framing=510 cancels=1232 seq_errors=113 paused=494 repeats=373
+RX_PASS seed=5 cycles=4096 plain=2048 numbered=2048 accepted=1278 crc_or_framing=539 cancels=1262 seq_errors=109 paused=490 repeats=373
+RX_PASS seed=6 cycles=4096 plain=2048 numbered=2048 accepted=1268 crc_or_framing=530 cancels=1243 seq_errors=113 paused=514 repeats=373
+RX_PASS seed=7 cycles=4096 plain=2048 numbered=2048 accepted=1286 crc_or_framing=555 cancels=1241 seq_errors=107 paused=488 repeats=373
+RX_PASS seed=8 cycles=4096 plain=2048 numbered=2048 accepted=1256 crc_or_framing=536 cancels=1203 seq_errors=110 paused=534 repeats=373

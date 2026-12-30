@@ -1,5 +1,9 @@
 # 변경 이력
 
+## 2026-12-31 · P0 RTL and pin checks
+
+[Checkpoint 1](P0.md) records independent XSim and Verilator comparisons, a 512-bit CRC timing experiment and the interface checks for the full HBF die assembly.
+
 ## 2026-12-31 · Fast-corner recheck and direct grants
 
 The [timing recheck](Retiming.md) preserves all 92 earlier corner measurements and identifies five new hold failures. Six additional routes bring the total to 52 block layouts. Two RX netlists each matched 32,768 cycles. [KV-004](../runs/2026-12-31-direct/README.md) verified the corrected probe with the same four requirement links. Its predecessor failed XSim. The private catalog adds 16 packages. The base die and approval decisions remain unchanged.

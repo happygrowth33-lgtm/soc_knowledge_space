@@ -1,0 +1,68 @@
+[
+  {
+    "cell": "hbf_ecc_dec",
+    "layout_sha256": "223a15a463605253036cfb6ac2cfd9ab6c1e01cc8bc1d6f980f73d55d7951e8e",
+    "labels_sha256": "3484d9293c7e4c3b7c25ef8dfe8bbfda2804c826fee7c1fb734f6ef0f121f233",
+    "spec": "hbf_ecc_dec.txt",
+    "spec_sha256": "6f933387cabd1e81d0439d294895e5a21aa33925215f18580e83747630fbd7bc",
+    "signals": 1111,
+    "windows": 6,
+    "errors": 0,
+    "first_errors": []
+  },
+  {
+    "cell": "hbf_link_dev",
+    "layout_sha256": "afdc7fc62e8b6550dba030566fa6da2ab99eeb015d68cfeb8f824082669bfdd8",
+    "labels_sha256": "b2ce96d6a9125bb00db78a4c92f3d4a904125df97329e635b7f3422e6d99bb4b",
+    "spec": "hbf_link_dev.txt",
+    "spec_sha256": "d9fce3c19dd0323d146aa82ce94f3718474e72c20b64f78458706f38a1a88a3c",
+    "signals": 9095,
+    "windows": 17,
+    "errors": 0,
+    "first_errors": []
+  },
+  {
+    "cell": "hbf_mgt",
+    "layout_sha256": "724db610295043d16de4dd498fe694a9a64406503bdb6abdb8c5f5c091f4c89d",
+    "labels_sha256": "ef653daf7b0795fe23a0a6d93721a0056a00fc85b5cd1c2d4e41a062d227c418",
+    "spec": "hbf_mgt.txt",
+    "spec_sha256": "0d133b9ed62b58034981261767862ec18b2590eb4421b1eb43527b1a509fa77e",
+    "signals": 1584,
+    "windows": 3,
+    "errors": 0,
+    "first_errors": []
+  },
+  {
+    "cell": "hbf_boot",
+    "layout_sha256": "376dfc4262626072614edcdee647277bfecd7dffe35300cfee1ed4c49ce9399a",
+    "labels_sha256": "8cc1570da26a5b34ab14f7a22e1be221183853d050150120db44f33e06b807e5",
+    "spec": "hbf_boot.txt",
+    "spec_sha256": "ac2090fb78e6c6651c68810b8c6fd534a98b02a5fa1dce31465348dc70cb402a",
+    "signals": 397,
+    "windows": 3,
+    "errors": 0,
+    "first_errors": []
+  },
+  {
+    "cell": "hbf_route",
+    "layout_sha256": "580681bdb99e6e96ac6939e917a212f71bb9040e3691a08852e9e1303b9ee5a1",
+    "labels_sha256": "1f66b534087525345a4ba2a68ce500bed9c5202c7c6c2ab5ca80ceaefef2c7c0",
+    "spec": "hbf_route.txt",
+    "spec_sha256": "0eb4ce32f763cf75c3a8f92d209fd89abeb17337f1078f1ae91e5cf54858450e",
+    "signals": 9890,
+    "windows": 25,
+    "errors": 0,
+    "first_errors": []
+  },
+  {
+    "cell": "hbf_die_pins",
+    "layout_sha256": "d74cb5c5697e8687aebf8d0db262eff142336d7ec43b8946fe78b68aa3ef8e39",
+    "labels_sha256": "f6fa9cb4717f3d8ad4064f6bc09371267bbba3b553e3c4732e9da66aab247166",
+    "spec": "hbf_die_pins.pins",
+    "spec_sha256": "6fb8b81f69571b8e75884f1afbdeb8ad630bcced8f87ef48a49da4f5ac9cf552",
+    "signals": 5118,
+    "windows": 0,
+    "errors": 0,
+    "first_errors": []
+  }
+]
