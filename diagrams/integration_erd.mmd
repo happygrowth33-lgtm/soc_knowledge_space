@@ -1,0 +1,37 @@
+erDiagram
+    external_object ||--o{ object_link : maps
+    external_object o|--o{ sync_event : resolves
+    object_link ||--o{ decision_record : supports
+    external_object {
+        string object_id PK
+        string instance
+        string project
+        string native_id
+        string revision
+        string source_uri
+        string access_ref
+    }
+    object_link {
+        string link_id PK
+        string object_id FK
+        string relation
+        string target_type
+        string target_id
+        string review_state
+    }
+    sync_event {
+        string event_key PK
+        string object_id FK
+        string payload_hash
+        datetime occurred_at
+        string state
+    }
+    decision_record {
+        string decision_id PK
+        string link_id FK
+        string build_id
+        string reviewer
+        datetime reviewed_at
+        string outcome
+        string rationale
+    }

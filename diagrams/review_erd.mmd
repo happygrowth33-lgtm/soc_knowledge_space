@@ -1,0 +1,22 @@
+erDiagram
+    eng_build ||--o| eng_layout : implements
+    eng_layout ||--o{ eng_corner : measures
+    eng_corner |o--|| physical_trial : reports
+    eng_build ||--o{ eng_eco : before
+    eng_build ||--o{ eng_eco : after
+    eng_eco ||--o{ eng_impact : affects
+    eng_impact }o--|| requirement : identifies
+    eng_eco ||--o{ eng_gate : checks
+    eng_eco ||--o{ eng_issue : tracks
+    eng_eco ||--o{ eng_decision : receives
+    eng_eco ||--o{ eng_lesson : informs
+    eng_eco {
+        string id PK
+        string before_id FK
+        string after_id FK
+    }
+    eng_decision {
+        string eco FK
+        string build FK
+        string outcome
+    }

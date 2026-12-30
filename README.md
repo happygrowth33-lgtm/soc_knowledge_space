@@ -1,5 +1,38 @@
 # SoC Knowledge Space
 
+**[Architecture](architecture/README.md)** · [한국어 PDF · V10.0](reports/V10.0/SoC_Knowledge_Space_V10.pdf) · [통합 설계안](wiki/Integration.md) · [Mermaid sources](diagrams/README.md)
+
+Follow a requirement through the [current database](architecture/database_erd.md) or explore the [proposed integrations](architecture/integration_architecture.md). The report covers the V10 snapshot on pages 1–5 and the integration proposal on pages 6–9.
+
+<details>
+<summary>Preview the proposed tool integration diagram</summary>
+
+<!-- diagram: integration -->
+```mermaid
+flowchart TD
+    A[Email / Cude] --> K
+    B[Confluence] --> K
+    C[Blanket] --> K
+    D[Jira] --> K
+    E[Perforce / GitLab] --> K
+    F[Jenkins] --> K
+
+    K[SoC Knowledge Space]
+    K --> DB[(Engineering DB)]
+    K --> L[LLM Wiki]
+    K --> G[Google Cloud Storage]
+    K --> H[Development Dashboard]
+    K --> I[AI Agent]
+
+    I --> J[Simulation / FPGA / P&R]
+    J --> DB
+```
+<!-- /diagram -->
+
+[Edit the Mermaid source](diagrams/integration.mmd) · [Review the data flow](architecture/data_flow.md) · [Inspect the proposed private tables](integrations/README.md)
+
+</details>
+
 **[V10 · RTL versions and engineering](engineering.html)** · [Run history](wiki/V10.md) · [Trace and restore guide](wiki/Engineering.md) · [SQL](db/engineering_queries.sql)
 
 Compare RTL manifests, investigate a failed test and open the implementation behind a timing result. The engineering view separates design changes, physical layouts, board results, estimates and approval decisions. Open the downloaded HTML locally for interactive views.

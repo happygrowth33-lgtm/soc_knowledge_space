@@ -1,0 +1,22 @@
+flowchart TD
+    Spec["Specification and page references"] --> ARD["ARD"]
+    ARD --> Soc["SoC requirement"]
+    Soc --> Sub["Subsystem requirement"]
+    Sub --> IP["IP requirement"]
+    IP --> FW["Registers and firmware checks"]
+    IP --> Plan["Microarchitecture plan"]
+    IP --> RTL["RTL version"]
+    Plan -. "planned scope" .-> RTL
+    RTL --> Build["Configured build"]
+    Build --> Run["Simulation or KV260"]
+    Build --> Layout["Synthesis and P&R"]
+    Layout --> Timing["Timing, area and DRC"]
+    Layout --> Storage["Private GCS archives"]
+    Storage -. "object generation and hashes" .-> Evidence
+    Run --> Evidence["Evidence and open conditions"]
+    Timing --> Evidence
+    IP --> Review["Requirement review"]
+    Evidence --> Review
+    Review --> Change["ECO and lessons learned"]
+    Change -. "next revision" .-> RTL
+    Review --> Wiki["SQLite, wiki and dashboards"]

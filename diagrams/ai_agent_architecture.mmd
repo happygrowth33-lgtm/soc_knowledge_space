@@ -1,0 +1,14 @@
+flowchart TD
+    Q["Engineer asks about a requirement"] --> Check{"Allowed to read each source?"}
+    Check -->|No or unknown| Stop["Withhold restricted material"]
+    Check -->|Yes| Find["Retrieve the revision, build and evidence"]
+    Find --> Fit{"Do input hashes and scope match?"}
+    Fit -->|No| Gap["Flag stale or missing evidence"]
+    Fit -->|Yes| Explain["Explain results with citations"]
+    Gap --> Plan["Propose a targeted retest"]
+    Explain --> Plan
+    Plan --> Approval{"Execution authorized?"}
+    Approval -->|No| Draft["Keep the proposal"]
+    Approval -->|Yes| Run["Run a bounded job"]
+    Run --> Record["Append results and restoration evidence"]
+    Record --> Review["Human reviews the release criteria"]

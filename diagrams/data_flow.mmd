@@ -1,0 +1,25 @@
+sequenceDiagram
+    participant T as Source system
+    participant C as Connector
+    participant P as Private store
+    participant R as Reviewer
+    participant V as V10 inputs
+    T->>C: Event or approved export
+    C->>P: Register source and event key
+    alt Duplicate delivery
+        P-->>C: Return existing state
+    else First delivery
+        C->>T: Check access and fetch revision
+        alt Access denied or unverified
+            C->>P: Block lookup and downstream reuse
+        else Allowed
+            C->>P: Save revision and candidate links
+            P->>R: Show changed fields and evidence
+            alt Mapping and disclosure approved
+                R->>V: Submit allowed fields for review
+                V->>V: Validate, rebuild and publish
+            else Unresolved or restricted
+                R->>P: Preserve reason and hold export
+            end
+        end
+    end

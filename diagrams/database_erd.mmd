@@ -1,0 +1,37 @@
+erDiagram
+    requirement ||--o{ ma_allocation : plans
+    ma_allocation }o--|| micro_architecture : assigns
+    requirement ||--o{ register_link : configures
+    register_link }o--|| register : identifies
+    requirement ||--o{ rtl_requirement : traces
+    rtl_requirement }o--|| rtl_version : references
+    rtl_version ||--o{ rtl_file : lists
+    rtl_version ||--o{ rtl_build : identifies
+    rtl_build |o--|| eng_build : configures
+    requirement ||--o{ eng_build_scope : covers
+    eng_build_scope }o--|| eng_build : targets
+    eng_build ||--o{ eng_attempt : records
+    eng_build ||--o{ eng_storage_link : references
+    eng_storage_link }o--|| eng_archive : locates
+    eng_archive ||--o{ eng_member : contains
+    requirement {
+        string id PK
+        string ip
+    }
+    rtl_version {
+        string id PK
+        string base_commit
+    }
+    rtl_build {
+        string build PK,FK
+        string version FK
+    }
+    eng_build {
+        string id PK
+        string stage
+    }
+    eng_attempt {
+        string id PK
+        string build FK
+        string outcome
+    }

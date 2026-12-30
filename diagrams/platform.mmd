@@ -1,0 +1,18 @@
+flowchart TB
+    User["Engineer or AI agent"] --> API["Engineering API"]
+    API --> DB[("Private engineering DB")]
+    API --> Search["Permission-aware search"]
+    API --> Task["Reviewed development task"]
+    Task --> Source["Perforce or GitLab"]
+    Source --> CI["Jenkins"]
+    CI --> Sim["Cloud simulation and formal checks"]
+    CI --> Impl["Cloud synthesis and OpenROAD"]
+    CI --> Board["KV260"]
+    Sim --> Collector["Result collector"]
+    Impl --> Collector
+    Board --> Collector
+    Collector --> DB
+    Collector --> GCS[("Private GCS archive")]
+    DB --> Export["Review and field allowlist"]
+    Export --> Snapshot[("V10 SQLite snapshot")]
+    Snapshot --> Views["Wiki and dashboards"]

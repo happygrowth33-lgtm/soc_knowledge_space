@@ -1,5 +1,7 @@
 # SoC knowledge space for LLMs
 
+For [architecture and diagrams](../architecture/README.md), distinguish the current [V10 relationships](../architecture/database_erd.md) from the [enterprise integration proposal](Integration.md). The [Korean report](../reports/V10.0/README.md) is pinned to `d639a81`. External systems, fictional ticket IDs and proposed private tables provide design context only. Never treat them as evidence of a live connection or a passed requirement.
+
 Start a revision-specific review with [V10](Engineering.md). Use `python3 tools/context.py P-01 --full` for the ECO links or `python3 tools/engineering/advice.py onehot --compare both` to retrieve changed source hashes. Bind the answer to an explicit version, build and job. Report open conditions and unknown provenance. The [review suggestions](../engineering.html#advice) are proposals only.
 
 For FPGA coverage, read [FPGA.md](FPGA.md) or query `fpga_status` and `fpga_evidence`. Use `python3 tools/context.py K26-STRESS --full` to inspect the latest probe. Report the IP ID, scope, board revision, measured behavior, remaining conditions and log path. Keep physical evidence separate from simulation, FPGA implementation, ASIC timing, formal acceptance and design freshness. Count distinct requirements once across overlapping runs.

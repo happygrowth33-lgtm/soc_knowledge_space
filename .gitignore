@@ -4,6 +4,7 @@
 /.local/
 *.pdf
 !/raw/hbf.pdf
+!/reports/V10.0/SoC_Knowledge_Space_V10.pdf
 *.sqlite*
 *.vs
 __pycache__/

@@ -1,5 +1,9 @@
 # 변경 이력
 
+## 2026-12-30 · V10 architecture and integration proposal
+
+Published the [Korean report](../reports/V10.0/README.md), [editable diagrams](../diagrams/README.md) and [enterprise integration design](Integration.md). The schema and verification decisions are unchanged. The new design describes a read-only pilot and keeps private records separate from the distributed snapshot.
+
 ## 2026-12-30 · V10 engineering history
 
 Added [versioned builds](V10.md), draft ECO and lesson records, verification attempts and coverage, historical power estimates, approval gates and the [private archive workflow](Engineering.md). A new KV260 run and cloud gate replay returned the same 512 vectors. The 900 ps setup target remains open.

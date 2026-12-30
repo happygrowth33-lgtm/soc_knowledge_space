@@ -1,0 +1,17 @@
+flowchart TD
+    A[Email / Cude] --> K
+    B[Confluence] --> K
+    C[Blanket] --> K
+    D[Jira] --> K
+    E[Perforce / GitLab] --> K
+    F[Jenkins] --> K
+
+    K[SoC Knowledge Space]
+    K --> DB[(Engineering DB)]
+    K --> L[LLM Wiki]
+    K --> G[Google Cloud Storage]
+    K --> H[Development Dashboard]
+    K --> I[AI Agent]
+
+    I --> J[Simulation / FPGA / P&R]
+    J --> DB
