@@ -353,22 +353,23 @@ def load_jobs(db,add):
             require(r['restored']==('TERMINATED' if r['job']=='gate' else 'k26-starter-kits.bit.bin operating') or
                     (r['job']=='gate' and r['restored']=='RUNNING (unchanged)'), 'Unexpected final state')
         if r['job']=='kv260':
-            board={'kv260-stress':'K26-STRESS','kv260-reset':'K26-RESET','kv260-direct':'K26-DIRECT'}.get(r['build'])
+            board={'kv260-stress':'K26-STRESS','kv260-reset':'K26-RESET','kv260-direct':'K26-DIRECT',
+                   'kv260-tile':'K26-TILE','kv260-tileq':'K26-TILEQ'}.get(r['build'])
             require(board,'Unknown probe')
             expected=db.execute("SELECT bitstream_sha256 FROM fpga_run WHERE id=?",(board,)).fetchone()[0]
             require(expected==db.execute('SELECT digest FROM eng_build WHERE id=?',(r['build'],)).fetchone()[0],
                     'Board and build identify different bitstreams')
-            if board in ('K26-RESET','K26-DIRECT'):
+            if board in ('K26-RESET','K26-DIRECT','K26-TILE','K26-TILEQ'):
                 require(manifest((ENG/'records/board'/(r['build']+'.sha256')).read_text())['kv260-hbf-probe.bit.bin']==expected,
                         'Board package mismatch')
         else:
             expected=db.execute('SELECT netlist_sha256 FROM eng_layout WHERE build=?',(r['build'],)).fetchone()[0]
-        require(r['input_sha256']==expected and r['reference_sha256']==sha((ROOT/CLOUD/'sim/xsim.log').read_bytes()),
+        require(r['input_sha256']==expected and r['reference_sha256']==sha(runner.reference(r['build']).read_bytes()),
                 'Mismatched run version')
         log=None
         if r['state']=='pass':
             raw=(p.parent/'run.log').read_bytes()
-            require(sha(raw)==r['log_sha256'] and runner.compare(raw,r['job']=='kv260')==r['vectors_sha256'],
+            require(sha(raw)==r['log_sha256'] and runner.compare(raw,r['job']=='kv260',r['build'])==r['vectors_sha256'],
                     'Invalid job result')
             require(r['seeds']==512 and r['reads']==32768,'Incorrect totals')
             log=str((p.parent/'run.log').relative_to(ROOT))

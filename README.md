@@ -1,8 +1,8 @@
 # SoC Knowledge Space
 
-**[Timing recheck and six new RTL candidates](wiki/Retiming.md)** · [Partial HBF die](wiki/Closure.md) · [Placement map](wiki/hbf-placement.svg) · [Interactive results](engineering.html#gds) · [52 layouts and checks](wiki/gds.csv) · [Private archive catalog](engineering/records/archives/gds-20261231-pvt.json)
+**[P0 engineering results](wiki/P0.md)** · [HBF placement map](wiki/hbf-assembly.svg) · [Interactive results](engineering.html#gds) · [72 block layouts](wiki/gds.csv) · [Private archive catalog](engineering/records/archives/gds-20261231-p0.json)
 
-The 128-bit UCIe RX change reduced the setup deficit from 667.652 to 177.742 ps at 1,000 ps. Eight electrical violations remain. The corrected FF library exposed five hold failures in earlier layouts. Of 40 new routes and 12 earlier DEF exports, 16 layouts across two blocks met the timing screen. All 52 passed connectivity screening. Geometry markers remain on every layout. The partial HBF die has 160 detailed placements across 16 channels. The 64 ECC positions retain the earlier views. Full-die routing and signoff remain open.
+The RX512 input-buffer route reached −113.343 ps setup and +4.765 ps hold with no electrical violations at 1,000 ps. The 900 ps HBF directory remains open. [KV-005](runs/2026-12-31-tile/README.md) and [KV-006](runs/2026-12-31-tileq/README.md) each passed 32,768 modeled reads at 100 MHz. The [HBF engineering assembly](wiki/evidence/p0/resolved.json) now has 288 channel placements and 128 pin-chain sites. Full-chip routing, SRAM interiors and signoff remain open.
 
 **[V10.1 · Physical design and PPA](wiki/physical/index.md)** · [NPU](wiki/physical/compute.md) · [HBF](wiki/physical/base.md) · [English dashboard](physical.html) · [SQL queries](db/physical_queries.sql)
 

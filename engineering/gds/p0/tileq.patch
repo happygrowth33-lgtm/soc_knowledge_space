@@ -1,0 +1,108 @@
+--- a/hbf_fifo.sv
++++ b/hbf_fifo.sv
+@@ -27,6 +27,10 @@
+             if (i_valid && i_ready) wp <= wp + 1'b1;
+             if (o_valid && o_ready) rp <= rp + 1'b1;
+         end
+-    always_ff @(posedge clk) if (i_valid && i_ready) mem[wp[LG-1:0]] <= i_data;
++    always_ff @(posedge clk) begin
++        if (!rst_n) begin
++            for (int i = 0; i < (1 << LG); i++) mem[i] <= '0;
++        end else if (i_valid && i_ready) mem[wp[LG-1:0]] <= i_data;
++    end
+ endmodule
+ `default_nettype wire
+--- a/hbf_rd_dir.sv
++++ b/hbf_rd_dir.sv
+@@ -200,7 +200,8 @@
+         la_ok   <= ok;
+         la_e    <= e;
+         la_port <= l2_port;
+-        if (ask && !w_v[l2_port]) w_x[l2_port] <= x;
++        if (!rst_n) w_x <= '0;
++        else if (ask && !w_v[l2_port]) w_x[l2_port] <= x;
+     end
+ 
+     // ------------------------------------------------------------ pickers
+@@ -237,9 +238,12 @@
+             sn_valid <= sn_ld || (sn_valid && !sn_take);
+         end
+     always_ff @(posedge clk) begin
++        if (!rst_n) {ck_b, sn_b, xf_b} <= '0;
++        else begin
+         if (ck_ld) ck_b <= {ck_p, ck_e[ck_p]};
+         if (sn_ld) sn_b <= {sn_p, sn_e[sn_p]};
+         if (xf_free) xf_b <= xq_v ? xq_b : {xf_p, xf_e[xf_p]};
++        end
+     end
+     // Decode the grant alongside its binary tag. A late binary bit would
+     // otherwise drive a 64-way mux on every row and retry-level output.
+@@ -248,10 +252,13 @@
+     for (genvar b = 0; b < NB; b++) begin : grants
+         localparam int P = b / 2;
+         always_ff @(posedge clk) begin
++            if (!rst_n) {ck_sel[b], sn_sel[b], xf_sel[b]} <= '0;
++            else begin
+             if (ck_ld) ck_sel[b] <= ck_p == lp_t'(P) && ck_e[P] == 1'(b);
+             if (sn_ld) sn_sel[b] <= sn_p == lp_t'(P) && sn_e[P] == 1'(b);
+             if (xf_free)
+                 xf_sel[b] <= xq_v ? xq_b == b_t'(b) : xf_p == lp_t'(P) && xf_e[P] == 1'(b);
++            end
+         end
+     end
+     for (genvar i = 0; i < ROW_W+3; i++) begin : fields
+@@ -263,13 +270,29 @@
+                 assign column[b] = lvl[b][i-ROW_W];
+             end
+         end
++        // Compute the one-hot products locally, then reduce the lane groups.
++        // The registered grant remains stable for the entire stalled offer.
++        localparam int GROUP = NB < 8 ? NB : 8;
++        localparam int GROUPS = NB / GROUP;
++        (* keep *) wire [GROUPS-1:0] check_bits, sense_bits, transfer_bits;
++        for (genvar g = 0; g < GROUPS; g++) begin : local_mux
++            localparam int START = GROUP*g;
++            wire [GROUP-1:0] value = column[START +: GROUP];
++            if (i < ROW_W) begin : address
++                assign check_bits[g] = |(value & ck_sel[START +: GROUP]);
++            end else begin : unused
++                assign check_bits[g] = 1'b0;
++            end
++            assign sense_bits[g] = |(value & sn_sel[START +: GROUP]);
++            assign transfer_bits[g] = |(value & xf_sel[START +: GROUP]);
++        end
+         if (i < ROW_W) begin : address
+-            assign ck_row[i] = |(column & ck_sel);
+-            assign sn_row[i] = |(column & sn_sel);
+-            assign xf_row[i] = |(column & xf_sel);
++            assign ck_row[i] = |check_bits;
++            assign sn_row[i] = |sense_bits;
++            assign xf_row[i] = |transfer_bits;
+         end else begin : stage
+-            assign sn_lvl[i-ROW_W] = |(column & sn_sel);
+-            assign xf_lvl[i-ROW_W] = |(column & xf_sel);
++            assign sn_lvl[i-ROW_W] = |sense_bits;
++            assign xf_lvl[i-ROW_W] = |transfer_bits;
+         end
+     end
+ 
+--- a/hbf_rd_plane.sv
++++ b/hbf_rd_plane.sv
+@@ -232,6 +232,9 @@
+         end
+ 
+     always_ff @(posedge clk) begin
++        if (!rst_n) begin
++            {row, lvl, bad, dead, sent, over, err} <= '0;
++        end else begin
+         if (fresh) begin
+             row[e_old]  <= q_row;
+             lvl[e_old]  <= restart_host ? 3'd0 : q_stage;
+@@ -248,6 +251,7 @@
+             if (fe_again[i]) lvl[i] <= lvl[i] + 1'b1;
+         end
+         if (dd_valid) dead[dd_e] <= 1'b1;
++        end
+     end
+ 
+     assign held_any = |held;

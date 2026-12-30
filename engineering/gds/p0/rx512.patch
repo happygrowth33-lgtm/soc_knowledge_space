@@ -1,0 +1,11 @@
+--- a/ucie_adapter_rx.sv
++++ b/ucie_adapter_rx.sv
+@@ -75,7 +75,7 @@
+     assign c_num  = hdr_num(pl_data[HDR_W-1:0]);
+     // Split the two existing parity trees across the data capture edge.
+     // Hold the partials on exactly the same cycles as the output flit.
+-    localparam int CHUNK = 128;
++    localparam int CHUNK = 512;
+     localparam int GROUPS = HALF_W / CHUNK;
+     for (genvar h = 0; h < 2; h++) begin : split_crc
+         wire [HALF_W-1:0] data_in = r_pl_data[h*HALF_W +: HALF_W];

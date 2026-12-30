@@ -1,6 +1,6 @@
 # What changed after the fast-corner recheck?
 
-[All 52 layouts](gds.csv) · [Interactive results](../engineering.html#gds) · [KV260 and RTL evidence](../runs/2026-12-31-direct/README.md) · [SQL](../db/engineering_queries.sql) · [Archive catalog](../engineering/records/archives/gds-20261231-pvt.json)
+[Current P0 results](P0.md) · [All layouts](gds.csv) · [Interactive results](../engineering.html#gds) · [KV260 and RTL evidence](../runs/2026-12-31-direct/README.md) · [SQL](../db/engineering_queries.sql) · [Archive catalog](../engineering/records/archives/gds-20261231-pvt.json)
 
 **The 128-bit RX change reduced the setup deficit by 489.910 ps at the original 1,000 ps target.** It still misses setup by 177.742 ps and has eight electrical violations. The new HBF probe passed on the KV260 but lost ASIC setup margin. Keep both changes experimental.
 

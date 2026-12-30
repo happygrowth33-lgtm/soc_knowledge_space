@@ -400,7 +400,7 @@ def candidate_files(knowledge):
     def descriptor(name):
         return json.loads(knowledge.read("engineering/records/builds/" + name + ".json"))
 
-    jobs = {"K26-RESET": "KV-003", "K26-DIRECT": "KV-004"}
+    jobs = {"K26-RESET": "KV-003", "K26-DIRECT": "KV-004", "K26-TILE": "KV-005", "K26-TILEQ": "KV-006"}
     for board in json.loads(knowledge.read(EXPERIMENTS)).get("boards", []):
         if board["id"] not in jobs:
             continue

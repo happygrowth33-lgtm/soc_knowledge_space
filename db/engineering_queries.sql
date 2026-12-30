@@ -76,3 +76,14 @@ FROM eng_attempt a JOIN rtl_build r USING(build) JOIN eng_build_scope s USING(bu
 JOIN fpga_evidence e ON e.requirement=s.requirement AND e.bitstream_sha256=a.input_sha256
 WHERE a.id='KV-004' AND r.version=(SELECT version FROM rtl_build WHERE build='gds-direct-guard-p2via')
 ORDER BY s.requirement;
+
+-- P0 evidence. The first screened period is a sampled result, separate from target timing.
+SELECT build,version,period_ps,non_fill_tap,replay,board_job,worst_setup_ps,worst_hold_ps,
+       max_electrical,first_screen_ps,ss_mw,ff_mw FROM eng_p0 ORDER BY top,worst_setup_ps DESC;
+SELECT build,startpoint,endpoint,path_group,slack_ps,tns_ps,report FROM eng_p0_path
+ WHERE slack_ps<0 ORDER BY slack_ps;
+SELECT s.requirement,p.build,p.board_job,a.outcome,a.restored FROM eng_p0 p
+ JOIN eng_attempt a ON p.board_job=a.id JOIN eng_build_scope s ON a.build=s.build ORDER BY requirement,p.build;
+SELECT * FROM eng_die_assembly;
+SELECT cell,placements,signals,pins_on_metal,errors FROM eng_die_component;
+SELECT cell,width_um,height_um,pins,member FROM eng_die_ram ORDER BY cell;

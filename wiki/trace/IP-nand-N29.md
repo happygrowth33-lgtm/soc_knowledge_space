@@ -24,6 +24,8 @@ The scenarios below passed on the board. Product acceptance remains separate.
 
 | Board log | Scope | What passed | What remains |
 | --- | --- | --- | --- |
+| [K26-TILEQ](../../runs/2026-12-31-tileq/fpga/board.log) | Scenario | For 512 seeds the directory discarded cancelled offers, retried the right buffer once and stopped after success. | Check exhausted retries, host-directed levels, terminal errors and requester-visible data in the full path. |
+| [K26-TILE](../../runs/2026-12-31-tile/fpga/board.log) | Scenario | For 512 seeds the directory discarded cancelled offers, retried the right buffer once and stopped after success. | Check exhausted retries, host-directed levels, terminal errors and requester-visible data in the full path. |
 | [K26-DIRECT](../../runs/2026-12-31-direct/fpga/board.log) | Scenario | For 512 seeds the directory discarded cancelled offers, retried the right buffer once and stopped after success. | Check exhausted retries, host-directed levels, terminal errors and requester-visible data in the full path. |
 | [K26-RESET](../../runs/2026-12-31-reset/fpga/board.log) | Scenario | For 512 seeds the directory discarded cancelled offers, retried the right buffer once and stopped after success. | Check exhausted retries, host-directed levels, terminal errors and requester-visible data in the full path. |
 | [K26-STRESS](../../runs/2026-12-30-cloud/fpga/board.log) | Scenario | For 512 seeds the directory discarded cancelled offers, retried the right buffer once and stopped after success. | Check exhausted retries, host-directed levels, terminal errors and requester-visible data in the full path. |

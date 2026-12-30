@@ -1,0 +1,14 @@
+{
+  "build": "kv260-tile",
+  "ended": "2026-12-30T23:09:05+00:00",
+  "input_sha256": "292592c9b1579584c7da3277b5a79bedb4ce60b0e77c40ec876c92214ec5a52f",
+  "job": "kv260",
+  "log_sha256": "dda9a0077c578a83625d5c1b4009fa4f0b78fd297064f4c91193a3dd770fe2bf",
+  "reads": 32768,
+  "reference_sha256": "c448bea6a90fc688b07c0e0d46cc9dea05288beeaeebfbd948548715171aa5a6",
+  "restored": "k26-starter-kits.bit.bin operating",
+  "seeds": 512,
+  "started": "2026-12-30T23:08:35+00:00",
+  "state": "pass",
+  "vectors_sha256": "ba6d55cc1c5053731fe8dbff5e649ed239bb6a8cd4b0c1a9ee7f71002ba03606"
+}

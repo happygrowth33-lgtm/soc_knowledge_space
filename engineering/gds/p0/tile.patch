@@ -1,0 +1,37 @@
+--- a/hbf_rd_dir.sv
++++ b/hbf_rd_dir.sv
+@@ -270,13 +270,29 @@
+                 assign column[b] = lvl[b][i-ROW_W];
+             end
+         end
++        // Compute the one-hot products locally, then reduce the lane groups.
++        // The registered grant remains stable for the entire stalled offer.
++        localparam int GROUP = NB < 8 ? NB : 8;
++        localparam int GROUPS = NB / GROUP;
++        (* keep *) wire [GROUPS-1:0] check_bits, sense_bits, transfer_bits;
++        for (genvar g = 0; g < GROUPS; g++) begin : local_mux
++            localparam int START = GROUP*g;
++            wire [GROUP-1:0] value = column[START +: GROUP];
++            if (i < ROW_W) begin : address
++                assign check_bits[g] = |(value & ck_sel[START +: GROUP]);
++            end else begin : unused
++                assign check_bits[g] = 1'b0;
++            end
++            assign sense_bits[g] = |(value & sn_sel[START +: GROUP]);
++            assign transfer_bits[g] = |(value & xf_sel[START +: GROUP]);
++        end
+         if (i < ROW_W) begin : address
+-            assign ck_row[i] = |(column & ck_sel);
+-            assign sn_row[i] = |(column & sn_sel);
+-            assign xf_row[i] = |(column & xf_sel);
++            assign ck_row[i] = |check_bits;
++            assign sn_row[i] = |sense_bits;
++            assign xf_row[i] = |transfer_bits;
+         end else begin : stage
+-            assign sn_lvl[i-ROW_W] = |(column & sn_sel);
+-            assign xf_lvl[i-ROW_W] = |(column & xf_sel);
++            assign sn_lvl[i-ROW_W] = |sense_bits;
++            assign xf_lvl[i-ROW_W] = |transfer_bits;
+         end
+     end
+ 

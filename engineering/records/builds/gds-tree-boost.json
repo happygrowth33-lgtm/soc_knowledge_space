@@ -1,0 +1,51 @@
+{
+  "archive": "gds-tree-boost",
+  "artifact_sha256": "bb37afd71e2adcebec2f6d73648def63bdb26d352cf221d787295aa29884beeb",
+  "base": "6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2",
+  "block": "probe",
+  "config": {
+    "campaign": "P0",
+    "candidate_patch": "64951a3c86928db5a3582000b8439b3a793c271f701d4a388bb34c400f59f796",
+    "constraints_sha256": "8075efaa900edfb45c6fd41cf4782db277079056ad6ca45719b9f7e31abe27e3",
+    "flow_sha256": "8075efaa900edfb45c6fd41cf4782db277079056ad6ca45719b9f7e31abe27e3",
+    "global_repair": true,
+    "hold_margin_ps": 12,
+    "host": "Google Cloud Seoul",
+    "libraries": "42129a70aad3d17ba22f297fa751b0f0ac067411397fa26ce0f4d454621e3554",
+    "m4_pitch_um": 0.096,
+    "mapped_sha256": "0a80ee69d5de51b9ca02f5ce5f3b1a87accc637a392e8a1faf46c5560b4e7725",
+    "parameters": [
+      "PL_LG=7",
+      "BLK_LG=10",
+      "NP_Q=0",
+      "LAT_Q=0"
+    ],
+    "period_ps": 900,
+    "pre_hold_ps": 24,
+    "probe_sha256": "cea78325131ada754817459937245c193d6828c2946b7b36e1465500f6fa9ab1",
+    "recipe": "boost",
+    "routing_lef_sha256": "f5c2eaaedb3d5dc4c0c9633993d5c7e1629d602c2bdf57d8e4acc68840de25e7",
+    "rtl_parent": "gds-reset-guard-p2via",
+    "size_um": 97,
+    "target": "ASAP7 RVT 7.5t",
+    "tool": "OpenROAD 26Q4-5064-g53b84b1bfd",
+    "via_in_m1_pin": true
+  },
+  "files": {
+    "rtl/hbf/hbf_fifo.sv": "43a053d3f8d3c884cf44ac3eb23b6f3742cf5c368ce4cd9c16f446cbb0e2defd",
+    "rtl/hbf/hbf_pkg.sv": "d8ebbfdde12aa02bab22a58a3a027bd2b1a257ddb5a8dc8ded9f0a9713759bff",
+    "rtl/hbf/hbf_rd_dir.sv": "56829a394efa21dc28abc6b435d20bfde934a57871a7f4e9e4fe1fb299666934",
+    "rtl/hbf/hbf_rd_plane.sv": "59064eb5bcbe954c33b709502eee7a44672f68ce5f3c3958a7f54065bfea8c9f",
+    "rtl/hbf/hbf_rr.sv": "cb1a4a06745d57f234f2c2c9e8c30459682e937a19c09e8b8a3ca8f4faa96f0d"
+  },
+  "id": "gds-tree-boost",
+  "member": "route/ss/routed.def",
+  "origin": "working",
+  "requirements": [
+    "NAND-BW-02",
+    "nand/N29",
+    "need/read_status",
+    "need/retry"
+  ],
+  "stage": "routed"
+}

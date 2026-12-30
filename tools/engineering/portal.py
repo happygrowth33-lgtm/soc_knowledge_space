@@ -16,6 +16,10 @@ def data(db):
         changes=q("SELECT * FROM eng_gds_delta ORDER BY build"),
         candidates=q("SELECT * FROM eng_candidate_delta ORDER BY build"),
         sensitivity=q("SELECT * FROM eng_gds_sweep ORDER BY build,period_ps,corner DESC"),
+        assembly=q("SELECT * FROM eng_die_assembly")[0],
+        components=q("SELECT * FROM eng_die_component ORDER BY cell"),
+        p0=q("SELECT * FROM eng_p0 ORDER BY top,worst_setup_ps DESC"),
+        endpoints=q("SELECT * FROM eng_p0_path ORDER BY build,corner DESC,mode DESC"),
         die=q("SELECT * FROM eng_die")[0],
         macros=q("SELECT * FROM eng_die_macro ORDER BY cell"),
         history=q("""SELECT h.*,b.configuration,x.variant,x.digest_kind,x.digest FROM eng_history h
@@ -56,7 +60,7 @@ def outputs(db):
     summary=q("""SELECT count(*) AS packages,sum(files) AS files,sum(original_bytes) AS raw,
         sum(compressed_bytes) AS compressed FROM eng_storage_summary""")[0]
     lines=['# Engineering status by RTL version','',
-        '[Open the offline release dashboard](../engineering.html) · [Current GDS results](Retiming.md) · [Partial die](Closure.md) · [First GDS run](GDS.md) · [Operating guide](Engineering.md) · [SQL queries](../db/engineering_queries.sql)','',
+        '[Open the offline release dashboard](../engineering.html) · [Current P0 results](P0.md) · [Previous timing screen](Retiming.md) · [Earlier die](Closure.md) · [First GDS run](GDS.md) · [Operating guide](Engineering.md) · [SQL queries](../db/engineering_queries.sql)','',
         'The version identifies the listed source bytes. The build adds a recipe and artifact. Each attempt has its own outcome. The original IP decisions remain independent. GDS counts exclude fillers and taps. Slack uses the latest target-corner analysis.','',
         '## Implementations','','| RTL | Build | Block | Stage | Inputs vs captured commit | Cell count | Setup / hold (ps) |',
         '|---|---|---|---|---|---:|---|']
@@ -75,7 +79,7 @@ def outputs(db):
     for r in q('SELECT * FROM eng_coverage ORDER BY metric'):
         lines.append(f"- {r['metric']} · {r['covered']}/{r['total']} ({r['percent']}%)")
     lines+=['','## Private archive','',
-        f"{summary['files']:,} original files in {summary['packages']} archives. {summary['raw']:,} original bytes and {summary['compressed']:,} compressed bytes. See the [original catalog](../engineering/inputs/archive.json), [GDS catalog](../engineering/records/archives/gds-20261231.json), [follow-up catalog](../engineering/records/archives/gds-20261231-followup.json), [corner and RTL catalog](../engineering/records/archives/gds-20261231-pvt.json) and [restore procedure](Engineering.md#restore-one-file)."]
+        f"{summary['files']:,} original files in {summary['packages']} archives. {summary['raw']:,} original bytes and {summary['compressed']:,} compressed bytes. See the [original catalog](../engineering/inputs/archive.json), [GDS catalog](../engineering/records/archives/gds-20261231.json), [follow-up catalog](../engineering/records/archives/gds-20261231-followup.json), [corner and RTL catalog](../engineering/records/archives/gds-20261231-pvt.json), [P0 results](../engineering/records/archives/gds-20261231-p0.json) and [restore procedure](Engineering.md#restore-one-file)."]
     summary=q("SELECT * FROM eng_gds_status ORDER BY kind DESC,build")
     out=io.StringIO()
     cols=[*summary[0],'requirements']

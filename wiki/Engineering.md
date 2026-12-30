@@ -2,7 +2,7 @@
 
 [RTL comparison](../engineering.html#rtl/both) · [IP trace](../engineering.html#req/need/retry) · [Latest report](V10.md) · [SQL](../db/engineering_queries.sql) · [Engineering schema](../db/engineering.sql)
 
-Start with the [latest block comparisons](Retiming.md) and [KV-004 evidence](../runs/2026-12-31-direct/README.md). The diagnostic runner accepts `--build kv260-direct` for this package. Compare `eng_latest_corner` with the first measurement before quoting historical slack. Use `eng_candidate_delta` for RTL changes and `eng_gds_delta` for same-netlist routing work.
+Start with the [P0 report](P0.md), [KV-005](../runs/2026-12-31-tile/README.md) and [KV-006](../runs/2026-12-31-tileq/README.md). Use `eng_p0` for the latest campaign, `eng_p0_path` for timing endpoints, `eng_p0_power` for vectorless estimates and `eng_die_assembly` for the current hierarchy. The diagnostic builds `kv260-tile` and `kv260-tileq` have different bitstreams and reference vectors. Compare `eng_latest_corner` with the first measurement before quoting historical slack. Use `eng_candidate_delta` for RTL changes and `eng_gds_delta` for same-netlist routing work.
 
 ## What makes two results comparable?
 

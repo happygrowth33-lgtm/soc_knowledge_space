@@ -1,0 +1,45 @@
+{
+  "archive": "gds-rx128-fast",
+  "artifact_sha256": "393732270a26de37c0785727bd75279945e84a8f5207a5e2687c6ce0f4db2e74",
+  "base": "6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2",
+  "block": "ucie_adapter_rx",
+  "config": {
+    "baseline": "gds-rx128-guard-p2via",
+    "campaign": "P0",
+    "constraints_sha256": "865b40806251c345a97589bc0888319192f406bd8e237d7fe9e151a330eeb5ba",
+    "crc_chunk_bits": 128,
+    "flow_sha256": "865b40806251c345a97589bc0888319192f406bd8e237d7fe9e151a330eeb5ba",
+    "global_repair": true,
+    "hold_margin_ps": 50,
+    "host": "Google Cloud Seoul",
+    "libraries": "42129a70aad3d17ba22f297fa751b0f0ac067411397fa26ce0f4d454621e3554",
+    "m4_pitch_um": 0.096,
+    "mapped_sha256": "28a4b97392142422c618dacf4f11985f5cbb249b91f8b834eced647979739679",
+    "parameters": [
+      "module defaults"
+    ],
+    "period_ps": 1000,
+    "pre_hold_ps": 10,
+    "recipe": "fast",
+    "routing_lef_sha256": "f5c2eaaedb3d5dc4c0c9633993d5c7e1629d602c2bdf57d8e4acc68840de25e7",
+    "size_um": 139,
+    "target": "ASAP7 RVT 7.5t",
+    "tool": "OpenROAD 26Q4-5064-g53b84b1bfd",
+    "via_in_m1_pin": true
+  },
+  "files": {
+    "rtl/ucie/ucie_adapter_pkg.sv": "98c011652d2ab1dc5f0c9957bd71b1441c5aac4f0a41f85e5d2a39011b5c584c",
+    "rtl/ucie/ucie_adapter_rx.sv": "47065485b1ec1f1319537cd64cde4443fa68b0ecc98b6bcbd16c0c53550958cd"
+  },
+  "id": "gds-rx128-fast",
+  "member": "route/ss/routed.def",
+  "origin": "working",
+  "requirements": [
+    "ucie/1014",
+    "ucie/999_2",
+    "UCIE-HDR",
+    "UCIE-CRC",
+    "UCIE-CANCEL"
+  ],
+  "stage": "routed"
+}

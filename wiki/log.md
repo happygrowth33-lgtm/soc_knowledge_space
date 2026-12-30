@@ -1,5 +1,9 @@
 # 변경 이력
 
+## 2026-12-31 · P0 hardware and physical results
+
+The [P0 report](P0.md) links two KV260 runs, 20 additional block GDS files, 200 timing observations and 40 vectorless power estimates. The [assembly map](hbf-assembly.svg) identifies the channel placements and pin chain. The physical outputs and the two tested queue settings remain separate. The board coverage still spans nine requirements.
+
 ## 2026-12-31 · HBF die assembly
 
 [Checkpoint 2](P0.md) adds 128 channel placements, the pin chain and 21 LEF memory abstracts. Two readers checked the serialized file. Signal routing and device geometry remain open.

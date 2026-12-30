@@ -39,20 +39,26 @@ def sha(b):
 def run(cmd,data=None,timeout=180):
     return subprocess.run(cmd,input=data,stdout=subprocess.PIPE,timeout=timeout,check=True).stdout
 
-def expected():
-    text=(RUN/'sim/xsim.log').read_text()
+def reference(build=None):
+    if build=='kv260-tileq':
+        return ROOT/'runs/2026-12-31-tileq/xsim.log'
+    return RUN/'sim/xsim.log'
+
+def expected(build=None):
+    text=reference(build).read_text()
     words=re.findall(r'^DIR_CASE seed=(\w{4}) status=(\w{8})$',text,re.M)
     if len(words)!=512 or len(set(s for s,v in words))!=512:
         raise ValueError('Bad stress reference')
     return words
 
-def compare(raw,board):
+def compare(raw,board,build=None):
     text=raw.decode()
     words=re.findall(r'^DIR_CASE seed=(\w{4}) status=(\w{8})$',text,re.M)
-    if words!=expected():
+    if words!=expected(build):
         raise ValueError('Mismatch or missing vector')
     if board:
-        required=['BOARD_PASS seeds=512 completions=32768 cycles=169677',
+        cycles=sum(int(w,16)&0x7fff for _,w in words)
+        required=[f'BOARD_PASS seeds=512 completions=32768 cycles={cycles}',
                   'RESTORED k26-starter-kits.bit.bin operating','BOOT_UNCHANGED','PACKAGE_REMOVED']
         if not all(m in text.splitlines() for m in required):
             raise ValueError('Missing hardware or restoration evidence')
@@ -128,7 +134,7 @@ def gate(a,r):
 def kv260(a,r):
     # Pass only the explicitly supplied package. The reference lives in this checkout.
     build=getattr(a,'build','kv260-stress')
-    if build not in ('kv260-stress','kv260-reset','kv260-direct'):
+    if build not in ('kv260-stress','kv260-reset','kv260-direct','kv260-tile','kv260-tileq'):
         raise ValueError('Unknown KV260 build')
     m=RUN/'fpga/package.sha256' if build=='kv260-stress' else ROOT/'engineering/records/board'/(build+'.sha256')
     files=verified(a.inputs,m)
@@ -173,7 +179,7 @@ def main():
     p.add_argument('out',type=Path)
     p.add_argument('--target',required=True)
     p.add_argument('--route',default='local_both')
-    p.add_argument('--build',choices=['kv260-stress','kv260-reset','kv260-direct'],default='kv260-stress')
+    p.add_argument('--build',choices=['kv260-stress','kv260-reset','kv260-direct','kv260-tile','kv260-tileq'],default='kv260-stress')
     p.add_argument('--project')
     p.add_argument('--zone')
     p.add_argument('--manage-vm',action='store_true')
@@ -185,7 +191,7 @@ def main():
     if not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_@.-]*',a.target):
         p.error('Invalid target')
     a.out.mkdir()
-    receipt={'job':a.job,'started':now(),'state':'running','reference_sha256':sha((RUN/'sim/xsim.log').read_bytes())}
+    receipt={'job':a.job,'started':now(),'state':'running','reference_sha256':sha(reference(a.build if a.job=='kv260' else None).read_bytes())}
     def save():
         tmp=a.out/'state.tmp'
         tmp.write_text(json.dumps(receipt,indent=2,sort_keys=True)+'\n')
@@ -194,7 +200,7 @@ def main():
     try:
         raw=gate(a,receipt) if a.job=='gate' else kv260(a,receipt)
         (a.out/'run.log').write_bytes(raw)
-        proof=compare(raw,a.job=='kv260')
+        proof=compare(raw,a.job=='kv260',a.build if a.job=='kv260' else None)
         receipt.update(state='pass',vectors_sha256=proof,log_sha256=sha(raw),seeds=512,reads=32768)
     except BaseException as error:
         receipt.update(state='failed',reason=type(error).__name__)

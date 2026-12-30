@@ -1,0 +1,216 @@
+{
+  "stream": {
+    "bounds_um": [
+      [
+        0.0,
+        0.0
+      ],
+      [
+        97.0,
+        97.0
+      ]
+    ],
+    "cells": 135,
+    "components": 220426,
+    "dbu_um": 0.00025,
+    "def_sha256": "f555c1b376d5d7c0fc9122e8942e5c82a2f22ef77b0eecf4323277e937561a27",
+    "empty": 0,
+    "fillers": 188346,
+    "gds_bytes": 53741238,
+    "gds_file": "probe.gds",
+    "gds_sha256": "3d6c91239869ba564c451cc84c475d2a1c9c2bb3738481e0ed89d2e0ea0694c1",
+    "gdstk": "1.0.3",
+    "kit": {
+      "asap7.lyt": "c0d9587a636ca54246cdbdbded3919a7e49efcf50904700335432017a6d8fba2",
+      "asap7_drc.py": "82bfbbb72fd1f7dd447dcbb6fbcf162f16708d41d16110f6e25dadd93e15a6cd",
+      "asap7_tech_1x_201209.lef": "7694bf4f8ef2f9745e4579f454788a0cf048e8605320f32d1d83ec540ed4ca41",
+      "asap7sc7p5t_28_R_1x_220121a.lef": "4eb73f825720d95eba4da455c7b2e7a28e444e88e9d8595d13492cf5eecfc0d1",
+      "asap7sc7p5t_28_R_220121a.gds": "f43d5b33df635cf9e66cbca66b6bdd05364f824d8040cd21528b9e12808b9263",
+      "def2stream.py": "85329ed204e018a8c74ec19dcca9f7dfaa062c7f984c24110fd511e29cb597e7"
+    },
+    "klayout": "0.30.4-1",
+    "layers": {
+      "19/0": 5689,
+      "20/0": 158091,
+      "235/0": 1,
+      "30/0": 126623,
+      "40/0": 34598,
+      "50/0": 6139,
+      "50/251": 138,
+      "60/0": 1486,
+      "70/0": 53
+    },
+    "masters": 127,
+    "matched_labels": 68,
+    "pins": 68,
+    "status": "pass",
+    "taps": 1408,
+    "top": "probe",
+    "unresolved": 0
+  },
+  "connect": {
+    "top": "probe",
+    "instances": 220426,
+    "of_them_in_netlist": 220426,
+    "pins": 545737,
+    "nets": 30708,
+    "ports": 66,
+    "polygons": 495796,
+    "wires": 332679,
+    "pieces_vdd": 1,
+    "pieces_vss": 1,
+    "vias_without_metal": 0,
+    "wires_with_another_name": 0,
+    "pins_on_constants": 0,
+    "crumbs": 0,
+    "longest_crumb_um": 0.0,
+    "crumbs_at": [],
+    "faults": {},
+    "examples": {},
+    "layout": "f9084434838d43a6",
+    "own_pins_in_lef": 0,
+    "macros": {},
+    "clean": true,
+    "seconds": 10,
+    "memory_mb": 703
+  },
+  "deck": {
+    "top": "probe",
+    "rules_checked": 266,
+    "violations": 18006,
+    "wires": 182,
+    "by_rule": {
+      "LIG.LISD.S.7": 5616,
+      "V1.S.4": 5400,
+      "V0.S.1": 2784,
+      "LIG.S.4-5": 2640,
+      "LIG.SDT.S.8": 1380,
+      "M5.S.5": 94,
+      "M4.S.3": 78,
+      "M4.S.4": 10,
+      "GATE.ACTIVE.S.4": 4
+    },
+    "origin": {
+      "cells": {
+        "LIG.LISD.S.7": 5616,
+        "V1.S.4": 5400,
+        "V0.S.1": 2784,
+        "LIG.S.4-5": 2640,
+        "LIG.SDT.S.8": 1380,
+        "GATE.ACTIVE.S.4": 4
+      },
+      "wires": {
+        "M5.S.5": 94,
+        "M4.S.3": 78,
+        "M4.S.4": 10
+      }
+    },
+    "latchup": {
+      "nmos": {
+        "devices": 50814,
+        "taps": 1408,
+        "farthest_um": 9.96,
+        "beyond_30_um": 0
+      },
+      "pmos": {
+        "devices": 49467,
+        "taps": 1408,
+        "farthest_um": 9.96,
+        "beyond_30_um": 0
+      }
+    },
+    "windows": 9,
+    "upper_metals_only": 0,
+    "inside": {},
+    "seconds": 45,
+    "processor_seconds": 3,
+    "memory_mb": 381
+  },
+  "build": "gds-tile-near",
+  "run": {
+    "name": "tile-near",
+    "top": "probe",
+    "period": 900,
+    "size": 97,
+    "started": 1798671703.6626003,
+    "ended": 1798672405.8171093,
+    "hold_pre": 24,
+    "hold_post": 18
+  },
+  "corners": {
+    "SS": {
+      "setup_ps": -253.845,
+      "hold_ps": 33.1,
+      "electrical": 0,
+      "drc": 0,
+      "grid_checked": 1
+    },
+    "FF": {
+      "setup_ps": 239.149,
+      "hold_ps": -3.016,
+      "electrical": 0,
+      "drc": 0,
+      "grid_checked": 1
+    }
+  },
+  "replay": {
+    "key": "tile-near",
+    "net_sha256": "9285865f5a5b3a516ceb2d4b24772267f122814d472b1992cd91c6ed1dafb64f",
+    "omitted_no_port_fill_or_tap": 189754,
+    "reference_sha256": "02ca9a994a1d3cc6df7996f276a0801c74ae0b3e213f24fee159bc4d855d8a8a",
+    "seeds": 512,
+    "completions": 32768,
+    "cycles": 169677,
+    "status": "pass"
+  },
+  "power_w": {
+    "SS": "[WARNING STA-2402] power activity propagation through registers did not converge after 50 passes.\nGroup                  Internal  Switching    Leakage      Total\n                          Power      Power      Power      Power (Watts)\n----------------------------------------------------------------\nSequential             4.39e-03   8.30e-05   1.17e-05   4.48e-03  47.1%\nCombinational          4.74e-04   8.27e-04   3.29e-05   1.33e-03  14.0%\nClock                  2.08e-03   1.61e-03   4.86e-06   3.69e-03  38.8%\nMacro                  0.00e+00   0.00e+00   0.00e+00   0.00e+00   0.0%\nPad                    0.00e+00   0.00e+00   0.00e+00   0.00e+00   0.0%\n----------------------------------------------------------------\nTotal                  6.94e-03   2.52e-03   4.94e-05   9.50e-03 100.0%\n                          73.0%      26.5%       0.5%\n",
+    "FF": "[WARNING STA-2402] power activity propagation through registers did not converge after 50 passes.\nGroup                  Internal  Switching    Leakage      Total\n                          Power      Power      Power      Power (Watts)\n----------------------------------------------------------------\nSequential             7.11e-03   1.40e-04   7.04e-07   7.25e-03  46.3%\nCombinational          8.15e-04   1.36e-03   1.50e-06   2.18e-03  13.9%\nClock                  3.53e-03   2.69e-03   2.24e-07   6.22e-03  39.7%\nMacro                  0.00e+00   0.00e+00   0.00e+00   0.00e+00   0.0%\nPad                    0.00e+00   0.00e+00   0.00e+00   0.00e+00   0.0%\n----------------------------------------------------------------\nTotal                  1.15e-02   4.19e-03   2.43e-06   1.57e-02 100.0%\n                          73.2%      26.8%       0.0%\n"
+  },
+  "paths": [
+    {
+      "corner": "SS",
+      "mode": "setup",
+      "startpoint": "control[1]",
+      "endpoint": "_46956_",
+      "group": "core",
+      "slack_ps": -253.845,
+      "tns_ps": -28868.24,
+      "report_sha256": "787bf9e2ed4375e2039c3546769da98ec23f80035c99db9ccbda5b8ea182e63d",
+      "log_sha256": "64cd41010e9af9fcf3f43e9a300d83c09cd6cf83c0a6f9d1129553d4c143a5b9"
+    },
+    {
+      "corner": "SS",
+      "mode": "hold",
+      "startpoint": "control[14]",
+      "endpoint": "_45321_",
+      "group": "core",
+      "slack_ps": 33.1,
+      "tns_ps": 0.0,
+      "report_sha256": "f66ed4c12fc87cd0d2d57892cdfdea8289afd90ad31c536acd23351b3ee96606",
+      "log_sha256": "64cd41010e9af9fcf3f43e9a300d83c09cd6cf83c0a6f9d1129553d4c143a5b9"
+    },
+    {
+      "corner": "FF",
+      "mode": "setup",
+      "startpoint": "control[1]",
+      "endpoint": "_47075_",
+      "group": "core",
+      "slack_ps": 239.149,
+      "tns_ps": 0.0,
+      "report_sha256": "470fcebd17c6317a9a7d80692eabee93b6443b1ea99c7f235fc43ec7467c7c39",
+      "log_sha256": "54ec3ccbfc700d5c7085451272540d165be178df24890969cfc54568163319c6"
+    },
+    {
+      "corner": "FF",
+      "mode": "hold",
+      "startpoint": "reset",
+      "endpoint": "_44878_",
+      "group": "asynchronous",
+      "slack_ps": -3.016,
+      "tns_ps": -5.705,
+      "report_sha256": "b9dc77e4930a01f99fe43813aac39340791b1ea5190aab9a3e05f29a6fa71762",
+      "log_sha256": "54ec3ccbfc700d5c7085451272540d165be178df24890969cfc54568163319c6"
+    }
+  ]
+}

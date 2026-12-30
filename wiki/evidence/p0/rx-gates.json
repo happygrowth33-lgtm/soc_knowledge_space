@@ -1,0 +1,50 @@
+{
+  "rx512-port": {
+    "inputs": {
+      "cells.v": "e282e8c91f4eaf6f14b05018b0e49394809b3d7716a0f770704f7f0a214975c3",
+      "ff.v": "02e0196cacce52724f058a5a0a1b0e834f33440a782108aa8c1b0e9dfc6e5cd5",
+      "logic.v": "3c134b7b07abbaf81449e413c34a91d9f9170e9c69f5a92f7b2eda229f814c69",
+      "rx_gates.sv": "5979b56230366c0834fa7391ac784e00b6fde09c9320012de82ec68f9fa90c57"
+    },
+    "net": "359c4f44cc9f36e4873eb3abd6c89334e191017b8d7dd3bc52b94ffceab9cd7c",
+    "frames": [
+      "1f2668be08d31d0787c89fcd5054cf9d76bc3f2dc20983898f19e6eb690239f3",
+      "5ad5d86a7173141c8c399c2cf955b07333386ee20d4197b6289f969d75ac7e38",
+      "b9cbc4481f77fa1bc114bca9d441357fb9afc82eacc28ecc132fa82e653f4639",
+      "06842d0fd7fd65fba915904dc61782309dcf8bb60757aa43975af2e82af7fa8f",
+      "440520a88006c4d6dd91deb5a8a3c3f19fddb08c1ca7905c184fd6a2243c4212",
+      "50a6ee44f2706113bb1bd64138214795ef36628ed94ca52d177211978b2dc175",
+      "dd5a5ba9436c725e1e4e9b2b1b43ff7ed191f78b1129e329ec5b9ca05db01cf2",
+      "d0716db3901c2356aea1e1123be90b87124bb174326a6eb32fbace336ae1d212"
+    ],
+    "cycles": 32768,
+    "xsim": "pass",
+    "icarus": "incomplete",
+    "verilator": "pass",
+    "icarus_return_code": 1
+  },
+  "rx512-tune": {
+    "inputs": {
+      "cells.v": "e282e8c91f4eaf6f14b05018b0e49394809b3d7716a0f770704f7f0a214975c3",
+      "ff.v": "02e0196cacce52724f058a5a0a1b0e834f33440a782108aa8c1b0e9dfc6e5cd5",
+      "logic.v": "847fbf39ec2a0aab8b6dfc8c4be8e469eb9ce7c76e2143bcfd0f628c7aacd0f9",
+      "rx_gates.sv": "5979b56230366c0834fa7391ac784e00b6fde09c9320012de82ec68f9fa90c57"
+    },
+    "net": "8ed98ec8d6ccc48f960afe43a6b28c04d9b8b33d1b05cae7d4b4ab99261e81e6",
+    "frames": [
+      "1f2668be08d31d0787c89fcd5054cf9d76bc3f2dc20983898f19e6eb690239f3",
+      "5ad5d86a7173141c8c399c2cf955b07333386ee20d4197b6289f969d75ac7e38",
+      "b9cbc4481f77fa1bc114bca9d441357fb9afc82eacc28ecc132fa82e653f4639",
+      "06842d0fd7fd65fba915904dc61782309dcf8bb60757aa43975af2e82af7fa8f",
+      "440520a88006c4d6dd91deb5a8a3c3f19fddb08c1ca7905c184fd6a2243c4212",
+      "50a6ee44f2706113bb1bd64138214795ef36628ed94ca52d177211978b2dc175",
+      "dd5a5ba9436c725e1e4e9b2b1b43ff7ed191f78b1129e329ec5b9ca05db01cf2",
+      "d0716db3901c2356aea1e1123be90b87124bb174326a6eb32fbace336ae1d212"
+    ],
+    "cycles": 32768,
+    "xsim": "pass",
+    "icarus": "incomplete",
+    "verilator": "pass",
+    "icarus_return_code": 1
+  }
+}

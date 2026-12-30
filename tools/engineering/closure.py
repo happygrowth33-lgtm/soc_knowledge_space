@@ -59,6 +59,15 @@ def populate(db, add):
     check_board('reset', 'KV-003', ('gds-reset', 'gds-reset-eco', 'gds-reset-guard-p2via'))
     check_board('direct', 'KV-004', ('gds-direct-guard-p2via',))
 
+    check_board('tile', 'KV-005', ('gds-tile-near',))
+    check_board('tileq', 'KV-006', ())
+    queued = load('records/builds/gds-tileq-base.json')
+    board = load('records/builds/kv260-tileq.json')
+    require(queued['files'] == board['files'] and queued['block']=='hbf_rd_dir'
+            and set(queued['config']['parameters']) == {'PL_LG=7','NP_Q=1','LAT_Q=1'}
+            and set(board['config']['parameters']) == {'PL_LG=7','BLK_LG=10','NP_Q=1','LAT_Q=1'},
+            'Different queued DUT or parameters')
+
     die = load('records/die-detail.json')
     refs = load('records/die-placements.json')
     require(die['source'] == refs['source'] and die['sha256'] == refs['sha256']

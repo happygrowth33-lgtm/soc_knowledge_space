@@ -51,6 +51,7 @@ def collect(db, key, full=False):
         union select requirement from ma_allocation where plan=?1
         union select requirement from eng_lookup where key=?1
         union select requirement from eng_gds_trace where ?1 in (archive,gds_sha256,def_sha256)
+        union select 'need/ecc' from eng_die_assembly where ?1 in (top,sha256,archive,'hbf_ecc_dec')
         union select requirement from eng_grid_history join eng_build_scope using(build) where archive=?1
         union select requirement from register_link where reg=upper(?1)
         union select requirement from response where name=upper(?1)
@@ -152,15 +153,25 @@ def collect(db, key, full=False):
         item["power"] = rows("select * from eng_power_by_requirement where requirement=? order by record_key",k)
         item["grid"] = rows("""select g.* from eng_grid g join eng_build_scope s using(build)
                             where s.requirement=? order by build,corner""",k)
+        item["p0"]=rows("""select p.* from eng_p0 p join eng_build_scope s using(build)
+                          where s.requirement=? order by build""",k)
+        if ss=='SS-ECC':
+            item["die_assembly"]=rows("select * from eng_die_assembly")[0]
+            item["die_assembly"]["missing"]=json.loads(item["die_assembly"]["missing"])
+            item["die_assembly"]["components"]=rows("select * from eng_die_component order by cell")
+            if full:
+                item["die_assembly"]["memory"]=rows("select * from eng_die_ram order by cell")
         item["gds_candidates"]=rows("""select d.* from eng_candidate_delta d join eng_build_scope s using(build)
                              where s.requirement=? order by build""",k)
         item["gds"] = rows("select * from eng_gds_trace where requirement=? order by kind desc,build",k)
         item["builds"] = rows("""select h.* from eng_history h join eng_build_scope s using(build)
                  where s.requirement=? order by h.build""",k)
         if full:
+            item["p0_paths"]=rows("""select p.* from eng_p0_path p join eng_build_scope s using(build)
+                                     where s.requirement=? order by slack_ps""",k)
             item["gds_changes"]=rows("""select d.* from eng_gds_delta d join eng_build_scope s using(build)
                              where s.requirement=? order by build""",k)
-            item["gds_sensitivity"]=rows("""select a.*,case when a.corner='FF' and a.archive<>'gds-pvt'
+            item["gds_sensitivity"]=rows("""select a.*,case when a.corner='FF' and a.archive not in ('gds-pvt','gds-p0-sta')
                              then 'historical mixed FF' else 'aligned' end as library
                              from eng_gds_sweep a join eng_build_scope s using(build)
                              where s.requirement=? order by build,period_ps,corner""",k)

@@ -23,12 +23,12 @@ class StreamTest(unittest.TestCase):
 
     def test_scope_and_verdict(self):
         self.assertEqual(self.rows('SELECT kind,count(*),sum(faults) FROM eng_gds_status GROUP BY kind ORDER BY kind'),
-                         [('existing DEF',12,0),('new route',40,0)])
+                         [('existing DEF',12,0),('new route',60,0)])
         self.assertEqual(self.rows("""SELECT count(DISTINCT gds_sha256),sum(router_drc),sum(markers>0),
-              sum(signoff='not assessed'),sum(matched_labels=pins) FROM eng_gds_status"""),[(52,0,52,52,52)])
+              sum(signoff='not assessed'),sum(matched_labels=pins) FROM eng_gds_status"""),[(72,0,72,72,72)])
         self.assertEqual(self.rows("SELECT top,count(*) FROM eng_gds_status WHERE timing='met' GROUP BY top ORDER BY top"),
                          [('hbf_rd_plane',8),('ucie_adapter_lsm',8)])
-        self.assertEqual(self.rows('SELECT count(*) FROM eng_gds_corner'),[(104,)])
+        self.assertEqual(self.rows('SELECT count(*) FROM eng_gds_corner'),[(144,)])
         self.assertEqual(self.rows('SELECT count(DISTINCT requirement) FROM eng_gds_trace'),[(27,)])
         self.assertEqual(self.rows('SELECT standard_cells FROM ppa_package_totals'),[(1485861708,)])
         self.assertEqual(self.rows('PRAGMA foreign_key_check'),[])
@@ -38,14 +38,14 @@ class StreamTest(unittest.TestCase):
                           WHERE build='gds-reset'"""),[(900,'open','pass',512,13,-206.361)])
         self.assertEqual(self.rows("""SELECT period_ps,setup_ps,electrical FROM eng_gds_sweep
             WHERE build='gds-reset' AND corner='SS' ORDER BY period_ps"""),[(900,-206.361,13),(1150,43.639,13)])
-        self.assertEqual(self.rows("""SELECT build,replay FROM eng_gds_status WHERE replay!='not run' ORDER BY build"""),
+        self.assertEqual(self.rows("""SELECT build,replay FROM eng_gds_status WHERE replay!='not run' AND build NOT IN (SELECT build FROM eng_p0) ORDER BY build"""),
                          [('gds-bank-guard-p2via','pass'),('gds-direct-guard-p2via','pass'),
                           ('gds-probe','fail'),('gds-probe-eco','fail'),('gds-read','pass'),('gds-reset','pass'),
                           ('gds-reset-eco','pass'),('gds-reset-guard-p2via','pass'),
                           ('gds-rx128-guard-p2via','pass'),('gds-rx64-guard-p2via','pass')])
 
     def test_matched_routes(self):
-        self.assertEqual(self.rows('SELECT count(*) FROM eng_gds_delta'),[(21,)])
+        self.assertEqual(self.rows('SELECT count(*) FROM eng_gds_delta'),[(27,)])
         self.assertEqual(self.rows("""SELECT before_wires,after_wires,before_electrical,after_electrical,
                          before_hold_ps,after_hold_ps,after_setup_ps FROM eng_gds_delta
                          WHERE build='gds-rx-139-guard-p2via'"""),[(2108,118,8,0,-12.004,-4.03,-667.652)])
@@ -75,7 +75,7 @@ class StreamTest(unittest.TestCase):
         self.assertEqual(self.rows('SELECT count(*) FROM eng_retime'), [(92,)])
         self.assertEqual(self.rows("""SELECT count(*) FROM eng_history h JOIN eng_gds_status s USING(build)
                                WHERE h.layout_cells=s.non_fill_tap AND h.worst_setup_ps=s.worst_setup_ps
-                               AND h.worst_hold_ps=s.worst_hold_ps"""), [(52,)])
+                               AND h.worst_hold_ps=s.worst_hold_ps"""), [(72,)])
         self.assertEqual(self.rows('SELECT count(*) FROM eng_latest_corner WHERE first_hold_ps>=0 AND hold_ps<0'), [(5,)])
         self.assertEqual(self.rows("""SELECT nominal_v,nominal_c,count(*) FROM eng_aligned_liberty
                                 GROUP BY nominal_v,nominal_c ORDER BY nominal_v"""), [(0.63,100,5),(0.77,0,5)])
@@ -84,7 +84,7 @@ class StreamTest(unittest.TestCase):
 
     def test_rtl_candidate_evidence(self):
         self.assertEqual(self.rows("""SELECT count(*),sum(check_status='Not tested'),sum(check_status='XSim failed')
-                                FROM eng_candidate_delta"""), [(6,2,1)])
+                                FROM eng_candidate_delta"""), [(20,2,1)])
         self.assertEqual(self.rows("""SELECT replay,rtl_check FROM eng_gds_status WHERE build='gds-bank-guard-p2via'"""),
                          [('pass','XSim failed')])
         self.assertEqual(self.rows("""SELECT count(*),count(DISTINCT version) FROM rtl_build
@@ -93,13 +93,48 @@ class StreamTest(unittest.TestCase):
                        FROM eng_attempt a JOIN fpga_run b ON b.id='K26-DIRECT' WHERE a.id='KV-004'"""),
                          [('kv260-direct','pass','k26-starter-kits.bit.bin operating',1)])
         self.assertEqual(self.rows("""SELECT build,cycles,replay,old_setup_ps,worst_setup_ps,worst_hold_ps,max_electrical
-                                 FROM eng_candidate_delta WHERE build LIKE 'gds-rx%' ORDER BY build"""),
+                                 FROM eng_candidate_delta WHERE build LIKE 'gds-rx%-guard-p2via' ORDER BY build"""),
                          [('gds-rx128-guard-p2via',32768,'pass',-667.652,-177.742,1.289,8),
                           ('gds-rx64-guard-p2via',32768,'pass',-667.652,-227.858,-2.058,0)])
         rx=collect(self.db,'UCIE-HDR',True)['requirements'][0]
-        self.assertEqual(len(rx['gds_candidates']),2)
+        self.assertEqual(len(rx['gds_candidates']),12)
         self.assertEqual({r['library'] for r in rx['gds_sensitivity']},{'aligned','historical mixed FF'})
-        self.assertEqual(self.rows('SELECT count(*) FROM eng_gds_sweep'), [(60,)])
+        self.assertEqual(self.rows('SELECT count(*) FROM eng_gds_sweep'), [(260,)])
+
+    def test_p0_replay_and_power(self):
+        self.assertEqual(self.rows("""SELECT count(*),sum(replay='pass'),sum(timing='met'),sum(board_job IS NOT NULL),
+                           sum(first_screen_ps IS NOT NULL),count(DISTINCT gds_sha256) FROM eng_p0"""),
+                         [(20,9,0,2,5,20)])
+        self.assertEqual(self.rows("""SELECT board_job,cycles,worst_setup_ps,worst_hold_ps FROM eng_p0
+                               WHERE board_job IS NOT NULL ORDER BY board_job"""),
+                         [('KV-005',169677,-253.845,-3.016),('KV-006',170769,-409.993,-0.148)])
+        self.assertEqual(self.rows("""SELECT build,first_screen_ps,worst_setup_ps,worst_hold_ps FROM eng_p0
+                 WHERE top='ucie_adapter_rx' AND max_electrical=0 AND worst_hold_ps>=0
+                 ORDER BY worst_setup_ps DESC LIMIT 1"""), [('gds-rx512-port',1150,-113.343,4.765)])
+        self.assertEqual(self.rows("SELECT count(*) FROM eng_p0_power WHERE total_mw>0"),[(40,)])
+        self.assertEqual(self.rows("""SELECT count(*) FROM eng_p0 WHERE build IN
+                  (SELECT build FROM eng_gds_delta) AND mode='physical'"""), [(6,)])
+        self.assertEqual(self.rows("SELECT count(*) FROM eng_gds_sweep WHERE archive='gds-p0-sta'"),[(200,)])
+        from tools.engineering import runner
+        raw=(ROOT/'engineering/records/jobs/KV-006/run.log').read_bytes()
+        with self.assertRaises(ValueError):
+            runner.compare(raw,True,'kv260-tile')
+        with self.assertRaises(ValueError):
+            runner.compare(raw.replace(b'170769',b'169677'),True,'kv260-tileq')
+        self.assertTrue(runner.compare(raw,True,'kv260-tileq'))
+
+    def test_reopened_assembly_and_memory_boundary(self):
+        self.assertEqual(self.rows("""SELECT channels,hierarchy_cells,channel_placements,pin_chain,
+                         ram_abstracts,unresolved FROM eng_die_assembly"""),[(16,1162,288,128,21,0)])
+        self.assertEqual(self.rows("SELECT count(*) FROM eng_die_ram"),[(21,)])
+        self.assertEqual(self.rows("SELECT placements,signals,pins_on_metal,errors FROM eng_die_component WHERE cell='hbf_ecc_dec'"),
+                         [(64,1111,1111,0)])
+        digest=self.rows('SELECT sha256 FROM eng_die_assembly')[0][0]
+        for name in ('need/ecc',digest,'SS-ECC'):
+            result=next(x for x in collect(self.db,name,True)['requirements'] if x['id']=='need/ecc')
+            self.assertEqual(result['die_assembly']['sha256'],digest)
+            self.assertEqual(len(result['die_assembly']['memory']),21)
+            self.assertIn('channel signal routing',result['die_assembly']['missing'])
 
     def test_grid_evidence_and_activity(self):
         self.assertEqual(self.rows("""SELECT activity,seeds,warning,count(*) FROM eng_grid

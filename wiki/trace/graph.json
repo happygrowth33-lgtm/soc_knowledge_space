@@ -2822,7 +2822,9 @@
     "K26-GRANT",
     "K26-STRESS",
     "K26-RESET",
-    "K26-DIRECT"
+    "K26-DIRECT",
+    "K26-TILE",
+    "K26-TILEQ"
    ],
    "experiments": [
     "CLOUD-BOARD",
@@ -2868,7 +2870,9 @@
     "K26-GRANT",
     "K26-STRESS",
     "K26-RESET",
-    "K26-DIRECT"
+    "K26-DIRECT",
+    "K26-TILE",
+    "K26-TILEQ"
    ],
    "experiments": [
     "CLOUD-BOARD",
@@ -5178,7 +5182,9 @@
     "K26-RETRY",
     "K26-STRESS",
     "K26-RESET",
-    "K26-DIRECT"
+    "K26-DIRECT",
+    "K26-TILE",
+    "K26-TILEQ"
    ],
    "experiments": [
     "CLOUD-BOARD",
@@ -5225,7 +5231,9 @@
     "K26-RETRY",
     "K26-STRESS",
     "K26-RESET",
-    "K26-DIRECT"
+    "K26-DIRECT",
+    "K26-TILE",
+    "K26-TILEQ"
    ],
    "experiments": [
     "CLOUD-BOARD",
@@ -5444,7 +5452,9 @@
     "K26-GRANT",
     "K26-STRESS",
     "K26-RESET",
-    "K26-DIRECT"
+    "K26-DIRECT",
+    "K26-TILE",
+    "K26-TILEQ"
    ],
    "experiments": [
     "CLOUD-BOARD",
@@ -5493,7 +5503,9 @@
     "K26-GRANT",
     "K26-STRESS",
     "K26-RESET",
-    "K26-DIRECT"
+    "K26-DIRECT",
+    "K26-TILE",
+    "K26-TILEQ"
    ],
    "experiments": [
     "CLOUD-BOARD",
@@ -9878,7 +9890,9 @@
     "K26-GRANT",
     "K26-STRESS",
     "K26-RESET",
-    "K26-DIRECT"
+    "K26-DIRECT",
+    "K26-TILE",
+    "K26-TILEQ"
    ],
    "experiments": [
     "CLOUD-BOARD",
@@ -9924,7 +9938,9 @@
     "K26-GRANT",
     "K26-STRESS",
     "K26-RESET",
-    "K26-DIRECT"
+    "K26-DIRECT",
+    "K26-TILE",
+    "K26-TILEQ"
    ],
    "experiments": [
     "CLOUD-BOARD",

@@ -66,9 +66,12 @@ def populate(db, add):
                 and cfg['libraries'] == member('gds-pvt', 'library.json'), 'Different candidate inputs ' + build)
         add('eng_candidate', build, cfg['rtl_parent'], *assessment)
         db.execute("INSERT OR IGNORE INTO eng_storage_link VALUES(?, 'gds-pvt', 'Aligned corners')", (build,))
+    from .p0 import populate as add_p0
+    add_p0(db, add, member)
     require(not db.execute("""SELECT g.build FROM eng_gds g LEFT JOIN eng_candidate c USING(build)
+                              LEFT JOIN eng_p0_run p USING(build)
                               LEFT JOIN eng_retime r USING(build) GROUP BY g.build
-                              HAVING count(r.corner) <> CASE WHEN c.build IS NULL THEN 2 ELSE 0 END""").fetchone(),
+                              HAVING count(r.corner) <> CASE WHEN c.build IS NULL AND p.build IS NULL THEN 2 ELSE 0 END""").fetchone(),
             'Incomplete corner coverage')
     require(not db.execute("""SELECT d.build FROM eng_candidate_delta d JOIN eng_gds g USING(build)
                             JOIN eng_gds_status b ON b.build=d.prior WHERE d.top<>b.top OR d.period_ps<>b.period_ps

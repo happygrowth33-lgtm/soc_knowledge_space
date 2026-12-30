@@ -1,0 +1,89 @@
+--- a/hbf_rd_dir.sv
++++ b/hbf_rd_dir.sv
+@@ -270,13 +270,29 @@
+                 assign column[b] = lvl[b][i-ROW_W];
+             end
+         end
++        // Compute the one-hot products locally, then reduce the lane groups.
++        // The registered grant remains stable for the entire stalled offer.
++        localparam int GROUP = NB < 8 ? NB : 8;
++        localparam int GROUPS = NB / GROUP;
++        (* keep *) wire [GROUPS-1:0] check_bits, sense_bits, transfer_bits;
++        for (genvar g = 0; g < GROUPS; g++) begin : local_mux
++            localparam int START = GROUP*g;
++            wire [GROUP-1:0] value = column[START +: GROUP];
++            if (i < ROW_W) begin : address
++                assign check_bits[g] = |(value & ck_sel[START +: GROUP]);
++            end else begin : unused
++                assign check_bits[g] = 1'b0;
++            end
++            assign sense_bits[g] = |(value & sn_sel[START +: GROUP]);
++            assign transfer_bits[g] = |(value & xf_sel[START +: GROUP]);
++        end
+         if (i < ROW_W) begin : address
+-            assign ck_row[i] = |(column & ck_sel);
+-            assign sn_row[i] = |(column & sn_sel);
+-            assign xf_row[i] = |(column & xf_sel);
++            assign ck_row[i] = |check_bits;
++            assign sn_row[i] = |sense_bits;
++            assign xf_row[i] = |transfer_bits;
+         end else begin : stage
+-            assign sn_lvl[i-ROW_W] = |(column & sn_sel);
+-            assign xf_lvl[i-ROW_W] = |(column & xf_sel);
++            assign sn_lvl[i-ROW_W] = |sense_bits;
++            assign xf_lvl[i-ROW_W] = |transfer_bits;
+         end
+     end
+ 
+--- a/hbf_rr.sv
++++ b/hbf_rr.sv
+@@ -14,26 +14,29 @@
+ );
+     localparam int LG = $clog2(N);
+ 
+-    // lowest request as a tree of pairs, {found, index}
+-    function automatic logic [LG:0] lowest(input logic [N-1:0] r);
+-        logic [N-1:0]         a;
+-        logic [N-1:0][LG-1:0] x;
+-        a = r;
+-        x = '0;
+-        for (int l = 0; l < LG; l++)
+-            for (int i = 0; i < (N >> (l+1)); i++) begin
+-                x[i] = a[2*i] ? x[2*i] : (x[2*i+1] | LG'(1 << l));
+-                a[i] = a[2*i] | a[2*i+1];
+-            end
+-        return {a[0], x[0]};
+-    endfunction
+-
+-    logic [N-1:0] behind;                       // the requests behind the last one served
+-    logic [LG:0]  lo, hi;
+-    assign hi  = lowest(req & behind);
+-    assign lo  = lowest(req);
+-    assign any = lo[LG];
+-    assign idx = hi[LG] ? hi[LG-1:0] : lo[LG-1:0];
++    // Use a parallel prefix to determine whether an earlier lane won.
++    logic [N-1:0] behind;
++    wire [N-1:0] masked = req & behind;
++    wire [N-1:0] after, first, chosen;
++    assign any = |req;
++    for (genvar i = 0; i < N; i++) begin : priority_lane
++        if (i == 0) begin : at_zero
++            assign first[i] = req[i];
++            assign after[i] = masked[i];
++        end else begin : after_zero
++            assign first[i] = req[i] && !(|req[i-1:0]);
++            assign after[i] = masked[i] && !(|masked[i-1:0]);
++        end
++    end
++    assign chosen = |masked ? after : first;
++    for (genvar j = 0; j < LG; j++) begin : index_bit
++        wire [N-1:0] terms;
++        for (genvar i = 0; i < N; i++) begin : lane
++            assign terms[i] = ((i >> j) & 1) != 0 && chosen[i];
++        end
++        // The original pair tree returns N-1 when no request is active.
++        assign idx[j] = !any || (|terms);
++    end
+ 
+     always_ff @(posedge clk or negedge rst_n)
+         if (!rst_n)    behind <= '0;

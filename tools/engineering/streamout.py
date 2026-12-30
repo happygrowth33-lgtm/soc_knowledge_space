@@ -76,14 +76,36 @@ def populate(db,add):
             key=replay['key']
             target='gates/'+key+'/'
             ar='gds-rx-compare'
+            evidence=ar
+            if key in ('rx512-port','rx512-tune'):
+                evidence='gds-p0-rx-gates'
+                add('eng_storage_link',build,evidence,'RX gate replay')
+                report=row['simulators']
+                root='xsim/'+key+'/'
+                require(member('xsim/proof.json',evidence)==sha((ENG.parent/'wiki/evidence/p0/rx-gates.json').read_bytes())
+                        and report==json.loads((ENG.parent/'wiki/evidence/p0/rx-gates.json').read_text())[key]
+                        and report['xsim']=='pass' and report['frames']==replay['frames']
+                        and report['net']==replay['net_sha256'] and report['cycles']==32768
+                        and report['inputs']['logic.v']==member(root+'logic.v',evidence),'Bad XSim proof')
+                for i in range(1,9):
+                    require(member(root+str(i)+'/run.log',evidence)==sha(b'GATE_RX_PASS cycles=4096 pins=2075\n'),
+                            'Bad XSim gate log')
+                require(report['icarus']=='incomplete' and report['icarus_return_code']==1
+                        and report['verilator']=='pass' and member(root+'verilator.txt',evidence)
+                        == member(root+'measured.txt',evidence)==sha(b'GATE_RX_PASS cycles=4096 pins=2075\n'*8),
+                        'Incomplete RX gate cross-check')
+                target=root
+            elif config.get('campaign')=='P0':
+                target='replay/'
+                evidence=label
             require(build=='gds-'+key and a['top']=='ucie_adapter_rx' and replay['status']=='pass'
                     and replay['cycles']==32768 and len(replay['frames'])==8
                     and replay['net_sha256']==member('route/ss/routed.v')
-                    and sha((json.dumps(replay,indent=2)+'\n').encode())==member(target+'result.json',ar),
+                    and sha((json.dumps(replay,indent=2)+'\n').encode())==member(target+'result.json',evidence),
                     'RX gate replay mismatch')
             for i,digest in enumerate(replay['frames'],1):
                 require(digest==member('compare/frames_'+str(i)+'.hex',ar) and
-                        member(target+str(i)+'/run.log',ar)==sha(b'GATE_RX_PASS cycles=4096 pins=2075\n'),
+                        member(target+str(i)+'/run.log',evidence)==sha(b'GATE_RX_PASS cycles=4096 pins=2075\n'),
                         'RX gate vector mismatch')
             result='pass'
             replay=dict(replay,seeds=8)
@@ -91,7 +113,8 @@ def populate(db,add):
         elif result=='pass':
             proof('replay/result.json',replay,2)
             require(replay['net_sha256']==member('route/ss/routed.v') and
-                    replay['reference_sha256']==member('stage/bench/reference.hex','gds-methods')
+                    replay['reference_sha256']==(member(row['run']['name'].split('-')[0]+'/reference.hex','gds-p0-sim')
+                        if config.get('campaign')=='P0' else member('stage/bench/reference.hex','gds-methods'))
                     and replay['seeds']==512 and replay['completions']==32768,'Replay identity mismatch')
             for i in range(8): member('replay/'+str(i)+'/run.log')
         elif result=='fail':
@@ -133,6 +156,9 @@ def populate(db,add):
     latest=ENG/'records/pvt-clock.json'
     require(sha(latest.read_bytes())==digest('gds-pvt','sweep/summary.json'),'Aligned clock report mismatch')
     sources=[('gds-sweep',r) for r in rows]+[('gds-clock',r) for r in more]
+    p0=ENG/'records/p0-clock.json'
+    require(sha(p0.read_bytes())==digest('gds-p0-sta','sweep/summary.json'),'P0 sweep mismatch')
+    sources.extend(('gds-p0-sta',r) for r in json.loads(p0.read_text()))
     for source,row in sources+[('gds-pvt',r) for r in json.loads(latest.read_text())]:
         c=row['corner']
         b='gds-'+row['key']

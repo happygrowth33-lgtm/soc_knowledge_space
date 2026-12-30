@@ -419,3 +419,54 @@ CREATE TABLE eng_die_macro(
  replaced INTEGER NOT NULL CHECK(replaced IN (0,1)),xor_dbu2 TEXT NOT NULL,outline_um TEXT NOT NULL,
  FOREIGN KEY(archive,member) REFERENCES eng_member(archive,path),PRIMARY KEY(top,cell)
 ) WITHOUT ROWID;
+
+-- Keep the P0 engineering screen separate from requirement approval.
+CREATE TABLE eng_p0_run(
+ build TEXT PRIMARY KEY REFERENCES eng_gds, recipe TEXT NOT NULL, prior TEXT NOT NULL REFERENCES eng_gds,
+ mode TEXT NOT NULL CHECK(mode IN ('RTL','physical')), board_job TEXT REFERENCES eng_attempt,
+ rtl_evidence TEXT NOT NULL, elapsed_s REAL NOT NULL CHECK(elapsed_s>0)
+);
+CREATE TABLE eng_p0_power(
+ build TEXT REFERENCES eng_p0_run,corner TEXT,internal_mw REAL NOT NULL,switching_mw REAL NOT NULL,
+ leakage_mw REAL NOT NULL,total_mw REAL NOT NULL,report TEXT NOT NULL,
+ PRIMARY KEY(build,corner),FOREIGN KEY(build,corner) REFERENCES eng_gds_corner(build,corner),
+ FOREIGN KEY(build,report) REFERENCES eng_member(archive,path)
+) WITHOUT ROWID;
+CREATE VIEW eng_p0 AS
+ SELECT p.*,s.top,s.version,s.period_ps,s.non_fill_tap,s.worst_setup_ps,s.worst_hold_ps,
+ s.router_drc,s.max_electrical,s.wire_markers,s.markers,s.connectivity,s.timing,s.replay,s.cycles,
+ s.gds_sha256,s.signoff,v.ss_mw,v.ff_mw,a.first_screen_ps
+ FROM eng_p0_run p JOIN eng_gds_status s USING(build)
+ JOIN (SELECT build,max(CASE WHEN corner='SS' THEN total_mw END) ss_mw,
+       max(CASE WHEN corner='FF' THEN total_mw END) ff_mw FROM eng_p0_power GROUP BY build) v USING(build)
+ LEFT JOIN (SELECT build,min(period_ps) first_screen_ps FROM
+       (SELECT build,period_ps FROM eng_gds_sweep WHERE archive='gds-p0-sta' GROUP BY build,period_ps
+        HAVING count(*)=2 AND min(setup_ps)>=0 AND min(hold_ps)>=0 AND max(electrical)=0) GROUP BY build) a USING(build);
+
+CREATE TABLE eng_die_assembly(
+ top TEXT PRIMARY KEY REFERENCES eng_die,archive TEXT NOT NULL,member TEXT NOT NULL,sha256 TEXT NOT NULL,
+ channels INTEGER NOT NULL,hierarchy_cells INTEGER NOT NULL,channel_placements INTEGER NOT NULL,
+ pin_chain INTEGER NOT NULL,ram_abstracts INTEGER NOT NULL,unresolved INTEGER NOT NULL,
+ reader TEXT NOT NULL,status TEXT NOT NULL,missing TEXT NOT NULL,
+ FOREIGN KEY(archive,member) REFERENCES eng_member(archive,path)
+);
+CREATE TABLE eng_die_component(
+ top TEXT REFERENCES eng_die_assembly,cell TEXT,placements INTEGER NOT NULL,signals INTEGER NOT NULL,
+ pins_on_metal INTEGER NOT NULL,windows INTEGER NOT NULL,errors INTEGER NOT NULL,
+ archive TEXT NOT NULL,member TEXT NOT NULL,PRIMARY KEY(top,cell),
+ FOREIGN KEY(archive,member) REFERENCES eng_member(archive,path)
+) WITHOUT ROWID;
+CREATE TABLE eng_die_ram(
+ top TEXT REFERENCES eng_die_assembly,cell TEXT,width_um REAL NOT NULL,height_um REAL NOT NULL,
+ pins INTEGER NOT NULL,rectangles INTEGER NOT NULL,archive TEXT NOT NULL,member TEXT NOT NULL,
+ PRIMARY KEY(top,cell),FOREIGN KEY(archive,member) REFERENCES eng_member(archive,path)
+) WITHOUT ROWID;
+
+
+CREATE TABLE eng_p0_path(
+ build TEXT REFERENCES eng_p0_run,corner TEXT,mode TEXT CHECK(mode IN ('setup','hold')),
+ startpoint TEXT NOT NULL,endpoint TEXT NOT NULL,path_group TEXT NOT NULL,
+ slack_ps REAL NOT NULL,tns_ps REAL NOT NULL CHECK(tns_ps<=0),report TEXT NOT NULL,
+ PRIMARY KEY(build,corner,mode),FOREIGN KEY(build,corner) REFERENCES eng_gds_corner(build,corner),
+ FOREIGN KEY(build,report) REFERENCES eng_member(archive,path)
+) WITHOUT ROWID;

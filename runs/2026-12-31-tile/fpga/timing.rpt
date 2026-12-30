@@ -1,0 +1,489 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+------------------------------------------------------------------------------------------------------------------------
+| Tool Version      : Vivado v.2022.2 (lin64) Build 3671981 Fri Oct 14 04:59:54 MDT 2022
+| Date              : Wed Dec 30 23:06:28 2026
+| Design            : kv260_hbf_wrapper
+| Device            : xck26-sfvc784
+| Speed File        : -2LV  PRODUCTION 1.30 05-15-2022
+| Temperature Grade : C
+------------------------------------------------------------------------------------------------------------------------
+
+Timing Summary Report
+
+------------------------------------------------------------------------------------------------
+| Timer Settings
+| --------------
+------------------------------------------------------------------------------------------------
+
+  Enable Multi Corner Analysis               :  Yes
+  Enable Pessimism Removal                   :  Yes
+  Pessimism Removal Resolution               :  Nearest Common Node
+  Enable Input Delay Default Clock           :  No
+  Enable Preset / Clear Arcs                 :  No
+  Disable Flight Delays                      :  No
+  Ignore I/O Paths                           :  No
+  Timing Early Launch at Borrowing Latches   :  No
+  Borrow Time for Max Delay Exceptions       :  Yes
+  Merge Timing Exceptions                    :  Yes
+
+  Corner  Analyze    Analyze
+  Name    Max Paths  Min Paths
+  ------  ---------  ---------
+  Slow    Yes        Yes
+  Fast    Yes        Yes
+
+
+------------------------------------------------------------------------------------------------
+| Report Methodology
+| ------------------
+------------------------------------------------------------------------------------------------
+
+No report available as report_methodology has not been run prior. Run report_methodology on the current design for the summary of methodology violations.
+
+
+
+check_timing report
+
+Table of Contents
+-----------------
+1. checking no_clock (0)
+2. checking constant_clock (0)
+3. checking pulse_width_clock (0)
+4. checking unconstrained_internal_endpoints (0)
+5. checking no_input_delay (0)
+6. checking no_output_delay (0)
+7. checking multiple_clock (0)
+8. checking generated_clocks (0)
+9. checking loops (0)
+10. checking partial_input_delay (0)
+11. checking partial_output_delay (0)
+12. checking latch_loops (0)
+
+1. checking no_clock (0)
+------------------------
+ There are 0 register/latch pins with no clock.
+
+
+2. checking constant_clock (0)
+------------------------------
+ There are 0 register/latch pins with constant_clock.
+
+
+3. checking pulse_width_clock (0)
+---------------------------------
+ There are 0 register/latch pins which need pulse_width check
+
+
+4. checking unconstrained_internal_endpoints (0)
+------------------------------------------------
+ There are 0 pins that are not constrained for maximum delay.
+
+ There are 0 pins that are not constrained for maximum delay due to constant clock.
+
+
+5. checking no_input_delay (0)
+------------------------------
+ There are 0 input ports with no input delay specified.
+
+ There are 0 input ports with no input delay but user has a false path constraint.
+
+
+6. checking no_output_delay (0)
+-------------------------------
+ There are 0 ports with no output delay specified.
+
+ There are 0 ports with no output delay but user has a false path constraint
+
+ There are 0 ports with no output delay but with a timing clock defined on it or propagating through it
+
+
+7. checking multiple_clock (0)
+------------------------------
+ There are 0 register/latch pins with multiple clocks.
+
+
+8. checking generated_clocks (0)
+--------------------------------
+ There are 0 generated clocks that are not connected to a clock source.
+
+
+9. checking loops (0)
+---------------------
+ There are 0 combinational loops in the design.
+
+
+10. checking partial_input_delay (0)
+------------------------------------
+ There are 0 input ports with partial input delay specified.
+
+
+11. checking partial_output_delay (0)
+-------------------------------------
+ There are 0 ports with partial output delay specified.
+
+
+12. checking latch_loops (0)
+----------------------------
+ There are 0 combinational latch loops in the design through latch input
+
+
+
+------------------------------------------------------------------------------------------------
+| Design Timing Summary
+| ---------------------
+------------------------------------------------------------------------------------------------
+
+    WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints     WPWS(ns)     TPWS(ns)  TPWS Failing Endpoints  TPWS Total Endpoints
+    -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------     --------     --------  ----------------------  --------------------
+      3.750        0.000                      0                12107        0.024        0.000                      0                12107        3.500        0.000                       0                  4789
+
+
+All user specified timing constraints are met.
+
+
+------------------------------------------------------------------------------------------------
+| Clock Summary
+| -------------
+------------------------------------------------------------------------------------------------
+
+Clock     Waveform(ns)       Period(ns)      Frequency(MHz)
+-----     ------------       ----------      --------------
+clk_pl_0  {0.000 5.000}      10.000          100.000
+clk_pl_1  {0.000 5.000}      10.000          100.000
+
+
+------------------------------------------------------------------------------------------------
+| Intra Clock Table
+| -----------------
+------------------------------------------------------------------------------------------------
+
+Clock             WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints     WPWS(ns)     TPWS(ns)  TPWS Failing Endpoints  TPWS Total Endpoints
+-----             -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------     --------     --------  ----------------------  --------------------
+clk_pl_0            3.750        0.000                      0                10796        0.024        0.000                      0                10796        3.500        0.000                       0                  4789
+
+
+------------------------------------------------------------------------------------------------
+| Inter Clock Table
+| -----------------
+------------------------------------------------------------------------------------------------
+
+From Clock    To Clock          WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints
+----------    --------          -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------
+
+
+------------------------------------------------------------------------------------------------
+| Other Path Groups Table
+| -----------------------
+------------------------------------------------------------------------------------------------
+
+Path Group         From Clock         To Clock               WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints
+----------         ----------         --------               -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------
+**async_default**  clk_pl_0           clk_pl_0                 4.337        0.000                      0                 1311        1.952        0.000                      0                 1311
+
+
+------------------------------------------------------------------------------------------------
+| Timing Details
+| --------------
+------------------------------------------------------------------------------------------------
+
+
+---------------------------------------------------------------------------------------------------
+From Clock:  clk_pl_0
+  To Clock:  clk_pl_0
+
+Setup :            0  Failing Endpoints,  Worst Slack        3.750ns,  Total Violation        0.000ns
+Hold  :            0  Failing Endpoints,  Worst Slack        0.024ns,  Total Violation        0.000ns
+PW    :            0  Failing Endpoints,  Worst Slack        3.500ns,  Total Violation        0.000ns
+---------------------------------------------------------------------------------------------------
+
+
+Max Delay Paths
+--------------------------------------------------------------------------------------
+Slack (MET) :             3.750ns  (required time - arrival time)
+  Source:                 kv260_hbf_i/probe/inst/impl/dir/pl[24].u_plane/st_reg[1][2]/C
+                            (rising edge-triggered cell FDCE clocked by clk_pl_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            kv260_hbf_i/probe/inst/impl/dir/pl[7].u_plane/st_reg[0][0]/CE
+                            (rising edge-triggered cell FDCE clocked by clk_pl_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk_pl_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk_pl_0 rise@10.000ns - clk_pl_0 rise@0.000ns)
+  Data Path Delay:        5.839ns  (logic 1.205ns (20.635%)  route 4.634ns (79.365%))
+  Logic Levels:           7  (LUT2=2 LUT3=2 LUT4=1 LUT6=2)
+  Clock Path Skew:        -0.170ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.120ns = ( 12.120 - 10.000 )
+    Source Clock Delay      (SCD):    2.461ns
+    Clock Pessimism Removal (CPR):    0.171ns
+  Clock Uncertainty:      0.160ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.312ns
+    Phase Error              (PE):    0.000ns
+  Clock Net Delay (Source):      2.194ns (routing 0.768ns, distribution 1.426ns)
+  Clock Net Delay (Destination): 1.904ns (routing 0.702ns, distribution 1.202ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_pl_0 rise edge)
+                                                      0.000     0.000 r
+    PS8_X0Y0             PS8                          0.000     0.000 r  kv260_hbf_i/ps/inst/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.229     0.229    kv260_hbf_i/ps/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y80        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.038     0.267 r  kv260_hbf_i/ps/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+    X0Y2 (CLOCK_ROOT)    net (fo=4789, routed)        2.194     2.461    kv260_hbf_i/probe/inst/impl/dir/pl[24].u_plane/clk
+    SLICE_X13Y209        FDCE                                         r  kv260_hbf_i/probe/inst/impl/dir/pl[24].u_plane/st_reg[1][2]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X13Y209        FDCE (Prop_CFF_SLICEM_C_Q)
+                                                      0.116     2.577 f  kv260_hbf_i/probe/inst/impl/dir/pl[24].u_plane/st_reg[1][2]/Q
+                         net (fo=12, routed)          0.490     3.066    kv260_hbf_i/probe/inst/impl/dir/pl[24].u_plane/st_reg_n_0_[1][2]
+    SLICE_X14Y212        LUT6 (Prop_H6LUT_SLICEL_I5_O)
+                                                      0.153     3.219 r  kv260_hbf_i/probe/inst/impl/dir/pl[24].u_plane/ck_b[2]_i_18/O
+                         net (fo=4, routed)           0.557     3.776    kv260_hbf_i/probe/inst/impl/dir/pl[24].u_plane/ck_rq[0]
+    SLICE_X12Y225        LUT2 (Prop_D5LUT_SLICEM_I0_O)
+                                                      0.220     3.996 r  kv260_hbf_i/probe/inst/impl/dir/pl[24].u_plane/ck_b[2]_i_13/O
+                         net (fo=3, routed)           0.216     4.212    kv260_hbf_i/probe/inst/impl/dir/pl[27].u_plane/ck_b_reg[2]
+    SLICE_X12Y225        LUT3 (Prop_E6LUT_SLICEM_I2_O)
+                                                      0.083     4.295 r  kv260_hbf_i/probe/inst/impl/dir/pl[27].u_plane/ck_b[2]_i_12/O
+                         net (fo=4, routed)           0.112     4.407    kv260_hbf_i/probe/inst/impl/dir/pl[27].u_plane/st_reg[0][2]_5
+    SLICE_X12Y226        LUT3 (Prop_D5LUT_SLICEM_I0_O)
+                                                      0.135     4.542 r  kv260_hbf_i/probe/inst/impl/dir/pl[27].u_plane/grants[0].ck_sel[0]_i_4/O
+                         net (fo=2, routed)           0.269     4.810    kv260_hbf_i/probe/inst/impl/dir/pl[27].u_plane/grants[0].ck_sel[0]_i_4_n_0
+    SLICE_X12Y226        LUT4 (Prop_C5LUT_SLICEM_I0_O)
+                                                      0.136     4.946 r  kv260_hbf_i/probe/inst/impl/dir/pl[27].u_plane/grants[0].ck_sel[0]_i_3/O
+                         net (fo=2, routed)           0.944     5.890    kv260_hbf_i/probe/inst/impl/dir/pl[27].u_plane/ck_any
+    SLICE_X11Y183        LUT2 (Prop_A5LUT_SLICEL_I0_O)
+                                                      0.137     6.027 r  kv260_hbf_i/probe/inst/impl/dir/pl[27].u_plane/grants[0].ck_sel[0]_i_1/O
+                         net (fo=165, routed)         1.813     7.840    kv260_hbf_i/probe/inst/impl/dir/pl[7].u_plane/ck_ld
+    SLICE_X5Y219         LUT6 (Prop_B6LUT_SLICEM_I3_O)
+                                                      0.225     8.065 r  kv260_hbf_i/probe/inst/impl/dir/pl[7].u_plane/st[0][2]_i_1__6/O
+                         net (fo=3, routed)           0.235     8.300    kv260_hbf_i/probe/inst/impl/dir/pl[7].u_plane/st[0][2]_i_1__6_n_0
+    SLICE_X4Y219         FDCE                                         r  kv260_hbf_i/probe/inst/impl/dir/pl[7].u_plane/st_reg[0][0]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_pl_0 rise edge)
+                                                     10.000    10.000 r
+    PS8_X0Y0             PS8                          0.000    10.000 r  kv260_hbf_i/ps/inst/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.181    10.181    kv260_hbf_i/ps/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y80        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.035    10.216 r  kv260_hbf_i/ps/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+    X0Y2 (CLOCK_ROOT)    net (fo=4789, routed)        1.904    12.120    kv260_hbf_i/probe/inst/impl/dir/pl[7].u_plane/clk
+    SLICE_X4Y219         FDCE                                         r  kv260_hbf_i/probe/inst/impl/dir/pl[7].u_plane/st_reg[0][0]/C
+                         clock pessimism              0.171    12.291
+                         clock uncertainty           -0.160    12.131
+    SLICE_X4Y219         FDCE (Setup_GFF_SLICEM_C_CE)
+                                                     -0.081    12.050    kv260_hbf_i/probe/inst/impl/dir/pl[7].u_plane/st_reg[0][0]
+  -------------------------------------------------------------------
+                         required time                         12.050
+                         arrival time                          -8.300
+  -------------------------------------------------------------------
+                         slack                                  3.750
+
+
+
+
+
+Min Delay Paths
+--------------------------------------------------------------------------------------
+Slack (MET) :             0.024ns  (arrival time - required time)
+  Source:                 kv260_hbf_i/gpio/U0/gpio_core_1/Dual.gpio_Data_Out_reg[31]/C
+                            (rising edge-triggered cell FDRE clocked by clk_pl_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            kv260_hbf_i/gpio/U0/gpio_core_1/Dual.ALLOUT0_ND_G1.READ_REG_GEN[31].reg1_reg[31]/D
+                            (rising edge-triggered cell FDRE clocked by clk_pl_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk_pl_0
+  Path Type:              Hold (Min at Slow Process Corner)
+  Requirement:            0.000ns  (clk_pl_0 rise@0.000ns - clk_pl_0 rise@0.000ns)
+  Data Path Delay:        0.249ns  (logic 0.111ns (44.524%)  route 0.138ns (55.476%))
+  Logic Levels:           0
+  Clock Path Skew:        0.124ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    2.375ns
+    Source Clock Delay      (SCD):    2.089ns
+    Clock Pessimism Removal (CPR):    0.161ns
+  Clock Net Delay (Source):      1.873ns (routing 0.702ns, distribution 1.171ns)
+  Clock Net Delay (Destination): 2.108ns (routing 0.768ns, distribution 1.340ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_pl_0 rise edge)
+                                                      0.000     0.000 r
+    PS8_X0Y0             PS8                          0.000     0.000 r  kv260_hbf_i/ps/inst/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.181     0.181    kv260_hbf_i/ps/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y80        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.035     0.216 r  kv260_hbf_i/ps/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+    X0Y2 (CLOCK_ROOT)    net (fo=4789, routed)        1.873     2.089    kv260_hbf_i/gpio/U0/gpio_core_1/s_axi_aclk
+    SLICE_X7Y107         FDRE                                         r  kv260_hbf_i/gpio/U0/gpio_core_1/Dual.gpio_Data_Out_reg[31]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X7Y107         FDRE (Prop_FFF_SLICEM_C_Q)
+                                                      0.111     2.200 r  kv260_hbf_i/gpio/U0/gpio_core_1/Dual.gpio_Data_Out_reg[31]/Q
+                         net (fo=9, routed)           0.138     2.338    kv260_hbf_i/gpio/U0/gpio_core_1/gpio_io_o[0]
+    SLICE_X5Y107         FDRE                                         r  kv260_hbf_i/gpio/U0/gpio_core_1/Dual.ALLOUT0_ND_G1.READ_REG_GEN[31].reg1_reg[31]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_pl_0 rise edge)
+                                                      0.000     0.000 r
+    PS8_X0Y0             PS8                          0.000     0.000 r  kv260_hbf_i/ps/inst/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.229     0.229    kv260_hbf_i/ps/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y80        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.038     0.267 r  kv260_hbf_i/ps/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+    X0Y2 (CLOCK_ROOT)    net (fo=4789, routed)        2.108     2.375    kv260_hbf_i/gpio/U0/gpio_core_1/s_axi_aclk
+    SLICE_X5Y107         FDRE                                         r  kv260_hbf_i/gpio/U0/gpio_core_1/Dual.ALLOUT0_ND_G1.READ_REG_GEN[31].reg1_reg[31]/C
+                         clock pessimism             -0.161     2.214
+    SLICE_X5Y107         FDRE (Hold_FFF_SLICEM_C_D)
+                                                      0.101     2.315    kv260_hbf_i/gpio/U0/gpio_core_1/Dual.ALLOUT0_ND_G1.READ_REG_GEN[31].reg1_reg[31]
+  -------------------------------------------------------------------
+                         required time                         -2.315
+                         arrival time                           2.338
+  -------------------------------------------------------------------
+                         slack                                  0.024
+
+
+
+
+
+Pulse Width Checks
+--------------------------------------------------------------------------------------
+Clock Name:         clk_pl_0
+Waveform(ns):       { 0.000 5.000 }
+Period(ns):         10.000
+Sources:            { kv260_hbf_i/ps/inst/PS8_i/PLCLK[0] }
+
+Check Type        Corner  Lib Pin          Reference Pin  Required(ns)  Actual(ns)  Slack(ns)  Location  Pin
+Min Period        n/a     PS8/MAXIGP0ACLK  n/a            3.000         10.000      7.000      PS8_X0Y0  kv260_hbf_i/ps/inst/PS8_i/MAXIGP0ACLK
+Low Pulse Width   Slow    PS8/MAXIGP0ACLK  n/a            1.500         5.000       3.500      PS8_X0Y0  kv260_hbf_i/ps/inst/PS8_i/MAXIGP0ACLK
+High Pulse Width  Slow    PS8/MAXIGP0ACLK  n/a            1.500         5.000       3.500      PS8_X0Y0  kv260_hbf_i/ps/inst/PS8_i/MAXIGP0ACLK
+
+
+
+---------------------------------------------------------------------------------------------------
+Path Group:  **async_default**
+From Clock:  clk_pl_0
+  To Clock:  clk_pl_0
+
+Setup :            0  Failing Endpoints,  Worst Slack        4.337ns,  Total Violation        0.000ns
+Hold  :            0  Failing Endpoints,  Worst Slack        1.952ns,  Total Violation        0.000ns
+---------------------------------------------------------------------------------------------------
+
+
+Max Delay Paths
+--------------------------------------------------------------------------------------
+Slack (MET) :             4.337ns  (required time - arrival time)
+  Source:                 kv260_hbf_i/gpio/U0/gpio_core_1/Dual.gpio_Data_Out_reg[14]/C
+                            (rising edge-triggered cell FDSE clocked by clk_pl_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            kv260_hbf_i/probe/inst/impl/dir/pl[4].u_plane/cnt_reg[1][1]/CLR
+                            (recovery check against rising-edge clock clk_pl_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             **async_default**
+  Path Type:              Recovery (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk_pl_0 rise@10.000ns - clk_pl_0 rise@0.000ns)
+  Data Path Delay:        5.291ns  (logic 0.382ns (7.220%)  route 4.909ns (92.780%))
+  Logic Levels:           2  (BUFGCE=1 LUT2=1)
+  Clock Path Skew:        -0.119ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.140ns = ( 12.140 - 10.000 )
+    Source Clock Delay      (SCD):    2.377ns
+    Clock Pessimism Removal (CPR):    0.117ns
+  Clock Uncertainty:      0.160ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.312ns
+    Phase Error              (PE):    0.000ns
+  Clock Net Delay (Source):      2.110ns (routing 0.768ns, distribution 1.342ns)
+  Clock Net Delay (Destination): 1.924ns (routing 0.702ns, distribution 1.222ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_pl_0 rise edge)
+                                                      0.000     0.000 r
+    PS8_X0Y0             PS8                          0.000     0.000 r  kv260_hbf_i/ps/inst/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.229     0.229    kv260_hbf_i/ps/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y80        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.038     0.267 r  kv260_hbf_i/ps/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+    X0Y2 (CLOCK_ROOT)    net (fo=4789, routed)        2.110     2.377    kv260_hbf_i/gpio/U0/gpio_core_1/s_axi_aclk
+    SLICE_X3Y110         FDSE                                         r  kv260_hbf_i/gpio/U0/gpio_core_1/Dual.gpio_Data_Out_reg[14]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X3Y110         FDSE (Prop_HFF_SLICEL_C_Q)
+                                                      0.113     2.490 f  kv260_hbf_i/gpio/U0/gpio_core_1/Dual.gpio_Data_Out_reg[14]/Q
+                         net (fo=20, routed)          1.712     4.202    kv260_hbf_i/probe/inst/impl/dir/control[16]
+    SLICE_X11Y180        LUT2 (Prop_A6LUT_SLICEL_I0_O)
+                                                      0.225     4.427 f  kv260_hbf_i/probe/inst/impl/dir/finished_i_1/O
+                         net (fo=1, routed)           1.569     5.996    kv260_hbf_i/probe/inst/impl/dir/clear_bufg_place
+    BUFGCE_X0Y74         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.044     6.040 f  kv260_hbf_i/probe/inst/impl/dir/finished_i_1_bufg_place/O
+                         net (fo=3417, routed)        1.628     7.667    kv260_hbf_i/probe/inst/impl/dir/pl[4].u_plane/SR[0]
+    SLICE_X2Y228         FDCE                                         f  kv260_hbf_i/probe/inst/impl/dir/pl[4].u_plane/cnt_reg[1][1]/CLR
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_pl_0 rise edge)
+                                                     10.000    10.000 r
+    PS8_X0Y0             PS8                          0.000    10.000 r  kv260_hbf_i/ps/inst/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.181    10.181    kv260_hbf_i/ps/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y80        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.035    10.216 r  kv260_hbf_i/ps/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+    X0Y2 (CLOCK_ROOT)    net (fo=4789, routed)        1.924    12.140    kv260_hbf_i/probe/inst/impl/dir/pl[4].u_plane/clk
+    SLICE_X2Y228         FDCE                                         r  kv260_hbf_i/probe/inst/impl/dir/pl[4].u_plane/cnt_reg[1][1]/C
+                         clock pessimism              0.117    12.257
+                         clock uncertainty           -0.160    12.097
+    SLICE_X2Y228         FDCE (Recov_AFF_SLICEM_C_CLR)
+                                                     -0.093    12.004    kv260_hbf_i/probe/inst/impl/dir/pl[4].u_plane/cnt_reg[1][1]
+  -------------------------------------------------------------------
+                         required time                         12.004
+                         arrival time                          -7.667
+  -------------------------------------------------------------------
+                         slack                                  4.337
+
+
+
+
+
+Min Delay Paths
+--------------------------------------------------------------------------------------
+Slack (MET) :             1.952ns  (arrival time - required time)
+  Source:                 kv260_hbf_i/reset/U0/PR_OUT_DFF[0].FDRE_PER/C
+                            (rising edge-triggered cell FDRE clocked by clk_pl_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            kv260_hbf_i/probe/inst/impl/dir/pl[18].u_plane/v_reg[1]/CLR
+                            (removal check against rising-edge clock clk_pl_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             **async_default**
+  Path Type:              Removal (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk_pl_0 rise@0.000ns - clk_pl_0 rise@0.000ns)
+  Data Path Delay:        2.079ns  (logic 0.172ns (8.272%)  route 1.907ns (91.728%))
+  Logic Levels:           2  (BUFGCE=1 LUT2=1)
+  Clock Path Skew:        0.145ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    1.488ns
+    Source Clock Delay      (SCD):    1.271ns
+    Clock Pessimism Removal (CPR):    0.072ns
+  Clock Net Delay (Source):      1.120ns (routing 0.418ns, distribution 0.702ns)
+  Clock Net Delay (Destination): 1.301ns (routing 0.454ns, distribution 0.847ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_pl_0 rise edge)
+                                                      0.000     0.000 r
+    PS8_X0Y0             PS8                          0.000     0.000 r  kv260_hbf_i/ps/inst/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.129     0.129    kv260_hbf_i/ps/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y80        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.022     0.151 r  kv260_hbf_i/ps/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+    X0Y2 (CLOCK_ROOT)    net (fo=4789, routed)        1.120     1.271    kv260_hbf_i/reset/U0/slowest_sync_clk
+    SLICE_X7Y133         FDRE                                         r  kv260_hbf_i/reset/U0/PR_OUT_DFF[0].FDRE_PER/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X7Y133         FDRE (Prop_EFF_SLICEM_C_Q)
+                                                      0.082     1.353 f  kv260_hbf_i/reset/U0/PR_OUT_DFF[0].FDRE_PER/Q
+                         net (fo=19, routed)          0.409     1.762    kv260_hbf_i/probe/inst/impl/dir/reset
+    SLICE_X11Y180        LUT2 (Prop_A6LUT_SLICEL_I1_O)
+                                                      0.067     1.829 f  kv260_hbf_i/probe/inst/impl/dir/finished_i_1/O
+                         net (fo=1, routed)           0.689     2.518    kv260_hbf_i/probe/inst/impl/dir/clear_bufg_place
+    BUFGCE_X0Y74         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.023     2.541 f  kv260_hbf_i/probe/inst/impl/dir/finished_i_1_bufg_place/O
+                         net (fo=3417, routed)        0.809     3.350    kv260_hbf_i/probe/inst/impl/dir/pl[18].u_plane/SR[0]
+    SLICE_X21Y220        FDCE                                         f  kv260_hbf_i/probe/inst/impl/dir/pl[18].u_plane/v_reg[1]/CLR
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_pl_0 rise edge)
+                                                      0.000     0.000 r
+    PS8_X0Y0             PS8                          0.000     0.000 r  kv260_hbf_i/ps/inst/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.164     0.164    kv260_hbf_i/ps/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y80        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.023     0.187 r  kv260_hbf_i/ps/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+    X0Y2 (CLOCK_ROOT)    net (fo=4789, routed)        1.301     1.488    kv260_hbf_i/probe/inst/impl/dir/pl[18].u_plane/clk
+    SLICE_X21Y220        FDCE                                         r  kv260_hbf_i/probe/inst/impl/dir/pl[18].u_plane/v_reg[1]/C
+                         clock pessimism             -0.072     1.416
+    SLICE_X21Y220        FDCE (Remov_DFF_SLICEM_C_CLR)
+                                                     -0.018     1.398    kv260_hbf_i/probe/inst/impl/dir/pl[18].u_plane/v_reg[1]
+  -------------------------------------------------------------------
+                         required time                         -1.398
+                         arrival time                           3.350
+  -------------------------------------------------------------------
+                         slack                                  1.952
