@@ -1,6 +1,6 @@
 id,state,expected,unmapped_condition,domain,scope,baseline_verdict,rerun_required,reasons,result_links,pending
 NAND-BW-01,unchanged,0,0,NAND,proposal,planned,,0,0,0
-NAND-BW-02,review,0,0,NAND,proposal,planned,,1,27,0
+NAND-BW-02,review,0,0,NAND,proposal,planned,,28,34,0
 NAND-BW-03,unchanged,0,0,NAND,proposal,blocked,,0,0,0
 NAND-BW-04,unchanged,0,0,NAND,proposal,planned,,0,0,0
 NAND-ECC-01,unchanged,0,0,NAND,proposal,planned,,0,0,0
@@ -25,9 +25,9 @@ UCIE-AOUERR,unchanged,0,0,UCIe,proposal,blocked,,0,0,0
 UCIE-AXI,unchanged,0,0,UCIe,proposal,blocked,,0,0,0
 UCIE-BER,unchanged,0,0,UCIe,proposal,blocked,,0,0,0
 UCIE-BUMP,unchanged,0,0,UCIe,proposal,blocked,,0,0,0
-UCIE-CANCEL,unchanged,0,0,UCIe,proposal,planned,,0,0,0
+UCIE-CANCEL,review,0,0,UCIe,proposal,planned,,5,2,0
 UCIE-CLOCK,unchanged,0,0,UCIe,proposal,blocked,,0,0,0
-UCIE-CRC,unchanged,0,0,UCIe,proposal,planned,,0,0,0
+UCIE-CRC,review,0,0,UCIe,proposal,planned,,5,2,0
 UCIE-CSR,unchanged,0,0,UCIe,proposal,planned,,0,0,0
 UCIE-DISC,unchanged,0,0,UCIe,proposal,blocked,,0,0,0
 UCIE-ENUM,unchanged,0,0,UCIe,proposal,conditional,,0,0,0
@@ -35,7 +35,7 @@ UCIE-FDI,unchanged,0,0,UCIe,proposal,planned,,0,0,0
 UCIE-FORMAT,unchanged,0,0,UCIe,proposal,planned,,0,0,0
 UCIE-GATE,review,0,0,UCIe,proposal,blocked,,2,2,0
 UCIE-GOLD,unchanged,0,0,UCIe,proposal,blocked,,0,0,0
-UCIE-HDR,unchanged,0,0,UCIe,proposal,planned,,0,0,0
+UCIE-HDR,review,0,0,UCIe,proposal,planned,,5,2,0
 UCIE-LANE,unchanged,0,0,UCIe,proposal,planned,,0,0,0
 UCIE-LOG,unchanged,0,0,UCIe,proposal,planned,,0,0,0
 UCIE-LOSS,unchanged,0,0,UCIe,proposal,blocked,,0,0,0
@@ -89,7 +89,7 @@ nand/N25,unchanged,1,0,NAND,baseline,gap,,0,0,0
 nand/N26,unchanged,2,0,NAND,baseline,gap,,0,0,0
 nand/N27,unchanged,1,0,NAND,baseline,gap,,0,0,0
 nand/N28,unchanged,2,0,NAND,baseline,pass,,0,0,0
-nand/N29,required,5,0,NAND,baseline,pass,1,1,27,5
+nand/N29,required,5,0,NAND,baseline,pass,1,28,34,5
 nand/N30,required,0,1,NAND,baseline,blocked,1,3,3,0
 nand/N31,unchanged,1,0,NAND,baseline,pass,,0,0,0
 nand/N32,unchanged,2,0,NAND,baseline,gap,,0,0,0
@@ -136,11 +136,11 @@ need/raw,required,9,1,HBF,baseline,gap,1,1,3,9
 need/read_count,unchanged,9,0,HBF,baseline,pass,,0,0,0
 need/read_order,required,13,1,HBF,baseline,gap,1,1,2,13
 need/read_sizes,required,17,0,HBF,baseline,pass,1,1,4,17
-need/read_status,required,10,1,HBF,baseline,blocked,1,3,24,10
+need/read_status,required,10,1,HBF,baseline,blocked,1,30,31,10
 need/reduced,unchanged,6,1,HBF,baseline,gap,,0,0,0
 need/refresh,unchanged,1,1,HBF,baseline,gap,,0,0,0
 need/resets,unchanged,13,1,HBF,baseline,gap,,0,0,0
-need/retry,required,8,1,HBF,baseline,gap,1,1,30,8
+need/retry,required,8,1,HBF,baseline,gap,1,28,37,8
 need/scratchpad,unchanged,0,0,HBF,baseline,deferred,,0,0,0
 need/security,unchanged,0,0,HBF,baseline,deferred,,0,0,0
 need/sideband,unchanged,2,1,HBF,baseline,gap,,0,0,0
@@ -246,7 +246,7 @@ tsv/T27,unchanged,0,1,TSV,baseline,gap,,0,0,0
 tsv/T28,unchanged,0,1,TSV,baseline,gap,,0,0,0
 ucie/1004,unchanged,4,0,UCIe,baseline,pass,,0,0,0
 ucie/1012,unchanged,0,1,UCIe,baseline,gap,,0,0,0
-ucie/1014,unchanged,3,0,UCIe,baseline,pass,,0,0,0
+ucie/1014,required,3,0,UCIe,baseline,pass,1,5,2,3
 ucie/1064,required,1,0,UCIe,baseline,blocked,1,2,2,1
 ucie/1314,unchanged,4,0,UCIe,baseline,pass,,0,0,0
 ucie/3357,unchanged,6,0,UCIe,baseline,pass,,0,0,0
@@ -259,5 +259,5 @@ ucie/3366.5,unchanged,0,1,UCIe,baseline,gap,,0,0,0
 ucie/971,unchanged,6,0,UCIe,baseline,pass,,0,0,0
 ucie/995,unchanged,4,0,UCIe,baseline,pass,,0,0,0
 ucie/999,unchanged,3,0,UCIe,baseline,pass,,0,0,0
-ucie/999_2,unchanged,6,0,UCIe,baseline,pass,,0,0,0
+ucie/999_2,required,6,0,UCIe,baseline,pass,1,5,2,6
 ucie/999_3,unchanged,1,0,UCIe,baseline,gap,,0,0,0

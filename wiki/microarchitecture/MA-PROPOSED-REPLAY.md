@@ -24,7 +24,7 @@ Compare both CRCs with the reference circuit using 1,008 single-bit inputs, all 
 
 **RTL Implementation** · unassessed · No reviewed RTL location
 
-**Verification** · [V-UCIE-CRC](../trace/V-UCIE-CRC.md) · planned · No reviewed criteria · 0 evidence records · [Revalidation · unchanged](../../sdd.html#UCIE-CRC)
+**Verification** · [V-UCIE-CRC](../trace/V-UCIE-CRC.md) · planned · No reviewed criteria · 0 evidence records · [Revalidation · review](../../sdd.html#UCIE-CRC)
 
 **KV260** · K26-RETRY · [Component · physical log](../../runs/2026-12-29-retry/fpga/board.log) · Exercised the CRC function on 1,008 basis vectors plus all-zero and ramp patterns. Still open · Validate both receiver halves and reject faulty traffic against an independent implementation. · [Timing](../../runs/2026-12-29-retry/fpga/timing.rpt)
 
@@ -42,7 +42,7 @@ Test all 255 sequence values with each of three header settings. Updating bits 1
 
 **RTL Implementation** · unassessed · No reviewed RTL location
 
-**Verification** · [V-UCIE-HDR](../trace/V-UCIE-HDR.md) · planned · No reviewed criteria · 0 evidence records · [Revalidation · unchanged](../../sdd.html#UCIE-HDR)
+**Verification** · [V-UCIE-HDR](../trace/V-UCIE-HDR.md) · planned · No reviewed criteria · 0 evidence records · [Revalidation · review](../../sdd.html#UCIE-HDR)
 
 **PnR** · Physical scope for this IP
 

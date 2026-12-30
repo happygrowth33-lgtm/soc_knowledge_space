@@ -146,6 +146,33 @@ class Scanner(unittest.TestCase):
         self.assertEqual(result["state"],"required")
         self.assertTrue(any(x[5]=="fail" and x[6]=="unversioned" for x in result["results"]))
 
+    def test_routed_variants_stay_separate(self):
+        data=json.loads((ROOT/'data/v8.json').read_text())
+        run='2026-12-31-direct'
+        results=[(key,*r[4:7]) for key,item in data['items'].items()
+                 for r in item['results'] if r[2]==run]
+        hbf={'need/retry','need/read_status','nand/N29','NAND-BW-02'}
+        rx={'UCIE-HDR','UCIE-CANCEL','UCIE-CRC','ucie/1014','ucie/999_2'}
+        self.assertEqual({k for k,test,status,v in results if 'KV260' in test and status=='pass'},hbf)
+        self.assertEqual({k for k,test,status,v in results if status=='fail'},hbf)
+        self.assertEqual({k for k,test,status,v in results if test.startswith('RX64')},rx)
+        self.assertTrue(all(v=='variant' for k,test,status,v in results))
+        self.assertFalse(any(data['items'][k]['state']=='covered' for k in rx|hbf))
+        self.assertFalse(any(p.startswith('runs/2026-12-31-') for _,p,_ in data['unmapped']))
+
+    def test_probe_and_patch_digest_mismatches_fail_closed(self):
+        class Bundle:
+            changes={v8.EXPERIMENTS:'M'}
+            def read(self,path):
+                raw=(ROOT/path).read_bytes()
+                return raw+b'x' if path==self.bad else raw
+
+        for name in ('fpga/board.log','rx64.patch','rx-measured.txt'):
+            repo=Bundle()
+            repo.bad='runs/2026-12-31-direct/'+name
+            with self.subTest(file=name),self.assertRaises(ValueError):
+                list(v8.candidate_files(repo))
+
     def test_published_data_matches_all_destinations(self):
         src=json.loads((ROOT/"data/v8.json").read_text())
         with closing(sqlite3.connect(ROOT/"db/soc.sqlite")) as db:

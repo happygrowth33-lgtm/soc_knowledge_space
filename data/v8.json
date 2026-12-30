@@ -501,7 +501,39 @@
    "runs/2026-12-30-directory/sim/reset.log": "A",
    "runs/2026-12-30-directory/sim/sources.sha256": "A",
    "runs/2026-12-30-directory/sim/verilator.log": "A",
-   "runs/2026-12-30-directory/sim/xsim.log": "A"
+   "runs/2026-12-30-directory/sim/xsim.log": "A",
+   "runs/2026-12-31-direct/.gitattributes": "A",
+   "runs/2026-12-31-direct/README.md": "A",
+   "runs/2026-12-31-direct/bank.patch": "A",
+   "runs/2026-12-31-direct/direct.patch": "A",
+   "runs/2026-12-31-direct/first-trace.log": "A",
+   "runs/2026-12-31-direct/first-xsim.log": "A",
+   "runs/2026-12-31-direct/fpga/MANIFEST": "A",
+   "runs/2026-12-31-direct/fpga/board.log": "A",
+   "runs/2026-12-31-direct/fpga/drc.rpt": "A",
+   "runs/2026-12-31-direct/fpga/inputs.sha256": "A",
+   "runs/2026-12-31-direct/fpga/route.rpt": "A",
+   "runs/2026-12-31-direct/fpga/timing.rpt": "A",
+   "runs/2026-12-31-direct/fpga/utilization.rpt": "A",
+   "runs/2026-12-31-direct/pick.patch": "A",
+   "runs/2026-12-31-direct/rx-measured.txt": "A",
+   "runs/2026-12-31-direct/rx-stimuli.sha256": "A",
+   "runs/2026-12-31-direct/rx-verilator.txt": "A",
+   "runs/2026-12-31-direct/rx128.patch": "A",
+   "runs/2026-12-31-direct/rx64.patch": "A",
+   "runs/2026-12-31-direct/select.patch": "A",
+   "runs/2026-12-31-direct/verilator.log": "A",
+   "runs/2026-12-31-direct/xsim.log": "A",
+   "runs/2026-12-31-reset/README.md": "A",
+   "runs/2026-12-31-reset/fpga/MANIFEST": "A",
+   "runs/2026-12-31-reset/fpga/board.log": "A",
+   "runs/2026-12-31-reset/fpga/drc.rpt": "A",
+   "runs/2026-12-31-reset/fpga/inputs.sha256": "A",
+   "runs/2026-12-31-reset/fpga/route.rpt": "A",
+   "runs/2026-12-31-reset/fpga/timing.rpt": "A",
+   "runs/2026-12-31-reset/fpga/utilization.rpt": "A",
+   "runs/2026-12-31-reset/verilator.log": "A",
+   "runs/2026-12-31-reset/xsim.log": "A"
   }
  },
  "items": {
@@ -521,6 +553,168 @@
      "data/experiments.json",
      "variant",
      "rtl/hbf/hbf_rd_dir.sv, rtl/hbf/hbf_rd_plane.sv"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-direct/.gitattributes",
+     "variant",
+     "kv260-direct"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-direct/README.md",
+     "variant",
+     "kv260-direct"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-direct/bank.patch",
+     "variant",
+     "gds-bank-guard-p2via"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-direct/direct.patch",
+     "variant",
+     "gds-direct-guard-p2via"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-direct/first-trace.log",
+     "variant",
+     "gds-bank-guard-p2via"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-direct/first-xsim.log",
+     "variant",
+     "gds-bank-guard-p2via"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-direct/fpga/MANIFEST",
+     "variant",
+     "kv260-direct"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-direct/fpga/board.log",
+     "variant",
+     "kv260-direct"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-direct/fpga/drc.rpt",
+     "variant",
+     "kv260-direct"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-direct/fpga/inputs.sha256",
+     "variant",
+     "kv260-direct"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-direct/fpga/route.rpt",
+     "variant",
+     "kv260-direct"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-direct/fpga/timing.rpt",
+     "variant",
+     "kv260-direct"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-direct/fpga/utilization.rpt",
+     "variant",
+     "kv260-direct"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-direct/pick.patch",
+     "variant",
+     "gds-pick-guard-p2via"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-direct/select.patch",
+     "variant",
+     "gds-select-guard-p2via"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-direct/verilator.log",
+     "variant",
+     "kv260-direct"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-direct/xsim.log",
+     "variant",
+     "kv260-direct"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-reset/README.md",
+     "variant",
+     "kv260-reset"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-reset/fpga/MANIFEST",
+     "variant",
+     "kv260-reset"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-reset/fpga/board.log",
+     "variant",
+     "kv260-reset"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-reset/fpga/drc.rpt",
+     "variant",
+     "kv260-reset"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-reset/fpga/inputs.sha256",
+     "variant",
+     "kv260-reset"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-reset/fpga/route.rpt",
+     "variant",
+     "kv260-reset"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-reset/fpga/timing.rpt",
+     "variant",
+     "kv260-reset"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-reset/fpga/utilization.rpt",
+     "variant",
+     "kv260-reset"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-reset/verilator.log",
+     "variant",
+     "kv260-reset"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-reset/xsim.log",
+     "variant",
+     "kv260-reset"
     ]
    ],
    "expected": 0,
@@ -795,6 +989,76 @@
      "pass",
      "variant",
      "50d181f7da8a378d81f14546f447e03a64ccfd5bb0817b092c96db8a2104b075"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-direct/first-xsim.log",
+     "2026-12-31-direct",
+     "experiment",
+     "First grant encoder · XSim",
+     "fail",
+     "variant",
+     "4956d8dd9f9a44159dfb507959aaf66f0b919a890bf5d544a4111dd299b897dc"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-direct/fpga/board.log",
+     "2026-12-31-direct",
+     "experiment",
+     "KV-004 · KV260",
+     "pass",
+     "variant",
+     "dda9a0077c578a83625d5c1b4009fa4f0b78fd297064f4c91193a3dd770fe2bf"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-direct/verilator.log",
+     "2026-12-31-direct",
+     "experiment",
+     "KV-004 · Verilator",
+     "pass",
+     "variant",
+     "c448bea6a90fc688b07c0e0d46cc9dea05288beeaeebfbd948548715171aa5a6"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-direct/xsim.log",
+     "2026-12-31-direct",
+     "experiment",
+     "KV-004 · XSim",
+     "pass",
+     "variant",
+     "c448bea6a90fc688b07c0e0d46cc9dea05288beeaeebfbd948548715171aa5a6"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-reset/fpga/board.log",
+     "2026-12-31-reset",
+     "experiment",
+     "KV-003 · KV260",
+     "pass",
+     "variant",
+     "dda9a0077c578a83625d5c1b4009fa4f0b78fd297064f4c91193a3dd770fe2bf"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-reset/verilator.log",
+     "2026-12-31-reset",
+     "experiment",
+     "KV-003 · Verilator",
+     "pass",
+     "variant",
+     "c448bea6a90fc688b07c0e0d46cc9dea05288beeaeebfbd948548715171aa5a6"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-reset/xsim.log",
+     "2026-12-31-reset",
+     "experiment",
+     "KV-003 · XSim",
+     "pass",
+     "variant",
+     "c448bea6a90fc688b07c0e0d46cc9dea05288beeaeebfbd948548715171aa5a6"
     ]
    ],
    "scope": "proposal",
@@ -1068,12 +1332,64 @@
    "unmapped_condition": false
   },
   "UCIE-CANCEL": {
-   "changes": [],
+   "changes": [
+    [
+     "knowledge",
+     "runs/2026-12-31-direct/rx-measured.txt",
+     "variant",
+     "RX64 and RX128"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-direct/rx-stimuli.sha256",
+     "variant",
+     "RX64 and RX128"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-direct/rx-verilator.txt",
+     "variant",
+     "RX64 and RX128"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-direct/rx128.patch",
+     "variant",
+     "gds-rx128-guard-p2via"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-direct/rx64.patch",
+     "variant",
+     "gds-rx64-guard-p2via"
+    ]
+   ],
    "expected": 0,
    "pending": [],
-   "results": [],
+   "results": [
+    [
+     "knowledge",
+     "runs/2026-12-31-direct/rx-measured.txt",
+     "2026-12-31-direct",
+     "experiment",
+     "RX64 and RX128 · XSim",
+     "pass",
+     "variant",
+     "e477479571f99591355adae3710f2b98276bc74fb12d7a1956312490e1d34084"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-direct/rx-verilator.txt",
+     "2026-12-31-direct",
+     "experiment",
+     "RX64 and RX128 · Verilator",
+     "pass",
+     "variant",
+     "e477479571f99591355adae3710f2b98276bc74fb12d7a1956312490e1d34084"
+    ]
+   ],
    "scope": "proposal",
-   "state": "unchanged",
+   "state": "review",
    "unmapped_condition": false
   },
   "UCIE-CLOCK": {
@@ -1086,12 +1402,64 @@
    "unmapped_condition": false
   },
   "UCIE-CRC": {
-   "changes": [],
+   "changes": [
+    [
+     "knowledge",
+     "runs/2026-12-31-direct/rx-measured.txt",
+     "variant",
+     "RX64 and RX128"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-direct/rx-stimuli.sha256",
+     "variant",
+     "RX64 and RX128"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-direct/rx-verilator.txt",
+     "variant",
+     "RX64 and RX128"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-direct/rx128.patch",
+     "variant",
+     "gds-rx128-guard-p2via"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-direct/rx64.patch",
+     "variant",
+     "gds-rx64-guard-p2via"
+    ]
+   ],
    "expected": 0,
    "pending": [],
-   "results": [],
+   "results": [
+    [
+     "knowledge",
+     "runs/2026-12-31-direct/rx-measured.txt",
+     "2026-12-31-direct",
+     "experiment",
+     "RX64 and RX128 · XSim",
+     "pass",
+     "variant",
+     "e477479571f99591355adae3710f2b98276bc74fb12d7a1956312490e1d34084"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-direct/rx-verilator.txt",
+     "2026-12-31-direct",
+     "experiment",
+     "RX64 and RX128 · Verilator",
+     "pass",
+     "variant",
+     "e477479571f99591355adae3710f2b98276bc74fb12d7a1956312490e1d34084"
+    ]
+   ],
    "scope": "proposal",
-   "state": "unchanged",
+   "state": "review",
    "unmapped_condition": false
   },
   "UCIE-CSR": {
@@ -1192,12 +1560,64 @@
    "unmapped_condition": false
   },
   "UCIE-HDR": {
-   "changes": [],
+   "changes": [
+    [
+     "knowledge",
+     "runs/2026-12-31-direct/rx-measured.txt",
+     "variant",
+     "RX64 and RX128"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-direct/rx-stimuli.sha256",
+     "variant",
+     "RX64 and RX128"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-direct/rx-verilator.txt",
+     "variant",
+     "RX64 and RX128"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-direct/rx128.patch",
+     "variant",
+     "gds-rx128-guard-p2via"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-direct/rx64.patch",
+     "variant",
+     "gds-rx64-guard-p2via"
+    ]
+   ],
    "expected": 0,
    "pending": [],
-   "results": [],
+   "results": [
+    [
+     "knowledge",
+     "runs/2026-12-31-direct/rx-measured.txt",
+     "2026-12-31-direct",
+     "experiment",
+     "RX64 and RX128 · XSim",
+     "pass",
+     "variant",
+     "e477479571f99591355adae3710f2b98276bc74fb12d7a1956312490e1d34084"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-direct/rx-verilator.txt",
+     "2026-12-31-direct",
+     "experiment",
+     "RX64 and RX128 · Verilator",
+     "pass",
+     "variant",
+     "e477479571f99591355adae3710f2b98276bc74fb12d7a1956312490e1d34084"
+    ]
+   ],
    "scope": "proposal",
-   "state": "unchanged",
+   "state": "review",
    "unmapped_condition": false
   },
   "UCIE-LANE": {
@@ -1684,6 +2104,168 @@
      "data/experiments.json",
      "variant",
      "rtl/hbf/hbf_rd_dir.sv, rtl/hbf/hbf_rd_plane.sv"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-direct/.gitattributes",
+     "variant",
+     "kv260-direct"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-direct/README.md",
+     "variant",
+     "kv260-direct"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-direct/bank.patch",
+     "variant",
+     "gds-bank-guard-p2via"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-direct/direct.patch",
+     "variant",
+     "gds-direct-guard-p2via"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-direct/first-trace.log",
+     "variant",
+     "gds-bank-guard-p2via"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-direct/first-xsim.log",
+     "variant",
+     "gds-bank-guard-p2via"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-direct/fpga/MANIFEST",
+     "variant",
+     "kv260-direct"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-direct/fpga/board.log",
+     "variant",
+     "kv260-direct"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-direct/fpga/drc.rpt",
+     "variant",
+     "kv260-direct"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-direct/fpga/inputs.sha256",
+     "variant",
+     "kv260-direct"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-direct/fpga/route.rpt",
+     "variant",
+     "kv260-direct"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-direct/fpga/timing.rpt",
+     "variant",
+     "kv260-direct"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-direct/fpga/utilization.rpt",
+     "variant",
+     "kv260-direct"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-direct/pick.patch",
+     "variant",
+     "gds-pick-guard-p2via"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-direct/select.patch",
+     "variant",
+     "gds-select-guard-p2via"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-direct/verilator.log",
+     "variant",
+     "kv260-direct"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-direct/xsim.log",
+     "variant",
+     "kv260-direct"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-reset/README.md",
+     "variant",
+     "kv260-reset"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-reset/fpga/MANIFEST",
+     "variant",
+     "kv260-reset"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-reset/fpga/board.log",
+     "variant",
+     "kv260-reset"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-reset/fpga/drc.rpt",
+     "variant",
+     "kv260-reset"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-reset/fpga/inputs.sha256",
+     "variant",
+     "kv260-reset"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-reset/fpga/route.rpt",
+     "variant",
+     "kv260-reset"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-reset/fpga/timing.rpt",
+     "variant",
+     "kv260-reset"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-reset/fpga/utilization.rpt",
+     "variant",
+     "kv260-reset"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-reset/verilator.log",
+     "variant",
+     "kv260-reset"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-reset/xsim.log",
+     "variant",
+     "kv260-reset"
     ]
    ],
    "expected": 5,
@@ -1984,6 +2566,76 @@
      "pass",
      "variant",
      "50d181f7da8a378d81f14546f447e03a64ccfd5bb0817b092c96db8a2104b075"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-direct/first-xsim.log",
+     "2026-12-31-direct",
+     "experiment",
+     "First grant encoder · XSim",
+     "fail",
+     "variant",
+     "4956d8dd9f9a44159dfb507959aaf66f0b919a890bf5d544a4111dd299b897dc"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-direct/fpga/board.log",
+     "2026-12-31-direct",
+     "experiment",
+     "KV-004 · KV260",
+     "pass",
+     "variant",
+     "dda9a0077c578a83625d5c1b4009fa4f0b78fd297064f4c91193a3dd770fe2bf"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-direct/verilator.log",
+     "2026-12-31-direct",
+     "experiment",
+     "KV-004 · Verilator",
+     "pass",
+     "variant",
+     "c448bea6a90fc688b07c0e0d46cc9dea05288beeaeebfbd948548715171aa5a6"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-direct/xsim.log",
+     "2026-12-31-direct",
+     "experiment",
+     "KV-004 · XSim",
+     "pass",
+     "variant",
+     "c448bea6a90fc688b07c0e0d46cc9dea05288beeaeebfbd948548715171aa5a6"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-reset/fpga/board.log",
+     "2026-12-31-reset",
+     "experiment",
+     "KV-003 · KV260",
+     "pass",
+     "variant",
+     "dda9a0077c578a83625d5c1b4009fa4f0b78fd297064f4c91193a3dd770fe2bf"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-reset/verilator.log",
+     "2026-12-31-reset",
+     "experiment",
+     "KV-003 · Verilator",
+     "pass",
+     "variant",
+     "c448bea6a90fc688b07c0e0d46cc9dea05288beeaeebfbd948548715171aa5a6"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-reset/xsim.log",
+     "2026-12-31-reset",
+     "experiment",
+     "KV-003 · XSim",
+     "pass",
+     "variant",
+     "c448bea6a90fc688b07c0e0d46cc9dea05288beeaeebfbd948548715171aa5a6"
     ]
    ],
    "scope": "baseline",
@@ -3041,6 +3693,168 @@
      "runs/2026-12-29-retry/sim/final/hbf_top_tests.json",
      "variant",
      "rtl/hbf/hbf_rd_plane.sv, tb/hbf_top/test_hbf_top_move.py"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-direct/.gitattributes",
+     "variant",
+     "kv260-direct"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-direct/README.md",
+     "variant",
+     "kv260-direct"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-direct/bank.patch",
+     "variant",
+     "gds-bank-guard-p2via"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-direct/direct.patch",
+     "variant",
+     "gds-direct-guard-p2via"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-direct/first-trace.log",
+     "variant",
+     "gds-bank-guard-p2via"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-direct/first-xsim.log",
+     "variant",
+     "gds-bank-guard-p2via"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-direct/fpga/MANIFEST",
+     "variant",
+     "kv260-direct"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-direct/fpga/board.log",
+     "variant",
+     "kv260-direct"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-direct/fpga/drc.rpt",
+     "variant",
+     "kv260-direct"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-direct/fpga/inputs.sha256",
+     "variant",
+     "kv260-direct"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-direct/fpga/route.rpt",
+     "variant",
+     "kv260-direct"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-direct/fpga/timing.rpt",
+     "variant",
+     "kv260-direct"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-direct/fpga/utilization.rpt",
+     "variant",
+     "kv260-direct"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-direct/pick.patch",
+     "variant",
+     "gds-pick-guard-p2via"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-direct/select.patch",
+     "variant",
+     "gds-select-guard-p2via"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-direct/verilator.log",
+     "variant",
+     "kv260-direct"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-direct/xsim.log",
+     "variant",
+     "kv260-direct"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-reset/README.md",
+     "variant",
+     "kv260-reset"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-reset/fpga/MANIFEST",
+     "variant",
+     "kv260-reset"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-reset/fpga/board.log",
+     "variant",
+     "kv260-reset"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-reset/fpga/drc.rpt",
+     "variant",
+     "kv260-reset"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-reset/fpga/inputs.sha256",
+     "variant",
+     "kv260-reset"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-reset/fpga/route.rpt",
+     "variant",
+     "kv260-reset"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-reset/fpga/timing.rpt",
+     "variant",
+     "kv260-reset"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-reset/fpga/utilization.rpt",
+     "variant",
+     "kv260-reset"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-reset/verilator.log",
+     "variant",
+     "kv260-reset"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-reset/xsim.log",
+     "variant",
+     "kv260-reset"
     ]
    ],
    "expected": 10,
@@ -3336,6 +4150,76 @@
      "pass",
      "variant",
      "caa6e051f2ece506717f0a995a98cd4496a1d434fe7e64eff2ead9fc4eb95915"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-direct/first-xsim.log",
+     "2026-12-31-direct",
+     "experiment",
+     "First grant encoder · XSim",
+     "fail",
+     "variant",
+     "4956d8dd9f9a44159dfb507959aaf66f0b919a890bf5d544a4111dd299b897dc"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-direct/fpga/board.log",
+     "2026-12-31-direct",
+     "experiment",
+     "KV-004 · KV260",
+     "pass",
+     "variant",
+     "dda9a0077c578a83625d5c1b4009fa4f0b78fd297064f4c91193a3dd770fe2bf"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-direct/verilator.log",
+     "2026-12-31-direct",
+     "experiment",
+     "KV-004 · Verilator",
+     "pass",
+     "variant",
+     "c448bea6a90fc688b07c0e0d46cc9dea05288beeaeebfbd948548715171aa5a6"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-direct/xsim.log",
+     "2026-12-31-direct",
+     "experiment",
+     "KV-004 · XSim",
+     "pass",
+     "variant",
+     "c448bea6a90fc688b07c0e0d46cc9dea05288beeaeebfbd948548715171aa5a6"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-reset/fpga/board.log",
+     "2026-12-31-reset",
+     "experiment",
+     "KV-003 · KV260",
+     "pass",
+     "variant",
+     "dda9a0077c578a83625d5c1b4009fa4f0b78fd297064f4c91193a3dd770fe2bf"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-reset/verilator.log",
+     "2026-12-31-reset",
+     "experiment",
+     "KV-003 · Verilator",
+     "pass",
+     "variant",
+     "c448bea6a90fc688b07c0e0d46cc9dea05288beeaeebfbd948548715171aa5a6"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-reset/xsim.log",
+     "2026-12-31-reset",
+     "experiment",
+     "KV-003 · XSim",
+     "pass",
+     "variant",
+     "c448bea6a90fc688b07c0e0d46cc9dea05288beeaeebfbd948548715171aa5a6"
     ]
    ],
    "scope": "baseline",
@@ -3376,6 +4260,168 @@
      "data/experiments.json",
      "variant",
      "rtl/hbf/hbf_rd_dir.sv, rtl/hbf/hbf_rd_plane.sv"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-direct/.gitattributes",
+     "variant",
+     "kv260-direct"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-direct/README.md",
+     "variant",
+     "kv260-direct"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-direct/bank.patch",
+     "variant",
+     "gds-bank-guard-p2via"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-direct/direct.patch",
+     "variant",
+     "gds-direct-guard-p2via"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-direct/first-trace.log",
+     "variant",
+     "gds-bank-guard-p2via"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-direct/first-xsim.log",
+     "variant",
+     "gds-bank-guard-p2via"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-direct/fpga/MANIFEST",
+     "variant",
+     "kv260-direct"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-direct/fpga/board.log",
+     "variant",
+     "kv260-direct"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-direct/fpga/drc.rpt",
+     "variant",
+     "kv260-direct"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-direct/fpga/inputs.sha256",
+     "variant",
+     "kv260-direct"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-direct/fpga/route.rpt",
+     "variant",
+     "kv260-direct"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-direct/fpga/timing.rpt",
+     "variant",
+     "kv260-direct"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-direct/fpga/utilization.rpt",
+     "variant",
+     "kv260-direct"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-direct/pick.patch",
+     "variant",
+     "gds-pick-guard-p2via"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-direct/select.patch",
+     "variant",
+     "gds-select-guard-p2via"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-direct/verilator.log",
+     "variant",
+     "kv260-direct"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-direct/xsim.log",
+     "variant",
+     "kv260-direct"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-reset/README.md",
+     "variant",
+     "kv260-reset"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-reset/fpga/MANIFEST",
+     "variant",
+     "kv260-reset"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-reset/fpga/board.log",
+     "variant",
+     "kv260-reset"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-reset/fpga/drc.rpt",
+     "variant",
+     "kv260-reset"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-reset/fpga/inputs.sha256",
+     "variant",
+     "kv260-reset"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-reset/fpga/route.rpt",
+     "variant",
+     "kv260-reset"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-reset/fpga/timing.rpt",
+     "variant",
+     "kv260-reset"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-reset/fpga/utilization.rpt",
+     "variant",
+     "kv260-reset"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-reset/verilator.log",
+     "variant",
+     "kv260-reset"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-reset/xsim.log",
+     "variant",
+     "kv260-reset"
     ]
    ],
    "expected": 8,
@@ -3721,6 +4767,76 @@
      "pass",
      "variant",
      "50d181f7da8a378d81f14546f447e03a64ccfd5bb0817b092c96db8a2104b075"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-direct/first-xsim.log",
+     "2026-12-31-direct",
+     "experiment",
+     "First grant encoder · XSim",
+     "fail",
+     "variant",
+     "4956d8dd9f9a44159dfb507959aaf66f0b919a890bf5d544a4111dd299b897dc"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-direct/fpga/board.log",
+     "2026-12-31-direct",
+     "experiment",
+     "KV-004 · KV260",
+     "pass",
+     "variant",
+     "dda9a0077c578a83625d5c1b4009fa4f0b78fd297064f4c91193a3dd770fe2bf"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-direct/verilator.log",
+     "2026-12-31-direct",
+     "experiment",
+     "KV-004 · Verilator",
+     "pass",
+     "variant",
+     "c448bea6a90fc688b07c0e0d46cc9dea05288beeaeebfbd948548715171aa5a6"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-direct/xsim.log",
+     "2026-12-31-direct",
+     "experiment",
+     "KV-004 · XSim",
+     "pass",
+     "variant",
+     "c448bea6a90fc688b07c0e0d46cc9dea05288beeaeebfbd948548715171aa5a6"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-reset/fpga/board.log",
+     "2026-12-31-reset",
+     "experiment",
+     "KV-003 · KV260",
+     "pass",
+     "variant",
+     "dda9a0077c578a83625d5c1b4009fa4f0b78fd297064f4c91193a3dd770fe2bf"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-reset/verilator.log",
+     "2026-12-31-reset",
+     "experiment",
+     "KV-003 · Verilator",
+     "pass",
+     "variant",
+     "c448bea6a90fc688b07c0e0d46cc9dea05288beeaeebfbd948548715171aa5a6"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-reset/xsim.log",
+     "2026-12-31-reset",
+     "experiment",
+     "KV-003 · XSim",
+     "pass",
+     "variant",
+     "c448bea6a90fc688b07c0e0d46cc9dea05288beeaeebfbd948548715171aa5a6"
     ]
    ],
    "scope": "baseline",
@@ -4999,12 +6115,80 @@
    "unmapped_condition": true
   },
   "ucie/1014": {
-   "changes": [],
+   "changes": [
+    [
+     "knowledge",
+     "runs/2026-12-31-direct/rx-measured.txt",
+     "variant",
+     "RX64 and RX128"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-direct/rx-stimuli.sha256",
+     "variant",
+     "RX64 and RX128"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-direct/rx-verilator.txt",
+     "variant",
+     "RX64 and RX128"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-direct/rx128.patch",
+     "variant",
+     "gds-rx128-guard-p2via"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-direct/rx64.patch",
+     "variant",
+     "gds-rx64-guard-p2via"
+    ]
+   ],
    "expected": 3,
-   "pending": [],
-   "results": [],
+   "pending": [
+    [
+     "clause/ucie_1014",
+     "func",
+     "crc_strength"
+    ],
+    [
+     "clause/ucie_1014",
+     "func",
+     "every_bit"
+    ],
+    [
+     "clause/ucie_1014",
+     "func",
+     "reference"
+    ]
+   ],
+   "results": [
+    [
+     "knowledge",
+     "runs/2026-12-31-direct/rx-measured.txt",
+     "2026-12-31-direct",
+     "experiment",
+     "RX64 and RX128 · XSim",
+     "pass",
+     "variant",
+     "e477479571f99591355adae3710f2b98276bc74fb12d7a1956312490e1d34084"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-direct/rx-verilator.txt",
+     "2026-12-31-direct",
+     "experiment",
+     "RX64 and RX128 · Verilator",
+     "pass",
+     "variant",
+     "e477479571f99591355adae3710f2b98276bc74fb12d7a1956312490e1d34084"
+    ]
+   ],
    "scope": "baseline",
-   "state": "unchanged",
+   "state": "required",
    "unmapped_condition": false
   },
   "ucie/1064": {
@@ -5156,12 +6340,95 @@
    "unmapped_condition": false
   },
   "ucie/999_2": {
-   "changes": [],
+   "changes": [
+    [
+     "knowledge",
+     "runs/2026-12-31-direct/rx-measured.txt",
+     "variant",
+     "RX64 and RX128"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-direct/rx-stimuli.sha256",
+     "variant",
+     "RX64 and RX128"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-direct/rx-verilator.txt",
+     "variant",
+     "RX64 and RX128"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-direct/rx128.patch",
+     "variant",
+     "gds-rx128-guard-p2via"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-direct/rx64.patch",
+     "variant",
+     "gds-rx64-guard-p2via"
+    ]
+   ],
    "expected": 6,
-   "pending": [],
-   "results": [],
+   "pending": [
+    [
+     "clause/ucie_999_2",
+     "func",
+     "all_errors"
+    ],
+    [
+     "clause/ucie_999_2",
+     "func",
+     "damage_long"
+    ],
+    [
+     "clause/ucie_999_2",
+     "func",
+     "doubled_flits"
+    ],
+    [
+     "clause/ucie_999_2",
+     "func",
+     "lost_flits"
+    ],
+    [
+     "clause/ucie_999_2",
+     "func",
+     "repeat_lost"
+    ],
+    [
+     "clause/ucie_999_2",
+     "link",
+     "lost_flits"
+    ]
+   ],
+   "results": [
+    [
+     "knowledge",
+     "runs/2026-12-31-direct/rx-measured.txt",
+     "2026-12-31-direct",
+     "experiment",
+     "RX64 and RX128 · XSim",
+     "pass",
+     "variant",
+     "e477479571f99591355adae3710f2b98276bc74fb12d7a1956312490e1d34084"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-direct/rx-verilator.txt",
+     "2026-12-31-direct",
+     "experiment",
+     "RX64 and RX128 · Verilator",
+     "pass",
+     "variant",
+     "e477479571f99591355adae3710f2b98276bc74fb12d7a1956312490e1d34084"
+    ]
+   ],
    "scope": "baseline",
-   "state": "unchanged",
+   "state": "required",
    "unmapped_condition": false
   },
   "ucie/999_3": {
@@ -5176,7 +6443,7 @@
  },
  "revision": {
   "design": "92dd1d8558c73d1dc5f15be883d966d068b454da",
-  "knowledge": "6f18c7e2264a16473bf0266e01657b61ee6e5234"
+  "knowledge": "9c31a1a6f8f98274ca0406a78de05b7127338716"
  },
  "unmapped": [],
  "version": 8

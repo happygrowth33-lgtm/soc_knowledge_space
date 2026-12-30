@@ -393,6 +393,75 @@ def comparative_runs(knowledge, design):
 
 
 
+def candidate_files(knowledge):
+    """Index the post-route bundles per file. A matching variant never clears a baseline test."""
+    if knowledge.changes.get(EXPERIMENTS) not in ("A", "M"):
+        return
+    def descriptor(name):
+        return json.loads(knowledge.read("engineering/records/builds/" + name + ".json"))
+
+    jobs = {"K26-RESET": "KV-003", "K26-DIRECT": "KV-004"}
+    for board in json.loads(knowledge.read(EXPERIMENTS)).get("boards", []):
+        if board["id"] not in jobs:
+            continue
+        job = jobs[board["id"]]
+        receipt = json.loads(knowledge.read(f"engineering/records/jobs/{job}/job.json"))
+        build = descriptor(receipt["build"])
+        root = "runs/" + board["run"] + "/"
+        if (set(build["requirements"]) != set(board["checks"]) or
+                receipt["input_sha256"] != board["bitstream"] or board["bitstream"] != build["artifact_sha256"]):
+            raise ValueError("Board scope or payload mismatch " + job)
+
+        def read(name):
+            return knowledge.read(root + name)
+        cases = read("xsim.log")
+        log = read("fpga/board.log")
+        if (cases != read("verilator.log") or digest(cases) != receipt["reference_sha256"]
+                or digest(log) != receipt["log_sha256"] or receipt["state"] != "pass"
+                or digest(read("fpga/inputs.sha256")) != build["config"]["inputs_manifest"]
+                or board["bitstream"] + "  kv260-hbf-probe.bit.bin" not in read("fpga/MANIFEST").decode().splitlines()):
+            raise ValueError("Different probe inputs or observations " + job)
+        vectors = re.findall(r"^DIR_CASE seed=(\w+) status=(\w+)", cases.decode(), re.M)
+        if (len(vectors) != len({s for s, _ in vectors}) or len(vectors) != receipt["seeds"]
+                or directory_outcome({"log":"fpga/board.log", "total":receipt["reads"], "passed":receipt["reads"]},
+                                     log.decode(), ((receipt["seeds"], receipt["reads"]), vectors), True) != "pass"):
+            raise ValueError("Incomplete board replay " + job)
+
+        for name in ("README.md", "fpga/MANIFEST", "fpga/inputs.sha256", "fpga/route.rpt",
+                     "fpga/timing.rpt", "fpga/drc.rpt", "fpga/utilization.rpt"):
+            yield root + name, build, None
+        for name, test in (("verilator.log", "Verilator"), ("xsim.log", "XSim"), ("fpga/board.log", "KV260")):
+            yield root + name, build, (job + " · " + test, "pass")
+
+        if board["id"] != "K26-DIRECT":
+            continue
+        yield root + ".gitattributes", build, None
+        variants = {}
+        for key in ("direct", "bank", "select", "pick", "rx64", "rx128"):
+            candidate = descriptor("gds-" + key + "-guard-p2via")
+            if digest(read(key + ".patch")) != candidate["config"]["candidate_patch"]:
+                raise ValueError("Different patch for " + key)
+            variants[key] = candidate
+            yield root + key + ".patch", candidate, None
+        if b"Fatal: XF diverged" not in read("first-xsim.log") or b"expect=05:" not in read("first-trace.log"):
+            raise ValueError("Missing first encoder mismatch")
+        yield root + "first-trace.log", variants["bank"], None
+        yield root + "first-xsim.log", variants["bank"], ("First grant encoder · XSim", "fail")
+
+        # These files compare the two RX variants against a common reference. No board credit.
+        rx = variants["rx128"]
+        summary = read("rx-measured.txt")
+        if (rx["requirements"] != variants["rx64"]["requirements"] or summary != read("rx-verilator.txt")
+                or len({s.split()[0] for s in read("rx-stimuli.sha256").splitlines()}) != 8
+                or re.findall(rb"^RX_PASS seed=(\d+) cycles=4096 ", summary, re.M)
+                != [str(i).encode() for i in range(1,9)]):
+            raise ValueError("Different or incomplete RX trials")
+        yield root + "rx-stimuli.sha256", rx, None
+        for name, tool in (("rx-measured.txt", "XSim"), ("rx-verilator.txt", "Verilator")):
+            yield root + name, rx, ("RX64 and RX128 · " + tool, "pass")
+
+
+
 def scan(knowledge,design):
     repos={"knowledge":knowledge,"design":design}
     with closing(sqlite3.connect(":memory:")) as db, closing(sqlite3.connect(":memory:")) as trace:
@@ -428,6 +497,20 @@ def scan(knowledge,design):
             impact(k,repo,path,"layout" if kinds=={"layout"} else "input",", ".join(sorted(kinds)))
         return bool(refs[path])
 
+    mapped_files=set()
+    for path,build,reading in candidate_files(knowledge):
+        if knowledge.changes.get(path) not in ("A","M"):
+            raise ValueError("Missing candidate observation " + path)
+        mapped_files.add(path)
+        for k in build["requirements"]:
+            if k not in requirements:
+                unresolved.add(("knowledge",path,"unknown candidate requirement " + k))
+                continue
+            detail = build["id"] if "/rx-" not in path else "RX64 and RX128"
+            impact(k,knowledge,path,"variant",detail)
+            if reading:
+                record(k,knowledge,path,path.split("/")[1],"experiment",*reading,"variant")
+
     handled=set()
     ledger_mapped=False
     for root,targets,diff,readings,requirement in comparative_runs(knowledge,design):
@@ -454,7 +537,7 @@ def scan(knowledge,design):
             if path.startswith(MAP+"mapwork/") and path.endswith(("/dashboard.css","/dashboard.js")):
                 continue
             if repo is knowledge:
-                if path == EXPERIMENTS and ledger_mapped:
+                if path in mapped_files or (path == EXPERIMENTS and ledger_mapped):
                     continue
                 if any(path.startswith(root+"/") for root in handled):
                     continue

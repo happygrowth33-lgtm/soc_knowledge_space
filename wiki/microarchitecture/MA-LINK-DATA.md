@@ -123,7 +123,7 @@ Compare the header and each half of the flit against the reference encoding. Che
 
 **RTL Implementation** · full · [rtl/ucie/ucie_adapter_rx.sv L76](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/ucie/ucie_adapter_rx.sv#L76) · [rtl/ucie/ucie_adapter_tx.sv L205](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/ucie/ucie_adapter_tx.sv#L205)
 
-**Verification** · [V-ucie-1014](../trace/V-ucie-1014.md) · pass · 1/1 criteria passed · 3 evidence records · [Revalidation · unchanged](../../sdd.html#ucie/1014)
+**Verification** · [V-ucie-1014](../trace/V-ucie-1014.md) · pass · 1/1 criteria passed · 3 evidence records · [Revalidation · required](../../sdd.html#ucie/1014)
 
 - clause/ucie_1014 · [crc_strength](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/92dd1d8558c73d1dc5f15be883d966d068b454da/ontology/mapping/mapwork/ac/runs/func.json) · pass · evaluated under ucie/1014
 - clause/ucie_1014 · [every_bit](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/92dd1d8558c73d1dc5f15be883d966d068b454da/ontology/mapping/mapwork/ac/runs/func.json) · pass · evaluated under ucie/1014
@@ -218,7 +218,7 @@ Drop, repeat and corrupt flits. Compare the delivered data with the original str
 
 **RTL Implementation** · full · [rtl/ucie/ucie_adapter_rx.sv L182](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/ucie/ucie_adapter_rx.sv#L182) · [rtl/ucie/ucie_adapter_tx.sv L121](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/ucie/ucie_adapter_tx.sv#L121)
 
-**Verification** · [V-ucie-999_2](../trace/V-ucie-999_2.md) · pass · 1/1 criteria passed · 6 evidence records · [Revalidation · unchanged](../../sdd.html#ucie/999_2)
+**Verification** · [V-ucie-999_2](../trace/V-ucie-999_2.md) · pass · 1/1 criteria passed · 6 evidence records · [Revalidation · required](../../sdd.html#ucie/999_2)
 
 - clause/ucie_999_2 · [all_errors](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/92dd1d8558c73d1dc5f15be883d966d068b454da/ontology/mapping/mapwork/ac/runs/func.json) · pass · evaluated under ucie/999_2
 - clause/ucie_999_2 · [damage_long](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/92dd1d8558c73d1dc5f15be883d966d068b454da/ontology/mapping/mapwork/ac/runs/func.json) · pass · evaluated under ucie/999_2

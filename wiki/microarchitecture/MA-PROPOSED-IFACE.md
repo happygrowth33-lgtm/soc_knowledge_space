@@ -24,7 +24,7 @@ Corrupt either half while the receiver is stalled. Check that the cancelled copy
 
 **RTL Implementation** · unassessed · No reviewed RTL location
 
-**Verification** · [V-UCIE-CANCEL](../trace/V-UCIE-CANCEL.md) · planned · No reviewed criteria · 0 evidence records · [Revalidation · unchanged](../../sdd.html#UCIE-CANCEL)
+**Verification** · [V-UCIE-CANCEL](../trace/V-UCIE-CANCEL.md) · planned · No reviewed criteria · 0 evidence records · [Revalidation · review](../../sdd.html#UCIE-CANCEL)
 
 **PnR** · Physical scope for this IP
 
