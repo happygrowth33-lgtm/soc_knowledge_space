@@ -12,6 +12,11 @@ def data(db):
         versions=q('SELECT v.*,count(f.path) AS files FROM rtl_version v LEFT JOIN rtl_file f ON f.version=v.id GROUP BY v.id ORDER BY label'),
         files=q('SELECT * FROM rtl_file ORDER BY version,path'),
         streams=q("SELECT * FROM eng_gds_status ORDER BY kind DESC,build"),
+        grid=q("SELECT * FROM eng_grid ORDER BY activity,build,corner DESC"),
+        changes=q("SELECT * FROM eng_gds_delta ORDER BY build"),
+        sensitivity=q("SELECT * FROM eng_gds_sweep ORDER BY build,period_ps,corner DESC"),
+        die=q("SELECT * FROM eng_die")[0],
+        macros=q("SELECT * FROM eng_die_macro ORDER BY cell"),
         history=q("""SELECT h.*,b.configuration,x.variant,x.digest_kind,x.digest FROM eng_history h
                    JOIN rtl_build b USING(build) JOIN eng_build x ON x.id=b.build ORDER BY h.build"""),
         synthesis=q('SELECT * FROM eng_synthesis ORDER BY version'),
@@ -50,7 +55,7 @@ def outputs(db):
     summary=q("""SELECT count(*) AS packages,sum(files) AS files,sum(original_bytes) AS raw,
         sum(compressed_bytes) AS compressed FROM eng_storage_summary""")[0]
     lines=['# Engineering status by RTL version','',
-        '[Open the offline release dashboard](../engineering.html) · [GDS checks](GDS.md) · [Operating guide](Engineering.md) · [SQL queries](../db/engineering_queries.sql)','',
+        '[Open the offline release dashboard](../engineering.html) · [GDS follow-up](Closure.md) · [First GDS run](GDS.md) · [Operating guide](Engineering.md) · [SQL queries](../db/engineering_queries.sql)','',
         'The version identifies the listed source bytes. The build adds a recipe and artifact. Each attempt has its own outcome. The original IP decisions remain independent.','',
         '## Implementations','','| RTL | Build | Block | Stage | Inputs vs captured commit | Cell count | Setup / hold (ps) |',
         '|---|---|---|---|---|---:|---|']
@@ -69,7 +74,7 @@ def outputs(db):
     for r in q('SELECT * FROM eng_coverage ORDER BY metric'):
         lines.append(f"- {r['metric']} · {r['covered']}/{r['total']} ({r['percent']}%)")
     lines+=['','## Private archive','',
-        f"{summary['files']:,} original files in {summary['packages']} archives. {summary['raw']:,} original bytes and {summary['compressed']:,} compressed bytes. See the [original catalog](../engineering/inputs/archive.json), [GDS catalog](../engineering/records/archives/gds-20261231.json) and [restore procedure](Engineering.md#restore-one-file)."]
+        f"{summary['files']:,} original files in {summary['packages']} archives. {summary['raw']:,} original bytes and {summary['compressed']:,} compressed bytes. See the [original catalog](../engineering/inputs/archive.json), [GDS catalog](../engineering/records/archives/gds-20261231.json), [follow-up catalog](../engineering/records/archives/gds-20261231-followup.json) and [restore procedure](Engineering.md#restore-one-file)."]
     summary=q("SELECT * FROM eng_gds_status ORDER BY kind DESC,build")
     out=io.StringIO()
     cols=[*summary[0],'requirements']

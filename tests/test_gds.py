@@ -23,12 +23,12 @@ class StreamTest(unittest.TestCase):
 
     def test_scope_and_verdict(self):
         self.assertEqual(self.rows('SELECT kind,count(*),sum(faults) FROM eng_gds_status GROUP BY kind ORDER BY kind'),
-                         [('existing DEF',12,0),('new route',13,0)])
+                         [('existing DEF',12,0),('new route',34,0)])
         self.assertEqual(self.rows("""SELECT count(DISTINCT gds_sha256),sum(router_drc),sum(markers>0),
-              sum(signoff='not assessed'),sum(matched_labels=pins) FROM eng_gds_status"""),[(25,0,25,25,25)])
-        self.assertEqual(self.rows("SELECT build FROM eng_gds_status WHERE timing='met' ORDER BY build"),
-                         [('gds-link',),('gds-plane',)])
-        self.assertEqual(self.rows('SELECT count(*) FROM eng_gds_corner'),[(50,)])
+              sum(signoff='not assessed'),sum(matched_labels=pins) FROM eng_gds_status"""),[(46,0,46,46,46)])
+        self.assertEqual(self.rows("SELECT top,count(*) FROM eng_gds_status WHERE timing='met' GROUP BY top ORDER BY top"),
+                         [('hbf_rd_plane',8),('ucie_adapter_lsm',8)])
+        self.assertEqual(self.rows('SELECT count(*) FROM eng_gds_corner'),[(92,)])
         self.assertEqual(self.rows('SELECT count(DISTINCT requirement) FROM eng_gds_trace'),[(27,)])
         self.assertEqual(self.rows('SELECT standard_cells FROM ppa_package_totals'),[(1485861708,)])
         self.assertEqual(self.rows('PRAGMA foreign_key_check'),[])
@@ -39,7 +39,59 @@ class StreamTest(unittest.TestCase):
         self.assertEqual(self.rows("""SELECT period_ps,setup_ps,electrical FROM eng_gds_sweep
             WHERE build='gds-reset' AND corner='SS' ORDER BY period_ps"""),[(900,-206.361,13),(1150,43.639,13)])
         self.assertEqual(self.rows("""SELECT build,replay FROM eng_gds_status WHERE replay!='not run' ORDER BY build"""),
-                         [('gds-probe','fail'),('gds-probe-eco','fail'),('gds-read','pass'),('gds-reset','pass')])
+                         [('gds-probe','fail'),('gds-probe-eco','fail'),('gds-read','pass'),('gds-reset','pass'),
+                          ('gds-reset-eco','pass'),('gds-reset-guard-p2via','pass')])
+
+    def test_matched_routes(self):
+        self.assertEqual(self.rows('SELECT count(*) FROM eng_gds_delta'),[(21,)])
+        self.assertEqual(self.rows("""SELECT before_wires,after_wires,before_electrical,after_electrical,
+                         before_hold_ps,after_hold_ps,after_setup_ps FROM eng_gds_delta
+                         WHERE build='gds-rx-139-guard-p2via'"""),[(2108,118,8,0,-6.45,0.416,-667.652)])
+        self.assertEqual(self.rows("""SELECT count(*),sum(markers>0) FROM eng_gds_status
+                         WHERE timing='met' AND wire_markers=0"""),[(3,3)])
+        self.assertEqual(self.rows("""SELECT period_ps,min(setup_ps) FROM eng_gds_sweep
+                         WHERE build='gds-reset-guard-p2via' GROUP BY period_ps ORDER BY period_ps"""),
+                         [(900,-172.827),(1150,77.173)])
+
+    def test_separate_partial_hierarchy(self):
+        self.assertEqual(self.rows("SELECT status,channels,hierarchy_cells FROM eng_die"),
+                         [('partial hierarchy',16,604)])
+        self.assertEqual(self.rows("""SELECT replaced,count(*),sum(placements) FROM eng_die_macro
+                         GROUP BY replaced ORDER BY replaced"""),[(0,1,64),(1,4,160)])
+        for cell,replaced,delta in self.rows("SELECT cell,replaced,xor_dbu2 FROM eng_die_macro"):
+            changed={int(k) for k,v in json.loads(delta).items() if v}
+            self.assertEqual(changed,{40,45,50} if cell=='hbf_ecc_dec' else set())
+            self.assertEqual(replaced,int(not changed))
+
+    def test_corner_qualification(self):
+        self.assertEqual(self.rows('SELECT * FROM eng_corner_conditions ORDER BY corner'),
+                         [('FF',5,2,'mixed PVT'),('SS',5,1,'uniform headers')])
+        self.assertEqual(self.rows("""SELECT nominal_v,nominal_c FROM eng_liberty
+                                WHERE corner='FF' AND path LIKE '%SIMPLE%'"""),[(0.7,25.0)])
+        self.assertEqual(self.rows("SELECT count(*) FROM eng_gds_status WHERE ff_library='mixed PVT'"),
+                         [(46,)])
+
+    def test_grid_evidence_and_activity(self):
+        self.assertEqual(self.rows("""SELECT activity,seeds,warning,count(*) FROM eng_grid
+                         GROUP BY activity,seeds,warning ORDER BY seeds"""),
+                         [('vectorless',0,'STA-2402',6),('VCD',8,None,6)])
+        self.assertEqual(self.rows("""SELECT annotated,unannotated,total_mw,vdd_drop_mv,vss_drop_mv
+                         FROM eng_grid WHERE build='gds-reset-guard-p2via' AND corner='SS'"""),
+                         [(104945,2,8.9877611,0.75,0.801)])
+        r=next(x for x in collect(self.db,'gds-grid-reset-guard-p2via',True)['requirements']
+               if x['id']=='need/retry')
+        self.assertEqual({x['corner'] for x in r['grid'] if x['build']=='gds-reset-guard-p2via'},{'SS','FF'})
+        self.assertIn('gds-reset-guard-p2via',{x['build'] for x in r['gds_changes']})
+
+    def test_reset_candidate_on_board(self):
+        self.assertEqual(self.rows("""SELECT count(*),count(DISTINCT version) FROM rtl_build
+                          WHERE build IN ('kv260-reset','gds-reset','gds-reset-eco','gds-reset-guard-p2via')"""),
+                         [(4,1)])
+        self.assertEqual(self.rows("""SELECT a.build,a.outcome,a.restored,a.input_sha256=b.bitstream_sha256
+                       FROM eng_attempt a JOIN fpga_run b ON b.id='K26-RESET' WHERE a.id='KV-003'"""),
+                         [('kv260-reset','pass','k26-starter-kits.bit.bin operating',1)])
+        self.assertEqual(self.rows("SELECT count(DISTINCT proof_sha256) FROM eng_attempt WHERE id IN ('KV-002','KV-003')"),
+                         [(1,)])
 
     def test_context_reverse_lookup(self):
         h=self.rows("SELECT gds_sha256 FROM eng_gds_status WHERE build='gds-reset'")[0][0]

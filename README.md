@@ -1,8 +1,8 @@
 # SoC Knowledge Space
 
-**[ASAP7 block GDS](wiki/GDS.md)** · [Interactive results](engineering.html#gds) · [25 layouts and checks](wiki/gds.csv) · [Private archive index](engineering/records/archives/gds-20261231.json)
+**[HBF base die and block results](wiki/Closure.md)** · [Placement map](wiki/hbf-placement.svg) · [Interactive results](engineering.html#gds) · [46 layouts and checks](wiki/gds.csv) · [Private archive catalog](engineering/records/archives/gds-20261231-followup.json)
 
-The 31 December run added 13 new routes and exported 12 existing DEFs. All 25 pass the connectivity screen. Two meet target timing. All have geometry markers under review. Follow each build back to its RTL and forward to its gate replay and archive.
+The partial HBF base die contains 160 detailed placements across 16 channels. The 64 ECC positions retain their previous upper-metal views. The [first run](wiki/GDS.md) and [follow-up](wiki/Closure.md) cover 34 fresh routes and 12 existing DEF exports. Sixteen layouts across two blocks met the timing screen. The FF library headers declare different operating conditions. All 46 passed connectivity screening and have geometry markers under review. Full-die routing and signoff remain open.
 
 **[V10.1 · Physical design and PPA](wiki/physical/index.md)** · [NPU](wiki/physical/compute.md) · [HBF](wiki/physical/base.md) · [English dashboard](physical.html) · [SQL queries](db/physical_queries.sql)
 
@@ -49,11 +49,11 @@ Compare RTL manifests, investigate a failed test and open the implementation beh
 
 Follow an IP requirement through its design plan, RTL, verification and PnR. Browse 52 draft plans for the 200 reviewed requirements and 13 proposed plans for 62 additional requirements. Open [DMA recovery](wiki/microarchitecture/MA-DMA.md) to see how one IP participates in several plans.
 
-**[FPGA verification by requirement](wiki/FPGA.md)** · [Interactive dashboard](index.html#fpga/need/retry) · [Google Cloud results](wiki/cloud.md) · [Physical KV260 log](runs/2026-12-30-cloud/fpga/board.log)
+**[FPGA verification by requirement](wiki/FPGA.md)** · [Interactive dashboard](index.html#fpga/need/retry) · [Google Cloud results](wiki/cloud.md) · [Physical KV260 log](runs/2026-12-31-reset/fpga/board.log)
 
 Four requirements have evidence from the latest KV260 run. Five more have evidence only from earlier probes. The other 253 have no recorded board test. Open a requirement to see the tested behavior, remaining work, board log and Vivado timing report.
 
-The [latest run](runs/2026-12-30-cloud/README.md) matched 512 seeds across simulation, the physical KV260 and twelve routed netlists. The selected OpenROAD layout passes hold, electrical and routing checks. Setup still misses 900 ps by 618.850 ps at SS and 158.997 ps at FF.
+The [latest KV260 run](runs/2026-12-31-reset/README.md) matched 512 seeds across Verilator, XSim and the board. Three routed probes with the same reset change passed gate replay. The guarded probe misses its 900 ps ASIC target by 172.827 ps at SS. See the [earlier stress run](runs/2026-12-30-cloud/README.md) for the twelve directory layouts.
 
 **[V8.1 · Sync Status](wiki/V8.1.md)** · [English dashboard](sdd.html#sys/S31) · [Version and mapping ledger](sync/state.json)
 

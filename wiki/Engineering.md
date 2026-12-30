@@ -61,6 +61,8 @@ The [stress bench](../runs/2026-12-30-cloud/fpga/compare_tb.sv) uses modeled fla
 
 The first KV260 attempt (`KV-001`) failed because the board reader had not been compiled. The runner now builds the reader before loading the probe. `KV-002` passed the same workload and confirmed that the starter firmware was restored. The original failed attempt stays in the history.
 
+The [KV-003 follow-up](../runs/2026-12-31-reset/README.md) uses the reset candidate and a new FPGA package. Select `--build kv260-reset` with the KV260 runner for that package. Omitting the option keeps the original stress build. The two packages have separate bitstream manifests.
+
 ## Change review
 
 [Functional ECO F-01](../engineering.html#eco/F-01) reproduces two failed host retry scenarios. Both now pass. Tag eviction and concurrent callers remain open. [Physical ECO P-01](../engineering.html#eco/P-01) compares `both_timing` with `local_both` under the same 900 ps constraints. FF hold recovered and electrical violations cleared, while SS setup slack decreased by 35.773 ps. Both corners still miss setup.
@@ -69,9 +71,11 @@ Issues, ECO labels and two draft lessons are proposed records based on existing 
 
 ## Power boundaries
 
+The [routed grid analysis](Closure.md) records separate SS and FF estimates in `eng_grid`. These columns carry explicit units in their names. Check `activity`, `seeds` and `warning` before quoting power or IR drop. The six vectorless reports carry a convergence warning.
+
 The [power view](../engineering.html#power) links `need/ecc` to `hbf_ecc_dec.u_dec` and the archived `bch_dec` study. Five OpenSTA estimates cover ASAP7 TT at 1 GHz. Busy cases assume 0.75 words per cycle and 64 bytes per word. Register-group toggles come from RTL traffic. Wire, clock tree and glitch power are excluded. Exact voltage, temperature and netlist hash are unavailable. The estimates give no power credit for a directory, die or board.
 
-Store watts in the DB. Derive pJ per completed word only when the transaction rate is positive. Do not add clock or sequential breakdowns to a total already including them. Compare power only for matched scope, workload, PVT, activity method and clock. An approved [budget](../engineering/policies/power_budgets.json) must name the context, mode, requirement, owner, evidence and limit. Missing provenance stays visible even if a number is below budget.
+Store the archived decoder estimates in watts. Derive pJ per completed word only when the transaction rate is positive. Do not add clock or sequential breakdowns to a total already including them. Compare power only for matched scope, workload, PVT, activity method and clock. An approved [budget](../engineering/policies/power_budgets.json) must name the context, mode, requirement, owner, evidence and limit. Missing provenance stays visible even if a number is below budget.
 
 ## Evidence retrieval for an LLM
 

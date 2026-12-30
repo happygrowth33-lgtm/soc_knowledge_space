@@ -141,9 +141,11 @@ Other plans · [MA-LOG](MA-LOG.md)
 - clause/read_status_2401 · [test/tb/hbf_csr/test_route.py::severe](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/92dd1d8558c73d1dc5f15be883d966d068b454da/results/hbf_csr_tests.json) · pass · evaluated under need/read_status
 - clause/read_status_2408 · [test/tb/hbf/test_hbf_read.py::unfinished_writes](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/92dd1d8558c73d1dc5f15be883d966d068b454da/results/hbf_read_tests.json) · pass · evaluated under need/read_status
 
-**KV260** · K26-STRESS · [Component · physical log](../../runs/2026-12-30-cloud/fpga/board.log) · After retry the directory returned the incremented level and zero error fields in g2_info on 32,768 reads. Still open · This is the directory status. Check all final host response codes and data in the channel. · [Timing](../../runs/2026-12-30-cloud/fpga/timing.rpt)
+**KV260** · K26-RESET · [Component · physical log](../../runs/2026-12-31-reset/fpga/board.log) · After retry the directory returned the incremented level and zero error fields in g2_info on 32,768 reads. Still open · This is the directory status. Check all final host response codes and data in the channel. · [Timing](../../runs/2026-12-31-reset/fpga/timing.rpt)
 
 **KV260** · K26-RETRY · [Component · physical log](../../runs/2026-12-29-retry/fpga/board.log) · Checked the plane's decision for 16 modeled outcomes. Still open · Check host-visible status encoding, payload and error routing. · [Timing](../../runs/2026-12-29-retry/fpga/timing.rpt)
+
+**KV260** · K26-STRESS · [Component · physical log](../../runs/2026-12-30-cloud/fpga/board.log) · After retry the directory returned the incremented level and zero error fields in g2_info on 32,768 reads. Still open · This is the directory status. Check all final host response codes and data in the channel. · [Timing](../../runs/2026-12-30-cloud/fpga/timing.rpt)
 
 **PnR** · Physical scope for this IP
 

@@ -57,6 +57,8 @@ def populate(db,add):
                 for p in ('route.log','setup.rpt','hold.rpt','electrical.rpt','power.rpt'):
                     member('route/'+n+'/'+p)
             config=json.loads(db.execute('SELECT configuration FROM rtl_build WHERE build=?',(build,)).fetchone()[0])
+            if 'routing_lef_sha256' in config:
+                require(config['routing_lef_sha256']==member('route/routing.lef'),'Router LEF mismatch')
             if 'resume' in config:
                 source=config['resume']
                 require(source['grt_odb']==member('route/ss/grt.odb',source['build']),'ECO checkpoint mismatch')
@@ -92,6 +94,7 @@ def populate(db,add):
 
 
     rows=json.loads((ENG/'records/gds-sweep.json').read_text())
+    extra=ENG/'records/gds-clock-check.json'
 
     def digest(a,p):
         x=db.execute("SELECT sha256 FROM eng_member WHERE archive=? AND path=?",(a,p)).fetchone()
@@ -104,15 +107,21 @@ def populate(db,add):
             'KV-002 vector mismatch')
     require(digest('gds-sweep','sweep/summary.json')==sha((json.dumps(rows,indent=2)+'\n').encode()),
             'STA sweep report mismatch')
-    for row in rows:
+    if extra.is_file():
+        more=json.loads(extra.read_text())
+        require(digest('gds-clock','sweep/summary.json')==sha((json.dumps(more,indent=2)+'\n').encode()),
+                'Follow-up STA report mismatch')
+    else:
+        more=[]
+    for source,row in [('gds-sweep',r) for r in rows]+[('gds-clock',r) for r in more]:
         c=row['corner']
         b='gds-'+row['key']
         p=row['period_ps']
         require(row['odb']==digest(b,'route/ss/routed.odb') and
                 row['spef']==digest(b,'route/'+c.lower()+'/routed.spef'),'Wrong sweep input '+b)
         report=f"sweep/{row['key']}/{p}/{c.lower()}/route.log"
-        add('eng_gds_sweep',b,c,p,row['setup_ps'],row['hold_ps'],row['electrical'],'gds-sweep',report)
-        db.execute("INSERT OR IGNORE INTO eng_storage_link VALUES(?, 'gds-sweep','Timing sensitivity')",(b,))
+        add('eng_gds_sweep',b,c,p,row['setup_ps'],row['hold_ps'],row['electrical'],source,report)
+        db.execute("INSERT OR IGNORE INTO eng_storage_link VALUES(?, ?,'Timing sensitivity')",(b,source))
     for b in ('gds-probe','gds-reset'):
         add('eng_storage_link',b,'gds-rtl','Verilator RTL replay')
     for b in ('gds-rx-125','gds-rx-139','gds-writefix','gds-writefix-128','gds-probe'):

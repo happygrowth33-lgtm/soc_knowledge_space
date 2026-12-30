@@ -34,3 +34,26 @@ SELECT s.build,s.corner,c.period_ps AS target_ps,s.period_ps AS measured_ps,
        s.setup_ps,s.hold_ps,s.electrical,s.report
 FROM eng_gds_sweep s JOIN eng_gds_corner c USING(build,corner)
 WHERE s.period_ps<>c.period_ps ORDER BY s.build,s.period_ps,s.corner;
+
+-- Compare candidates only when RTL, mapped netlist and period agree.
+SELECT build,baseline,before_wires,after_wires,before_setup_ps,after_setup_ps,
+       before_hold_ps,after_hold_ps,before_electrical,after_electrical
+FROM eng_gds_delta ORDER BY build;
+
+-- Cross-check the actual board result and its scope against the routed reset candidate.
+SELECT a.id,a.build,r.version,s.requirement,e.coverage,a.outcome,a.restored
+FROM eng_attempt a JOIN rtl_build r USING(build) JOIN eng_build_scope s USING(build)
+JOIN fpga_evidence e ON e.requirement=s.requirement AND e.bitstream_sha256=a.input_sha256
+WHERE a.id='KV-003' AND r.version=(SELECT version FROM rtl_build WHERE build='gds-reset-guard-p2via');
+
+SELECT * FROM eng_corner_conditions;
+SELECT corner,nominal_v,nominal_c,path FROM eng_liberty ORDER BY corner,path;
+
+SELECT g.build,corner,rail_v,activity,seeds,warning,total_mw,
+       vdd_drop_mv,vss_drop_mv,vdd_peak_ua,vss_peak_ua,g.archive,ir_report
+FROM eng_grid g JOIN eng_build_scope s USING(build)
+WHERE s.requirement='need/retry' ORDER BY g.build,corner;
+
+-- These are instances in the older base die, separate from block trials.
+SELECT d.top,d.status,d.channels,m.cell,m.per_channel,m.placements,m.replaced,m.xor_dbu2
+FROM eng_die d JOIN eng_die_macro m USING(top) ORDER BY m.cell;

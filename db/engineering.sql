@@ -301,6 +301,15 @@ CREATE TABLE eng_gds_corner(
  electrical INTEGER NOT NULL CHECK(electrical>=0), grid_checked INTEGER CHECK(grid_checked IN (0,1)),
  PRIMARY KEY(build,corner)
 ) WITHOUT ROWID;
+CREATE TABLE eng_liberty(
+ path TEXT PRIMARY KEY,sha256 TEXT NOT NULL CHECK(length(sha256)=64),corner TEXT NOT NULL CHECK(corner IN ('SS','FF')),
+ nominal_v REAL NOT NULL CHECK(nominal_v>0),nominal_c REAL NOT NULL,operating_conditions TEXT NOT NULL
+);
+CREATE VIEW eng_corner_conditions AS
+ SELECT corner,count(*) AS libraries,count(DISTINCT operating_conditions) AS conditions,
+        CASE WHEN count(DISTINCT operating_conditions)>1 OR min(nominal_v)<>max(nominal_v)
+               OR min(nominal_c)<>max(nominal_c) THEN 'mixed PVT' ELSE 'uniform headers' END AS qualification
+ FROM eng_liberty GROUP BY corner;
 CREATE VIEW eng_gds_status AS
  SELECT g.*,b.version,m.sha256 AS gds_sha256,m.bytes AS gds_bytes,e.digest AS def_sha256,
    g.components-g.fillers-g.taps AS non_fill_tap,c.period_ps,c.ss_setup_ps,c.ss_hold_ps,c.ff_setup_ps,c.ff_hold_ps,
@@ -308,6 +317,8 @@ CREATE VIEW eng_gds_status AS
    CASE WHEN c.corners=2 AND c.worst_setup_ps>=0 AND c.worst_hold_ps>=0 THEN 'met' ELSE 'open' END AS timing,
    CASE WHEN g.faults=0 THEN 'pass' ELSE 'review' END AS connectivity,
    CASE WHEN g.markers>0 THEN 'review' ELSE 'clear' END AS geometry,
+   (SELECT qualification FROM eng_corner_conditions WHERE corner='SS') AS ss_library,
+   (SELECT qualification FROM eng_corner_conditions WHERE corner='FF') AS ff_library,
    'not assessed' AS signoff
  FROM eng_gds g JOIN rtl_build b USING(build) JOIN eng_build e ON e.id=g.build
  JOIN eng_member m ON m.archive=g.archive AND m.path=g.member
@@ -330,4 +341,47 @@ CREATE TABLE eng_gds_sweep(
  FOREIGN KEY(build,corner) REFERENCES eng_gds_corner(build,corner),
  FOREIGN KEY(archive,report) REFERENCES eng_member(archive,path),
  PRIMARY KEY(build,corner,period_ps)
+) WITHOUT ROWID;
+
+-- A comparison needs the same RTL, mapped logic and period.
+CREATE VIEW eng_gds_delta AS
+ SELECT n.build,b.build AS baseline,n.top,n.version,n.period_ps,
+        b.non_fill_tap AS before_cells,n.non_fill_tap AS after_cells,
+        b.wire_markers AS before_wires,n.wire_markers AS after_wires,
+        b.max_electrical AS before_electrical,n.max_electrical AS after_electrical,
+        b.worst_setup_ps AS before_setup_ps,n.worst_setup_ps AS after_setup_ps,
+        b.worst_hold_ps AS before_hold_ps,n.worst_hold_ps AS after_hold_ps
+ FROM eng_gds_status n JOIN rtl_build r USING(build)
+ JOIN eng_gds_status b ON b.build=json_extract(r.configuration,'$.baseline')
+ JOIN rtl_build s ON s.build=b.build
+ WHERE n.top=b.top AND n.version=b.version AND n.period_ps=b.period_ps
+ AND json_extract(r.configuration,'$.mapped_sha256')=json_extract(s.configuration,'$.mapped_sha256');
+
+CREATE TABLE eng_grid(
+ build TEXT,corner TEXT,archive TEXT NOT NULL REFERENCES eng_archive,rail_v REAL NOT NULL,
+ activity TEXT NOT NULL CHECK(activity IN ('VCD','vectorless')),seeds INTEGER NOT NULL,
+ annotated INTEGER,unannotated INTEGER,warning TEXT,
+ internal_mw REAL NOT NULL,switching_mw REAL NOT NULL,leakage_mw REAL NOT NULL,total_mw REAL NOT NULL,
+ vdd_drop_mv REAL NOT NULL,vss_drop_mv REAL NOT NULL,vdd_peak_ua REAL NOT NULL,vss_peak_ua REAL NOT NULL,
+ power_report TEXT NOT NULL,ir_report TEXT NOT NULL,
+ CHECK(abs(total_mw-internal_mw-switching_mw-leakage_mw)<0.0001),
+ CHECK(min(rail_v,total_mw)>0 AND min(vdd_drop_mv,vss_drop_mv,vdd_peak_ua,vss_peak_ua)>=0),
+ CHECK((activity='VCD' AND seeds>0 AND annotated IS NOT NULL AND annotated>0 AND unannotated>=0)
+    OR (activity='vectorless' AND seeds=0 AND annotated IS NULL AND unannotated IS NULL)),
+ PRIMARY KEY(build,corner),FOREIGN KEY(build,corner) REFERENCES eng_gds_corner(build,corner),
+ FOREIGN KEY(archive,power_report) REFERENCES eng_member(archive,path),
+ FOREIGN KEY(archive,ir_report) REFERENCES eng_member(archive,path)
+) WITHOUT ROWID;
+
+-- This separate hierarchy uses older, footprint-compatible macros only.
+CREATE TABLE eng_die(
+ top TEXT PRIMARY KEY,archive TEXT NOT NULL,member TEXT NOT NULL,sha256 TEXT NOT NULL,
+ channels INTEGER NOT NULL CHECK(channels>0),hierarchy_cells INTEGER NOT NULL,status TEXT NOT NULL,
+ missing TEXT NOT NULL,FOREIGN KEY(archive,member) REFERENCES eng_member(archive,path)
+);
+CREATE TABLE eng_die_macro(
+ top TEXT REFERENCES eng_die,cell TEXT,archive TEXT NOT NULL,member TEXT NOT NULL,
+ per_channel INTEGER NOT NULL CHECK(per_channel>0),placements INTEGER NOT NULL,
+ replaced INTEGER NOT NULL CHECK(replaced IN (0,1)),xor_dbu2 TEXT NOT NULL,outline_um TEXT NOT NULL,
+ FOREIGN KEY(archive,member) REFERENCES eng_member(archive,path),PRIMARY KEY(top,cell)
 ) WITHOUT ROWID;

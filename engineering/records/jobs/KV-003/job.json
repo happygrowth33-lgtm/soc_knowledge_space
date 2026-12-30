@@ -1,0 +1,14 @@
+{
+  "build": "kv260-reset",
+  "ended": "2026-12-30T21:46:29+00:00",
+  "input_sha256": "33ea2527a20b4b7de70342e2ca1338ae158370f1a5afe827b41266d121e91528",
+  "job": "kv260",
+  "log_sha256": "dda9a0077c578a83625d5c1b4009fa4f0b78fd297064f4c91193a3dd770fe2bf",
+  "reads": 32768,
+  "reference_sha256": "c448bea6a90fc688b07c0e0d46cc9dea05288beeaeebfbd948548715171aa5a6",
+  "restored": "k26-starter-kits.bit.bin operating",
+  "seeds": 512,
+  "started": "2026-12-30T21:46:02+00:00",
+  "state": "pass",
+  "vectors_sha256": "ba6d55cc1c5053731fe8dbff5e649ed239bb6a8cd4b0c1a9ee7f71002ba03606"
+}

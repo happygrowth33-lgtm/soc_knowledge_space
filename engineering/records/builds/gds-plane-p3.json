@@ -1,0 +1,37 @@
+{
+  "archive": "gds-plane-p3",
+  "artifact_sha256": "fe9ce8c564e8c5319debdbc6cbe51747bb39135c0a1e5af73f98f03ee95a066b",
+  "base": "6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2",
+  "block": "hbf_rd_plane",
+  "config": {
+    "baseline": "gds-plane",
+    "constraints_sha256": "c0bba958212566c1e4e336b58ba96e17a7534034d3d3b94816802cab9d6c8abd",
+    "flow_sha256": "c0bba958212566c1e4e336b58ba96e17a7534034d3d3b94816802cab9d6c8abd",
+    "hold_margin_ps": 24,
+    "host": "Google Cloud Seoul",
+    "m4_pitch_um": 0.14400000000000002,
+    "mapped_sha256": "f472e1e86cdade260ca1f5b2e90a977e6b4cb96fa50add4f68ac15f34ffc71c9",
+    "parameters": [
+      "NP_Q=1"
+    ],
+    "period_ps": 900,
+    "size_um": 21,
+    "target": "ASAP7 RVT 7.5t",
+    "tool": "OpenROAD 26Q4-5064-g53b84b1bfd",
+    "via_in_m1_pin": false
+  },
+  "files": {
+    "rtl/hbf/hbf_pkg.sv": "d8ebbfdde12aa02bab22a58a3a027bd2b1a257ddb5a8dc8ded9f0a9713759bff",
+    "rtl/hbf/hbf_rd_plane.sv": "eba27e4db06a168ac23eec8b37aae6bbd15228ce4d8452c95ec55f6c9d1ada18"
+  },
+  "id": "gds-plane-p3",
+  "member": "route/ss/routed.def",
+  "origin": "working",
+  "requirements": [
+    "nand/N29",
+    "nand/N30",
+    "need/raw",
+    "need/retry"
+  ],
+  "stage": "routed"
+}

@@ -1,6 +1,8 @@
-# ASAP7 block layouts · 31 December 2026
+# ASAP7 block layouts · 31 December 2026 · first batch
 
-[Interactive results](../engineering.html#gds) · [All 25 layouts and checks](gds.csv) · [Archive catalog](../engineering/records/archives/gds-20261231.json) · [Queries](../db/engineering_queries.sql) · [Package inventory](physical/index.md)
+The [follow-up](Closure.md) adds the partial die, 21 routing trials, power analysis and a new board test. This page preserves the initial results. The [library audit](../engineering/records/conditions.json) found mixed nominal conditions within the FF set. Read FF slack as a screening result.
+
+[Interactive results](../engineering.html#gds) · [Current layout ledger](gds.csv) · [Archive catalog](../engineering/records/archives/gds-20261231.json) · [Queries](../db/engineering_queries.sql) · [Package inventory](physical/index.md)
 
 **13 new routes reached GDS.** These cover seven top modules, including a diagnostic harness. We also converted 12 earlier read directory DEFs without changing their routes. All 25 have matching top cells, components and port labels. The independent connectivity check reported no faults, and each layout has a single connected piece for each supply. Two blocks met the requested clock at both corners. Every layout has geometry markers that need review.
 

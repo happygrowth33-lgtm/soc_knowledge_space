@@ -1,0 +1,82 @@
+[
+  {
+    "file": "ff/asap7sc7p5t_AO_RVT_FF_nldm_211120.lib",
+    "sha256": "e6a397c74d65b9e4f30128663e588bcf1192f680c3e86d01da34a328041d85b3",
+    "corner": "FF",
+    "nominal_v": 0.77,
+    "nominal_c": 0.0,
+    "default": "PVT_0P77V_0C"
+  },
+  {
+    "file": "ff/asap7sc7p5t_INVBUF_RVT_FF_nldm_220122.lib",
+    "sha256": "806848fed619856aa96f4965a2e6cc3d5a3b9bb39494bbdad5abd0cc6219ea26",
+    "corner": "FF",
+    "nominal_v": 0.77,
+    "nominal_c": 0.0,
+    "default": "PVT_0P77V_0C"
+  },
+  {
+    "file": "ff/asap7sc7p5t_OA_RVT_FF_nldm_211120.lib",
+    "sha256": "13b59dfb321f154bc36f1b95b3942907176b01a0a951cac34a9dcd9c30a91a60",
+    "corner": "FF",
+    "nominal_v": 0.77,
+    "nominal_c": 0.0,
+    "default": "PVT_0P77V_0C"
+  },
+  {
+    "file": "ff/asap7sc7p5t_SEQ_RVT_FF_nldm_220123.lib",
+    "sha256": "d9b6e75c8720cdd450cff15178528502cc8df34c5ab6b0ffb53fc99d664b5302",
+    "corner": "FF",
+    "nominal_v": 0.77,
+    "nominal_c": 0.0,
+    "default": "PVT_0P77V_0C"
+  },
+  {
+    "file": "ff/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib",
+    "sha256": "d08b04a698b5823b90b7c50904d5fe65d60a97a9d9f7729afd22188eab6f9b06",
+    "corner": "FF",
+    "nominal_v": 0.7,
+    "nominal_c": 25.0,
+    "default": "PVT_0P7V_25C"
+  },
+  {
+    "file": "lib/asap7sc7p5t_AO_RVT_SS_nldm_211120.lib",
+    "sha256": "55584f8ac4910eefdbaf0183b021681cd87b3b9d62a62d6f802a601e79002df9",
+    "corner": "SS",
+    "nominal_v": 0.63,
+    "nominal_c": 100.0,
+    "default": "PVT_0P63V_100C"
+  },
+  {
+    "file": "lib/asap7sc7p5t_INVBUF_RVT_SS_nldm_220122.lib",
+    "sha256": "971247fdbb98c969300444c440ce5a5f3bc64a17c402e2025cf09c87908e97c0",
+    "corner": "SS",
+    "nominal_v": 0.63,
+    "nominal_c": 100.0,
+    "default": "PVT_0P63V_100C"
+  },
+  {
+    "file": "lib/asap7sc7p5t_OA_RVT_SS_nldm_211120.lib",
+    "sha256": "bf962aaa931b8bfeb8133719db6f6da0dde86fb373dd03629bf492f33f75c649",
+    "corner": "SS",
+    "nominal_v": 0.63,
+    "nominal_c": 100.0,
+    "default": "PVT_0P63V_100C"
+  },
+  {
+    "file": "lib/asap7sc7p5t_SEQ_RVT_SS_nldm_220123.lib",
+    "sha256": "c6a6d9ad22bfb1bc9cf1c4ac66d09ce575ca18648ce4e50597d92174bc290d78",
+    "corner": "SS",
+    "nominal_v": 0.63,
+    "nominal_c": 100.0,
+    "default": "PVT_0P63V_100C"
+  },
+  {
+    "file": "lib/asap7sc7p5t_SIMPLE_RVT_SS_nldm_211120.lib",
+    "sha256": "29f2d9c5153299a3907df523633bb84fda8f291d90b3b0058d22ed5d67e719ee",
+    "corner": "SS",
+    "nominal_v": 0.63,
+    "nominal_c": 100.0,
+    "default": "PVT_0P63V_100C"
+  }
+]

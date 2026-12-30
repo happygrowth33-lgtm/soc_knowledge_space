@@ -177,6 +177,8 @@ def insert_records(db):
     load_review(db,add)
     from .streamout import populate as load_streams
     load_streams(db,add)
+    from .closure import populate as load_closure
+    load_closure(db,add)
 
 def manifest(data):
     return {line.split()[1]:line.split()[0] for line in data.splitlines() if line.strip()}
@@ -349,8 +351,14 @@ def load_jobs(db,add):
             require(r['restored']==('TERMINATED' if r['job']=='gate' else 'k26-starter-kits.bit.bin operating') or
                     (r['job']=='gate' and r['restored']=='RUNNING (unchanged)'), 'Unexpected final state')
         if r['job']=='kv260':
-            expected=db.execute("SELECT bitstream_sha256 FROM fpga_run WHERE id='K26-STRESS'").fetchone()[0]
-            require(r['build']=='kv260-stress','Unknown probe')
+            board={'kv260-stress':'K26-STRESS','kv260-reset':'K26-RESET'}.get(r['build'])
+            require(board,'Unknown probe')
+            expected=db.execute("SELECT bitstream_sha256 FROM fpga_run WHERE id=?",(board,)).fetchone()[0]
+            require(expected==db.execute('SELECT digest FROM eng_build WHERE id=?',(r['build'],)).fetchone()[0],
+                    'Board and build identify different bitstreams')
+            if board=='K26-RESET':
+                require(manifest((ENG/'records/board/kv260-reset.sha256').read_text())['kv260-hbf-probe.bit.bin']==expected,
+                        'Reset board package mismatch')
         else:
             expected=db.execute('SELECT netlist_sha256 FROM eng_layout WHERE build=?',(r['build'],)).fetchone()[0]
         require(r['input_sha256']==expected and r['reference_sha256']==sha((ROOT/CLOUD/'sim/xsim.log').read_bytes()),

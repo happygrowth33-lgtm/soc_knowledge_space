@@ -1,0 +1,136 @@
+{
+  "source": "38dd2bc0e06a8343953852be80b859e24d16fe975cc628dcfadeabf59d214849",
+  "top": "hbf_base_die",
+  "bounds_um": "(-5487.5,-8000;5487.5,8000)",
+  "channels": 16,
+  "top_instances": 4805120,
+  "unimplemented": [
+    "UCIe PHY",
+    "vertical interconnect",
+    "analog and stack pads",
+    "channel top routing",
+    "unfilled outlines"
+  ],
+  "macros": [
+    {
+      "cell": "hbf_blk",
+      "file": "hbf_blk_7nm_asap7.gds.gz",
+      "sha256": "fdd4f00911f286416ca84df8b075d2207e66a70c4941c340b2e9a2295660587a",
+      "per_channel": 1,
+      "placements": 16,
+      "instances": 469885,
+      "outline_um": "(0,0;146.88,518.4)",
+      "delta_dbu2": {
+        "40": 0,
+        "45": 0,
+        "50": 0,
+        "55": 0,
+        "60": 0,
+        "65": 0,
+        "70": 0,
+        "75": 0,
+        "80": 0,
+        "235": 0
+      },
+      "replaced": true,
+      "reopened": true
+    },
+    {
+      "cell": "hbf_ecc_dec",
+      "file": "hbf_ecc_dec_7nm_asap7.gds.gz",
+      "sha256": "223a15a463605253036cfb6ac2cfd9ab6c1e01cc8bc1d6f980f73d55d7951e8e",
+      "per_channel": 4,
+      "placements": 64,
+      "instances": 1197671,
+      "outline_um": "(0,0;105.84,237.6)",
+      "delta_dbu2": {
+        "40": 51240057984,
+        "45": 748892160,
+        "50": 62858825088,
+        "55": 0,
+        "60": 0,
+        "65": 0,
+        "70": 0,
+        "75": 0,
+        "80": 0,
+        "235": 0
+      },
+      "replaced": false
+    },
+    {
+      "cell": "hbf_rd_dir",
+      "file": "hbf_rd_dir_7nm_asap7.gds.gz",
+      "sha256": "18d6e639fe62c4277c67d9d6bcd3887dfe72faa96f879fda8a8e0f6d94cf1a34",
+      "per_channel": 4,
+      "placements": 64,
+      "instances": 367923,
+      "outline_um": "(0,0;86.4,86.4)",
+      "delta_dbu2": {
+        "40": 0,
+        "45": 0,
+        "50": 0,
+        "55": 0,
+        "60": 0,
+        "65": 0,
+        "70": 0,
+        "75": 0,
+        "80": 0,
+        "235": 0
+      },
+      "replaced": true,
+      "reopened": true
+    },
+    {
+      "cell": "hbf_rd_port",
+      "file": "hbf_rd_port_7nm_asap7.gds.gz",
+      "sha256": "13537c944004e5f66576500156a4c605ad71f267f4f7e870b254541c3bf95703",
+      "per_channel": 4,
+      "placements": 64,
+      "instances": 523771,
+      "outline_um": "(0,0;105.84,86.4)",
+      "delta_dbu2": {
+        "40": 0,
+        "45": 0,
+        "50": 0,
+        "55": 0,
+        "60": 0,
+        "65": 0,
+        "70": 0,
+        "75": 0,
+        "80": 0,
+        "235": 0
+      },
+      "replaced": true,
+      "reopened": true
+    },
+    {
+      "cell": "hbf_wr_ctl",
+      "file": "hbf_wr_ctl_7nm_asap7.gds.gz",
+      "sha256": "91a3f76c623d0e538c9bfe92588e7c4d2fc8778872df604ea203e5b157fcbe92",
+      "per_channel": 1,
+      "placements": 16,
+      "instances": 454393,
+      "outline_um": "(0,0;190.08,241.92)",
+      "delta_dbu2": {
+        "40": 0,
+        "45": 0,
+        "50": 0,
+        "55": 0,
+        "60": 0,
+        "65": 0,
+        "70": 0,
+        "75": 0,
+        "80": 0,
+        "235": 0
+      },
+      "replaced": true,
+      "reopened": true
+    }
+  ],
+  "file": "hbf_base_die_partial.gds.gz",
+  "bytes": 59865408,
+  "sha256": "e321037210a5fe5c00d7fbf66d9171e8037526133468023a2a4c92a7e0f1f134",
+  "cells": 604,
+  "macro_placements": 160,
+  "status": "partial hierarchy"
+}

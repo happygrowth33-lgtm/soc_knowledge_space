@@ -1,5 +1,9 @@
 # 변경 이력
 
+## 2026-12-31 · HBF hierarchy, reset hardware and physical experiments
+
+[KV-003](../runs/2026-12-31-reset/README.md) validated the reset candidate on a physical KV260 with 512 seeds. The [follow-up](Closure.md) adds 21 routes, 42 target corners, 22 sensitivity measurements and 12 grid estimates. A partial HBF GDS includes 160 detailed placements. The independent coordinate comparison used the restored file. ECC geometry, full-die integration, target timing and geometry review remain open. The board run repeats four requirement observations and preserves the previous approval decisions.
+
 ## 2026-12-31 · Block GDS and gate replay
 
 Added [25 GDS exports](GDS.md), 50 target-corner records, 14 STA sensitivity measurements and 29 private archive receipts. The original diagnostic shell reproduced unknown status bits. The isolated reset candidate matched the existing KV-002 vectors after routing. Geometry markers and electrical violations remain visible. The package tally, hardware run count and requirement decisions are unchanged.

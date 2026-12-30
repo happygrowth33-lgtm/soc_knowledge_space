@@ -1,0 +1,199 @@
+{
+  "dbu_um": 0.00025,
+  "placements": {
+    "hbf_base_die_ch": [
+      {
+        "rotation": 180.0,
+        "reflect": true,
+        "x": -18213120,
+        "y": 13616640
+      },
+      {
+        "rotation": 180.0,
+        "reflect": true,
+        "x": -15621120,
+        "y": 13616640
+      },
+      {
+        "rotation": 0,
+        "reflect": false,
+        "x": -15603840,
+        "y": 13616640
+      },
+      {
+        "rotation": 0,
+        "reflect": false,
+        "x": -13011840,
+        "y": 13616640
+      },
+      {
+        "rotation": 180.0,
+        "reflect": true,
+        "x": -7845120,
+        "y": 13616640
+      },
+      {
+        "rotation": 180.0,
+        "reflect": true,
+        "x": -5253120,
+        "y": 13616640
+      },
+      {
+        "rotation": 0,
+        "reflect": false,
+        "x": -5235840,
+        "y": 13616640
+      },
+      {
+        "rotation": 0,
+        "reflect": false,
+        "x": -2643840,
+        "y": 13616640
+      },
+      {
+        "rotation": 180.0,
+        "reflect": true,
+        "x": 2643840,
+        "y": 13616640
+      },
+      {
+        "rotation": 180.0,
+        "reflect": true,
+        "x": 5235840,
+        "y": 13616640
+      },
+      {
+        "rotation": 0,
+        "reflect": false,
+        "x": 5253120,
+        "y": 13616640
+      },
+      {
+        "rotation": 0,
+        "reflect": false,
+        "x": 7845120,
+        "y": 13616640
+      },
+      {
+        "rotation": 180.0,
+        "reflect": true,
+        "x": 13011840,
+        "y": 13616640
+      },
+      {
+        "rotation": 180.0,
+        "reflect": true,
+        "x": 15603840,
+        "y": 13616640
+      },
+      {
+        "rotation": 0,
+        "reflect": false,
+        "x": 15621120,
+        "y": 13616640
+      },
+      {
+        "rotation": 0,
+        "reflect": false,
+        "x": 18213120,
+        "y": 13616640
+      }
+    ],
+    "hbf_blk": [
+      {
+        "rotation": 0,
+        "reflect": false,
+        "x": 1731456,
+        "y": 4458240
+      }
+    ],
+    "hbf_ecc_dec": [
+      {
+        "rotation": 0,
+        "reflect": false,
+        "x": 6912,
+        "y": 561600
+      },
+      {
+        "rotation": 0,
+        "reflect": false,
+        "x": 437184,
+        "y": 561600
+      },
+      {
+        "rotation": 0,
+        "reflect": false,
+        "x": 867456,
+        "y": 561600
+      },
+      {
+        "rotation": 0,
+        "reflect": false,
+        "x": 1297728,
+        "y": 561600
+      }
+    ],
+    "hbf_rd_dir": [
+      {
+        "rotation": 0,
+        "reflect": false,
+        "x": 44928,
+        "y": 6908544
+      },
+      {
+        "rotation": 0,
+        "reflect": false,
+        "x": 475200,
+        "y": 6908544
+      },
+      {
+        "rotation": 0,
+        "reflect": false,
+        "x": 905472,
+        "y": 6908544
+      },
+      {
+        "rotation": 0,
+        "reflect": false,
+        "x": 1335744,
+        "y": 6908544
+      }
+    ],
+    "hbf_rd_port": [
+      {
+        "rotation": 0,
+        "reflect": false,
+        "x": 6912,
+        "y": 7323264
+      },
+      {
+        "rotation": 0,
+        "reflect": false,
+        "x": 437184,
+        "y": 7323264
+      },
+      {
+        "rotation": 0,
+        "reflect": false,
+        "x": 867456,
+        "y": 7323264
+      },
+      {
+        "rotation": 0,
+        "reflect": false,
+        "x": 1297728,
+        "y": 7323264
+      }
+    ],
+    "hbf_wr_ctl": [
+      {
+        "rotation": 0,
+        "reflect": false,
+        "x": 1731456,
+        "y": 7153920
+      }
+    ]
+  },
+  "sha256": "e321037210a5fe5c00d7fbf66d9171e8037526133468023a2a4c92a7e0f1f134",
+  "source": "38dd2bc0e06a8343953852be80b859e24d16fe975cc628dcfadeabf59d214849"
+}

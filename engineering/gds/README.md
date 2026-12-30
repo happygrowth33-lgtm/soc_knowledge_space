@@ -32,3 +32,26 @@ python3 stage/replay.py reset
 Inspect `final/reset/stream.json`, `connect.json`, `deck.json` and `replay/reset/result.json`. Physical results can vary with tool versions, platform and scheduling. A fresh run needs a new build ID. The separate [STA sweep](sta.py) expects the three completed runs `reset`, `probe-eco` and `read_q-eco`. The [RTL script](rtl.sh) uses Verilator 5 on a local host. Its outputs are in `gds-rtl`. The [OpenROAD runner](route.py) preserves the two corner reports, including vectorless power estimates. Input and output delays for individual directory and write paths also depend on the archived SDC files.
 
 An earlier run with the same top name can have different RTL, pin positions and die bounds. Match the archived DEF hash and build ID before using a stream. The 12 `gds-v10_*` packages refer to `route-*` DEFs in the [earlier catalog](../inputs/archive.json). They contain no newly routed logic.
+
+## Follow-up recipes
+
+Use the [follow-up report](../../wiki/Closure.md) and [catalog](../records/archives/gds-20261231-followup.json) together with the original layout catalog. Run these experiments on a fresh copy of the tool workspace. The shell environment and baseline paths are described above. New attempts need new paths. The archived route TCL and input hashes are authoritative for each build.
+
+- [next_route.py](next_route.py) runs from `stage/` beside `flow/` and `new/`. Each `-eco` candidate resumes the baseline `ss/grt.odb`. Each `-guard-p2via` variant starts from mapped logic and writes a per-run LEF. Check the final GDS with the unchanged library and geometry rules. Keep placement, timing and detailed routing reports with the final stream.
+- [clock_check.py](clock_check.py) runs in `s2/` from the workspace root. It loads each original routed database and the corresponding corner SPEF. It changes only the timing experiment. The original target is replayed before any alternate period is interpreted.
+- [power.py](power.py) runs from the workspace root with the route directory names as arguments. Its reset cases use the first eight reference vectors and a 900 ps clock. Review VCD coverage and check the power reports for convergence warnings. To reconstruct the compact summary from the six archive packages, put each `power/` directory under `<restored>/<route-name>/` so that `ss/` and `ff/` are direct children of the route name. From the knowledge repository root run `python3 -m tools.engineering.grid_report <restored> --check`.
+- [stitch.py](stitch.py) expects the source drawing at `stage/hbf_base_die_drawing_7nm_asap7.gds.gz` and the five earlier compressed blocks in `s2/die/`. It uses KLayout and refuses any replacement with a nonzero upper-layer difference. The candidate block trials do not supply these macros.
+
+To reproduce the independent placement check, restore the original drawing and partial GDS from `gds-die-detail` using the filenames below. Run from the knowledge repository root.
+
+```sh
+python3 engineering/gds/verify_placement.py original.gds.gz hbf_base_die_partial.gds.gz engineering/records/die-detail.json > placement-check.json
+cmp placement-check.json engineering/records/die-placements.json
+python3 engineering/gds/placement_map.py
+```
+
+The reference reader is specific to single placements and unit magnification in these two hash-identified files. The [figure](../../wiki/hbf-placement.svg) uses the measured positions and the channel bounds from `flow/plan/channel.json`. The reader checks reference transforms. It does not perform electrical extraction.
+
+## Qualify the corner files
+
+Run `python3 engineering/gds/inspect_corners.py <workspace>/stage/flow` and compare its output with [the input report](../records/conditions.json). It verifies the SHA-256 of all ten Liberty files against `kit.json`. The SS headers agree. Four FF files declare 0.77 V at 0 °C and SIMPLE declares 0.70 V at 25 °C. Treat all FF results as preliminary. Do not change the headers to force agreement. Use libraries characterized for the same conditions and repeat the measurements.

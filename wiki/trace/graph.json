@@ -2820,7 +2820,8 @@
    "fpga_probes": [
     "K26-RETRY",
     "K26-GRANT",
-    "K26-STRESS"
+    "K26-STRESS",
+    "K26-RESET"
    ],
    "experiments": [
     "CLOUD-BOARD",
@@ -2864,7 +2865,8 @@
    "fpga_probes": [
     "K26-RETRY",
     "K26-GRANT",
-    "K26-STRESS"
+    "K26-STRESS",
+    "K26-RESET"
    ],
    "experiments": [
     "CLOUD-BOARD",
@@ -5172,7 +5174,8 @@
    },
    "fpga_probes": [
     "K26-RETRY",
-    "K26-STRESS"
+    "K26-STRESS",
+    "K26-RESET"
    ],
    "experiments": [
     "CLOUD-BOARD",
@@ -5217,7 +5220,8 @@
    },
    "fpga_probes": [
     "K26-RETRY",
-    "K26-STRESS"
+    "K26-STRESS",
+    "K26-RESET"
    ],
    "experiments": [
     "CLOUD-BOARD",
@@ -5434,7 +5438,8 @@
    "fpga_probes": [
     "K26-RETRY",
     "K26-GRANT",
-    "K26-STRESS"
+    "K26-STRESS",
+    "K26-RESET"
    ],
    "experiments": [
     "CLOUD-BOARD",
@@ -5481,7 +5486,8 @@
    "fpga_probes": [
     "K26-RETRY",
     "K26-GRANT",
-    "K26-STRESS"
+    "K26-STRESS",
+    "K26-RESET"
    ],
    "experiments": [
     "CLOUD-BOARD",
@@ -9864,7 +9870,8 @@
    "summary_en": "Stall one logical unit. Check that another unit can make progress while shared buses, buffers and busy planes have only one owner.",
    "fpga_probes": [
     "K26-GRANT",
-    "K26-STRESS"
+    "K26-STRESS",
+    "K26-RESET"
    ],
    "experiments": [
     "CLOUD-BOARD",
@@ -9908,7 +9915,8 @@
    "summary_en": "Stall one logical unit. Check that another unit can make progress while shared buses, buffers and busy planes have only one owner.",
    "fpga_probes": [
     "K26-GRANT",
-    "K26-STRESS"
+    "K26-STRESS",
+    "K26-RESET"
    ],
    "experiments": [
     "CLOUD-BOARD",

@@ -24,6 +24,7 @@ The scenarios below passed on the board. Product acceptance remains separate.
 
 | Board log | Scope | What passed | What remains |
 | --- | --- | --- | --- |
+| [K26-RESET](../../runs/2026-12-31-reset/fpga/board.log) | Scenario | For 512 seeds the directory discarded cancelled offers, retried the right buffer once and stopped after success. | Check exhausted retries, host-directed levels, terminal errors and requester-visible data in the full path. |
 | [K26-STRESS](../../runs/2026-12-30-cloud/fpga/board.log) | Scenario | For 512 seeds the directory discarded cancelled offers, retried the right buffer once and stopped after success. | Check exhausted retries, host-directed levels, terminal errors and requester-visible data in the full path. |
 | [K26-GRANT](../../runs/2026-12-30-directory/fpga/board.log) | Component | Checked the requested read level on 64 buffers under stalls. | This probe did not inject a bad fill or exhaust the retry limit. |
 | [K26-RETRY](../../runs/2026-12-29-retry/fpga/board.log) | Scenario | 16 synthetic plane outcomes and four host invalidations. | Verify the returned payload and terminal status at the host interface. |
