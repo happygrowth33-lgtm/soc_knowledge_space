@@ -1,0 +1,38 @@
+{
+  "archive": "gds-fpga-capq",
+  "artifact_sha256": "c5fc2cb936b909784580924652ab34497e38c5637a250e5a2e6adf092948cecd",
+  "base": "6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2",
+  "block": "probe",
+  "config": {
+    "board": "KV260 revB",
+    "constraints_sha256": "5c17f65fc95f09aea7fe8ffd2b30cdcab4a1204c84a73fd3b6df9aa9ca294975",
+    "frequency_hz": 100000000,
+    "inputs_manifest": "43421ff6ea47e661034f7fac07c76a72526638a98d32e2674a76567714e85952",
+    "parameters": [
+      "PL_LG=7",
+      "BLK_LG=10",
+      "NP_Q=1",
+      "LAT_Q=1"
+    ],
+    "probe_sha256": "c9c5ef7e588fe94208753910730502744edf157e0f04e6d1ebc9c00d66fe99f3",
+    "target": "KV260 revB / xck26-sfvc784-2LV-c",
+    "tool": "Vivado 2022.2"
+  },
+  "files": {
+    "rtl/hbf/hbf_fifo.sv": "43a053d3f8d3c884cf44ac3eb23b6f3742cf5c368ce4cd9c16f446cbb0e2defd",
+    "rtl/hbf/hbf_pkg.sv": "d8ebbfdde12aa02bab22a58a3a027bd2b1a257ddb5a8dc8ded9f0a9713759bff",
+    "rtl/hbf/hbf_rd_dir.sv": "112f2789211d784486e5b149753f4edcd5e7452be2b28622e313703e01129262",
+    "rtl/hbf/hbf_rd_plane.sv": "59064eb5bcbe954c33b709502eee7a44672f68ce5f3c3958a7f54065bfea8c9f",
+    "rtl/hbf/hbf_rr.sv": "ad3aa4bd7f9462f4ce1af43e40f475bfe06c4f53a6757a1ba36cacd1338ef365"
+  },
+  "id": "kv260-capq",
+  "member": "results/fpga_capq/out/kv260-hbf-probe.bit.bin",
+  "origin": "working",
+  "requirements": [
+    "NAND-BW-02",
+    "nand/N29",
+    "need/read_status",
+    "need/retry"
+  ],
+  "stage": "FPGA"
+}

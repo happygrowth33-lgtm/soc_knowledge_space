@@ -2826,7 +2826,9 @@
     "K26-TILE",
     "K26-TILEQ",
     "K26-DUOQ",
-    "K26-TAGQ"
+    "K26-TAGQ",
+    "K26-CAPQ",
+    "K26-PICK0"
    ],
    "experiments": [
     "CLOUD-BOARD",
@@ -2876,7 +2878,9 @@
     "K26-TILE",
     "K26-TILEQ",
     "K26-DUOQ",
-    "K26-TAGQ"
+    "K26-TAGQ",
+    "K26-CAPQ",
+    "K26-PICK0"
    ],
    "experiments": [
     "CLOUD-BOARD",
@@ -5190,7 +5194,9 @@
     "K26-TILE",
     "K26-TILEQ",
     "K26-DUOQ",
-    "K26-TAGQ"
+    "K26-TAGQ",
+    "K26-CAPQ",
+    "K26-PICK0"
    ],
    "experiments": [
     "CLOUD-BOARD",
@@ -5241,7 +5247,9 @@
     "K26-TILE",
     "K26-TILEQ",
     "K26-DUOQ",
-    "K26-TAGQ"
+    "K26-TAGQ",
+    "K26-CAPQ",
+    "K26-PICK0"
    ],
    "experiments": [
     "CLOUD-BOARD",
@@ -5464,7 +5472,9 @@
     "K26-TILE",
     "K26-TILEQ",
     "K26-DUOQ",
-    "K26-TAGQ"
+    "K26-TAGQ",
+    "K26-CAPQ",
+    "K26-PICK0"
    ],
    "experiments": [
     "CLOUD-BOARD",
@@ -5517,7 +5527,9 @@
     "K26-TILE",
     "K26-TILEQ",
     "K26-DUOQ",
-    "K26-TAGQ"
+    "K26-TAGQ",
+    "K26-CAPQ",
+    "K26-PICK0"
    ],
    "experiments": [
     "CLOUD-BOARD",
@@ -9914,7 +9926,9 @@
     "K26-TILE",
     "K26-TILEQ",
     "K26-DUOQ",
-    "K26-TAGQ"
+    "K26-TAGQ",
+    "K26-CAPQ",
+    "K26-PICK0"
    ],
    "experiments": [
     "CLOUD-BOARD",
@@ -9964,7 +9978,9 @@
     "K26-TILE",
     "K26-TILEQ",
     "K26-DUOQ",
-    "K26-TAGQ"
+    "K26-TAGQ",
+    "K26-CAPQ",
+    "K26-PICK0"
    ],
    "experiments": [
     "CLOUD-BOARD",

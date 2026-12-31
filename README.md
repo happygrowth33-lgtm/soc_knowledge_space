@@ -1,5 +1,7 @@
 # SoC Knowledge Space
 
+**[Directory ECO and hard macro integration](wiki/DirectoryECO.md)** · [KV-010](runs/2026-12-31-capq/README.md) · [KV-011](runs/2026-12-31-pick0/README.md) · [FPGA coverage](wiki/FPGA.md)
+
 **[RX closure and HBF routing](wiki/ChannelECO.md)** · [Interactive results](engineering.html#gds) · [98 block layouts](wiki/gds.csv) · [Earlier P0 work](wiki/P0.md) · [Private channel archive](engineering/records/archives/gds-20261231-eco6.json)
 
 Three RX layouts met the 1,000 ps target at SS and FF. The queued HBF directory still misses its 900 ps target. [KV-007](runs/2026-12-31-duoq/README.md) and [KV-008](runs/2026-12-31-tagq/README.md) each passed 32,768 modeled reads on a KV260 at 100 MHz. [KV-009](runs/2026-12-31-evtbnd/README.md) checked 512 RX cycles and detected eight injected errors at 50 MHz. The [HBF base die](wiki/ChannelECO.md#revised-channel-pin-plan) has 13,113 of 54,008 upper signal nets drawn per channel. Of these, 11,234 reach a planned macro pin. Physical signoff remains open.
@@ -51,7 +53,7 @@ Follow an IP requirement through its design plan, RTL, verification and PnR. Bro
 
 **[FPGA verification by requirement](wiki/FPGA.md)** · [Interactive dashboard](index.html#fpga/need/retry) · [Google Cloud results](wiki/cloud.md) · [Physical KV260 log](runs/2026-12-31-tagq/fpga/board.log)
 
-Five requirements have evidence from the latest KV260 run. Seven more have evidence only from earlier probes. The other 250 have no recorded board test. Open a requirement to see the tested behavior, remaining work, board log and Vivado timing report.
+Four requirements have evidence from the latest KV260 run. Eight more have evidence only from earlier probes. The other 250 have no recorded board test. Open a requirement to see the tested behavior, remaining work, board log and Vivado timing report.
 
 The [earlier direct probe](runs/2026-12-31-direct/README.md) matched 512 seeds across Verilator, XSim, gate simulation and the physical board. Its 100 MHz diagnostic passed. ASIC setup slack worsened from −172.827 to −425.404 ps at 900 ps versus the [reset probe](runs/2026-12-31-reset/README.md). The [earlier stress run](runs/2026-12-30-cloud/README.md) covers the twelve directory layouts.
 

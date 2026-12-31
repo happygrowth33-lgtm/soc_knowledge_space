@@ -1,0 +1,61 @@
+[
+  {
+    "height": 86.4,
+    "io_latency": 375,
+    "linked_netlist": "e15d35f04fea095f9b76d7c2ac6f8d8c7040260e6d28ae5d52f410e8d459329f",
+    "logic": 62367,
+    "macros": {
+      "ram2p_64x127": 16
+    },
+    "name": "ucie_adapter_wrap",
+    "netlist": "e15d35f04fea095f9b76d7c2ac6f8d8c7040260e6d28ae5d52f410e8d459329f",
+    "period": 950,
+    "pin_map": "02b7c58e35d91fc2e2b6e4cd44d65f590e96c22ab94888ec074125573586cd6c",
+    "pins": 8631,
+    "tag": "adapter",
+    "width": 435.456,
+    "interface_sha256": "a8116d782a95362d7273d8a9e67532d3d8dfbfb4b0c9b3eb4c407b478e1dd778"
+  },
+  {
+    "height": 1900.8,
+    "io_latency": 600,
+    "linked_netlist": "53698a1a56f84f3687875a20ec03697e1e4c097594e62fd35f0f9ceb0d1c629c",
+    "logic": 61679,
+    "macros": {
+      "hbf_ecc_dec": 4,
+      "hbf_rd_dir": 4,
+      "hbf_rd_port": 4,
+      "ram2p_2048x129": 32,
+      "ram2p_4096x27": 4,
+      "ram2p_512x32m": 8
+    },
+    "name": "hbf_rd_core",
+    "netlist": "b2ba3ce0e9f7856fffa2483b670cb18261b984d8542983166ed890f14441b038",
+    "period": 1000,
+    "pin_map": "b75a9cb9b33c800c2e4787f8b420d77fef9cf9cc211a5f9b03a8cb5f0998c1f4",
+    "pins": 6827,
+    "tag": "read",
+    "width": 430.272,
+    "interface_sha256": "c15438bb817b0d0bc9c174b92e9fbacde1f9a4688e11ee870eb1b3032f65a467"
+  },
+  {
+    "height": 803.52,
+    "io_latency": 600,
+    "linked_netlist": "c50d13f4e381dddee958b315b464435c5ffa009484cff2d0ae5d19909e153593",
+    "logic": 82394,
+    "macros": {
+      "ram2p_2048x128": 8,
+      "ram2p_256x14": 1,
+      "ram2p_256x29": 1,
+      "ram2p_64x64m": 1
+    },
+    "name": "hbf_dat",
+    "netlist": "c50d13f4e381dddee958b315b464435c5ffa009484cff2d0ae5d19909e153593",
+    "period": 1000,
+    "pin_map": "59d1e1ca3e8b9624eaaf19c769b4a467aace991dffe5eda10a09363499229bea",
+    "pins": 4421,
+    "tag": "data",
+    "width": 209.952,
+    "interface_sha256": "0d6cb870d9eb9dbfe8561132f1b9cd5a20cf9f060bdda191a21f0a3cee450d48"
+  }
+]

@@ -1,5 +1,9 @@
 # 변경 이력
 
+## 2026-12-31 · Grant capture on KV260 and the three channel parents
+
+[KV-010 and KV-011](DirectoryECO.md) checked 65,536 modeled reads in total on two directory configurations. Both passed and restored the starter firmware. The two runs repeat four existing requirement links. The three mapped parent netlists matched the names and directions of all 19,879 planned signal pins.
+
 ## 2026-12-31 · RX hardware verification and extended HBF routing
 
 [KV-009](../runs/2026-12-31-evtbnd/README.md) passed all 512 cycles at 50 MHz and detected all eight injected sequence errors. Five requirements now have a scoped result from the latest board run. Seven more retain earlier hardware evidence. The board returned to the starter firmware.

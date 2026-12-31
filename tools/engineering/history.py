@@ -355,12 +355,13 @@ def load_jobs(db,add):
         if r['job']=='kv260':
             board={'kv260-stress':'K26-STRESS','kv260-reset':'K26-RESET','kv260-direct':'K26-DIRECT',
                    'kv260-tile':'K26-TILE','kv260-tileq':'K26-TILEQ',
-                   'kv260-duoq':'K26-DUOQ','kv260-tagq':'K26-TAGQ','kv260-evtbnd':'K26-EVTBND'}.get(r['build'])
+                   'kv260-duoq':'K26-DUOQ','kv260-tagq':'K26-TAGQ','kv260-evtbnd':'K26-EVTBND',
+                   'kv260-capq':'K26-CAPQ','kv260-pick0':'K26-PICK0'}.get(r['build'])
             require(board,'Unknown probe')
             expected=db.execute("SELECT bitstream_sha256 FROM fpga_run WHERE id=?",(board,)).fetchone()[0]
             require(expected==db.execute('SELECT digest FROM eng_build WHERE id=?',(r['build'],)).fetchone()[0],
                     'Board and build identify different bitstreams')
-            if board in ('K26-RESET','K26-DIRECT','K26-TILE','K26-TILEQ','K26-DUOQ','K26-TAGQ','K26-EVTBND'):
+            if board in ('K26-RESET','K26-DIRECT','K26-TILE','K26-TILEQ','K26-DUOQ','K26-TAGQ','K26-EVTBND','K26-CAPQ','K26-PICK0'):
                 require(manifest((ENG/'records/board'/(r['build']+'.sha256')).read_text())['kv260-hbf-probe.bit.bin']==expected,
                         'Board package mismatch')
         else:

@@ -11,8 +11,9 @@ from tools.context import collect
 
 ROOT = Path(__file__).resolve().parents[1]
 RUN = ROOT / 'runs/2026-12-30-cloud'
-LATEST = {'UCIE-CRC', 'UCIE-HDR', 'UCIE-CANCEL', 'ucie/1014', 'ucie/999_2'}
-EARLIER = {'nand/N29', 'need/retry', 'need/read_status', 'NAND-BW-02', 'nand/N30', 'NAND-ECC-03', 'need/ucie'}
+LATEST = {'nand/N29', 'need/retry', 'need/read_status', 'NAND-BW-02'}
+RECEIVER = {'UCIE-CRC', 'UCIE-HDR', 'UCIE-CANCEL', 'ucie/1014', 'ucie/999_2'}
+EARLIER = RECEIVER | {'nand/N30', 'NAND-ECC-03', 'need/ucie'}
 
 
 def cases(path):
@@ -47,21 +48,21 @@ class Cloud(unittest.TestCase):
         rows = list(self.db.execute('SELECT * FROM fpga_status'))
         self.assertEqual(len({r['id'] for r in rows}), 262)
         self.assertEqual(Counter(r['fpga_status'] for r in rows),
-                         {'Latest board run': 5, 'Earlier board run': 7, 'No board record': 250})
+                         {'Latest board run': 4, 'Earlier board run': 8, 'No board record': 250})
         self.assertEqual({r['id'] for r in rows if r['board_runs']}, LATEST | EARLIER)
         probes = list(self.db.execute('SELECT * FROM fpga_evidence WHERE board_log IS NOT NULL'))
-        self.assertEqual(len(probes), 44)
+        self.assertEqual(len(probes), 52)
         for row in self.db.execute("SELECT * FROM fpga_run ORDER BY run_order DESC"):
             clock, = [s for s in (ROOT/row['timing_report']).read_text().splitlines()
                       if s.startswith('clk_pl_0 ') and '{' in s]
             self.assertEqual(float(clock.split()[-1]),row['clock_mhz'])
         self.assertEqual({r['requirement'] for r in probes if r['latest']}, LATEST)
         self.assertEqual({r['requirement'] for r in probes if r['latest'] and r['coverage']=='Scenario'},
-                         {'ucie/1014'})
+                         {'need/retry','nand/N29'})
         directory = {r['requirement'] for r in probes if r['probe']=='K26-TAGQ' and r['coverage']=='Scenario'}
         self.assertEqual(directory, {'nand/N29', 'need/retry'})
         latest = collect(self.db, 'K26-EVTBND', full=True)['requirements']
-        self.assertEqual({r['id'] for r in latest},LATEST)
+        self.assertEqual({r['id'] for r in latest},RECEIVER)
         self.assertTrue(all(r['fpga']['evidence'][0]['probe']=='K26-EVTBND' for r in latest))
         for r in probes:
             log = ROOT / r['board_log']
@@ -74,7 +75,8 @@ class Cloud(unittest.TestCase):
         context = collect(self.db, 'K26-STRESS', full=True)['requirements']
         self.assertEqual(len(context), 4)
         for r in context:
-            self.assertEqual(r['fpga']['evidence'][0]['probe'], 'K26-TAGQ')
+            self.assertEqual(r['fpga']['evidence'][0]['probe'], 'K26-PICK0')
+            self.assertEqual([e['probe'] for e in r['fpga']['evidence'][:3]], ['K26-PICK0','K26-CAPQ','K26-TAGQ'])
             self.assertTrue({'K26-TILE','K26-DIRECT','K26-TILEQ','K26-DUOQ'} <= {e['probe'] for e in r['fpga']['evidence']})
             self.assertIn('K26-RESET', {e['probe'] for e in r['fpga']['evidence']})
             self.assertIn('K26-STRESS', {e['probe'] for e in r['fpga']['evidence']})

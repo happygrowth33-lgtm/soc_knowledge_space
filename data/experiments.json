@@ -830,6 +830,70 @@
         ]
       },
       "board_pass": true
+    },
+    {
+      "id": "K26-CAPQ",
+      "clock_mhz": 100,
+      "title": "Captured grant payloads with queued plane status",
+      "run": "2026-12-31-capq",
+      "setup_ns": 3.211,
+      "hold_ns": 0.019,
+      "bitstream": "c5fc2cb936b909784580924652ab34497e38c5637a250e5a2e6adf092948cecd",
+      "checks": {
+        "need/retry": [
+          "Scenario",
+          "All 32,768 first fills failed as intended. The hardware checked a one-level increase and successful second fill on both buffers of all 32 planes.",
+          "The probe models the flash response. It does not measure physical voltage, payload integrity, host mode or retry exhaustion."
+        ],
+        "nand/N29": [
+          "Scenario",
+          "For 512 seeds the directory discarded cancelled offers, retried the right buffer once and stopped after success.",
+          "Check exhausted retries, host-directed levels, terminal errors and requester-visible data in the full path."
+        ],
+        "NAND-BW-02": [
+          "Component",
+          "The probe exercised 32 planes and checked stalled grant payloads through retry and transfer.",
+          "Measure bus ownership, independent physical LUN progress and sustained throughput with a stalled LUN."
+        ],
+        "need/read_status": [
+          "Component",
+          "After retry the directory returned the incremented level and zero error fields in g2_info on 32,768 reads.",
+          "This is the directory status. Check all final host response codes and data in the channel."
+        ]
+      },
+      "board_pass": true
+    },
+    {
+      "id": "K26-PICK0",
+      "clock_mhz": 100,
+      "title": "One-hot arbitration with direct plane status",
+      "run": "2026-12-31-pick0",
+      "setup_ns": 2.049,
+      "hold_ns": 0.024,
+      "bitstream": "99cf703953c2aad7cbc52253a574b903d7e0931fdee4e208e989f279e79dbcbf",
+      "checks": {
+        "need/retry": [
+          "Scenario",
+          "All 32,768 first fills failed as intended. The hardware checked a one-level increase and successful second fill on both buffers of all 32 planes.",
+          "The probe models the flash response. It does not measure physical voltage, payload integrity, host mode or retry exhaustion."
+        ],
+        "nand/N29": [
+          "Scenario",
+          "For 512 seeds the directory discarded cancelled offers, retried the right buffer once and stopped after success.",
+          "Check exhausted retries, host-directed levels, terminal errors and requester-visible data in the full path."
+        ],
+        "NAND-BW-02": [
+          "Component",
+          "The probe exercised 32 planes and checked stalled grant payloads through retry and transfer.",
+          "Measure bus ownership, independent physical LUN progress and sustained throughput with a stalled LUN."
+        ],
+        "need/read_status": [
+          "Component",
+          "After retry the directory returned the incremented level and zero error fields in g2_info on 32,768 reads.",
+          "This is the directory status. Check all final host response codes and data in the channel."
+        ]
+      },
+      "board_pass": true
     }
   ]
 }
