@@ -26,3 +26,15 @@ The synthesized `hbf_base_die_ch` has 13,735 standard cells, 9 macro instances a
 | [KV-008 · tagq](../runs/2026-12-31-tagq/README.md) | +3.383 / +0.016 | 11,753 | 512 matching seeds, 32,768 completions in 170,769 cycles |
 
 Each image had zero Vivado DRC violations. The runner verified the starter firmware, boot files and temporary package cleanup after each test. Both builds exercise `NAND-BW-02`, `nand/N29`, `need/read_status` and `need/retry` using modeled NAND responses. They repeat coverage on two new RTL versions. The number of distinct requirements with some board evidence remains nine out of 262. Neither test contains the RX, analog PHY or a real flash array.
+
+## HBF base die · partial channel routing
+
+KLayout and gdstk reopened the 10,975 × 16,000 µm base die with all 16 channel instances, 288 existing child placements and 128 pin-chain sites. Each channel gained 27,377 standard cells including clock and repair buffers. All 1,254 cell definitions resolved. The 21 RAM abstracts still have no device geometry.
+
+The first comparison found 4,765 M5 sites without matching terminals. Checking the **name at each location** raised the mismatch count to 6,862. All 1,152 M8 power rails also missed the inherited grid. We used the die's pin map and corrected the grid offset and power polarity. The new DEF has zero name, site or rail mismatches. KLayout measured zero missing area on both layers.
+
+A separate routing pass selected facing pairs of terminals, avoided existing wires and cuts, and drew 952 M4 and 5,028 M5 connections. All 5,980 segments survived DEF and GDS readback. Of these, 4,101 touch a planned macro pin. The 54,035 signal-net records include nets without a two-terminal connection. A count of drawn segments therefore cannot establish electrical completion.
+
+The full-channel router produced guides for 54,008 nets. With the corrected boundaries, M2–M7 routing reported 600,174 units of overflow. A separate M8 experiment reported 457,384. M8 use would need a top-level power review. Both layouts are congested. Only the checked straight connections are present as upper signal metal in this die assembly.
+
+[Assembly and missing functions](evidence/eco5/assembly.json) · [Independent readback](evidence/eco5/independent.json) · [Port and supply comparison](evidence/eco5/boundaries.json)

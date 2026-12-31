@@ -1,0 +1,29 @@
+[
+  {
+    "stage": "preview",
+    "signals": 9418,
+    "moved_or_swapped": 6862,
+    "missing_pin_sites": 4765,
+    "power": 1152,
+    "missing_or_wrong_rail": 1152,
+    "def_sha256": "41f3197ca3c96a3195cb2e0e9f492001ea5f2ca2f1f43e9fc727160ee8084ddd"
+  },
+  {
+    "stage": "aligned",
+    "signals": 9418,
+    "moved_or_swapped": 0,
+    "missing_pin_sites": 0,
+    "power": 1152,
+    "missing_or_wrong_rail": 0,
+    "def_sha256": "e56a105ff183f04a9dadc3689c1dde6148a18fc63e7cbc3c6b7d05f6e7782707"
+  },
+  {
+    "stage": "detailDirect",
+    "signals": 9418,
+    "moved_or_swapped": 0,
+    "missing_pin_sites": 0,
+    "power": 1152,
+    "missing_or_wrong_rail": 0,
+    "def_sha256": "328e0aa31868a3aeeea9ec514ab005d7dd37c108db82c06329faa25a2376f80a"
+  }
+]

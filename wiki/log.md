@@ -1,5 +1,9 @@
 # 변경 이력
 
+## 2026-12-31 · First channel signal metal in the HBF base die
+
+[Channel integration](ChannelECO.md) adds 5,980 straight connections per channel with geometry checks on the serialized GDS. All 9,418 top-level signal locations and 1,152 power rails now agree with the inherited die. Full-channel routing remains congested.
+
 ## 2026-12-31 · Both queued ECOs on KV260
 
 [KV-007 and KV-008](ChannelECO.md) link the 100 MHz bitstreams to two RTL revisions, 1,024 measured status words, four requirement IDs and restoration logs. The database keeps separate FPGA and ASIC clocks.

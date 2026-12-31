@@ -1,0 +1,14 @@
+{
+  "reader": "gdstk 1.0.3",
+  "sha256": "b2e7cf6175b83292a7c76150071b7dd34b1f0ac75e37f63dcb5fa894192f41f1",
+  "top": "hbf_base_die",
+  "channels": 16,
+  "retained_per_channel": 18,
+  "std_per_channel": 27377,
+  "upper_signal_labels": 9418,
+  "pin_chain": 128,
+  "unresolved": 0,
+  "cells": 1254,
+  "ram_abstracts": 21,
+  "status": "pass"
+}

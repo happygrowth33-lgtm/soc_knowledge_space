@@ -1,0 +1,55 @@
+{
+  "top": "hbf_base_die",
+  "channel": "hbf_base_die_ch",
+  "stage": "detailDirect",
+  "channels": 16,
+  "children": 18,
+  "std_per_channel": 27377,
+  "source": "b555a45c659d91ae3015d3950230d406a2ec05ff718d44b662b1235d17c3072e",
+  "def_sha256": "328e0aa31868a3aeeea9ec514ab005d7dd37c108db82c06329faa25a2376f80a",
+  "file": "hbf_base_die_detailDirect.gds.gz",
+  "sha256": "b2e7cf6175b83292a7c76150071b7dd34b1f0ac75e37f63dcb5fa894192f41f1",
+  "cells": 1254,
+  "dbu_um": 0.00025,
+  "glue": "hbf_upper_detailDirect",
+  "bounds": "(-5487.5,-8000;5487.5,8000)",
+  "seams": {
+    "50": {
+      "original": 9418,
+      "DEF": 17142,
+      "uncovered_area_dbu2": 0,
+      "separate": 0
+    },
+    "80": {
+      "original": 1152,
+      "DEF": 1152,
+      "uncovered_area_dbu2": 0,
+      "separate": 0
+    }
+  },
+  "ram_abstracts": 21,
+  "state": "Partial channel signal routes",
+  "missing": [
+    "remaining upper channel signals",
+    "read core logic",
+    "data logic",
+    "adapter wrapper and PHY",
+    "RAM device layouts",
+    "odd band",
+    "vertical interconnect and analog",
+    "die-level timing, DRC, LVS"
+  ],
+  "partial": {
+    "nets": 54035,
+    "drawn": 5980,
+    "layers": {
+      "M4": 952,
+      "M5": 5028
+    },
+    "with_plan": 4101,
+    "length_um": 44857.152,
+    "wire_xor_dbu2": 0,
+    "scope": "Two-terminal straight routes only",
+    "readback": 5980
+  }
+}
