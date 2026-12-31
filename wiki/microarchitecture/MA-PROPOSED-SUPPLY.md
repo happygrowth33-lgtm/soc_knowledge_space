@@ -44,6 +44,10 @@ Stall one logical unit. Check that another unit can make progress while shared b
 
 **Verification** · [V-NAND-BW-02](../trace/V-NAND-BW-02.md) · planned · No reviewed criteria · 0 evidence records · [Revalidation · review](../../sdd.html#NAND-BW-02)
 
+**KV260** · K26-SLICE0 · [Component · physical log](../../runs/2026-12-31-slice0/fpga/board.log) · The probe exercised 32 planes and checked stalled grant payloads through retry and transfer. Still open · Measure bus ownership, independent physical LUN progress and sustained throughput with a stalled LUN. · [Timing](../../runs/2026-12-31-slice0/fpga/timing.rpt)
+
+**KV260** · K26-SLICEQ · [Component · physical log](../../runs/2026-12-31-sliceq/fpga/board.log) · The probe exercised 32 planes and checked stalled grant payloads through retry and transfer. Still open · Measure bus ownership, independent physical LUN progress and sustained throughput with a stalled LUN. · [Timing](../../runs/2026-12-31-sliceq/fpga/timing.rpt)
+
 **KV260** · K26-PICK0 · [Component · physical log](../../runs/2026-12-31-pick0/fpga/board.log) · The probe exercised 32 planes and checked stalled grant payloads through retry and transfer. Still open · Measure bus ownership, independent physical LUN progress and sustained throughput with a stalled LUN. · [Timing](../../runs/2026-12-31-pick0/fpga/timing.rpt)
 
 **KV260** · K26-CAPQ · [Component · physical log](../../runs/2026-12-31-capq/fpga/board.log) · The probe exercised 32 planes and checked stalled grant payloads through retry and transfer. Still open · Measure bus ownership, independent physical LUN progress and sustained throughput with a stalled LUN. · [Timing](../../runs/2026-12-31-capq/fpga/timing.rpt)

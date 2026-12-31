@@ -13,9 +13,13 @@ This change relies on a valid offer owning its plane entry. The comparisons chec
 | Run | RTL | Queue parameters | Setup / hold at 100 MHz | Board cycles | Modeled reads |
 |---|---|---|---|---:|---:|
 | [KV-010](../runs/2026-12-31-capq/README.md) | [capq](../engineering/gds/eco7/capq.patch) | Both 1 | +3.211 / +0.019 ns | 170,769 | 32,768 |
-| [KV-011](../runs/2026-12-31-pick0/README.md) | [pick0](../engineering/gds/eco7/pickq.patch) | Both 0 | +2.049 / +0.024 ns | 169,677 | 32,768 |
+| [KV-011](../runs/2026-12-31-pick0/README.md) | [pick0](../engineering/gds/eco7/pick0.patch) | Both 0 | +2.049 / +0.024 ns | 169,677 | 32,768 |
+| [KV-012](../runs/2026-12-31-sliceq/README.md) | [sliceq](../engineering/gds/eco7/sliceq.patch) | Both 1 | +2.988 / +0.016 ns | 170,769 | 32,768 |
+| [KV-013](../runs/2026-12-31-slice0/README.md) | [slice0](../engineering/gds/eco7/slice0.patch) | Both 0 | +2.775 / +0.016 ns | 169,677 | 32,768 |
 
-The two queue parameters are `NP_Q` and `LAT_Q`. All four combinations of design and queue mode passed 512 seeds each in Verilator and XSim. The queued configuration matched the frozen `tileq` trace. The direct configuration matched `tile`. Each board image has its own bitstream and one physical run. The four requirement links are `need/retry`, `nand/N29`, `NAND-BW-02` and `need/read_status`. These repeat earlier coverage on new RTL versions. The test uses modeled flash and checks the directory's response to forced retry. It does not measure flash read voltages or sustained throughput.
+The [slice builds](../engineering/records/archives/gds-20261231-eco7-slices.json) register the choices in groups of eight before combining their outputs. A [dedicated state bit](../engineering/gds/eco7/plane.patch) reports when a plane is full. Both FPGA runs restored the starter image and checked the boot setting.
+
+The two queue parameters are `NP_Q` and `LAT_Q`. All six combinations of design and queue mode passed 512 seeds each in Verilator and XSim. The queued configuration matched the frozen `tileq` trace. The direct configuration matched `tile`. Each board image has its own bitstream and one physical run. The four requirement links are `need/retry`, `nand/N29`, `NAND-BW-02` and `need/read_status`. These repeat earlier coverage on new RTL versions. The test uses modeled flash and checks the directory's response to forced retry. It does not measure flash read voltages or sustained throughput.
 
 ## What fits inside the read core
 

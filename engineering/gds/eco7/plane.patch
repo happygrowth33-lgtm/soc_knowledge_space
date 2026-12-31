@@ -1,0 +1,25 @@
+--- a/hbf_rd_plane.sv
++++ b/hbf_rd_plane.sv
+@@ -92,7 +92,9 @@
+     output logic [1:0]              bad,        // some word of it is uncorrectable
+     output logic [1:0]              dead        // the block was given up because of this page
+ );
+-    typedef enum logic [2:0] {S_FULL, S_CHK, S_CHKG, S_NEED, S_SENS, S_XFER, S_COPY} st_t;
++    // The full flag is a registered state bit. Every other encoding
++    // has bit 3 clear, including the pending copy state.
++    typedef enum logic [3:0] {S_CHK, S_CHKG, S_NEED, S_SENS, S_XFER, S_COPY, S_FULL=4'd8} st_t;
+ 
+     st_t  [1:0]             st;
+     logic [1:0]             v;                  // takes new commands for its page
+@@ -255,9 +257,9 @@
+     end
+ 
+     assign held_any = |held;
+-    assign rd_pend  = st[0] != S_FULL || st[1] != S_FULL;
++    assign rd_pend  = !st[0][3] || !st[1][3];
+     assign rd_lat   = st[0] inside {S_SENS, S_XFER} || st[1] inside {S_SENS, S_XFER} || |retrying;
+-    always_comb for (int i = 0; i < 2; i++) full[i] = st[i] == S_FULL;
++    always_comb for (int i = 0; i < 2; i++) full[i] = st[i][3];
+ 
+ `ifndef SYNTHESIS
+     /* verilator lint_off SYNCASYNCNET */

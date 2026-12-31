@@ -34,6 +34,10 @@ Check the read level and stopping rule for both retry modes. Report the final ou
 - clause/retry_2341 · [test/tb/hbf/test_hbf_read.py::retry_by_host](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/92dd1d8558c73d1dc5f15be883d966d068b454da/results/hbf_read_tests.json) · pass · evaluated under need/retry
 - clause/retry_2380 · [test/tb/hbf/test_hbf_read.py::retry_by_host](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/92dd1d8558c73d1dc5f15be883d966d068b454da/results/hbf_read_tests.json) · pass · evaluated under need/retry
 
+**KV260** · K26-SLICE0 · [Scenario · physical log](../../runs/2026-12-31-slice0/fpga/board.log) · For 512 seeds the directory discarded cancelled offers, retried the right buffer once and stopped after success. Still open · Check exhausted retries, host-directed levels, terminal errors and requester-visible data in the full path. · [Timing](../../runs/2026-12-31-slice0/fpga/timing.rpt)
+
+**KV260** · K26-SLICEQ · [Scenario · physical log](../../runs/2026-12-31-sliceq/fpga/board.log) · For 512 seeds the directory discarded cancelled offers, retried the right buffer once and stopped after success. Still open · Check exhausted retries, host-directed levels, terminal errors and requester-visible data in the full path. · [Timing](../../runs/2026-12-31-sliceq/fpga/timing.rpt)
+
 **KV260** · K26-PICK0 · [Scenario · physical log](../../runs/2026-12-31-pick0/fpga/board.log) · For 512 seeds the directory discarded cancelled offers, retried the right buffer once and stopped after success. Still open · Check exhausted retries, host-directed levels, terminal errors and requester-visible data in the full path. · [Timing](../../runs/2026-12-31-pick0/fpga/timing.rpt)
 
 **KV260** · K26-CAPQ · [Scenario · physical log](../../runs/2026-12-31-capq/fpga/board.log) · For 512 seeds the directory discarded cancelled offers, retried the right buffer once and stopped after success. Still open · Check exhausted retries, host-directed levels, terminal errors and requester-visible data in the full path. · [Timing](../../runs/2026-12-31-capq/fpga/timing.rpt)
@@ -151,6 +155,10 @@ Check both host and device retries. At every step, verify the requested level, r
 - clause/retry_2380 · [test/tb/hbf/test_hbf_read.py::retry_by_host](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/92dd1d8558c73d1dc5f15be883d966d068b454da/results/hbf_read_tests.json) · pass · evaluated under need/retry
 - clause/retry_5086 · [test/tb/hbf/test_hbf_read.py::retry_by_host](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/92dd1d8558c73d1dc5f15be883d966d068b454da/results/hbf_read_tests.json) · pass · evaluated under need/retry
 - clause/retry_5094 · [test/tb/hbf/test_hbf_read.py::retry_by_host](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/92dd1d8558c73d1dc5f15be883d966d068b454da/results/hbf_read_tests.json) · pass · evaluated under need/retry
+
+**KV260** · K26-SLICE0 · [Scenario · physical log](../../runs/2026-12-31-slice0/fpga/board.log) · All 32,768 first fills failed as intended. The hardware checked a one-level increase and successful second fill on both buffers of all 32 planes. Still open · The probe models the flash response. It does not measure physical voltage, payload integrity, host mode or retry exhaustion. · [Timing](../../runs/2026-12-31-slice0/fpga/timing.rpt)
+
+**KV260** · K26-SLICEQ · [Scenario · physical log](../../runs/2026-12-31-sliceq/fpga/board.log) · All 32,768 first fills failed as intended. The hardware checked a one-level increase and successful second fill on both buffers of all 32 planes. Still open · The probe models the flash response. It does not measure physical voltage, payload integrity, host mode or retry exhaustion. · [Timing](../../runs/2026-12-31-sliceq/fpga/timing.rpt)
 
 **KV260** · K26-PICK0 · [Scenario · physical log](../../runs/2026-12-31-pick0/fpga/board.log) · All 32,768 first fills failed as intended. The hardware checked a one-level increase and successful second fill on both buffers of all 32 planes. Still open · The probe models the flash response. It does not measure physical voltage, payload integrity, host mode or retry exhaustion. · [Timing](../../runs/2026-12-31-pick0/fpga/timing.rpt)
 

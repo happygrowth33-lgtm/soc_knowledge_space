@@ -356,7 +356,8 @@ def load_jobs(db,add):
             board={'kv260-stress':'K26-STRESS','kv260-reset':'K26-RESET','kv260-direct':'K26-DIRECT',
                    'kv260-tile':'K26-TILE','kv260-tileq':'K26-TILEQ',
                    'kv260-duoq':'K26-DUOQ','kv260-tagq':'K26-TAGQ','kv260-evtbnd':'K26-EVTBND',
-                   'kv260-capq':'K26-CAPQ','kv260-pick0':'K26-PICK0'}.get(r['build'])
+                   'kv260-capq':'K26-CAPQ','kv260-pick0':'K26-PICK0',
+                   'kv260-sliceq':'K26-SLICEQ','kv260-slice0':'K26-SLICE0'}.get(r['build'])
             require(board,'Unknown probe')
             expected=db.execute("SELECT bitstream_sha256 FROM fpga_run WHERE id=?",(board,)).fetchone()[0]
             require(expected==db.execute('SELECT digest FROM eng_build WHERE id=?',(r['build'],)).fetchone()[0],

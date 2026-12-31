@@ -1,0 +1,153 @@
+--- a/hbf_rd_dir.sv
++++ b/hbf_rd_dir.sv
+@@ -205,7 +205,7 @@
+     end
+ 
+     // ------------------------------------------------------------ pickers
+-    // What is offered stays in its buffer until it has been taken, so row and stage need no copy. The number of the
++    // What is offered stays in its buffer until it has been taken, so the captured row and stage stay valid. The number of the
+     // buffer comes out of a register, also behind the queue: row and stage leave for a way of more than a millimetre.
+     // Pages leave the latches in the order in which they came from the array; a plane has one
+     // latch, so there is room for all of them in the queue.
+@@ -245,54 +245,78 @@
+         if (xf_free) xf_b <= xq_v ? xq_b : {xf_p, xf_e[xf_p]};
+         end
+     end
+-    // Decode the grant alongside its binary tag. A late binary bit would
+-    // otherwise drive a 64-way mux on every row and retry-level output.
+-    // The data stays in the plane, including while the consumer stalls.
+-    logic [NB-1:0] ck_sel, sn_sel, xf_sel;
+-    for (genvar b = 0; b < NB; b++) begin : grants
+-        localparam int P = b / 2;
+-        always_ff @(posedge clk) begin
+-            if (!rst_n) {ck_sel[b], sn_sel[b], xf_sel[b]} <= '0;
+-            else begin
+-            if (ck_ld) ck_sel[b] <= ck_p == lp_t'(P) && ck_e[P] == 1'(b);
+-            if (sn_ld) sn_sel[b] <= sn_p == lp_t'(P) && sn_e[P] == 1'(b);
+-            if (xf_free)
+-                xf_sel[b] <= xq_v ? xq_b == b_t'(b) : xf_p == lp_t'(P) && xf_e[P] == 1'(b);
+-            end
+-        end
+-    end
+-    for (genvar i = 0; i < ROW_W+3; i++) begin : fields
+-        logic [NB-1:0] column;
+-        for (genvar b = 0; b < NB; b++) begin : source
+-            if (i < ROW_W) begin : from_row
+-                assign column[b] = row[b][i];
+-            end else begin : from_level
+-                assign column[b] = lvl[b][i-ROW_W];
+-            end
+-        end
+-        // Compute the one-hot products locally, then reduce the lane groups.
+-        // The registered grant remains stable for the entire stalled offer.
+-        localparam int GROUP = NB < 8 ? NB : 8;
+-        localparam int GROUPS = NB / GROUP;
+-        (* keep *) wire [GROUPS-1:0] check_bits, sense_bits, transfer_bits;
+-        for (genvar g = 0; g < GROUPS; g++) begin : local_mux
+-            localparam int START = GROUP*g;
+-            wire [GROUP-1:0] value = column[START +: GROUP];
+-            if (i < ROW_W) begin : address
+-                assign check_bits[g] = |(value & ck_sel[START +: GROUP]);
+-            end else begin : unused
+-                assign check_bits[g] = 1'b0;
+-            end
+-            assign sense_bits[g] = |(value & sn_sel[START +: GROUP]);
+-            assign transfer_bits[g] = |(value & xf_sel[START +: GROUP]);
+-        end
+-        if (i < ROW_W) begin : address
+-            assign ck_row[i] = |check_bits;
+-            assign sn_row[i] = |sense_bits;
+-            assign xf_row[i] = |transfer_bits;
+-        end else begin : stage
+-            assign sn_lvl[i-ROW_W] = |sense_bits;
+-            assign xf_lvl[i-ROW_W] = |transfer_bits;
++
++    // Direct one-hot selection follows exactly the round-robin cursor of hbf_rr.
++    // Separate prefix decisions avoid the round trip through a binary encoder.
++    function automatic logic [NP-1:0] pick_first(input logic [NP-1:0] r);
++        logic [NP-1:0] low;
++        low[0] = r[0];
++        for (int i=1; i<NP; i++) low[i] = r[i] && ~|(r & ((NP'(1) << i)-1'b1));
++        return low;
++    endfunction
++
++    logic [NP-1:0] ckafter;
++    wire [NP-1:0] ckmasked = ckafter & ck_rq;
++    wire [NP-1:0] ckpick = (|ckmasked) ? pick_first(ckmasked) : pick_first(ck_rq);
++    always_ff @(posedge clk or negedge rst_n)
++        if (!rst_n) ckafter <= '0;
++        else if (ck_ld) for (int j=0; j<NP; j++) ckafter[j] <= j > int'(ck_p);
++
++    logic [NP-1:0] snafter;
++    wire [NP-1:0] snmasked = snafter & sn_rq;
++    wire [NP-1:0] snpick = (|snmasked) ? pick_first(snmasked) : pick_first(sn_rq);
++    always_ff @(posedge clk or negedge rst_n)
++        if (!rst_n) snafter <= '0;
++        else if (sn_ld) for (int j=0; j<NP; j++) snafter[j] <= j > int'(sn_p);
++
++    logic [NP-1:0] xfafter;
++    wire [NP-1:0] xfmasked = xfafter & xf_rq;
++    wire [NP-1:0] xfpick = (|xfmasked) ? pick_first(xfmasked) : pick_first(xf_rq);
++    always_ff @(posedge clk or negedge rst_n)
++        if (!rst_n) xfafter <= '0;
++        else if (xf_ld) for (int j=0; j<NP; j++) xfafter[j] <= j > int'(xf_p);
++
++    // A valid offer owns a resident plane entry. Copy its payload at the same
++    // edge as the tag. A stalled consumer freezes both tag and payload.
++    wire [NB-1:0] choose_ck, choose_sn, choose_xf;
++    for (genvar i=0; i<NB; i++) begin : offer
++        localparam int P = i / 2;
++        assign choose_ck[i] = ckpick[P] && ck_e[P] == 1'(i);
++        assign choose_sn[i] = snpick[P] && sn_e[P] == 1'(i);
++        assign choose_xf[i] = xq_v ? xq_b == b_t'(i) :
++                            (xfpick[P] && xf_e[P] == 1'(i));
++    end
++    for (genvar i=0; i<ROW_W+3; i++) begin : capture
++        wire [NB-1:0] bits;
++        for (genvar j=0; j<NB; j++) begin : src
++            if (i<ROW_W) assign bits[j] = row[j][i];
++            else assign bits[j] = lvl[j][i-ROW_W];
++        end
++        // Export the reduction of eight local snapshots. Unused grants clear
++        // on reset. Backpressure freezes every term in the affected row.
++        localparam int W = NB<8 ? NB : 8;
++        localparam int N = NB/W;
++        logic [N-1:0] check_q, sense_q, transfer_q;
++        for (genvar g=0; g<N; g++) begin : slice
++            wire [W-1:0] data = bits[g*W +: W];
++            always_ff @(posedge clk)
++                if (!rst_n) begin
++                    check_q[g] <= 1'b0;
++                    sense_q[g] <= 1'b0;
++                    transfer_q[g] <= 1'b0;
++                end else begin
++                    if (ck_ld) check_q[g] <= |(data & choose_ck[g*W +: W]);
++                    if (sn_ld) sense_q[g] <= |(data & choose_sn[g*W +: W]);
++                    if (xf_free) transfer_q[g] <= |(data & choose_xf[g*W +: W]);
++                end
++        end
++        if (i<ROW_W) begin : address
++            assign ck_row[i] = |check_q;
++            assign sn_row[i] = |sense_q;
++            assign xf_row[i] = |transfer_q;
++        end else begin : level
++            assign sn_lvl[i-ROW_W] = |sense_q;
++            assign xf_lvl[i-ROW_W] = |transfer_q;
+         end
+     end
+ 
+@@ -324,11 +348,11 @@
+         else $error("a beat was read from a buffer without data");
+     a_queue: assert property (@(posedge clk) disable iff (!rst_n) xf_ld |-> xf_rdy);
+     a_ck_row: assert property (@(posedge clk) disable iff (!rst_n)
+-        ck_valid |-> $onehot(ck_sel) && ck_sel[ck_b] && ck_row == row[ck_b]);
++        ck_valid |-> ck_row == row[ck_b]);
+     a_sn_row: assert property (@(posedge clk) disable iff (!rst_n)
+-        sn_valid |-> $onehot(sn_sel) && sn_sel[sn_b] && sn_row == row[sn_b] && sn_lvl == lvl[sn_b]);
++        sn_valid |-> sn_row == row[sn_b] && sn_lvl == lvl[sn_b]);
+     a_xf_row: assert property (@(posedge clk) disable iff (!rst_n)
+-        xf_valid |-> $onehot(xf_sel) && xf_sel[xf_b] && xf_row == row[xf_b] && xf_lvl == lvl[xf_b]);
++        xf_valid |-> xf_row == row[xf_b] && xf_lvl == lvl[xf_b]);
+     /* verilator lint_on SYNCASYNCNET */
+ `endif
+ endmodule

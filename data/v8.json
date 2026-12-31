@@ -502,6 +502,16 @@
    "runs/2026-12-30-directory/sim/sources.sha256": "A",
    "runs/2026-12-30-directory/sim/verilator.log": "A",
    "runs/2026-12-30-directory/sim/xsim.log": "A",
+   "runs/2026-12-31-capq/README.md": "A",
+   "runs/2026-12-31-capq/fpga/MANIFEST": "A",
+   "runs/2026-12-31-capq/fpga/board.log": "A",
+   "runs/2026-12-31-capq/fpga/drc.rpt": "A",
+   "runs/2026-12-31-capq/fpga/inputs.sha256": "A",
+   "runs/2026-12-31-capq/fpga/route.rpt": "A",
+   "runs/2026-12-31-capq/fpga/timing.rpt": "A",
+   "runs/2026-12-31-capq/fpga/utilization.rpt": "A",
+   "runs/2026-12-31-capq/verilator.log": "A",
+   "runs/2026-12-31-capq/xsim.log": "A",
    "runs/2026-12-31-direct/.gitattributes": "A",
    "runs/2026-12-31-direct/README.md": "A",
    "runs/2026-12-31-direct/bank.patch": "A",
@@ -549,6 +559,16 @@
    "runs/2026-12-31-evtbnd/fpga/utilization.rpt": "A",
    "runs/2026-12-31-evtbnd/verilator.log": "A",
    "runs/2026-12-31-evtbnd/xsim.log": "A",
+   "runs/2026-12-31-pick0/README.md": "A",
+   "runs/2026-12-31-pick0/fpga/MANIFEST": "A",
+   "runs/2026-12-31-pick0/fpga/board.log": "A",
+   "runs/2026-12-31-pick0/fpga/drc.rpt": "A",
+   "runs/2026-12-31-pick0/fpga/inputs.sha256": "A",
+   "runs/2026-12-31-pick0/fpga/route.rpt": "A",
+   "runs/2026-12-31-pick0/fpga/timing.rpt": "A",
+   "runs/2026-12-31-pick0/fpga/utilization.rpt": "A",
+   "runs/2026-12-31-pick0/verilator.log": "A",
+   "runs/2026-12-31-pick0/xsim.log": "A",
    "runs/2026-12-31-reset/README.md": "A",
    "runs/2026-12-31-reset/fpga/MANIFEST": "A",
    "runs/2026-12-31-reset/fpga/board.log": "A",
@@ -608,6 +628,66 @@
      "data/experiments.json",
      "variant",
      "rtl/hbf/hbf_rd_dir.sv, rtl/hbf/hbf_rd_plane.sv"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-capq/README.md",
+     "variant",
+     "kv260-capq"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-capq/fpga/MANIFEST",
+     "variant",
+     "kv260-capq"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-capq/fpga/board.log",
+     "variant",
+     "kv260-capq"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-capq/fpga/drc.rpt",
+     "variant",
+     "kv260-capq"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-capq/fpga/inputs.sha256",
+     "variant",
+     "kv260-capq"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-capq/fpga/route.rpt",
+     "variant",
+     "kv260-capq"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-capq/fpga/timing.rpt",
+     "variant",
+     "kv260-capq"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-capq/fpga/utilization.rpt",
+     "variant",
+     "kv260-capq"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-capq/verilator.log",
+     "variant",
+     "kv260-capq"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-capq/xsim.log",
+     "variant",
+     "kv260-capq"
     ],
     [
      "knowledge",
@@ -770,6 +850,66 @@
      "runs/2026-12-31-duoq/xsim.log",
      "variant",
      "kv260-duoq"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-pick0/README.md",
+     "variant",
+     "kv260-pick0"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-pick0/fpga/MANIFEST",
+     "variant",
+     "kv260-pick0"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-pick0/fpga/board.log",
+     "variant",
+     "kv260-pick0"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-pick0/fpga/drc.rpt",
+     "variant",
+     "kv260-pick0"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-pick0/fpga/inputs.sha256",
+     "variant",
+     "kv260-pick0"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-pick0/fpga/route.rpt",
+     "variant",
+     "kv260-pick0"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-pick0/fpga/timing.rpt",
+     "variant",
+     "kv260-pick0"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-pick0/fpga/utilization.rpt",
+     "variant",
+     "kv260-pick0"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-pick0/verilator.log",
+     "variant",
+     "kv260-pick0"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-pick0/xsim.log",
+     "variant",
+     "kv260-pick0"
     ],
     [
      "knowledge",
@@ -1287,6 +1427,36 @@
     ],
     [
      "knowledge",
+     "runs/2026-12-31-capq/fpga/board.log",
+     "2026-12-31-capq",
+     "experiment",
+     "KV-010 · KV260",
+     "pass",
+     "variant",
+     "6005f35b09e42337ce67dbe08e28c6b0072b5685412895c6529a0453f57508ff"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-capq/verilator.log",
+     "2026-12-31-capq",
+     "experiment",
+     "KV-010 · Verilator",
+     "pass",
+     "variant",
+     "6f6efff0a558c826b30a3a2faf3d0bb97f6218dc5a820bc9c624fab7da74bf3f"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-capq/xsim.log",
+     "2026-12-31-capq",
+     "experiment",
+     "KV-010 · XSim",
+     "pass",
+     "variant",
+     "6f6efff0a558c826b30a3a2faf3d0bb97f6218dc5a820bc9c624fab7da74bf3f"
+    ],
+    [
+     "knowledge",
      "runs/2026-12-31-direct/first-xsim.log",
      "2026-12-31-direct",
      "experiment",
@@ -1354,6 +1524,36 @@
      "pass",
      "variant",
      "6f6efff0a558c826b30a3a2faf3d0bb97f6218dc5a820bc9c624fab7da74bf3f"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-pick0/fpga/board.log",
+     "2026-12-31-pick0",
+     "experiment",
+     "KV-011 · KV260",
+     "pass",
+     "variant",
+     "dda9a0077c578a83625d5c1b4009fa4f0b78fd297064f4c91193a3dd770fe2bf"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-pick0/verilator.log",
+     "2026-12-31-pick0",
+     "experiment",
+     "KV-011 · Verilator",
+     "pass",
+     "variant",
+     "c448bea6a90fc688b07c0e0d46cc9dea05288beeaeebfbd948548715171aa5a6"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-pick0/xsim.log",
+     "2026-12-31-pick0",
+     "experiment",
+     "KV-011 · XSim",
+     "pass",
+     "variant",
+     "c448bea6a90fc688b07c0e0d46cc9dea05288beeaeebfbd948548715171aa5a6"
     ],
     [
      "knowledge",
@@ -2882,6 +3082,66 @@
     ],
     [
      "knowledge",
+     "runs/2026-12-31-capq/README.md",
+     "variant",
+     "kv260-capq"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-capq/fpga/MANIFEST",
+     "variant",
+     "kv260-capq"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-capq/fpga/board.log",
+     "variant",
+     "kv260-capq"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-capq/fpga/drc.rpt",
+     "variant",
+     "kv260-capq"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-capq/fpga/inputs.sha256",
+     "variant",
+     "kv260-capq"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-capq/fpga/route.rpt",
+     "variant",
+     "kv260-capq"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-capq/fpga/timing.rpt",
+     "variant",
+     "kv260-capq"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-capq/fpga/utilization.rpt",
+     "variant",
+     "kv260-capq"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-capq/verilator.log",
+     "variant",
+     "kv260-capq"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-capq/xsim.log",
+     "variant",
+     "kv260-capq"
+    ],
+    [
+     "knowledge",
      "runs/2026-12-31-direct/.gitattributes",
      "variant",
      "kv260-direct"
@@ -3041,6 +3301,66 @@
      "runs/2026-12-31-duoq/xsim.log",
      "variant",
      "kv260-duoq"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-pick0/README.md",
+     "variant",
+     "kv260-pick0"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-pick0/fpga/MANIFEST",
+     "variant",
+     "kv260-pick0"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-pick0/fpga/board.log",
+     "variant",
+     "kv260-pick0"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-pick0/fpga/drc.rpt",
+     "variant",
+     "kv260-pick0"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-pick0/fpga/inputs.sha256",
+     "variant",
+     "kv260-pick0"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-pick0/fpga/route.rpt",
+     "variant",
+     "kv260-pick0"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-pick0/fpga/timing.rpt",
+     "variant",
+     "kv260-pick0"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-pick0/fpga/utilization.rpt",
+     "variant",
+     "kv260-pick0"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-pick0/verilator.log",
+     "variant",
+     "kv260-pick0"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-pick0/xsim.log",
+     "variant",
+     "kv260-pick0"
     ],
     [
      "knowledge",
@@ -3584,6 +3904,36 @@
     ],
     [
      "knowledge",
+     "runs/2026-12-31-capq/fpga/board.log",
+     "2026-12-31-capq",
+     "experiment",
+     "KV-010 · KV260",
+     "pass",
+     "variant",
+     "6005f35b09e42337ce67dbe08e28c6b0072b5685412895c6529a0453f57508ff"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-capq/verilator.log",
+     "2026-12-31-capq",
+     "experiment",
+     "KV-010 · Verilator",
+     "pass",
+     "variant",
+     "6f6efff0a558c826b30a3a2faf3d0bb97f6218dc5a820bc9c624fab7da74bf3f"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-capq/xsim.log",
+     "2026-12-31-capq",
+     "experiment",
+     "KV-010 · XSim",
+     "pass",
+     "variant",
+     "6f6efff0a558c826b30a3a2faf3d0bb97f6218dc5a820bc9c624fab7da74bf3f"
+    ],
+    [
+     "knowledge",
      "runs/2026-12-31-direct/first-xsim.log",
      "2026-12-31-direct",
      "experiment",
@@ -3651,6 +4001,36 @@
      "pass",
      "variant",
      "6f6efff0a558c826b30a3a2faf3d0bb97f6218dc5a820bc9c624fab7da74bf3f"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-pick0/fpga/board.log",
+     "2026-12-31-pick0",
+     "experiment",
+     "KV-011 · KV260",
+     "pass",
+     "variant",
+     "dda9a0077c578a83625d5c1b4009fa4f0b78fd297064f4c91193a3dd770fe2bf"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-pick0/verilator.log",
+     "2026-12-31-pick0",
+     "experiment",
+     "KV-011 · Verilator",
+     "pass",
+     "variant",
+     "c448bea6a90fc688b07c0e0d46cc9dea05288beeaeebfbd948548715171aa5a6"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-pick0/xsim.log",
+     "2026-12-31-pick0",
+     "experiment",
+     "KV-011 · XSim",
+     "pass",
+     "variant",
+     "c448bea6a90fc688b07c0e0d46cc9dea05288beeaeebfbd948548715171aa5a6"
     ],
     [
      "knowledge",
@@ -4831,6 +5211,66 @@
     ],
     [
      "knowledge",
+     "runs/2026-12-31-capq/README.md",
+     "variant",
+     "kv260-capq"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-capq/fpga/MANIFEST",
+     "variant",
+     "kv260-capq"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-capq/fpga/board.log",
+     "variant",
+     "kv260-capq"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-capq/fpga/drc.rpt",
+     "variant",
+     "kv260-capq"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-capq/fpga/inputs.sha256",
+     "variant",
+     "kv260-capq"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-capq/fpga/route.rpt",
+     "variant",
+     "kv260-capq"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-capq/fpga/timing.rpt",
+     "variant",
+     "kv260-capq"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-capq/fpga/utilization.rpt",
+     "variant",
+     "kv260-capq"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-capq/verilator.log",
+     "variant",
+     "kv260-capq"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-capq/xsim.log",
+     "variant",
+     "kv260-capq"
+    ],
+    [
+     "knowledge",
      "runs/2026-12-31-direct/.gitattributes",
      "variant",
      "kv260-direct"
@@ -4990,6 +5430,66 @@
      "runs/2026-12-31-duoq/xsim.log",
      "variant",
      "kv260-duoq"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-pick0/README.md",
+     "variant",
+     "kv260-pick0"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-pick0/fpga/MANIFEST",
+     "variant",
+     "kv260-pick0"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-pick0/fpga/board.log",
+     "variant",
+     "kv260-pick0"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-pick0/fpga/drc.rpt",
+     "variant",
+     "kv260-pick0"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-pick0/fpga/inputs.sha256",
+     "variant",
+     "kv260-pick0"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-pick0/fpga/route.rpt",
+     "variant",
+     "kv260-pick0"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-pick0/fpga/timing.rpt",
+     "variant",
+     "kv260-pick0"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-pick0/fpga/utilization.rpt",
+     "variant",
+     "kv260-pick0"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-pick0/verilator.log",
+     "variant",
+     "kv260-pick0"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-pick0/xsim.log",
+     "variant",
+     "kv260-pick0"
     ],
     [
      "knowledge",
@@ -5528,6 +6028,36 @@
     ],
     [
      "knowledge",
+     "runs/2026-12-31-capq/fpga/board.log",
+     "2026-12-31-capq",
+     "experiment",
+     "KV-010 · KV260",
+     "pass",
+     "variant",
+     "6005f35b09e42337ce67dbe08e28c6b0072b5685412895c6529a0453f57508ff"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-capq/verilator.log",
+     "2026-12-31-capq",
+     "experiment",
+     "KV-010 · Verilator",
+     "pass",
+     "variant",
+     "6f6efff0a558c826b30a3a2faf3d0bb97f6218dc5a820bc9c624fab7da74bf3f"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-capq/xsim.log",
+     "2026-12-31-capq",
+     "experiment",
+     "KV-010 · XSim",
+     "pass",
+     "variant",
+     "6f6efff0a558c826b30a3a2faf3d0bb97f6218dc5a820bc9c624fab7da74bf3f"
+    ],
+    [
+     "knowledge",
      "runs/2026-12-31-direct/first-xsim.log",
      "2026-12-31-direct",
      "experiment",
@@ -5595,6 +6125,36 @@
      "pass",
      "variant",
      "6f6efff0a558c826b30a3a2faf3d0bb97f6218dc5a820bc9c624fab7da74bf3f"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-pick0/fpga/board.log",
+     "2026-12-31-pick0",
+     "experiment",
+     "KV-011 · KV260",
+     "pass",
+     "variant",
+     "dda9a0077c578a83625d5c1b4009fa4f0b78fd297064f4c91193a3dd770fe2bf"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-pick0/verilator.log",
+     "2026-12-31-pick0",
+     "experiment",
+     "KV-011 · Verilator",
+     "pass",
+     "variant",
+     "c448bea6a90fc688b07c0e0d46cc9dea05288beeaeebfbd948548715171aa5a6"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-pick0/xsim.log",
+     "2026-12-31-pick0",
+     "experiment",
+     "KV-011 · XSim",
+     "pass",
+     "variant",
+     "c448bea6a90fc688b07c0e0d46cc9dea05288beeaeebfbd948548715171aa5a6"
     ],
     [
      "knowledge",
@@ -5758,6 +6318,66 @@
     ],
     [
      "knowledge",
+     "runs/2026-12-31-capq/README.md",
+     "variant",
+     "kv260-capq"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-capq/fpga/MANIFEST",
+     "variant",
+     "kv260-capq"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-capq/fpga/board.log",
+     "variant",
+     "kv260-capq"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-capq/fpga/drc.rpt",
+     "variant",
+     "kv260-capq"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-capq/fpga/inputs.sha256",
+     "variant",
+     "kv260-capq"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-capq/fpga/route.rpt",
+     "variant",
+     "kv260-capq"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-capq/fpga/timing.rpt",
+     "variant",
+     "kv260-capq"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-capq/fpga/utilization.rpt",
+     "variant",
+     "kv260-capq"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-capq/verilator.log",
+     "variant",
+     "kv260-capq"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-capq/xsim.log",
+     "variant",
+     "kv260-capq"
+    ],
+    [
+     "knowledge",
      "runs/2026-12-31-direct/.gitattributes",
      "variant",
      "kv260-direct"
@@ -5917,6 +6537,66 @@
      "runs/2026-12-31-duoq/xsim.log",
      "variant",
      "kv260-duoq"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-pick0/README.md",
+     "variant",
+     "kv260-pick0"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-pick0/fpga/MANIFEST",
+     "variant",
+     "kv260-pick0"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-pick0/fpga/board.log",
+     "variant",
+     "kv260-pick0"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-pick0/fpga/drc.rpt",
+     "variant",
+     "kv260-pick0"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-pick0/fpga/inputs.sha256",
+     "variant",
+     "kv260-pick0"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-pick0/fpga/route.rpt",
+     "variant",
+     "kv260-pick0"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-pick0/fpga/timing.rpt",
+     "variant",
+     "kv260-pick0"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-pick0/fpga/utilization.rpt",
+     "variant",
+     "kv260-pick0"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-pick0/verilator.log",
+     "variant",
+     "kv260-pick0"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-pick0/xsim.log",
+     "variant",
+     "kv260-pick0"
     ],
     [
      "knowledge",
@@ -6505,6 +7185,36 @@
     ],
     [
      "knowledge",
+     "runs/2026-12-31-capq/fpga/board.log",
+     "2026-12-31-capq",
+     "experiment",
+     "KV-010 · KV260",
+     "pass",
+     "variant",
+     "6005f35b09e42337ce67dbe08e28c6b0072b5685412895c6529a0453f57508ff"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-capq/verilator.log",
+     "2026-12-31-capq",
+     "experiment",
+     "KV-010 · Verilator",
+     "pass",
+     "variant",
+     "6f6efff0a558c826b30a3a2faf3d0bb97f6218dc5a820bc9c624fab7da74bf3f"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-capq/xsim.log",
+     "2026-12-31-capq",
+     "experiment",
+     "KV-010 · XSim",
+     "pass",
+     "variant",
+     "6f6efff0a558c826b30a3a2faf3d0bb97f6218dc5a820bc9c624fab7da74bf3f"
+    ],
+    [
+     "knowledge",
      "runs/2026-12-31-direct/first-xsim.log",
      "2026-12-31-direct",
      "experiment",
@@ -6572,6 +7282,36 @@
      "pass",
      "variant",
      "6f6efff0a558c826b30a3a2faf3d0bb97f6218dc5a820bc9c624fab7da74bf3f"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-pick0/fpga/board.log",
+     "2026-12-31-pick0",
+     "experiment",
+     "KV-011 · KV260",
+     "pass",
+     "variant",
+     "dda9a0077c578a83625d5c1b4009fa4f0b78fd297064f4c91193a3dd770fe2bf"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-pick0/verilator.log",
+     "2026-12-31-pick0",
+     "experiment",
+     "KV-011 · Verilator",
+     "pass",
+     "variant",
+     "c448bea6a90fc688b07c0e0d46cc9dea05288beeaeebfbd948548715171aa5a6"
+    ],
+    [
+     "knowledge",
+     "runs/2026-12-31-pick0/xsim.log",
+     "2026-12-31-pick0",
+     "experiment",
+     "KV-011 · XSim",
+     "pass",
+     "variant",
+     "c448bea6a90fc688b07c0e0d46cc9dea05288beeaeebfbd948548715171aa5a6"
     ],
     [
      "knowledge",
@@ -8538,7 +9278,7 @@
  },
  "revision": {
   "design": "92dd1d8558c73d1dc5f15be883d966d068b454da",
-  "knowledge": "e32856abb14f932fe2001b26e036772b997ca19d"
+  "knowledge": "b8b361797b6c448e22d799b8a81dd1bd26436980"
  },
  "unmapped": [],
  "version": 8

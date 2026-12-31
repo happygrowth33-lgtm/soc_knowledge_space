@@ -65,6 +65,8 @@ def populate(db, add):
     check_board('tagq', 'KV-008', ())
     check_board('capq', 'KV-010', ())
     check_board('pick0', 'KV-011', ())
+    check_board('sliceq', 'KV-012', ())
+    check_board('slice0', 'KV-013', ())
     queued = load('records/builds/gds-tileq-base.json')
     board = load('records/builds/kv260-tileq.json')
     require(queued['files'] == board['files'] and queued['block']=='hbf_rd_dir'

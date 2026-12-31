@@ -1,0 +1,14 @@
+{
+  "build": "kv260-sliceq",
+  "ended": "2026-12-31T02:56:01+00:00",
+  "input_sha256": "df6e0b1598d4f4f1bf9d3462152d4184e6def473e4d89f52ea1654c1a3c52fac",
+  "job": "kv260",
+  "log_sha256": "6005f35b09e42337ce67dbe08e28c6b0072b5685412895c6529a0453f57508ff",
+  "reads": 32768,
+  "reference_sha256": "6f6efff0a558c826b30a3a2faf3d0bb97f6218dc5a820bc9c624fab7da74bf3f",
+  "restored": "k26-starter-kits.bit.bin operating",
+  "seeds": 512,
+  "started": "2026-12-31T02:55:26+00:00",
+  "state": "pass",
+  "vectors_sha256": "65cbb8da5cc73f4a43fdb145dba58a3aad807ae9797a2a6e589c7fbe9b1f9dab"
+}

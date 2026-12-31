@@ -51,7 +51,7 @@ class Cloud(unittest.TestCase):
                          {'Latest board run': 4, 'Earlier board run': 8, 'No board record': 250})
         self.assertEqual({r['id'] for r in rows if r['board_runs']}, LATEST | EARLIER)
         probes = list(self.db.execute('SELECT * FROM fpga_evidence WHERE board_log IS NOT NULL'))
-        self.assertEqual(len(probes), 52)
+        self.assertEqual(len(probes), 60)
         for row in self.db.execute("SELECT * FROM fpga_run ORDER BY run_order DESC"):
             clock, = [s for s in (ROOT/row['timing_report']).read_text().splitlines()
                       if s.startswith('clk_pl_0 ') and '{' in s]
@@ -75,8 +75,8 @@ class Cloud(unittest.TestCase):
         context = collect(self.db, 'K26-STRESS', full=True)['requirements']
         self.assertEqual(len(context), 4)
         for r in context:
-            self.assertEqual(r['fpga']['evidence'][0]['probe'], 'K26-PICK0')
-            self.assertEqual([e['probe'] for e in r['fpga']['evidence'][:3]], ['K26-PICK0','K26-CAPQ','K26-TAGQ'])
+            self.assertEqual(r['fpga']['evidence'][0]['probe'], 'K26-SLICE0')
+            self.assertEqual([e['probe'] for e in r['fpga']['evidence'][:5]], ['K26-SLICE0','K26-SLICEQ','K26-PICK0','K26-CAPQ','K26-TAGQ'])
             self.assertTrue({'K26-TILE','K26-DIRECT','K26-TILEQ','K26-DUOQ'} <= {e['probe'] for e in r['fpga']['evidence']})
             self.assertIn('K26-RESET', {e['probe'] for e in r['fpga']['evidence']})
             self.assertIn('K26-STRESS', {e['probe'] for e in r['fpga']['evidence']})

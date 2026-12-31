@@ -141,6 +141,10 @@ Other plans · [MA-LOG](MA-LOG.md)
 - clause/read_status_2401 · [test/tb/hbf_csr/test_route.py::severe](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/92dd1d8558c73d1dc5f15be883d966d068b454da/results/hbf_csr_tests.json) · pass · evaluated under need/read_status
 - clause/read_status_2408 · [test/tb/hbf/test_hbf_read.py::unfinished_writes](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/92dd1d8558c73d1dc5f15be883d966d068b454da/results/hbf_read_tests.json) · pass · evaluated under need/read_status
 
+**KV260** · K26-SLICE0 · [Component · physical log](../../runs/2026-12-31-slice0/fpga/board.log) · After retry the directory returned the incremented level and zero error fields in g2_info on 32,768 reads. Still open · This is the directory status. Check all final host response codes and data in the channel. · [Timing](../../runs/2026-12-31-slice0/fpga/timing.rpt)
+
+**KV260** · K26-SLICEQ · [Component · physical log](../../runs/2026-12-31-sliceq/fpga/board.log) · After retry the directory returned the incremented level and zero error fields in g2_info on 32,768 reads. Still open · This is the directory status. Check all final host response codes and data in the channel. · [Timing](../../runs/2026-12-31-sliceq/fpga/timing.rpt)
+
 **KV260** · K26-PICK0 · [Component · physical log](../../runs/2026-12-31-pick0/fpga/board.log) · After retry the directory returned the incremented level and zero error fields in g2_info on 32,768 reads. Still open · This is the directory status. Check all final host response codes and data in the channel. · [Timing](../../runs/2026-12-31-pick0/fpga/timing.rpt)
 
 **KV260** · K26-CAPQ · [Component · physical log](../../runs/2026-12-31-capq/fpga/board.log) · After retry the directory returned the incremented level and zero error fields in g2_info on 32,768 reads. Still open · This is the directory status. Check all final host response codes and data in the channel. · [Timing](../../runs/2026-12-31-capq/fpga/timing.rpt)
