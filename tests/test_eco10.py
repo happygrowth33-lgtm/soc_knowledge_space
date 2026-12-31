@@ -27,7 +27,7 @@ class PhysicalTrials(unittest.TestCase):
               JOIN eng_member m ON m.archive=s.archive AND m.path=s.odb AND m.sha256=r.restart_sha256
               WHERE p.build='eco10-iterate-data'"""),[('eco10-tile-data',41706,-2191.072)])
         self.assertEqual(self.rows("""SELECT count(*),sum(vdd='OK' AND vss='OK'),sum(narrow_rows_removed)
-                                      FROM eng_parent_physical_delta"""),[(18,8,4)])
+                                      FROM eng_parent_physical_delta WHERE build LIKE 'eco10-%'"""),[(18,8,4)])
         for table,n in [('step',103),('displacement',51),('timing_path',36),('connectivity',17)]:
             self.assertEqual(self.rows("SELECT count(*) FROM eng_parent_"+table+" WHERE build LIKE 'eco10-%'"),[(n,)])
 
@@ -57,8 +57,9 @@ class PhysicalTrials(unittest.TestCase):
         self.assertEqual(self.rows("""SELECT count(*) FROM eng_candidate_parent
                                      WHERE build LIKE 'eco10-%'"""),[(0,)])
         lookup=collect(self.db,row[0],False)['requirements']
-        self.assertEqual({r['id'] for r in lookup},{x[0] for x in self.rows('SELECT requirement FROM eng_upper_scope')})
-        self.assertTrue(lookup and all(r['upper_revisions'][0]['sha256']==row[0] for r in lookup))
+        self.assertEqual({r['id'] for r in lookup},{x[0] for x in self.rows("SELECT requirement FROM eng_upper_scope WHERE revision='ECO10'")})
+        self.assertTrue(lookup and all(any(u['revision']=='ECO10' and u['sha256']==row[0]
+                                           for u in r['upper_revisions']) for r in lookup))
 
     def test_retry_probe_needs_full_log_and_firmware_restore(self):
         raw=(ROOT/'wiki/evidence/eco10/board.log').read_bytes()

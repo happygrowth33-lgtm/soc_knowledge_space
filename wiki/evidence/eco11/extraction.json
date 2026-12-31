@@ -1,0 +1,61 @@
+{
+  "FF": {
+    "connected": 1,
+    "hold_ps": -36.891,
+    "log": "69f3d2299ffaed1d918c650ac324a0b7b6e4fa5473db3da17571be02eadab7d1",
+    "markers": [
+      20563,
+      2446,
+      1344,
+      56,
+      27,
+      6,
+      6,
+      0
+    ],
+    "power_mw": 89.7,
+    "reports": {
+      "electrical.rpt": "13ad13f0ed6adb597672f0417e4d7b5bae83d11b0497655b9460d914fd505619",
+      "hold.rpt": "79b28a591178cb77fb9babd6085fcc300af83648c863b56dcfd5146636615001",
+      "paths-max.rpt": "6fd41d04c690e990b761afb565c99e71225b12344d0897ae542e86afa46bd5df",
+      "paths-min.rpt": "5206eeb9e3a276d7e0969889123c0c7edbc456c4fd7679af89cb65f37636f513",
+      "power.rpt": "afa9ba8a3f1125651b8f0645d891160b1bf161b2b01194fe956fa7c4669419da",
+      "setup.rpt": "4669ab21f7223fa4ae8a6a94b22e3891850f844c9299b4f67873d3def516ebbc"
+    },
+    "setup_ps": -377.278,
+    "spef": "8897d74557a94d5a92f0e93cf1c5ebc1acf4331790b61fabccd10a8a3c3b7379",
+    "vdd": "OK",
+    "violations": 1,
+    "vss": "OK"
+  },
+  "SS": {
+    "connected": 1,
+    "hold_ps": -162.091,
+    "log": "a0f1eca9e6be45e8d19e53335467e0b24efbbf3c4d1dd137ff8a7a81b8f1a56c",
+    "markers": [
+      20563,
+      2446,
+      1344,
+      56,
+      27,
+      6,
+      6,
+      0
+    ],
+    "power_mw": 74.6,
+    "reports": {
+      "drc.rpt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "electrical.rpt": "0f2c14bef17a5657b773b9ab4cbcf160d5621360c3584c25e27657564cc0c139",
+      "hold.rpt": "1d6eede03e26c874279768c6a7d132caf9aea7e3f03dc877b7f49a05190d74d5",
+      "paths-max.rpt": "0047308a652cd95ea3f83a58dece02072f7968dad4548683788124e2ae00d081",
+      "paths-min.rpt": "8fedadcb4a8f4526d9e3e7e2bd17b75cfc880e2654076f233b3ea0b3725d9827",
+      "power.rpt": "4c53bea59b570f3cfba330c638447dd4f108460c0ccc13a400049f565617b8d4",
+      "setup.rpt": "cf682d0c1e1c694ed1b54aad37997a7c8421f0785534c9fce9d464efdbaa0944"
+    },
+    "setup_ps": -1769.841,
+    "spef": "1bb31f80e6b4a32404f01f64ee76774ff200f5ed5427f9f2e5886e649fc0f774",
+    "vdd": "OK",
+    "violations": 196,
+    "vss": "OK"
+  }
+}

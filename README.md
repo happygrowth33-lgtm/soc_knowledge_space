@@ -1,5 +1,9 @@
 # SoC Knowledge Space
 
+**[ECO11 · Why we reran P&R](wiki/ParentECO11.md)** · [82 parent runs](wiki/parent-runs.csv) · [Synthesis](wiki/SynthesisECO11.md) · [Regression tests](wiki/RegressionECO11.md) · [KV-017](wiki/RetryECO11.md) · [Adapter](wiki/AdapterECO11.md) · [Partial GDS](wiki/ChannelECO11.md)
+
+Nine of 18 new P&R runs used changed RTL. The local write scheduler passed 276 checks across six seeds. The synchronized read plane failed 192 of 512 retry cases on KV260. Timing remains open on all 18 builds. The partial die keeps the previous parent blocks and now has 34,544 of 54,008 upper nets wired per channel.
+
 **[ECO10 · What changed in P&R](wiki/ParentECO10.md)** · [64 parent runs](wiki/parent-runs.csv) · [Rebuild decisions](wiki/ParentCI.md) · [KV-016](wiki/RetryECO10.md) · [Partial GDS](engineering.html#archive/gds-eco10-assembly)
 
 Eighteen runs reused three existing netlists. Seventeen started fresh placements and one resumed from a clock tree. All still miss timing and routing targets. The partial GDS adds 8,717 upper nets per channel to the earlier layout. Each channel has 32,178 open upper nets.

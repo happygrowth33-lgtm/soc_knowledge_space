@@ -69,9 +69,13 @@ class ParentCITest(unittest.TestCase):
         self.assertEqual(changed['rebuild'][0]['build'], 'eco9-control-reset')
         self.assertEqual({r['build'] for r in changed['rebuild']}, set(changed['affected_builds']))
         for run in changed['rebuild']:
-            restart = run['batch']=='eco9' and run['build']!='eco9-control-reset'
+            restart = None
+            if run['batch']=='eco9' and run['build']!='eco9-control-reset':
+                restart = 'eco9-control-reset'
+            elif run['build'] in ('eco11-tap-reset', 'eco11-trunk-reset'):
+                restart = 'eco10-wide-reset'
             self.assertEqual((run['recreate_from'],run['stage']),
-                             ('eco9-control-reset','placed') if restart else (None,None))
+                             (restart,'placed') if restart else (None,None))
             self.assertEqual(len(run['recipe']), 64)
         external = ci.plan(self.db, 'eco7-adapter', edits=[], linked='f'*64)
         self.assertEqual(external['decision'], 'rebuild external layout')

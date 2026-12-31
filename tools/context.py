@@ -58,7 +58,26 @@ def collect(db, key, full=False):
               join rtl_version v on v.id=m.version
               where :key in (p.generation,p.block,p.archive,a.sha256,v.files_sha256)
         union select m.requirement from rtl_requirement m join rtl_file f using(version)
-              join eng_parent_model p using(version) where :key in (f.path,f.sha256)
+              where :key in (f.path,f.sha256) and f.version in (
+                 select version from eng_parent_model union select version from eng_parent_synthesis
+                 union select version from eng_eco11_regression)
+        union select m.requirement from rtl_requirement m join eng_parent_synthesis p using(version)
+              join rtl_version v on v.id=p.version
+              where :key in (p.build,p.block,p.archive,p.prefix,p.recipe,p.netlist_sha256,v.files_sha256)
+        union select s.requirement from eng_build_scope s join eng_parent_inputs p using(build)
+              where :key in (p.sha256,p.placement_sha256)
+        union select m.requirement from rtl_requirement m join eng_eco11_regression t using(version)
+              left join eng_eco11_plane_latency l using(attempt)
+              where :key in (t.attempt,t.archive,t.log,t.xml,t.result,t.checker_sha256,t.source_sha256,l.trace)
+        union select m.requirement from rtl_requirement m join eng_eco11_stress t using(version)
+              where :key in (t.attempt,t.archive,t.log,t.xml,t.binary_sha256)
+        union select s.requirement from eng_build_scope s join eng_adapter_stream a using(build)
+              where :key in (a.archive,a.member,a.sha256,a.gds_sha256,a.def_sha256,a.routed_v_sha256,
+                             a.manifest,a.deck,a.connectivity,a.markers)
+        union select s.requirement from eng_build_scope s join eng_parent_power_report p using(build)
+              where :key in (p.report,p.sha256)
+        union select s.requirement from eng_build_scope s join eng_adapter_extraction e using(build)
+              where :key in (e.archive,e.spef,e.log)
         union select s.requirement from eng_build_scope s join eng_parent_history h using(build)
               where :key in (h.build,h.recipe,h.build_sha256,h.archive,h.netlist_sha256,h.restart_sha256)
         union select r.requirement from eng_parent_regression_scope r join eng_parent_test_history t using(attempt)
@@ -205,8 +224,9 @@ def collect(db, key, full=False):
         item["parent_pnr"]=rows("""select h.build,h.label,h.version,h.block,h.batch,h.replay_of,h.parent,
                  h.stage,h.status,h.mapped_cells,h.std_cells,h.overflow,h.ss_setup_ps,h.ss_hold_ps,h.ff_setup_ps,
                  h.ff_hold_ps,h.timing_basis,h.archive,h.netlist_sha256,h.recipe,h.restart_stage,h.restart_sha256,
-                 l.start_reason,l.matched_rtl_baseline,l.in_candidate
+                 l.start_reason,l.matched_rtl_baseline,l.in_candidate,i.mapped_by
                  from eng_parent_history h join eng_build_scope s using(build) join eng_parent_lineage l using(build)
+                 left join eng_parent_inputs i using(build)
                  where s.requirement=? order by h.build""",k)
         item["upper_revisions"]=rows("""select u.* from eng_upper_revision u join eng_upper_scope s using(revision)
                  where s.requirement=? order by revision""",k)
@@ -222,6 +242,30 @@ def collect(db, key, full=False):
                  join rtl_version v on v.id=p.version join eng_member m on m.archive=l.archive and m.path=l.member
                  where r.requirement=? order by v.label""",k)
         if full:
+            item["parent_synthesis"]=rows("""select v.label,r.basis,p.* from eng_parent_synthesis p
+                 join rtl_requirement r using(version) join rtl_version v on v.id=p.version
+                 where r.requirement=? order by p.build""",k)
+            item["parent_inputs"]=rows("""select i.* from eng_parent_inputs i join eng_build_scope s using(build)
+                 where s.requirement=? order by i.build""",k)
+            item["eco11_regressions"]=rows("""select v.label,r.basis,t.*,l.plane,l.acquired,l.started,
+                 l.finished,l.released,l.overhead_cycles,l.bound_cycles,l.trace from eng_eco11_regression t
+                 join rtl_requirement r using(version) join rtl_version v on v.id=t.version
+                 left join eng_eco11_plane_latency l using(attempt)
+                 where r.requirement=? order by t.suite,t.variant,t.seed""",k)
+            item["eco11_failures"]=rows("""select f.* from eng_eco11_failure f join eng_eco11_regression t
+                 using(attempt) join rtl_requirement r using(version)
+                 where r.requirement=? order by f.attempt,f.test""",k)
+            item["eco11_stress"]=rows("""select v.label,r.basis,t.* from eng_eco11_stress t
+                 join rtl_requirement r using(version) join rtl_version v on v.id=t.version
+                 where r.requirement=? order by t.seed""",k)
+            item["adapter_streams"]=rows("""select a.* from eng_adapter_stream a join eng_build_scope s using(build)
+                 where s.requirement=? order by a.build""",k)
+            item["parent_power_reports"]=rows("""select p.* from eng_parent_power_report p
+                 join eng_build_scope s using(build) where s.requirement=? order by p.build,p.stage,p.corner""",k)
+            item["adapter_extraction"]=rows("""select e.*,p.power_warning from eng_adapter_extraction e
+                 join eng_build_scope s using(build) left join eng_parent_power_report p
+                 on e.build=p.build and e.corner=p.corner and p.stage='extracted'
+                 where s.requirement=? order by e.build,e.corner""",k)
             item["parent_regressions"]=rows("""select t.*,s.scope as scenario from eng_parent_test_history t
                  left join eng_parent_regression_scope s on s.attempt=t.attempt and s.requirement=:req
                  where s.requirement is not null or exists (select 1 from rtl_requirement r

@@ -40,6 +40,8 @@ def run(cmd,data=None,timeout=180):
     return subprocess.run(cmd,input=data,stdout=subprocess.PIPE,timeout=timeout,check=True).stdout
 
 def reference(build=None):
+    if build=='kv260-sync':
+        return ROOT/'wiki/evidence/eco11/xsim.log'
     if build=='kv260-retry':
         return ROOT/'wiki/evidence/eco10/xsim.log'
     if build=='kv260-region':
@@ -100,7 +102,55 @@ def bank_compare(raw,build='kv260-banks'):
     return sha(''.join(vectors).encode())
 
 
+def sync_evidence(raw):
+    """Verify a reproduction of N30 failure and bind each seed to both traces."""
+    baseline=reference('kv260-retry').read_text().splitlines()
+    synced=reference('kv260-sync').read_text().splitlines()
+    lines=raw.decode().splitlines()
+    counts=[0]*8
+    records=[]
+    vectors=[]
+    if len(baseline)!=512 or len(synced)!=512:
+        raise ValueError('Missing N30 reference vectors')
+    for i,(prior,observed) in enumerate(zip(baseline,synced)):
+        seed=(0x15a3+i*0x9e37)&0xffff
+        case=seed%8
+        start=1+(seed//8)%4
+        requested=start if case==7 else start+1
+        required=0 if case in (0,1,3) else requested
+        original=re.fullmatch(f'RETRY_CASE seed={seed:04x} status=([0-9a-f]{{8}})',prior)
+        if not original or int(original[1],16)>>15!=0x10040:
+            raise ValueError('Invalid KV-016 reference')
+        # Only the last sense changes. Its level is XORed into the low bits,
+        # and the on-chip checker sets fault bit 24 on a level mismatch.
+        mismatch=required!=requested
+        word=int(original[1],16) ^ required ^ requested ^ (int(mismatch)<<24)
+        if observed!=f'SYNC_CASE seed={seed:04x} status={word:08x}':
+            raise ValueError('Unexpected synchronized retry response')
+        counts[case]+=mismatch
+        vectors.append(f'{seed:04x} {word:08x}\n')
+        row=dict(index=i,seed=f'{seed:04x}',case=case,required=original[1],
+                 synchronized=f'{word:08x}',required_level=required,requested_level=requested,
+                 senses=3+(case if case in (1,2) else 0),mismatch=mismatch,
+                 required_sha256=sha((prior+'\n').encode()),synchronized_sha256=sha((observed+'\n').encode()))
+        records.append(json.dumps(row,sort_keys=True)+'\n')
+    markers=['BEFORE k26-starter-kits.bit.bin operating','LOADED kv260-hbf-probe.bit.bin operating',
+             *synced,f'N30_FAIL mismatches={sum(counts)} cases='+','.join(map(str,counts)),
+             'SYNC_REPLAY seeds=512 check_steps=32768','RESTORED k26-starter-kits.bit.bin operating',
+             'BOOT_UNCHANGED','PACKAGE_REMOVED']
+    prefixes=('BEFORE','LOADED','SYNC_','N30_','RETRY_','RESTORED','BOOT_UNCHANGED','PACKAGE_REMOVED','FAIL')
+    if [line for line in lines if line.startswith(prefixes)]!=markers:
+        raise ValueError('Missing, reordered or unexpected N30 board or restoration evidence')
+    return sha(''.join(vectors).encode()),''.join(records).encode(),counts
+
+
+def sync_compare(raw):
+    return sync_evidence(raw)[0]
+
+
 def compare(raw,board,build=None):
+    if board and build=='kv260-sync':
+        return sync_compare(raw)
     if board and build in ('kv260-banks','kv260-region','kv260-retry'):
         return bank_compare(raw,build)
     if board and build=='kv260-evtbnd':
@@ -187,7 +237,7 @@ def gate(a,r):
 def kv260(a,r):
     # Pass only the explicitly supplied package. The reference lives in this checkout.
     build=getattr(a,'build','kv260-stress')
-    if build not in ('kv260-stress','kv260-reset','kv260-direct','kv260-tile','kv260-tileq','kv260-duoq','kv260-tagq','kv260-evtbnd','kv260-capq','kv260-pick0','kv260-sliceq','kv260-slice0','kv260-banks','kv260-region','kv260-retry'):
+    if build not in ('kv260-stress','kv260-reset','kv260-direct','kv260-tile','kv260-tileq','kv260-duoq','kv260-tagq','kv260-evtbnd','kv260-capq','kv260-pick0','kv260-sliceq','kv260-slice0','kv260-banks','kv260-region','kv260-retry','kv260-sync'):
         raise ValueError('Unknown KV260 build')
     m=RUN/'fpga/package.sha256' if build=='kv260-stress' else ROOT/'engineering/records/board'/(build+'.sha256')
     files=verified(a.inputs,m)
@@ -232,7 +282,7 @@ def main():
     p.add_argument('out',type=Path)
     p.add_argument('--target',required=True)
     p.add_argument('--route',default='local_both')
-    p.add_argument('--build',choices=['kv260-stress','kv260-reset','kv260-direct','kv260-tile','kv260-tileq','kv260-duoq','kv260-tagq','kv260-evtbnd','kv260-capq','kv260-pick0','kv260-sliceq','kv260-slice0','kv260-banks','kv260-region','kv260-retry'],default='kv260-stress')
+    p.add_argument('--build',choices=['kv260-stress','kv260-reset','kv260-direct','kv260-tile','kv260-tileq','kv260-duoq','kv260-tagq','kv260-evtbnd','kv260-capq','kv260-pick0','kv260-sliceq','kv260-slice0','kv260-banks','kv260-region','kv260-retry','kv260-sync'],default='kv260-stress')
     p.add_argument('--project')
     p.add_argument('--zone')
     p.add_argument('--manage-vm',action='store_true')
@@ -253,11 +303,18 @@ def main():
     try:
         raw=gate(a,receipt) if a.job=='gate' else kv260(a,receipt)
         (a.out/'run.log').write_bytes(raw)
-        proof=compare(raw,a.job=='kv260',a.build if a.job=='kv260' else None)
+        sync=a.job=='kv260' and a.build=='kv260-sync'
+        if sync:
+            proof,records,counts=sync_evidence(raw)
+            (a.out/'seeds.jsonl').write_bytes(records)
+            receipt.update(design_state='failed',n30_failures=sum(counts),case_failures=counts,
+                           seeds_sha256=sha(records),required_sha256=sha(reference('kv260-retry').read_bytes()))
+        else:
+            proof=compare(raw,a.job=='kv260',a.build if a.job=='kv260' else None)
         receipt.update(state='pass',vectors_sha256=proof,log_sha256=sha(raw))
         if a.job=='kv260' and a.build=='kv260-evtbnd':
             receipt.update(seeds=8,cycles=512,pins=2075,injected=8,detected=8)
-        elif a.job=='kv260' and a.build in ('kv260-region','kv260-retry'):
+        elif a.job=='kv260' and a.build in ('kv260-region','kv260-retry','kv260-sync'):
             receipt.update(seeds=512,check_steps=32768)
         elif a.job=='kv260' and a.build=='kv260-banks':
             receipt.update(seeds=512,capture_steps=32768)
@@ -269,7 +326,10 @@ def main():
     finally:
         receipt['ended']=now()
         save()
-    print('PASS',receipt['job'],receipt['seeds'],receipt.get('cycles',receipt.get('reads',receipt.get('capture_steps',receipt.get('check_steps')))))
+    if sync:
+        print('SYNC_REPLAY complete. N30_FAIL',receipt['n30_failures'],'of',receipt['seeds'])
+    else:
+        print('PASS',receipt['job'],receipt['seeds'],receipt.get('cycles',receipt.get('reads',receipt.get('capture_steps',receipt.get('check_steps')))))
 
 if __name__=='__main__':
     main()

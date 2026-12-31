@@ -1,0 +1,40 @@
+{
+  "additional_segments": {
+    "M2": 25227,
+    "M3": 12513
+  },
+  "additional_vias": {
+    "VIA12": 25428,
+    "VIA23": 25026
+  },
+  "additional_wire_length_um": 529322.796,
+  "additions_sha256": "f8f4d8a8bf434183dde726afd827472b7ef808e94b557fef9a94fabcdf093fbc",
+  "by_segments": {
+    "1": 607,
+    "3": 11701,
+    "5": 406
+  },
+  "def_sha256": "078a0b7c8ca8bab2f42bea7044cf3e1d29b175d1f12009ce4cc85926c106779b",
+  "inputs": {
+    "s11/channel/final/routed.def": "a8bcfe37325070ba5694197178dcada9fa7a01b9e3cbdd113a336855af6b50b9",
+    "s11/delivery/contacts.json": "428db73dc60e0170ffd9539253a7a3075fbb2e4072421d76027ab857d03870c9",
+    "s9/out/gds/asap7sc7p5t_28_R_220121a.gds": "f43d5b33df635cf9e66cbca66b6bdd05364f824d8040cd21528b9e12808b9263",
+    "stage/flow/kit/asap7_tech_1x_201209.lef": "7694bf4f8ef2f9745e4579f454788a0cf048e8605320f32d1d83ec540ed4ca41",
+    "stage/flow/kit/asap7sc7p5t_28_R_1x_220121a.lef": "4eb73f825720d95eba4da455c7b2e7a28e444e88e9d8595d13492cf5eecfc0d1"
+  },
+  "landed": 25428,
+  "named_lef_pin_pad_matches": 25428,
+  "nets": 34544,
+  "new": 12714,
+  "new_by_interface": {
+    "standard cell to standard cell": 12714
+  },
+  "new_by_kind": {
+    "M1 to M1": 12714
+  },
+  "open_per_channel": 19464,
+  "physical_gds_pin_pad_matches": 25428,
+  "pins": 69088,
+  "restores_exact_def": true,
+  "retained": 21830
+}

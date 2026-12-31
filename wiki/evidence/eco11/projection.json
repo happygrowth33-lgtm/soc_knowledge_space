@@ -1,0 +1,8 @@
+{
+  "additions_sha256": "f8f4d8a8bf434183dde726afd827472b7ef808e94b557fef9a94fabcdf093fbc",
+  "scope": "KLayout opposing edges with positive projected overlap on M2 and M3. Extended tips and corner spacing are checked by tipcheck.py.",
+  "20_new": 0,
+  "20_existing": 0,
+  "30_new": 0,
+  "30_existing": 0
+}

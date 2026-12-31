@@ -1,0 +1,41 @@
+{
+  "additions_sha256": "f8f4d8a8bf434183dde726afd827472b7ef808e94b557fef9a94fabcdf093fbc",
+  "checks": {
+    "19": {
+      "spacing_nm": 18,
+      "self_markers": 0,
+      "existing_markers": 0,
+      "overlap_dbu2": 0,
+      "pieces": 25428,
+      "intended_pin_overlap_dbu2": 161111808
+    },
+    "21": {
+      "spacing_nm": 18,
+      "self_markers": 0,
+      "existing_markers": 0,
+      "overlap_dbu2": 0,
+      "pieces": 25428
+    },
+    "20": {
+      "spacing_nm": 18,
+      "self_markers": 0,
+      "existing_markers": 0,
+      "overlap_dbu2": 0,
+      "pieces": 25227
+    },
+    "25": {
+      "spacing_nm": 18,
+      "self_markers": 0,
+      "existing_markers": 0,
+      "overlap_dbu2": 0,
+      "pieces": 25026
+    },
+    "30": {
+      "spacing_nm": 18,
+      "self_markers": 0,
+      "existing_markers": 0,
+      "overlap_dbu2": 0,
+      "pieces": 12513
+    }
+  }
+}

@@ -53,7 +53,7 @@ const table=(labels,rows)=>rows.length?'<div class="grid"><table><thead><tr>'+la
 const menu=(name,title,options,v)=>'<label>'+esc(title)+'<select id="'+name+'">'+options.map(([k,t])=>'<option value="'+esc(k)+'"'+(k===v?' selected':'')+'>'+esc(t)+'</option>').join('')+'</select></label>';
 const tabs={rtl:'RTL versions',req:'Requirements',build:'Builds & P&R',gds:'GDS',eco:'ECO & lessons',power:'Power',coverage:'Verification',archive:'Archive',advice:'Design review'};
 const jobTable=items=>table(['Run','Build','Result','Started UTC','Restored','Evidence'],items.map(r=>[
- esc(r.id),build(r.build),tag(r.outcome),esc(r.started.slice(0,19).replace('T',' ')),esc(r.restored),r.log_path?link(r.log_path,'Log'):link('engineering/records/jobs/'+r.id+'/job.json',r.notes)]));
+ esc(r.id),build(r.build),tag(r.outcome)+(r.id==='KV-017'?' · N30 design':''),esc(r.started.slice(0,19).replace('T',' ')),esc(r.restored),r.log_path?link(r.log_path,'Log'):link('engineering/records/jobs/'+r.id+'/job.json',r.notes)]));
 function inputReview(x,detail=false){
  const v=d.parentReview.find(s=>s.version===x.rtl);
  if(!v)return tag(x.inputs_vs_snapshot);
@@ -62,11 +62,16 @@ function inputReview(x,detail=false){
         esc(summary)+' · '+v.outside_snapshot+' outside';
 }
 const buildTable=items=>table(['Build','RTL','Stage','Inputs vs snapshot','Cells in GDS or after CTS','Worst setup (ps)','Worst hold (ps)'],items.map(x=>[
- build(x.build),go('rtl',x.label),esc(x.stage),inputReview(x),fmt(x.layout_cells??x.placed_logic),slack(x.worst_setup_ps),slack(x.worst_hold_ps)]));
+ build(x.build)+(x.build===d.syncProbe?.build?' · N30 '+tag(d.syncProbe.design_state):''),go('rtl',x.label),esc(x.stage),inputReview(x),fmt(x.layout_cells??x.placed_logic),slack(x.worst_setup_ps),slack(x.worst_hold_ps)]));
 function versionPage(id){
  const vs=d.versions,options=vs.map(v=>[v.label,v.label+' · '+v.scope]);
  const v=vs.find(x=>[x.label,x.id].includes(id))||vs.find(x=>x.label==='both');
- const from=v.label==='eco10-retry-probe'?'plane-after':['eco9-lanes','eco9-reset'].includes(v.label)?'eco8-read':['eco8-read','eco8-data'].includes(v.label)?v.label.replace('eco8','eco7'):v.label==='onehot'?'both':v.origin==='commit'?(vs.find(x=>x.origin==='commit'&&x.id!==v.id)||v).label:v.label.startsWith('plane-')?(v.label==='plane-after'?'plane-before':'plane-after'):'onehot';
+ const prior={'eco11-sync-probe':'eco10-retry-probe','eco10-retry-probe':'plane-after','eco9-lanes':'eco8-read','eco9-reset':'eco8-read','onehot':'both'};
+ const match=d.parentSynthesis.find(s=>s.version===v.id);
+ const local=d.parentSynthesis.find(s=>s.build===match?.local_build);
+ const run=d.eco11Regressions.find(r=>r.version===v.id);
+ const peer=run&&d.eco11Regressions.find(r=>r.suite===run.suite&&r.seed===run.seed&&r.variant===(run.variant==='local'?'sdd':'local'));
+ const from=local?.label||match?.previous_label||peer?.label||prior[v.label]||(v.origin==='commit'?(vs.find(x=>x.origin==='commit'&&x.id!==v.id)||v).label:v.label.startsWith('plane-')?(v.label==='plane-after'?'plane-before':'plane-after'):'onehot');
  $('panel').innerHTML=heading('RTL version history','Compare the exact inputs of two implementations. The comparison uses source paths and SHA-256. A build also records configuration and output identity.')+
  metrics([['Requirements',d.traces.length],['Builds',d.history.length],['Directory layouts',d.routes.length/2],['Review decisions',d.decisions.length]])+
  card('Source comparison','<div class="bar">'+menu('left','Reference',options,from)+menu('right','Selected version',options,v.label)+'</div><div id="diff"></div>')+
@@ -82,24 +87,47 @@ function versionPage(id){
       '<small>Files present in one set only may be outside the other set’s scope.</small>';
     const items=d.history.filter(x=>x.rtl===b.id);
     const ids=d.mapping.filter(x=>x.version===b.id);
-    $('runs').innerHTML=checkoutCard(b.id)+parentList(d.parentRuns.filter(r=>r.version===b.id))+card('Builds for '+b.label,buildTable(items)+'<details><summary>Linked requirements · '+ids.length+'</summary>'+table(['Requirement','Basis'],ids.map(i=>[req(i.requirement),esc(i.basis)]))+'</details>');
+    $('runs').innerHTML=(items.some(x=>x.build==='kv260-sync')?syncCard():'')+checkoutCard(b.id)+synthesisCard(b.id)+regressionCard(new Set([b.id]))+parentList(d.parentRuns.filter(r=>r.version===b.id))+card('Builds for '+b.label,buildTable(items)+'<details><summary>Linked requirements · '+ids.length+'</summary>'+table(['Requirement','Basis'],ids.map(i=>[req(i.requirement),esc(i.basis)]))+'</details>');
  };
  $('left').onchange=refresh;$('right').onchange=()=>{historyState('rtl',$('right').value);refresh()};refresh();
 }
+function synthesisCard(id){
+ const all=d.parentSynthesis;
+ const items=all.filter(x=>!id||x.version===id);
+ if(!items.length)return '';
+ const byBuild=new Map(all.map(x=>[x.build,x]));
+ const pairs=all.filter(x=>x.local_build).map(x=>[x,byBuild.get(x.local_build)])
+   .filter(([s,w])=>!id||s.version===id||w.version===id);
+ const targets={'sdd-read':'Read core','sdd-data':'Data path','sdd-directory':'Directory','sdd-plane0':'Plane 0','sdd-plane1':'Plane 1','sdd-adapter':'Physical RX adapter','rtl-sdd-adapter':'RTL RX adapter'};
+ const summary=pairs.length?table(['Target','Synchronized RTL','ECO10 local RTL','Synced cells','Local cells','Cell Δ','Netlist vs local'],
+   pairs.map(([s,w])=>[esc(targets[s.build.replace('eco11-map-','')]||s.block),go('rtl',s.label),go('rtl',w.label),
+     fmt(s.logic),fmt(w.logic),fmt(s.logic-w.logic),s.netlist_sha256===w.netlist_sha256?'Same':'Different'])):'';
+ return card('ECO11 · synthesis by RTL version',
+   (!id?'<p>The synchronized read reproduced the ECO7 linked netlist. The synchronized data path and adapter produced new netlists and needed fresh placement.</p>':'')+
+   '<p>Cell counts exclude macros. The change is the synchronized count minus the ECO10 worktree count. The later drain scheduler has a separate mapping.</p>'+
+   summary+'<details'+(pairs.length?'':' open')+'><summary>Synthesis records · '+items.length+'</summary>'+
+   table(['Mapping','Block','RTL','Cells','Macros','Pins','Cell area (µm²)','Period (ps)','Recipe','Netlist','Evidence'],
+    items.map(s=>[esc(s.build),esc(s.block),go('rtl',s.label),fmt(s.logic),fmt(s.macros),fmt(s.pins),fmt(s.area_um2),
+     fmt(s.period_ps),short(s.recipe),short(s.netlist_sha256),go('archive',s.archive,'Reports')]))+'</details>'+
+   '<p>'+link('wiki/SynthesisECO11.md','Synthesis and netlist comparison')+' · '+link('wiki/evidence/eco11/synthesis.json','Mapping evidence')+'</p>');
+}
 function checkoutCard(id){
- const files=d.checkoutReview.filter(f=>f.version===id&&f.capture==='ECO10');
- const design=new Map(d.checkoutReview.filter(f=>f.version===id&&f.capture==='SDD-adbdae87').map(f=>[f.path,f]));
- if(!files.length)return '';
- const count=state=>files.filter(f=>f.comparison===state).length;
- return card('Design worktree at '+esc(files[0].observed.slice(0,19).replace('T',' '))+' UTC',
-  '<p>Based on '+short(files[0].base_commit)+'. Local edits are included. Compare both with the committed design '+link('wiki/evidence/eco10/sdd.json','adbdae87')+
-  '. The imported review snapshot is tracked separately.</p>'+
-  metrics([['Same RTL',count('same')],['Changed RTL',count('changed')],['Unobserved',count('unobserved')],['External files',count('external')]])+
-  table(['Input','Build','Worktree','Local vs build','Design adbdae87','Design vs build'],files.map(f=>{
-    const peer=design.get(f.path);
-    return [esc(f.path),short(f.expected),f.observed_sha256?short(f.observed_sha256):'—',esc(f.comparison),
-      peer?.observed_sha256?short(peer.observed_sha256):'—',esc(peer?.comparison||'unobserved')];
+ const inputs=d.checkoutReview.filter(f=>f.version===id);
+ if(!inputs.length)return '';
+ const captures=[['ECO10','ECO10 local','eco10/worktree'],['ECO11','ECO11 local','eco11/worktree'],['SDD-adbdae87','Design adbdae87','eco10/sdd']]
+  .map(([name,title,path])=>({title,path,files:inputs.filter(f=>f.capture===name)})).filter(c=>c.files.length);
+ const files=captures[0].files;
+ return card('Design worktree and synchronized RTL',
+  '<p>Each capture is compared with the build inputs. Both local captures include edits. ECO11 includes the drain scheduler. The imported review snapshot is tracked separately.</p>'+
+  table(['Capture','Observed UTC','Base commit','Same RTL','Changed RTL','Unobserved','External files'],captures.map(c=>{
+    const first=c.files[0];
+    return [link('wiki/evidence/'+c.path+'.json',c.title),esc(first.observed.slice(0,19).replace('T',' ')),short(first.base_commit),
+      ...['same','changed','unobserved','external'].map(state=>c.files.filter(f=>f.comparison===state).length)];
   }))+
+  table(['Input','Build',...captures.map(c=>c.title)],files.map(f=>[esc(f.path),short(f.expected),...captures.map(c=>{
+    const peer=c.files.find(x=>x.path===f.path);
+    return short(peer?.observed_sha256)+' '+chip(peer?.comparison||'unobserved',peer?.comparison==='changed'?'open':'');
+  })]))+
   '<p>'+link('wiki/ParentCI.md','Check a newer design')+'</p>');
 }
 function requirementPage(id){
@@ -119,7 +147,9 @@ function requirementPage(id){
       (d.streams.some(x=>scope.includes(x.build))?card('GDS evidence',streamTable(d.streams.filter(x=>scope.includes(x.build)))):'')+
       candidateCard(d.candidates.filter(x=>scope.includes(x.build)))+
       gridCard(d.grid.filter(x=>scope.includes(x.build)))+
+      (scope.includes('kv260-sync')?syncCard():'')+
       (scope.includes('kv260-retry')?retryCard():'')+
+      regressionCard(new Set(vers.map(x=>x.version)))+
       parentList(d.parentRuns.filter(x=>scope.includes(x.build)))+
       card('Build history',buildTable(d.history.filter(x=>scope.includes(x.build))))+card('Regression attempts',jobTable(d.attempts.filter(x=>scope.includes(x.build))))+
       (r.id==='need/ecc'?card('Child component',go('power','bch_dec','Inspect the decoder estimates')):'');
@@ -157,16 +187,52 @@ function parentList(rows,title='Parent P&R attempts'){
  return card(title+' · '+rows.length,'<p>Each row is one run. Open the run for its checkpoint, both corners and original logs. Timing uses global routing estimates.</p>'+
    grid(current)+(previous.length?'<details><summary>Initial attempts · '+previous.length+'</summary>'+grid(previous)+'</details>':''));
 }
+function regressionCard(versions){
+ const runs=d.eco11Regressions.filter(r=>!versions||versions.has(r.version));
+ const stress=d.eco11Stress.filter(r=>!versions||versions.has(r.version));
+ if(!runs.length&&!stress.length)return '';
+ const failures=d.eco11Failures.filter(f=>runs.some(r=>r.attempt===f.attempt));
+ const failed=runs.filter(r=>r.failed>0).length;
+ return card('ECO11 · read and write simulations',
+  metrics([['Runs',runs.length],['Failed runs',failed],['Test executions',fmt(runs.reduce((n,r)=>n+r.tests,0))],['Failed executions',fmt(runs.reduce((n,r)=>n+r.failed,0))]])+
+  '<p>Each seed is a separate run. Test counts include repeated executions. '+link('wiki/RegressionECO11.md','Regression analysis')+'</p>'+
+  (failures.length?table(['Run','Failed test','Observation'],failures.map(f=>[esc(f.attempt),esc(f.test),esc(f.detail)])):'')+
+  '<details><summary>All simulation runs and evidence</summary>'+
+  table(['Run','RTL','Suite','Seed','Passed','Failed','Result','Overhead / bound (cycles)','Checker','Archive'],
+   runs.map(r=>[esc(r.attempt),go('rtl',r.label),esc(r.suite),r.seed,r.passed,r.failed,chip(r.status,r.failed?'bad':'ok'),
+    r.overhead_cycles==null?'—':fmt(r.overhead_cycles)+' / '+fmt(r.bound_cycles),short(r.checker_sha256),go('archive',r.archive,'Reports')]))+'</details>'+
+  (stress.length?'<h3>Additional scheduler stress tests</h3><p>These seeds are counted separately from the comparison above. '+link('wiki/evidence/eco11/stress.json','Stress evidence')+'</p>'+
+   table(['RTL','Seed','Passed','Failed','Overhead / bound (cycles)','Archive'],stress.map(s=>[go('rtl',s.label),s.seed,s.passed,s.failed,
+     fmt(s.overhead_cycles)+' / '+fmt(s.bound_cycles),go('archive',s.archive,'Reports')])):''));
+}
+function fpgaMetrics(job){
+ const impl=d.fpgaImpl.find(x=>x.job===job);
+ return impl?metrics([['FPGA setup (ns)',impl.setup_ns],['FPGA hold (ns)',impl.hold_ns],['CLB LUTs',fmt(impl.clb_luts)],['CLB registers',fmt(impl.clb_registers)]]):'';
+}
+function syncCard(){
+ const r=d.syncProbe;
+ if(!r)return '';
+ const job=d.attempts.find(x=>x.id==='KV-017');
+ const impl=d.fpgaImpl.find(x=>x.job===job.id);
+ const cases=['Block write','Block write, one new page','Block write, two new pages','Write to the failed page','Write to the other page','Write to another block','Write after a successful read','Retry at the same level'];
+ return card('KV-017 · synchronized RTL on KV260',
+  '<p><strong>N30 host retry</strong> '+tag(job.outcome)+' · '+fmt(r.n30_failures)+' of '+fmt(r.seeds)+' seeds returned the wrong retry level.</p>'+
+  '<p>For a remembered failure, a write to the page or its block should reset the next retry to level zero. The synchronized design used the requested higher level. The board reproduced this simulation failure.</p>'+
+  metrics([['Seeds',fmt(r.seeds)],['Clocks',fmt(r.check_steps)],['N30 mismatches',fmt(r.n30_failures)],['Affected cases',r.case_failures.filter(n=>n>0).length+' of '+r.case_failures.length]])+
+  '<details><summary>Mismatch counts by scenario</summary>'+table(['Case','Scenario','Mismatches'],r.case_failures.map((n,i)=>[i,esc(cases[i]),fmt(n)]))+'</details>'+
+  '<p>'+esc(job.restored)+' · '+link('wiki/RetryECO11.md','Firmware impact')+' · '+link('wiki/evidence/eco11/kv260.json','Board receipt')+' · '+link(job.log_path,'Board log')+' · '+link('wiki/evidence/eco11/xsim.log','Simulation')+' · '+link('wiki/evidence/eco11/seeds.jsonl','Per-seed comparison')+'</p>'+
+  fpgaMetrics(job.id)+
+  '<p>'+go('build',r.build,'Synchronized probe')+' · '+go('build','kv260-retry','Compare the KV-016 probe')+' · '+req('nand/N30')+' · '+req('need/retry')+(impl?' · '+go('archive',impl.archive,'Implementation files'):'')+'</p>');
+}
 function retryCard(){
  const r=d.retryProbe;
  if(!r)return '';
- const impl=d.fpgaImpl.find(x=>x.job==='KV-016');
  const job=d.attempts.find(x=>x.id==='KV-016'&&x.build===r.build);
  if(!job)return '';
- return card('KV-016 · host retry after a write',
+ return card('KV-016 · host retry on the local RTL',
   metrics([['Scenarios','8'],['Seeds',fmt(r.seeds)],['Clocks',fmt(r.check_steps)],['Modeled senses','1,728']])+
   '<p>'+tag(job.outcome)+' · '+esc(job.restored)+' · '+link('wiki/evidence/eco10/kv260.json','Board receipt')+' · '+link(job.log_path,'Board log')+'</p>'+
-  (impl?metrics([['FPGA setup (ns)',impl.setup_ns],['FPGA hold (ns)',impl.hold_ns],['CLB LUTs',fmt(impl.clb_luts)],['CLB registers',fmt(impl.clb_registers)] ]):'')+
+  fpgaMetrics(job.id)+
   '<p>The probe exercises two row slots in one read plane. It checks when a page or block write restarts a host retry at level zero. The surrounding logic models NAND responses. Payload freshness, device retry and full-channel timing remain open.</p>'+
   '<p>'+go('build',r.build,'Probe build')+' · '+link('wiki/RetryECO10.md','Firmware behavior')+' · '+req('nand/N30')+' · '+req('need/retry')+' · '+link('wiki/evidence/eco10/negative.log','Simulation fault tests')+' · '+go('archive','gds-eco10-fpga','Implementation files')+'</p>');
 }
@@ -186,28 +252,46 @@ function bankCard(){
 }
 function physicalChange(id){
  const x=d.physicalChanges.find(p=>p.build===id);
- if(!x)return '';
- const shifts=d.displacement.filter(p=>p.build===id);
+ if(!x?.reference_run)return '';
+ const shifts=new Map(d.displacement.filter(p=>p.build===id).map(p=>[p.stage,p]));
+ const stages=['placed','branched','cts'].filter(stage=>shifts.has(stage));
  return '<h4>Same netlist · physical changes</h4><p>Compared with '+build(x.reference_run)+
   '. Positive slack changes and negative overflow changes are improvements.</p>'+
   table(['Cell count Δ','Overflow Δ','SS setup Δ (ps)','SS hold Δ (ps)','FF setup Δ (ps)','FF hold Δ (ps)'],
-    [[x.cell_delta,x.overflow_delta,x.ss_setup_delta_ps,x.ss_hold_delta_ps,x.ff_setup_delta_ps,x.ff_hold_delta_ps].map(v=>fmt(Number(v.toFixed(3))))])+
-  (shifts.length?'<p>Macros moved '+fmt(x.moved_macros)+' · VDD '+esc(x.vdd||'unchecked')+' · VSS '+esc(x.vss||'unchecked')+
+    [[x.cell_delta,x.overflow_delta,x.ss_setup_delta_ps,x.ss_hold_delta_ps,x.ff_setup_delta_ps,x.ff_hold_delta_ps].map(v=>v==null?'—':fmt(Number(v.toFixed(3))))])+
+  (stages.length?'<p>Macros moved '+fmt(x.moved_macros)+' · VDD '+esc(x.vdd||'unchecked')+' · VSS '+esc(x.vss||'unchecked')+
      (x.remaining_rows?' · '+fmt(x.remaining_rows)+' row segments kept':'')+'</p>'+
-     table(['Legalization','Cells','Mean movement (µm)','Maximum (µm)'],['placed','branched','cts'].map(stage=>{
-        const m=shifts.find(p=>p.stage===stage);
+     table(['Legalization','Cells','Mean movement (µm)','Maximum (µm)'],stages.map(stage=>{
+        const m=shifts.get(stage);
         return [stage,fmt(m.cells),m.mean_um.toFixed(3),m.max_um.toFixed(3)];
-     })):'<p>The CTS restart reused the earlier placement.</p>')+
-  '<p>'+link('wiki/ParentECO10.md','Trial notes')+' · '+link('wiki/ParentCI.md','When to rebuild')+'</p>';
+     })):'<p>No displacement measurements were recorded for this run.</p>')+
+  '<p>'+link(id.startsWith('eco11-')?'wiki/ParentECO11.md':'wiki/ParentECO10.md','Trial notes')+' · '+link('wiki/ParentCI.md','When to rebuild')+'</p>';
+}
+function adapterCard(id){
+ const rows=d.adapterExtraction.filter(x=>!id||x.build===id);
+ if(!rows.length)return '';
+ const stream=rows.some(x=>x.build===d.adapterStream?.build)?d.adapterStream:null;
+ const report=(n)=>n==null?'—':chip(fmt(n),n?'bad':'ok');
+ return card('ECO11 · adapter after detailed routing',
+  '<p>Timing uses parasitics extracted from routed wires. The adapter in the partial die still uses the ECO7 layout. '+link('wiki/ParentECO11.md','Parent results and open work')+'</p>'+
+  table(['Build','Corner','Setup (ps)','Hold (ps)','Provisional power (mW)','Electrical violations','Route DRC markers','Connected','VDD / VSS','Evidence'],
+   rows.map(x=>[build(x.build),esc(x.corner),slack(x.setup_ps),slack(x.hold_ps),fmt(x.power_mw),report(x.violations),report(x.drc_markers),
+    x.connected?chip('Yes','ok'):chip('No','bad'),esc(x.grid_vdd)+' / '+esc(x.grid_vss),go('archive',x.archive,'Reports')]))+
+  '<p>'+chip('STA-2402','open')+' Both vectorless power estimates are provisional. Register activity failed to converge after 50 passes at SS and FF. Use a representative switching trace before setting a power budget. '+link('wiki/AdapterECO11.md','Power analysis')+'</p>'+
+  '<details><summary>Extraction files</summary>'+table(['Corner','SPEF','Log'],rows.map(x=>[esc(x.corner),esc(x.spef),esc(x.log)]))+'</details>'+
+  (stream?metrics([['Standard cells',fmt(stream.std_cells)],['SRAM instances',fmt(stream.sram_instances)],['Independent deck markers',fmt(stream.violations)],['Wire markers',fmt(stream.wire_markers)]])+
+   '<p>The independent deck reported '+fmt(stream.latchup)+' latch-up markers and '+fmt(stream.geometry_markers)+' geometry markers. Wire markers are included in the geometry count.</p>'+
+   '<p>'+go('archive',stream.archive,'Restore standalone adapter GDS')+' · '+short(stream.sha256)+' · '+link('wiki/AdapterECO11.md','Adapter results')+' · '+link('wiki/evidence/eco11/adapter-deck.json','Independent deck findings')+'</p>':'')+
+  '<p>Route DRC counts only OpenROAD router markers. The independent deck checks geometry separately. Grid checks measure connectivity. Timing closure and signoff remain open.</p>');
 }
 function parentDetails(id){
  const r=d.parentRuns.find(x=>x.build===id);
- if(!r)return '';
+ if(!r)return adapterCard(id);
  const checks=d.parentChecks.filter(x=>x.version===r.version);
  const peers=d.comparisons.filter(x=>x.candidate===id||x.baseline===id).map(x=>id===x.baseline?x.candidate:x.baseline);
  const history=d.parentRegressions.filter(x=>x.version===r.version);
  return card('Global routing · estimated',metrics([['Mapped logic',fmt(r.mapped_cells)],['After CTS',fmt(r.std_cells)],['Overflow',fmt(r.overflow)],['Period (ps)',fmt(r.period_ps)]])+
-   '<p>'+tag(r.status)+' · No detailed DRC. '+go('archive',r.archive,'Original reports')+'</p>'+
+   '<p>'+tag(r.status)+(d.adapterExtraction.some(x=>x.build===id)?' · See the extracted result below. ':' · No detailed DRC. ')+go('archive',r.archive,'Original reports')+'</p>'+
    '<p>Source '+short(r.files_sha256)+' · Netlist '+short(r.netlist_sha256)+' · P&R recipe '+short(r.recipe)+'</p>'+
    (r.parent?'<p>Started from '+build(r.parent)+' · '+esc(r.restart_stage)+' '+short(r.restart_sha256)+'</p>':'')+
    '<p>'+esc(r.start_reason)+' · '+(r.in_candidate?'Supplies a partial GDS checkpoint':'Outside the current GDS')+'</p>'+
@@ -216,23 +300,27 @@ function parentDetails(id){
    (r.replay_of?'<p>Repeated '+build(r.replay_of)+' with matching metrics.</p>':'')+
    table(['Stage','Instances incl. macros','OpenDB','DEF'],d.parentSteps.filter(x=>x.build===id).sort((a,b)=>a.epoch-b.epoch).map(x=>[esc(x.stage),fmt(x.instances),esc(x.odb||'Report only'),esc(x.layout_def)]))+
    table(['Corner','I/O latency (ps)','Setup (ps)','Hold (ps)','Electrical','Power (mW)','Constraints'],
-    d.parentCorners.filter(x=>x.build===id).map(x=>[x.corner,fmt(x.io_latency_ps),slack(x.setup_ps),slack(x.hold_ps),fmt(x.electrical),fmt(x.power_mw),short(x.constraints_sha256)]))+
-   '<small>Power uses default switching activity. The source and timing views are specific to this block.</small>')+
+    d.parentCorners.filter(x=>x.build===id).map(x=>[x.corner,fmt(x.io_latency_ps),slack(x.setup_ps),slack(x.hold_ps),fmt(x.electrical),
+      fmt(x.power_mw)+(x.power_warning?' · '+chip(x.power_warning,'open')+' '+short(x.power_sha256):''),short(x.constraints_sha256)]))+
+   (d.parentCorners.some(x=>x.build===id&&x.power_warning)?'<p>These estimates are provisional. STA-2402 means register activity failed to converge. STA-2403 flags a limit on switching activity at some pins. '+link('wiki/evidence/eco11/power.json','Power reports')+'</p>':'')+
+   '<small>Power uses default switching activity. The source and timing views are specific to this block.</small>')+adapterCard(id)+
    (history.length?card('Simulation history',table(['Run','Checker','Passed','Failed','State'],history.map(x=>[
     go('archive',x.archive,x.attempt),short(x.checker_sha256),x.passed,x.failed,x.current?tag(x.status):'Superseded']))):'')+
    (checks.length?card('Checks linked to the RTL',table(['Test','Scope','Passed','Evidence'],checks.map(x=>[
     esc(x.test),esc(x.scope),fmt(x.passed)+' '+esc(x.unit),x.board_job?go('build',boardFor(x.board_job),x.board_job):go('archive',x.archive,'Reports')]))):'');
 }
-function upperCard(){
- const x=d.upperOverlay;
+function upperCard(x=d.upperOverlay){
  if(!x)return '';
- const base=d.candidateLayout;
+ const evidence='wiki/evidence/'+x.revision.toLowerCase()+'/';
  const links=Object.entries(x.interfaces).sort((a,b)=>b[1]-a[1]);
- return card('ECO10 · HBF upper wiring',
+ const pending=Object.entries(x.pending).sort((a,b)=>b[1]-a[1]);
+ return card(x.revision+' · HBF upper wiring',
   metrics([['Channels',fmt(x.channels)],['Added per channel',fmt(x.added)],['Drawn per channel',fmt(x.drawn)],['Open per channel',fmt(x.remaining)]])+
-  '<p>'+chip('Partial GDS','open')+' Upper wiring reduces the open count from '+fmt(base.open_per_channel)+' to '+fmt(x.remaining)+' per channel. The read and data parents keep the ECO8 clock trees. The adapter keeps the ECO7 route. New parent trials remain separate.</p>'+
-  '<p>'+go('archive',x.archive,'Restore ECO10 GDS')+' · '+short(x.sha256)+' · '+link('wiki/ParentECO10.md','Routing results')+' · '+link('wiki/evidence/eco10/independent.json','Readback')+' · '+link('wiki/evidence/eco10/contacts.json','Contact checks')+'</p>'+
+  '<p>'+chip('Partial GDS','open')+' Upper wiring reduces the open count from '+fmt(x.previous_open)+' in '+esc(x.predecessor)+' to '+fmt(x.remaining)+' per channel. The read and data parents keep the ECO8 clock trees. The adapter keeps the ECO7 route. New parent trials remain separate.</p>'+
+  '<p>'+go('archive',x.archive,'Restore '+x.revision+' GDS')+' · '+short(x.sha256)+' · '+link('wiki/Parent'+x.revision+'.md','Parent P&R')+
+  (x.revision==='ECO11'?' · '+link('wiki/ChannelECO11.md','Channel routing'):'')+' · '+link(evidence+'independent.json','Readback')+' · '+link(evidence+'contacts.json','Contact checks')+'</p>'+
   '<p>Independent readback checked '+fmt(x.pins)+' parent pins and '+fmt(x.added_vias)+' added vias per channel. The stream includes '+fmt(x.abstract_types)+' SRAM abstract types. Routing, timing and signoff remain open.</p>'+
+  (pending.length?'<details><summary>Open nets by endpoint type</summary>'+table(['Endpoint type','Open per channel'],pending.map(([name,count])=>[esc(name),fmt(count)]))+link(evidence+'residual.json','Open net counts')+'</details>':'')+
   '<details><summary>New connections by interface</summary>'+table(['Interface','Added per channel'],links.map(([name,count])=>[esc(name),fmt(count)]))+'</details>');
 }
 function candidateLayoutCard(){
@@ -335,10 +423,12 @@ function gdsPage(){
  const a=d.streams,s=a.filter(x=>x.kind==='new route');
  $('panel').innerHTML=heading('ASAP7 block layouts','Open each build for both timing corners, the GDS hash and requirement links. A successful stream or gate replay does not establish signoff.')+
   '<aside><strong>Five earlier layouts now fail hold.</strong> Rechecking 46 layouts with the corrected FF library exposed five hold violations. All '+a.length+' layouts use SS at 0.63 V and 100 °C and FF at 0.77 V and 0 °C for this screen. '+link('engineering/records/pvt-libraries.json','Inspect the libraries')+'</aside>'+
-  upperCard()+
+  upperCard()+adapterCard()+synthesisCard()+
   metrics([['New routes',s.length],['Existing DEF exports',a.length-s.length],['Connected',a.filter(x=>x.faults===0).length],['Met in timing screen',a.filter(x=>x.timing==='met').length]])+
-  parentList(d.parentRuns.filter(x=>x.batch==='eco10'),'ECO10 parent P&R')+candidateLayoutCard()+
-  '<details><summary>Earlier parent experiments</summary>'+parentList(d.parentRuns.filter(x=>x.batch!=='eco10'))+'</details>'+
+  parentList(d.parentRuns.filter(x=>x.batch==='eco11'),'ECO11 parent P&R')+
+  '<details><summary>ECO10 upper wiring and parent trials</summary>'+upperCard(d.previousUpper)+parentList(d.parentRuns.filter(x=>x.batch==='eco10'),'ECO10 parent P&R')+'</details>'+
+  candidateLayoutCard()+
+  '<details><summary>Earlier parent experiments</summary>'+parentList(d.parentRuns.filter(x=>!['eco11','eco10'].includes(x.batch)))+'</details>'+
   integrationCard()+channelCard()+assemblyCard()+p0Card()+candidateCard(d.candidates)+changesCard()+
   '<details><summary>Previous die assembly</summary>'+dieCard()+'</details>'+
   card('New routes',streamTable(s))+
@@ -378,7 +468,7 @@ function buildPage(id){
     table(['Corner','Setup (ps)','Hold (ps)','TNS (ps)','DRC','Electrical','Report'],runs.map(x=>[x.corner,slack(x.setup_ps),slack(x.hold_ps),fmt(x.setup_tns_ps),x.drc,x.electrical,link(x.report,'Open')]))+
     '<p>'+go('archive',b.build,'Find the original files')+'</p>':'')+
   '<details><summary>Build identity and configuration</summary><pre>'+esc(b.build_sha256+'\n'+JSON.stringify(data,null,2))+'</pre></details>');
- $('panel').innerHTML=heading('Builds and physical design','A routed block has one implementation and several corner reports. The original block review is listed separately.')+selected+parentDetails(b.build)+(b.build==='kv260-retry'?retryCard():'')+(b.build==='kv260-region'?regionCard():'')+(b.build==='kv260-banks'?bankCard()+jobTable(d.attempts.filter(x=>x.build===b.build)):'')+streamDetails(b.build)+gridCard(d.grid.filter(x=>x.build===b.build))+
+ $('panel').innerHTML=heading('Builds and physical design','A routed block has one implementation and several corner reports. The original block review is listed separately.')+selected+(b.build==='kv260-sync'?syncCard():'')+parentDetails(b.build)+(b.build==='kv260-retry'?retryCard():'')+(b.build==='kv260-region'?regionCard():'')+(b.build==='kv260-banks'?bankCard()+jobTable(d.attempts.filter(x=>x.build===b.build)):'')+streamDetails(b.build)+gridCard(d.grid.filter(x=>x.build===b.build))+
  (['kv260-tile','kv260-tileq','kv260-duoq','kv260-tagq','kv260-capq','kv260-pick0','kv260-sliceq','kv260-slice0'].includes(b.build)?card('Grouped directory on KV260','<p>'+link('runs/2026-12-31-'+b.build.slice(6)+'/README.md','512 seeds on hardware')+' · '+go('archive','gds-fpga-'+b.build.slice(6),'Build package')+'</p>'):'')+
  (b.build==='kv260-evtbnd'?card('KV260 RX regression','<p>'+link('runs/2026-12-31-evtbnd/README.md','512 cycles, 2,075 outputs and eight negative controls')+'</p>'):'')+
  (b.build==='kv260-direct'?card('KV260 direct grant regression','<p>'+link('runs/2026-12-31-direct/README.md','512 seeds on hardware')+' · '+go('archive','gds-fpga-direct','Implementation package')+'</p>'+jobTable(d.attempts.filter(x=>x.build===b.build))):'')+
@@ -417,16 +507,17 @@ function powerPage(){
 function verificationPage(){
  $('panel').innerHTML=heading('Verification and coverage','Directory runs use 512 seeds and 32,768 reads. RX checks use 512 cycles and eight negative controls. Repeated runs measure repeatability under the same stimulus.')+
  metrics(d.coverage.map(x=>[x.metric.replaceAll('_',' '),x.covered+' / '+x.total]))+
- retryCard()+regionCard()+bankCard()+card('Job history',jobTable(d.attempts)+'<p>Each successful board job requires matching vectors and restoration evidence. A failed attempt is retained.</p>')+
+ syncCard()+regressionCard()+retryCard()+regionCard()+bankCard()+card('Job history',jobTable(d.attempts)+'<p>KV-017 reports the design result. The board reproduced the mismatch and the starter firmware was restored.</p>')+
  card('Unhit Verilator points','<p>Line and branch points cover the directory and plane only. The assertion metric counts exercised antecedents, not proof or exhaustive assertion coverage.</p>'+
  table(['Metric','File','Line','Column','Point'],d.missing.map(x=>[esc(x.metric),esc(x.path),x.line,x.col,esc(x.name)]))+'<p>'+build('coverage-both')+' · '+go('archive','coverage','Original coverage data')+'</p>');
 }
 function archivePage(id){
  const rec=d.archive.find(x=>x.label===id)||d.archive.find(x=>x.label===d.upperOverlay?.archive)||d.archive.find(x=>x.label==='route-local_both');
+ const assembly=[d.upperOverlay,d.previousUpper,d.adapterStream].find(x=>x?.archive===rec.label);
  const total=k=>d.storage.reduce((v,x)=>v+x[k],0);
  $('panel').innerHTML=heading('Private run archive','Originals are compressed by run. Git retains the catalog, identities and review evidence. Set SOC_PNR_BUCKET to the private bucket URI in your environment.')+
  metrics([['Packages',d.storage.length],['Files',total('files')],['Original GB',(total('original_bytes')/1e9).toFixed(3)],['Stored MB',(total('compressed_bytes')/1e6).toFixed(1)]])+
- card('Restore a file','<div class="bar">'+menu('pick','Archive',d.archive.map(x=>[x.label,x.label]),rec.label)+menu('member','Original file',rec.members.map(x=>[x[0],x[0]]),rec.members.find(x=>x[0]===d.upperOverlay?.member||x[0]===d.candidateLayout.member||x[0]===d.integration.member||x[0]===d.channel.member||x[0]===d.assembly.member||x[0]===d.die.member||/^results\/fpga_(tileq?|duoq|tagq)\/out\/kv260-hbf-probe\.bit\.bin$/.test(x[0])||x[0]==='out/retry/results/fpga_retry/out/kv260-hbf-probe.bit.bin'||x[0]==='results/fpga_reset/out/kv260-hbf-probe.bit.bin'||x[0]==='results/fpga_direct/out/kv260-hbf-probe.bit.bin'||x[0]==='power/ss/power.rpt'||(x[0].startsWith('layout/')&&x[0].endsWith('.gds')))?.[0]??rec.members.find(x=>x[0]==='ss/route.log')?.[0]??rec.members[0][0])+'</div>'+
+ card('Restore a file','<div class="bar">'+menu('pick','Archive',d.archive.map(x=>[x.label,x.label]),rec.label)+menu('member','Original file',rec.members.map(x=>[x[0],x[0]]),assembly?.member??rec.members.find(x=>x[0]===d.candidateLayout.member||x[0]===d.integration.member||x[0]===d.channel.member||x[0]===d.assembly.member||x[0]===d.die.member||/^results\/fpga_(tileq?|duoq|tagq)\/out\/kv260-hbf-probe\.bit\.bin$/.test(x[0])||x[0]==='out/probe/results/fpga_probe/out/kv260-hbf-probe.bit.bin'||x[0]==='out/retry/results/fpga_retry/out/kv260-hbf-probe.bit.bin'||x[0]==='results/fpga_reset/out/kv260-hbf-probe.bit.bin'||x[0]==='results/fpga_direct/out/kv260-hbf-probe.bit.bin'||x[0]==='power/ss/power.rpt'||(x[0].startsWith('layout/')&&x[0].endsWith('.gds')))?.[0]??rec.members.find(x=>x[0]==='ss/route.log')?.[0]??rec.members[0][0])+'</div>'+
  '<p>Generation '+esc(rec.generation)+' · '+fmt(rec.bytes)+' bytes</p><code>'+esc(rec.key)+'</code><div id="command"></div><small>The client downloads one package, verifies SHA-256 and restores only the selected member into a new file.</small>')+
  card('Archive catalog',table(['Package','Files','Original bytes','Stored bytes','Generation'],d.storage.map(x=>[go('archive',x.label),x.files,fmt(x.original_bytes),fmt(x.compressed_bytes),esc(x.generation)])));
  $('pick').onchange=()=>location.hash='archive/'+$('pick').value;

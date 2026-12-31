@@ -1,0 +1,22 @@
+{
+  "additions_sha256": "f8f4d8a8bf434183dde726afd827472b7ef808e94b557fef9a94fabcdf093fbc",
+  "scope": "M2/M3 new versus new and old. Opposing ends within 12.5 nm transverse extension require 31 nm gap. Convex corners require 20 nm Euclidean separation.",
+  "checks": {
+    "20": {
+      "new_tips": 50454,
+      "new_corners": 0,
+      "new_facing": 0,
+      "existing_tips": 49220,
+      "existing_corners": 0,
+      "existing_facing": 0
+    },
+    "30": {
+      "new_tips": 25026,
+      "new_corners": 0,
+      "new_facing": 0,
+      "existing_tips": 546878,
+      "existing_corners": 0,
+      "existing_facing": 0
+    }
+  }
+}

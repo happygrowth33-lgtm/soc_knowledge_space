@@ -714,7 +714,7 @@ CREATE VIEW eng_parent_comparison AS
         b.ss_hold_ps-a.ss_hold_ps AS ss_hold_delta_ps,b.ff_setup_ps-a.ff_setup_ps AS ff_setup_delta_ps,
         b.ff_hold_ps-a.ff_hold_ps AS ff_hold_delta_ps
  FROM eng_parent_history a JOIN eng_parent_history b USING(block,batch,recipe)
- JOIN eng_parent_model m ON b.version=m.version AND a.version=m.previous WHERE a.batch IN ('rerun','eco9','eco10');
+ JOIN eng_parent_model m ON b.version=m.version AND a.version=m.previous WHERE a.batch IN ('rerun','eco9','eco10','eco11');
 -- Keep failed and superseded checks even after a testbench correction.
 CREATE TABLE eng_parent_regression(
  attempt TEXT PRIMARY KEY, version TEXT NOT NULL REFERENCES eng_parent_model,
@@ -752,6 +752,9 @@ CREATE VIEW eng_parent_lineage AS
         CASE WHEN r.parent IS NOT NULL THEN 'physical restart'
              WHEN r.replay_of IS NOT NULL THEN 'replay'
              WHEN r.batch='eco10' THEN 'physical experiment'
+             WHEN r.batch='eco11' AND r.label IN ('eco11-drain','eco11-data','eco11-adapter') THEN 'RTL change'
+             WHEN r.batch='eco11' AND r.label='eco7-read' THEN 'remapped identical logic'
+             WHEN r.batch='eco11' THEN 'physical experiment'
              WHEN c.baseline IS NOT NULL THEN 'RTL change'
              WHEN r.batch='eco9' THEN 'unchanged RTL control'
              ELSE 'independent run' END AS start_reason,
@@ -776,7 +779,7 @@ CREATE TABLE eng_parent_placement(
  CHECK((narrow_rows_removed=1)=(remaining_rows IS NOT NULL))
 );
 CREATE TABLE eng_parent_displacement(
- build TEXT REFERENCES eng_parent_placement,stage TEXT NOT NULL,
+ build TEXT REFERENCES eng_parent_run,stage TEXT NOT NULL,
  cells INTEGER NOT NULL CHECK(cells>0),mean_um REAL NOT NULL CHECK(mean_um>=0),
  max_um REAL NOT NULL CHECK(max_um>=mean_um),PRIMARY KEY(build,stage),
  FOREIGN KEY(build,stage) REFERENCES eng_parent_step
@@ -791,24 +794,40 @@ CREATE VIEW eng_parent_physical_delta AS
  JOIN eng_parent_history a ON a.build=p.reference_run AND a.version=b.version AND a.netlist_sha256=b.netlist_sha256;
 
 -- An overlay keeps the predecessor's parent placements. No new trial enters the GDS by implication.
+CREATE TABLE eng_stream_digest(
+ revision TEXT PRIMARY KEY, sha256 TEXT NOT NULL UNIQUE, UNIQUE(revision,sha256)
+);
+CREATE TRIGGER eng_candidate_digest AFTER INSERT ON eng_candidate_layout BEGIN
+ INSERT INTO eng_stream_digest SELECT NEW.revision,sha256 FROM eng_member
+ WHERE archive=NEW.archive AND path=NEW.member;
+END;
 CREATE TABLE eng_upper_revision(
- revision TEXT PRIMARY KEY, predecessor TEXT NOT NULL REFERENCES eng_candidate_layout,
+ revision TEXT PRIMARY KEY, predecessor TEXT NOT NULL,
  top TEXT NOT NULL, archive TEXT NOT NULL, member TEXT NOT NULL,
  sha256 TEXT NOT NULL UNIQUE, base TEXT NOT NULL, def_sha256 TEXT NOT NULL, additions_sha256 TEXT NOT NULL,
  channels INTEGER NOT NULL, total INTEGER NOT NULL, added INTEGER NOT NULL, drawn INTEGER NOT NULL,
  remaining INTEGER NOT NULL, endpoints INTEGER NOT NULL, added_vias INTEGER NOT NULL, wire_um REAL NOT NULL,
  fully_routed INTEGER NOT NULL CHECK(fully_routed=0), signoff INTEGER NOT NULL CHECK(signoff=0),
  CHECK(total=drawn+remaining AND drawn>=added AND remaining>0 AND endpoints=2*drawn),
- FOREIGN KEY(archive,member) REFERENCES eng_member(archive,path)
+ FOREIGN KEY(archive,member) REFERENCES eng_member(archive,path),
+ FOREIGN KEY(predecessor,base) REFERENCES eng_stream_digest(revision,sha256)
 );
+CREATE TRIGGER eng_upper_digest AFTER INSERT ON eng_upper_revision BEGIN
+ INSERT INTO eng_stream_digest VALUES(NEW.revision,NEW.sha256);
+END;
 CREATE TABLE eng_upper_pair(
  revision TEXT REFERENCES eng_upper_revision,interface TEXT NOT NULL,
  added INTEGER NOT NULL CHECK(added>0),PRIMARY KEY(revision,interface)
 );
+CREATE VIEW eng_upper_ancestry AS
+ WITH RECURSIVE lineage(revision,predecessor) AS (
+   SELECT revision,predecessor FROM eng_upper_revision
+   UNION SELECT l.revision,u.predecessor FROM lineage l JOIN eng_upper_revision u ON u.revision=l.predecessor
+ ) SELECT * FROM lineage;
 CREATE VIEW eng_upper_scope AS
  SELECT DISTINCT s.requirement,u.revision FROM eng_channel_scope s JOIN eng_upper_revision u USING(top)
  UNION
- SELECT r.requirement,u.revision FROM eng_upper_revision u
+ SELECT r.requirement,u.revision FROM eng_upper_ancestry u
  JOIN eng_candidate_parent c ON c.revision=u.predecessor JOIN rtl_requirement r USING(version);
 
 -- A dated observation of the design worktree is independent of the pinned design snapshot.
@@ -834,4 +853,99 @@ CREATE TABLE eng_fpga_implementation(
  setup_ns REAL NOT NULL, hold_ns REAL NOT NULL, clb_luts INTEGER NOT NULL, clb_registers INTEGER NOT NULL,
  drc INTEGER NOT NULL, routing_errors INTEGER NOT NULL,
  FOREIGN KEY(archive,manifest) REFERENCES eng_member(archive,path)
+);
+
+-- A physical parent may be remapped with different input scripts but identical linked bytes.
+CREATE TABLE eng_parent_synthesis(
+ build TEXT PRIMARY KEY, version TEXT REFERENCES rtl_version, block TEXT NOT NULL, source TEXT NOT NULL,
+ archive TEXT NOT NULL REFERENCES eng_archive, prefix TEXT NOT NULL,
+ recipe TEXT NOT NULL CHECK(length(recipe)=64), netlist_sha256 TEXT NOT NULL CHECK(length(netlist_sha256)=64),
+ logic INTEGER NOT NULL CHECK(logic>0), macros INTEGER NOT NULL CHECK(macros>=0),
+ pins INTEGER NOT NULL CHECK(pins>0), area_um2 REAL NOT NULL CHECK(area_um2>0),
+ period_ps INTEGER NOT NULL CHECK(period_ps>0), UNIQUE(archive,prefix)
+);
+CREATE TABLE eng_eco11_regression(
+ attempt TEXT PRIMARY KEY, version TEXT NOT NULL REFERENCES rtl_version,
+ variant TEXT NOT NULL, suite TEXT NOT NULL CHECK(suite IN ('read','write')),
+ seed INTEGER NOT NULL, passed INTEGER NOT NULL CHECK(passed>=0), failed INTEGER NOT NULL CHECK(failed>=0),
+ tests INTEGER NOT NULL CHECK(tests=passed+failed), simulated_ns INTEGER NOT NULL CHECK(simulated_ns>0),
+ status TEXT NOT NULL CHECK(status IN ('passed','failed') AND (status='passed')=(failed=0)),
+ archive TEXT NOT NULL, log TEXT NOT NULL, xml TEXT NOT NULL,
+ checker_sha256 TEXT NOT NULL CHECK(length(checker_sha256)=64),
+ source_sha256 TEXT NOT NULL CHECK(length(source_sha256)=64),
+ simulator TEXT NOT NULL, command TEXT NOT NULL, result TEXT NOT NULL,
+ UNIQUE(variant,suite,seed),
+ FOREIGN KEY(archive,log) REFERENCES eng_member(archive,path),
+ FOREIGN KEY(archive,xml) REFERENCES eng_member(archive,path),
+ FOREIGN KEY(archive,result) REFERENCES eng_member(archive,path)
+);
+CREATE TABLE eng_eco11_failure(
+ attempt TEXT REFERENCES eng_eco11_regression, test TEXT, detail TEXT NOT NULL, PRIMARY KEY(attempt,test)
+);
+CREATE TABLE eng_eco11_plane_latency(
+ attempt TEXT PRIMARY KEY REFERENCES eng_eco11_regression,
+ plane INTEGER NOT NULL, acquired INTEGER, started INTEGER, finished INTEGER,
+ released INTEGER NOT NULL, overhead_cycles INTEGER NOT NULL, bound_cycles INTEGER NOT NULL,
+ archive TEXT NOT NULL, trace TEXT NOT NULL,
+ CHECK(acquired<=started AND started<finished AND finished<=released),
+ CHECK(overhead_cycles=started-acquired+released-finished),
+ FOREIGN KEY(archive,trace) REFERENCES eng_member(archive,path)
+);
+
+CREATE TABLE eng_parent_inputs(
+ build TEXT PRIMARY KEY REFERENCES eng_parent_run, mapped_by TEXT REFERENCES eng_parent_synthesis,
+ sha256 TEXT NOT NULL, placement_sha256 TEXT NOT NULL, moved_macros INTEGER NOT NULL,
+ threshold INTEGER, vdd TEXT, vss TEXT, CHECK(length(sha256)=64 AND length(placement_sha256)=64)
+);
+CREATE TABLE eng_adapter_extraction(
+ build TEXT REFERENCES eng_parent_run,corner TEXT,setup_ps REAL NOT NULL,hold_ps REAL NOT NULL,
+ power_mw REAL NOT NULL,violations INTEGER NOT NULL,connected INTEGER NOT NULL,
+ archive TEXT NOT NULL,spef TEXT NOT NULL,log TEXT NOT NULL,grid_vdd TEXT NOT NULL,grid_vss TEXT NOT NULL,
+ drc_markers INTEGER NOT NULL,PRIMARY KEY(build,corner),
+ FOREIGN KEY(build,corner) REFERENCES eng_parent_estimate,
+ FOREIGN KEY(archive,spef) REFERENCES eng_member(archive,path),
+ FOREIGN KEY(archive,log) REFERENCES eng_member(archive,path)
+);
+CREATE TABLE eng_parent_power_report(
+ build TEXT NOT NULL,corner TEXT NOT NULL,stage TEXT NOT NULL CHECK(stage IN ('global route','extracted')),
+ activity TEXT NOT NULL,power_mw REAL NOT NULL CHECK(power_mw>=0),power_warning TEXT,
+ archive TEXT NOT NULL,report TEXT NOT NULL,sha256 TEXT NOT NULL CHECK(length(sha256)=64),
+ PRIMARY KEY(build,corner,stage), FOREIGN KEY(build,corner) REFERENCES eng_parent_estimate,
+ FOREIGN KEY(archive,report) REFERENCES eng_member(archive,path)
+);
+CREATE TABLE eng_eco11_stress(
+ attempt TEXT PRIMARY KEY, version TEXT NOT NULL REFERENCES rtl_version, seed INTEGER NOT NULL UNIQUE,
+ passed INTEGER NOT NULL, failed INTEGER NOT NULL, overhead_cycles INTEGER NOT NULL, bound_cycles INTEGER NOT NULL,
+ binary_sha256 TEXT NOT NULL,archive TEXT NOT NULL,log TEXT NOT NULL,xml TEXT NOT NULL,
+ FOREIGN KEY(archive,log) REFERENCES eng_member(archive,path),FOREIGN KEY(archive,xml) REFERENCES eng_member(archive,path)
+);
+CREATE VIEW eng_eco11_scheduler AS
+ SELECT r.attempt,r.version,r.seed,r.passed,r.failed,l.overhead_cycles,l.bound_cycles,r.archive,r.log,r.xml
+ FROM eng_eco11_regression r JOIN eng_eco11_plane_latency l USING(attempt)
+ WHERE r.variant='drain'
+ UNION ALL SELECT attempt,version,seed,passed,failed,overhead_cycles,bound_cycles,archive,log,xml
+ FROM eng_eco11_stress;
+
+-- A separately streamed adapter can pass connectivity while failing the kit deck and timing.
+CREATE TABLE eng_adapter_stream(
+ build TEXT PRIMARY KEY REFERENCES eng_parent_run,
+ top TEXT NOT NULL, archive TEXT NOT NULL, member TEXT NOT NULL,
+ sha256 TEXT NOT NULL CHECK(length(sha256)=64), gds_sha256 TEXT NOT NULL CHECK(length(gds_sha256)=64),
+ def_sha256 TEXT NOT NULL CHECK(length(def_sha256)=64), routed_v_sha256 TEXT NOT NULL CHECK(length(routed_v_sha256)=64),
+ manifest TEXT NOT NULL, deck TEXT NOT NULL, connectivity TEXT NOT NULL, markers TEXT NOT NULL,
+ cells INTEGER NOT NULL CHECK(cells>0), std_cells INTEGER NOT NULL CHECK(std_cells>0),
+ sram_instances INTEGER NOT NULL CHECK(sram_instances>0),
+ signal_pins INTEGER NOT NULL CHECK(signal_pins>0), power_stripes INTEGER NOT NULL CHECK(power_stripes>0),
+ nets INTEGER NOT NULL CHECK(nets>0), pins INTEGER NOT NULL CHECK(pins>0), vias INTEGER NOT NULL CHECK(vias>0),
+ connected INTEGER NOT NULL CHECK(connected IN (0,1)), crumbs INTEGER NOT NULL CHECK(crumbs>=0),
+ router_drc INTEGER NOT NULL CHECK(router_drc>=0), rules_checked INTEGER NOT NULL CHECK(rules_checked>0),
+ violations INTEGER NOT NULL, wire_markers INTEGER NOT NULL CHECK(wire_markers>=0),
+ latchup INTEGER NOT NULL CHECK(latchup>=0), geometry_markers INTEGER NOT NULL CHECK(geometry_markers>=wire_markers),
+ in_base_die INTEGER NOT NULL CHECK(in_base_die=0), signoff INTEGER NOT NULL CHECK(signoff=0),
+ CHECK(violations=geometry_markers+latchup),
+ FOREIGN KEY(archive,member) REFERENCES eng_member(archive,path),
+ FOREIGN KEY(archive,manifest) REFERENCES eng_member(archive,path),
+ FOREIGN KEY(archive,deck) REFERENCES eng_member(archive,path),
+ FOREIGN KEY(archive,connectivity) REFERENCES eng_member(archive,path),
+ FOREIGN KEY(archive,markers) REFERENCES eng_member(archive,path)
 );

@@ -1,0 +1,101 @@
+{
+  "added_vias": 50454,
+  "additional": 12714,
+  "additional_segments": {
+    "M2": 25227,
+    "M3": 12513
+  },
+  "additional_wire_length_um": 529322.796,
+  "additions_sha256": "f8f4d8a8bf434183dde726afd827472b7ef808e94b557fef9a94fabcdf093fbc",
+  "by_interface": {
+    "standard cell to standard cell": 12714
+  },
+  "checks": {
+    "19": {
+      "existing_markers": 0,
+      "extra_dbu2": 0,
+      "intended_pin_overlap_dbu2": 161111808,
+      "missing_dbu2": 0,
+      "overlap_dbu2": 0,
+      "overlap_original_def_dbu2": 0,
+      "pieces": 25428,
+      "self_markers": 0,
+      "spacing_nm": 18
+    },
+    "20": {
+      "existing_markers": 0,
+      "extra_dbu2": 0,
+      "missing_dbu2": 0,
+      "overlap_dbu2": 0,
+      "overlap_original_def_dbu2": 0,
+      "pieces": 25227,
+      "self_markers": 0,
+      "spacing_nm": 18
+    },
+    "21": {
+      "existing_markers": 0,
+      "extra_dbu2": 0,
+      "missing_dbu2": 0,
+      "overlap_dbu2": 0,
+      "overlap_original_def_dbu2": 0,
+      "pieces": 25428,
+      "self_markers": 0,
+      "spacing_nm": 18
+    },
+    "25": {
+      "existing_markers": 0,
+      "extra_dbu2": 0,
+      "missing_dbu2": 0,
+      "overlap_dbu2": 0,
+      "overlap_original_def_dbu2": 0,
+      "pieces": 25026,
+      "self_markers": 0,
+      "spacing_nm": 18
+    },
+    "30": {
+      "existing_markers": 0,
+      "extra_dbu2": 0,
+      "missing_dbu2": 0,
+      "overlap_dbu2": 0,
+      "overlap_original_def_dbu2": 0,
+      "pieces": 12513,
+      "self_markers": 0,
+      "spacing_nm": 18
+    }
+  },
+  "drawn": 34544,
+  "endpoint_checks": 25428,
+  "existing": 21830,
+  "path_segments": {
+    "1": 607,
+    "3": 11701,
+    "5": 406
+  },
+  "prior_via12_arrays": 13001,
+  "remaining": 19464,
+  "restores_exact_def": true,
+  "scope": "Frozen channel DEF. New standard-cell pairs only. Every added M1 landing lies inside the named LEF pin and physical GDS master metal. Existing generated V1 power arrays matched as instances with full-width keepouts. Limited geometric screens only. Full DRC, LVS, extraction and timing remain separate.",
+  "sha256": "078a0b7c8ca8bab2f42bea7044cf3e1d29b175d1f12009ce4cc85926c106779b",
+  "source_def": "a8bcfe37325070ba5694197178dcada9fa7a01b9e3cbdd113a336855af6b50b9",
+  "supplemental_tips": {
+    "20": {
+      "existing_corners": 0,
+      "existing_facing": 0,
+      "existing_tips": 49220,
+      "new_corners": 0,
+      "new_facing": 0,
+      "new_tips": 50454
+    },
+    "30": {
+      "existing_corners": 0,
+      "existing_facing": 0,
+      "existing_tips": 546878,
+      "new_corners": 0,
+      "new_facing": 0,
+      "new_tips": 25026
+    }
+  },
+  "total": 54008,
+  "via12": 25428,
+  "via23": 25026
+}

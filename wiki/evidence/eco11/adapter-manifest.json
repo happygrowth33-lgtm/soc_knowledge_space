@@ -1,0 +1,80 @@
+{
+  "archive": "gds-eco11-adapter",
+  "build": "eco11-adapter-syncadapter",
+  "checker_memory_units": "The unmodified checker divides ru_maxrss by 1024. On Darwin its memory_mb field is KiB.",
+  "external_checker_sources": {
+    "stage/checks/connect.py": "d54b713c9e3482d81008adc70de2932a2960a3e60139113d0aa1ca0ea7232408",
+    "stage/checks/drc_asap7.py": "7d5e91b39004e6060c84e3811197917d6a031ab3ad6a7ac6d78c23b6992c1884",
+    "stage/checks/drc_own.py": "2e5136d761ade117eddfe8a8aae900e6bf8e1db5921142feaa5429e576a3b7d2",
+    "stage/checks/mdrc.cpp": "b2ac7e4ff4a7197dd14b13592240e78878cf84ee6a43eea43900c45e22984da3",
+    "stage/checks/mdrc.py": "f1cb5a8657360214dca283ced5ade57d1d214493c63fdb9a8cb196dddd386d52"
+  },
+  "extracted": {
+    "FF": {
+      "electrical": 1,
+      "grid": {
+        "VDD": "OK",
+        "VSS": "OK"
+      },
+      "hold_ps": -36.891,
+      "power_mw": 89.7,
+      "setup_ps": -377.278,
+      "timing_met": false
+    },
+    "SS": {
+      "electrical": 196,
+      "grid": {
+        "VDD": "OK",
+        "VSS": "OK"
+      },
+      "hold_ps": -162.091,
+      "power_mw": 74.6,
+      "setup_ps": -1769.841,
+      "timing_met": false
+    }
+  },
+  "geometry_items": 44128,
+  "members": {
+    "adapter_local/check.sh": "96b46e4ba5c47108c2c44198d6d0402ebfb5fa0ec479d99554ea19e57ebd5c6a",
+    "adapter_local/checked.sha256": "d96cca83565c0800313886c21ad45e862e7ef3e6b4242bc2c3c1c6f24c47145e",
+    "adapter_local/connect.json": "ede4a2feda86863a43027d63a4f22b0bc442637b9052fc75300ce3c23ab9095a",
+    "adapter_local/connect.rc": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "adapter_local/deck.json": "a073105a3ee39b089432257bd4837aaa5e2282eb6fee384d7eb422beeb65f305",
+    "adapter_local/deck.lyrdb.gz": "8d99a9a71bf5a453dcc9741698ac8799ef178a8965ae1d3d94d19f6bab5cb428",
+    "adapter_local/deck.rc": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "adapter_local/finish.py": "85f7773c8395ae4d165594d54bc679c7d6a47b845f0601ecb500232cdc0d2a86",
+    "adapter_local/flow/platforms/asap7/drc/asap7_drc.py": "82bfbbb72fd1f7dd447dcbb6fbcf162f16708d41d16110f6e25dadd93e15a6cd",
+    "adapter_local/stream.json": "96974fb206b1c8948c4045728067a7e53f1b1ddf08f83ac3d59f0e8a93f52a1e",
+    "adapter_local/stream.py": "78a6e18769a34f2217363b77efcd4a17d9fcb3b2e4785d48cae348afc256f8bd",
+    "adapter_local/ucie_adapter_wrap_ECO11.gds.gz": "7caa2e56a279bf72c1746976c7638048e10e5be60ca3521fd99e35a6305144e3"
+  },
+  "period_ps": 950,
+  "qualification": "Standalone adapter only. SRAM pin views. No base die insertion or signoff.",
+  "route_archive": "gds-eco11-adapter-syncadapter",
+  "router_drc": [
+    20563,
+    2446,
+    1344,
+    56,
+    27,
+    6,
+    6,
+    0
+  ],
+  "source": {
+    "runs/adapter/syncadapter/detail/applied.sdc": "9c7fb71e549e0eb6776da9c136adc010b8bee3446bd2ca979547fdfd7a580011",
+    "runs/adapter/syncadapter/detail/drc.rpt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "runs/adapter/syncadapter/detail/electrical.rpt": "0f2c14bef17a5657b773b9ab4cbcf160d5621360c3584c25e27657564cc0c139",
+    "runs/adapter/syncadapter/detail/power.rpt": "4c53bea59b570f3cfba330c638447dd4f108460c0ccc13a400049f565617b8d4",
+    "runs/adapter/syncadapter/detail/routed.def": "7d478730dee92933e4408d4bda0c1db4e165e2ddb727507a77bbe6d6e05934cc",
+    "runs/adapter/syncadapter/detail/routed.v": "7b97181e3a17d173266c25837e79d8bea64ec6d49a785341d851098447199d6f",
+    "runs/adapter/syncadapter/detail/run.log": "a0f1eca9e6be45e8d19e53335467e0b24efbbf3c4d1dd137ff8a7a81b8f1a56c",
+    "runs/adapter/syncadapter/detail/run.rc": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "runs/adapter/syncadapter/fast/applied.sdc": "5f9c702ca405f8a9379a86a468e5d3e0edde0ddfe6be8a4bb7fd79ba80c2fa15",
+    "runs/adapter/syncadapter/fast/electrical.rpt": "13ad13f0ed6adb597672f0417e4d7b5bae83d11b0497655b9460d914fd505619",
+    "runs/adapter/syncadapter/fast/power.rpt": "afa9ba8a3f1125651b8f0645d891160b1bf161b2b01194fe956fa7c4669419da",
+    "runs/adapter/syncadapter/fast/run.log": "69f3d2299ffaed1d918c650ac324a0b7b6e4fa5473db3da17571be02eadab7d1",
+    "runs/adapter/syncadapter/fast/run.rc": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "runs/adapter/syncadapter/inputs.sha256": "20385d4b201c075704f805b3080abe5341dff3ce5b1a5fe45b00e0a286df6771"
+  }
+}

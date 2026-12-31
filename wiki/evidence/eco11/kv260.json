@@ -1,0 +1,28 @@
+{
+  "build": "kv260-sync",
+  "case_failures": [
+    64,
+    64,
+    0,
+    64,
+    0,
+    0,
+    0,
+    0
+  ],
+  "check_steps": 32768,
+  "design_state": "failed",
+  "ended": "2026-12-31T14:27:31+00:00",
+  "input_sha256": "3274863ad40299e968b6d0a710d2f3eb1815c85827729946676d02b81dc9ef2a",
+  "job": "kv260",
+  "log_sha256": "4ff4cc9e23597de25a038e63386e223f4a02fd61751e53b3ef59c2cdff443d8a",
+  "n30_failures": 192,
+  "reference_sha256": "cae0d4acdc1c69d8f23b245932dabab984ec7f60336e2fb50ba20cdadb70bfe7",
+  "required_sha256": "18c43676c282ca1ffe3dc39fc9b8a267fa598cc2178b02fcd56f1cb18febaded",
+  "restored": "k26-starter-kits.bit.bin operating",
+  "seeds": 512,
+  "seeds_sha256": "58fcf14f56861518ffae55f07b1e76e342c516e122d4d3ad4b9a6ee49afcb836",
+  "started": "2026-12-31T14:26:57+00:00",
+  "state": "pass",
+  "vectors_sha256": "77185d22734bbaa940e7e98e270ed8beca9c4af7e3d3f87845f02879d93db35d"
+}
