@@ -13,8 +13,10 @@ def collect(db, key, full=False):
     cursor = db.cursor()
     cursor.row_factory = sqlite3.Row
 
-    def rows(sql, *args):
-        return [dict(r) for r in cursor.execute(sql,args)]
+    def rows(sql, *args, **named):
+        if args and named:
+            raise ValueError("Use either positional or named SQL parameters")
+        return [dict(r) for r in cursor.execute(sql,named or args)]
 
     def citations(subject):
         return rows("select locator,label,url from basis_link where subject=? order by rowid",subject)
@@ -45,68 +47,68 @@ def collect(db, key, full=False):
         return status
 
 
-    ids = rows("""select id from requirement where ?1 in (id, ip, verification, ard, soc, subsystem)
+    ids = rows("""select id from requirement where :key in (id, ip, verification, ard, soc, subsystem)
         union select r.id from requirement r join basis_link b on b.subject in (r.ard,r.subsystem,r.ip)
-              where b.locator=?1
-        union select requirement from ma_allocation where plan=?1
-        union select requirement from eng_lookup where key=?1
-        union select requirement from eng_gds_trace where ?1 in (archive,gds_sha256,def_sha256)
+              where b.locator=:key
+        union select requirement from ma_allocation where plan=:key
+        union select requirement from eng_lookup where key=:key
+        union select requirement from eng_gds_trace where :key in (archive,gds_sha256,def_sha256)
         union select m.requirement from rtl_requirement m join eng_parent_model p using(version)
               join eng_member a on a.archive=p.archive and a.path=p.netlist
               join rtl_version v on v.id=m.version
-              where ?1 in (p.generation,p.block,p.archive,a.sha256,v.files_sha256)
+              where :key in (p.generation,p.block,p.archive,a.sha256,v.files_sha256)
         union select m.requirement from rtl_requirement m join rtl_file f using(version)
-              join eng_parent_model p using(version) where ?1 in (f.path,f.sha256)
+              join eng_parent_model p using(version) where :key in (f.path,f.sha256)
         union select s.requirement from eng_build_scope s join eng_parent_history h using(build)
-              where ?1 in (h.build,h.recipe,h.build_sha256,h.archive,h.netlist_sha256,h.restart_sha256)
+              where :key in (h.build,h.recipe,h.build_sha256,h.archive,h.netlist_sha256,h.restart_sha256)
         union select r.requirement from eng_parent_regression_scope r join eng_parent_test_history t using(attempt)
-              where ?1 in (t.attempt,t.checker_sha256,t.trace_sha256,t.nand_sha256)
+              where :key in (t.attempt,t.checker_sha256,t.trace_sha256,t.nand_sha256)
         union select m.requirement from rtl_requirement m join eng_parent_test_history t using(version)
-              where ?1 in (t.attempt,t.checker_sha256,t.trace_sha256,t.nand_sha256)
+              where :key in (t.attempt,t.checker_sha256,t.trace_sha256,t.nand_sha256)
         union select r.requirement from eng_candidate_layout c join eng_candidate_parent p using(revision)
               join rtl_requirement r using(version) join eng_member m on m.archive=c.archive and m.path=c.member
-              where ?1 in (c.revision,c.archive,c.member,m.sha256)
+              where :key in (c.revision,c.archive,c.member,m.sha256)
         union select requirement from eng_upper_scope join eng_upper_revision using(revision)
-              where ?1 in (revision,archive,member,sha256,def_sha256,additions_sha256)
-        union select requirement from eng_channel_scope where ?1 in (channel,sha256,archive)
+              where :key in (revision,archive,member,sha256,def_sha256,additions_sha256)
+        union select requirement from eng_channel_scope where :key in (channel,sha256,archive)
         union select s.requirement from eng_integration_scope s join eng_integration a using(revision)
-              where ?1 in (a.revision,a.sha256,a.member,a.archive)
+              where :key in (a.revision,a.sha256,a.member,a.archive)
         union select s.requirement from eng_integration_scope s join eng_parent_status p using(revision)
-              where ?1 in (p.layout_sha256,p.def_sha256,p.netlist_sha256,p.layout_archive,p.guide_archive)
+              where :key in (p.layout_sha256,p.def_sha256,p.netlist_sha256,p.layout_archive,p.guide_archive)
         union select c.requirement from eng_channel_scope c join eng_channel_pin_eco p using(top)
-              where ?1 in (p.gds_archive,p.gds_sha256,p.def_sha256)
+              where :key in (p.gds_archive,p.gds_sha256,p.def_sha256)
         union select c.requirement from eng_channel_scope c join eng_channel_grt g using(top)
-              where ?1 in (g.archive,g.trial)
-        union select 'need/ecc' from eng_die_assembly where ?1 in (top,sha256,archive,'hbf_ecc_dec')
-        union select requirement from eng_grid_history join eng_build_scope using(build) where archive=?1
-        union select requirement from register_link where reg=upper(?1)
-        union select requirement from response where name=upper(?1)
-        union select requirement from hbf_check where id=?1
-        union select requirement from candidate_link where source_id=?1
-        union select requirement from section_link where section=ltrim(?1,'§')
-        union select requirement from requirement_run where ?1=id
-        union select requirement from fpga_evidence where ?1=probe
-        union select requirement from linked_trial where ?1 in (block,name)
-        union select id from trace where ?1 in (physical_id,block) order by id""",key)
+              where :key in (g.archive,g.trial)
+        union select 'need/ecc' from eng_die_assembly where :key in (top,sha256,archive,'hbf_ecc_dec')
+        union select requirement from eng_grid_history join eng_build_scope using(build) where archive=:key
+        union select requirement from register_link where reg=upper(:key)
+        union select requirement from response where name=upper(:key)
+        union select requirement from hbf_check where id=:key
+        union select requirement from candidate_link where source_id=:key
+        union select requirement from section_link where section=ltrim(:key,'§')
+        union select requirement from requirement_run where :key=id
+        union select requirement from fpga_evidence where :key=probe
+        union select requirement from linked_trial where :key in (block,name)
+        union select id from trace where :key in (physical_id,block) order by id""",key=key)
     # Identical strings such as SS-QUAL can represent different subsystem allocations.
     # Keep local lookups stable and explicitly scope reverse queries to the design tree.
     if key.startswith("gds:") or not ids:
-        ids = rows("""select id from sdd_path where ?1 in (id,ard,soc,subsystem)
-            union select id from sdd_operation where ?1 in (step,operation)
-            union select id from sdd_symbol where symbol=?1 collate nocase
-            union select id from sdd_fw where guide=?1
-            union select id from sdd_issue where issue_id=?1
-            union select id from sdd_condition where condition_id=?1
-            union select id from v8_impact where path=?1
-            union select id from v8_result where ?1 in (path,test,run)
-            union select id from sdd_source where path=?1
-            union select id from sdd_layout where block=?1
-            union select id from sdd_evidence where ?1 in (test,run)
-            order by id""", key.removeprefix("gds:"))
+        ids = rows("""select id from sdd_path where :key in (id,ard,soc,subsystem)
+            union select id from sdd_operation where :key in (step,operation)
+            union select id from sdd_symbol where symbol=:key collate nocase
+            union select id from sdd_fw where guide=:key
+            union select id from sdd_issue where issue_id=:key
+            union select id from sdd_condition where condition_id=:key
+            union select id from v8_impact where path=:key
+            union select id from v8_result where :key in (path,test,run)
+            union select id from sdd_source where path=:key
+            union select id from sdd_layout where block=:key
+            union select id from sdd_evidence where :key in (test,run)
+            order by id""", key=key.removeprefix("gds:"))
     entries = rows("select * from hbf_inventory where id=?",key)
     incoming=rows('select * from sync_requirement where id=?', key)
     scope = {"PPA":None,"PPA-compute":"compute","PPA-base":"base"}
-    physical = rows("select * from ppa_block_status where ?1 in (block,design_key,target)",key)
+    physical = rows("select * from ppa_block_status where ? in (block,design_key,target)",key)
     if not ids and not entries and not incoming and not physical and key not in scope:
         raise ValueError("No matches for "+key)
     context = {"query":key, "snapshot":dict(db.execute("select key,value from metadata")),
@@ -119,12 +121,12 @@ def collect(db, key, full=False):
         inventory = context["physical_inventory"] = {
             "source":rows("select * from ppa_package")[0],
             "package":rows("select * from ppa_package_totals")[0],
-            "dies":rows("select * from ppa_die_totals where ?1 is null or die=?1 order by die",die),
-            "memory":rows("select * from ppa_memory_totals where ?1 is null or die=?1 order by die",die),
+            "dies":rows("select * from ppa_die_totals where :die is null or die=:die order by die",die=die),
+            "memory":rows("select * from ppa_memory_totals where :die is null or die=:die order by die",die=die),
             "exclusions":rows("select * from ppa_exclusion order by name"),
-            "blocks":rows("""select * from ppa_inventory where (?1 is null or die=?1)
-                      and (?2 is null or block=?2) order by die,die_cells desc""",die,block),
-            "gaps":rows("select * from ppa_gap_estimate where ?1 is null or die=?1 order by id",die),
+            "blocks":rows("""select * from ppa_inventory where (:die is null or die=:die)
+                      and (:block is null or block=:block) order by die,die_cells desc""",die=die,block=block),
+            "gaps":rows("select * from ppa_gap_estimate where :die is null or die=:die order by id",die=die),
         }
         if physical:
             inventory["layout"]=physical[0]
@@ -221,10 +223,10 @@ def collect(db, key, full=False):
                  where r.requirement=? order by v.label""",k)
         if full:
             item["parent_regressions"]=rows("""select t.*,s.scope as scenario from eng_parent_test_history t
-                 left join eng_parent_regression_scope s on s.attempt=t.attempt and s.requirement=?1
+                 left join eng_parent_regression_scope s on s.attempt=t.attempt and s.requirement=:req
                  where s.requirement is not null or exists (select 1 from rtl_requirement r
-                         where r.version=t.version and r.requirement=?1)
-                 order by t.label,t.command,t.current""",k)
+                         where r.version=t.version and r.requirement=:req)
+                 order by t.label,t.command,t.current""",req=k)
             item["parent_paths"]=rows("""select t.* from eng_parent_timing_path t join eng_build_scope s using(build)
                  where s.requirement=? order by t.build,t.corner""",k)
             item["worktree_review"]=rows("""select w.* from eng_parent_checkout_review w
