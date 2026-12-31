@@ -1,5 +1,9 @@
 # 변경 이력
 
+## 2026-12-31 · RX events, directory selection and channel interfaces
+
+[The first ECO comparison](ChannelECO.md) records dual-simulator results for four isolated candidates and the origin of all 45,341 macro pins in the upper channel. The target clocks are unchanged.
+
 ## 2026-12-31 · P0 hardware and physical results
 
 The [P0 report](P0.md) links two KV260 runs, 20 additional block GDS files, 200 timing observations and 40 vectorless power estimates. The [assembly map](hbf-assembly.svg) identifies the channel placements and pin chain. The physical outputs and the two tested queue settings remain separate. The board coverage still spans nine requirements.
