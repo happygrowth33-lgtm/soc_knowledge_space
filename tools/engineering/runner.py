@@ -40,7 +40,7 @@ def run(cmd,data=None,timeout=180):
     return subprocess.run(cmd,input=data,stdout=subprocess.PIPE,timeout=timeout,check=True).stdout
 
 def reference(build=None):
-    if build=='kv260-tileq':
+    if build in ('kv260-tileq','kv260-duoq','kv260-tagq'):
         return ROOT/'runs/2026-12-31-tileq/xsim.log'
     return RUN/'sim/xsim.log'
 
@@ -134,7 +134,7 @@ def gate(a,r):
 def kv260(a,r):
     # Pass only the explicitly supplied package. The reference lives in this checkout.
     build=getattr(a,'build','kv260-stress')
-    if build not in ('kv260-stress','kv260-reset','kv260-direct','kv260-tile','kv260-tileq'):
+    if build not in ('kv260-stress','kv260-reset','kv260-direct','kv260-tile','kv260-tileq','kv260-duoq','kv260-tagq'):
         raise ValueError('Unknown KV260 build')
     m=RUN/'fpga/package.sha256' if build=='kv260-stress' else ROOT/'engineering/records/board'/(build+'.sha256')
     files=verified(a.inputs,m)
@@ -179,7 +179,7 @@ def main():
     p.add_argument('out',type=Path)
     p.add_argument('--target',required=True)
     p.add_argument('--route',default='local_both')
-    p.add_argument('--build',choices=['kv260-stress','kv260-reset','kv260-direct','kv260-tile','kv260-tileq'],default='kv260-stress')
+    p.add_argument('--build',choices=['kv260-stress','kv260-reset','kv260-direct','kv260-tile','kv260-tileq','kv260-duoq','kv260-tagq'],default='kv260-stress')
     p.add_argument('--project')
     p.add_argument('--zone')
     p.add_argument('--manage-vm',action='store_true')

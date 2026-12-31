@@ -38,6 +38,8 @@ The scenarios below passed on the board. Product acceptance remains separate.
 
 | Board log | Scope | What passed | What remains |
 | --- | --- | --- | --- |
+| [K26-TAGQ](../../runs/2026-12-31-tagq/fpga/board.log) | Component | After retry the directory returned the incremented level and zero error fields in g2_info on 32,768 reads. | This is the directory status. Check all final host response codes and data in the channel. |
+| [K26-DUOQ](../../runs/2026-12-31-duoq/fpga/board.log) | Component | After retry the directory returned the incremented level and zero error fields in g2_info on 32,768 reads. | This is the directory status. Check all final host response codes and data in the channel. |
 | [K26-TILEQ](../../runs/2026-12-31-tileq/fpga/board.log) | Component | After retry the directory returned the incremented level and zero error fields in g2_info on 32,768 reads. | This is the directory status. Check all final host response codes and data in the channel. |
 | [K26-TILE](../../runs/2026-12-31-tile/fpga/board.log) | Component | After retry the directory returned the incremented level and zero error fields in g2_info on 32,768 reads. | This is the directory status. Check all final host response codes and data in the channel. |
 | [K26-DIRECT](../../runs/2026-12-31-direct/fpga/board.log) | Component | After retry the directory returned the incremented level and zero error fields in g2_info on 32,768 reads. | This is the directory status. Check all final host response codes and data in the channel. |

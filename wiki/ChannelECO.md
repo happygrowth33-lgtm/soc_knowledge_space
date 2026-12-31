@@ -17,3 +17,12 @@ The directory simulation counts 170,257 active cycles. A hardware counter can in
 ## Physical boundary
 
 The synthesized `hbf_base_die_ch` has 13,735 standard cells, 9 macro instances and 9,418 top-level signal bits. Slang required `--allow-use-before-declare` for the existing declaration order. The channel uses the project floorplan and pin windows. Six layouts supplied 25,462 physical signal pins. The adapter wrapper, read core and data block supplied 19,879 planned pins. The nine timing models are estimates. The RX and directory candidates sit **inside** two of those missing implementations. A successful block run cannot close a channel path through a planning model.
+
+## KV260 revB · 100 MHz
+
+| Board evidence | Setup / hold in ns | Routed nets | Measured result |
+|---|---:|---:|---|
+| [KV-007 · duoq](../runs/2026-12-31-duoq/README.md) | +2.945 / +0.016 | 11,388 | 512 matching seeds, 32,768 completions in 170,769 cycles |
+| [KV-008 · tagq](../runs/2026-12-31-tagq/README.md) | +3.383 / +0.016 | 11,753 | 512 matching seeds, 32,768 completions in 170,769 cycles |
+
+Each image had zero Vivado DRC violations. The runner verified the starter firmware, boot files and temporary package cleanup after each test. Both builds exercise `NAND-BW-02`, `nand/N29`, `need/read_status` and `need/retry` using modeled NAND responses. They repeat coverage on two new RTL versions. The number of distinct requirements with some board evidence remains nine out of 262. Neither test contains the RX, analog PHY or a real flash array.

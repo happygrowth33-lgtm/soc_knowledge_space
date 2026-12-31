@@ -1183,12 +1183,12 @@
    "tests": [],
    "fpga": [
     {
-     "probe": "K26-TILEQ",
+     "probe": "K26-TAGQ",
      "coverage": "Component",
      "tested": "The probe exercised 32 planes and checked stalled grant payloads through retry and transfer.",
      "remaining": "Measure bus ownership, independent physical LUN progress and sustained throughput with a stalled LUN.",
-     "board_log": "runs/2026-12-31-tileq/fpga/board.log",
-     "timing_report": "runs/2026-12-31-tileq/fpga/timing.rpt"
+     "board_log": "runs/2026-12-31-tagq/fpga/board.log",
+     "timing_report": "runs/2026-12-31-tagq/fpga/timing.rpt"
     },
     {
      "probe": "K26-DIRECT",
@@ -1197,6 +1197,14 @@
      "remaining": "Measure bus ownership, independent physical LUN progress and sustained throughput with a stalled LUN.",
      "board_log": "runs/2026-12-31-direct/fpga/board.log",
      "timing_report": "runs/2026-12-31-direct/fpga/timing.rpt"
+    },
+    {
+     "probe": "K26-DUOQ",
+     "coverage": "Component",
+     "tested": "The probe exercised 32 planes and checked stalled grant payloads through retry and transfer.",
+     "remaining": "Measure bus ownership, independent physical LUN progress and sustained throughput with a stalled LUN.",
+     "board_log": "runs/2026-12-31-duoq/fpga/board.log",
+     "timing_report": "runs/2026-12-31-duoq/fpga/timing.rpt"
     },
     {
      "probe": "K26-GRANT",
@@ -1229,6 +1237,14 @@
      "remaining": "Measure bus ownership, independent physical LUN progress and sustained throughput with a stalled LUN.",
      "board_log": "runs/2026-12-31-tile/fpga/board.log",
      "timing_report": "runs/2026-12-31-tile/fpga/timing.rpt"
+    },
+    {
+     "probe": "K26-TILEQ",
+     "coverage": "Component",
+     "tested": "The probe exercised 32 planes and checked stalled grant payloads through retry and transfer.",
+     "remaining": "Measure bus ownership, independent physical LUN progress and sustained throughput with a stalled LUN.",
+     "board_log": "runs/2026-12-31-tileq/fpga/board.log",
+     "timing_report": "runs/2026-12-31-tileq/fpga/timing.rpt"
     }
    ],
    "physical": [
@@ -6379,12 +6395,12 @@
    ],
    "fpga": [
     {
-     "probe": "K26-TILEQ",
+     "probe": "K26-TAGQ",
      "coverage": "Scenario",
      "tested": "For 512 seeds the directory discarded cancelled offers, retried the right buffer once and stopped after success.",
      "remaining": "Check exhausted retries, host-directed levels, terminal errors and requester-visible data in the full path.",
-     "board_log": "runs/2026-12-31-tileq/fpga/board.log",
-     "timing_report": "runs/2026-12-31-tileq/fpga/timing.rpt"
+     "board_log": "runs/2026-12-31-tagq/fpga/board.log",
+     "timing_report": "runs/2026-12-31-tagq/fpga/timing.rpt"
     },
     {
      "probe": "K26-DIRECT",
@@ -6393,6 +6409,14 @@
      "remaining": "Check exhausted retries, host-directed levels, terminal errors and requester-visible data in the full path.",
      "board_log": "runs/2026-12-31-direct/fpga/board.log",
      "timing_report": "runs/2026-12-31-direct/fpga/timing.rpt"
+    },
+    {
+     "probe": "K26-DUOQ",
+     "coverage": "Scenario",
+     "tested": "For 512 seeds the directory discarded cancelled offers, retried the right buffer once and stopped after success.",
+     "remaining": "Check exhausted retries, host-directed levels, terminal errors and requester-visible data in the full path.",
+     "board_log": "runs/2026-12-31-duoq/fpga/board.log",
+     "timing_report": "runs/2026-12-31-duoq/fpga/timing.rpt"
     },
     {
      "probe": "K26-GRANT",
@@ -6433,6 +6457,14 @@
      "remaining": "Check exhausted retries, host-directed levels, terminal errors and requester-visible data in the full path.",
      "board_log": "runs/2026-12-31-tile/fpga/board.log",
      "timing_report": "runs/2026-12-31-tile/fpga/timing.rpt"
+    },
+    {
+     "probe": "K26-TILEQ",
+     "coverage": "Scenario",
+     "tested": "For 512 seeds the directory discarded cancelled offers, retried the right buffer once and stopped after success.",
+     "remaining": "Check exhausted retries, host-directed levels, terminal errors and requester-visible data in the full path.",
+     "board_log": "runs/2026-12-31-tileq/fpga/board.log",
+     "timing_report": "runs/2026-12-31-tileq/fpga/timing.rpt"
     }
    ],
    "physical": [
@@ -11194,12 +11226,12 @@
    ],
    "fpga": [
     {
-     "probe": "K26-TILEQ",
+     "probe": "K26-TAGQ",
      "coverage": "Component",
      "tested": "After retry the directory returned the incremented level and zero error fields in g2_info on 32,768 reads.",
      "remaining": "This is the directory status. Check all final host response codes and data in the channel.",
-     "board_log": "runs/2026-12-31-tileq/fpga/board.log",
-     "timing_report": "runs/2026-12-31-tileq/fpga/timing.rpt"
+     "board_log": "runs/2026-12-31-tagq/fpga/board.log",
+     "timing_report": "runs/2026-12-31-tagq/fpga/timing.rpt"
     },
     {
      "probe": "K26-DIRECT",
@@ -11208,6 +11240,14 @@
      "remaining": "This is the directory status. Check all final host response codes and data in the channel.",
      "board_log": "runs/2026-12-31-direct/fpga/board.log",
      "timing_report": "runs/2026-12-31-direct/fpga/timing.rpt"
+    },
+    {
+     "probe": "K26-DUOQ",
+     "coverage": "Component",
+     "tested": "After retry the directory returned the incremented level and zero error fields in g2_info on 32,768 reads.",
+     "remaining": "This is the directory status. Check all final host response codes and data in the channel.",
+     "board_log": "runs/2026-12-31-duoq/fpga/board.log",
+     "timing_report": "runs/2026-12-31-duoq/fpga/timing.rpt"
     },
     {
      "probe": "K26-RESET",
@@ -11240,6 +11280,14 @@
      "remaining": "This is the directory status. Check all final host response codes and data in the channel.",
      "board_log": "runs/2026-12-31-tile/fpga/board.log",
      "timing_report": "runs/2026-12-31-tile/fpga/timing.rpt"
+    },
+    {
+     "probe": "K26-TILEQ",
+     "coverage": "Component",
+     "tested": "After retry the directory returned the incremented level and zero error fields in g2_info on 32,768 reads.",
+     "remaining": "This is the directory status. Check all final host response codes and data in the channel.",
+     "board_log": "runs/2026-12-31-tileq/fpga/board.log",
+     "timing_report": "runs/2026-12-31-tileq/fpga/timing.rpt"
     }
    ],
    "physical": [
@@ -11736,12 +11784,12 @@
    ],
    "fpga": [
     {
-     "probe": "K26-TILEQ",
+     "probe": "K26-TAGQ",
      "coverage": "Scenario",
      "tested": "All 32,768 first fills failed as intended. The hardware checked a one-level increase and successful second fill on both buffers of all 32 planes.",
      "remaining": "The probe models the flash response. It does not measure physical voltage, payload integrity, host mode or retry exhaustion.",
-     "board_log": "runs/2026-12-31-tileq/fpga/board.log",
-     "timing_report": "runs/2026-12-31-tileq/fpga/timing.rpt"
+     "board_log": "runs/2026-12-31-tagq/fpga/board.log",
+     "timing_report": "runs/2026-12-31-tagq/fpga/timing.rpt"
     },
     {
      "probe": "K26-DIRECT",
@@ -11750,6 +11798,14 @@
      "remaining": "The probe models the flash response. It does not measure physical voltage, payload integrity, host mode or retry exhaustion.",
      "board_log": "runs/2026-12-31-direct/fpga/board.log",
      "timing_report": "runs/2026-12-31-direct/fpga/timing.rpt"
+    },
+    {
+     "probe": "K26-DUOQ",
+     "coverage": "Scenario",
+     "tested": "All 32,768 first fills failed as intended. The hardware checked a one-level increase and successful second fill on both buffers of all 32 planes.",
+     "remaining": "The probe models the flash response. It does not measure physical voltage, payload integrity, host mode or retry exhaustion.",
+     "board_log": "runs/2026-12-31-duoq/fpga/board.log",
+     "timing_report": "runs/2026-12-31-duoq/fpga/timing.rpt"
     },
     {
      "probe": "K26-GRANT",
@@ -11790,6 +11846,14 @@
      "remaining": "The probe models the flash response. It does not measure physical voltage, payload integrity, host mode or retry exhaustion.",
      "board_log": "runs/2026-12-31-tile/fpga/board.log",
      "timing_report": "runs/2026-12-31-tile/fpga/timing.rpt"
+    },
+    {
+     "probe": "K26-TILEQ",
+     "coverage": "Scenario",
+     "tested": "All 32,768 first fills failed as intended. The hardware checked a one-level increase and successful second fill on both buffers of all 32 planes.",
+     "remaining": "The probe models the flash response. It does not measure physical voltage, payload integrity, host mode or retry exhaustion.",
+     "board_log": "runs/2026-12-31-tileq/fpga/board.log",
+     "timing_report": "runs/2026-12-31-tileq/fpga/timing.rpt"
     }
    ],
    "physical": [

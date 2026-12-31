@@ -1,5 +1,9 @@
 # 변경 이력
 
+## 2026-12-31 · Both queued ECOs on KV260
+
+[KV-007 and KV-008](ChannelECO.md) link the 100 MHz bitstreams to two RTL revisions, 1,024 measured status words, four requirement IDs and restoration logs. The database keeps separate FPGA and ASIC clocks.
+
 ## 2026-12-31 · RX events, directory selection and channel interfaces
 
 [The first ECO comparison](ChannelECO.md) records dual-simulator results for four isolated candidates and the origin of all 45,341 macro pins in the upper channel. The target clocks are unchanged.

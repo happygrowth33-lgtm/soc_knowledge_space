@@ -34,9 +34,11 @@ Check the read level and stopping rule for both retry modes. Report the final ou
 - clause/retry_2341 · [test/tb/hbf/test_hbf_read.py::retry_by_host](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/92dd1d8558c73d1dc5f15be883d966d068b454da/results/hbf_read_tests.json) · pass · evaluated under need/retry
 - clause/retry_2380 · [test/tb/hbf/test_hbf_read.py::retry_by_host](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/92dd1d8558c73d1dc5f15be883d966d068b454da/results/hbf_read_tests.json) · pass · evaluated under need/retry
 
-**KV260** · K26-TILEQ · [Scenario · physical log](../../runs/2026-12-31-tileq/fpga/board.log) · For 512 seeds the directory discarded cancelled offers, retried the right buffer once and stopped after success. Still open · Check exhausted retries, host-directed levels, terminal errors and requester-visible data in the full path. · [Timing](../../runs/2026-12-31-tileq/fpga/timing.rpt)
+**KV260** · K26-TAGQ · [Scenario · physical log](../../runs/2026-12-31-tagq/fpga/board.log) · For 512 seeds the directory discarded cancelled offers, retried the right buffer once and stopped after success. Still open · Check exhausted retries, host-directed levels, terminal errors and requester-visible data in the full path. · [Timing](../../runs/2026-12-31-tagq/fpga/timing.rpt)
 
 **KV260** · K26-DIRECT · [Scenario · physical log](../../runs/2026-12-31-direct/fpga/board.log) · For 512 seeds the directory discarded cancelled offers, retried the right buffer once and stopped after success. Still open · Check exhausted retries, host-directed levels, terminal errors and requester-visible data in the full path. · [Timing](../../runs/2026-12-31-direct/fpga/timing.rpt)
+
+**KV260** · K26-DUOQ · [Scenario · physical log](../../runs/2026-12-31-duoq/fpga/board.log) · For 512 seeds the directory discarded cancelled offers, retried the right buffer once and stopped after success. Still open · Check exhausted retries, host-directed levels, terminal errors and requester-visible data in the full path. · [Timing](../../runs/2026-12-31-duoq/fpga/timing.rpt)
 
 **KV260** · K26-GRANT · [Component · physical log](../../runs/2026-12-30-directory/fpga/board.log) · Checked the requested read level on 64 buffers under stalls. Still open · This probe did not inject a bad fill or exhaust the retry limit. · [Timing](../../runs/2026-12-30-directory/fpga/timing.rpt)
 
@@ -47,6 +49,8 @@ Check the read level and stopping rule for both retry modes. Report the final ou
 **KV260** · K26-STRESS · [Scenario · physical log](../../runs/2026-12-30-cloud/fpga/board.log) · For 512 seeds the directory discarded cancelled offers, retried the right buffer once and stopped after success. Still open · Check exhausted retries, host-directed levels, terminal errors and requester-visible data in the full path. · [Timing](../../runs/2026-12-30-cloud/fpga/timing.rpt)
 
 **KV260** · K26-TILE · [Scenario · physical log](../../runs/2026-12-31-tile/fpga/board.log) · For 512 seeds the directory discarded cancelled offers, retried the right buffer once and stopped after success. Still open · Check exhausted retries, host-directed levels, terminal errors and requester-visible data in the full path. · [Timing](../../runs/2026-12-31-tile/fpga/timing.rpt)
+
+**KV260** · K26-TILEQ · [Scenario · physical log](../../runs/2026-12-31-tileq/fpga/board.log) · For 512 seeds the directory discarded cancelled offers, retried the right buffer once and stopped after success. Still open · Check exhausted retries, host-directed levels, terminal errors and requester-visible data in the full path. · [Timing](../../runs/2026-12-31-tileq/fpga/timing.rpt)
 
 **PnR** · Physical scope for this IP
 
@@ -144,9 +148,11 @@ Check both host and device retries. At every step, verify the requested level, r
 - clause/retry_5086 · [test/tb/hbf/test_hbf_read.py::retry_by_host](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/92dd1d8558c73d1dc5f15be883d966d068b454da/results/hbf_read_tests.json) · pass · evaluated under need/retry
 - clause/retry_5094 · [test/tb/hbf/test_hbf_read.py::retry_by_host](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/92dd1d8558c73d1dc5f15be883d966d068b454da/results/hbf_read_tests.json) · pass · evaluated under need/retry
 
-**KV260** · K26-TILEQ · [Scenario · physical log](../../runs/2026-12-31-tileq/fpga/board.log) · All 32,768 first fills failed as intended. The hardware checked a one-level increase and successful second fill on both buffers of all 32 planes. Still open · The probe models the flash response. It does not measure physical voltage, payload integrity, host mode or retry exhaustion. · [Timing](../../runs/2026-12-31-tileq/fpga/timing.rpt)
+**KV260** · K26-TAGQ · [Scenario · physical log](../../runs/2026-12-31-tagq/fpga/board.log) · All 32,768 first fills failed as intended. The hardware checked a one-level increase and successful second fill on both buffers of all 32 planes. Still open · The probe models the flash response. It does not measure physical voltage, payload integrity, host mode or retry exhaustion. · [Timing](../../runs/2026-12-31-tagq/fpga/timing.rpt)
 
 **KV260** · K26-DIRECT · [Scenario · physical log](../../runs/2026-12-31-direct/fpga/board.log) · All 32,768 first fills failed as intended. The hardware checked a one-level increase and successful second fill on both buffers of all 32 planes. Still open · The probe models the flash response. It does not measure physical voltage, payload integrity, host mode or retry exhaustion. · [Timing](../../runs/2026-12-31-direct/fpga/timing.rpt)
+
+**KV260** · K26-DUOQ · [Scenario · physical log](../../runs/2026-12-31-duoq/fpga/board.log) · All 32,768 first fills failed as intended. The hardware checked a one-level increase and successful second fill on both buffers of all 32 planes. Still open · The probe models the flash response. It does not measure physical voltage, payload integrity, host mode or retry exhaustion. · [Timing](../../runs/2026-12-31-duoq/fpga/timing.rpt)
 
 **KV260** · K26-GRANT · [Component · physical log](../../runs/2026-12-30-directory/fpga/board.log) · Checked stage propagation during 4,096 transfers. Still open · Exercise retry decisions and physical voltage selection. · [Timing](../../runs/2026-12-30-directory/fpga/timing.rpt)
 
@@ -157,6 +163,8 @@ Check both host and device retries. At every step, verify the requested level, r
 **KV260** · K26-STRESS · [Scenario · physical log](../../runs/2026-12-30-cloud/fpga/board.log) · All 32,768 first fills failed as intended. The hardware checked a one-level increase and successful second fill on both buffers of all 32 planes. Still open · The probe models the flash response. It does not measure physical voltage, payload integrity, host mode or retry exhaustion. · [Timing](../../runs/2026-12-30-cloud/fpga/timing.rpt)
 
 **KV260** · K26-TILE · [Scenario · physical log](../../runs/2026-12-31-tile/fpga/board.log) · All 32,768 first fills failed as intended. The hardware checked a one-level increase and successful second fill on both buffers of all 32 planes. Still open · The probe models the flash response. It does not measure physical voltage, payload integrity, host mode or retry exhaustion. · [Timing](../../runs/2026-12-31-tile/fpga/timing.rpt)
+
+**KV260** · K26-TILEQ · [Scenario · physical log](../../runs/2026-12-31-tileq/fpga/board.log) · All 32,768 first fills failed as intended. The hardware checked a one-level increase and successful second fill on both buffers of all 32 planes. Still open · The probe models the flash response. It does not measure physical voltage, payload integrity, host mode or retry exhaustion. · [Timing](../../runs/2026-12-31-tileq/fpga/timing.rpt)
 
 **PnR** · Physical scope for this IP
 
