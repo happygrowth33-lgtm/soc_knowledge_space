@@ -4,10 +4,10 @@
   "design": "f0e64d1a6594a4ac05ab8563576757c5aaadecaa24725732d8bfadb853380c20",
   "knowledge": "f0e64d1a6594a4ac05ab8563576757c5aaadecaa24725732d8bfadb853380c20"
  },
- "fingerprint": "acee3f6a0a7e0742cfb544f00a4254b494d23e2c7b81365845c56b9f1248acfe",
+ "fingerprint": "4534574f9357e54bca36b4f46845519aca94bcb249ac7dbdddc21df618cb7d2f",
  "inputs": {
   "design": "92dd1d8558c73d1dc5f15be883d966d068b454da",
-  "knowledge": "b22431a01e2525112ce8653c94d883519cdf52ad"
+  "knowledge": "e32856abb14f932fe2001b26e036772b997ca19d"
  },
  "items": {
   "NAND-BW-01": {
@@ -12499,7 +12499,7 @@
   "design": "92dd1d8558c73d1dc5f15be883d966d068b454da",
   "knowledge": "24892494b3c86edcfa4c68e5dca013cdd7625459"
  },
- "synced_at": "2026-12-31T00:42:00+00:00",
- "v8": "a3a12cc4747c1dd9a6318f7c6a308b0e5ed5f27d297c8a4ad875a2a1b8d8da87",
+ "synced_at": "2026-12-31T01:36:45+00:00",
+ "v8": "fa7f8067d7168a95fa98d3167ac6f7fa56dabe2df883f64d883691afac631081",
  "version": "8.1"
 }

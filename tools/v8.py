@@ -430,6 +430,16 @@ def candidate_files(knowledge):
             if (rx_compare(log, cases) != receipt["vectors_sha256"] or
                     [receipt[k] for k in ("seeds","cycles","pins","injected","detected")] != [8,512,2075,8,8]):
                 raise ValueError("Incomplete RX board replay")
+            if board["clock_mhz"] * 1_000_000 != build["config"]["frequency_hz"]:
+                raise ValueError("Different RX diagnostic clock")
+            for manifest, files in (("inputs.sha256", ("build.tcl","probe.sv","test.sv","kv260_probe.v")),
+                                    ("MANIFEST", ("test_probe.c",))):
+                entries = read("fpga/" + manifest).decode().splitlines()
+                for file in files:
+                    name = "fpga/" + file
+                    if entries.count(digest(read(name)) + "  " + file) != 1:
+                        raise ValueError("RX diagnostic source mismatch " + file)
+                    yield root + name, build, None
             vectors = None
         else:
             vectors = re.findall(r"^DIR_CASE seed=(\w+) status=(\w+)", cases.decode(), re.M)

@@ -158,6 +158,10 @@ class Scanner(unittest.TestCase):
         self.assertEqual({k for k,test,status,v in results if test.startswith('RX64')},rx)
         self.assertTrue(all(v=='variant' for k,test,status,v in results))
         self.assertFalse(any(data['items'][k]['state']=='covered' for k in rx|hbf))
+        kv009={(key,*r[4:7]) for key,item in data['items'].items()
+               for r in item['results'] if r[2]=='2026-12-31-evtbnd'}
+        self.assertEqual(kv009,{(key,'KV-009 · '+tool,'pass','variant')
+                                for key in rx for tool in ('Verilator','XSim','KV260')})
         self.assertFalse(any(p.startswith('runs/2026-12-31-') for _,p,_ in data['unmapped']))
 
     def test_probe_and_patch_digest_mismatches_fail_closed(self):
@@ -171,6 +175,12 @@ class Scanner(unittest.TestCase):
             repo=Bundle()
             repo.bad='runs/2026-12-31-direct/'+name
             with self.subTest(file=name),self.assertRaises(ValueError):
+                list(v8.candidate_files(repo))
+
+        for name in ('build.tcl','probe.sv','test.sv','kv260_probe.v','test_probe.c'):
+            repo=Bundle()
+            repo.bad='runs/2026-12-31-evtbnd/fpga/'+name
+            with self.subTest(file=name),self.assertRaisesRegex(ValueError,'RX diagnostic source mismatch'):
                 list(v8.candidate_files(repo))
 
     def test_published_data_matches_all_destinations(self):

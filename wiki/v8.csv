@@ -25,9 +25,9 @@ UCIE-AOUERR,unchanged,0,0,UCIe,proposal,blocked,,0,0,0
 UCIE-AXI,unchanged,0,0,UCIe,proposal,blocked,,0,0,0
 UCIE-BER,unchanged,0,0,UCIe,proposal,blocked,,0,0,0
 UCIE-BUMP,unchanged,0,0,UCIe,proposal,blocked,,0,0,0
-UCIE-CANCEL,review,0,0,UCIe,proposal,planned,,5,2,0
+UCIE-CANCEL,review,0,0,UCIe,proposal,planned,,20,5,0
 UCIE-CLOCK,unchanged,0,0,UCIe,proposal,blocked,,0,0,0
-UCIE-CRC,review,0,0,UCIe,proposal,planned,,5,2,0
+UCIE-CRC,review,0,0,UCIe,proposal,planned,,20,5,0
 UCIE-CSR,unchanged,0,0,UCIe,proposal,planned,,0,0,0
 UCIE-DISC,unchanged,0,0,UCIe,proposal,blocked,,0,0,0
 UCIE-ENUM,unchanged,0,0,UCIe,proposal,conditional,,0,0,0
@@ -35,7 +35,7 @@ UCIE-FDI,unchanged,0,0,UCIe,proposal,planned,,0,0,0
 UCIE-FORMAT,unchanged,0,0,UCIe,proposal,planned,,0,0,0
 UCIE-GATE,review,0,0,UCIe,proposal,blocked,,2,2,0
 UCIE-GOLD,unchanged,0,0,UCIe,proposal,blocked,,0,0,0
-UCIE-HDR,review,0,0,UCIe,proposal,planned,,5,2,0
+UCIE-HDR,review,0,0,UCIe,proposal,planned,,20,5,0
 UCIE-LANE,unchanged,0,0,UCIe,proposal,planned,,0,0,0
 UCIE-LOG,unchanged,0,0,UCIe,proposal,planned,,0,0,0
 UCIE-LOSS,unchanged,0,0,UCIe,proposal,blocked,,0,0,0
@@ -246,7 +246,7 @@ tsv/T27,unchanged,0,1,TSV,baseline,gap,,0,0,0
 tsv/T28,unchanged,0,1,TSV,baseline,gap,,0,0,0
 ucie/1004,unchanged,4,0,UCIe,baseline,pass,,0,0,0
 ucie/1012,unchanged,0,1,UCIe,baseline,gap,,0,0,0
-ucie/1014,required,3,0,UCIe,baseline,pass,1,5,2,3
+ucie/1014,required,3,0,UCIe,baseline,pass,1,20,5,3
 ucie/1064,required,1,0,UCIe,baseline,blocked,1,2,2,1
 ucie/1314,unchanged,4,0,UCIe,baseline,pass,,0,0,0
 ucie/3357,unchanged,6,0,UCIe,baseline,pass,,0,0,0
@@ -259,5 +259,5 @@ ucie/3366.5,unchanged,0,1,UCIe,baseline,gap,,0,0,0
 ucie/971,unchanged,6,0,UCIe,baseline,pass,,0,0,0
 ucie/995,unchanged,4,0,UCIe,baseline,pass,,0,0,0
 ucie/999,unchanged,3,0,UCIe,baseline,pass,,0,0,0
-ucie/999_2,required,6,0,UCIe,baseline,pass,1,5,2,6
+ucie/999_2,required,6,0,UCIe,baseline,pass,1,20,5,6
 ucie/999_3,unchanged,1,0,UCIe,baseline,gap,,0,0,0

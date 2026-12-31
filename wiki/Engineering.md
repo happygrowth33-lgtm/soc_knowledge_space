@@ -2,7 +2,9 @@
 
 [RTL comparison](../engineering.html#rtl/both) · [IP trace](../engineering.html#req/need/retry) · [Latest report](V10.md) · [SQL](../db/engineering_queries.sql) · [Engineering schema](../db/engineering.sql)
 
-Start with the [P0 report](P0.md), [KV-005](../runs/2026-12-31-tile/README.md) and [KV-006](../runs/2026-12-31-tileq/README.md). Use `eng_p0` for the latest campaign, `eng_p0_path` for timing endpoints, `eng_p0_power` for vectorless estimates and `eng_die_assembly` for the current hierarchy. The diagnostic builds `kv260-tile` and `kv260-tileq` have different bitstreams and reference vectors. Compare `eng_latest_corner` with the first measurement before quoting historical slack. Use `eng_candidate_delta` for RTL changes and `eng_gds_delta` for same-netlist routing work.
+Start with the [RX, directory and channel results](ChannelECO.md) and [board coverage by requirement](FPGA.md). The latest campaign includes [KV-007](../runs/2026-12-31-duoq/README.md), [KV-008](../runs/2026-12-31-tagq/README.md) and [KV-009](../runs/2026-12-31-evtbnd/README.md). Use `eng_p0` filtered by `campaign='ECO5'` for the 26 new block layouts, `eng_p0_path` for timing endpoints and `eng_p0_power` for vectorless estimates. Use `eng_channel_layout` for the current partial GDS, `eng_channel_grt` for completed global trials and `eng_channel_stop` for stopped trials.
+
+The [prior campaign](P0.md) records [KV-005](../runs/2026-12-31-tile/README.md) and [KV-006](../runs/2026-12-31-tileq/README.md). The diagnostic builds `kv260-tile` and `kv260-tileq` have different bitstreams and reference vectors. Compare `eng_latest_corner` with the first measurement before quoting historical slack. Use `eng_candidate_delta` for RTL changes and `eng_gds_delta` for same-netlist routing work.
 
 ## What makes two results comparable?
 
