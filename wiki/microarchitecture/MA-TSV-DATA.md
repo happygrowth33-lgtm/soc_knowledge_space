@@ -28,7 +28,7 @@ Other plans · [MA-COMMAND](MA-COMMAND.md) · [MA-WR-PROG](MA-WR-PROG.md)
 
 **RTL Implementation** · full · [rtl/hbf/hbf_cmd.sv L182](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_cmd.sv#L182) · [rtl/hbf/hbf_cmd.sv L199](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_cmd.sv#L199)
 
-**Verification** · [V-nand-N02](../trace/V-nand-N02.md) · pass · 2/2 criteria passed · 6 evidence records · [Revalidation · unchanged](../../sdd.html#nand/N02)
+**Verification** · [V-nand-N02](../trace/V-nand-N02.md) · pass · 2/2 criteria passed · 6 evidence records · [Revalidation · review](../../sdd.html#nand/N02)
 
 - all.held_back · [held_back](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/92dd1d8558c73d1dc5f15be883d966d068b454da/ontology/mapping/mapwork/ac/runs/storage.json) · pass · evaluated under nand/N02
 - all.traffic · [traffic](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/92dd1d8558c73d1dc5f15be883d966d068b454da/ontology/mapping/mapwork/ac/runs/storage.json) · pass · evaluated under nand/N02
@@ -55,7 +55,7 @@ Other plans · [MA-CORE](MA-CORE.md) · [MA-READ-SENSE](MA-READ-SENSE.md) · [MA
 
 **RTL Implementation** · full · [rtl/hbf/hbf_die_chain.sv L75](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_die_chain.sv#L75) · [rtl/hbf/hbf_die_chain.sv L87](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_die_chain.sv#L87) · [rtl/hbf/hbf_die_pins.sv L66](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_die_pins.sv#L66) · [rtl/hbf/hbf_die_pins.sv L74](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_die_pins.sv#L74)
 
-**Verification** · [V-tsv-T01](../trace/V-tsv-T01.md) · pass · 1/1 criteria passed · 1 evidence records · [Revalidation · unchanged](../../sdd.html#tsv/T01)
+**Verification** · [V-tsv-T01](../trace/V-tsv-T01.md) · pass · 1/1 criteria passed · 1 evidence records · [Revalidation · review](../../sdd.html#tsv/T01)
 
 - vertical.walking · [walking](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/92dd1d8558c73d1dc5f15be883d966d068b454da/ontology/mapping/mapwork/ac/runs/storage.json) · pass · evaluated under tsv/T01
 
@@ -83,7 +83,7 @@ Other plans · [MA-COMMAND](MA-COMMAND.md)
 
 **RTL Implementation** · full · [rtl/hbf/hbf_die_chain.sv L103](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_die_chain.sv#L103) · [rtl/hbf/hbf_die_pins.sv L61](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_die_pins.sv#L61)
 
-**Verification** · [V-tsv-T02](../trace/V-tsv-T02.md) · pass · 1/1 criteria passed · 1 evidence records · [Revalidation · unchanged](../../sdd.html#tsv/T02)
+**Verification** · [V-tsv-T02](../trace/V-tsv-T02.md) · pass · 1/1 criteria passed · 1 evidence records · [Revalidation · review](../../sdd.html#tsv/T02)
 
 - vertical.stalls · [stalls](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/92dd1d8558c73d1dc5f15be883d966d068b454da/ontology/mapping/mapwork/ac/runs/storage.json) · pass · evaluated under tsv/T02
 
@@ -111,7 +111,7 @@ Other plans · [MA-START](MA-START.md)
 
 **RTL Implementation** · full · [rtl/hbf/hbf_die_chain.sv L94](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_die_chain.sv#L94) · [rtl/hbf/hbf_die_chain.sv L97](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_die_chain.sv#L97) · [rtl/hbf/hbf_die_pins.sv L64](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_die_pins.sv#L64)
 
-**Verification** · [V-tsv-T03](../trace/V-tsv-T03.md) · pass · 1/1 criteria passed · 1 evidence records · [Revalidation · unchanged](../../sdd.html#tsv/T03)
+**Verification** · [V-tsv-T03](../trace/V-tsv-T03.md) · pass · 1/1 criteria passed · 1 evidence records · [Revalidation · review](../../sdd.html#tsv/T03)
 
 - vertical.reset · [reset](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/92dd1d8558c73d1dc5f15be883d966d068b454da/ontology/mapping/mapwork/ac/runs/storage.json) · pass · evaluated under tsv/T03
 

@@ -26,7 +26,7 @@ Check the reset and initialization sequence for every die before the first data 
 
 **RTL Implementation** · full · [rtl/hbf/hbf_boot.sv L390](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_boot.sv#L390) · [rtl/hbf/hbf_boot.sv L393](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_boot.sv#L393)
 
-**Verification** · [V-nand-N10](../trace/V-nand-N10.md) · pass · 2/2 criteria passed · 2 evidence records · [Revalidation · unchanged](../../sdd.html#nand/N10)
+**Verification** · [V-nand-N10](../trace/V-nand-N10.md) · pass · 2/2 criteria passed · 2 evidence records · [Revalidation · review](../../sdd.html#nand/N10)
 
 - boot.first_start · [first_start](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/92dd1d8558c73d1dc5f15be883d966d068b454da/ontology/mapping/mapwork/ac/runs/storage.json) · pass · evaluated under nand/N10
 - boot.reset_beside_a_command · [reset_beside_a_command](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/92dd1d8558c73d1dc5f15be883d966d068b454da/ontology/mapping/mapwork/ac/runs/storage.json) · pass · evaluated under nand/N10
@@ -49,7 +49,7 @@ Initialize the core dies and rebuild the required mapping state. Keep user traff
 
 **RTL Implementation** · partial · [rtl/hbf/hbf_boot.sv L410](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_boot.sv#L410) · [rtl/hbf/hbf_boot.sv L614](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_boot.sv#L614)
 
-**Verification** · [V-hbf-nand_init](../trace/V-hbf-nand_init.md) · gap · 2/10 criteria passed · 2 evidence records · [Revalidation · unchanged](../../sdd.html#need/nand_init)
+**Verification** · [V-hbf-nand_init](../trace/V-hbf-nand_init.md) · gap · 2/10 criteria passed · 2 evidence records · [Revalidation · review](../../sdd.html#need/nand_init)
 
 - clause/nand_init_3094 · [test/tb/hbf_csr/test_route.py::not_ready](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/92dd1d8558c73d1dc5f15be883d966d068b454da/results/hbf_csr_tests.json) · pass · evaluated under need/nand_init
 - clause/nand_init_3607 · [test/tb/hbf_die/test_rst.py::test_rst_heat](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/92dd1d8558c73d1dc5f15be883d966d068b454da/results/hbf_die_tests.json) · pass · evaluated under need/nand_init
@@ -170,7 +170,7 @@ Other plans · [MA-TSV-DATA](MA-TSV-DATA.md)
 
 **RTL Implementation** · full · [rtl/hbf/hbf_die_chain.sv L94](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_die_chain.sv#L94) · [rtl/hbf/hbf_die_chain.sv L97](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_die_chain.sv#L97) · [rtl/hbf/hbf_die_pins.sv L64](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_die_pins.sv#L64)
 
-**Verification** · [V-tsv-T03](../trace/V-tsv-T03.md) · pass · 1/1 criteria passed · 1 evidence records · [Revalidation · unchanged](../../sdd.html#tsv/T03)
+**Verification** · [V-tsv-T03](../trace/V-tsv-T03.md) · pass · 1/1 criteria passed · 1 evidence records · [Revalidation · review](../../sdd.html#tsv/T03)
 
 - vertical.reset · [reset](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/92dd1d8558c73d1dc5f15be883d966d068b454da/ontology/mapping/mapwork/ac/runs/storage.json) · pass · evaluated under tsv/T03
 

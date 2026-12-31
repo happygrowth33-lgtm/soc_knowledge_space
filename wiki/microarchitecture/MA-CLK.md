@@ -76,7 +76,7 @@ Check each strap combination and compare the reported identity with the physical
 
 **RTL Implementation** · partial · [rtl/hbf/hbf_aon.sv L132](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_aon.sv#L132) · [rtl/hbf/hbf_base_die.sv L43](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_base_die.sv#L43)
 
-**Verification** · [V-sys-S07](../trace/V-sys-S07.md) · gap · 0/1 criteria passed · 0 evidence records · [Revalidation · unchanged](../../sdd.html#sys/S07)
+**Verification** · [V-sys-S07](../trace/V-sys-S07.md) · gap · 0/1 criteria passed · 0 evidence records · [Revalidation · review](../../sdd.html#sys/S07)
 
 **PnR** · Physical scope for this IP
 

@@ -28,7 +28,7 @@ Other plans · [MA-UPDATE](MA-UPDATE.md)
 
 **RTL Implementation** · full · [rtl/hbf/hbf_csr.sv L361](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_csr.sv#L361) · [rtl/hbf/hbf_csr_job.sv L147](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_csr_job.sv#L147)
 
-**Verification** · [V-hbf-admin_erase](../trace/V-hbf-admin_erase.md) · pass · 9/9 criteria passed · 14 evidence records · [Revalidation · unchanged](../../sdd.html#need/admin_erase)
+**Verification** · [V-hbf-admin_erase](../trace/V-hbf-admin_erase.md) · pass · 9/9 criteria passed · 14 evidence records · [Revalidation · review](../../sdd.html#need/admin_erase)
 
 - clause/admin_erase_1586 · [test/tb/hbf_blk/test_hbf_blk.py::jobs](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/92dd1d8558c73d1dc5f15be883d966d068b454da/results/hbf_blk_tests.json) · pass · evaluated under need/admin_erase
 - clause/admin_erase_1586 · [test/tb/hbf_csr/test_cmd.py::erase](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/92dd1d8558c73d1dc5f15be883d966d068b454da/results/hbf_csr_tests.json) · pass · evaluated under need/admin_erase
@@ -66,7 +66,7 @@ Other plans · [MA-ADMIN](MA-ADMIN.md)
 
 **RTL Implementation** · full · [rtl/hbf/hbf_csr.sv L397](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_csr.sv#L397) · [rtl/hbf/hbf_csr_regs.sv L132](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_csr_regs.sv#L132)
 
-**Verification** · [V-hbf-admin_reg](../trace/V-hbf-admin_reg.md) · gap · 5/6 criteria passed · 7 evidence records · [Revalidation · unchanged](../../sdd.html#need/admin_reg)
+**Verification** · [V-hbf-admin_reg](../trace/V-hbf-admin_reg.md) · gap · 5/6 criteria passed · 7 evidence records · [Revalidation · review](../../sdd.html#need/admin_reg)
 
 - clause/admin_reg_1627 · [test/tb/hbf_csr/test_cmd.py::nobody_answers](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/92dd1d8558c73d1dc5f15be883d966d068b454da/results/hbf_csr_tests.json) · pass · evaluated under need/admin_reg
 - clause/admin_reg_1933 · [test/tb/hbf_csr/test_regs.py::after_reset](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/92dd1d8558c73d1dc5f15be883d966d068b454da/results/hbf_csr_tests.json) · pass · evaluated under need/admin_reg

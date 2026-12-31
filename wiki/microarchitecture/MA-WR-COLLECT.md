@@ -26,7 +26,7 @@ Program a complete page once. If the timer expires before the last fragment arri
 
 **RTL Implementation** · full · [rtl/hbf/hbf_wr_dir.sv L180](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_wr_dir.sv#L180) · [rtl/hbf/hbf_wr_dir.sv L190](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_wr_dir.sv#L190)
 
-**Verification** · [V-hbf-collect](../trace/V-hbf-collect.md) · pass · 8/8 criteria passed · 11 evidence records · [Revalidation · unchanged](../../sdd.html#need/collect)
+**Verification** · [V-hbf-collect](../trace/V-hbf-collect.md) · pass · 8/8 criteria passed · 11 evidence records · [Revalidation · review](../../sdd.html#need/collect)
 
 - clause/collect_2270 · [test/tb/hbf_wr/test_hbf_wr.py::limit](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/92dd1d8558c73d1dc5f15be883d966d068b454da/ontology/mapping/generated/code/checks/write.xml) · pass · evaluated under need/collect
 - clause/collect_2270 · [test/tb/hbf_wr/test_hbf_wr.py::storm_plain](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/92dd1d8558c73d1dc5f15be883d966d068b454da/ontology/mapping/generated/code/checks/write.xml) · pass · evaluated under need/collect
@@ -60,7 +60,7 @@ Fill the available slots, reject the next page with 0x4 and check that a complet
 
 **RTL Implementation** · full · [rtl/hbf/hbf_csr_regs.sv L231](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_csr_regs.sv#L231) · [rtl/hbf/hbf_wr_dir.sv L649](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_wr_dir.sv#L649)
 
-**Verification** · [V-hbf-pending](../trace/V-hbf-pending.md) · gap · 6/7 criteria passed · 9 evidence records · [Revalidation · unchanged](../../sdd.html#need/pending)
+**Verification** · [V-hbf-pending](../trace/V-hbf-pending.md) · gap · 6/7 criteria passed · 9 evidence records · [Revalidation · review](../../sdd.html#need/pending)
 
 - clause/pending_2280 · [test/tb/hbf_wr/test_hbf_wr.py::limit_small](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/92dd1d8558c73d1dc5f15be883d966d068b454da/ontology/mapping/generated/code/checks/write.xml) · pass · evaluated under need/pending
 - clause/pending_2280 · [test/tb/hbf_wr/test_hbf_wr.py::storm_settings](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/92dd1d8558c73d1dc5f15be883d966d068b454da/ontology/mapping/generated/code/checks/write.xml) · pass · evaluated under need/pending
@@ -95,7 +95,7 @@ Other plans · [MA-CHANNEL](MA-CHANNEL.md) · [MA-ADMIN](MA-ADMIN.md) · [MA-LIN
 
 **RTL Implementation** · full · [rtl/hbf/hbf_route.sv L270](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_route.sv#L270) · [rtl/hbf/hbf_route.sv L386](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_route.sv#L386) · [rtl/hbf/hbf_wr_ans.sv L389](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_wr_ans.sv#L389)
 
-**Verification** · [V-hbf-types](../trace/V-hbf-types.md) · gap · 6/7 criteria passed · 7 evidence records · [Revalidation · unchanged](../../sdd.html#need/types)
+**Verification** · [V-hbf-types](../trace/V-hbf-types.md) · gap · 6/7 criteria passed · 7 evidence records · [Revalidation · review](../../sdd.html#need/types)
 
 - clause/types_1379 · [test/tb/hbf_csr/test_route.py::flash_alone](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/92dd1d8558c73d1dc5f15be883d966d068b454da/results/hbf_csr_tests.json) · pass · evaluated under need/types
 - clause/types_1380 · [test/tb/hbf_csr/test_cmd.py::unknown](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/92dd1d8558c73d1dc5f15be883d966d068b454da/results/hbf_csr_tests.json) · pass · evaluated under need/types
@@ -125,7 +125,7 @@ Assemble aligned 64-byte to 4 KiB fragments into a single page. Reject bad addre
 
 **RTL Implementation** · partial · [rtl/hbf/hbf_wr_dir.sv L190](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_wr_dir.sv#L190) · [rtl/hbf/hbf_wr_in.sv L105](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_wr_in.sv#L105)
 
-**Verification** · [V-hbf-write_sizes](../trace/V-hbf-write_sizes.md) · gap · 6/9 criteria passed · 8 evidence records · [Revalidation · unchanged](../../sdd.html#need/write_sizes)
+**Verification** · [V-hbf-write_sizes](../trace/V-hbf-write_sizes.md) · gap · 6/9 criteria passed · 8 evidence records · [Revalidation · review](../../sdd.html#need/write_sizes)
 
 - clause/write_sizes_2270 · [test/tb/hbf_wr/test_hbf_wr.py::singles](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/92dd1d8558c73d1dc5f15be883d966d068b454da/ontology/mapping/generated/code/checks/write.xml) · pass · evaluated under need/write_sizes
 - clause/write_sizes_2270_3 · [test/tb/hbf_wr/test_hbf_wr.py::singles](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/92dd1d8558c73d1dc5f15be883d966d068b454da/ontology/mapping/generated/code/checks/write.xml) · pass · evaluated under need/write_sizes

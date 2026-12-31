@@ -46,7 +46,7 @@ Other plans · [MA-TEST](MA-TEST.md)
 
 **RTL Implementation** · full · [rtl/hbf/hbf_csr_regs.sv L252](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_csr_regs.sv#L252) · [rtl/hbf/hbf_csr_regs.sv L253](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_csr_regs.sv#L253)
 
-**Verification** · [V-sys-S16](../trace/V-sys-S16.md) · pass · 1/1 criteria passed · 3 evidence records · [Revalidation · unchanged](../../sdd.html#sys/S16)
+**Verification** · [V-sys-S16](../trace/V-sys-S16.md) · pass · 1/1 criteria passed · 3 evidence records · [Revalidation · review](../../sdd.html#sys/S16)
 
 - clause/mmio_3770 · [test/tb/hbf_csr/test_regs.py::things_that_happen](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/92dd1d8558c73d1dc5f15be883d966d068b454da/results/hbf_csr_tests.json) · pass · evaluated under need/mmio
 - clause/mmio_3770 · [test/tb/hbf_die/test_review_rst.py::test_review_100mhz](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/92dd1d8558c73d1dc5f15be883d966d068b454da/results/hbf_die_tests.json) · pass · evaluated under need/mmio
@@ -70,7 +70,7 @@ Exercise all documented control paths and verify that a disabled test port remai
 
 **RTL Implementation** · partial · [rtl/hbf/hbf_csr_regs.sv L253](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_csr_regs.sv#L253)
 
-**Verification** · [V-sys-S17](../trace/V-sys-S17.md) · gap · 0/1 criteria passed · 0 evidence records · [Revalidation · unchanged](../../sdd.html#sys/S17)
+**Verification** · [V-sys-S17](../trace/V-sys-S17.md) · gap · 0/1 criteria passed · 0 evidence records · [Revalidation · review](../../sdd.html#sys/S17)
 
 **PnR** · Physical scope for this IP
 

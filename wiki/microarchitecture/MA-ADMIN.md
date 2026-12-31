@@ -26,7 +26,7 @@ A supported setting must read back correctly. Reject unsupported values and pres
 
 **RTL Implementation** · full · [rtl/hbf/hbf_csr.sv L349](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_csr.sv#L349) · [rtl/hbf/hbf_csr.sv L355](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_csr.sv#L355)
 
-**Verification** · [V-hbf-admin_feature](../trace/V-hbf-admin_feature.md) · pass · 6/6 criteria passed · 7 evidence records · [Revalidation · unchanged](../../sdd.html#need/admin_feature)
+**Verification** · [V-hbf-admin_feature](../trace/V-hbf-admin_feature.md) · pass · 6/6 criteria passed · 7 evidence records · [Revalidation · review](../../sdd.html#need/admin_feature)
 
 - clause/admin_feature_1488 · [test/tb/hbf_csr/test_cmd.py::unknown](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/92dd1d8558c73d1dc5f15be883d966d068b454da/results/hbf_csr_tests.json) · pass · evaluated under need/admin_feature
 - clause/admin_feature_1495 · [test/tb/hbf_csr/test_cmd.py::random_commands](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/92dd1d8558c73d1dc5f15be883d966d068b454da/results/hbf_csr_tests.json) · pass · evaluated under need/admin_feature
@@ -56,7 +56,7 @@ Other plans · [MA-ER-SEC](MA-ER-SEC.md)
 
 **RTL Implementation** · full · [rtl/hbf/hbf_csr.sv L397](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_csr.sv#L397) · [rtl/hbf/hbf_csr_regs.sv L132](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_csr_regs.sv#L132)
 
-**Verification** · [V-hbf-admin_reg](../trace/V-hbf-admin_reg.md) · gap · 5/6 criteria passed · 7 evidence records · [Revalidation · unchanged](../../sdd.html#need/admin_reg)
+**Verification** · [V-hbf-admin_reg](../trace/V-hbf-admin_reg.md) · gap · 5/6 criteria passed · 7 evidence records · [Revalidation · review](../../sdd.html#need/admin_reg)
 
 - clause/admin_reg_1627 · [test/tb/hbf_csr/test_cmd.py::nobody_answers](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/92dd1d8558c73d1dc5f15be883d966d068b454da/results/hbf_csr_tests.json) · pass · evaluated under need/admin_reg
 - clause/admin_reg_1933 · [test/tb/hbf_csr/test_regs.py::after_reset](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/92dd1d8558c73d1dc5f15be883d966d068b454da/results/hbf_csr_tests.json) · pass · evaluated under need/admin_reg
@@ -85,7 +85,7 @@ Read the always-on registers before and after power transitions. Check which val
 
 **RTL Implementation** · full · [rtl/hbf/hbf_aon.sv L124](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_aon.sv#L124) · [rtl/hbf/hbf_aon.sv L160](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_aon.sv#L160)
 
-**Verification** · [V-hbf-always_on](../trace/V-hbf-always_on.md) · gap · 1/9 criteria passed · 1 evidence records · [Revalidation · unchanged](../../sdd.html#need/always_on)
+**Verification** · [V-hbf-always_on](../trace/V-hbf-always_on.md) · gap · 1/9 criteria passed · 1 evidence records · [Revalidation · review](../../sdd.html#need/always_on)
 
 - clause/always_on_2926 · [test/tb/hbf_csr/test_regs.py::always_on](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/92dd1d8558c73d1dc5f15be883d966d068b454da/results/hbf_csr_tests.json) · pass · evaluated under need/always_on
 
@@ -107,7 +107,7 @@ Check register addresses, reset values, read and write permissions, reserved bit
 
 **RTL Implementation** · full · [rtl/hbf/hbf_csr.sv L514](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_csr.sv#L514) · [rtl/hbf/hbf_csr_regs.sv L132](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_csr_regs.sv#L132) · [rtl/hbf/hbf_csr_regs.sv L228](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_csr_regs.sv#L228)
 
-**Verification** · [V-hbf-mmio](../trace/V-hbf-mmio.md) · pass · 15/15 criteria passed · 38 evidence records · [Revalidation · unchanged](../../sdd.html#need/mmio)
+**Verification** · [V-hbf-mmio](../trace/V-hbf-mmio.md) · pass · 15/15 criteria passed · 38 evidence records · [Revalidation · review](../../sdd.html#need/mmio)
 
 - clause/mmio_2882 · [test/tb/hbf_csr/test_regs.py::after_reset](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/92dd1d8558c73d1dc5f15be883d966d068b454da/results/hbf_csr_tests.json) · pass · evaluated under need/mmio
 - clause/mmio_2882 · [test/tb/hbf_csr/test_regs.py::every_bit](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/92dd1d8558c73d1dc5f15be883d966d068b454da/results/hbf_csr_tests.json) · pass · evaluated under need/mmio
@@ -154,7 +154,7 @@ Check the channel and address of every request. Return errors and completions in
 
 **RTL Implementation** · partial · [rtl/hbf/hbf_sbreg.sv L113](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_sbreg.sv#L113) · [rtl/hbf/hbf_sbreg.sv L259](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_sbreg.sv#L259)
 
-**Verification** · [V-hbf-sideband](../trace/V-hbf-sideband.md) · gap · 2/5 criteria passed · 2 evidence records · [Revalidation · unchanged](../../sdd.html#need/sideband)
+**Verification** · [V-hbf-sideband](../trace/V-hbf-sideband.md) · gap · 2/5 criteria passed · 2 evidence records · [Revalidation · review](../../sdd.html#need/sideband)
 
 - clause/sideband_2598 · [test/tb/hbf_die/test_parts.py::test_parts_sideband](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/92dd1d8558c73d1dc5f15be883d966d068b454da/results/hbf_die_tests.json) · pass · evaluated under need/sideband
 - clause/sideband_2619 · [test/tb/hbf_die/test_parts.py::test_parts_sideband](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/92dd1d8558c73d1dc5f15be883d966d068b454da/results/hbf_die_tests.json) · pass · evaluated under need/sideband
@@ -181,7 +181,7 @@ Other plans · [MA-CHANNEL](MA-CHANNEL.md) · [MA-LINK-DATA](MA-LINK-DATA.md) ·
 
 **RTL Implementation** · full · [rtl/hbf/hbf_route.sv L270](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_route.sv#L270) · [rtl/hbf/hbf_route.sv L386](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_route.sv#L386) · [rtl/hbf/hbf_wr_ans.sv L389](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_wr_ans.sv#L389)
 
-**Verification** · [V-hbf-types](../trace/V-hbf-types.md) · gap · 6/7 criteria passed · 7 evidence records · [Revalidation · unchanged](../../sdd.html#need/types)
+**Verification** · [V-hbf-types](../trace/V-hbf-types.md) · gap · 6/7 criteria passed · 7 evidence records · [Revalidation · review](../../sdd.html#need/types)
 
 - clause/types_1379 · [test/tb/hbf_csr/test_route.py::flash_alone](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/92dd1d8558c73d1dc5f15be883d966d068b454da/results/hbf_csr_tests.json) · pass · evaluated under need/types
 - clause/types_1380 · [test/tb/hbf_csr/test_cmd.py::unknown](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/92dd1d8558c73d1dc5f15be883d966d068b454da/results/hbf_csr_tests.json) · pass · evaluated under need/types

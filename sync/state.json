@@ -4,9 +4,9 @@
   "design": "f0e64d1a6594a4ac05ab8563576757c5aaadecaa24725732d8bfadb853380c20",
   "knowledge": "f0e64d1a6594a4ac05ab8563576757c5aaadecaa24725732d8bfadb853380c20"
  },
- "fingerprint": "b028e4d632cb343f726a99ea57f126d491e291eac63447f6dc165b193104025f",
+ "fingerprint": "bc12b90e32bd60431835ec2e9f6e09879c2839a5fb66f878219f9c94110736b5",
  "inputs": {
-  "design": "92dd1d8558c73d1dc5f15be883d966d068b454da",
+  "design": "adbdae87028454664a39f33ec55fdc32b1b54b9e",
   "knowledge": "ce37bcb81f7279b05de933ced81bda1506d6cf5d"
  },
  "items": {
@@ -12496,10 +12496,10 @@
  },
  "mismatches": [],
  "sources": {
-  "design": "92dd1d8558c73d1dc5f15be883d966d068b454da",
+  "design": "adbdae87028454664a39f33ec55fdc32b1b54b9e",
   "knowledge": "24892494b3c86edcfa4c68e5dca013cdd7625459"
  },
- "synced_at": "2026-12-31T03:01:06+00:00",
- "v8": "281adcb0f7795eb13a94231827ef09fdcb8fda08cdf55b5c71e4472917021e4f",
+ "synced_at": "2026-12-31T14:16:47+00:00",
+ "v8": "7a2144e8f4599f221554c07b373ca0d813a91d92b9777af90ad4ab1c7e7d0bdd",
  "version": "8.1"
 }

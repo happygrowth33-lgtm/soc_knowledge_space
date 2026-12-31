@@ -128,7 +128,7 @@ Other plans · [MA-LINK-STATE](MA-LINK-STATE.md)
 
 **RTL Implementation** · full · [rtl/ucie/ucie_adapter_lsm.sv L252](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/ucie/ucie_adapter_lsm.sv#L252) · [rtl/ucie/ucie_adapter_pkg.sv L178](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/ucie/ucie_adapter_pkg.sv#L178) · [rtl/ucie/ucie_adapter_pkg.sv L182](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/ucie/ucie_adapter_pkg.sv#L182)
 
-**Verification** · [V-ucie-995](../trace/V-ucie-995.md) · pass · 1/1 criteria passed · 4 evidence records · [Revalidation · unchanged](../../sdd.html#ucie/995)
+**Verification** · [V-ucie-995](../trace/V-ucie-995.md) · pass · 1/1 criteria passed · 4 evidence records · [Revalidation · review](../../sdd.html#ucie/995)
 
 - clause/ucie_995 · [bring_up](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/92dd1d8558c73d1dc5f15be883d966d068b454da/ontology/mapping/mapwork/ac/runs/func.json) · pass · evaluated under ucie/995
 - clause/ucie_995 · [no_answer](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/92dd1d8558c73d1dc5f15be883d966d068b454da/ontology/mapping/mapwork/ac/runs/format6.json) · pass · evaluated under ucie/995

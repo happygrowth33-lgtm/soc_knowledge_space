@@ -28,7 +28,7 @@ Other plans · [MA-THERM](MA-THERM.md)
 
 **RTL Implementation** · partial · [rtl/hbf/hbf_aon.sv L193](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_aon.sv#L193) · [rtl/hbf/hbf_therm.sv L89](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_therm.sv#L89)
 
-**Verification** · [V-hbf-cattrip](../trace/V-hbf-cattrip.md) · gap · 4/6 criteria passed · 15 evidence records · [Revalidation · unchanged](../../sdd.html#need/cattrip)
+**Verification** · [V-hbf-cattrip](../trace/V-hbf-cattrip.md) · gap · 4/6 criteria passed · 15 evidence records · [Revalidation · review](../../sdd.html#need/cattrip)
 
 - clause/cattrip_3133 · [test/tb/hbf_boot/test_hbf_therm.py::states](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/92dd1d8558c73d1dc5f15be883d966d068b454da/results/hbf_boot_tests.json) · pass · evaluated under need/cattrip
 - clause/cattrip_3133 · [test/tb/hbf_csr/test_regs.py::things_that_happen](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/92dd1d8558c73d1dc5f15be883d966d068b454da/results/hbf_csr_tests.json) · pass · evaluated under need/cattrip
@@ -58,7 +58,7 @@ Remove cooling under load and record the order of throttling, alarms and shutdow
 
 **RTL Implementation** · partial · [rtl/hbf/hbf_aon.sv L193](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_aon.sv#L193) · [rtl/hbf/hbf_therm.sv L112](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_therm.sv#L112)
 
-**Verification** · [V-sys-S13](../trace/V-sys-S13.md) · gap · 1/2 criteria passed · 1 evidence records · [Revalidation · unchanged](../../sdd.html#sys/S13)
+**Verification** · [V-sys-S13](../trace/V-sys-S13.md) · gap · 1/2 criteria passed · 1 evidence records · [Revalidation · review](../../sdd.html#sys/S13)
 
 - therm.closed_loop · [closed_loop](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/92dd1d8558c73d1dc5f15be883d966d068b454da/ontology/mapping/mapwork/ac/runs/storage.json) · pass · evaluated under sys/S13
 
@@ -85,7 +85,7 @@ Other plans · [MA-THERM](MA-THERM.md)
 
 **RTL Implementation** · partial · [rtl/hbf/hbf_aon.sv L183](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_aon.sv#L183) · [rtl/hbf/hbf_therm.sv L113](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_therm.sv#L113)
 
-**Verification** · [V-sys-S14](../trace/V-sys-S14.md) · gap · 1/2 criteria passed · 1 evidence records · [Revalidation · unchanged](../../sdd.html#sys/S14)
+**Verification** · [V-sys-S14](../trace/V-sys-S14.md) · gap · 1/2 criteria passed · 1 evidence records · [Revalidation · review](../../sdd.html#sys/S14)
 
 - therm.slow_sensor · [slow_sensor](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/92dd1d8558c73d1dc5f15be883d966d068b454da/ontology/mapping/mapwork/ac/runs/storage.json) · pass · evaluated under sys/S14
 

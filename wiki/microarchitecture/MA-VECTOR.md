@@ -26,7 +26,7 @@ Sweep the key spacing, dimensions, heads and selection count. Compare each ranke
 
 **RTL Implementation** · partial · [rtl/vec/block_topk.sv L76](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/vec/block_topk.sv#L76) · [rtl/vec/vec_score16.sv L21](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/vec/vec_score16.sv#L21)
 
-**Verification** · [V-npu-R6](../trace/V-npu-R6.md) · gap · 0/6 criteria passed · 0 evidence records · [Revalidation · unchanged](../../sdd.html#npu/R6)
+**Verification** · [V-npu-R6](../trace/V-npu-R6.md) · gap · 0/6 criteria passed · 0 evidence records · [Revalidation · review](../../sdd.html#npu/R6)
 
 **PnR** · Physical scope for this IP
 

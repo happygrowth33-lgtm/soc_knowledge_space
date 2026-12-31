@@ -28,7 +28,7 @@ Other plans · [MA-READ-SENSE](MA-READ-SENSE.md)
 
 **RTL Implementation** · full · [rtl/hbf/hbf_cmd.sv L145](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_cmd.sv#L145) · [rtl/hbf/hbf_cmd.sv L162](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_cmd.sv#L162) · [rtl/hbf/hbf_cmd.sv L227](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_cmd.sv#L227)
 
-**Verification** · [V-nand-N01](../trace/V-nand-N01.md) · pass · 2/2 criteria passed · 6 evidence records · [Revalidation · unchanged](../../sdd.html#nand/N01)
+**Verification** · [V-nand-N01](../trace/V-nand-N01.md) · pass · 2/2 criteria passed · 6 evidence records · [Revalidation · review](../../sdd.html#nand/N01)
 
 - all.every_cycle · [every_cycle](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/92dd1d8558c73d1dc5f15be883d966d068b454da/ontology/mapping/mapwork/ac/runs/storage.json) · pass · evaluated under nand/N01
 - all.traffic · [traffic](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/92dd1d8558c73d1dc5f15be883d966d068b454da/ontology/mapping/mapwork/ac/runs/storage.json) · pass · evaluated under nand/N01
@@ -55,7 +55,7 @@ Other plans · [MA-TSV-DATA](MA-TSV-DATA.md) · [MA-WR-PROG](MA-WR-PROG.md)
 
 **RTL Implementation** · full · [rtl/hbf/hbf_cmd.sv L182](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_cmd.sv#L182) · [rtl/hbf/hbf_cmd.sv L199](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_cmd.sv#L199)
 
-**Verification** · [V-nand-N02](../trace/V-nand-N02.md) · pass · 2/2 criteria passed · 6 evidence records · [Revalidation · unchanged](../../sdd.html#nand/N02)
+**Verification** · [V-nand-N02](../trace/V-nand-N02.md) · pass · 2/2 criteria passed · 6 evidence records · [Revalidation · review](../../sdd.html#nand/N02)
 
 - all.held_back · [held_back](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/92dd1d8558c73d1dc5f15be883d966d068b454da/ontology/mapping/mapwork/ac/runs/storage.json) · pass · evaluated under nand/N02
 - all.traffic · [traffic](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/92dd1d8558c73d1dc5f15be883d966d068b454da/ontology/mapping/mapwork/ac/runs/storage.json) · pass · evaluated under nand/N02
@@ -80,7 +80,7 @@ Measure the gap between accepted commands when the target is ready throughout th
 
 **RTL Implementation** · full · [rtl/hbf/hbf_cmd.sv L137](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_cmd.sv#L137) · [rtl/hbf/hbf_cmd.sv L185](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_cmd.sv#L185)
 
-**Verification** · [V-nand-N03](../trace/V-nand-N03.md) · pass · 2/2 criteria passed · 6 evidence records · [Revalidation · unchanged](../../sdd.html#nand/N03)
+**Verification** · [V-nand-N03](../trace/V-nand-N03.md) · pass · 2/2 criteria passed · 6 evidence records · [Revalidation · review](../../sdd.html#nand/N03)
 
 - all.every_cycle · [every_cycle](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/92dd1d8558c73d1dc5f15be883d966d068b454da/ontology/mapping/mapwork/ac/runs/storage.json) · pass · evaluated under nand/N03
 - all.one_by_one · [one_by_one](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/92dd1d8558c73d1dc5f15be883d966d068b454da/ontology/mapping/mapwork/ac/runs/storage.json) · pass · evaluated under nand/N03
@@ -107,7 +107,7 @@ Other plans · [MA-ER-AUTO](MA-ER-AUTO.md)
 
 **RTL Implementation** · full · [rtl/hbf/hbf_cmd.sv L26](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_cmd.sv#L26) · [rtl/hbf/hbf_cmd.sv L185](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_cmd.sv#L185) · [rtl/hbf/hbf_cmd.sv L196](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_cmd.sv#L196)
 
-**Verification** · [V-nand-N04](../trace/V-nand-N04.md) · pass · 2/2 criteria passed · 6 evidence records · [Revalidation · unchanged](../../sdd.html#nand/N04)
+**Verification** · [V-nand-N04](../trace/V-nand-N04.md) · pass · 2/2 criteria passed · 6 evidence records · [Revalidation · review](../../sdd.html#nand/N04)
 
 - all.never_shut_out · [never_shut_out](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/92dd1d8558c73d1dc5f15be883d966d068b454da/ontology/mapping/mapwork/ac/runs/storage.json) · pass · evaluated under nand/N04
 - all.reads_first · [reads_first](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/92dd1d8558c73d1dc5f15be883d966d068b454da/ontology/mapping/mapwork/ac/runs/storage.json) · pass · evaluated under nand/N04
@@ -132,7 +132,7 @@ Cover the delay between issuing a command and seeing its busy flag. Only one own
 
 **RTL Implementation** · full · [rtl/hbf/hbf_cmd.sv L244](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_cmd.sv#L244) · [rtl/hbf/hbf_cmd.sv L254](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_cmd.sv#L254)
 
-**Verification** · [V-nand-N05](../trace/V-nand-N05.md) · pass · 2/2 criteria passed · 6 evidence records · [Revalidation · unchanged](../../sdd.html#nand/N05)
+**Verification** · [V-nand-N05](../trace/V-nand-N05.md) · pass · 2/2 criteria passed · 6 evidence records · [Revalidation · review](../../sdd.html#nand/N05)
 
 - all.reset_of_the_core_dies · [reset_of_the_core_dies](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/92dd1d8558c73d1dc5f15be883d966d068b454da/ontology/mapping/mapwork/ac/runs/storage.json) · pass · evaluated under nand/N05
 - all.traffic · [traffic](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/92dd1d8558c73d1dc5f15be883d966d068b454da/ontology/mapping/mapwork/ac/runs/storage.json) · pass · evaluated under nand/N05
@@ -159,7 +159,7 @@ Other plans · [MA-READ-SENSE](MA-READ-SENSE.md)
 
 **RTL Implementation** · full · [rtl/hbf/hbf_cmd.sv L183](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_cmd.sv#L183) · [rtl/hbf/hbf_cmd.sv L194](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_cmd.sv#L194)
 
-**Verification** · [V-nand-N06](../trace/V-nand-N06.md) · pass · 2/2 criteria passed · 6 evidence records · [Revalidation · unchanged](../../sdd.html#nand/N06)
+**Verification** · [V-nand-N06](../trace/V-nand-N06.md) · pass · 2/2 criteria passed · 6 evidence records · [Revalidation · review](../../sdd.html#nand/N06)
 
 - all.every_cycle · [every_cycle](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/92dd1d8558c73d1dc5f15be883d966d068b454da/ontology/mapping/mapwork/ac/runs/storage.json) · pass · evaluated under nand/N06
 - all.held_back · [held_back](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/92dd1d8558c73d1dc5f15be883d966d068b454da/ontology/mapping/mapwork/ac/runs/storage.json) · pass · evaluated under nand/N06
@@ -184,7 +184,7 @@ Let the boot engine finish its last command before the normal scheduler takes ov
 
 **RTL Implementation** · full · [rtl/hbf/hbf_cmd.sv L143](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_cmd.sv#L143) · [rtl/hbf/hbf_cmd.sv L170](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_cmd.sv#L170) · [rtl/hbf/hbf_cmd.sv L213](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_cmd.sv#L213)
 
-**Verification** · [V-nand-N07](../trace/V-nand-N07.md) · pass · 1/1 criteria passed · 3 evidence records · [Revalidation · unchanged](../../sdd.html#nand/N07)
+**Verification** · [V-nand-N07](../trace/V-nand-N07.md) · pass · 1/1 criteria passed · 3 evidence records · [Revalidation · review](../../sdd.html#nand/N07)
 
 - all.traffic · [traffic](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/92dd1d8558c73d1dc5f15be883d966d068b454da/ontology/mapping/mapwork/ac/runs/storage.json) · pass · evaluated under nand/N07
 
@@ -208,7 +208,7 @@ Clear stale work, restore ownership and verify the first new command completes c
 
 **RTL Implementation** · full · [rtl/hbf/hbf_cmd.sv L247](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_cmd.sv#L247) · [rtl/hbf/hbf_cmd.sv L254](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_cmd.sv#L254)
 
-**Verification** · [V-nand-N08](../trace/V-nand-N08.md) · pass · 2/2 criteria passed · 6 evidence records · [Revalidation · unchanged](../../sdd.html#nand/N08)
+**Verification** · [V-nand-N08](../trace/V-nand-N08.md) · pass · 2/2 criteria passed · 6 evidence records · [Revalidation · review](../../sdd.html#nand/N08)
 
 - all.reset_of_the_core_dies · [reset_of_the_core_dies](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/92dd1d8558c73d1dc5f15be883d966d068b454da/ontology/mapping/mapwork/ac/runs/storage.json) · pass · evaluated under nand/N08
 - all.resets · [resets](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/92dd1d8558c73d1dc5f15be883d966d068b454da/ontology/mapping/mapwork/ac/runs/storage.json) · pass · evaluated under nand/N08
@@ -233,7 +233,7 @@ Report the timeout, keep healthy planes working and verify recovery before using
 
 **RTL Implementation** · partial · [rtl/hbf/hbf_boot.sv L393](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_boot.sv#L393) · [rtl/hbf/hbf_cmd.sv L254](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_cmd.sv#L254)
 
-**Verification** · [V-nand-N09](../trace/V-nand-N09.md) · gap · 0/1 criteria passed · 0 evidence records · [Revalidation · unchanged](../../sdd.html#nand/N09)
+**Verification** · [V-nand-N09](../trace/V-nand-N09.md) · gap · 0/1 criteria passed · 0 evidence records · [Revalidation · review](../../sdd.html#nand/N09)
 
 **PnR** · Physical scope for this IP
 
@@ -256,7 +256,7 @@ Compete reads, programs and erases at the busy boundary. No command may run twic
 
 **RTL Implementation** · full · [rtl/hbf/hbf_cmd.sv L126](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_cmd.sv#L126) · [rtl/hbf/hbf_cmd.sv L228](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_cmd.sv#L228) · [rtl/hbf/hbf_wr_pln.sv L165](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_wr_pln.sv#L165)
 
-**Verification** · [V-hbf-nand_cmd](../trace/V-hbf-nand_cmd.md) · gap · 4/6 criteria passed · 13 evidence records · [Revalidation · unchanged](../../sdd.html#need/nand_cmd)
+**Verification** · [V-hbf-nand_cmd](../trace/V-hbf-nand_cmd.md) · gap · 4/6 criteria passed · 13 evidence records · [Revalidation · review](../../sdd.html#need/nand_cmd)
 
 - clause/nand_cmd_694 · [traffic](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/92dd1d8558c73d1dc5f15be883d966d068b454da/ontology/mapping/mapwork/ac/runs/storage.json) · pass · evaluated under need/nand_cmd
 - clause/nand_cmd_698_2 · [test/tb/hbf_wr/test_hbf_wr.py::limits](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/92dd1d8558c73d1dc5f15be883d966d068b454da/ontology/mapping/generated/code/checks/write.xml) · pass · evaluated under need/nand_cmd
@@ -290,7 +290,7 @@ Other plans · [MA-TSV-DATA](MA-TSV-DATA.md)
 
 **RTL Implementation** · full · [rtl/hbf/hbf_die_chain.sv L103](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_die_chain.sv#L103) · [rtl/hbf/hbf_die_pins.sv L61](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_die_pins.sv#L61)
 
-**Verification** · [V-tsv-T02](../trace/V-tsv-T02.md) · pass · 1/1 criteria passed · 1 evidence records · [Revalidation · unchanged](../../sdd.html#tsv/T02)
+**Verification** · [V-tsv-T02](../trace/V-tsv-T02.md) · pass · 1/1 criteria passed · 1 evidence records · [Revalidation · review](../../sdd.html#tsv/T02)
 
 - vertical.stalls · [stalls](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/92dd1d8558c73d1dc5f15be883d966d068b454da/ontology/mapping/mapwork/ac/runs/storage.json) · pass · evaluated under tsv/T02
 

@@ -26,7 +26,7 @@ Compare keys, values, head counts and block sizes at their limits against the re
 
 **RTL Implementation** · partial · [rtl/attn/attn_kvbuf.sv L59](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/attn/attn_kvbuf.sv#L59) · [rtl/attn/attn_tile.sv L129](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/attn/attn_tile.sv#L129)
 
-**Verification** · [V-npu-R5](../trace/V-npu-R5.md) · gap · 0/7 criteria passed · 0 evidence records · [Revalidation · unchanged](../../sdd.html#npu/R5)
+**Verification** · [V-npu-R5](../trace/V-npu-R5.md) · gap · 0/7 criteria passed · 0 evidence records · [Revalidation · review](../../sdd.html#npu/R5)
 
 **PnR** · Physical scope for this IP
 

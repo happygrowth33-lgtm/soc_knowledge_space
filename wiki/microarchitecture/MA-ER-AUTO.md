@@ -28,7 +28,7 @@ Other plans · [MA-COMMAND](MA-COMMAND.md)
 
 **RTL Implementation** · full · [rtl/hbf/hbf_cmd.sv L26](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_cmd.sv#L26) · [rtl/hbf/hbf_cmd.sv L185](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_cmd.sv#L185) · [rtl/hbf/hbf_cmd.sv L196](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_cmd.sv#L196)
 
-**Verification** · [V-nand-N04](../trace/V-nand-N04.md) · pass · 2/2 criteria passed · 6 evidence records · [Revalidation · unchanged](../../sdd.html#nand/N04)
+**Verification** · [V-nand-N04](../trace/V-nand-N04.md) · pass · 2/2 criteria passed · 6 evidence records · [Revalidation · review](../../sdd.html#nand/N04)
 
 - all.never_shut_out · [never_shut_out](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/92dd1d8558c73d1dc5f15be883d966d068b454da/ontology/mapping/mapwork/ac/runs/storage.json) · pass · evaluated under nand/N04
 - all.reads_first · [reads_first](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/92dd1d8558c73d1dc5f15be883d966d068b454da/ontology/mapping/mapwork/ac/runs/storage.json) · pass · evaluated under nand/N04
@@ -77,7 +77,7 @@ Other plans · [MA-WR-PROG](MA-WR-PROG.md)
 
 **RTL Implementation** · partial · [rtl/hbf/hbf_blk_eng.sv L415](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_blk_eng.sv#L415)
 
-**Verification** · [V-nand-N22](../trace/V-nand-N22.md) · gap · 0/3 criteria passed · 3 evidence records · [Revalidation · unchanged](../../sdd.html#nand/N22)
+**Verification** · [V-nand-N22](../trace/V-nand-N22.md) · gap · 0/3 criteria passed · 3 evidence records · [Revalidation · review](../../sdd.html#nand/N22)
 
 - misuse.misuse_2 · [misuse_2](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/92dd1d8558c73d1dc5f15be883d966d068b454da/ontology/mapping/mapwork/ac/runs/storage.json) · pass · evaluated under nand/N22
 - misuse.misuse_3 · [misuse_3](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/92dd1d8558c73d1dc5f15be883d966d068b454da/ontology/mapping/mapwork/ac/runs/storage.json) · pass · evaluated under nand/N22
@@ -103,7 +103,7 @@ Other plans · [MA-BLOCK](MA-BLOCK.md)
 
 **RTL Implementation** · full · [rtl/hbf/hbf_blk_eng.sv L153](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_blk_eng.sv#L153) · [rtl/hbf/hbf_boot.sv L747](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_boot.sv#L747)
 
-**Verification** · [V-nand-N23](../trace/V-nand-N23.md) · pass · 2/2 criteria passed · 2 evidence records · [Revalidation · unchanged](../../sdd.html#nand/N23)
+**Verification** · [V-nand-N23](../trace/V-nand-N23.md) · pass · 2/2 criteria passed · 2 evidence records · [Revalidation · review](../../sdd.html#nand/N23)
 
 - boot.first_start · [first_start](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/92dd1d8558c73d1dc5f15be883d966d068b454da/ontology/mapping/mapwork/ac/runs/storage.json) · pass · evaluated under nand/N23
 - clause/bad_blocks_560_2 · [test/tb/hbf_blk/test_hbf_blk.py::jobs](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/92dd1d8558c73d1dc5f15be883d966d068b454da/results/hbf_blk_tests.json) · pass · evaluated under need/bad_blocks
@@ -129,7 +129,7 @@ Other plans · [MA-TABLE](MA-TABLE.md) · [MA-WR-PROG](MA-WR-PROG.md)
 
 **RTL Implementation** · partial · [rtl/hbf/hbf_boot.sv L448](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_boot.sv#L448)
 
-**Verification** · [V-nand-N24](../trace/V-nand-N24.md) · gap · 0/3 criteria passed · 3 evidence records · [Revalidation · unchanged](../../sdd.html#nand/N24)
+**Verification** · [V-nand-N24](../trace/V-nand-N24.md) · gap · 0/3 criteria passed · 3 evidence records · [Revalidation · review](../../sdd.html#nand/N24)
 
 - full.power_cut · [power_cut](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/92dd1d8558c73d1dc5f15be883d966d068b454da/ontology/mapping/mapwork/ac/runs/storage.json) · pass · evaluated under nand/N24
 - wrong69.misuse_3 · [misuse_3](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/92dd1d8558c73d1dc5f15be883d966d068b454da/ontology/mapping/mapwork/ac/runs/storage.json) · pass · evaluated under nand/N24
@@ -155,7 +155,7 @@ Other plans · [MA-WR-PROG](MA-WR-PROG.md)
 
 **RTL Implementation** · partial · [rtl/hbf/hbf_blk_eng.sv L415](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_blk_eng.sv#L415) · [rtl/hbf/hbf_blk_eng.sv L1238](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_blk_eng.sv#L1238) · [rtl/hbf/hbf_wr_pln.sv L234](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_wr_pln.sv#L234)
 
-**Verification** · [V-hbf-write_order](../trace/V-hbf-write_order.md) · gap · 10/11 criteria passed · 12 evidence records · [Revalidation · unchanged](../../sdd.html#need/write_order)
+**Verification** · [V-hbf-write_order](../trace/V-hbf-write_order.md) · gap · 10/11 criteria passed · 12 evidence records · [Revalidation · review](../../sdd.html#need/write_order)
 
 - clause/write_order_2274 · [test/tb/hbf_wr/test_hbf_wr.py::rounds](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/92dd1d8558c73d1dc5f15be883d966d068b454da/ontology/mapping/generated/code/checks/write.xml) · pass · evaluated under need/write_order
 - clause/write_order_2285 · [test/tb/hbf_wr/test_hbf_wr.py::chain](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/92dd1d8558c73d1dc5f15be883d966d068b454da/ontology/mapping/generated/code/checks/write.xml) · pass · evaluated under need/write_order

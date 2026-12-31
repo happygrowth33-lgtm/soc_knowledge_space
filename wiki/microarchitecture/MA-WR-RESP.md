@@ -26,7 +26,7 @@ Identify every page affected by a failed program. Check that unrelated data stay
 
 **RTL Implementation** · full · [rtl/hbf/hbf_wr_ans.sv L384](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_wr_ans.sv#L384) · [rtl/hbf/hbf_wr_pln.sv L150](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_wr_pln.sv#L150)
 
-**Verification** · [V-nand-N34](../trace/V-nand-N34.md) · pass · 4/4 criteria passed · 4 evidence records · [Revalidation · unchanged](../../sdd.html#nand/N34)
+**Verification** · [V-nand-N34](../trace/V-nand-N34.md) · pass · 4/4 criteria passed · 4 evidence records · [Revalidation · review](../../sdd.html#nand/N34)
 
 - clause/program_fail_2498 · [test/tb/hbf_wr/test_hbf_wr.py::program_fails](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/92dd1d8558c73d1dc5f15be883d966d068b454da/ontology/mapping/generated/code/checks/write.xml) · pass · evaluated under need/program_fail
 - clause/program_fail_2502 · [test/tb/hbf_blk/test_hbf_blk.py::first_steps](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/92dd1d8558c73d1dc5f15be883d966d068b454da/results/hbf_blk_tests.json) · pass · evaluated under need/program_fail
@@ -56,7 +56,7 @@ Other plans · [MA-BLOCK](MA-BLOCK.md)
 
 **RTL Implementation** · full · [rtl/hbf/hbf_blk_eng.sv L1172](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_blk_eng.sv#L1172) · [rtl/hbf/hbf_blk_eng.sv L1223](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_blk_eng.sv#L1223)
 
-**Verification** · [V-nand-N35](../trace/V-nand-N35.md) · pass · 4/4 criteria passed · 4 evidence records · [Revalidation · unchanged](../../sdd.html#nand/N35)
+**Verification** · [V-nand-N35](../trace/V-nand-N35.md) · pass · 4/4 criteria passed · 4 evidence records · [Revalidation · review](../../sdd.html#nand/N35)
 
 - clause/program_fail_2509 · [test/tb/hbf_wr/test_hbf_wr.py::program_fails](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/92dd1d8558c73d1dc5f15be883d966d068b454da/ontology/mapping/generated/code/checks/write.xml) · pass · evaluated under need/program_fail
 - clause/program_fail_2519 · [test/tb/hbf_blk/test_hbf_blk.py::spare_blocks](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/92dd1d8558c73d1dc5f15be883d966d068b454da/results/hbf_blk_tests.json) · pass · evaluated under need/program_fail
@@ -85,7 +85,7 @@ Other plans · [MA-BLOCK](MA-BLOCK.md)
 
 **RTL Implementation** · partial · [rtl/hbf/hbf_blk_eng.sv L1172](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_blk_eng.sv#L1172) · [rtl/hbf/hbf_csr_regs.sv L196](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_csr_regs.sv#L196)
 
-**Verification** · [V-nand-N36](../trace/V-nand-N36.md) · gap · 0/1 criteria passed · 0 evidence records · [Revalidation · unchanged](../../sdd.html#nand/N36)
+**Verification** · [V-nand-N36](../trace/V-nand-N36.md) · gap · 0/1 criteria passed · 0 evidence records · [Revalidation · review](../../sdd.html#nand/N36)
 
 **PnR** · Physical scope for this IP
 
@@ -108,7 +108,7 @@ Report the failure, isolate the affected data and verify that unrelated pages re
 
 **RTL Implementation** · full · [rtl/hbf/hbf_blk_eng.sv L1172](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_blk_eng.sv#L1172) · [rtl/hbf/hbf_wr_pln.sv L150](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_wr_pln.sv#L150)
 
-**Verification** · [V-hbf-program_fail](../trace/V-hbf-program_fail.md) · pass · 8/8 criteria passed · 8 evidence records · [Revalidation · unchanged](../../sdd.html#need/program_fail)
+**Verification** · [V-hbf-program_fail](../trace/V-hbf-program_fail.md) · pass · 8/8 criteria passed · 8 evidence records · [Revalidation · review](../../sdd.html#need/program_fail)
 
 - clause/program_fail_2498 · [test/tb/hbf_wr/test_hbf_wr.py::program_fails](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/92dd1d8558c73d1dc5f15be883d966d068b454da/ontology/mapping/generated/code/checks/write.xml) · pass · evaluated under need/program_fail
 - clause/program_fail_2502 · [test/tb/hbf_blk/test_hbf_blk.py::first_steps](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/92dd1d8558c73d1dc5f15be883d966d068b454da/results/hbf_blk_tests.json) · pass · evaluated under need/program_fail
@@ -142,7 +142,7 @@ Other plans · [MA-COHERENCE](MA-COHERENCE.md)
 
 **RTL Implementation** · full · [rtl/hbf/hbf_wr_ans.sv L384](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_wr_ans.sv#L384) · [rtl/hbf/hbf_wr_ans.sv L390](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_wr_ans.sv#L390) · [rtl/hbf/hbf_wr_pln.sv L272](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_wr_pln.sv#L272)
 
-**Verification** · [V-hbf-write_answer](../trace/V-hbf-write_answer.md) · gap · 6/10 criteria passed · 8 evidence records · [Revalidation · unchanged](../../sdd.html#need/write_answer)
+**Verification** · [V-hbf-write_answer](../trace/V-hbf-write_answer.md) · gap · 6/10 criteria passed · 8 evidence records · [Revalidation · review](../../sdd.html#need/write_answer)
 
 - clause/write_answer_1461 · [test/tb/hbf_wr/test_hbf_wr.py::one_id](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/92dd1d8558c73d1dc5f15be883d966d068b454da/ontology/mapping/generated/code/checks/write.xml) · pass · evaluated under need/write_answer
 - clause/write_answer_1461 · [test/tb/hbf_wr/test_hbf_wr.py::same_id](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/92dd1d8558c73d1dc5f15be883d966d068b454da/ontology/mapping/generated/code/checks/write.xml) · pass · evaluated under need/write_answer

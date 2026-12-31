@@ -75,7 +75,7 @@ Change which side advertises first, delay the reply and check the timeout and re
 
 **RTL Implementation** · full · [rtl/ucie/ucie_adapter_lsm.sv L168](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/ucie/ucie_adapter_lsm.sv#L168) · [rtl/ucie/ucie_adapter_lsm.sv L170](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/ucie/ucie_adapter_lsm.sv#L170)
 
-**Verification** · [V-ucie-1004](../trace/V-ucie-1004.md) · pass · 1/1 criteria passed · 4 evidence records · [Revalidation · unchanged](../../sdd.html#ucie/1004)
+**Verification** · [V-ucie-1004](../trace/V-ucie-1004.md) · pass · 1/1 criteria passed · 4 evidence records · [Revalidation · review](../../sdd.html#ucie/1004)
 
 - clause/ucie_1004 · [bring_up](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/92dd1d8558c73d1dc5f15be883d966d068b454da/ontology/mapping/mapwork/ac/runs/func.json) · pass · evaluated under ucie/1004
 - clause/ucie_1004 · [garbled_capabilities](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/92dd1d8558c73d1dc5f15be883d966d068b454da/ontology/mapping/mapwork/ac/runs/func.json) · pass · evaluated under ucie/1004
@@ -144,7 +144,7 @@ Other plans · [MA-FAULT](MA-FAULT.md)
 
 **RTL Implementation** · full · [rtl/link/hbf_link_cfg.sv L140](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/link/hbf_link_cfg.sv#L140) · [rtl/ucie/ucie_adapter_lsm.sv L119](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/ucie/ucie_adapter_lsm.sv#L119)
 
-**Verification** · [V-ucie-971](../trace/V-ucie-971.md) · pass · 1/1 criteria passed · 6 evidence records · [Revalidation · unchanged](../../sdd.html#ucie/971)
+**Verification** · [V-ucie-971](../trace/V-ucie-971.md) · pass · 1/1 criteria passed · 6 evidence records · [Revalidation · review](../../sdd.html#ucie/971)
 
 - clause/ucie_971 · [link_error](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/92dd1d8558c73d1dc5f15be883d966d068b454da/ontology/mapping/mapwork/ac/runs/func.json) · pass · evaluated under ucie/971
 - clause/ucie_971 · [link_lost/state=0](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/92dd1d8558c73d1dc5f15be883d966d068b454da/ontology/mapping/mapwork/ac/runs/link.json) · pass · evaluated under ucie/971
@@ -175,7 +175,7 @@ Other plans · [MA-PROFILE](MA-PROFILE.md)
 
 **RTL Implementation** · full · [rtl/ucie/ucie_adapter_lsm.sv L252](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/ucie/ucie_adapter_lsm.sv#L252) · [rtl/ucie/ucie_adapter_pkg.sv L178](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/ucie/ucie_adapter_pkg.sv#L178) · [rtl/ucie/ucie_adapter_pkg.sv L182](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/ucie/ucie_adapter_pkg.sv#L182)
 
-**Verification** · [V-ucie-995](../trace/V-ucie-995.md) · pass · 1/1 criteria passed · 4 evidence records · [Revalidation · unchanged](../../sdd.html#ucie/995)
+**Verification** · [V-ucie-995](../trace/V-ucie-995.md) · pass · 1/1 criteria passed · 4 evidence records · [Revalidation · review](../../sdd.html#ucie/995)
 
 - clause/ucie_995 · [bring_up](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/92dd1d8558c73d1dc5f15be883d966d068b454da/ontology/mapping/mapwork/ac/runs/func.json) · pass · evaluated under ucie/995
 - clause/ucie_995 · [no_answer](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/92dd1d8558c73d1dc5f15be883d966d068b454da/ontology/mapping/mapwork/ac/runs/format6.json) · pass · evaluated under ucie/995
@@ -200,7 +200,7 @@ Start retraining with traffic in flight. Check that each outstanding transaction
 
 **RTL Implementation** · full · [rtl/ucie/ucie_adapter_lsm.sv L283](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/ucie/ucie_adapter_lsm.sv#L283) · [rtl/ucie/ucie_adapter_lsm.sv L289](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/ucie/ucie_adapter_lsm.sv#L289)
 
-**Verification** · [V-ucie-999](../trace/V-ucie-999.md) · pass · 1/1 criteria passed · 3 evidence records · [Revalidation · unchanged](../../sdd.html#ucie/999)
+**Verification** · [V-ucie-999](../trace/V-ucie-999.md) · pass · 1/1 criteria passed · 3 evidence records · [Revalidation · review](../../sdd.html#ucie/999)
 
 - clause/ucie_999 · [retrain](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/92dd1d8558c73d1dc5f15be883d966d068b454da/ontology/mapping/mapwork/ac/runs/link.json) · pass · evaluated under ucie/999
 - clause/ucie_999 · [retrain_and_losses](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/92dd1d8558c73d1dc5f15be883d966d068b454da/ontology/mapping/mapwork/ac/runs/func.json) · pass · evaluated under ucie/999

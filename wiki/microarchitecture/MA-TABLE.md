@@ -26,7 +26,7 @@ Read factory marks and confirm that the initial mapping never assigns a defectiv
 
 **RTL Implementation** · full · [rtl/hbf/hbf_boot.sv L740](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_boot.sv#L740) · [rtl/hbf/hbf_boot.sv L747](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_boot.sv#L747)
 
-**Verification** · [V-nand-N11](../trace/V-nand-N11.md) · pass · 1/1 criteria passed · 1 evidence records · [Revalidation · unchanged](../../sdd.html#nand/N11)
+**Verification** · [V-nand-N11](../trace/V-nand-N11.md) · pass · 1/1 criteria passed · 1 evidence records · [Revalidation · review](../../sdd.html#nand/N11)
 
 - boot.first_start · [first_start](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/92dd1d8558c73d1dc5f15be883d966d068b454da/ontology/mapping/mapwork/ac/runs/storage.json) · pass · evaluated under nand/N11
 
@@ -48,7 +48,7 @@ Use the saved metadata to choose the correct recovery path when power returns.
 
 **RTL Implementation** · full · [rtl/hbf/hbf_boot.sv L376](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_boot.sv#L376) · [rtl/hbf/hbf_boot.sv L656](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_boot.sv#L656)
 
-**Verification** · [V-nand-N12](../trace/V-nand-N12.md) · pass · 1/1 criteria passed · 1 evidence records · [Revalidation · unchanged](../../sdd.html#nand/N12)
+**Verification** · [V-nand-N12](../trace/V-nand-N12.md) · pass · 1/1 criteria passed · 1 evidence records · [Revalidation · review](../../sdd.html#nand/N12)
 
 - boot.service · [service](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/92dd1d8558c73d1dc5f15be883d966d068b454da/ontology/mapping/mapwork/ac/runs/storage.json) · pass · evaluated under nand/N12
 
@@ -70,7 +70,7 @@ Reuse the retained table only when it still passes the integrity and configurati
 
 **RTL Implementation** · full · [rtl/hbf/hbf_boot.sv L429](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_boot.sv#L429) · [rtl/hbf/hbf_boot.sv L448](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_boot.sv#L448)
 
-**Verification** · [V-nand-N13](../trace/V-nand-N13.md) · pass · 1/1 criteria passed · 1 evidence records · [Revalidation · unchanged](../../sdd.html#nand/N13)
+**Verification** · [V-nand-N13](../trace/V-nand-N13.md) · pass · 1/1 criteria passed · 1 evidence records · [Revalidation · review](../../sdd.html#nand/N13)
 
 - boot.warm · [warm](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/92dd1d8558c73d1dc5f15be883d966d068b454da/ontology/mapping/mapwork/ac/runs/storage.json) · pass · evaluated under nand/N13
 
@@ -92,7 +92,7 @@ Change the geometry and confirm the boot path refuses the incompatible table.
 
 **RTL Implementation** · full · [rtl/hbf/hbf_boot.sv L694](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_boot.sv#L694) · [rtl/hbf/hbf_boot.sv L808](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_boot.sv#L808)
 
-**Verification** · [V-nand-N14](../trace/V-nand-N14.md) · pass · 1/1 criteria passed · 1 evidence records · [Revalidation · unchanged](../../sdd.html#nand/N14)
+**Verification** · [V-nand-N14](../trace/V-nand-N14.md) · pass · 1/1 criteria passed · 1 evidence records · [Revalidation · review](../../sdd.html#nand/N14)
 
 - boot.foreign · [foreign](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/92dd1d8558c73d1dc5f15be883d966d068b454da/ontology/mapping/mapwork/ac/runs/storage.json) · pass · evaluated under nand/N14
 
@@ -114,7 +114,7 @@ Interrupt the save at each step. On restart, use only a complete, valid copy.
 
 **RTL Implementation** · full · [rtl/hbf/hbf_boot.sv L448](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_boot.sv#L448) · [rtl/hbf/hbf_boot.sv L599](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_boot.sv#L599)
 
-**Verification** · [V-nand-N15](../trace/V-nand-N15.md) · pass · 1/1 criteria passed · 1 evidence records · [Revalidation · unchanged](../../sdd.html#nand/N15)
+**Verification** · [V-nand-N15](../trace/V-nand-N15.md) · pass · 1/1 criteria passed · 1 evidence records · [Revalidation · review](../../sdd.html#nand/N15)
 
 - boot.half_a_stop · [half_a_stop](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/92dd1d8558c73d1dc5f15be883d966d068b454da/ontology/mapping/mapwork/ac/runs/storage.json) · pass · evaluated under nand/N15
 
@@ -136,7 +136,7 @@ Isolate the failed block and protect the last usable copy of the mapping.
 
 **RTL Implementation** · full · [rtl/hbf/hbf_boot.sv L560](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_boot.sv#L560) · [rtl/hbf/hbf_boot.sv L584](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_boot.sv#L584)
 
-**Verification** · [V-nand-N16](../trace/V-nand-N16.md) · pass · 1/1 criteria passed · 1 evidence records · [Revalidation · unchanged](../../sdd.html#nand/N16)
+**Verification** · [V-nand-N16](../trace/V-nand-N16.md) · pass · 1/1 criteria passed · 1 evidence records · [Revalidation · review](../../sdd.html#nand/N16)
 
 - boot.program_fails · [program_fails](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/92dd1d8558c73d1dc5f15be883d966d068b454da/ontology/mapping/mapwork/ac/runs/storage.json) · pass · evaluated under nand/N16
 
@@ -158,7 +158,7 @@ Try the allowed read levels in sequence and report failure when no valid copy ca
 
 **RTL Implementation** · full · [rtl/hbf/hbf_boot.sv L298](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_boot.sv#L298) · [rtl/hbf/hbf_boot.sv L446](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_boot.sv#L446)
 
-**Verification** · [V-nand-N17](../trace/V-nand-N17.md) · pass · 1/1 criteria passed · 1 evidence records · [Revalidation · unchanged](../../sdd.html#nand/N17)
+**Verification** · [V-nand-N17](../trace/V-nand-N17.md) · pass · 1/1 criteria passed · 1 evidence records · [Revalidation · review](../../sdd.html#nand/N17)
 
 - boot.levels · [levels](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/92dd1d8558c73d1dc5f15be883d966d068b454da/ontology/mapping/mapwork/ac/runs/storage.json) · pass · evaluated under nand/N17
 
@@ -180,7 +180,7 @@ Compare generations across rollover and reject ambiguous or incomplete copies.
 
 **RTL Implementation** · partial · [rtl/hbf/hbf_boot.sv L448](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_boot.sv#L448) · [rtl/hbf/hbf_boot.sv L724](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_boot.sv#L724)
 
-**Verification** · [V-nand-N18](../trace/V-nand-N18.md) · gap · 0/1 criteria passed · 0 evidence records · [Revalidation · unchanged](../../sdd.html#nand/N18)
+**Verification** · [V-nand-N18](../trace/V-nand-N18.md) · gap · 0/1 criteria passed · 0 evidence records · [Revalidation · review](../../sdd.html#nand/N18)
 
 **PnR** · Physical scope for this IP
 
@@ -202,7 +202,7 @@ Other plans · [MA-ER-AUTO](MA-ER-AUTO.md) · [MA-WR-PROG](MA-WR-PROG.md)
 
 **RTL Implementation** · partial · [rtl/hbf/hbf_boot.sv L448](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_boot.sv#L448)
 
-**Verification** · [V-nand-N24](../trace/V-nand-N24.md) · gap · 0/3 criteria passed · 3 evidence records · [Revalidation · unchanged](../../sdd.html#nand/N24)
+**Verification** · [V-nand-N24](../trace/V-nand-N24.md) · gap · 0/3 criteria passed · 3 evidence records · [Revalidation · review](../../sdd.html#nand/N24)
 
 - full.power_cut · [power_cut](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/92dd1d8558c73d1dc5f15be883d966d068b454da/ontology/mapping/mapwork/ac/runs/storage.json) · pass · evaluated under nand/N24
 - wrong69.misuse_3 · [misuse_3](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/92dd1d8558c73d1dc5f15be883d966d068b454da/ontology/mapping/mapwork/ac/runs/storage.json) · pass · evaluated under nand/N24
@@ -226,7 +226,7 @@ Stop accepting work, finish pending operations and save the mapping. Verify the 
 
 **RTL Implementation** · full · [rtl/hbf/hbf_boot.sv L632](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_boot.sv#L632) · [rtl/hbf/hbf_boot.sv L788](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_boot.sv#L788)
 
-**Verification** · [V-hbf-stop](../trace/V-hbf-stop.md) · gap · 3/8 criteria passed · 4 evidence records · [Revalidation · unchanged](../../sdd.html#need/stop)
+**Verification** · [V-hbf-stop](../trace/V-hbf-stop.md) · gap · 3/8 criteria passed · 4 evidence records · [Revalidation · review](../../sdd.html#need/stop)
 
 - clause/stop_3074 · [test/tb/hbf_csr/test_route.py::not_ready](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/92dd1d8558c73d1dc5f15be883d966d068b454da/results/hbf_csr_tests.json) · pass · evaluated under need/stop
 - clause/stop_3074 · [test/tb/hbf_csr/test_route.py::on_and_off](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/92dd1d8558c73d1dc5f15be883d966d068b454da/results/hbf_csr_tests.json) · pass · evaluated under need/stop

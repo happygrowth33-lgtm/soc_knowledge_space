@@ -44,7 +44,7 @@ Check each required block at 1.15 GHz or above and the controller at 500 MHz or 
 
 **RTL Implementation** · partial · [rtl/attn/attn_tile.sv L20](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/attn/attn_tile.sv#L20) · [rtl/soc/ctl_tile.sv L92](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/soc/ctl_tile.sv#L92)
 
-**Verification** · [V-npu-R18](../trace/V-npu-R18.md) · gap · 0/2 criteria passed · 0 evidence records · [Revalidation · unchanged](../../sdd.html#npu/R18)
+**Verification** · [V-npu-R18](../trace/V-npu-R18.md) · gap · 0/2 criteria passed · 0 evidence records · [Revalidation · review](../../sdd.html#npu/R18)
 
 **PnR** · Physical scope for this IP
 

@@ -48,7 +48,7 @@ Compare the reported die, plane, block and page counts with the address decoder.
 
 **RTL Implementation** · full · [rtl/hbf/hbf_base_die.sv L19](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_base_die.sv#L19) · [rtl/hbf/hbf_csr_regs.sv L105](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_csr_regs.sv#L105)
 
-**Verification** · [V-hbf-geometry](../trace/V-hbf-geometry.md) · gap · 1/3 criteria passed · 1 evidence records · [Revalidation · unchanged](../../sdd.html#need/geometry)
+**Verification** · [V-hbf-geometry](../trace/V-hbf-geometry.md) · gap · 1/3 criteria passed · 1 evidence records · [Revalidation · review](../../sdd.html#need/geometry)
 
 - clause/geometry_2562 · [test/tb/hbf_csr/test_regs.py::after_reset](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/92dd1d8558c73d1dc5f15be883d966d068b454da/results/hbf_csr_tests.json) · pass · evaluated under need/geometry
 
@@ -72,7 +72,7 @@ Check 8, 16 and 32 GT/s and the supported combinations of one, two or four AXI p
 
 **RTL Implementation** · partial · [rtl/hbf/hbf_csr_regs.sv L132](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_csr_regs.sv#L132) · [rtl/link/hbf_link_dev.sv L42](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/link/hbf_link_dev.sv#L42)
 
-**Verification** · [V-hbf-grades](../trace/V-hbf-grades.md) · gap · 1/6 criteria passed · 3 evidence records · [Revalidation · unchanged](../../sdd.html#need/grades)
+**Verification** · [V-hbf-grades](../trace/V-hbf-grades.md) · gap · 1/6 criteria passed · 3 evidence records · [Revalidation · review](../../sdd.html#need/grades)
 
 - clause/grades_2976 · [test/tb/hbf_csr/test_regs.py::after_reset](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/92dd1d8558c73d1dc5f15be883d966d068b454da/results/hbf_csr_tests.json) · pass · evaluated under need/grades
 - clause/grades_2976 · [test/tb/hbf_csr/test_regs.py::every_bit](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/92dd1d8558c73d1dc5f15be883d966d068b454da/results/hbf_csr_tests.json) · pass · evaluated under need/grades
@@ -101,7 +101,7 @@ Other plans · [MA-WEIGHT](MA-WEIGHT.md)
 
 **RTL Implementation** · full · [rtl/hbf/hbf_base_die.sv L19](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_base_die.sv#L19) · [rtl/hbf/hbf_rd_core.sv L294](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_rd_core.sv#L294) · [rtl/link/hbf_link_dev.sv L42](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/link/hbf_link_dev.sv#L42)
 
-**Verification** · [V-hbf-rate](../trace/V-hbf-rate.md) · gap · 0/4 criteria passed · 0 evidence records · [Revalidation · unchanged](../../sdd.html#need/rate)
+**Verification** · [V-hbf-rate](../trace/V-hbf-rate.md) · gap · 0/4 criteria passed · 0 evidence records · [Revalidation · review](../../sdd.html#need/rate)
 
 **PnR** · Physical scope for this IP
 
@@ -128,7 +128,7 @@ Other plans · [MA-ADMIN](MA-ADMIN.md) · [MA-LINK-DATA](MA-LINK-DATA.md) · [MA
 
 **RTL Implementation** · full · [rtl/hbf/hbf_route.sv L270](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_route.sv#L270) · [rtl/hbf/hbf_route.sv L386](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_route.sv#L386) · [rtl/hbf/hbf_wr_ans.sv L389](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_wr_ans.sv#L389)
 
-**Verification** · [V-hbf-types](../trace/V-hbf-types.md) · gap · 6/7 criteria passed · 7 evidence records · [Revalidation · unchanged](../../sdd.html#need/types)
+**Verification** · [V-hbf-types](../trace/V-hbf-types.md) · gap · 6/7 criteria passed · 7 evidence records · [Revalidation · review](../../sdd.html#need/types)
 
 - clause/types_1379 · [test/tb/hbf_csr/test_route.py::flash_alone](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/92dd1d8558c73d1dc5f15be883d966d068b454da/results/hbf_csr_tests.json) · pass · evaluated under need/types
 - clause/types_1380 · [test/tb/hbf_csr/test_cmd.py::unknown](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/92dd1d8558c73d1dc5f15be883d966d068b454da/results/hbf_csr_tests.json) · pass · evaluated under need/types

@@ -28,7 +28,7 @@ Other plans · [MA-MEDIA](MA-MEDIA.md)
 
 **RTL Implementation** · full · [rtl/hbf/hbf_ecc_dec.sv L21](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_ecc_dec.sv#L21) · [rtl/hbf/hbf_rd_port.sv L168](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_rd_port.sv#L168)
 
-**Verification** · [V-nand-N28](../trace/V-nand-N28.md) · pass · 2/2 criteria passed · 4 evidence records · [Revalidation · unchanged](../../sdd.html#nand/N28)
+**Verification** · [V-nand-N28](../trace/V-nand-N28.md) · pass · 2/2 criteria passed · 4 evidence records · [Revalidation · review](../../sdd.html#nand/N28)
 
 - clause/ecc_2341 · [test/tb/hbf/test_hbf_read.py::codes](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/92dd1d8558c73d1dc5f15be883d966d068b454da/results/hbf_read_tests.json) · pass · evaluated under need/ecc
 - clause/ecc_695 · [test/tb/hbf/test_hbf_read.py::mixed](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/92dd1d8558c73d1dc5f15be883d966d068b454da/results/hbf_read_tests.json) · pass · evaluated under need/ecc
@@ -54,7 +54,7 @@ Return valid corrected data and raise the configured warning when the correction
 
 **RTL Implementation** · full · [rtl/hbf/hbf_ecc_dec.sv L21](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_ecc_dec.sv#L21) · [rtl/hbf/hbf_rd_port.sv L168](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_rd_port.sv#L168)
 
-**Verification** · [V-nand-N31](../trace/V-nand-N31.md) · pass · 1/1 criteria passed · 2 evidence records · [Revalidation · unchanged](../../sdd.html#nand/N31)
+**Verification** · [V-nand-N31](../trace/V-nand-N31.md) · pass · 1/1 criteria passed · 2 evidence records · [Revalidation · review](../../sdd.html#nand/N31)
 
 - clause/ecc_2352 · [test/tb/hbf/test_hbf_read.py::codes](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/92dd1d8558c73d1dc5f15be883d966d068b454da/results/hbf_read_tests.json) · pass · evaluated under need/ecc
 

@@ -59,7 +59,7 @@ Measure the start of every voltage ramp relative to the other rails and reset si
 
 **RTL Implementation** · partial · [rtl/hbf/hbf_aon.sv L193](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_aon.sv#L193) · [rtl/hbf/hbf_base_die.sv L116](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_base_die.sv#L116)
 
-**Verification** · [V-sys-S01](../trace/V-sys-S01.md) · gap · 0/1 criteria passed · 0 evidence records · [Revalidation · unchanged](../../sdd.html#sys/S01)
+**Verification** · [V-sys-S01](../trace/V-sys-S01.md) · gap · 0/1 criteria passed · 0 evidence records · [Revalidation · review](../../sdd.html#sys/S01)
 
 **PnR** · Physical scope for this IP
 
