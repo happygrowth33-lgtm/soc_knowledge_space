@@ -1,8 +1,8 @@
 # SoC Knowledge Space
 
-**[Directory ECO and hard macro integration](wiki/DirectoryECO.md)** · [KV-010](runs/2026-12-31-capq/README.md) · [KV-011](runs/2026-12-31-pick0/README.md) · [FPGA coverage](wiki/FPGA.md)
+**[Directory ECO and hard macro integration](wiki/DirectoryECO.md)** · [KV-010](runs/2026-12-31-capq/README.md) · [KV-011](runs/2026-12-31-pick0/README.md) · [KV-012](runs/2026-12-31-sliceq/README.md) · [KV-013](runs/2026-12-31-slice0/README.md) · [FPGA coverage](wiki/FPGA.md)
 
-**[RX closure and HBF routing](wiki/ChannelECO.md)** · [Interactive results](engineering.html#gds) · [98 block layouts](wiki/gds.csv) · [Earlier P0 work](wiki/P0.md) · [Private channel archive](engineering/records/archives/gds-20261231-eco6.json)
+**[RX closure and HBF routing](wiki/ChannelECO.md)** · [Interactive results](engineering.html#gds) · [104 block layouts](wiki/gds.csv) · [Earlier P0 work](wiki/P0.md) · [Private channel archive](engineering/records/archives/gds-20261231-eco6.json)
 
 Three RX layouts met the 1,000 ps target at SS and FF. The queued HBF directory still misses its 900 ps target. [KV-007](runs/2026-12-31-duoq/README.md) and [KV-008](runs/2026-12-31-tagq/README.md) each passed 32,768 modeled reads on a KV260 at 100 MHz. [KV-009](runs/2026-12-31-evtbnd/README.md) checked 512 RX cycles and detected eight injected errors at 50 MHz. The [HBF base die](wiki/ChannelECO.md#revised-channel-pin-plan) has 13,113 of 54,008 upper signal nets drawn per channel. Of these, 11,234 reach a planned macro pin. Physical signoff remains open.
 

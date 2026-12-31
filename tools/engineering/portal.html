@@ -153,7 +153,8 @@ function assemblyCard(){
   '<p>Open work · '+esc(JSON.parse(a.missing).join(', '))+'.</p><p>'+go('archive',a.archive,'Restore assembly')+' · '+short(a.sha256)+' · '+link('wiki/P0.md','P0 report')+'</p>');
 }
 function boardFor(job){
- return {'KV-005':'kv260-tile','KV-006':'kv260-tileq','KV-007':'kv260-duoq','KV-008':'kv260-tagq','KV-009':'kv260-evtbnd'}[job];
+ return {'KV-005':'kv260-tile','KV-006':'kv260-tileq','KV-007':'kv260-duoq','KV-008':'kv260-tagq','KV-009':'kv260-evtbnd',
+   'KV-010':'kv260-capq','KV-011':'kv260-pick0','KV-012':'kv260-sliceq','KV-013':'kv260-slice0'}[job];
 }
 function p0Card(){
  return card('P0 · verification, timing and power',
@@ -161,7 +162,7 @@ function p0Card(){
   table(['Series','Build','Board','Gate replay','Setup (ps)','Hold (ps)','Electrical','First pass (ps)','SS / FF (mW)'],d.p0.map(x=>[
     esc(x.campaign),build(x.build),x.board_job?go('build',boardFor(x.board_job),x.board_job):'—',
     esc(x.replay),slack(x.worst_setup_ps),slack(x.worst_hold_ps),x.max_electrical,x.first_screen_ps||'—',fmt(x.ss_mw)+' / '+fmt(x.ff_mw)]))+
-  '<p>'+link('wiki/ChannelECO.md','Channel and timing results')+' · '+link('wiki/P0.md','Read the P0 results')+' · '+link('engineering/records/archives/gds-20261231-p0.json','P0 archive catalog')+'</p>');
+  '<p>'+link('wiki/DirectoryECO.md','Directory timing and board evidence')+' · '+link('wiki/ChannelECO.md','Earlier channel results')+' · '+link('wiki/P0.md','Read the P0 results')+' · '+link('engineering/records/archives/gds-20261231-p0.json','P0 archive catalog')+'</p>');
 }
 function dieCard(){
  const n=replaced=>d.macros.filter(x=>x.replaced===replaced).reduce((a,x)=>a+x.placements,0);
@@ -218,7 +219,7 @@ function streamDetails(id){
     '<p>Vectorless power estimate · SS '+fmt(run.ss_mw)+' mW · FF '+fmt(run.ff_mw)+' mW</p>'+
     '<p>Gate replay · '+esc(run.replay)+' · '+(run.board_job?go('build',boardFor(run.board_job),run.board_job+' on KV260'):'No board result for this build')+'</p>':'')+
   (times.length?'<details><summary>Other periods on this same route</summary>'+
-    table(['Period (ps)','Corner','Setup (ps)','Hold (ps)','Electrical'],times.map(r=>[r.period_ps,r.corner+(r.corner==='FF'&&!['gds-pvt','gds-p0-sta','gds-eco5-sta'].includes(r.archive)?' (historical mixed FF)':''),slack(r.setup_ps),slack(r.hold_ps),r.electrical]))+
+    table(['Period (ps)','Corner','Setup (ps)','Hold (ps)','Electrical'],times.map(r=>[r.period_ps,r.corner+(r.corner==='FF'&&!['gds-pvt','gds-p0-sta','gds-eco5-sta','gds-eco7-sta'].includes(r.archive)?' (historical mixed FF)':''),slack(r.setup_ps),slack(r.hold_ps),r.electrical]))+
     '<small>These experiments leave the original target unchanged.</small></details>':'')+
   table(['Corner','Setup (ps)','Hold (ps)'],[['SS',slack(x.ss_setup_ps),slack(x.ss_hold_ps)],['FF',slack(x.ff_setup_ps),slack(x.ff_hold_ps)]])+
   '<p>'+fmt(x.width_um)+' × '+fmt(x.height_um)+' µm · '+fmt(x.components)+' components · '+fmt(x.fillers)+' fillers · '+fmt(x.taps)+' taps · '+fmt(x.pins)+' pins</p>'+
@@ -238,7 +239,7 @@ function buildPage(id){
     '<p>'+go('archive',b.build,'Find the original files')+'</p>':'')+
   '<details><summary>Build identity and configuration</summary><pre>'+esc(b.build_sha256+'\n'+JSON.stringify(data,null,2))+'</pre></details>');
  $('panel').innerHTML=heading('Builds and physical design','A routed block has one implementation and several corner reports. The original block review is listed separately.')+selected+streamDetails(b.build)+gridCard(d.grid.filter(x=>x.build===b.build))+
- (['kv260-tile','kv260-tileq','kv260-duoq','kv260-tagq'].includes(b.build)?card('Grouped directory on KV260','<p>'+link('runs/2026-12-31-'+b.build.slice(6)+'/README.md','512 seeds on hardware')+' · '+go('archive','gds-fpga-'+b.build.slice(6),'Build package')+'</p>'):'')+
+ (['kv260-tile','kv260-tileq','kv260-duoq','kv260-tagq','kv260-capq','kv260-pick0','kv260-sliceq','kv260-slice0'].includes(b.build)?card('Grouped directory on KV260','<p>'+link('runs/2026-12-31-'+b.build.slice(6)+'/README.md','512 seeds on hardware')+' · '+go('archive','gds-fpga-'+b.build.slice(6),'Build package')+'</p>'):'')+
  (b.build==='kv260-evtbnd'?card('KV260 RX regression','<p>'+link('runs/2026-12-31-evtbnd/README.md','512 cycles, 2,075 outputs and eight negative controls')+'</p>'):'')+
  (b.build==='kv260-direct'?card('KV260 direct grant regression','<p>'+link('runs/2026-12-31-direct/README.md','512 seeds on hardware')+' · '+go('archive','gds-fpga-direct','Implementation package')+'</p>'+jobTable(d.attempts.filter(x=>x.build===b.build))):'')+
  (b.build==='kv260-reset'?card('KV260 reset regression','<p>'+link('runs/2026-12-31-reset/README.md','512 seeds on hardware')+' · '+go('archive','gds-fpga-reset','Implementation package')+'</p>'+jobTable(d.attempts.filter(x=>x.build===b.build))):'')+

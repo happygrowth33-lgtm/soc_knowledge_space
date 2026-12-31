@@ -185,7 +185,7 @@ def collect(db, key, full=False):
                                      where s.requirement=? order by slack_ps""",k)
             item["gds_changes"]=rows("""select d.* from eng_gds_delta d join eng_build_scope s using(build)
                              where s.requirement=? order by build""",k)
-            item["gds_sensitivity"]=rows("""select a.*,case when a.corner='FF' and a.archive not in ('gds-pvt','gds-p0-sta','gds-eco5-sta')
+            item["gds_sensitivity"]=rows("""select a.*,case when a.corner='FF' and a.archive not in ('gds-pvt','gds-p0-sta','gds-eco5-sta','gds-eco7-sta')
                              then 'historical mixed FF' else 'aligned' end as library
                              from eng_gds_sweep a join eng_build_scope s using(build)
                              where s.requirement=? order by build,period_ps,corner""",k)

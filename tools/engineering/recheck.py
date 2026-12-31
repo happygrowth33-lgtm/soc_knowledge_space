@@ -75,6 +75,14 @@ def populate(db, add):
                               LEFT JOIN eng_retime r USING(build) GROUP BY g.build
                               HAVING count(r.corner) <> CASE WHEN c.build IS NULL AND p.build IS NULL THEN 2 ELSE 0 END""").fetchone(),
             'Incomplete corner coverage')
+    # Preserve the patch parent for an outline change but never compare it as an equal-area ECO.
+    require(not db.execute("""SELECT n.build FROM eng_candidate t JOIN eng_gds_status n USING(build)
+                            JOIN eng_gds_status b ON b.build=t.prior JOIN rtl_build r ON r.build=n.build
+                            WHERE n.top<>b.top OR n.period_ps<>b.period_ps OR n.version=b.version
+                            OR ((n.width_um<>b.width_um OR n.height_um<>b.height_um)
+                            AND NOT (coalesce(json_extract(r.configuration,'$.campaign'),'')='ECO7'
+                            AND t.prior='gds-tileq-base' AND n.width_um=86.4 AND n.height_um=86.4
+                            AND b.width_um=96 AND b.height_um=96))""").fetchone(),'Untracked outline change')
     require(not db.execute("""SELECT d.build FROM eng_candidate_delta d JOIN eng_gds g USING(build)
                             JOIN eng_gds_status b ON b.build=d.prior WHERE d.top<>b.top OR d.period_ps<>b.period_ps
                             OR d.version=d.previous_version OR g.width_um<>b.width_um OR g.height_um<>b.height_um""").fetchone(),

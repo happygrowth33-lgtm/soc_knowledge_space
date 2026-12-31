@@ -67,7 +67,7 @@ def outputs(db):
     summary=q("""SELECT count(*) AS packages,sum(files) AS files,sum(original_bytes) AS raw,
         sum(compressed_bytes) AS compressed FROM eng_storage_summary""")[0]
     lines=['# Engineering status by RTL version','',
-        '[Open the offline release dashboard](../engineering.html) · [Current channel and timing results](ChannelECO.md) · [P0 history](P0.md) · [Previous timing screen](Retiming.md) · [Earlier die](Closure.md) · [First GDS run](GDS.md) · [Operating guide](Engineering.md) · [SQL queries](../db/engineering_queries.sql)','',
+        '[Open the offline release dashboard](../engineering.html) · [Directory and board evidence](DirectoryECO.md) · [Previous channel results](ChannelECO.md) · [P0 history](P0.md) · [Previous timing screen](Retiming.md) · [Earlier die](Closure.md) · [First GDS run](GDS.md) · [Operating guide](Engineering.md) · [SQL queries](../db/engineering_queries.sql)','',
         'The version identifies the listed source bytes. The build adds a recipe and artifact. Each attempt has its own outcome. The original IP decisions remain independent. GDS counts exclude fillers and taps. Slack uses the latest target-corner analysis.','',
         '## Implementations','','| RTL | Build | Block | Stage | Inputs vs captured commit | Cell count | Setup / hold (ps) |',
         '|---|---|---|---|---|---:|---|']

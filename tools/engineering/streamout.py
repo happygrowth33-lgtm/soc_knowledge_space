@@ -113,7 +113,7 @@ def populate(db,add):
         elif result=='pass':
             proof('replay/result.json',replay,2)
             require(replay['net_sha256']==member('route/ss/routed.v') and
-                    replay['reference_sha256']==(member(row['run']['name'].split('-')[0]+'/reference.hex',
+                    replay['reference_sha256']==(member('reference.hex') if config.get('campaign')=='ECO7' else member(row['run']['name'].split('-')[0]+'/reference.hex',
                         'gds-eco5-sim' if config.get('campaign')=='ECO5' else 'gds-p0-sim')
                         if config.get('campaign') in ('P0','ECO5') else member('stage/bench/reference.hex','gds-methods'))
                     and replay['seeds']==512 and replay['completions']==32768,'Replay identity mismatch')
@@ -163,6 +163,9 @@ def populate(db,add):
     eco=ENG/'records/eco5-clock.json'
     require(sha(eco.read_bytes())==digest('gds-eco5-sta','sweep/summary.json'),'ECO5 sweep mismatch')
     sources.extend(('gds-eco5-sta',r) for r in json.loads(eco.read_text()))
+    directory=ENG/'records/eco7-clock.json'
+    require(sha(directory.read_bytes())==digest('gds-eco7-sta','sweep/summary.json'),'Directory sweep mismatch')
+    sources.extend(('gds-eco7-sta',r) for r in json.loads(directory.read_text()))
     for source,row in sources+[('gds-pvt',r) for r in json.loads(latest.read_text())]:
         c=row['corner']
         b='gds-'+row['key']

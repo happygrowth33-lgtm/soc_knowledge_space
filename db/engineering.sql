@@ -405,7 +405,8 @@ CREATE VIEW eng_candidate_delta AS
  b.non_fill_tap AS old_cells,n.non_fill_tap AS cells,b.wire_markers AS old_wires,n.wire_markers,
  b.worst_setup_ps AS old_setup_ps,n.worst_setup_ps,b.worst_hold_ps AS old_hold_ps,n.worst_hold_ps,
  b.max_electrical AS old_electrical,n.max_electrical,n.replay,n.cycles
- FROM eng_candidate t JOIN eng_gds_status n USING(build) JOIN eng_gds_status b ON b.build=t.prior;
+ FROM eng_candidate t JOIN eng_gds_status n USING(build) JOIN eng_gds_status b ON b.build=t.prior
+ WHERE n.width_um=b.width_um AND n.height_um=b.height_um;
 
 -- This separate hierarchy uses older, footprint-compatible macros only.
 CREATE TABLE eng_die(
@@ -440,7 +441,7 @@ CREATE VIEW eng_p0 AS
  JOIN (SELECT build,max(CASE WHEN corner='SS' THEN total_mw END) ss_mw,
        max(CASE WHEN corner='FF' THEN total_mw END) ff_mw FROM eng_p0_power GROUP BY build) v USING(build)
  LEFT JOIN (SELECT build,min(period_ps) first_screen_ps FROM
-       (SELECT build,period_ps FROM eng_gds_sweep WHERE archive IN ('gds-p0-sta','gds-eco5-sta') GROUP BY build,period_ps
+       (SELECT build,period_ps FROM eng_gds_sweep WHERE archive IN ('gds-p0-sta','gds-eco5-sta','gds-eco7-sta') GROUP BY build,period_ps
         HAVING count(*)=2 AND min(setup_ps)>=0 AND min(hold_ps)>=0 AND max(electrical)=0) GROUP BY build) a USING(build);
 
 CREATE TABLE eng_die_assembly(

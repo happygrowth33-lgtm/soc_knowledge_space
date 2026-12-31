@@ -81,24 +81,28 @@ def populate(db, add, member):
                     'Different directory status or counters')
 
     for build, settings in db.execute("""SELECT build,configuration FROM rtl_build
-                                    WHERE json_extract(configuration,'$.campaign') IN ('P0','ECO5')"""):
+                                    WHERE json_extract(configuration,'$.campaign') IN ('P0','ECO5','ECO7')"""):
         cfg = json.loads(settings)
         name = build.removeprefix('gds-')
         base, recipe = name.split('-')
         latest = cfg['campaign']=='ECO5'
         series = cfg['campaign'].lower()
         source = 'gds-eco5-window' if base in ('evtcmp','evtbnd') else eco_sim if latest else sim
+        directory = cfg['campaign']=='ECO7'
+        if directory:
+            source = 'gds-eco7-slices' if base.startswith('slice') else 'gds-eco7-sim'
         data = load('records/streamout/' + build + '.json')
         info = data['run']
         require(sha((json.dumps(info,indent=2)+'\n').encode()) == member(build, 'route/completed.json')
                 and info['name']==name and info['top']==data['stream']['top'] and recipe==cfg['recipe']
-                and info['period']==cfg['period_ps'] and info['hold_post']==cfg['hold_margin_ps']
+                and info['period']==cfg['period_ps'] and info['hold_post']==cfg.get('generator_hold_ps',cfg['hold_margin_ps'])
                 and info['hold_pre']==cfg['pre_hold_ps'] and cfg['libraries']==member('gds-pvt','library.json'),
                 'Inconsistent physical run ' + build)
         sweeps = db.execute("""SELECT count(*),count(DISTINCT period_ps) FROM eng_gds_sweep
                                WHERE build=? AND archive=?""", (build, 'gds-'+series+'-sta')).fetchone()
-        require(tuple(sweeps)==(10,5), 'Missing P0 sensitivity data')
-        board = {'tile':'KV-005','tileq':'KV-006','duoq':'KV-007','tagq':'KV-008','evtbnd':'KV-009'}.get(base)
+        require(tuple(sweeps)==((22,11) if directory else (10,5)), 'Missing P0 sensitivity data')
+        board = {'tile':'KV-005','tileq':'KV-006','duoq':'KV-007','tagq':'KV-008','evtbnd':'KV-009',
+                 'capq':'KV-010','pick0':'KV-011','sliceq':'KV-012','slice0':'KV-013'}.get(base)
         if board=='KV-009':
             require(rx_board['files']==load('records/builds/'+build+'.json')['files'],
                     'Hardware evidence assigned to a different RX version')
@@ -111,7 +115,37 @@ def populate(db, add, member):
             rx = base.startswith(('rx','evt'))
             scope = str(cfg['crc_chunk_bits'])+'-bit CRC groups' if rx else ('Directory, NP_Q=LAT_Q=1' if base.endswith('q') else 'Probe, NP_Q=LAT_Q=0')
             status = board+' passed' if board else 'RTL matched'
-            if latest:
+            if directory:
+                queue = int(base.endswith('q'))
+                scope = f'Directory, NP_Q=LAT_Q={queue}'
+                ref = proof['tileq' if queue else 'tile']
+                dut = load('records/builds/'+build+'.json')
+                require(not rx and prior=='gds-tileq-base' and recipe in ('base','core','fit')
+                        and set(cfg['parameters'])=={'PL_LG=7',f'NP_Q={queue}',f'LAT_Q={queue}'}
+                        and cfg['size_um']==info['size']==(96 if queue else 86.4)
+                        and cfg['mapped_sha256']==member(source,base+'/synth/mapped.v')
+                        and cfg['candidate_patch']==member(source,base+'/synth/candidate.patch')
+                        and member(build,'reference.hex')==member(source,base+'/reference.hex')==ref['sha256'],
+                        'Directory configuration or simulation source mismatch')
+                for path, digest in dut['files'].items():
+                    require(member(source,base+'/synth/src/'+path.split('/')[-1])==digest, 'Different simulation RTL')
+                for i,digest in enumerate(ref['logs']):
+                    require(member(source,f'{base}/xsim/x{i}.log')==digest==member(source,f'{base}/verilator/v{i}.log'),
+                            'Directory trace differs from the queue reference')
+                if base.startswith('slice'):
+                    require(cfg['plane_patch']==sha((ENG/'gds/eco7/plane.patch').read_bytes())
+                            ==member(source,base+'/synth/plane.patch')==member(build,'synth/plane.patch'),
+                            'Plane encoding mismatch')
+                if recipe=='fit':
+                    require(cfg['pin_script']==member(build,'recipe/locked.tcl')==sha((ENG/'gds/eco7/locked.tcl').read_bytes())
+                            and cfg['pin_lock']==396 and cfg['signal_layers']=='M2-M5'
+                            and cfg['hold_margin_ps']==30 and cfg['generator_hold_ps']==25, 'Physical pin recipe mismatch')
+                if board:
+                    board_dut = load('records/builds/kv260-'+base+'.json')
+                    require(dut['files']==board_dut['files']
+                            and set(board_dut['config']['parameters'])==set(cfg['parameters'])|{'BLK_LG=10'},
+                            'FPGA image does not match this directory')
+            elif latest:
                 if 'checkpoint' in info:
                     checkpoint = cfg['eco_checkpoint']
                     require(checkpoint=='gds-'+info['checkpoint'] and
@@ -132,7 +166,8 @@ def populate(db, add, member):
                             'Wrong FPGA DUT or queue settings')
             if not rx and (not latest or recipe=='base'):
                 r = data['replay']
-                ref = proof['tileq'] if latest else proof[base]
+                if not directory:
+                    ref = proof['tileq'] if latest else proof[base]
                 require(r['key']==name and r['cycles']==ref['cycles']
                         and r['reference_sha256']==ref['sha256'], 'Wrong HBF replay')
                 for i in range(8):
@@ -146,6 +181,8 @@ def populate(db, add, member):
             detail = 'Verilator and XSim agree. ' + ('Netlist replay passed.' if replay else 'This route has no gate replay.')
             if board in ('KV-006','KV-007','KV-008'):
                 detail += ' The board wraps the same queued DUT.'
+            if directory and board:
+                detail += ' The KV260 image uses the same RTL files and queue parameters.'
             add('eng_candidate',build,prior,status,scope,detail,'Timing and geometry review')
             add('eng_storage_link',build,source,'RTL comparison')
         add('eng_p0_run',build,recipe,prior,mode,board,status,round(info['ended']-info['started'],3))

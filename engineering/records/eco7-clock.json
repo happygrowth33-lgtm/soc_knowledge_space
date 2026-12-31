@@ -1,0 +1,1322 @@
+[
+  {
+    "key": "cap0-core",
+    "period_ps": 900,
+    "corner": "SS",
+    "setup_ps": -690.369,
+    "hold_ps": 30.091,
+    "electrical": 9,
+    "spef": "10269b076c58a4c5472ca45c143cfa5bb4fafb535938be65979081c324db1ca8",
+    "odb": "be27699c6bb16444aff7cc10b01f0eaaabfa17bafcf28bf99d0170ae7ab61b86"
+  },
+  {
+    "key": "cap0-core",
+    "period_ps": 900,
+    "corner": "FF",
+    "setup_ps": -184.953,
+    "hold_ps": -0.093,
+    "electrical": 0,
+    "spef": "188a09c2d21fdc4f9ef923604c48e04170ce48d689cbd7b5f75683323f54d9b1",
+    "odb": "be27699c6bb16444aff7cc10b01f0eaaabfa17bafcf28bf99d0170ae7ab61b86"
+  },
+  {
+    "key": "cap0-core",
+    "period_ps": 1250,
+    "corner": "SS",
+    "setup_ps": -557.37,
+    "hold_ps": 30.091,
+    "electrical": 9,
+    "spef": "10269b076c58a4c5472ca45c143cfa5bb4fafb535938be65979081c324db1ca8",
+    "odb": "be27699c6bb16444aff7cc10b01f0eaaabfa17bafcf28bf99d0170ae7ab61b86"
+  },
+  {
+    "key": "cap0-core",
+    "period_ps": 1250,
+    "corner": "FF",
+    "setup_ps": -51.953,
+    "hold_ps": -0.093,
+    "electrical": 0,
+    "spef": "188a09c2d21fdc4f9ef923604c48e04170ce48d689cbd7b5f75683323f54d9b1",
+    "odb": "be27699c6bb16444aff7cc10b01f0eaaabfa17bafcf28bf99d0170ae7ab61b86"
+  },
+  {
+    "key": "cap0-core",
+    "period_ps": 1350,
+    "corner": "SS",
+    "setup_ps": -519.369,
+    "hold_ps": 30.091,
+    "electrical": 9,
+    "spef": "10269b076c58a4c5472ca45c143cfa5bb4fafb535938be65979081c324db1ca8",
+    "odb": "be27699c6bb16444aff7cc10b01f0eaaabfa17bafcf28bf99d0170ae7ab61b86"
+  },
+  {
+    "key": "cap0-core",
+    "period_ps": 1350,
+    "corner": "FF",
+    "setup_ps": -13.953,
+    "hold_ps": -0.093,
+    "electrical": 0,
+    "spef": "188a09c2d21fdc4f9ef923604c48e04170ce48d689cbd7b5f75683323f54d9b1",
+    "odb": "be27699c6bb16444aff7cc10b01f0eaaabfa17bafcf28bf99d0170ae7ab61b86"
+  },
+  {
+    "key": "cap0-core",
+    "period_ps": 1400,
+    "corner": "SS",
+    "setup_ps": -500.37,
+    "hold_ps": 30.091,
+    "electrical": 9,
+    "spef": "10269b076c58a4c5472ca45c143cfa5bb4fafb535938be65979081c324db1ca8",
+    "odb": "be27699c6bb16444aff7cc10b01f0eaaabfa17bafcf28bf99d0170ae7ab61b86"
+  },
+  {
+    "key": "cap0-core",
+    "period_ps": 1400,
+    "corner": "FF",
+    "setup_ps": 5.047,
+    "hold_ps": -0.093,
+    "electrical": 0,
+    "spef": "188a09c2d21fdc4f9ef923604c48e04170ce48d689cbd7b5f75683323f54d9b1",
+    "odb": "be27699c6bb16444aff7cc10b01f0eaaabfa17bafcf28bf99d0170ae7ab61b86"
+  },
+  {
+    "key": "cap0-core",
+    "period_ps": 1500,
+    "corner": "SS",
+    "setup_ps": -462.37,
+    "hold_ps": 30.091,
+    "electrical": 9,
+    "spef": "10269b076c58a4c5472ca45c143cfa5bb4fafb535938be65979081c324db1ca8",
+    "odb": "be27699c6bb16444aff7cc10b01f0eaaabfa17bafcf28bf99d0170ae7ab61b86"
+  },
+  {
+    "key": "cap0-core",
+    "period_ps": 1500,
+    "corner": "FF",
+    "setup_ps": 43.047,
+    "hold_ps": -0.093,
+    "electrical": 0,
+    "spef": "188a09c2d21fdc4f9ef923604c48e04170ce48d689cbd7b5f75683323f54d9b1",
+    "odb": "be27699c6bb16444aff7cc10b01f0eaaabfa17bafcf28bf99d0170ae7ab61b86"
+  },
+  {
+    "key": "cap0-core",
+    "period_ps": 1750,
+    "corner": "SS",
+    "setup_ps": -367.37,
+    "hold_ps": 30.091,
+    "electrical": 9,
+    "spef": "10269b076c58a4c5472ca45c143cfa5bb4fafb535938be65979081c324db1ca8",
+    "odb": "be27699c6bb16444aff7cc10b01f0eaaabfa17bafcf28bf99d0170ae7ab61b86"
+  },
+  {
+    "key": "cap0-core",
+    "period_ps": 1750,
+    "corner": "FF",
+    "setup_ps": 103.1,
+    "hold_ps": -0.093,
+    "electrical": 0,
+    "spef": "188a09c2d21fdc4f9ef923604c48e04170ce48d689cbd7b5f75683323f54d9b1",
+    "odb": "be27699c6bb16444aff7cc10b01f0eaaabfa17bafcf28bf99d0170ae7ab61b86"
+  },
+  {
+    "key": "cap0-core",
+    "period_ps": 2000,
+    "corner": "SS",
+    "setup_ps": -272.369,
+    "hold_ps": 30.091,
+    "electrical": 9,
+    "spef": "10269b076c58a4c5472ca45c143cfa5bb4fafb535938be65979081c324db1ca8",
+    "odb": "be27699c6bb16444aff7cc10b01f0eaaabfa17bafcf28bf99d0170ae7ab61b86"
+  },
+  {
+    "key": "cap0-core",
+    "period_ps": 2000,
+    "corner": "FF",
+    "setup_ps": 163.1,
+    "hold_ps": -0.093,
+    "electrical": 0,
+    "spef": "188a09c2d21fdc4f9ef923604c48e04170ce48d689cbd7b5f75683323f54d9b1",
+    "odb": "be27699c6bb16444aff7cc10b01f0eaaabfa17bafcf28bf99d0170ae7ab61b86"
+  },
+  {
+    "key": "cap0-core",
+    "period_ps": 2250,
+    "corner": "SS",
+    "setup_ps": -177.37,
+    "hold_ps": 30.091,
+    "electrical": 9,
+    "spef": "10269b076c58a4c5472ca45c143cfa5bb4fafb535938be65979081c324db1ca8",
+    "odb": "be27699c6bb16444aff7cc10b01f0eaaabfa17bafcf28bf99d0170ae7ab61b86"
+  },
+  {
+    "key": "cap0-core",
+    "period_ps": 2250,
+    "corner": "FF",
+    "setup_ps": 223.1,
+    "hold_ps": -0.093,
+    "electrical": 0,
+    "spef": "188a09c2d21fdc4f9ef923604c48e04170ce48d689cbd7b5f75683323f54d9b1",
+    "odb": "be27699c6bb16444aff7cc10b01f0eaaabfa17bafcf28bf99d0170ae7ab61b86"
+  },
+  {
+    "key": "cap0-core",
+    "period_ps": 2500,
+    "corner": "SS",
+    "setup_ps": -82.37,
+    "hold_ps": 30.091,
+    "electrical": 9,
+    "spef": "10269b076c58a4c5472ca45c143cfa5bb4fafb535938be65979081c324db1ca8",
+    "odb": "be27699c6bb16444aff7cc10b01f0eaaabfa17bafcf28bf99d0170ae7ab61b86"
+  },
+  {
+    "key": "cap0-core",
+    "period_ps": 2500,
+    "corner": "FF",
+    "setup_ps": 283.1,
+    "hold_ps": -0.093,
+    "electrical": 0,
+    "spef": "188a09c2d21fdc4f9ef923604c48e04170ce48d689cbd7b5f75683323f54d9b1",
+    "odb": "be27699c6bb16444aff7cc10b01f0eaaabfa17bafcf28bf99d0170ae7ab61b86"
+  },
+  {
+    "key": "cap0-core",
+    "period_ps": 2750,
+    "corner": "SS",
+    "setup_ps": 12.63,
+    "hold_ps": 30.091,
+    "electrical": 9,
+    "spef": "10269b076c58a4c5472ca45c143cfa5bb4fafb535938be65979081c324db1ca8",
+    "odb": "be27699c6bb16444aff7cc10b01f0eaaabfa17bafcf28bf99d0170ae7ab61b86"
+  },
+  {
+    "key": "cap0-core",
+    "period_ps": 2750,
+    "corner": "FF",
+    "setup_ps": 343.1,
+    "hold_ps": -0.093,
+    "electrical": 0,
+    "spef": "188a09c2d21fdc4f9ef923604c48e04170ce48d689cbd7b5f75683323f54d9b1",
+    "odb": "be27699c6bb16444aff7cc10b01f0eaaabfa17bafcf28bf99d0170ae7ab61b86"
+  },
+  {
+    "key": "cap0-core",
+    "period_ps": 3000,
+    "corner": "SS",
+    "setup_ps": 107.63,
+    "hold_ps": 30.091,
+    "electrical": 9,
+    "spef": "10269b076c58a4c5472ca45c143cfa5bb4fafb535938be65979081c324db1ca8",
+    "odb": "be27699c6bb16444aff7cc10b01f0eaaabfa17bafcf28bf99d0170ae7ab61b86"
+  },
+  {
+    "key": "cap0-core",
+    "period_ps": 3000,
+    "corner": "FF",
+    "setup_ps": 403.1,
+    "hold_ps": -0.093,
+    "electrical": 0,
+    "spef": "188a09c2d21fdc4f9ef923604c48e04170ce48d689cbd7b5f75683323f54d9b1",
+    "odb": "be27699c6bb16444aff7cc10b01f0eaaabfa17bafcf28bf99d0170ae7ab61b86"
+  },
+  {
+    "key": "capq-base",
+    "period_ps": 900,
+    "corner": "SS",
+    "setup_ps": -371.031,
+    "hold_ps": 36.866,
+    "electrical": 0,
+    "spef": "f9243d5565ce6dd6dfc0fc9f09717d0569ad1ad86621e9274b7aede6a756d81c",
+    "odb": "76767625215c18096d38289fdde924ed4368999736369a785b3d777a60775638"
+  },
+  {
+    "key": "capq-base",
+    "period_ps": 900,
+    "corner": "FF",
+    "setup_ps": -81.45,
+    "hold_ps": 11.303,
+    "electrical": 0,
+    "spef": "5962b24295182bd392a919e9f8c5e9a83861e4a5bb6e0d7331880f004d4d5ea8",
+    "odb": "76767625215c18096d38289fdde924ed4368999736369a785b3d777a60775638"
+  },
+  {
+    "key": "capq-base",
+    "period_ps": 1250,
+    "corner": "SS",
+    "setup_ps": -255.012,
+    "hold_ps": 36.866,
+    "electrical": 0,
+    "spef": "f9243d5565ce6dd6dfc0fc9f09717d0569ad1ad86621e9274b7aede6a756d81c",
+    "odb": "76767625215c18096d38289fdde924ed4368999736369a785b3d777a60775638"
+  },
+  {
+    "key": "capq-base",
+    "period_ps": 1250,
+    "corner": "FF",
+    "setup_ps": 2.55,
+    "hold_ps": 11.303,
+    "electrical": 0,
+    "spef": "5962b24295182bd392a919e9f8c5e9a83861e4a5bb6e0d7331880f004d4d5ea8",
+    "odb": "76767625215c18096d38289fdde924ed4368999736369a785b3d777a60775638"
+  },
+  {
+    "key": "capq-base",
+    "period_ps": 1350,
+    "corner": "SS",
+    "setup_ps": -231.012,
+    "hold_ps": 36.866,
+    "electrical": 0,
+    "spef": "f9243d5565ce6dd6dfc0fc9f09717d0569ad1ad86621e9274b7aede6a756d81c",
+    "odb": "76767625215c18096d38289fdde924ed4368999736369a785b3d777a60775638"
+  },
+  {
+    "key": "capq-base",
+    "period_ps": 1350,
+    "corner": "FF",
+    "setup_ps": 26.55,
+    "hold_ps": 11.303,
+    "electrical": 0,
+    "spef": "5962b24295182bd392a919e9f8c5e9a83861e4a5bb6e0d7331880f004d4d5ea8",
+    "odb": "76767625215c18096d38289fdde924ed4368999736369a785b3d777a60775638"
+  },
+  {
+    "key": "capq-base",
+    "period_ps": 1400,
+    "corner": "SS",
+    "setup_ps": -219.012,
+    "hold_ps": 36.866,
+    "electrical": 0,
+    "spef": "f9243d5565ce6dd6dfc0fc9f09717d0569ad1ad86621e9274b7aede6a756d81c",
+    "odb": "76767625215c18096d38289fdde924ed4368999736369a785b3d777a60775638"
+  },
+  {
+    "key": "capq-base",
+    "period_ps": 1400,
+    "corner": "FF",
+    "setup_ps": 38.55,
+    "hold_ps": 11.303,
+    "electrical": 0,
+    "spef": "5962b24295182bd392a919e9f8c5e9a83861e4a5bb6e0d7331880f004d4d5ea8",
+    "odb": "76767625215c18096d38289fdde924ed4368999736369a785b3d777a60775638"
+  },
+  {
+    "key": "capq-base",
+    "period_ps": 1500,
+    "corner": "SS",
+    "setup_ps": -195.012,
+    "hold_ps": 36.866,
+    "electrical": 0,
+    "spef": "f9243d5565ce6dd6dfc0fc9f09717d0569ad1ad86621e9274b7aede6a756d81c",
+    "odb": "76767625215c18096d38289fdde924ed4368999736369a785b3d777a60775638"
+  },
+  {
+    "key": "capq-base",
+    "period_ps": 1500,
+    "corner": "FF",
+    "setup_ps": 62.55,
+    "hold_ps": 11.303,
+    "electrical": 0,
+    "spef": "5962b24295182bd392a919e9f8c5e9a83861e4a5bb6e0d7331880f004d4d5ea8",
+    "odb": "76767625215c18096d38289fdde924ed4368999736369a785b3d777a60775638"
+  },
+  {
+    "key": "capq-base",
+    "period_ps": 1750,
+    "corner": "SS",
+    "setup_ps": -135.012,
+    "hold_ps": 36.866,
+    "electrical": 0,
+    "spef": "f9243d5565ce6dd6dfc0fc9f09717d0569ad1ad86621e9274b7aede6a756d81c",
+    "odb": "76767625215c18096d38289fdde924ed4368999736369a785b3d777a60775638"
+  },
+  {
+    "key": "capq-base",
+    "period_ps": 1750,
+    "corner": "FF",
+    "setup_ps": 122.55,
+    "hold_ps": 11.303,
+    "electrical": 0,
+    "spef": "5962b24295182bd392a919e9f8c5e9a83861e4a5bb6e0d7331880f004d4d5ea8",
+    "odb": "76767625215c18096d38289fdde924ed4368999736369a785b3d777a60775638"
+  },
+  {
+    "key": "capq-base",
+    "period_ps": 2000,
+    "corner": "SS",
+    "setup_ps": -75.012,
+    "hold_ps": 36.866,
+    "electrical": 0,
+    "spef": "f9243d5565ce6dd6dfc0fc9f09717d0569ad1ad86621e9274b7aede6a756d81c",
+    "odb": "76767625215c18096d38289fdde924ed4368999736369a785b3d777a60775638"
+  },
+  {
+    "key": "capq-base",
+    "period_ps": 2000,
+    "corner": "FF",
+    "setup_ps": 182.55,
+    "hold_ps": 11.303,
+    "electrical": 0,
+    "spef": "5962b24295182bd392a919e9f8c5e9a83861e4a5bb6e0d7331880f004d4d5ea8",
+    "odb": "76767625215c18096d38289fdde924ed4368999736369a785b3d777a60775638"
+  },
+  {
+    "key": "capq-base",
+    "period_ps": 2250,
+    "corner": "SS",
+    "setup_ps": -15.012,
+    "hold_ps": 36.866,
+    "electrical": 0,
+    "spef": "f9243d5565ce6dd6dfc0fc9f09717d0569ad1ad86621e9274b7aede6a756d81c",
+    "odb": "76767625215c18096d38289fdde924ed4368999736369a785b3d777a60775638"
+  },
+  {
+    "key": "capq-base",
+    "period_ps": 2250,
+    "corner": "FF",
+    "setup_ps": 242.55,
+    "hold_ps": 11.303,
+    "electrical": 0,
+    "spef": "5962b24295182bd392a919e9f8c5e9a83861e4a5bb6e0d7331880f004d4d5ea8",
+    "odb": "76767625215c18096d38289fdde924ed4368999736369a785b3d777a60775638"
+  },
+  {
+    "key": "capq-base",
+    "period_ps": 2500,
+    "corner": "SS",
+    "setup_ps": 44.988,
+    "hold_ps": 36.866,
+    "electrical": 0,
+    "spef": "f9243d5565ce6dd6dfc0fc9f09717d0569ad1ad86621e9274b7aede6a756d81c",
+    "odb": "76767625215c18096d38289fdde924ed4368999736369a785b3d777a60775638"
+  },
+  {
+    "key": "capq-base",
+    "period_ps": 2500,
+    "corner": "FF",
+    "setup_ps": 302.55,
+    "hold_ps": 11.303,
+    "electrical": 0,
+    "spef": "5962b24295182bd392a919e9f8c5e9a83861e4a5bb6e0d7331880f004d4d5ea8",
+    "odb": "76767625215c18096d38289fdde924ed4368999736369a785b3d777a60775638"
+  },
+  {
+    "key": "capq-base",
+    "period_ps": 2750,
+    "corner": "SS",
+    "setup_ps": 104.988,
+    "hold_ps": 36.866,
+    "electrical": 0,
+    "spef": "f9243d5565ce6dd6dfc0fc9f09717d0569ad1ad86621e9274b7aede6a756d81c",
+    "odb": "76767625215c18096d38289fdde924ed4368999736369a785b3d777a60775638"
+  },
+  {
+    "key": "capq-base",
+    "period_ps": 2750,
+    "corner": "FF",
+    "setup_ps": 362.55,
+    "hold_ps": 11.303,
+    "electrical": 0,
+    "spef": "5962b24295182bd392a919e9f8c5e9a83861e4a5bb6e0d7331880f004d4d5ea8",
+    "odb": "76767625215c18096d38289fdde924ed4368999736369a785b3d777a60775638"
+  },
+  {
+    "key": "capq-base",
+    "period_ps": 3000,
+    "corner": "SS",
+    "setup_ps": 164.988,
+    "hold_ps": 36.866,
+    "electrical": 0,
+    "spef": "f9243d5565ce6dd6dfc0fc9f09717d0569ad1ad86621e9274b7aede6a756d81c",
+    "odb": "76767625215c18096d38289fdde924ed4368999736369a785b3d777a60775638"
+  },
+  {
+    "key": "capq-base",
+    "period_ps": 3000,
+    "corner": "FF",
+    "setup_ps": 422.55,
+    "hold_ps": 11.303,
+    "electrical": 0,
+    "spef": "5962b24295182bd392a919e9f8c5e9a83861e4a5bb6e0d7331880f004d4d5ea8",
+    "odb": "76767625215c18096d38289fdde924ed4368999736369a785b3d777a60775638"
+  },
+  {
+    "key": "pick0-core",
+    "period_ps": 900,
+    "corner": "SS",
+    "setup_ps": -768.904,
+    "hold_ps": 32.694,
+    "electrical": 11,
+    "spef": "44ae19054f6032a89f56a292634df40824540ccc66c3847440852254482cee1b",
+    "odb": "5a68556e414aba3d3787e7dfe64dba4fbe78c935314a2a73b3dcf6c4ca0f3ad3"
+  },
+  {
+    "key": "pick0-core",
+    "period_ps": 900,
+    "corner": "FF",
+    "setup_ps": -216.486,
+    "hold_ps": 0.086,
+    "electrical": 0,
+    "spef": "286538bb31386f2d70fec59e0466986218e42659da4294ab16ac99df060d7784",
+    "odb": "5a68556e414aba3d3787e7dfe64dba4fbe78c935314a2a73b3dcf6c4ca0f3ad3"
+  },
+  {
+    "key": "pick0-core",
+    "period_ps": 1250,
+    "corner": "SS",
+    "setup_ps": -635.904,
+    "hold_ps": 32.694,
+    "electrical": 11,
+    "spef": "44ae19054f6032a89f56a292634df40824540ccc66c3847440852254482cee1b",
+    "odb": "5a68556e414aba3d3787e7dfe64dba4fbe78c935314a2a73b3dcf6c4ca0f3ad3"
+  },
+  {
+    "key": "pick0-core",
+    "period_ps": 1250,
+    "corner": "FF",
+    "setup_ps": -83.486,
+    "hold_ps": 0.086,
+    "electrical": 0,
+    "spef": "286538bb31386f2d70fec59e0466986218e42659da4294ab16ac99df060d7784",
+    "odb": "5a68556e414aba3d3787e7dfe64dba4fbe78c935314a2a73b3dcf6c4ca0f3ad3"
+  },
+  {
+    "key": "pick0-core",
+    "period_ps": 1350,
+    "corner": "SS",
+    "setup_ps": -597.904,
+    "hold_ps": 32.694,
+    "electrical": 11,
+    "spef": "44ae19054f6032a89f56a292634df40824540ccc66c3847440852254482cee1b",
+    "odb": "5a68556e414aba3d3787e7dfe64dba4fbe78c935314a2a73b3dcf6c4ca0f3ad3"
+  },
+  {
+    "key": "pick0-core",
+    "period_ps": 1350,
+    "corner": "FF",
+    "setup_ps": -45.486,
+    "hold_ps": 0.086,
+    "electrical": 0,
+    "spef": "286538bb31386f2d70fec59e0466986218e42659da4294ab16ac99df060d7784",
+    "odb": "5a68556e414aba3d3787e7dfe64dba4fbe78c935314a2a73b3dcf6c4ca0f3ad3"
+  },
+  {
+    "key": "pick0-core",
+    "period_ps": 1400,
+    "corner": "SS",
+    "setup_ps": -578.904,
+    "hold_ps": 32.694,
+    "electrical": 11,
+    "spef": "44ae19054f6032a89f56a292634df40824540ccc66c3847440852254482cee1b",
+    "odb": "5a68556e414aba3d3787e7dfe64dba4fbe78c935314a2a73b3dcf6c4ca0f3ad3"
+  },
+  {
+    "key": "pick0-core",
+    "period_ps": 1400,
+    "corner": "FF",
+    "setup_ps": -26.486,
+    "hold_ps": 0.086,
+    "electrical": 0,
+    "spef": "286538bb31386f2d70fec59e0466986218e42659da4294ab16ac99df060d7784",
+    "odb": "5a68556e414aba3d3787e7dfe64dba4fbe78c935314a2a73b3dcf6c4ca0f3ad3"
+  },
+  {
+    "key": "pick0-core",
+    "period_ps": 1500,
+    "corner": "SS",
+    "setup_ps": -540.904,
+    "hold_ps": 32.694,
+    "electrical": 11,
+    "spef": "44ae19054f6032a89f56a292634df40824540ccc66c3847440852254482cee1b",
+    "odb": "5a68556e414aba3d3787e7dfe64dba4fbe78c935314a2a73b3dcf6c4ca0f3ad3"
+  },
+  {
+    "key": "pick0-core",
+    "period_ps": 1500,
+    "corner": "FF",
+    "setup_ps": 11.514,
+    "hold_ps": 0.086,
+    "electrical": 0,
+    "spef": "286538bb31386f2d70fec59e0466986218e42659da4294ab16ac99df060d7784",
+    "odb": "5a68556e414aba3d3787e7dfe64dba4fbe78c935314a2a73b3dcf6c4ca0f3ad3"
+  },
+  {
+    "key": "pick0-core",
+    "period_ps": 1750,
+    "corner": "SS",
+    "setup_ps": -445.904,
+    "hold_ps": 32.694,
+    "electrical": 11,
+    "spef": "44ae19054f6032a89f56a292634df40824540ccc66c3847440852254482cee1b",
+    "odb": "5a68556e414aba3d3787e7dfe64dba4fbe78c935314a2a73b3dcf6c4ca0f3ad3"
+  },
+  {
+    "key": "pick0-core",
+    "period_ps": 1750,
+    "corner": "FF",
+    "setup_ps": 106.514,
+    "hold_ps": 0.086,
+    "electrical": 0,
+    "spef": "286538bb31386f2d70fec59e0466986218e42659da4294ab16ac99df060d7784",
+    "odb": "5a68556e414aba3d3787e7dfe64dba4fbe78c935314a2a73b3dcf6c4ca0f3ad3"
+  },
+  {
+    "key": "pick0-core",
+    "period_ps": 2000,
+    "corner": "SS",
+    "setup_ps": -350.904,
+    "hold_ps": 32.694,
+    "electrical": 11,
+    "spef": "44ae19054f6032a89f56a292634df40824540ccc66c3847440852254482cee1b",
+    "odb": "5a68556e414aba3d3787e7dfe64dba4fbe78c935314a2a73b3dcf6c4ca0f3ad3"
+  },
+  {
+    "key": "pick0-core",
+    "period_ps": 2000,
+    "corner": "FF",
+    "setup_ps": 187.219,
+    "hold_ps": 0.086,
+    "electrical": 0,
+    "spef": "286538bb31386f2d70fec59e0466986218e42659da4294ab16ac99df060d7784",
+    "odb": "5a68556e414aba3d3787e7dfe64dba4fbe78c935314a2a73b3dcf6c4ca0f3ad3"
+  },
+  {
+    "key": "pick0-core",
+    "period_ps": 2250,
+    "corner": "SS",
+    "setup_ps": -255.904,
+    "hold_ps": 32.694,
+    "electrical": 11,
+    "spef": "44ae19054f6032a89f56a292634df40824540ccc66c3847440852254482cee1b",
+    "odb": "5a68556e414aba3d3787e7dfe64dba4fbe78c935314a2a73b3dcf6c4ca0f3ad3"
+  },
+  {
+    "key": "pick0-core",
+    "period_ps": 2250,
+    "corner": "FF",
+    "setup_ps": 247.219,
+    "hold_ps": 0.086,
+    "electrical": 0,
+    "spef": "286538bb31386f2d70fec59e0466986218e42659da4294ab16ac99df060d7784",
+    "odb": "5a68556e414aba3d3787e7dfe64dba4fbe78c935314a2a73b3dcf6c4ca0f3ad3"
+  },
+  {
+    "key": "pick0-core",
+    "period_ps": 2500,
+    "corner": "SS",
+    "setup_ps": -160.904,
+    "hold_ps": 32.694,
+    "electrical": 11,
+    "spef": "44ae19054f6032a89f56a292634df40824540ccc66c3847440852254482cee1b",
+    "odb": "5a68556e414aba3d3787e7dfe64dba4fbe78c935314a2a73b3dcf6c4ca0f3ad3"
+  },
+  {
+    "key": "pick0-core",
+    "period_ps": 2500,
+    "corner": "FF",
+    "setup_ps": 307.219,
+    "hold_ps": 0.086,
+    "electrical": 0,
+    "spef": "286538bb31386f2d70fec59e0466986218e42659da4294ab16ac99df060d7784",
+    "odb": "5a68556e414aba3d3787e7dfe64dba4fbe78c935314a2a73b3dcf6c4ca0f3ad3"
+  },
+  {
+    "key": "pick0-core",
+    "period_ps": 2750,
+    "corner": "SS",
+    "setup_ps": -65.904,
+    "hold_ps": 32.694,
+    "electrical": 11,
+    "spef": "44ae19054f6032a89f56a292634df40824540ccc66c3847440852254482cee1b",
+    "odb": "5a68556e414aba3d3787e7dfe64dba4fbe78c935314a2a73b3dcf6c4ca0f3ad3"
+  },
+  {
+    "key": "pick0-core",
+    "period_ps": 2750,
+    "corner": "FF",
+    "setup_ps": 367.219,
+    "hold_ps": 0.086,
+    "electrical": 0,
+    "spef": "286538bb31386f2d70fec59e0466986218e42659da4294ab16ac99df060d7784",
+    "odb": "5a68556e414aba3d3787e7dfe64dba4fbe78c935314a2a73b3dcf6c4ca0f3ad3"
+  },
+  {
+    "key": "pick0-core",
+    "period_ps": 3000,
+    "corner": "SS",
+    "setup_ps": 29.096,
+    "hold_ps": 32.694,
+    "electrical": 11,
+    "spef": "44ae19054f6032a89f56a292634df40824540ccc66c3847440852254482cee1b",
+    "odb": "5a68556e414aba3d3787e7dfe64dba4fbe78c935314a2a73b3dcf6c4ca0f3ad3"
+  },
+  {
+    "key": "pick0-core",
+    "period_ps": 3000,
+    "corner": "FF",
+    "setup_ps": 427.219,
+    "hold_ps": 0.086,
+    "electrical": 0,
+    "spef": "286538bb31386f2d70fec59e0466986218e42659da4294ab16ac99df060d7784",
+    "odb": "5a68556e414aba3d3787e7dfe64dba4fbe78c935314a2a73b3dcf6c4ca0f3ad3"
+  },
+  {
+    "key": "pickq-base",
+    "period_ps": 900,
+    "corner": "SS",
+    "setup_ps": -367.798,
+    "hold_ps": 34.921,
+    "electrical": 0,
+    "spef": "8836cbae9d9328a72e86fbdf06b4da508ff3b2309b62008f8208e8004977662a",
+    "odb": "dc51542d8ad86df87f20acefd6004f4aa5a10ebc25d96c0cb4ddf8f380c2a443"
+  },
+  {
+    "key": "pickq-base",
+    "period_ps": 900,
+    "corner": "FF",
+    "setup_ps": -87.808,
+    "hold_ps": -4.778,
+    "electrical": 0,
+    "spef": "95e7f73eb7d5f3dd77b3ab2418fc8502f152cb22075c5b233904e567e39c246f",
+    "odb": "dc51542d8ad86df87f20acefd6004f4aa5a10ebc25d96c0cb4ddf8f380c2a443"
+  },
+  {
+    "key": "pickq-base",
+    "period_ps": 1250,
+    "corner": "SS",
+    "setup_ps": -262.082,
+    "hold_ps": 34.921,
+    "electrical": 0,
+    "spef": "8836cbae9d9328a72e86fbdf06b4da508ff3b2309b62008f8208e8004977662a",
+    "odb": "dc51542d8ad86df87f20acefd6004f4aa5a10ebc25d96c0cb4ddf8f380c2a443"
+  },
+  {
+    "key": "pickq-base",
+    "period_ps": 1250,
+    "corner": "FF",
+    "setup_ps": -3.808,
+    "hold_ps": -4.778,
+    "electrical": 0,
+    "spef": "95e7f73eb7d5f3dd77b3ab2418fc8502f152cb22075c5b233904e567e39c246f",
+    "odb": "dc51542d8ad86df87f20acefd6004f4aa5a10ebc25d96c0cb4ddf8f380c2a443"
+  },
+  {
+    "key": "pickq-base",
+    "period_ps": 1350,
+    "corner": "SS",
+    "setup_ps": -238.082,
+    "hold_ps": 34.921,
+    "electrical": 0,
+    "spef": "8836cbae9d9328a72e86fbdf06b4da508ff3b2309b62008f8208e8004977662a",
+    "odb": "dc51542d8ad86df87f20acefd6004f4aa5a10ebc25d96c0cb4ddf8f380c2a443"
+  },
+  {
+    "key": "pickq-base",
+    "period_ps": 1350,
+    "corner": "FF",
+    "setup_ps": 20.192,
+    "hold_ps": -4.778,
+    "electrical": 0,
+    "spef": "95e7f73eb7d5f3dd77b3ab2418fc8502f152cb22075c5b233904e567e39c246f",
+    "odb": "dc51542d8ad86df87f20acefd6004f4aa5a10ebc25d96c0cb4ddf8f380c2a443"
+  },
+  {
+    "key": "pickq-base",
+    "period_ps": 1400,
+    "corner": "SS",
+    "setup_ps": -226.082,
+    "hold_ps": 34.921,
+    "electrical": 0,
+    "spef": "8836cbae9d9328a72e86fbdf06b4da508ff3b2309b62008f8208e8004977662a",
+    "odb": "dc51542d8ad86df87f20acefd6004f4aa5a10ebc25d96c0cb4ddf8f380c2a443"
+  },
+  {
+    "key": "pickq-base",
+    "period_ps": 1400,
+    "corner": "FF",
+    "setup_ps": 32.192,
+    "hold_ps": -4.778,
+    "electrical": 0,
+    "spef": "95e7f73eb7d5f3dd77b3ab2418fc8502f152cb22075c5b233904e567e39c246f",
+    "odb": "dc51542d8ad86df87f20acefd6004f4aa5a10ebc25d96c0cb4ddf8f380c2a443"
+  },
+  {
+    "key": "pickq-base",
+    "period_ps": 1500,
+    "corner": "SS",
+    "setup_ps": -202.082,
+    "hold_ps": 34.921,
+    "electrical": 0,
+    "spef": "8836cbae9d9328a72e86fbdf06b4da508ff3b2309b62008f8208e8004977662a",
+    "odb": "dc51542d8ad86df87f20acefd6004f4aa5a10ebc25d96c0cb4ddf8f380c2a443"
+  },
+  {
+    "key": "pickq-base",
+    "period_ps": 1500,
+    "corner": "FF",
+    "setup_ps": 56.192,
+    "hold_ps": -4.778,
+    "electrical": 0,
+    "spef": "95e7f73eb7d5f3dd77b3ab2418fc8502f152cb22075c5b233904e567e39c246f",
+    "odb": "dc51542d8ad86df87f20acefd6004f4aa5a10ebc25d96c0cb4ddf8f380c2a443"
+  },
+  {
+    "key": "pickq-base",
+    "period_ps": 1750,
+    "corner": "SS",
+    "setup_ps": -142.082,
+    "hold_ps": 34.921,
+    "electrical": 0,
+    "spef": "8836cbae9d9328a72e86fbdf06b4da508ff3b2309b62008f8208e8004977662a",
+    "odb": "dc51542d8ad86df87f20acefd6004f4aa5a10ebc25d96c0cb4ddf8f380c2a443"
+  },
+  {
+    "key": "pickq-base",
+    "period_ps": 1750,
+    "corner": "FF",
+    "setup_ps": 116.192,
+    "hold_ps": -4.778,
+    "electrical": 0,
+    "spef": "95e7f73eb7d5f3dd77b3ab2418fc8502f152cb22075c5b233904e567e39c246f",
+    "odb": "dc51542d8ad86df87f20acefd6004f4aa5a10ebc25d96c0cb4ddf8f380c2a443"
+  },
+  {
+    "key": "pickq-base",
+    "period_ps": 2000,
+    "corner": "SS",
+    "setup_ps": -82.082,
+    "hold_ps": 34.921,
+    "electrical": 0,
+    "spef": "8836cbae9d9328a72e86fbdf06b4da508ff3b2309b62008f8208e8004977662a",
+    "odb": "dc51542d8ad86df87f20acefd6004f4aa5a10ebc25d96c0cb4ddf8f380c2a443"
+  },
+  {
+    "key": "pickq-base",
+    "period_ps": 2000,
+    "corner": "FF",
+    "setup_ps": 176.192,
+    "hold_ps": -4.778,
+    "electrical": 0,
+    "spef": "95e7f73eb7d5f3dd77b3ab2418fc8502f152cb22075c5b233904e567e39c246f",
+    "odb": "dc51542d8ad86df87f20acefd6004f4aa5a10ebc25d96c0cb4ddf8f380c2a443"
+  },
+  {
+    "key": "pickq-base",
+    "period_ps": 2250,
+    "corner": "SS",
+    "setup_ps": -22.082,
+    "hold_ps": 34.921,
+    "electrical": 0,
+    "spef": "8836cbae9d9328a72e86fbdf06b4da508ff3b2309b62008f8208e8004977662a",
+    "odb": "dc51542d8ad86df87f20acefd6004f4aa5a10ebc25d96c0cb4ddf8f380c2a443"
+  },
+  {
+    "key": "pickq-base",
+    "period_ps": 2250,
+    "corner": "FF",
+    "setup_ps": 236.192,
+    "hold_ps": -4.778,
+    "electrical": 0,
+    "spef": "95e7f73eb7d5f3dd77b3ab2418fc8502f152cb22075c5b233904e567e39c246f",
+    "odb": "dc51542d8ad86df87f20acefd6004f4aa5a10ebc25d96c0cb4ddf8f380c2a443"
+  },
+  {
+    "key": "pickq-base",
+    "period_ps": 2500,
+    "corner": "SS",
+    "setup_ps": 37.918,
+    "hold_ps": 34.921,
+    "electrical": 0,
+    "spef": "8836cbae9d9328a72e86fbdf06b4da508ff3b2309b62008f8208e8004977662a",
+    "odb": "dc51542d8ad86df87f20acefd6004f4aa5a10ebc25d96c0cb4ddf8f380c2a443"
+  },
+  {
+    "key": "pickq-base",
+    "period_ps": 2500,
+    "corner": "FF",
+    "setup_ps": 296.192,
+    "hold_ps": -4.778,
+    "electrical": 0,
+    "spef": "95e7f73eb7d5f3dd77b3ab2418fc8502f152cb22075c5b233904e567e39c246f",
+    "odb": "dc51542d8ad86df87f20acefd6004f4aa5a10ebc25d96c0cb4ddf8f380c2a443"
+  },
+  {
+    "key": "pickq-base",
+    "period_ps": 2750,
+    "corner": "SS",
+    "setup_ps": 97.918,
+    "hold_ps": 34.921,
+    "electrical": 0,
+    "spef": "8836cbae9d9328a72e86fbdf06b4da508ff3b2309b62008f8208e8004977662a",
+    "odb": "dc51542d8ad86df87f20acefd6004f4aa5a10ebc25d96c0cb4ddf8f380c2a443"
+  },
+  {
+    "key": "pickq-base",
+    "period_ps": 2750,
+    "corner": "FF",
+    "setup_ps": 356.192,
+    "hold_ps": -4.778,
+    "electrical": 0,
+    "spef": "95e7f73eb7d5f3dd77b3ab2418fc8502f152cb22075c5b233904e567e39c246f",
+    "odb": "dc51542d8ad86df87f20acefd6004f4aa5a10ebc25d96c0cb4ddf8f380c2a443"
+  },
+  {
+    "key": "pickq-base",
+    "period_ps": 3000,
+    "corner": "SS",
+    "setup_ps": 157.918,
+    "hold_ps": 34.921,
+    "electrical": 0,
+    "spef": "8836cbae9d9328a72e86fbdf06b4da508ff3b2309b62008f8208e8004977662a",
+    "odb": "dc51542d8ad86df87f20acefd6004f4aa5a10ebc25d96c0cb4ddf8f380c2a443"
+  },
+  {
+    "key": "pickq-base",
+    "period_ps": 3000,
+    "corner": "FF",
+    "setup_ps": 416.192,
+    "hold_ps": -4.778,
+    "electrical": 0,
+    "spef": "95e7f73eb7d5f3dd77b3ab2418fc8502f152cb22075c5b233904e567e39c246f",
+    "odb": "dc51542d8ad86df87f20acefd6004f4aa5a10ebc25d96c0cb4ddf8f380c2a443"
+  },
+  {
+    "key": "slice0-fit",
+    "period_ps": 900,
+    "corner": "SS",
+    "setup_ps": -706.464,
+    "hold_ps": 44.124,
+    "electrical": 0,
+    "spef": "820a939b83f8cfcd606e5853175f501d84e36ca5fd7feb1deecee3744ee12433",
+    "odb": "33a7d3bae974fd86dfe41f976b8da0aed8740708d7b1c5b109b7392d71911ad3"
+  },
+  {
+    "key": "slice0-fit",
+    "period_ps": 900,
+    "corner": "FF",
+    "setup_ps": -209.12,
+    "hold_ps": 9.666,
+    "electrical": 0,
+    "spef": "337533b947613a8a4971831237e2c3af7a96ac821e05dc357d4563a843b02bf1",
+    "odb": "33a7d3bae974fd86dfe41f976b8da0aed8740708d7b1c5b109b7392d71911ad3"
+  },
+  {
+    "key": "slice0-fit",
+    "period_ps": 1250,
+    "corner": "SS",
+    "setup_ps": -573.464,
+    "hold_ps": 44.124,
+    "electrical": 0,
+    "spef": "820a939b83f8cfcd606e5853175f501d84e36ca5fd7feb1deecee3744ee12433",
+    "odb": "33a7d3bae974fd86dfe41f976b8da0aed8740708d7b1c5b109b7392d71911ad3"
+  },
+  {
+    "key": "slice0-fit",
+    "period_ps": 1250,
+    "corner": "FF",
+    "setup_ps": -76.121,
+    "hold_ps": 9.666,
+    "electrical": 0,
+    "spef": "337533b947613a8a4971831237e2c3af7a96ac821e05dc357d4563a843b02bf1",
+    "odb": "33a7d3bae974fd86dfe41f976b8da0aed8740708d7b1c5b109b7392d71911ad3"
+  },
+  {
+    "key": "slice0-fit",
+    "period_ps": 1350,
+    "corner": "SS",
+    "setup_ps": -535.463,
+    "hold_ps": 44.124,
+    "electrical": 0,
+    "spef": "820a939b83f8cfcd606e5853175f501d84e36ca5fd7feb1deecee3744ee12433",
+    "odb": "33a7d3bae974fd86dfe41f976b8da0aed8740708d7b1c5b109b7392d71911ad3"
+  },
+  {
+    "key": "slice0-fit",
+    "period_ps": 1350,
+    "corner": "FF",
+    "setup_ps": -38.121,
+    "hold_ps": 9.666,
+    "electrical": 0,
+    "spef": "337533b947613a8a4971831237e2c3af7a96ac821e05dc357d4563a843b02bf1",
+    "odb": "33a7d3bae974fd86dfe41f976b8da0aed8740708d7b1c5b109b7392d71911ad3"
+  },
+  {
+    "key": "slice0-fit",
+    "period_ps": 1400,
+    "corner": "SS",
+    "setup_ps": -516.464,
+    "hold_ps": 44.124,
+    "electrical": 0,
+    "spef": "820a939b83f8cfcd606e5853175f501d84e36ca5fd7feb1deecee3744ee12433",
+    "odb": "33a7d3bae974fd86dfe41f976b8da0aed8740708d7b1c5b109b7392d71911ad3"
+  },
+  {
+    "key": "slice0-fit",
+    "period_ps": 1400,
+    "corner": "FF",
+    "setup_ps": -19.121,
+    "hold_ps": 9.666,
+    "electrical": 0,
+    "spef": "337533b947613a8a4971831237e2c3af7a96ac821e05dc357d4563a843b02bf1",
+    "odb": "33a7d3bae974fd86dfe41f976b8da0aed8740708d7b1c5b109b7392d71911ad3"
+  },
+  {
+    "key": "slice0-fit",
+    "period_ps": 1500,
+    "corner": "SS",
+    "setup_ps": -478.463,
+    "hold_ps": 44.124,
+    "electrical": 0,
+    "spef": "820a939b83f8cfcd606e5853175f501d84e36ca5fd7feb1deecee3744ee12433",
+    "odb": "33a7d3bae974fd86dfe41f976b8da0aed8740708d7b1c5b109b7392d71911ad3"
+  },
+  {
+    "key": "slice0-fit",
+    "period_ps": 1500,
+    "corner": "FF",
+    "setup_ps": 18.879,
+    "hold_ps": 9.666,
+    "electrical": 0,
+    "spef": "337533b947613a8a4971831237e2c3af7a96ac821e05dc357d4563a843b02bf1",
+    "odb": "33a7d3bae974fd86dfe41f976b8da0aed8740708d7b1c5b109b7392d71911ad3"
+  },
+  {
+    "key": "slice0-fit",
+    "period_ps": 1750,
+    "corner": "SS",
+    "setup_ps": -383.463,
+    "hold_ps": 44.124,
+    "electrical": 0,
+    "spef": "820a939b83f8cfcd606e5853175f501d84e36ca5fd7feb1deecee3744ee12433",
+    "odb": "33a7d3bae974fd86dfe41f976b8da0aed8740708d7b1c5b109b7392d71911ad3"
+  },
+  {
+    "key": "slice0-fit",
+    "period_ps": 1750,
+    "corner": "FF",
+    "setup_ps": 102.788,
+    "hold_ps": 9.666,
+    "electrical": 0,
+    "spef": "337533b947613a8a4971831237e2c3af7a96ac821e05dc357d4563a843b02bf1",
+    "odb": "33a7d3bae974fd86dfe41f976b8da0aed8740708d7b1c5b109b7392d71911ad3"
+  },
+  {
+    "key": "slice0-fit",
+    "period_ps": 2000,
+    "corner": "SS",
+    "setup_ps": -288.463,
+    "hold_ps": 44.124,
+    "electrical": 0,
+    "spef": "820a939b83f8cfcd606e5853175f501d84e36ca5fd7feb1deecee3744ee12433",
+    "odb": "33a7d3bae974fd86dfe41f976b8da0aed8740708d7b1c5b109b7392d71911ad3"
+  },
+  {
+    "key": "slice0-fit",
+    "period_ps": 2000,
+    "corner": "FF",
+    "setup_ps": 162.788,
+    "hold_ps": 9.666,
+    "electrical": 0,
+    "spef": "337533b947613a8a4971831237e2c3af7a96ac821e05dc357d4563a843b02bf1",
+    "odb": "33a7d3bae974fd86dfe41f976b8da0aed8740708d7b1c5b109b7392d71911ad3"
+  },
+  {
+    "key": "slice0-fit",
+    "period_ps": 2250,
+    "corner": "SS",
+    "setup_ps": -193.464,
+    "hold_ps": 44.124,
+    "electrical": 0,
+    "spef": "820a939b83f8cfcd606e5853175f501d84e36ca5fd7feb1deecee3744ee12433",
+    "odb": "33a7d3bae974fd86dfe41f976b8da0aed8740708d7b1c5b109b7392d71911ad3"
+  },
+  {
+    "key": "slice0-fit",
+    "period_ps": 2250,
+    "corner": "FF",
+    "setup_ps": 222.788,
+    "hold_ps": 9.666,
+    "electrical": 0,
+    "spef": "337533b947613a8a4971831237e2c3af7a96ac821e05dc357d4563a843b02bf1",
+    "odb": "33a7d3bae974fd86dfe41f976b8da0aed8740708d7b1c5b109b7392d71911ad3"
+  },
+  {
+    "key": "slice0-fit",
+    "period_ps": 2500,
+    "corner": "SS",
+    "setup_ps": -98.464,
+    "hold_ps": 44.124,
+    "electrical": 0,
+    "spef": "820a939b83f8cfcd606e5853175f501d84e36ca5fd7feb1deecee3744ee12433",
+    "odb": "33a7d3bae974fd86dfe41f976b8da0aed8740708d7b1c5b109b7392d71911ad3"
+  },
+  {
+    "key": "slice0-fit",
+    "period_ps": 2500,
+    "corner": "FF",
+    "setup_ps": 282.788,
+    "hold_ps": 9.666,
+    "electrical": 0,
+    "spef": "337533b947613a8a4971831237e2c3af7a96ac821e05dc357d4563a843b02bf1",
+    "odb": "33a7d3bae974fd86dfe41f976b8da0aed8740708d7b1c5b109b7392d71911ad3"
+  },
+  {
+    "key": "slice0-fit",
+    "period_ps": 2750,
+    "corner": "SS",
+    "setup_ps": -3.464,
+    "hold_ps": 44.124,
+    "electrical": 0,
+    "spef": "820a939b83f8cfcd606e5853175f501d84e36ca5fd7feb1deecee3744ee12433",
+    "odb": "33a7d3bae974fd86dfe41f976b8da0aed8740708d7b1c5b109b7392d71911ad3"
+  },
+  {
+    "key": "slice0-fit",
+    "period_ps": 2750,
+    "corner": "FF",
+    "setup_ps": 342.788,
+    "hold_ps": 9.666,
+    "electrical": 0,
+    "spef": "337533b947613a8a4971831237e2c3af7a96ac821e05dc357d4563a843b02bf1",
+    "odb": "33a7d3bae974fd86dfe41f976b8da0aed8740708d7b1c5b109b7392d71911ad3"
+  },
+  {
+    "key": "slice0-fit",
+    "period_ps": 3000,
+    "corner": "SS",
+    "setup_ps": 91.536,
+    "hold_ps": 44.124,
+    "electrical": 0,
+    "spef": "820a939b83f8cfcd606e5853175f501d84e36ca5fd7feb1deecee3744ee12433",
+    "odb": "33a7d3bae974fd86dfe41f976b8da0aed8740708d7b1c5b109b7392d71911ad3"
+  },
+  {
+    "key": "slice0-fit",
+    "period_ps": 3000,
+    "corner": "FF",
+    "setup_ps": 402.788,
+    "hold_ps": 9.666,
+    "electrical": 0,
+    "spef": "337533b947613a8a4971831237e2c3af7a96ac821e05dc357d4563a843b02bf1",
+    "odb": "33a7d3bae974fd86dfe41f976b8da0aed8740708d7b1c5b109b7392d71911ad3"
+  },
+  {
+    "key": "sliceq-base",
+    "period_ps": 900,
+    "corner": "SS",
+    "setup_ps": -369.16,
+    "hold_ps": 33.86,
+    "electrical": 0,
+    "spef": "7e1296fa27896832ade221bb4d10cdf4854891a7dea195a9d61d29eafb401d96",
+    "odb": "ce57858e637721eaad3bdb1b403a2242f2612a5b3fcd8a3fc668a428c7ce4058"
+  },
+  {
+    "key": "sliceq-base",
+    "period_ps": 900,
+    "corner": "FF",
+    "setup_ps": -88.261,
+    "hold_ps": 4.063,
+    "electrical": 0,
+    "spef": "3182327647c1895170ad1b97d2919ac95716d318832ac0c2459e92f41c582f92",
+    "odb": "ce57858e637721eaad3bdb1b403a2242f2612a5b3fcd8a3fc668a428c7ce4058"
+  },
+  {
+    "key": "sliceq-base",
+    "period_ps": 1250,
+    "corner": "SS",
+    "setup_ps": -229.16,
+    "hold_ps": 33.86,
+    "electrical": 0,
+    "spef": "7e1296fa27896832ade221bb4d10cdf4854891a7dea195a9d61d29eafb401d96",
+    "odb": "ce57858e637721eaad3bdb1b403a2242f2612a5b3fcd8a3fc668a428c7ce4058"
+  },
+  {
+    "key": "sliceq-base",
+    "period_ps": 1250,
+    "corner": "FF",
+    "setup_ps": -4.261,
+    "hold_ps": 4.063,
+    "electrical": 0,
+    "spef": "3182327647c1895170ad1b97d2919ac95716d318832ac0c2459e92f41c582f92",
+    "odb": "ce57858e637721eaad3bdb1b403a2242f2612a5b3fcd8a3fc668a428c7ce4058"
+  },
+  {
+    "key": "sliceq-base",
+    "period_ps": 1350,
+    "corner": "SS",
+    "setup_ps": -198.07,
+    "hold_ps": 33.86,
+    "electrical": 0,
+    "spef": "7e1296fa27896832ade221bb4d10cdf4854891a7dea195a9d61d29eafb401d96",
+    "odb": "ce57858e637721eaad3bdb1b403a2242f2612a5b3fcd8a3fc668a428c7ce4058"
+  },
+  {
+    "key": "sliceq-base",
+    "period_ps": 1350,
+    "corner": "FF",
+    "setup_ps": 19.74,
+    "hold_ps": 4.063,
+    "electrical": 0,
+    "spef": "3182327647c1895170ad1b97d2919ac95716d318832ac0c2459e92f41c582f92",
+    "odb": "ce57858e637721eaad3bdb1b403a2242f2612a5b3fcd8a3fc668a428c7ce4058"
+  },
+  {
+    "key": "sliceq-base",
+    "period_ps": 1400,
+    "corner": "SS",
+    "setup_ps": -186.07,
+    "hold_ps": 33.86,
+    "electrical": 0,
+    "spef": "7e1296fa27896832ade221bb4d10cdf4854891a7dea195a9d61d29eafb401d96",
+    "odb": "ce57858e637721eaad3bdb1b403a2242f2612a5b3fcd8a3fc668a428c7ce4058"
+  },
+  {
+    "key": "sliceq-base",
+    "period_ps": 1400,
+    "corner": "FF",
+    "setup_ps": 31.739,
+    "hold_ps": 4.063,
+    "electrical": 0,
+    "spef": "3182327647c1895170ad1b97d2919ac95716d318832ac0c2459e92f41c582f92",
+    "odb": "ce57858e637721eaad3bdb1b403a2242f2612a5b3fcd8a3fc668a428c7ce4058"
+  },
+  {
+    "key": "sliceq-base",
+    "period_ps": 1500,
+    "corner": "SS",
+    "setup_ps": -162.07,
+    "hold_ps": 33.86,
+    "electrical": 0,
+    "spef": "7e1296fa27896832ade221bb4d10cdf4854891a7dea195a9d61d29eafb401d96",
+    "odb": "ce57858e637721eaad3bdb1b403a2242f2612a5b3fcd8a3fc668a428c7ce4058"
+  },
+  {
+    "key": "sliceq-base",
+    "period_ps": 1500,
+    "corner": "FF",
+    "setup_ps": 55.739,
+    "hold_ps": 4.063,
+    "electrical": 0,
+    "spef": "3182327647c1895170ad1b97d2919ac95716d318832ac0c2459e92f41c582f92",
+    "odb": "ce57858e637721eaad3bdb1b403a2242f2612a5b3fcd8a3fc668a428c7ce4058"
+  },
+  {
+    "key": "sliceq-base",
+    "period_ps": 1750,
+    "corner": "SS",
+    "setup_ps": -102.07,
+    "hold_ps": 33.86,
+    "electrical": 0,
+    "spef": "7e1296fa27896832ade221bb4d10cdf4854891a7dea195a9d61d29eafb401d96",
+    "odb": "ce57858e637721eaad3bdb1b403a2242f2612a5b3fcd8a3fc668a428c7ce4058"
+  },
+  {
+    "key": "sliceq-base",
+    "period_ps": 1750,
+    "corner": "FF",
+    "setup_ps": 115.74,
+    "hold_ps": 4.063,
+    "electrical": 0,
+    "spef": "3182327647c1895170ad1b97d2919ac95716d318832ac0c2459e92f41c582f92",
+    "odb": "ce57858e637721eaad3bdb1b403a2242f2612a5b3fcd8a3fc668a428c7ce4058"
+  },
+  {
+    "key": "sliceq-base",
+    "period_ps": 2000,
+    "corner": "SS",
+    "setup_ps": -42.07,
+    "hold_ps": 33.86,
+    "electrical": 0,
+    "spef": "7e1296fa27896832ade221bb4d10cdf4854891a7dea195a9d61d29eafb401d96",
+    "odb": "ce57858e637721eaad3bdb1b403a2242f2612a5b3fcd8a3fc668a428c7ce4058"
+  },
+  {
+    "key": "sliceq-base",
+    "period_ps": 2000,
+    "corner": "FF",
+    "setup_ps": 175.739,
+    "hold_ps": 4.063,
+    "electrical": 0,
+    "spef": "3182327647c1895170ad1b97d2919ac95716d318832ac0c2459e92f41c582f92",
+    "odb": "ce57858e637721eaad3bdb1b403a2242f2612a5b3fcd8a3fc668a428c7ce4058"
+  },
+  {
+    "key": "sliceq-base",
+    "period_ps": 2250,
+    "corner": "SS",
+    "setup_ps": 17.93,
+    "hold_ps": 33.86,
+    "electrical": 0,
+    "spef": "7e1296fa27896832ade221bb4d10cdf4854891a7dea195a9d61d29eafb401d96",
+    "odb": "ce57858e637721eaad3bdb1b403a2242f2612a5b3fcd8a3fc668a428c7ce4058"
+  },
+  {
+    "key": "sliceq-base",
+    "period_ps": 2250,
+    "corner": "FF",
+    "setup_ps": 235.739,
+    "hold_ps": 4.063,
+    "electrical": 0,
+    "spef": "3182327647c1895170ad1b97d2919ac95716d318832ac0c2459e92f41c582f92",
+    "odb": "ce57858e637721eaad3bdb1b403a2242f2612a5b3fcd8a3fc668a428c7ce4058"
+  },
+  {
+    "key": "sliceq-base",
+    "period_ps": 2500,
+    "corner": "SS",
+    "setup_ps": 77.93,
+    "hold_ps": 33.86,
+    "electrical": 0,
+    "spef": "7e1296fa27896832ade221bb4d10cdf4854891a7dea195a9d61d29eafb401d96",
+    "odb": "ce57858e637721eaad3bdb1b403a2242f2612a5b3fcd8a3fc668a428c7ce4058"
+  },
+  {
+    "key": "sliceq-base",
+    "period_ps": 2500,
+    "corner": "FF",
+    "setup_ps": 295.74,
+    "hold_ps": 4.063,
+    "electrical": 0,
+    "spef": "3182327647c1895170ad1b97d2919ac95716d318832ac0c2459e92f41c582f92",
+    "odb": "ce57858e637721eaad3bdb1b403a2242f2612a5b3fcd8a3fc668a428c7ce4058"
+  },
+  {
+    "key": "sliceq-base",
+    "period_ps": 2750,
+    "corner": "SS",
+    "setup_ps": 137.93,
+    "hold_ps": 33.86,
+    "electrical": 0,
+    "spef": "7e1296fa27896832ade221bb4d10cdf4854891a7dea195a9d61d29eafb401d96",
+    "odb": "ce57858e637721eaad3bdb1b403a2242f2612a5b3fcd8a3fc668a428c7ce4058"
+  },
+  {
+    "key": "sliceq-base",
+    "period_ps": 2750,
+    "corner": "FF",
+    "setup_ps": 355.74,
+    "hold_ps": 4.063,
+    "electrical": 0,
+    "spef": "3182327647c1895170ad1b97d2919ac95716d318832ac0c2459e92f41c582f92",
+    "odb": "ce57858e637721eaad3bdb1b403a2242f2612a5b3fcd8a3fc668a428c7ce4058"
+  },
+  {
+    "key": "sliceq-base",
+    "period_ps": 3000,
+    "corner": "SS",
+    "setup_ps": 197.93,
+    "hold_ps": 33.86,
+    "electrical": 0,
+    "spef": "7e1296fa27896832ade221bb4d10cdf4854891a7dea195a9d61d29eafb401d96",
+    "odb": "ce57858e637721eaad3bdb1b403a2242f2612a5b3fcd8a3fc668a428c7ce4058"
+  },
+  {
+    "key": "sliceq-base",
+    "period_ps": 3000,
+    "corner": "FF",
+    "setup_ps": 415.74,
+    "hold_ps": 4.063,
+    "electrical": 0,
+    "spef": "3182327647c1895170ad1b97d2919ac95716d318832ac0c2459e92f41c582f92",
+    "odb": "ce57858e637721eaad3bdb1b403a2242f2612a5b3fcd8a3fc668a428c7ce4058"
+  }
+]
