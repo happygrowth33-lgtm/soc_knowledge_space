@@ -1,14 +1,14 @@
 # SoC Knowledge Space
 
-## Project status through ECO29
+## Project status through ECO30
 
 **The current GDS is a partial integration.** The database and dashboards linked below show an earlier public snapshot. This summary covers subsequent work.
 
 | Area | Progress | Still open |
 |---|---|---|
-| Verification | KV260 diagnostics passed for the tested directory and receive-counter scenarios. | Full link interoperability, firmware integration and device qualification |
-| RTL and timing | The revised receive counter passed setup and hold after routing at both tested corners. | Timing closure for the preceding event logic and the complete adapter |
-| Physical design | Placement trials reduced data-path congestion. Additional signal and clock routes were checked in the partial layout. | Remaining routes, qualified SRAM layouts, full-chip timing, design rule checks and layout versus schematic verification |
+| Verification | KV260 diagnostics passed the tested directory and receive-counter cases, including the new receiver fault-injection workload. | Full link interoperability, firmware integration and device qualification |
+| RTL and timing | The revised receive counter and the paths from CRC registers to the sequence event register passed extracted timing at both tested corners. | Setup into the CRC registers and timing across the complete adapter |
+| Physical design | Data placement reduced congestion. The partial GDS includes more signal connections. A regional rule check found new metal and via violations. | Routing repairs, remaining connections, qualified SRAM layouts, full-chip timing, design rule checks and layout versus schematic verification |
 | Traceability | The engineering records link requirements to source versions, FPGA images, implementation runs and selected layout inputs. | Final qualification of the integrated revision |
 
 ## Earlier public snapshot
