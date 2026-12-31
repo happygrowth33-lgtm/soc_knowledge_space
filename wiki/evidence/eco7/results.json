@@ -1,0 +1,338 @@
+{
+  "parents": [
+    {
+      "parent": "ucie_adapter_wrap",
+      "archive": "gds-eco7-final",
+      "layout_archive": "gds-eco7-final",
+      "source": "repair/adapter/routed.def",
+      "netlist": "e15d35f04fea095f9b76d7c2ac6f8d8c7040260e6d28ae5d52f410e8d459329f",
+      "mapped": 62367,
+      "interface": "a8116d782a95362d7273d8a9e67532d3d8dfbfb4b0c9b3eb4c407b478e1dd778",
+      "layout": "layers/adapter.gds.gz",
+      "drc": 0,
+      "deck": {
+        "top": "ucie_adapter_wrap_ECO7",
+        "rules_checked": 266,
+        "violations": 301739,
+        "wires": 15033,
+        "by_rule": {
+          "ACTIVE.LUP.1": 257296,
+          "V1.S.4": 10336,
+          "LIG.S.4-5": 8438,
+          "GATE.S.1": 6535,
+          "M4.S.5": 6104,
+          "M4.S.2": 4320,
+          "LIG.LISD.S.7": 2684,
+          "M4.S.3": 2369,
+          "V0.S.1": 1332,
+          "M5.S.5": 1128,
+          "LIG.SDT.S.8": 661,
+          "M1.S.6": 437,
+          "M4.S.4": 99
+        },
+        "origin": {
+          "cells": {
+            "ACTIVE.LUP.1": 257296,
+            "V1.S.4": 9760,
+            "LIG.S.4-5": 8438,
+            "GATE.S.1": 6535,
+            "LIG.LISD.S.7": 2684,
+            "V0.S.1": 1332,
+            "LIG.SDT.S.8": 661
+          },
+          "wires": {
+            "M4.S.5": 6104,
+            "M4.S.2": 4320,
+            "M4.S.3": 2369,
+            "M5.S.5": 1128,
+            "V1.S.4": 576,
+            "M1.S.6": 437,
+            "M4.S.4": 99
+          }
+        },
+        "latchup": {
+          "nmos": {
+            "devices": 128979,
+            "taps": 0,
+            "farthest_um": null,
+            "beyond_30_um": 128979
+          },
+          "pmos": {
+            "devices": 128317,
+            "taps": 0,
+            "farthest_um": null,
+            "beyond_30_um": 128317
+          }
+        },
+        "windows": 45,
+        "upper_metals_only": 0,
+        "inside": {},
+        "seconds": 43,
+        "processor_seconds": 161,
+        "memory_mb": 535
+      },
+      "stage": "detailed route",
+      "timing": "extracted",
+      "corners": [
+        {
+          "corner": "SS",
+          "archive": "gds-eco7-final",
+          "log": "repair/adapter/fast.log",
+          "sdc": "repair/adapter/applied.sdc",
+          "log_sha256": "f73ce70005a7d617786e7a85dbddf82031013c2175f05f41884ff0838b182700",
+          "sdc_sha256": "952a4420c0fb742ff9afaab83611df123ce2caef39d1a68cf605d5ca535719ee",
+          "electrical": 151,
+          "electrical_sha256": "dcebc78f1b15d67e61f3b881abd510da16191d88390023157c7ebe26ee3f4330",
+          "power_mw": 74.7,
+          "spef": "85804a0de848ed35bb1a8eea813130992d68c22b93ce9d5445845dd1764c8425",
+          "setup": {
+            "slack_ps": -1408.284,
+            "start": "_110823_",
+            "end": "_113849_",
+            "group": "clk",
+            "report": "repair/adapter/setup.rpt",
+            "sha256": "e24385953056e6b783d371e2395024e9f54dfd541130c7ffc1a66066e7c98e3b"
+          },
+          "hold": {
+            "slack_ps": -176.861,
+            "start": "r_pl_cfg_vld",
+            "end": "_116632_",
+            "group": "clk",
+            "report": "repair/adapter/hold.rpt",
+            "sha256": "3df9a18042febc91d3053fe6fc8981e4c9f085262bd5f01505464c4015650b67"
+          }
+        },
+        {
+          "corner": "FF",
+          "archive": "gds-eco7-final",
+          "log": "repair-FF/adapter/units.log",
+          "sdc": "repair-FF/adapter/applied.sdc",
+          "log_sha256": "a0d23266b7db47bfc123511168b4a0a412a32d52de18c4728a8154d4b75021a4",
+          "sdc_sha256": "8ed4f938b2e9ee68dcd97473079b3fffba1fc39434d1244ea373804e1f1728c6",
+          "electrical": 0,
+          "electrical_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "power_mw": 89.0,
+          "spef": "8a2a4c6e29ae83891ab7fe95e40bbf306cef68dc61060e692fb4af55f19b7ee5",
+          "setup": {
+            "slack_ps": -291.756,
+            "start": "_116559_",
+            "end": "r_lp_data[1896]",
+            "group": "io",
+            "report": "repair-FF/adapter/setup.rpt",
+            "sha256": "23da544d0a58acf841ed489d2b08f0e4a3ce1cd1635b24442c578e862f90b1cf"
+          },
+          "hold": {
+            "slack_ps": -32.074,
+            "start": "_111396_",
+            "end": "r_lp_data[1535]",
+            "group": "io",
+            "report": "repair-FF/adapter/hold.rpt",
+            "sha256": "bc25cc4941e8dca9280e47c8ff265cc581bffb3481cdcd30b3402df9330d2288"
+          }
+        }
+      ],
+      "guide": {
+        "archive": "gds-eco7-final",
+        "log": "repair/adapter/fast.log",
+        "log_sha256": "f73ce70005a7d617786e7a85dbddf82031013c2175f05f41884ff0838b182700",
+        "overflow": 0,
+        "nets": 78829,
+        "wire_um": 911492
+      }
+    },
+    {
+      "parent": "hbf_dat",
+      "archive": "gds-eco7-repair",
+      "layout_archive": "gds-eco7-final",
+      "source": "repair/data/cts.def",
+      "netlist": "c50d13f4e381dddee958b315b464435c5ffa009484cff2d0ae5d19909e153593",
+      "mapped": 82394,
+      "interface": "0d6cb870d9eb9dbfe8561132f1b9cd5a20cf9f060bdda191a21f0a3cee450d48",
+      "layout": "layers/data.gds.gz",
+      "drc": null,
+      "deck": null,
+      "stage": "global route",
+      "timing": "estimated",
+      "corners": [
+        {
+          "corner": "SS",
+          "archive": "gds-eco7-final",
+          "log": "repair-SS/data/units.log",
+          "sdc": "repair-SS/data/applied.sdc",
+          "log_sha256": "83e04f4a045afbeb7e8b8fe0d839b270d5d8daa4d93d49a6ed934cfd61e203ce",
+          "sdc_sha256": "620244672739217dcfebc80412bc8d831ac6a6bef1cfa98ef32b6d1a162edf54",
+          "electrical": 5813,
+          "electrical_sha256": "194bb55a32d8f32081eb6fe9f951cf31b9b4b574dd2d3a596fb39c2f2ce8a82b",
+          "power_mw": null,
+          "setup": {
+            "slack_ps": -3335.216,
+            "start": "_151689_",
+            "end": "_151706_",
+            "group": "clk",
+            "report": "repair-SS/data/setup.rpt",
+            "sha256": "52d18458d8a565013490ad7d9540766c26dd1587466162c119dd3b28fa70441f"
+          },
+          "hold": {
+            "slack_ps": -995.118,
+            "start": "cd_data[489]",
+            "end": "_154662_",
+            "group": "clk",
+            "report": "repair-SS/data/hold.rpt",
+            "sha256": "4ff98c58eae5a63befb60df47de6bd123113c9dccd6b16841f4b72cc5bc0d928"
+          }
+        },
+        {
+          "corner": "FF",
+          "archive": "gds-eco7-final",
+          "log": "repair-FF/data/units.log",
+          "sdc": "repair-FF/data/applied.sdc",
+          "log_sha256": "5ff2d7bba4def24c561c6b07d5427d6ce2f0c0d22891a7048c72cbc17ea5b13c",
+          "sdc_sha256": "620244672739217dcfebc80412bc8d831ac6a6bef1cfa98ef32b6d1a162edf54",
+          "electrical": 104,
+          "electrical_sha256": "8b77643b6be056b6071673ce31753d263ceae6d6e31e56e6428d6426ad4d85a4",
+          "power_mw": null,
+          "setup": {
+            "slack_ps": -1016.101,
+            "start": "_151689_",
+            "end": "_151706_",
+            "group": "clk",
+            "report": "repair-FF/data/setup.rpt",
+            "sha256": "7115d49eb7ad1dea92e05ed4c3dbe396f49e125426d32ac0a822413d58da94f9"
+          },
+          "hold": {
+            "slack_ps": -495.178,
+            "start": "cd_data[489]",
+            "end": "_154662_",
+            "group": "clk",
+            "report": "repair-FF/data/hold.rpt",
+            "sha256": "f271055572c655fd7f18e35fe916502718f6cef5e4454db19787a1c3d3a1954c"
+          }
+        }
+      ],
+      "guide": {
+        "archive": "gds-eco7-repair",
+        "log": "repair/data/fast.log",
+        "log_sha256": "9a1e611cc0f79ab4a8265595f14094af8d983a6b784022efdeafab7f792a9989",
+        "overflow": 1711707,
+        "nets": 118858,
+        "wire_um": 3607834
+      }
+    },
+    {
+      "parent": "hbf_rd_core",
+      "archive": "gds-eco7-read",
+      "layout_archive": "gds-eco7-read",
+      "source": "seat/read/cts.def",
+      "netlist": "53698a1a56f84f3687875a20ec03697e1e4c097594e62fd35f0f9ceb0d1c629c",
+      "mapped": 61679,
+      "interface": "c15438bb817b0d0bc9c174b92e9fbacde1f9a4688e11ee870eb1b3032f65a467",
+      "layout": "layers/read.gds.gz",
+      "drc": null,
+      "deck": null,
+      "stage": "global route",
+      "timing": "estimated",
+      "corners": [
+        {
+          "corner": "SS",
+          "archive": "gds-eco7-validation",
+          "log": "checked-SS/read/units.log",
+          "sdc": "checked-SS/read/applied.sdc",
+          "log_sha256": "370bd5effb948e9b33b6cad76d48e9c87bd7c58cec32b343af12f2e22c5957dd",
+          "sdc_sha256": "9db0da1871d6ebdb24543f9a653a53794e15509e01a623c08b57cc3f8ebec950",
+          "electrical": 139142,
+          "electrical_sha256": "8380aea0057f414a4aede9ebade733681774ff3e1a52d5884aa0a529e6dac21e",
+          "power_mw": null,
+          "setup": {
+            "slack_ps": -62864.195,
+            "start": "_106009_",
+            "end": "_108879_",
+            "group": "clk",
+            "report": "checked-SS/read/setup.rpt",
+            "sha256": "2f4c0f3c421730f1616a48805ccd5d4e5e49b6c5a939012b35ec40c7dc06f9df"
+          },
+          "hold": {
+            "slack_ps": -804.738,
+            "start": "inv_page[5]",
+            "end": "_101570_",
+            "group": "clk",
+            "report": "checked-SS/read/hold.rpt",
+            "sha256": "a9f97b7334241a6cfb72dc47896f02d7427157a6d57cdf3018d10b43bb44af6b"
+          }
+        },
+        {
+          "corner": "FF",
+          "archive": "gds-eco7-validation",
+          "log": "checked-FF/read/units.log",
+          "sdc": "checked-FF/read/applied.sdc",
+          "log_sha256": "75bf432d71397bbeaf7dadaac984868e1ec71d9180e705420bbcc85d1a23b34d",
+          "sdc_sha256": "e2bb4aa60d490a029421b7b72cb295fcc8151a7c49cbda33b4e0aa42bc2b98f3",
+          "electrical": 134382,
+          "electrical_sha256": "bece68282805ab4b0e1b75f53c72d2c6d5755f89e59b9ce76ff2d50902603090",
+          "power_mw": null,
+          "setup": {
+            "slack_ps": -57859.848,
+            "start": "cd[0].dec[0].u_dec",
+            "end": "_104366_",
+            "group": "clk",
+            "report": "checked-FF/read/setup.rpt",
+            "sha256": "76c0e08b3c2fedcfc8f9a23d69214739db17b5ed49f3339d1178a69a38de804b"
+          },
+          "hold": {
+            "slack_ps": -524.249,
+            "start": "inv_page[5]",
+            "end": "_101570_",
+            "group": "clk",
+            "report": "checked-FF/read/hold.rpt",
+            "sha256": "f919505d326d13b4bcea0a8b2b380da09da3cb55da1bbd21de526ef0e03d8aa8"
+          }
+        }
+      ],
+      "guide": {
+        "archive": "gds-eco7-read",
+        "log": "initial/read/trial.log",
+        "log_sha256": "d2be4eb0539b139e7599a25e64d92bd92bedd8e70bfccca2b679474d54f67c49",
+        "overflow": 2323103,
+        "nets": 78200,
+        "wire_um": 9719649
+      }
+    }
+  ],
+  "other_guides": [
+    {
+      "archive": "gds-eco7-repair",
+      "log": "repair/read/fast.log",
+      "log_sha256": "209b4722dd473470475796050c73716ecbb1e99540561f44593b5b6159ff485b",
+      "overflow": 6018208,
+      "nets": 162539,
+      "wire_um": 12691879
+    },
+    {
+      "archive": "gds-eco7-data",
+      "log": "diam/data/quick.log",
+      "log_sha256": "194de3773cb0b21be24f64372f0f761e2d7bab1ed932771c582c5c9ffe1dba47",
+      "overflow": 2103558,
+      "nets": 115800,
+      "wire_um": 4730430
+    },
+    {
+      "archive": "gds-eco7-data",
+      "log": "tree/data/light.log",
+      "log_sha256": "0c496b2a3d5cd3e317c45345b6a30eb5ab33e1c02e72206be352abeb41780de4",
+      "overflow": 1576359,
+      "nets": 105800,
+      "wire_um": 3938504
+    },
+    {
+      "archive": "gds-eco7-adapter",
+      "log": "room/adapter/locality.log",
+      "log_sha256": "ddd35be06daf3cee219a368844a9362d2636d7611bcfd4d2ae9ba6e4f85fcaf2",
+      "overflow": 0,
+      "nets": 88907,
+      "wire_um": 937282
+    }
+  ],
+  "stopped": {
+    "cap0-fit": 28016,
+    "pick0-fit": 32668
+  }
+}

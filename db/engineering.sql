@@ -544,3 +544,67 @@ CREATE TABLE eng_channel_stop(
  exit_code INTEGER NOT NULL CHECK(exit_code<>0),reason TEXT NOT NULL,archive TEXT NOT NULL,
  report TEXT NOT NULL,FOREIGN KEY(archive,report) REFERENCES eng_member(archive,path)
 );
+
+-- A placed parent can expose real pin geometry while its internal nets are still open.
+CREATE TABLE eng_integration(
+ revision TEXT PRIMARY KEY, top TEXT NOT NULL REFERENCES eng_channel_layout,
+ archive TEXT NOT NULL, member TEXT NOT NULL, sha256 TEXT NOT NULL UNIQUE,
+ base_sha256 TEXT NOT NULL, channels INTEGER NOT NULL, hierarchy_cells INTEGER NOT NULL,
+ directory TEXT NOT NULL REFERENCES eng_gds, directory_positions INTEGER NOT NULL,
+ directory_pins INTEGER NOT NULL, directory_stripes INTEGER NOT NULL,
+ upper_nets INTEGER NOT NULL, drawn INTEGER NOT NULL, undrawn INTEGER NOT NULL,
+ routed_endpoints INTEGER NOT NULL, placed_endpoints INTEGER NOT NULL,
+ ram_abstracts INTEGER NOT NULL, unresolved INTEGER NOT NULL,
+ routed INTEGER NOT NULL, signoff INTEGER NOT NULL,
+ CHECK(drawn+undrawn=upper_nets AND routed_endpoints+placed_endpoints=drawn),
+ CHECK(routed IN (0,1) AND signoff IN (0,1) AND (routed=0 OR undrawn=0)),
+ CHECK(signoff=0 OR (routed AND ram_abstracts=0 AND unresolved=0)),
+ FOREIGN KEY(archive,member) REFERENCES eng_member(archive,path)
+);
+CREATE TABLE eng_parent_stage(
+ revision TEXT REFERENCES eng_integration, block TEXT, netlist_sha256 TEXT NOT NULL,
+ period_ps INTEGER NOT NULL, mapped_cells INTEGER NOT NULL, std_cells INTEGER NOT NULL,
+ signal_pins INTEGER NOT NULL, sram_instances INTEGER NOT NULL, other_macros INTEGER NOT NULL,
+ stage TEXT NOT NULL, timing_basis TEXT NOT NULL, layout_stage TEXT NOT NULL,
+ archive TEXT NOT NULL, source_def TEXT NOT NULL, layout_archive TEXT NOT NULL, layout TEXT NOT NULL,
+ guide_archive TEXT NOT NULL, guide_log TEXT NOT NULL, guide_nets INTEGER NOT NULL, overflow INTEGER NOT NULL,
+ router_drc INTEGER, deck_markers INTEGER, wire_markers INTEGER,
+ PRIMARY KEY(revision,block), CHECK(overflow>=0),
+ CHECK((timing_basis='extracted' AND layout_stage='routed' AND overflow=0 AND router_drc IS NOT NULL)
+    OR (timing_basis='estimated' AND layout_stage='cts' AND router_drc IS NULL AND deck_markers IS NULL)),
+ FOREIGN KEY(archive,source_def) REFERENCES eng_member(archive,path),
+ FOREIGN KEY(layout_archive,layout) REFERENCES eng_member(archive,path),
+ FOREIGN KEY(guide_archive,guide_log) REFERENCES eng_member(archive,path)
+);
+CREATE TABLE eng_parent_trial(
+ revision TEXT REFERENCES eng_integration, trial TEXT, archive TEXT NOT NULL, log TEXT NOT NULL,
+ guide_nets INTEGER NOT NULL, wire_um INTEGER NOT NULL, overflow INTEGER NOT NULL CHECK(overflow>=0),
+ PRIMARY KEY(revision,trial), FOREIGN KEY(archive,log) REFERENCES eng_member(archive,path)
+);
+CREATE TABLE eng_parent_corner(
+ revision TEXT, block TEXT, corner TEXT CHECK(corner IN ('SS','FF')),
+ setup_ps REAL NOT NULL, hold_ps REAL NOT NULL, electrical INTEGER NOT NULL, power_mw REAL,
+ setup_start TEXT NOT NULL, setup_end TEXT NOT NULL, hold_start TEXT NOT NULL, hold_end TEXT NOT NULL,
+ archive TEXT NOT NULL, log TEXT NOT NULL, sdc TEXT NOT NULL, setup_report TEXT NOT NULL, hold_report TEXT NOT NULL,
+ PRIMARY KEY(revision,block,corner),
+ FOREIGN KEY(revision,block) REFERENCES eng_parent_stage(revision,block),
+ FOREIGN KEY(archive,log) REFERENCES eng_member(archive,path),
+ FOREIGN KEY(archive,sdc) REFERENCES eng_member(archive,path),
+ FOREIGN KEY(archive,setup_report) REFERENCES eng_member(archive,path),
+ FOREIGN KEY(archive,hold_report) REFERENCES eng_member(archive,path)
+);
+CREATE VIEW eng_parent_status AS
+ SELECT p.*, l.sha256 AS layout_sha256, d.sha256 AS def_sha256,
+        min(c.setup_ps) AS setup_ps,min(c.hold_ps) AS hold_ps,max(c.electrical) AS electrical,
+        max(CASE WHEN c.corner='SS' THEN c.power_mw END) AS ss_mw,
+        max(CASE WHEN c.corner='FF' THEN c.power_mw END) AS ff_mw,
+        CASE WHEN p.overflow>0 THEN 'congested'
+             WHEN min(c.setup_ps)<0 OR min(c.hold_ps)<0 OR max(c.electrical)>0 THEN 'timing open'
+             ELSE 'review physical checks' END AS status
+ FROM eng_parent_stage p JOIN eng_parent_corner c USING(revision,block)
+ JOIN eng_member l ON l.archive=p.layout_archive AND l.path=p.layout
+ JOIN eng_member d ON d.archive=p.archive AND d.path=p.source_def
+ GROUP BY p.revision,p.block HAVING count(*)=2;
+CREATE VIEW eng_integration_scope AS
+ SELECT DISTINCT s.requirement,i.revision,i.top,i.directory,i.sha256,i.routed,i.signoff
+ FROM eng_channel_scope s JOIN eng_integration i USING(top);

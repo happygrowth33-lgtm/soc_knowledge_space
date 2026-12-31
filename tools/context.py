@@ -52,6 +52,10 @@ def collect(db, key, full=False):
         union select requirement from eng_lookup where key=?1
         union select requirement from eng_gds_trace where ?1 in (archive,gds_sha256,def_sha256)
         union select requirement from eng_channel_scope where ?1 in (channel,sha256,archive)
+        union select s.requirement from eng_integration_scope s join eng_integration a using(revision)
+              where ?1 in (a.revision,a.sha256,a.member,a.archive)
+        union select s.requirement from eng_integration_scope s join eng_parent_status p using(revision)
+              where ?1 in (p.layout_sha256,p.def_sha256,p.netlist_sha256,p.layout_archive,p.guide_archive)
         union select c.requirement from eng_channel_scope c join eng_channel_pin_eco p using(top)
               where ?1 in (p.gds_archive,p.gds_sha256,p.def_sha256)
         union select c.requirement from eng_channel_scope c join eng_channel_grt g using(top)
@@ -162,7 +166,11 @@ def collect(db, key, full=False):
                           where s.requirement=? order by build""",k)
         if rows("select 1 from eng_channel_scope where requirement=?", k):
             item["channel_layout"]=rows("select * from eng_channel_layout")[0]
+            item["integration"]=rows("select * from eng_integration order by revision")
+            item["parent_stages"]=rows("select * from eng_parent_status order by revision,block")
             if full:
+                item["parent_timing"]=rows("select * from eng_parent_corner order by revision,block,corner")
+                item["parent_trials"]=rows("select * from eng_parent_trial order by revision,trial")
                 item["channel_grt"]=rows("select * from eng_channel_grt order by trial")
                 item["channel_pins"]=rows("select * from eng_channel_pin_eco order by moved")
                 item["channel_ss"]=rows("select * from eng_channel_ss order by trial")

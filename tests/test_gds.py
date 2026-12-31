@@ -150,6 +150,28 @@ class StreamTest(unittest.TestCase):
             {r['id'] for r in collect(self.db,'gds-eco5-channel',True)['requirements']})
         self.assertTrue(all(r['channel_layout']['routed']==0 and len(r['channel_grt'])==13 for r in rows))
 
+    def test_parent_integration_is_partial_and_clock_units_are_bound(self):
+        self.assertEqual(self.rows("""SELECT channels,directory_positions,directory_pins,directory_stripes,
+               drawn,undrawn,routed_endpoints,placed_endpoints,ram_abstracts,unresolved,routed,signoff
+               FROM eng_integration WHERE revision='ECO7'"""),
+                         [(16,64,396,64,13113,40895,9812,3301,29,0,0,0)])
+        self.assertEqual(self.rows("""SELECT block,layout_stage,std_cells,signal_pins,overflow,router_drc,
+                    wire_markers,setup_ps,hold_ps,ss_mw,ff_mw FROM eng_parent_status ORDER BY block"""),
+            [('hbf_dat','cts',116196,4421,1711707,None,None,-3335.216,-995.118,None,None),
+             ('hbf_rd_core','cts',64303,6827,600129,None,None,-62986.062,-932.038,None,None),
+             ('ucie_adapter_wrap','routed',72694,8631,0,0,15033,-1408.284,-176.861,74.7,89.0)])
+        self.assertEqual(self.rows("""SELECT count(*),count(DISTINCT sdc),count(power_mw)
+                          FROM eng_parent_corner"""),[(6,6,2)])
+        self.assertEqual(self.rows("""SELECT trial,overflow FROM eng_parent_trial
+            WHERE trial LIKE 'Read core%' ORDER BY trial"""),
+            [('Read core before iterations',2323103),('Read core with diamond placement',714379)])
+        hits=collect(self.db,'gds-eco7-assembly',True)['requirements']
+        self.assertEqual(len(hits),12)
+        self.assertTrue(all(r['integration'][0]['routed']==0 and len(r['parent_stages'])==3
+                            and len(r['parent_timing'])==6 for r in hits))
+        key=hits[0]['integration'][0]['sha256']
+        self.assertEqual({r['id'] for r in hits},{r['id'] for r in collect(self.db,key,False)['requirements']})
+
     def test_pin_changes_preserve_all_existing_physical_pairs(self):
         self.assertEqual(self.rows("""SELECT variant,moved,drawn,added,retired,undrawn,
             drawn-planned_endpoint, gds_sha256 IS NOT NULL FROM eng_channel_pin_eco ORDER BY moved"""),

@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="588" viewBox="0 0 1200 588" role="img" aria-labelledby="title desc">
+<title id="title">ECO7 physical stages for one HBF channel</title>
+<desc id="desc">Scaled parent outlines with die Y increasing rightward. The read core and data manager have clock trees. The adapter is routed. Four directory instances in this channel share one master.</desc>
+<rect width="1200" height="588" fill="#fbfcfe"/>
+<g font-family="Arial, sans-serif">
+<text x="42" y="43" font-size="29" font-weight="700" text-anchor="start" fill="#19354d">HBF channel</text>
+<text x="1156" y="40" font-size="16" font-weight="700" text-anchor="end" fill="#8a4719">ECO7   /   PARTIAL GDS</text>
+<text x="42" y="73" font-size="17" font-weight="400" text-anchor="start" fill="#19354d">One of 16 channels. The long axis follows die Y. Each outline uses the planned dimensions and location.</text>
+<rect x="42.00" y="115.00" width="1116.00" height="288.83" fill="#f0f3f6" stroke="#bacbd6"/>
+<rect x="1116.15" y="115.39" width="38.75" height="195.30" fill="#007970" stroke="#fff"/>
+<g transform="translate(1135.5 213.0) rotate(-90)">
+<text x="0" y="5" font-size="17" font-weight="700" text-anchor="middle" fill="#fff">Adapter</text>
+</g>
+<rect x="541.88" y="309.14" width="232.50" height="65.88" fill="#c9d9e9" stroke="#fff"/>
+<text x="658.125" y="348.075" font-size="18" font-weight="700" text-anchor="middle" fill="#19354d">Block control</text>
+<rect x="464.38" y="309.14" width="73.62" height="65.88" fill="#c9d9e9" stroke="#fff"/>
+<text x="501.1875" y="348.075" font-size="15" font-weight="700" text-anchor="middle" fill="#19354d">Boot</text>
+<rect x="844.12" y="309.14" width="108.50" height="85.25" fill="#c9d9e9" stroke="#fff"/>
+<text x="898.375" y="357.7625" font-size="18" font-weight="700" text-anchor="middle" fill="#19354d">Write</text>
+<rect x="100.12" y="309.14" width="360.38" height="94.16" fill="#ffe2a8" stroke="#fff"/>
+<text x="280.3125" y="362.21875" font-size="18" font-weight="700" text-anchor="middle" fill="#19354d">Data</text>
+<rect x="778.25" y="309.14" width="42.62" height="65.88" fill="#c9d9e9" stroke="#fff"/>
+<g transform="translate(799.6 342.1) rotate(-90)">
+<text x="0" y="5" font-size="14" font-weight="700" text-anchor="middle" fill="#19354d">Mgt</text>
+</g>
+<rect x="100.12" y="115.39" width="852.50" height="192.97" fill="#ffe2a8" stroke="#fff"/>
+<text x="526.375" y="206.875" font-size="23" font-weight="700" text-anchor="middle" fill="#19354d">Read core</text>
+<text x="526.375" y="234.875" font-size="17" font-weight="400" text-anchor="middle" fill="#19354d">64,303 cells after CTS</text>
+<rect x="816.61" y="216.52" width="38.75" height="38.75" fill="#453884" stroke="#fff"/>
+<text x="835.6125" y="241.52499999999998" font-size="17" font-weight="700" text-anchor="middle" fill="white">D</text>
+<rect x="816.61" y="264.77" width="38.75" height="38.75" fill="#453884" stroke="#fff"/>
+<text x="835.6125" y="289.76874999999995" font-size="17" font-weight="700" text-anchor="middle" fill="white">D</text>
+<rect x="816.61" y="120.04" width="38.75" height="38.75" fill="#453884" stroke="#fff"/>
+<text x="835.6125" y="145.0375" font-size="17" font-weight="700" text-anchor="middle" fill="white">D</text>
+<rect x="816.61" y="168.28" width="38.75" height="38.75" fill="#453884" stroke="#fff"/>
+<text x="835.6125" y="193.28125" font-size="17" font-weight="700" text-anchor="middle" fill="white">D</text>
+<rect x="956.50" y="115.39" width="20.34" height="281.32" fill="#c9d9e9" stroke="#fff"/>
+<g transform="translate(966.7 256.1) rotate(-90)">
+<text x="0" y="5" font-size="14" font-weight="700" text-anchor="middle" fill="#19354d">Route</text>
+</g>
+<rect x="980.53" y="115.39" width="131.75" height="281.32" fill="#c9d9e9" stroke="#fff"/>
+<text x="1046.4" y="262.05" font-size="18" font-weight="700" text-anchor="middle" fill="#19354d">Link</text>
+<text x="42.0" y="105" font-size="13" font-weight="400" text-anchor="start" fill="#526f82">0 µm</text>
+<text x="266.24768518518516" y="105" font-size="13" font-weight="400" text-anchor="middle" fill="#526f82">500 µm</text>
+<text x="490.4953703703703" y="105" font-size="13" font-weight="400" text-anchor="middle" fill="#526f82">1,000 µm</text>
+<text x="714.7430555555555" y="105" font-size="13" font-weight="400" text-anchor="middle" fill="#526f82">1,500 µm</text>
+<text x="938.9907407407406" y="105" font-size="13" font-weight="400" text-anchor="middle" fill="#526f82">2,000 µm</text>
+<text x="1158.0" y="105" font-size="13" font-weight="400" text-anchor="end" fill="#526f82">2,488.32 µm</text>
+<rect x="42.00" y="429.00" width="18.00" height="18.00" fill="#ffe2a8" stroke="#fff"/>
+<text x="70" y="444" font-size="17" font-weight="400" text-anchor="start" fill="#19354d">Clock tree only</text>
+<rect x="286.00" y="429.00" width="18.00" height="18.00" fill="#007970" stroke="#fff"/>
+<text x="314" y="444" font-size="17" font-weight="400" text-anchor="start" fill="#19354d">Detailed route</text>
+<rect x="502.00" y="429.00" width="18.00" height="18.00" fill="#453884" stroke="#fff"/>
+<text x="530" y="444" font-size="17" font-weight="400" text-anchor="start" fill="#19354d">Directory × 4</text>
+<rect x="746.00" y="429.00" width="18.00" height="18.00" fill="#c9d9e9" stroke="#fff"/>
+<text x="774" y="444" font-size="17" font-weight="400" text-anchor="start" fill="#19354d">Earlier layouts</text>
+<text x="42" y="496" font-size="18" font-weight="700" text-anchor="start" fill="#19354d">Upper signal nets per channel</text>
+<text x="1156" y="496" font-size="18" font-weight="700" text-anchor="end" fill="#19354d">13,113 drawn    /    40,895 open</text>
+<rect x="42.00" y="511.00" width="1116.00" height="18.00" fill="#dce3eb" stroke="#fff"/>
+<rect x="42.00" y="511.00" width="270.96" height="18.00" fill="#007970" stroke="#fff"/>
+<text x="42" y="562" font-size="17" font-weight="400" text-anchor="start" fill="#19354d">Drawn wires cover 24.3% of 54,008 nets. Routing, SRAM interiors, timing closure and physical checks remain open.</text>
+</g>
+</svg>

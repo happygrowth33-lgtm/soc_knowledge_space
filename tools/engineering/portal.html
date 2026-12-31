@@ -123,18 +123,32 @@ function gridCard(rows){
    go('archive',x.archive,'Reports')]))+
   '<small>Both rail columns list VDD first. Each value is a separate maximum. Chip totals and silicon measurements are unavailable.</small>');
 }
+function integrationCard(){
+ const x=d.integration;
+ return card('ECO7 · 16-channel partial GDS',
+  metrics([['Routed directory instances',x.directory_positions],['Parent signal pins',fmt(d.parents.reduce((n,p)=>n+p.signal_pins,0))],
+    ['Upper nets with wires',fmt(x.drawn)],['Upper nets still open',fmt(x.undrawn)]])+
+  '<p>The adapter has detailed wires. The read core and data block use placements with clock trees. '+fmt(x.placed_endpoints)+' drawn nets per channel touch at least one of those two blocks. The die still has '+x.ram_abstracts+' SRAM abstract types and has no signoff.</p>'+
+  table(['Block','Stage','Mapped cells','Placed cells','Pins','Overflow','Timing basis','Setup (ps)','Hold (ps)','Wire markers'],
+    d.parents.map(p=>[go('archive',p.layout_archive,p.block),esc(p.stage),fmt(p.mapped_cells),fmt(p.std_cells),fmt(p.signal_pins),
+    fmt(p.overflow),esc(p.timing_basis),slack(p.setup_ps),slack(p.hold_ps),fmt(p.wire_markers)]))+
+  '<details><summary>Corner reports and power</summary><p>Power is a vectorless block estimate. The read core and data block use congested guides for diagnosis.</p>'+
+  table(['Block','Corner','Setup (ps)','Hold (ps)','Electrical','mW','Evidence'],d.parentTiming.map(r=>[
+    esc(r.block),esc(r.corner),slack(r.setup_ps),slack(r.hold_ps),fmt(r.electrical),fmt(r.power_mw),go('archive',r.archive,'Reports')]))+'</details>'+
+  '<p>'+build(x.directory)+' · '+link('wiki/IntegrationECO7.md','Scope and open work')+' · '+go('archive',x.archive,'Restore ECO7 GDS')+' · '+short(x.sha256)+'</p>');
+}
 function channelCard(){
  const c=d.channel;
- return card('HBF channel · partial signal routing',
+ return card('ECO6 · channel routing baseline',
   metrics([['Standard cells per channel',fmt(c.std_per_channel)],['Nets with wires',fmt(c.drawn)],
     ['Nets awaiting wiring',fmt(c.undrawn)],['Channels in the die',c.channels]])+
-  '<p>'+fmt(c.planned_endpoint)+' drawn nets reach a planned pin. The physical design still needs three macro implementations, memory device layouts and top-level interfaces. The rows below use estimated parasitics and macro models.</p>'+
+  '<p>'+fmt(c.planned_endpoint)+' drawn nets reached planned pins in ECO6. ECO7 preserves these wires and adds physical terminal geometry. The earlier trials below used estimated parasitics and macro models.</p>'+
   table(['Pin plan','Pins moved','Wires','Planned endpoints','Open nets','Wire length (µm)'],
     d.pinPlans.map(p=>[esc(p.variant),fmt(p.moved),fmt(p.drawn),fmt(p.planned_endpoint),fmt(p.undrawn),fmt(p.wire_length_um)]))+
   '<details><summary>What do the wires connect?</summary><p>Layout comes from the measured block geometry. Plan means a proposed macro terminal. Port means a channel boundary.</p>'+
   table(['First endpoint','Second endpoint','Signal nets'],d.contacts.map(p=>[esc(p.first_pin),esc(p.second_pin),fmt(p.net_count)]))+'</details>'+
   '<details><summary>Compare adapter pins and wire counts</summary><img style="display:block;width:100%;max-width:1100px;height:auto" src="wiki/channel-pins.svg" alt="The revised plan aligns 4,118 adapter terminals with the upper channel boundary"></details>'+
-  '<p>Only facing is used for the current partial GDS. The remaining trials compare global routing guides. M8 needs a power-grid review.</p>'+
+  '<p>ECO7 retains the facing pin plan. The remaining trials compare global routing guides. M8 needs a power-grid review.</p>'+
   table(['Trial','Power grid','Pin map','Top layer','Iterations requested','Guide nets','Overflow','Setup (ps)','Hold (ps)'],
     d.routing.map(x=>[esc(x.trial),x.power_grid?'Yes':'No',x.aligned?'Matched':'Superseded','M'+x.highest_layer,fmt(x.iterations),fmt(x.guide_nets),fmt(x.overflow),slack(x.estimated_setup_ps),slack(x.estimated_hold_ps)]))+
   '<p>'+d.routing.filter(x=>x.started).map(x=>esc(x.trial)+' · '+fmt(x.started)+' iterations started, '+fmt(x.ndr_changes)+' nondefault routing rules relaxed').join(' · ')+'</p>'+
@@ -199,7 +213,7 @@ function gdsPage(){
  $('panel').innerHTML=heading('ASAP7 block layouts','Open each build for both timing corners, the GDS hash and requirement links. A successful stream or gate replay does not establish signoff.')+
   '<aside><strong>Five earlier layouts now fail hold.</strong> Rechecking 46 layouts with the corrected FF library exposed five hold violations. All '+a.length+' layouts use SS at 0.63 V and 100 °C and FF at 0.77 V and 0 °C for this screen. '+link('engineering/records/pvt-libraries.json','Inspect the libraries')+'</aside>'+
   metrics([['New routes',s.length],['Existing DEF exports',a.length-s.length],['Connected',a.filter(x=>x.faults===0).length],['Met in timing screen',a.filter(x=>x.timing==='met').length]])+
-  channelCard()+assemblyCard()+p0Card()+candidateCard(d.candidates)+changesCard()+
+  integrationCard()+channelCard()+assemblyCard()+p0Card()+candidateCard(d.candidates)+changesCard()+
   '<details><summary>Previous die assembly</summary>'+dieCard()+'</details>'+
   card('New routes',streamTable(s))+
   card('Independent checks','<p>Router DRC covers detailed routing. The geometry check also sees the cell library, power grid and final metal. Every layout with markers needs review. The zero-delay gate tests use archived board responses for HBF and reference RTL frames for RX.</p>'+link('wiki/GDS.md','Read the results and limitations'))+
@@ -286,7 +300,7 @@ function archivePage(id){
  const total=k=>d.storage.reduce((v,x)=>v+x[k],0);
  $('panel').innerHTML=heading('Private run archive','Originals are compressed by run. Git retains the catalog, identities and review evidence. Set SOC_PNR_BUCKET to the private bucket URI in your environment.')+
  metrics([['Packages',d.storage.length],['Files',total('files')],['Original GB',(total('original_bytes')/1e9).toFixed(3)],['Stored MB',(total('compressed_bytes')/1e6).toFixed(1)]])+
- card('Restore a file','<div class="bar">'+menu('pick','Archive',d.archive.map(x=>[x.label,x.label]),rec.label)+menu('member','Original file',rec.members.map(x=>[x[0],x[0]]),rec.members.find(x=>x[0]===d.channel.member||x[0]===d.assembly.member||x[0]===d.die.member||/^results\/fpga_(tileq?|duoq|tagq)\/out\/kv260-hbf-probe\.bit\.bin$/.test(x[0])||x[0]==='results/fpga_reset/out/kv260-hbf-probe.bit.bin'||x[0]==='results/fpga_direct/out/kv260-hbf-probe.bit.bin'||x[0]==='power/ss/power.rpt'||(x[0].startsWith('layout/')&&x[0].endsWith('.gds')))?.[0]??rec.members.find(x=>x[0]==='ss/route.log')?.[0]??rec.members[0][0])+'</div>'+
+ card('Restore a file','<div class="bar">'+menu('pick','Archive',d.archive.map(x=>[x.label,x.label]),rec.label)+menu('member','Original file',rec.members.map(x=>[x[0],x[0]]),rec.members.find(x=>x[0]===d.integration.member||x[0]===d.channel.member||x[0]===d.assembly.member||x[0]===d.die.member||/^results\/fpga_(tileq?|duoq|tagq)\/out\/kv260-hbf-probe\.bit\.bin$/.test(x[0])||x[0]==='results/fpga_reset/out/kv260-hbf-probe.bit.bin'||x[0]==='results/fpga_direct/out/kv260-hbf-probe.bit.bin'||x[0]==='power/ss/power.rpt'||(x[0].startsWith('layout/')&&x[0].endsWith('.gds')))?.[0]??rec.members.find(x=>x[0]==='ss/route.log')?.[0]??rec.members[0][0])+'</div>'+
  '<p>Generation '+esc(rec.generation)+' · '+fmt(rec.bytes)+' bytes</p><code>'+esc(rec.key)+'</code><div id="command"></div><small>The client downloads one package, verifies SHA-256 and restores only the selected member into a new file.</small>')+
  card('Archive catalog',table(['Package','Files','Original bytes','Stored bytes','Generation'],d.storage.map(x=>[go('archive',x.label),x.files,fmt(x.original_bytes),fmt(x.compressed_bytes),esc(x.generation)])));
  $('pick').onchange=()=>location.hash='archive/'+$('pick').value;

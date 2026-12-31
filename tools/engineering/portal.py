@@ -18,6 +18,9 @@ def data(db):
         sensitivity=q("SELECT * FROM eng_gds_sweep ORDER BY build,period_ps,corner DESC"),
         assembly=q("SELECT * FROM eng_die_assembly")[0],
         channel=q("SELECT * FROM eng_channel_layout")[0],
+        integration=q("SELECT * FROM eng_integration WHERE revision='ECO7'")[0],
+        parents=q("SELECT * FROM eng_parent_status WHERE revision='ECO7' ORDER BY overflow"),
+        parentTiming=q("SELECT * FROM eng_parent_corner WHERE revision='ECO7' ORDER BY block,corner DESC"),
         routing=q("""SELECT g.*,i.started,i.ndr_changes FROM eng_channel_grt g LEFT JOIN eng_channel_iteration i
                      USING(trial) ORDER BY aligned DESC,overflow,trial"""),
         pinPlans=q("SELECT * FROM eng_channel_pin_eco ORDER BY moved"),

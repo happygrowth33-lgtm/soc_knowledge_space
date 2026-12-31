@@ -1,0 +1,75 @@
+{
+  "lineage": "a5a41e7939da42dae759e68fdbcc08d34ba18b72df5235a0c8b51d2b46fd9fb3",
+  "guide": {
+    "archive": "gds-eco7-search",
+    "log": "search/seat/read/distribute.log",
+    "log_sha256": "9b6047587795af21c5ea28f13543b4a79810f4fd35350578d0a581b2d3ae89d5",
+    "overflow": 600129,
+    "nets": 78200,
+    "wire_um": 10378434
+  },
+  "alternate": {
+    "archive": "gds-eco7-search",
+    "log": "search/diam/read/quick.log",
+    "log_sha256": "092f869810255a833747400d065c504bd31ccd240a77e24eddaaacd3f9c7bc29",
+    "overflow": 714379,
+    "nets": 79218,
+    "wire_um": 9947520
+  },
+  "corners": [
+    {
+      "corner": "SS",
+      "archive": "gds-eco7-search",
+      "log": "search/final-SS/read/units.log",
+      "sdc": "search/final-SS/read/applied.sdc",
+      "log_sha256": "be7b43616e1c456fd3b1e358e4a3b57a430ccea4153963ce6754ce055799fde3",
+      "sdc_sha256": "71b7cf323025aa25d445c5cfd4a04ca359aa74cd4fc8057731dfab6541d0969e",
+      "electrical": 143403,
+      "electrical_sha256": "f4bf4d76c3a03c5099c11ba9733bb80e2f21e6874b7adef62924907f67bd58c6",
+      "power_mw": null,
+      "setup": {
+        "slack_ps": -60739.703,
+        "start": "_106009_",
+        "end": "_108881_",
+        "group": "clk",
+        "report": "search/final-SS/read/setup.rpt",
+        "sha256": "7fcd4f0f9f5ad48ca12b75c05ba679b44fd4f601e9733876747878f0b937908c"
+      },
+      "hold": {
+        "slack_ps": -932.038,
+        "start": "inv_page[8]",
+        "end": "_101573_",
+        "group": "clk",
+        "report": "search/final-SS/read/hold.rpt",
+        "sha256": "8ec9abd686e3fbb7e495ed86ecda7971001d5d0e44806d532ff53691cbf4dfec"
+      }
+    },
+    {
+      "corner": "FF",
+      "archive": "gds-eco7-search",
+      "log": "search/final-FF/read/units.log",
+      "sdc": "search/final-FF/read/applied.sdc",
+      "log_sha256": "9238bfc2e836fb7a930b4122cb1a9b006455884f95b88f1e737068858a32618e",
+      "sdc_sha256": "75c86408876535b17c3296d07bf7ee85c21a50e0c1d68547f4c0fa4a086adc68",
+      "electrical": 137272,
+      "electrical_sha256": "11a0ffba5a82e5f11be666b1d1ecc62619dd2b0e7443b434a993d798a7f9b1bb",
+      "power_mw": null,
+      "setup": {
+        "slack_ps": -62986.062,
+        "start": "cd[0].dec[0].u_dec",
+        "end": "_104818_",
+        "group": "clk",
+        "report": "search/final-FF/read/setup.rpt",
+        "sha256": "d68aa18cb013ab951d5471ec8f3440a378edfdc194065f46237d750b1930be97"
+      },
+      "hold": {
+        "slack_ps": -606.684,
+        "start": "inv_page[8]",
+        "end": "_101573_",
+        "group": "clk",
+        "report": "search/final-FF/read/hold.rpt",
+        "sha256": "dd3dfca3981f9b8bfec08cbb8432e4074bb480065c2a33cab9af3039c80ab965"
+      }
+    }
+  ]
+}

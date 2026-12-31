@@ -1,6 +1,6 @@
 # Read directory timing and channel integration
 
-[FPGA coverage](FPGA.md) · [Previous block and channel results](ChannelECO.md) · [Source changes](../engineering/gds/eco7/README.md) · [Private archive index](../engineering/records/archives/gds-20261231-eco7-board.json)
+[ECO7 partial GDS](IntegrationECO7.md) · [FPGA coverage](FPGA.md) · [Previous block and channel results](ChannelECO.md) · [Source changes](../engineering/gds/eco7/README.md) · [Private archive index](../engineering/records/archives/gds-20261231-eco7-board.json)
 
 ## What changed
 

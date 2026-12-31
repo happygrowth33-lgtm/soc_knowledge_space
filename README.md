@@ -1,5 +1,9 @@
 # SoC Knowledge Space
 
+**[ECO7 · 16-channel partial GDS](wiki/IntegrationECO7.md)** · [Parent timing and power](engineering.html#gds) · [Restore the layout](engineering.html#archive/gds-eco7-assembly)
+
+The adapter has detailed wires. The read core and data block have placed cells and clock trees. Each channel still has 40,895 upper nets to route. The new directory fits all 64 positions and misses the 900 ps target.
+
 **[Directory ECO and hard macro integration](wiki/DirectoryECO.md)** · [KV-010](runs/2026-12-31-capq/README.md) · [KV-011](runs/2026-12-31-pick0/README.md) · [KV-012](runs/2026-12-31-sliceq/README.md) · [KV-013](runs/2026-12-31-slice0/README.md) · [FPGA coverage](wiki/FPGA.md)
 
 **[RX closure and HBF routing](wiki/ChannelECO.md)** · [Interactive results](engineering.html#gds) · [104 block layouts](wiki/gds.csv) · [Earlier P0 work](wiki/P0.md) · [Private channel archive](engineering/records/archives/gds-20261231-eco6.json)

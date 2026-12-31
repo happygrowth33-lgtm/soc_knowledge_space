@@ -1,0 +1,157 @@
+{
+  "directory": "gds-slice0-fit",
+  "directory_sha256": "6d3e8e198ba0267bb18ea70f6e41b66120512d6e68f4a1083dc3757ec7fcd6be",
+  "directory_pins": 396,
+  "directory_stripes": 64,
+  "directory_positions": 64,
+  "file": "hbf_base_die_ECO7_partial.gds.gz",
+  "sha256": "eb2d812803131913788a43e562e180246675b05ef7614238e45e8a2b081ec4d1",
+  "bytes": 195924672,
+  "base": "84c4b213fc7c4a44f1c994348669df1e0859dba5ed8de037d7870276ba12f6d0",
+  "reader": "KLayout 0.30.14",
+  "top": "hbf_base_die",
+  "cells": 1566,
+  "channels": 16,
+  "upper_nets": 54008,
+  "straight": 13113,
+  "remaining": 40895,
+  "previously_abstract": 11234,
+  "upper_std_cells": 27377,
+  "retained_blocks": 6,
+  "read_reparented": 12,
+  "signal_pins": 19879,
+  "new_std_cells": 253193,
+  "new_sram_instances": 71,
+  "new_sram_types": 8,
+  "planned_power_stripes": 496,
+  "physical_stripes": 498,
+  "parents": [
+    {
+      "tag": "adapter",
+      "block": "ucie_adapter_wrap",
+      "arm": "repair",
+      "stage": "routed",
+      "signal_pins": 8631,
+      "physical_stripes": 202,
+      "power_shapes": {
+        "VDD": 101,
+        "VSS": 101
+      },
+      "std_cells": 72694,
+      "sram_instances": 16,
+      "read_children": [],
+      "components": 72710,
+      "source_def": "d41089fb9e66b326fc6a460c9b6a920ebbf2aaba5cbbf59d0fec669513d5b120",
+      "sha256": "bfb789c3340fb1d9b47fe18637234f4e338b072821936ae982373d42a420825a",
+      "width": 435.456,
+      "height": 86.4,
+      "period_ps": 950
+    },
+    {
+      "tag": "data",
+      "block": "hbf_dat",
+      "arm": "repair",
+      "stage": "cts",
+      "signal_pins": 4421,
+      "physical_stripes": 97,
+      "power_shapes": {
+        "VDD": 48,
+        "VSS": 48
+      },
+      "std_cells": 116196,
+      "sram_instances": 11,
+      "read_children": [],
+      "components": 116207,
+      "source_def": "e291f8953bec6888fc46591238061a96bcda320375a7bf0e40012b16ac4c1bcc",
+      "sha256": "f1b37a333e3feb4304e8e096af1561f60b5c402465fd066f733f0adc18582023",
+      "width": 209.952,
+      "height": 803.52,
+      "period_ps": 1000
+    },
+    {
+      "tag": "read",
+      "block": "hbf_rd_core",
+      "arm": "seat",
+      "stage": "cts",
+      "signal_pins": 6827,
+      "physical_stripes": 199,
+      "power_shapes": {
+        "VDD": 99,
+        "VSS": 99
+      },
+      "std_cells": 64303,
+      "sram_instances": 44,
+      "read_children": [
+        [
+          "hbf_rd_port",
+          1294272,
+          6804864
+        ],
+        [
+          "hbf_rd_port",
+          864000,
+          6804864
+        ],
+        [
+          "hbf_rd_dir",
+          902016,
+          6390144
+        ],
+        [
+          "hbf_rd_dir",
+          1332288,
+          6390144
+        ],
+        [
+          "hbf_rd_port",
+          433728,
+          6804864
+        ],
+        [
+          "hbf_rd_port",
+          3456,
+          6804864
+        ],
+        [
+          "hbf_rd_dir",
+          41472,
+          6390144
+        ],
+        [
+          "hbf_rd_dir",
+          471744,
+          6390144
+        ],
+        [
+          "hbf_ecc_dec",
+          3456,
+          43200
+        ],
+        [
+          "hbf_ecc_dec",
+          433728,
+          43200
+        ],
+        [
+          "hbf_ecc_dec",
+          864000,
+          43200
+        ],
+        [
+          "hbf_ecc_dec",
+          1294272,
+          43200
+        ]
+      ],
+      "components": 64359,
+      "source_def": "bd25c478a232018c4eea142464f349f5bc37759253561ff988ae97162a7ce43d",
+      "sha256": "68b9731d15328e6be239dc5a0ecdfbd0aa254e04dc3276b3b0b2f79b2797432a",
+      "width": 430.272,
+      "height": 1900.8,
+      "period_ps": 1000
+    }
+  ],
+  "unresolved": 0,
+  "fully_routed": false,
+  "signoff": false
+}
