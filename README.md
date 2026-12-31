@@ -1,15 +1,15 @@
 # SoC Knowledge Space
 
-## Project status through ECO30
+## Project status through ECO31
 
-**The current GDS is a partial integration.** The database and dashboards linked below show an earlier public snapshot. This summary covers subsequent work.
+**The integrated HBF layout is still partial.** The linked database and dashboards below show an earlier public snapshot. Current engineering evidence and detailed build history are kept privately.
 
-| Area | Progress | Still open |
+| Area | What changed | What remains open |
 |---|---|---|
-| Verification | KV260 diagnostics passed the tested directory and receive-counter cases, including the new receiver fault-injection workload. | Full link interoperability, firmware integration and device qualification |
-| RTL and timing | The revised receive counter and the paths from CRC registers to the sequence event register passed extracted timing at both tested corners. | Setup into the CRC registers and timing across the complete adapter |
-| Physical design | Data placement reduced congestion. The partial GDS includes more signal connections. A regional rule check found new metal and via violations. | Routing repairs, remaining connections, qualified SRAM layouts, full-chip timing, design rule checks and layout versus schematic verification |
-| Traceability | The engineering records link requirements to source versions, FPGA images, implementation runs and selected layout inputs. | Final qualification of the integrated revision |
+| Verification | The KV260 receiver diagnostic passed the same fault-injection workload after the CRC logic changed. | Full link interoperability, firmware integration and device qualification |
+| RX implementation | The counter checks passed. Smaller CRC groups improved input timing but reduced timing margin at the event register. The standalone layout has shorts and stays out of the integrated die. | Route repair, setup and hold closure |
+| Physical design | The data block reached zero global overflow. Detailed routing still showed design rule violations and both power rail checks failed. Upper wiring changes reduced regional violations and kept the previous connections. | Route and power grid repairs, open connections, SRAM qualification, full-chip timing, DRC and LVS |
+| Traceability | The records distinguish a change in RTL from a placement experiment and a restart using an existing clock tree. Board results are tied to the programmed image. | Qualification of the selected integrated revision |
 
 ## Earlier public snapshot
 
