@@ -16,6 +16,12 @@ The read path captures two 576-bit codewords and the 514-bit crossbar response i
 
 Yosys rebuilt the changed parents. The ASAP7 flow uses `HBF_ASAP7_BANKS` and a [library cell declaration](../engineering/gds/eco8/buffer.sv). The FPGA uses portable RTL. Each version records the input files available at that parent boundary, including RAM models and child declarations. The manifests describe archived working files and have no design Git commit assigned.
 
+### Why the dashboard shows two counts
+
+**ECO7 → ECO8** compares each candidate with the preceding archived build. Two design files changed in each parent. The technology cell declaration is an additional input in both.
+
+**Inputs vs snapshot** uses the recorded design commit ¤0b531130¤. The read build shares seven paths with that snapshot and two differ. The data build shares 17 paths and three differ. The third path, ¤hbf_wr_pln.sv¤, already differed in ECO7. RAM models, the child header and the technology declaration sit outside the captured file set. All 10 read inputs and 19 data inputs match their respective archive records. The two counts describe different comparisons.
+
 ## Which numbers belong to the GDS?
 
 The [candidate GDS](../engineering.html#archive/gds-eco8-assembly) contains the two **post-CTS** snapshots below. Each uses a physical buffer tree on high-fanout signal nets, with at most 20 loads per leaf. Global routing was run on those clock trees to estimate timing. The guide files are separate from the geometry. The unchanged UCIe adapter has detailed wires.

@@ -205,6 +205,8 @@ def collect(db, key, full=False):
                  join rtl_version v on v.id=p.version join eng_member m on m.archive=l.archive and m.path=l.member
                  where r.requirement=? order by v.label""",k)
         if full:
+            item["parent_snapshot"]=rows("""select v.label,s.* from eng_parent_review s join rtl_requirement r using(version)
+                 join rtl_version v on v.id=s.version where r.requirement=? order by v.label""",k)
             item["parent_files"]=rows("""select v.label,f.* from eng_parent_change f join rtl_requirement r using(version)
                  join rtl_version v on v.id=f.version where r.requirement=? order by v.label,f.path""",k)
             item["parent_estimates"]=rows("""select e.* from eng_parent_estimate e join eng_build_scope s using(build)

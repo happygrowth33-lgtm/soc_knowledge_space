@@ -243,7 +243,7 @@ CREATE VIEW eng_release_trace AS
  FROM requirement r JOIN fpga_status f ON r.id=f.id JOIN v8_status v ON v.id=r.id;
 CREATE VIEW eng_history AS
  SELECT v.id AS rtl,v.label,b.build,b.build_sha256,x.block,x.stage,b.status AS inputs_vs_snapshot,
-        coalesce(m.routed_instances,g.components) AS routed_instances,g.non_fill_tap AS layout_cells,
+        coalesce(m.routed_instances,g.components) AS routed_instances,g.non_fill_tap AS layout_cells,p.std_cells AS placed_logic,
         coalesce(g.worst_setup_ps,m.worst_setup_ps,min(p.ss_setup_ps,p.ff_setup_ps)) AS worst_setup_ps,
         coalesce(g.worst_hold_ps,m.worst_hold_ps,min(p.ss_hold_ps,p.ff_hold_ps)) AS worst_hold_ps,m.area_um2,m.selected,
         (SELECT count(*) FROM eng_attempt a WHERE a.build=b.build) AS attempts
@@ -611,6 +611,21 @@ CREATE VIEW eng_integration_scope AS
  FROM eng_channel_scope s JOIN eng_integration i USING(top);
 
 -- Every physical attempt keeps its own evidence even if the RTL and recipe repeat.
+CREATE TABLE eng_parent_reference(
+ version TEXT PRIMARY KEY REFERENCES rtl_version,
+ snapshot TEXT NOT NULL REFERENCES rtl_version
+);
+CREATE VIEW eng_parent_file_review AS
+ SELECT r.version,r.snapshot,v.base_commit,f.path,f.sha256,b.sha256 AS snapshot_sha256,
+        CASE WHEN b.sha256 IS NULL THEN 'outside snapshot'
+             WHEN b.sha256=f.sha256 THEN 'same' ELSE 'changed' END AS comparison
+ FROM eng_parent_reference r JOIN rtl_file f USING(version)
+ JOIN rtl_version v ON r.snapshot=v.id
+ LEFT JOIN rtl_file b ON b.version=r.snapshot AND b.path=f.path;
+CREATE VIEW eng_parent_review AS
+ SELECT version,snapshot,base_commit,count(*) AS verified_inputs,count(snapshot_sha256) AS compared_inputs,
+        sum(comparison='changed') AS changed_inputs,sum(comparison='outside snapshot') AS outside_snapshot
+ FROM eng_parent_file_review GROUP BY version,snapshot,base_commit;
 CREATE TABLE eng_parent_model(
  version TEXT PRIMARY KEY REFERENCES rtl_version, block TEXT NOT NULL, generation TEXT NOT NULL,
  previous TEXT REFERENCES eng_parent_model, archive TEXT NOT NULL, manifest TEXT NOT NULL,
@@ -681,12 +696,14 @@ CREATE TABLE eng_candidate_parent(
 );
 CREATE VIEW eng_parent_history AS
  SELECT r.*,b.version,b.build_sha256,m.block,m.generation,m.mapped_cells,m.period_ps,n.sha256 AS netlist_sha256,
+        t.base_commit,t.verified_inputs,t.compared_inputs,t.changed_inputs,t.outside_snapshot,
         v.label,v.files_sha256,ss.setup_ps AS ss_setup_ps,ss.hold_ps AS ss_hold_ps,ss.power_mw AS ss_mw,
         ff.setup_ps AS ff_setup_ps,ff.hold_ps AS ff_hold_ps,ff.power_mw AS ff_mw,
         'global route' AS stage,'estimated' AS timing_basis,NULL AS detailed_drc,
         CASE WHEN r.overflow>0 THEN 'congested' WHEN min(ss.setup_ps,ff.setup_ps,ss.hold_ps,ff.hold_ps)<0
              THEN 'timing open' ELSE 'detail pending' END AS status
  FROM eng_parent_run r JOIN rtl_build b USING(build) JOIN rtl_version v ON v.id=b.version
+ JOIN eng_parent_review t ON t.version=b.version
  JOIN eng_parent_model m ON m.version=b.version JOIN eng_member n ON n.archive=m.archive AND n.path=m.netlist
  JOIN eng_parent_estimate ss ON ss.build=r.build AND ss.corner='SS'
  JOIN eng_parent_estimate ff ON ff.build=r.build AND ff.corner='FF';

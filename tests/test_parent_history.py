@@ -27,6 +27,15 @@ class ParentHistoryTest(unittest.TestCase):
                           JOIN rtl_version v ON p.version=v.id ORDER BY v.label"""),
                           [('eco7-adapter','routed',1),('eco8-data','cts',0),('eco8-read','cts',0)])
 
+    def test_snapshot_comparison(self):
+        self.assertEqual(self.rows("""SELECT label,verified_inputs,compared_inputs,changed_inputs,outside_snapshot
+                    FROM eng_parent_review s JOIN rtl_version v ON s.version=v.id
+                    WHERE label IN ('eco8-data','eco8-read') ORDER BY label"""),
+                    [('eco8-data',19,17,3,2),('eco8-read',10,7,2,3)])
+        self.assertEqual(self.rows("""SELECT count(*) FROM eng_history
+                    WHERE label IN ('eco8-data','eco8-read') AND inputs_vs_snapshot='different'
+                    AND placed_logic>0 AND layout_cells IS NULL"""),[(20,)])
+
     def test_replay_identity(self):
         self.assertEqual(self.rows("""SELECT count(*),count(DISTINCT build_sha256),count(DISTINCT recipe),
              count(DISTINCT netlist_sha256),count(replay_of),count(guide_odb),count(detailed_drc)

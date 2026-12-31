@@ -54,8 +54,15 @@ const menu=(name,title,options,v)=>'<label>'+esc(title)+'<select id="'+name+'">'
 const tabs={rtl:'RTL versions',req:'Requirements',build:'Builds & P&R',gds:'GDS',eco:'ECO & lessons',power:'Power',coverage:'Verification',archive:'Archive',advice:'Design review'};
 const jobTable=items=>table(['Run','Build','Result','Started UTC','Restored','Evidence'],items.map(r=>[
  esc(r.id),build(r.build),tag(r.outcome),esc(r.started.slice(0,19).replace('T',' ')),esc(r.restored),r.log_path?link(r.log_path,'Log'):link('engineering/records/jobs/'+r.id+'/job.json',r.notes)]));
-const buildTable=items=>table(['Build','RTL','Stage','Inputs vs snapshot','GDS cells excl. fillers and taps','Worst setup (ps)','Worst hold (ps)'],items.map(x=>[
- build(x.build),go('rtl',x.label),esc(x.stage),tag(x.inputs_vs_snapshot),fmt(x.layout_cells),slack(x.worst_setup_ps),slack(x.worst_hold_ps)]));
+function inputReview(x,detail=false){
+ const v=d.parentReview.find(s=>s.version===x.rtl);
+ if(!v)return tag(x.inputs_vs_snapshot);
+ const summary=v.compared_inputs?v.changed_inputs+' changed of '+v.compared_inputs+' compared':'No common paths';
+ return (detail?chip(v.verified_inputs+' archived inputs verified','ok')+'<br>Snapshot '+short(v.base_commit)+' · ':'')+
+        esc(summary)+' · '+v.outside_snapshot+' outside';
+}
+const buildTable=items=>table(['Build','RTL','Stage','Inputs vs snapshot','Cells in GDS or after CTS','Worst setup (ps)','Worst hold (ps)'],items.map(x=>[
+ build(x.build),go('rtl',x.label),esc(x.stage),inputReview(x),fmt(x.layout_cells??x.placed_logic),slack(x.worst_setup_ps),slack(x.worst_hold_ps)]));
 function versionPage(id){
  const vs=d.versions,options=vs.map(v=>[v.label,v.label+' · '+v.scope]);
  const v=vs.find(x=>[x.label,x.id].includes(id))||vs.find(x=>x.label==='both');
@@ -293,7 +300,7 @@ function buildPage(id){
  const runs=d.routes.filter(r=>r.id===b.build);
  const scope=d.scope.filter(s=>s.build===b.build);
  const data=JSON.parse(b.configuration);
- const selected=card(b.block+' · '+b.build,'<div class="bar">'+menu('pick','Build',d.history.map(x=>[x.build,x.build]),b.build)+go('rtl',b.label,'RTL · '+b.label)+tag(b.inputs_vs_snapshot)+'</div>'+
+ const selected=card(b.block+' · '+b.build,'<div class="bar">'+menu('pick','Build',d.history.map(x=>[x.build,x.build]),b.build)+go('rtl',b.label,'RTL · '+b.label)+inputReview(b,true)+'</div>'+
   '<p>'+esc(b.stage)+' · '+esc(b.digest_kind)+' '+short(b.digest)+'</p>'+
   '<p>'+scope.map(x=>req(x.requirement)).join(' · ')+'</p>'+
   (runs.length?'<p>Original route reports · historical mixed FF. The GDS section below shows the rechecked target corners.</p>'+metrics([['Synthesis cells',fmt(synth?.cells)],['Routed instances',fmt(b.routed_instances)],['Area (µm²)',fmt(b.area_um2)],['Period (ps)',runs[0].period_ps]])+

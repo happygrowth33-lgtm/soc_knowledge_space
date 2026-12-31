@@ -19,6 +19,7 @@ def data(db):
         assembly=q("SELECT * FROM eng_die_assembly")[0],
         channel=q("SELECT * FROM eng_channel_layout")[0],
         integration=q("SELECT * FROM eng_integration WHERE revision='ECO7'")[0],
+        parentReview=q('SELECT * FROM eng_parent_review ORDER BY version'),
         parentRuns=q('SELECT * FROM eng_parent_history ORDER BY batch DESC,block,arm'),
         parentChecks=q('SELECT * FROM eng_parent_check ORDER BY version,test'),
         parentCorners=q('SELECT * FROM eng_parent_estimate ORDER BY build,corner DESC'),
@@ -80,14 +81,20 @@ def outputs(db):
     summary=q("""SELECT count(*) AS packages,sum(files) AS files,sum(original_bytes) AS raw,
         sum(compressed_bytes) AS compressed FROM eng_storage_summary""")[0]
     lines=['# Engineering status by RTL version','',
-        '[Open the offline release dashboard](../engineering.html) · [Directory and board evidence](DirectoryECO.md) · [Previous channel results](ChannelECO.md) · [P0 history](P0.md) · [Previous timing screen](Retiming.md) · [Earlier die](Closure.md) · [First GDS run](GDS.md) · [Operating guide](Engineering.md) · [SQL queries](../db/engineering_queries.sql)','',
-        'The version identifies the listed source bytes. The build adds a recipe and artifact. Each attempt has its own outcome. The original IP decisions remain independent. GDS counts exclude fillers and taps. Slack uses the latest target-corner analysis.','',
+        '[ECO8 source and run comparison](ParentECO8.md) · [Open the offline release dashboard](../engineering.html) · [Directory and board evidence](DirectoryECO.md) · [Previous channel results](ChannelECO.md) · [P0 history](P0.md) · [Previous timing screen](Retiming.md) · [Earlier die](Closure.md) · [First GDS run](GDS.md) · [Operating guide](Engineering.md) · [SQL queries](../db/engineering_queries.sql)','',
+        'The version identifies the listed source bytes. The build adds a recipe and artifact. Each attempt has its own outcome. The original IP decisions remain independent. GDS counts exclude fillers and taps. Global routing counts show placed logic after CTS. Slack for those rows is estimated. The snapshot comparison covers shared file paths. A file outside the snapshot can still be verified against its archived build inputs.','',
         '## Implementations','','| RTL | Build | Block | Stage | Inputs vs captured commit | Cell count | Setup / hold (ps) |',
         '|---|---|---|---|---|---:|---|']
-    for r in q("SELECT * FROM eng_history ORDER BY label,build"):
-        cells=f"{r['layout_cells']:,}" if r['layout_cells'] else '—'
+    for r in q("""SELECT h.*,t.compared_inputs,t.changed_inputs,t.outside_snapshot FROM eng_history h
+                   LEFT JOIN eng_parent_review t ON h.rtl=t.version ORDER BY h.label,h.build"""):
+        count=r['layout_cells'] or r['placed_logic']
+        cells=f"{count:,}" if count else '—'
+        comparison=r['inputs_vs_snapshot']
+        if r['compared_inputs'] is not None:
+            comparison=(f"{r['changed_inputs']} changed of {r['compared_inputs']} compared"
+                        if r['compared_inputs'] else 'No common paths') + f", {r['outside_snapshot']} outside"
         slacks=f"{r['worst_setup_ps']:+.3f} / {r['worst_hold_ps']:+.3f}" if r['worst_setup_ps'] is not None else '—'
-        lines.append(f"| {r['label']} | [{r['build']}](../engineering.html#build/{r['build']}) | {r['block']} | {r['stage']} | {r['inputs_vs_snapshot']} | {cells} | {slacks} |")
+        lines.append(f"| {r['label']} | [{r['build']}](../engineering.html#build/{r['build']}) | {r['block']} | {r['stage']} | {comparison} | {cells} | {slacks} |")
     lines+=['','## Changes and review','','| Change | Target | Passed | Failed | Open | Review |','|---|---|---:|---:|---:|---|']
     for r in q('SELECT * FROM eng_review ORDER BY eco'):
         lines.append(f"| [{r['eco']}](../engineering.html#eco/{r['eco']}) | {r['build']} | {r['passed']} | {r['failed']} | {r['pending']} | {r['status']} |")

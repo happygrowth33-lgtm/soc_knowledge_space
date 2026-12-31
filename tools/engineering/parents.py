@@ -4,6 +4,7 @@ import re
 from pathlib import Path
 from .history import ROOT, ENG, build_identity, canonical, manifest, require, rtl_identity, sha
 from .runner import bank_compare
+from .revision import revisions
 
 EVIDENCE = ROOT/'wiki/evidence/eco8'
 MODEL = 'gds-eco8-models'
@@ -13,6 +14,9 @@ ASSEMBLY = 'gds-eco8-assembly'
 
 
 def populate(db, add, member):
+    snapshot=db.execute("SELECT id FROM rtl_version WHERE base_commit=? AND origin='commit'",
+                        (revisions()[-1]['commit'],)).fetchone()[0]
+
     def receipt(name, arc=CHECKS, source=None):
         data = (EVIDENCE/name).read_bytes()
         require(sha(data)==member(arc, source or 'evidence/'+name), 'Evidence changed '+name)
@@ -23,11 +27,15 @@ def populate(db, add, member):
         add('rtl_version',uid,label,'variant',None,scope,tree,notes)
         for path,digest in sorted(files.items()):
             add('rtl_file',uid,path,digest)
+        add('eng_parent_reference',uid,snapshot)
         return uid
 
     def build(key, uid, block, stage, variant, config, artifact, arc):
         add('eng_build',key,block,stage,variant,None,'archived output',artifact)
-        add('rtl_build',key,uid,build_identity(uid,block,stage,config,artifact),canonical(config),'unknown')
+        changed,missing=db.execute('SELECT changed_inputs,outside_snapshot FROM eng_parent_review WHERE version=?',
+                                   (uid,)).fetchone()
+        status='different' if changed else ('unknown' if missing else 'matches listed inputs')
+        add('rtl_build',key,uid,build_identity(uid,block,stage,config,artifact),canonical(config),status)
         add('eng_storage_link',key,arc,'originals')
         db.execute('INSERT INTO eng_build_scope SELECT ?,requirement FROM rtl_requirement WHERE version=?',(key,uid))
 
