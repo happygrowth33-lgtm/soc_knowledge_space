@@ -1,0 +1,44 @@
+# Does the current RTL match the layout?
+
+[RTL comparison](../engineering.html#rtl/eco8-data) · [P&R history](ParentECO12.md) · [Rebuild procedure](ParentCI.md) · [Dated input manifest](evidence/eco12/extended.json)
+
+**One of the three selected parent blocks differs from the working tree.** The data parent in the partial GDS uses an earlier version of `hbf_wr_pln.sv`. The read and adapter parent sources match their listed inputs. The patched read plane exercised on KV-018 is a separate implementation.
+
+This comparison uses the local design tree at 15:43 UTC on 31 December 2026, based on commit `6dd5fdac2c6a`. The file hashes include local edits. All 28 paths in the first [ECO12 observation](evidence/eco12/worktree.json) still match the prior observation in [ECO11](evidence/eco11/worktree.json). The extended observation covers all 43 distinct RTL paths referenced by the 37 tracked version manifests at that time. These are the inputs listed for the experiments. The scan excludes unrelated source files and external technology models.
+
+| Selected parent | Matching RTL files | Changed files | Linked netlist SHA-256 prefix | Interpretation |
+|---|---:|---:|---|---|
+| [ECO7 adapter](../engineering.html#rtl/eco7-adapter) | 6 / 6 | 0 | `e15d35f04fea` | The selected layout uses ECO7. The ECO12 tap, tree and hold trials use ECO11 adapter RTL. |
+| [ECO8 read](../engineering.html#rtl/eco8-read) | 7 / 7 | 0 | `2aa0600f789b` | The read parent sees abstract child blocks. Its version alone cannot qualify a new directory. |
+| [ECO8 data](../engineering.html#rtl/eco8-data) | 16 / 17 | 1 | `0c07ab06f9ae` | The selected scheduler hash starts with `e229dde79b8d`. The local file starts with `a470c7d3e8d3`. |
+
+## What ran after the scheduler changed?
+
+The [local scheduler](../engineering.html#rtl/eco11-drain) matches 17 of 17 local RTL files. Its linked netlist is `998012bea5a3…` and has 84,033 mapped cells, up from 83,727. The scheduler passed [276 write checks](RegressionECO11.md) over six seeds. The [physical reruns](ParentECO12.md) still exceed routing capacity and miss timing. Do not transfer their results to the ECO8 layout or treat the scheduler as selected.
+
+## What can firmware rely on?
+
+The [KV-018](RetryECO12.md) bitstream contains the host retry patch, with plane hash `29080b582932…`. The local working tree contains `eba27e4db06a…`. The [standalone host directory](DirectoryECO12.md) also differs from the local version in `hbf_rd_dir.sv`. Its stronger-buffer rerun changes the physical implementation while preserving the host RTL and linked netlist. The controller-managed regression and host-directed tests exercise different retry modes. The published board result covers a single plane and a modeled NAND response.
+
+## Reproduce the comparison
+
+From the knowledge repository, the first command compares the working files with selected version manifests. The second prints a fresh, dated manifest for review. Both commands are read-only. A new scan does not silently change an earlier verdict.
+
+```sh
+python3 tools/engineering/version_audit.py /path/to/design --label eco8-data --label eco11-drain --label eco12-directory-host
+python3 tools/engineering/version_audit.py /path/to/design --snapshot
+```
+
+Use the following query on [the published database](../db/soc.sqlite) to reproduce the recorded comparison without the design checkout.
+
+```sql
+SELECT label, version, matched, changed, unobserved, external, source_status,
+       linked_sha256, selected_parent, parent_runs
+FROM eng_parent_checkout_summary
+WHERE capture = 'ECO12-full'
+  AND (selected_parent = 1 OR label IN
+       ('eco11-drain', 'eco11-adapter', 'eco12-host-probe', 'eco12-directory-host'))
+ORDER BY label
+```
+
+For an individual build, join `rtl_build.version` to `eng_parent_checkout_review.version`. Filter by the capture and `comparison = 'changed'` to see both SHA-256 values. Check the synthesis options and linked netlist before reusing a checkpoint. Even with matching RTL, a new placement, clock tree, constraint set or macro view requires new physical evidence for that configuration.

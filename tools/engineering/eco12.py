@@ -2,7 +2,7 @@
 import json
 import re
 
-from . import adapter12, directory12, host_probe, overlay12, overlay13, overlay14
+from . import adapter12, directory12, host_probe, overlay12, overlay13, overlay14, overlay15, overlay16, overlay17
 from .eco11 import TAGS, MODELS
 from .history import ROOT, canonical, require, sha
 
@@ -28,12 +28,27 @@ def populate(db, add, member, ids, version, build, load_runs):
     for name,digest in sorted(files.items()):
         add('eng_parent_checkout_file','ECO12',name,digest)
 
+    extended = (EVIDENCE/'extended.json').read_bytes()
+    require(sha(extended)=='ab76feeb7cc63a086ef286ecee8b4a3293d0dd5dffab41922d4daff4ecd29635',
+            'Changed extended checkout')
+    bundle = json.loads(extended)
+    extra = bundle['files']
+    require(bundle['base_commit']==obs['base_commit'] and not bundle['missing'] and len(extra)==43
+            and all(extra.get(path)==digest for path,digest in files.items()),
+            'Extended checkout does not reproduce the 28 inputs')
+    add('eng_parent_checkout','ECO12-full',bundle['observed'],bundle['base_commit'],sha(canonical(extra).encode()))
+    for name,digest in sorted(extra.items()):
+        add('eng_parent_checkout_file','ECO12-full',name,digest)
+
     host_probe.populate(add,member,version,build)
     adapter12.populate(db,add,member)
     directory12.populate(db,add,member,ids,version,build)
     overlay12.populate(db,add,member)
     overlay13.populate(db,add,member)
     overlay14.populate(db,add,member)
+    overlay15.populate(db,add,member)
+    overlay16.populate(db,add,member)
+    overlay17.populate(db,add,member)
     models = {label:dict(block=block,macros=macros,netlist=netlist,synth=synth)
               for label,block,macros,netlist,synth in db.execute("""
         SELECT v.label,m.block,m.macros,n.sha256,s.sha256 FROM eng_parent_model m
@@ -51,7 +66,7 @@ def populate(db, add, member, ids, version, build, load_runs):
             and len({r['recipe'] for r in runs})==4, 'Missing ECO12 placement or resize run')
     ingest(db,add,member,ids,build,load_runs,models,platform,previous,runs,links,power)
 
-    for arm in ('spread',):
+    for arm in ('spread','negotiate'):
         load_followup(db,add,member,ids,build,load_runs,models,platform,previous+runs,arm)
 
 
@@ -61,9 +76,10 @@ def load_followup(db,add,member,ids,build,load_runs,models,platform,previous,arm
         return receipt(member,arm+'/'+name+'.json',archive)
     runs = read('runs')
     links = read('links') if arm=='spread' else {}
-    expected = {arm+'/'+tag for tag in DESIGNS}
-    require(len(runs)==4 and {r['prefix'][5:-1] for r in runs}==expected
-            and len({r['recipe'] for r in runs})==2 and read('platform')==platform
+    designs = DESIGNS if arm=='spread' else DESIGNS-{'baseline'}
+    expected = {arm+'/'+tag for tag in designs}
+    require(len(runs)==len(designs) and {r['prefix'][5:-1] for r in runs}==expected
+            and len({r['recipe'] for r in runs})==(2 if 'baseline' in designs else 1) and read('platform')==platform
             and (set(links)==expected if arm=='spread' else not links),'Incomplete run matrix '+arm)
     ingest(db,add,member,ids,build,load_runs,models,platform,previous,runs,links,read('power'))
 

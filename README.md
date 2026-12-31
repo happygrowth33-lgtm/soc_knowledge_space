@@ -1,5 +1,9 @@
 # SoC Knowledge Space
 
+**[Which RTL is in the die?](wiki/VersionAudit.md)** · [Version comparison](engineering.html#rtl/eco8-data) · [100 parent runs](wiki/parent-runs.csv) · [ECO17 partial GDS](wiki/ChannelECO17.md)
+
+The 43-file audit found a scheduler mismatch in the selected data parent. The matching local scheduler has a separate netlist and physical history. ECO15 and ECO16 moved 21 existing routes to make room for 1,719 new connections per channel. ECO17 added 602 more. The layout has wires on 48,531 of 54,008 upper signal nets per channel, leaving 5,477 open.
+
 **[ECO12 · Which RTL changed?](wiki/ParentECO12.md)** · [P&R history](wiki/parent-runs.csv) · [KV-018](wiki/RetryECO12.md) · [Directory](wiki/DirectoryECO12.md) · [Adapter](wiki/AdapterECO12.md) · [ECO14 partial GDS](wiki/ChannelECO14.md)
 
 The host retry patch corrected all 192 observed FPGA failures. The new directory passed 128 directed gate-level tests but still misses timing. Twelve read and data trials and two adapter layouts reused existing RTL. The die contains the previous parent layouts. Per channel, 46,210 of 54,008 upper signal nets have wires. Timing, routing and signoff remain open.

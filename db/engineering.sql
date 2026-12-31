@@ -1105,3 +1105,51 @@ CREATE TABLE eng_parent_spread(
  FOREIGN KEY(archive,before_placement) REFERENCES eng_member(archive,path),
  FOREIGN KEY(archive,after_placement) REFERENCES eng_member(archive,path)
 );
+
+-- A post-CTS hold repair inherits the control trees and uses the original clock and I/O budget.
+CREATE TABLE eng_adapter_hold(
+ build TEXT PRIMARY KEY REFERENCES eng_adapter_stream,
+ baseline TEXT NOT NULL REFERENCES eng_adapter_stream,
+ buffers INTEGER NOT NULL CHECK(buffers>0),
+ placement_violators INTEGER NOT NULL CHECK(placement_violators>0),
+ pre_hold_ps REAL NOT NULL, post_hold_ps REAL NOT NULL,
+ pre_hold_tns_ps REAL NOT NULL, post_hold_tns_ps REAL NOT NULL,
+ m4_x_min_nm INTEGER NOT NULL, m4_y_min_nm INTEGER NOT NULL,
+ m4_x_max_nm INTEGER NOT NULL, m4_y_max_nm INTEGER NOT NULL,
+ signals INTEGER NOT NULL CHECK(signals>0), terminals INTEGER NOT NULL CHECK(terminals>=signals),
+ digest TEXT NOT NULL CHECK(length(digest)=64), archive TEXT NOT NULL, proof TEXT NOT NULL,
+ CHECK(m4_x_max_nm>m4_x_min_nm AND m4_y_max_nm>m4_y_min_nm AND baseline<>build),
+ FOREIGN KEY(archive,proof) REFERENCES eng_member(archive,path)
+);
+
+-- Moved routes contribute new geometry. Count a reconnected net only once.
+CREATE TABLE eng_upper_movement(
+ revision TEXT PRIMARY KEY REFERENCES eng_upper_revision,
+ inserted INTEGER NOT NULL, retired INTEGER NOT NULL CHECK(retired>0),
+ replaced INTEGER NOT NULL CHECK(replaced=retired),
+ unique_gain INTEGER NOT NULL CHECK(unique_gain=inserted-replaced AND unique_gain>=0),
+ retired_vias INTEGER NOT NULL CHECK(retired_vias>=0),
+ retired_wire_um REAL NOT NULL CHECK(retired_wire_um>=0),
+ removed_sha256 TEXT NOT NULL CHECK(length(removed_sha256)=64),
+ retained_def TEXT NOT NULL CHECK(length(retained_def)=64),
+ movement_sha256 TEXT NOT NULL CHECK(length(movement_sha256)=64),
+ diagnosis_sha256 TEXT NOT NULL CHECK(length(diagnosis_sha256)=64)
+);
+
+-- Coverage describes source bytes, independent of a build's pass/fail outcome.
+CREATE VIEW eng_parent_checkout_summary AS
+ WITH stats AS (
+   SELECT capture,observed,base_commit,version,label,
+          sum(comparison='same') AS matched,
+          sum(comparison='changed') AS changed,
+          sum(comparison='unobserved') AS unobserved,
+          sum(comparison='external') AS external
+   FROM eng_parent_checkout_review GROUP BY capture,version
+ )
+ SELECT s.*,CASE WHEN unobserved>0 OR matched+changed=0 THEN 'incomplete'
+                 WHEN changed>0 THEN 'different' ELSE 'listed RTL matches' END AS source_status,
+        m.block,n.sha256 AS linked_sha256,
+        EXISTS(SELECT 1 FROM eng_candidate_parent c WHERE c.version=s.version) AS selected_parent,
+        (SELECT count(*) FROM eng_parent_history h WHERE h.version=s.version) AS parent_runs
+ FROM stats s LEFT JOIN eng_parent_model m ON m.version=s.version
+ LEFT JOIN eng_member n ON n.archive=m.archive AND n.path=m.netlist;

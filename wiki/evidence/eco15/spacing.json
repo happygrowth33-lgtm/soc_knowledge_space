@@ -1,0 +1,112 @@
+{
+  "additions_sha256": "17e73c0104cf6370dc63f9ae5b446df162e64a781b1a22b66437224e0a03fe7c",
+  "checks": {
+    "19": {
+      "spacing_nm": 18,
+      "self_markers": 0,
+      "existing_markers": 0,
+      "overlap_dbu2": 0,
+      "pieces": 2284,
+      "macro_intrusion_dbu2": 0,
+      "macro_halo_dbu2": 0,
+      "intended_pin_overlap_dbu2": 14471424
+    },
+    "21": {
+      "spacing_nm": 18,
+      "self_markers": 0,
+      "existing_markers": 0,
+      "overlap_dbu2": 0,
+      "pieces": 2284,
+      "macro_intrusion_dbu2": 0,
+      "macro_halo_dbu2": 0
+    },
+    "20": {
+      "spacing_nm": 18,
+      "self_markers": 0,
+      "existing_markers": 0,
+      "overlap_dbu2": 0,
+      "pieces": 2284,
+      "macro_intrusion_dbu2": 0,
+      "macro_halo_dbu2": 0,
+      "area_markers": 0
+    },
+    "25": {
+      "spacing_nm": 18,
+      "self_markers": 0,
+      "existing_markers": 0,
+      "overlap_dbu2": 0,
+      "pieces": 2284,
+      "macro_intrusion_dbu2": 0,
+      "macro_halo_dbu2": 0
+    },
+    "30": {
+      "spacing_nm": 18,
+      "self_markers": 0,
+      "existing_markers": 0,
+      "overlap_dbu2": 0,
+      "pieces": 2284,
+      "macro_intrusion_dbu2": 0,
+      "macro_halo_dbu2": 0,
+      "area_markers": 0
+    },
+    "35": {
+      "spacing_nm": 34,
+      "self_markers": 0,
+      "existing_markers": 0,
+      "overlap_dbu2": 0,
+      "pieces": 2284,
+      "macro_intrusion_dbu2": 0,
+      "macro_halo_dbu2": 0
+    },
+    "40": {
+      "spacing_nm": 24,
+      "self_markers": 0,
+      "existing_markers": 0,
+      "overlap_dbu2": 0,
+      "pieces": 2005,
+      "macro_intrusion_dbu2": 0,
+      "macro_halo_dbu2": 0,
+      "area_markers": 0
+    },
+    "45": {
+      "spacing_nm": 34,
+      "self_markers": 0,
+      "existing_markers": 0,
+      "overlap_dbu2": 0,
+      "pieces": 2005,
+      "macro_intrusion_dbu2": 0,
+      "macro_halo_dbu2": 0
+    },
+    "50": {
+      "spacing_nm": 24,
+      "self_markers": 0,
+      "existing_markers": 0,
+      "overlap_dbu2": 0,
+      "pieces": 3104,
+      "macro_intrusion_dbu2": 0,
+      "macro_halo_dbu2": 0,
+      "wide_rail_markers": 0,
+      "area_markers": 0
+    },
+    "55": {
+      "spacing_nm": 34,
+      "self_markers": 0,
+      "existing_markers": 0,
+      "overlap_dbu2": 0,
+      "pieces": 2823,
+      "macro_intrusion_dbu2": 0,
+      "macro_halo_dbu2": 0
+    },
+    "60": {
+      "spacing_nm": 32,
+      "self_markers": 0,
+      "existing_markers": 0,
+      "overlap_dbu2": 0,
+      "pieces": 1099,
+      "macro_intrusion_dbu2": 0,
+      "macro_halo_dbu2": 0,
+      "wide_rail_markers": 0,
+      "area_markers": 0
+    }
+  }
+}

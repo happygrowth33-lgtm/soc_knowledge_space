@@ -1,0 +1,133 @@
+{
+  "additional_segments": {
+    "M2": 1569,
+    "M3": 1569,
+    "M4": 1569,
+    "M5": 1528,
+    "M6": 621
+  },
+  "additional_vias": {
+    "VIA12": 1569,
+    "VIA23": 1569,
+    "VIA34": 1569,
+    "VIA45": 1569,
+    "VIA56": 1547
+  },
+  "additional_wire_length_um": 167395.276,
+  "additions_sha256": "9a22acb3f6157159d271b5a8601c75fa3417a8557264725a5b1b64df94df7513",
+  "by_segments": {
+    "7": 41,
+    "9": 336,
+    "10": 19,
+    "11": 95,
+    "13": 69,
+    "16": 9,
+    "17": 3,
+    "21": 2,
+    "25": 2,
+    "29": 4,
+    "33": 2,
+    "37": 2,
+    "41": 5,
+    "45": 5,
+    "49": 2,
+    "53": 4,
+    "61": 1,
+    "69": 1
+  },
+  "def_sha256": "15a0d085ef6624dd642bf977663162a26375abf46c7eb16e3e9a38b631c2ffaa",
+  "inputs": {
+    "s19/channel/final/contacts.json": "3008231b3fa9180c5207f959f782ef4514912c409ead1caeca81acf2cdd20cf1",
+    "s19/channel/final/routed.def": "f72d229d280cc993738c350617f0f755290851f94161b645912a2c4c2b6dffb2",
+    "s9/out/gds/asap7sc7p5t_28_R_220121a.gds": "f43d5b33df635cf9e66cbca66b6bdd05364f824d8040cd21528b9e12808b9263",
+    "stage/flow/kit/asap7_tech_1x_201209.lef": "7694bf4f8ef2f9745e4579f454788a0cf048e8605320f32d1d83ec540ed4ca41",
+    "stage/flow/kit/asap7sc7p5t_28_R_1x_220121a.lef": "4eb73f825720d95eba4da455c7b2e7a28e444e88e9d8595d13492cf5eecfc0d1"
+  },
+  "junctions": {
+    "M5": 60,
+    "M6": 305
+  },
+  "landed": 1569,
+  "leaves": 1569,
+  "macro_or_port_matches": 0,
+  "methods": {
+    "M5 joint": 95,
+    "M6 bridge": 397,
+    "broad M5 spine": 76,
+    "group M6": 34
+  },
+  "named_lef_pin_pad_matches": 1569,
+  "nets": 48531,
+  "new": 602,
+  "new_by_degree": {
+    "2": 472,
+    "3": 81,
+    "4": 10,
+    "5": 11,
+    "6": 2,
+    "7": 4,
+    "8": 2,
+    "9": 2,
+    "10": 5,
+    "11": 5,
+    "12": 2,
+    "13": 4,
+    "15": 1,
+    "17": 1
+  },
+  "new_by_interface": {
+    "standard cells only": 602
+  },
+  "new_by_kind": {
+    "standard cells only": 602
+  },
+  "open_per_channel": 5477,
+  "pair_groups": {
+    "cell to cell": 472
+  },
+  "pair_macros": {},
+  "physical_gds_pin_pad_matches": 1569,
+  "pins": 107948,
+  "pins_source": {
+    "macro/adapter/ports.json": "a053e01c6b6b140ec3b2a192492c25574454ceedf58a0f9e09bfe084c6ccfde0",
+    "macro/data/ports.json": "d4b5bde1fd74aa0d9c7e16809c52176c761fa3f1122f2cfdb77d85bfd22104ab",
+    "macro/read/ports.json": "7ad6a7d4408e2d46d621e46fbb40768f514b88774c18516b1519cec9a16f7a4e",
+    "models/boundary.tcl": "3b741b1ddf8293ddba2a3a16dfd6e15fe5bd9a5fec465f8de057679feb1d3b10",
+    "pins/hbf_blk.json": "e409b748244341fafd6c9e7686f10c2fdf37e7adf4011b51f384f7f4fad46c16",
+    "pins/hbf_boot.json": "c259179f0dc6034eca1683dc3d5e6b028221ef0b7ad8b40d5b0269bb6731e8d9",
+    "pins/hbf_link_dev.json": "483aeb7f414ee082b8f6c290492796d13ea1d44304264ade85661aef1bcba188",
+    "pins/hbf_mgt.json": "5bdf883f5e2b0f5f5ede9ec689f440b74178e0062de240c55dba356b1b75d073",
+    "pins/hbf_route.json": "8324187cdfaac5ffe142931554649140166429e467eb0fcdba25cb0a7da3bc60",
+    "pins/hbf_wr_ctl.json": "b299c6bc76ec16887d260f9aa24a1e95ab45c784b518c69cac9c85968640859c"
+  },
+  "port_contacts": 0,
+  "restores_exact_def": true,
+  "retained": 47929,
+  "sequences": {
+    "M2 M3 M4 M2 M3 M4 M2 M3 M4 M2 M3 M4 M2 M3 M4 M5": 9,
+    "M2 M3 M4 M2 M3 M4 M2 M3 M4 M2 M3 M4 M5": 7,
+    "M2 M3 M4 M2 M3 M4 M2 M3 M4 M5": 19,
+    "M2 M3 M4 M2 M3 M4 M5": 41,
+    "M2 M3 M4 M5 M2 M3 M4 M5 M2 M3 M4 M5 M2 M3 M4 M5 M2 M3 M4 M5 M2 M3 M4 M5 M2 M3 M4 M5 M2 M3 M4 M5 M2 M3 M4 M5 M2 M3 M4 M5 M2 M3 M4 M5 M2 M3 M4 M5 M2 M3 M4 M5 M2 M3 M4 M5 M2 M3 M4 M5 M2 M3 M4 M5 M2 M3 M4 M5 M6": 1,
+    "M2 M3 M4 M5 M2 M3 M4 M5 M2 M3 M4 M5 M2 M3 M4 M5 M2 M3 M4 M5 M2 M3 M4 M5 M2 M3 M4 M5 M2 M3 M4 M5 M2 M3 M4 M5 M2 M3 M4 M5 M2 M3 M4 M5 M2 M3 M4 M5 M2 M3 M4 M5 M2 M3 M4 M5 M2 M3 M4 M5 M6": 1,
+    "M2 M3 M4 M5 M2 M3 M4 M5 M2 M3 M4 M5 M2 M3 M4 M5 M2 M3 M4 M5 M2 M3 M4 M5 M2 M3 M4 M5 M2 M3 M4 M5 M2 M3 M4 M5 M2 M3 M4 M5 M2 M3 M4 M5 M2 M3 M4 M5 M2 M3 M4 M5 M6": 4,
+    "M2 M3 M4 M5 M2 M3 M4 M5 M2 M3 M4 M5 M2 M3 M4 M5 M2 M3 M4 M5 M2 M3 M4 M5 M2 M3 M4 M5 M2 M3 M4 M5 M2 M3 M4 M5 M2 M3 M4 M5 M2 M3 M4 M5 M2 M3 M4 M5 M6": 2,
+    "M2 M3 M4 M5 M2 M3 M4 M5 M2 M3 M4 M5 M2 M3 M4 M5 M2 M3 M4 M5 M2 M3 M4 M5 M2 M3 M4 M5 M2 M3 M4 M5 M2 M3 M4 M5 M2 M3 M4 M5 M2 M3 M4 M5 M6": 5,
+    "M2 M3 M4 M5 M2 M3 M4 M5 M2 M3 M4 M5 M2 M3 M4 M5 M2 M3 M4 M5 M2 M3 M4 M5 M2 M3 M4 M5 M2 M3 M4 M5 M2 M3 M4 M5 M2 M3 M4 M5 M6": 5,
+    "M2 M3 M4 M5 M2 M3 M4 M5 M2 M3 M4 M5 M2 M3 M4 M5 M2 M3 M4 M5 M2 M3 M4 M5 M2 M3 M4 M5 M2 M3 M4 M5 M2 M3 M4 M5 M6": 2,
+    "M2 M3 M4 M5 M2 M3 M4 M5 M2 M3 M4 M5 M2 M3 M4 M5 M2 M3 M4 M5 M2 M3 M4 M5 M2 M3 M4 M5 M2 M3 M4 M5 M6": 2,
+    "M2 M3 M4 M5 M2 M3 M4 M5 M2 M3 M4 M5 M2 M3 M4 M5 M2 M3 M4 M5 M2 M3 M4 M5 M2 M3 M4 M5 M6": 4,
+    "M2 M3 M4 M5 M2 M3 M4 M5 M2 M3 M4 M5 M2 M3 M4 M5 M2 M3 M4 M5 M2 M3 M4 M5 M6": 2,
+    "M2 M3 M4 M5 M2 M3 M4 M5 M2 M3 M4 M5 M2 M3 M4 M5 M2 M3 M4 M5 M6": 2,
+    "M2 M3 M4 M5 M2 M3 M4 M5 M2 M3 M4 M5 M2 M3 M4 M5 M6": 3,
+    "M2 M3 M4 M5 M2 M3 M4 M5 M2 M3 M4 M5 M6": 62,
+    "M2 M3 M4 M5 M2 M3 M4 M5 M6": 336,
+    "M2 M3 M4 M5 M6 M2 M3 M4 M5 M6 M5": 95
+  },
+  "target_layers": {
+    "M1": 602
+  },
+  "tree_edges": 15044,
+  "tree_nodes": 15646,
+  "trees_verified": 602
+}

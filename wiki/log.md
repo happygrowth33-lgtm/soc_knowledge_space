@@ -1,5 +1,9 @@
 # 변경 이력
 
+## 2026-12-31 · Extended RTL audit and ECO15 to ECO17 channel wiring
+
+The [43-file comparison](VersionAudit.md) covers the RTL paths referenced by the recorded manifests. It identifies the scheduler still present in the partial GDS. [Three data reruns](ParentECO12.md) measured the timing cost of extra routing iterations from the same clock tree. The [adapter hold trial](AdapterECO12.md) resolved the previous M4 router violation but still fails timing and independent DRC. [ECO15](ChannelECO15.md) and [ECO16](ChannelECO16.md) preserve pin locations while rerouting 21 earlier pairs. [ECO17](ChannelECO17.md) connects 602 more nets without removing earlier wires.
+
 ## 2026-12-31 · ECO12 hardware and physical trials, ECO13 and ECO14 channel wiring
 
 [KV-018](RetryECO12.md) passed the 512 cases that exposed the KV-017 failure. The [standalone directory](DirectoryECO12.md) and [adapter](AdapterECO12.md) have separate timing, connectivity and physical checks. The [physical controls](ParentECO12.md) expose the reference run, the restart ODB and the exact synthesis inputs. The [ECO14 stream](ChannelECO14.md) adds 11,666 named routes per channel over ECO11. KLayout, gdstk and OpenDB agree on the wiring inventory. Each of the [ECO12](ChannelECO12.md), [ECO13](ChannelECO13.md) and ECO14 archives was restored from its private object generation and the GDS matched the local file byte for byte.

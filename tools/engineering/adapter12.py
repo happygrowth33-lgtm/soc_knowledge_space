@@ -22,16 +22,22 @@ class Trial:
     archive: str
     stream: str
     evidence: Path
-    parent: str | None = None
+    restart_stage: str | None = None
+
+    @property
+    def parent(self):
+        return self.base if self.restart_stage else None
 
 
 TAP = Trial(BUILD, BASE, ARCHIVE, STREAM, EVIDENCE)
 TREE = Trial('eco12-adapter-tree', BUILD, 'gds-eco12-adapter-tree',
-             'layout/ucie_adapter_wrap_ECO12_tree.gds.gz', EVIDENCE / 'tree', BUILD)
+             'layout/ucie_adapter_wrap_ECO12_tree.gds.gz', EVIDENCE / 'tree', 'placed')
+HOLD = Trial('eco12-adapter-hold', TREE.build, 'gds-eco12-adapter-hold',
+             'layout/ucie_adapter_wrap_ECO12_hold.gds.gz', EVIDENCE / 'hold', 'cts')
 
 
 def populate(db, add, member):
-    for trial in (TAP, TREE):
+    for trial in (TAP, TREE, HOLD):
         load_trial(db, add, member, trial)
 
 
@@ -65,7 +71,13 @@ def load_trial(db, add, member, trial):
     load_run(trial, db, add, summary, stream)
     load_stream(trial, add, summary, stream, deck, check)
     if trial.parent:
-        load_trees(db, add, member, summary)
+        previous = TAP if trial == TREE else TREE
+        verify_restart(db, member, summary, previous, trial)
+        if trial == TREE:
+            load_trees(add, summary)
+        else:
+            load_hold(db, add, member, summary)
+        load_paths(add, member, summary, previous, trial)
 
 
 def load_run(trial, db, add, summary, stream):
@@ -94,8 +106,9 @@ def load_run(trial, db, add, summary, stream):
     add('eng_storage_link', trial.build, trial.archive, 'originals')
     db.execute('INSERT INTO eng_build_scope SELECT ?,requirement FROM rtl_requirement WHERE version=?', (trial.build, version))
     steps = summary['steps']
-    order = (('branched',) if trial.parent else ('floor', 'global', 'placed'))
-    order += ('repaired', 'cts', 'guides', 'prefill', 'routed')
+    start = {TAP: ('floor', 'global', 'placed', 'repaired', 'cts'),
+             TREE: ('branched', 'repaired', 'cts'), HOLD: ('hold',)}
+    order = start[trial] + ('guides', 'prefill', 'routed')
     epochs = [steps[n]['epoch'] for n in order]
     require(set(steps) == set(order) and sorted(epochs) == epochs and summary['overflow'] == 0
             and steps['guides']['instances'] == steps['prefill']['instances']
@@ -103,7 +116,7 @@ def load_run(trial, db, add, summary, stream):
             and steps['routed']['instances'] == steps['prefill']['instances'] + stream['fillers']
             == stream['components'], 'Inconsistent adapter checkpoints')
     add('eng_parent_run', trial.build, 'eco12', recipe['arm'], sha(canonical(flow).encode()), None,
-        trial.parent, 'placed' if trial.parent else None, restart, recipe['density'], flow['buffering'], recipe['cluster'], recipe['extra_iterations'], tool,
+        trial.parent, trial.restart_stage, restart, recipe['density'], flow['buffering'], recipe['cluster'], recipe['extra_iterations'], tool,
         stream['std_cells'], summary['control'], summary['fanout'], summary['nets'], summary['wire_um'],
         summary['overflow'], trial.archive, 'run/run.log', 'run/guides.odb', 'run/guides.def')
     for stage in order:
@@ -111,7 +124,7 @@ def load_run(trial, db, add, summary, stream):
         add('eng_parent_step', trial.build, stage, steps[stage]['epoch'], steps[stage]['instances'], trial.archive,
             prefix + '.odb', prefix + '.def')
     load_corners(trial, db, add, summary)
-    add('eng_parent_inputs', trial.build, mapped_by, files['inputs.sha256'], floor, 0, recipe.get('threshold'), 'OK', 'OK')
+    add('eng_parent_inputs', trial.build, mapped_by, files['inputs.sha256'], floor, 0, recipe.get('threshold') if trial == TREE else None, 'OK', 'OK')
     add('eng_parent_placement', trial.build, trial.base, files['inputs.sha256'], floor, 0, 0, None, 'OK', 'OK')
 
 
@@ -197,14 +210,19 @@ def load_stream(trial, add, summary, stream, deck, check):
         add('eng_adapter_rule', trial.build, name, counts[name], deck['origin']['wires'].get(name, 0))
 
 
-def load_trees(db, add, member, summary):
+def verify_restart(db, member, summary, previous, trial):
     restart = summary['restart']
-    files = summary['source']
-    digest, = db.execute('SELECT sha256 FROM eng_archive WHERE label=?', (TAP.archive,)).fetchone()
-    require(restart['archive'] == TAP.archive and restart['archive_sha256'] == digest
-            and restart['stage'] == 'placed' and all(restart[key] == files['run/placed.' + ext] ==
-                member(TAP.archive, 'run/placed.' + ext) for key, ext in [('layout_def', 'def'), ('odb', 'odb')]),
-            'Wrong control tree restart')
+    digest, = db.execute('SELECT sha256 FROM eng_archive WHERE label=?', (previous.archive,)).fetchone()
+    require(restart['archive'] == previous.archive and restart['archive_sha256'] == digest
+            and restart['stage'] == trial.restart_stage, 'Wrong adapter restart source')
+    for field, ext in [('layout_def', 'def'), ('odb', 'odb')]:
+        path = 'run/' + trial.restart_stage + '.' + ext
+        require(restart[field] == summary['source'][path] == member(previous.archive, path),
+                'Adapter checkpoint changed ' + path)
+
+
+def load_trees(add, summary):
+    restart, files = summary['restart'], summary['source']
     raw = (TREE.evidence / 'proof.json').read_bytes()
     require(sha(raw) == files['run/proof.json'], 'Changed endpoint proof')
     proof = json.loads(raw)
@@ -223,12 +241,17 @@ def load_trees(db, add, member, summary):
             'Adapter tree count mismatch')
     for name, tree in sorted(trees.items()):
         add('eng_adapter_tree', TREE.build, name, tree['sinks'], tree['buffers'], tree['bypass'])
-    raw = (TREE.evidence / 'terminal-proof.json').read_bytes()
+def load_paths(add, member, summary, previous, experiment):
+    files = summary['source']
+    raw = (experiment.evidence / 'terminal-proof.json').read_bytes()
     require(sha(raw) == files['layout/terminal-proof.json'], 'Changed postroute terminal proof')
     final = json.loads(raw)
-    require(final['placed'] == a['sha256'] and final['tap']['digest'] == final['tree']['digest'],
-            'Postroute terminal groups differ')
-    for name, trial in (('tap', TAP), ('tree', TREE)):
+    a = json.loads((TREE.evidence / 'proof.json').read_bytes())['before']
+    pair = (previous, experiment)
+    names = tuple(t.build.rsplit('-', 1)[1] for t in pair)
+    require(final['placed'] == a['sha256'] and final[names[0]]['digest'] == final[names[1]]['digest']
+            and set(names) == set(summary['focus']), 'Postroute terminal groups or timing sources differ')
+    for name, trial in zip(names, pair):
         result = final[name]
         require(result['sha256'] == member(trial.archive, 'run/detail/routed.def')
                 and result['signals'] == a['signals'] and result['terminals'] == a['terminals'],
@@ -239,7 +262,49 @@ def load_trees(db, add, member, summary):
             report = 'layout/focus/' + name + '/' + corner + '/focus.rpt'
             require(measurements['odb'] == member(trial.archive, 'run/detail/routed.odb')
                     and measurements['spef'] == member(trial.archive, 'run/' + folder + '/routed.spef')
-                    and files[report] == member(TREE.archive, report), 'Wrong control path source')
-            add('eng_adapter_path', TREE.build, trial.build, corner, '_110848_', '_112017_',
+                    and files[report] == member(experiment.archive, report), 'Wrong control path source')
+            add('eng_adapter_path', experiment.build, trial.build, corner, '_110848_', '_112017_',
                 measurements['slack_ps'], measurements['buffers'], measurements['buffer_delay_ps'],
-                TREE.archive, report)
+                experiment.archive, report)
+
+
+def load_hold(db, add, member, summary):
+    files = summary['source']
+    raw = (HOLD.evidence / 'm4.json').read_bytes()
+    require(sha(raw) == files['layout/m4.json'], 'Changed M4 measurement')
+    access = json.loads(raw)
+    region = summary['recipe']['access_keepout_nm']
+    require(access['rect_nm'] == region == [235296, 54912, 235320, 54936]
+            and access['tree']['overlap_nm2'] > 0 and access['hold']['overlap_nm2'] == 0
+            and access['tree']['access_pin'] == access['hold']['access_pin'],
+            'Missing or misplaced M4 access repair')
+    for side, trial in (('tree', TREE), ('hold', HOLD)):
+        require(access[side]['source_def'] == member(trial.archive, 'run/detail/routed.def')
+                and access[side]['stream'] == member(trial.archive, trial.stream), 'Wrong M4 source')
+    proof = json.loads((HOLD.evidence / 'terminal-proof.json').read_bytes())
+    before = json.loads((TREE.evidence / 'terminal-proof.json').read_bytes())['tree']
+    after = proof['hold']
+    cts, = db.execute("SELECT instances FROM eng_parent_step WHERE build=? AND stage='cts'",
+                      (TREE.build,)).fetchone()
+    require(proof['tree'] == before and after['buffers'] - before['buffers'] == summary['inserted']
+            == summary['steps']['hold']['instances'] - cts, 'Changed adapter hold count')
+    pre, post = (summary['hold_check'][key] for key in ('PRE_REPAIR', 'POST_REPAIR'))
+    add('eng_adapter_hold', HOLD.build, TREE.build, summary['inserted'], summary['violators'],
+        pre['hold_ps'], post['hold_ps'], pre['hold_tns_ps'], post['hold_tns_ps'], *region,
+        after['signals'], after['terminals'], after['digest'], HOLD.archive, 'layout/terminal-proof.json')
+    raw = (HOLD.evidence / 'interface.json').read_bytes()
+    require(sha(raw) == files['layout/interface.json'], 'Changed M4 interface check')
+    interfaces = json.loads(raw)
+    for name, trial in [('tap', TAP), ('tree', TREE), ('hold', HOLD)]:
+        item = interfaces[name]
+        total, = db.execute("SELECT markers FROM eng_adapter_rule WHERE build=? AND rule='M4.S.2'",
+                            (trial.build,)).fetchone()
+        require(item['rule'] == 'M4.S.2' and item['min_horizontal_nm'] == 40
+                and item['gaps_nm'] == {'24': 135} and item['macros'] == 16
+                and item['predicted_edges'] == item['per_macro_pairs'] * item['macros'] * 2
+                == item['matched_edges'] + item['missing_edges']
+                and item['measured_edges'] == item['matched_edges'] + item['extra_edges'] == total
+                and item['markers_sha256'] == member(trial.archive, 'layout/deck.lyrdb.gz')
+                and item['lef_sha256'] == member(trial.archive, 'variants/syncadapter/models/ram2p_64x127.lef')
+                and item['placement_sha256'] == member(trial.archive, 'variants/syncadapter/placement.tcl'),
+                'Inconsistent M4 interface markers ' + name)

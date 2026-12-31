@@ -1,6 +1,6 @@
 # Which designs changed, and why did P&R run again?
 
-[Engineering dashboard](../engineering.html#gds) · [Parent builds](parent-runs.csv) · [Rebuild checks](ParentCI.md) · [Archive index](../engineering/records/archives/gds-20261231-eco12.json)
+[Engineering dashboard](../engineering.html#gds) · [Parent builds](parent-runs.csv) · [Which RTL is in the die?](VersionAudit.md) · [Rebuild checks](ParentCI.md) · [Archive index](../engineering/records/archives/gds-20261231-eco12.json)
 
 **The host retry fix required a new FPGA image and a new directory implementation.** The read, data and adapter parent experiments reused existing synthesis outputs. They test placement, buffering and routing. The partial die still uses the older parent layouts. Select a build ID to see exactly what changed.
 
@@ -22,6 +22,8 @@ Follow `rtl_file` → `rtl_version` → `eng_parent_model` → `rtl_build` → `
 - **Different RTL versions.** Compare the file manifests, synthesis options and linked netlists first. Use `eng_parent_comparison` for different versions under a matched physical recipe. A comparison across different recipes cannot isolate the effect of RTL.
 - **A change in a private checkout.** Capture it and compare its manifest. [Parent CI](ParentCI.md) sees published evidence and any checkout explicitly passed for review. It cannot see unrecorded edits. The synchronized design, the local worktree and a diagnostic patch each have their own scope.
 - **Firmware release decisions.** Keep the original [KV-017 failure](RetryECO11.md) attached to its source. [KV-018](RetryECO12.md) covers the host retry behavior for a single read plane. The test does not qualify the complete NAND path or the partial die.
+
+The [extended audit](VersionAudit.md) adds the 15 RTL paths missing from the original capture. It distinguishes the selected data implementation from the local scheduler and the patched read directory from the local directory.
 
 The reference run is the control for a comparison. The restart parent identifies where execution actually began. For example, the data resize trial loads the ECO11 combo data database after branching. It runs repair, legalization, clock-tree synthesis, global routing and both timing corners on the same netlist.
 
@@ -70,6 +72,18 @@ The [spread trials](evidence/eco12/spread/runs.json) repeat the same long-wire r
 | spread-syncdata | 113,032 | 1,079,665 | -2643.544 | -903.891 | -657.059 | -420.710 |
 
 Overflow fell on all four designs. SS setup improved by 397.999 ps on the original data model and 385.488 ps on the synchronized data model. It worsened by 308.085 ps on read and by 128.228 ps on the local scheduler. No variant clears routing or timing. [Power reports](evidence/eco12/spread/power.json) retain the activity warnings.
+
+## Is more routing effort enough?
+
+The [data reruns](evidence/eco12/negotiate/runs.json) reused the ECO11 clock-tree databases with exactly the same cells, nets and timing constraints. OpenROAD used 12 extra congestion iterations. The router added substantial detours. On the original data netlist, total wire length rose from 2,957,378 to 3,778,356 µm for a reduction of only 14,323 overflow units. The SS setup loss was 9,328.533 ps. More iterations alone did not resolve the capacity shortfall.
+
+| Build after `eco12-` | Cells | Overflow | SS setup | SS hold | FF setup | FF hold |
+|---|---:|---:|---:|---:|---:|---:|
+| negotiate-data | 90,245 | 965,698 | -14390.254 | -1483.009 | -8155.277 | -866.318 |
+| negotiate-drain | 90,326 | 1,991,208 | -23161.656 | -1155.716 | -20323.004 | -625.400 |
+| negotiate-syncdata | 87,884 | 781,891 | -12154.975 | -1094.996 | -8520.654 | -567.096 |
+
+The separate [adapter hold repair](AdapterECO12.md) resumed from the buffer-tree CTS checkpoint. OpenROAD completed detailed routing with zero markers. Extracted SS hold improved by 56.932 ps to -120.715 ps. SS setup worsened by 34.722 ps to -781.658 ps. Of 39,018 independent violations, 4,320 match the fixed SRAM pin and supply geometry. Their spacing is 24 nm against a 40 nm check. Resolve the SRAM boundary with the macro owner before using the layout as a physical model.
 
 ## Find the raw evidence
 

@@ -1,0 +1,47 @@
+{
+  "cell_macro_pairs_including_nondefault": {
+    "u_adapter": 1,
+    "u_channel.u_blk": 77,
+    "u_channel.u_boot": 30,
+    "u_channel.u_ctl": 94,
+    "u_channel.u_dat": 371,
+    "u_channel.u_mgt": 41,
+    "u_channel.u_rd": 362,
+    "u_channel.u_route": 2,
+    "u_link": 1
+  },
+  "groups": {
+    "IO to cell": 168,
+    "IO to macro": 166,
+    "cell to cell": 1481,
+    "cell to macro": 979,
+    "macro to macro": 229,
+    "multiple terminals": 2358,
+    "two terminals with nondefault rules": 96
+  },
+  "remaining": 5477,
+  "sha256": "15a0d085ef6624dd642bf977663162a26375abf46c7eb16e3e9a38b631c2ffaa",
+  "terminals": {
+    "2": 3119,
+    "3": 981,
+    "4": 202,
+    "5": 261,
+    "6": 200,
+    "7": 136,
+    "8": 124,
+    "9": 133,
+    "10": 84,
+    "11": 70,
+    "12": 35,
+    "13": 48,
+    "14": 16,
+    "15": 5,
+    "16": 8,
+    "17": 33,
+    "18": 13,
+    "19": 5,
+    "21": 2,
+    "27": 1,
+    "38": 1
+  }
+}

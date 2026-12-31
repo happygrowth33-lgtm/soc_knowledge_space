@@ -1,0 +1,312 @@
+{
+  "additions_sha256": "17e73c0104cf6370dc63f9ae5b446df162e64a781b1a22b66437224e0a03fe7c",
+  "def_sha256": "6dd3efb91930b7564ca37b55c0f251be1dbc0321461b211bfdbb89f1bee1d712",
+  "inserted": 1380,
+  "moves": {
+    "ni_data[1047]": {
+      "final": [
+        [
+          541917,
+          927
+        ],
+        [
+          305676,
+          42
+        ]
+      ],
+      "new_m2_nm": 36,
+      "old_def_row_sha256": "ad20f23049dcc841586c04763747bd7ee46f5840ba4b8a3abb2e6525d69fe0f6",
+      "old_m2_nm": 86040,
+      "prior": [
+        [
+          541917,
+          927
+        ],
+        [
+          305676,
+          42
+        ]
+      ],
+      "terminals": [
+        [
+          "wire7517",
+          "Y"
+        ],
+        [
+          "PIN",
+          "ni_data[1047]"
+        ]
+      ]
+    },
+    "ni_data[1049]": {
+      "final": [
+        [
+          542511,
+          1305
+        ],
+        [
+          305964,
+          42
+        ]
+      ],
+      "new_m2_nm": 18,
+      "old_def_row_sha256": "dae538e4cfe4b360e312d9bf4ef6df79e92e2002524cfb6aa4eca03e0558ec7c",
+      "old_m2_nm": 176922,
+      "prior": [
+        [
+          542511,
+          1305
+        ],
+        [
+          305964,
+          42
+        ]
+      ],
+      "terminals": [
+        [
+          "wire7513",
+          "Y"
+        ],
+        [
+          "PIN",
+          "ni_data[1049]"
+        ]
+      ]
+    },
+    "ni_data[1061]": {
+      "final": [
+        [
+          544023,
+          2043
+        ],
+        [
+          307596,
+          42
+        ]
+      ],
+      "new_m2_nm": 18,
+      "old_def_row_sha256": "eb7b09e7a89f8d72ee273f38fde541603d52ec038750d565e0822ac5f97a4e5d",
+      "old_m2_nm": 176454,
+      "prior": [
+        [
+          544023,
+          2043
+        ],
+        [
+          307596,
+          42
+        ]
+      ],
+      "terminals": [
+        [
+          "wire7485",
+          "Y"
+        ],
+        [
+          "PIN",
+          "ni_data[1061]"
+        ]
+      ]
+    },
+    "ni_data[1136]": {
+      "final": [
+        [
+          554607,
+          1539
+        ],
+        [
+          317916,
+          42
+        ]
+      ],
+      "new_m2_nm": 18,
+      "old_def_row_sha256": "6cbba4039fb8d28c979018b4160fdf7cb6ef99077668235fdb69ac61ab1dcfbf",
+      "old_m2_nm": 187362,
+      "prior": [
+        [
+          554607,
+          1539
+        ],
+        [
+          317916,
+          42
+        ]
+      ],
+      "terminals": [
+        [
+          "wire7319",
+          "Y"
+        ],
+        [
+          "PIN",
+          "ni_data[1136]"
+        ]
+      ]
+    },
+    "ni_data[1141]": {
+      "final": [
+        [
+          555309,
+          1809
+        ],
+        [
+          318588,
+          42
+        ]
+      ],
+      "new_m2_nm": 36,
+      "old_def_row_sha256": "c6a42c13292c51d4e8b697b7af20c49931da97f7829a6ba5cc648031f21ac16b",
+      "old_m2_nm": 189648,
+      "prior": [
+        [
+          555309,
+          1809
+        ],
+        [
+          318588,
+          42
+        ]
+      ],
+      "terminals": [
+        [
+          "wire7307",
+          "Y"
+        ],
+        [
+          "PIN",
+          "ni_data[1141]"
+        ]
+      ]
+    },
+    "ni_data[462]": {
+      "final": [
+        [
+          461349,
+          963
+        ],
+        [
+          225372,
+          42
+        ]
+      ],
+      "new_m2_nm": 36,
+      "old_def_row_sha256": "b70fae861c127b531f146d26fca31f2de1a378d2363ec5ce67af8c2748fb9220",
+      "old_m2_nm": 92484,
+      "prior": [
+        [
+          461349,
+          963
+        ],
+        [
+          225372,
+          42
+        ]
+      ],
+      "terminals": [
+        [
+          "wire6513",
+          "Y"
+        ],
+        [
+          "PIN",
+          "ni_data[462]"
+        ]
+      ]
+    },
+    "ni_data[472]": {
+      "final": [
+        [
+          463293,
+          729
+        ],
+        [
+          226764,
+          42
+        ]
+      ],
+      "new_m2_nm": 36,
+      "old_def_row_sha256": "760932c0aee92c3240f63006b4fac97a55fbb438a9aedd00d4be3c750b62a105",
+      "old_m2_nm": 236448,
+      "prior": [
+        [
+          463293,
+          729
+        ],
+        [
+          226764,
+          42
+        ]
+      ],
+      "terminals": [
+        [
+          "wire6491",
+          "Y"
+        ],
+        [
+          "PIN",
+          "ni_data[472]"
+        ]
+      ]
+    },
+    "ni_data[902]": {
+      "final": [
+        [
+          522099,
+          657
+        ],
+        [
+          285804,
+          42
+        ]
+      ],
+      "new_m2_nm": 18,
+      "old_def_row_sha256": "8ba1c382f58820494ebe07d1e6feb1f911e1861a4d6f0394018614ba2bd54e26",
+      "old_m2_nm": 64278,
+      "prior": [
+        [
+          522099,
+          657
+        ],
+        [
+          285804,
+          42
+        ]
+      ],
+      "terminals": [
+        [
+          "wire5535",
+          "Y"
+        ],
+        [
+          "PIN",
+          "ni_data[902]"
+        ]
+      ]
+    }
+  },
+  "original_additions_sha256": "2a3de9a702ded05f3b1af5170647f70e7b247b874a0390a0828b3f1c03371314",
+  "removed_sha256": "9973327ab1f839aa2bc85caca1936633660563d90785b040ab9b21d51c2b1e57",
+  "replaced": 8,
+  "restores_exact_def": true,
+  "retained_def": "68ed0e715324088fed260ce526970155bf69f739593877d451e5cff83a60ea54",
+  "retired": 8,
+  "retired_boxes": {
+    "19": 8,
+    "20": 24,
+    "21": 8,
+    "25": 8,
+    "30": 24,
+    "35": 8,
+    "40": 24,
+    "45": 8,
+    "50": 16
+  },
+  "retired_endpoints": 16,
+  "retired_port_contacts": 8,
+  "retired_vias": 32,
+  "retired_wire_um": 2837.178,
+  "source": "ECO12",
+  "source_def": "ffea02ef325efc8768aa4f0e327f3b19667f039e1724f15184066e9ab0569247",
+  "unchanged": 46202,
+  "unique_gain": 1372
+}

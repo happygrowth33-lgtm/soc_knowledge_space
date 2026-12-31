@@ -74,3 +74,38 @@ class AdapterTree(unittest.TestCase):
             FROM eng_adapter_stream s JOIN eng_adapter_tap t USING(build)
             WHERE s.build='eco12-adapter-tree'""").fetchone(),
             (72138, 6173, 610766, 1, 3, 0, 1, 38372, 0, 0))
+
+
+class AdapterHold(unittest.TestCase):
+    def setUp(self):
+        self.db = sqlite3.connect((ROOT / 'db/soc.sqlite').as_uri() + '?mode=ro', uri=True)
+        self.addCleanup(self.db.close)
+
+    def test_hold_restart_and_proof(self):
+        self.assertEqual(self.db.execute("""SELECT h.baseline,h.buffers,h.placement_violators,h.signals,h.terminals,
+            e.restart_stage,e.restart_sha256=m.sha256,p.instances-s.instances,length(h.digest)
+            FROM eng_adapter_hold h JOIN eng_parent_run e USING(build)
+            JOIN eng_parent_step s ON s.build=h.baseline AND s.stage=e.restart_stage
+            JOIN eng_parent_step p ON p.build=h.build AND p.stage='hold'
+            JOIN eng_member m ON m.archive=s.archive AND m.path=s.odb
+            WHERE h.build='eco12-adapter-hold'""").fetchone(),
+            ('eco12-adapter-tree', 5595, 4873, 68453, 209452, 'cts', 1, 5595, 64))
+        self.assertEqual(self.db.execute("""SELECT a.version=b.version,a.netlist_sha256=b.netlist_sha256,
+            a.build_sha256<>b.build_sha256,a.period_ps,a.overflow
+            FROM eng_parent_history a JOIN eng_parent_history b ON b.build=a.parent
+            WHERE a.build='eco12-adapter-hold'""").fetchone(), (1, 1, 1, 950, 0))
+
+    def test_hold_gds_and_adjacent_terminal_check(self):
+        self.assertEqual(self.db.execute("""SELECT t.taps,t.fillers,s.std_cells,s.router_drc,s.violations,s.latchup,
+            s.connected,s.crumbs,s.in_base_die,s.signoff FROM eng_adapter_stream s
+            JOIN eng_adapter_tap t USING(build) WHERE s.build='eco12-adapter-hold'""").fetchone(),
+            (6173, 591732, 77733, 0, 39018, 0, 1, 1, 0, 0))
+        self.assertEqual(self.db.execute("""SELECT m4_x_min_nm,m4_y_min_nm,m4_x_max_nm,m4_y_max_nm
+            FROM eng_adapter_hold WHERE build='eco12-adapter-hold'""").fetchone(), (235296, 54912, 235320, 54936))
+
+    def test_hold_times_in_each_corner(self):
+        self.assertEqual(self.db.execute("""SELECT corner,setup_ps,hold_ps,grid_vdd,grid_vss
+            FROM eng_adapter_extraction WHERE build='eco12-adapter-hold' ORDER BY corner""").fetchall(),
+            [('FF', -271.663, -31.956, 'OK', 'OK'), ('SS', -781.658, -120.715, 'OK', 'OK')])
+        self.assertEqual(self.db.execute("""SELECT count(*),count(DISTINCT corner),count(DISTINCT build)
+            FROM eng_adapter_path WHERE experiment='eco12-adapter-hold'""").fetchone(), (4, 2, 2))

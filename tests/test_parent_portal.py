@@ -55,6 +55,28 @@ class ParentPortalTest(unittest.TestCase):
                 self.assertEqual(sum(int(k)*n for k,n in latest['degrees'].items()),
                                  latest['endpoints']-previous['endpoints'])
 
+    def test_replacement_routes_do_not_receive_new_connection_credit(self):
+        revisions={r['revision']:r for r in portal.upper_history(self.db)}
+        self.assertIsNone(revisions['ECO14']['movement'])
+        self.assertIsNotNone(revisions['ECO15']['movement'])
+        for current in revisions.values():
+            move=current['movement']
+            if not move:
+                continue
+            previous=revisions[current['predecessor']]
+            self.assertEqual(current['retained']+move['retired'],previous['drawn'])
+            self.assertEqual(current['retained']+current['inserted'],current['drawn'])
+            self.assertEqual(current['inserted'],sum(current['methods'].values()))
+            self.assertEqual(current['inserted']-move['replaced'],sum(current['interfaces'].values()))
+            self.assertEqual(previous['remaining']-current['remaining'],move['unique_gain'])
+            self.assertEqual(move['retired'],len(move['names']))
+            folder=portal.ROOT/'wiki/evidence'/current['revision'].lower()
+            contacts=json.loads((folder/'contacts.json').read_text())
+            self.assertEqual(current['endpoints']-previous['endpoints'],contacts['landed']-move['terminals'])
+            incorrect=dict(current,added=current['inserted'])
+            with self.assertRaisesRegex(ValueError,'Inconsistent rerouted nets'):
+                portal.route_movements(self.db,folder,incorrect,contacts)
+
     def test_kv018_preserves_original_board_failure(self):
         jobs=portal.rows(self.db,"SELECT * FROM eng_attempt WHERE id IN ('KV-016','KV-017','KV-018')")
         host=portal.host_probe(jobs)
@@ -67,6 +89,19 @@ class ParentPortalTest(unittest.TestCase):
             altered=[dict(j,**{field:'0'*64}) if j['id']=='KV-018' else j for j in jobs]
             with self.subTest(field=field),self.assertRaisesRegex(ValueError,'KV-018'):
                 portal.host_probe(altered)
+
+    def test_extended_checkout_keeps_local_drift_separate_from_selected_layouts(self):
+        data=portal.data(self.db)
+        records=[r for r in data['checkoutSummary'] if r['capture']=='ECO12-full']
+        self.assertEqual({r['paths'] for r in records},{43})
+        parents={r['label']:r for r in records if r['selected_parent']}
+        self.assertEqual(set(parents),{r['label'] for r in data['candidateParents']})
+        self.assertEqual({label:r['changed'] for label,r in parents.items()},
+                         {'eco7-adapter':0,'eco8-read':0,'eco8-data':1})
+        self.assertTrue(all(not r['unobserved'] and r['linked_sha256'] for r in parents.values()))
+        self.assertEqual(parents['eco8-data']['source_status'],'different')
+        self.assertEqual({r['path'] for r in data['checkoutReview'] if r['capture']=='ECO12-full'
+                          and r['label']=='eco8-data' and r['comparison']=='changed'},{'rtl/hbf/hbf_wr_pln.sv'})
 
     def test_directory_summaries_use_target_period_and_exclude_fillers_and_taps(self):
         data=portal.data(self.db)
@@ -130,6 +165,13 @@ class ParentPortalTest(unittest.TestCase):
                 self.assertEqual(repairs[key]['endpoints_sha256'],repairs[run['reference_run']]['endpoints_sha256'])
                 spread=next(r for r in data['spreadRuns'] if r['build']==key)
                 self.assertEqual(spread['moved'],case['spread']['moved'])
+        for run in runs.values():
+            if run['batch']=='eco12' and run['arm']=='negotiate':
+                self.assertEqual(run['restart_stage'],'cts')
+                self.assertEqual(run['std_cells'],runs[run['parent']]['std_cells'])
+                self.assertTrue(run['same_rtl'] and run['same_netlist'])
+                self.assertGreater(run['iterations'],0)
+                self.assertNotIn(run['build'],repairs)
 
     def test_adapter_summary_uses_extracted_timing_and_keeps_control_paths_separate(self):
         data=portal.data(self.db)
@@ -153,6 +195,7 @@ class ParentPortalTest(unittest.TestCase):
             paths=[r for r in data['adapterPaths'] if r['experiment']==key]
             self.assertEqual({(r['build'],r['corner']) for r in paths},
                              {(b,c) for b in (key,tree['baseline']) for c in ('SS','FF')})
+        self.assertIn('eco12-adapter-hold',{h['build'] for h in data['adapterHolds']})
         for hold in data['adapterHolds']:
             current=next(r for r in data['adapterStreams'] if r['build']==hold['build'])
             self.assertEqual((current['parent'],current['restart_stage']),(hold['baseline'],'cts'))
@@ -243,3 +286,7 @@ class ParentPortalTest(unittest.TestCase):
         self.assertIn('#archive/gds-eco11-adapter',wiki)
         self.assertIn('#archive/gds-eco12-assembly',wiki)
         self.assertIn('#archive/gds-eco12-adapter',wiki)
+        self.assertIn('#archive/gds-eco12-adapter-hold',wiki)
+        self.assertIn('evidence/eco15/movement.json',wiki)
+        self.assertIn('Retired and replaced',wiki)
+        self.assertIn('[ECO12-full audit](VersionAudit.md)',wiki)

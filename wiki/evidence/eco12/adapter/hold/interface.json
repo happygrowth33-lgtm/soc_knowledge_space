@@ -1,0 +1,194 @@
+{
+  "hold": {
+    "categories": {
+      "CLOCK / POWER": 1,
+      "GROUND / SIGNAL": 67,
+      "POWER / SIGNAL": 67
+    },
+    "extra_edges": 0,
+    "gaps_nm": {
+      "24": 135
+    },
+    "lef_sha256": "589caebaeb20cf34b9f03de7f1f6e64ea72f9cdac4cb3028ebfed90fb9d9df7a",
+    "macros": 16,
+    "markers_sha256": "d44f96a38927e3b5fec42a9137313b47f8acf8f27239625b8d4dfb8157c356e3",
+    "matched_edges": 4320,
+    "measured_edges": 4320,
+    "min_horizontal_nm": 40,
+    "missing_edges": 0,
+    "per_macro_pairs": 135,
+    "placement_sha256": "c09011dd3198c9ab60bb4adf2801be5d469de2f6499dc0be36d7c6b487549d14",
+    "predicted_edges": 4320,
+    "rule": "M4.S.2",
+    "sample_local_nm": [
+      {
+        "edge1": 24,
+        "edge2": 48,
+        "first": "clk",
+        "second": "VDD",
+        "y": [
+          384,
+          408
+        ]
+      },
+      {
+        "edge1": 24,
+        "edge2": 48,
+        "first": "waddr[0]",
+        "second": "VSS",
+        "y": [
+          768,
+          792
+        ]
+      },
+      {
+        "edge1": 24,
+        "edge2": 48,
+        "first": "waddr[2]",
+        "second": "VDD",
+        "y": [
+          1152,
+          1176
+        ]
+      },
+      {
+        "edge1": 24,
+        "edge2": 48,
+        "first": "waddr[4]",
+        "second": "VSS",
+        "y": [
+          1536,
+          1560
+        ]
+      }
+    ]
+  },
+  "tap": {
+    "categories": {
+      "CLOCK / POWER": 1,
+      "GROUND / SIGNAL": 67,
+      "POWER / SIGNAL": 67
+    },
+    "extra_edges": 0,
+    "gaps_nm": {
+      "24": 135
+    },
+    "lef_sha256": "589caebaeb20cf34b9f03de7f1f6e64ea72f9cdac4cb3028ebfed90fb9d9df7a",
+    "macros": 16,
+    "markers_sha256": "e56878cd477ccacd022394fd3b0704bef10e48c2bd081d4bf841498b39c4d90d",
+    "matched_edges": 4320,
+    "measured_edges": 4320,
+    "min_horizontal_nm": 40,
+    "missing_edges": 0,
+    "per_macro_pairs": 135,
+    "placement_sha256": "c09011dd3198c9ab60bb4adf2801be5d469de2f6499dc0be36d7c6b487549d14",
+    "predicted_edges": 4320,
+    "rule": "M4.S.2",
+    "sample_local_nm": [
+      {
+        "edge1": 24,
+        "edge2": 48,
+        "first": "clk",
+        "second": "VDD",
+        "y": [
+          384,
+          408
+        ]
+      },
+      {
+        "edge1": 24,
+        "edge2": 48,
+        "first": "waddr[0]",
+        "second": "VSS",
+        "y": [
+          768,
+          792
+        ]
+      },
+      {
+        "edge1": 24,
+        "edge2": 48,
+        "first": "waddr[2]",
+        "second": "VDD",
+        "y": [
+          1152,
+          1176
+        ]
+      },
+      {
+        "edge1": 24,
+        "edge2": 48,
+        "first": "waddr[4]",
+        "second": "VSS",
+        "y": [
+          1536,
+          1560
+        ]
+      }
+    ]
+  },
+  "tree": {
+    "categories": {
+      "CLOCK / POWER": 1,
+      "GROUND / SIGNAL": 67,
+      "POWER / SIGNAL": 67
+    },
+    "extra_edges": 0,
+    "gaps_nm": {
+      "24": 135
+    },
+    "lef_sha256": "589caebaeb20cf34b9f03de7f1f6e64ea72f9cdac4cb3028ebfed90fb9d9df7a",
+    "macros": 16,
+    "markers_sha256": "87a8693bda188cbf39fb75e3383d9e1fa6c17e7d6440959e93bf35f6a2d5f29c",
+    "matched_edges": 4320,
+    "measured_edges": 4320,
+    "min_horizontal_nm": 40,
+    "missing_edges": 0,
+    "per_macro_pairs": 135,
+    "placement_sha256": "c09011dd3198c9ab60bb4adf2801be5d469de2f6499dc0be36d7c6b487549d14",
+    "predicted_edges": 4320,
+    "rule": "M4.S.2",
+    "sample_local_nm": [
+      {
+        "edge1": 24,
+        "edge2": 48,
+        "first": "clk",
+        "second": "VDD",
+        "y": [
+          384,
+          408
+        ]
+      },
+      {
+        "edge1": 24,
+        "edge2": 48,
+        "first": "waddr[0]",
+        "second": "VSS",
+        "y": [
+          768,
+          792
+        ]
+      },
+      {
+        "edge1": 24,
+        "edge2": 48,
+        "first": "waddr[2]",
+        "second": "VDD",
+        "y": [
+          1152,
+          1176
+        ]
+      },
+      {
+        "edge1": 24,
+        "edge2": 48,
+        "first": "waddr[4]",
+        "second": "VSS",
+        "y": [
+          1536,
+          1560
+        ]
+      }
+    ]
+  }
+}

@@ -83,3 +83,15 @@ class ParentReruns(unittest.TestCase):
               JOIN eng_parent_lineage l USING(build)
               WHERE r.reference_run LIKE 'eco12-resize-%' AND l.resumed_from LIKE 'eco11-%'
               AND l.restart_stage='branched'"""), [(4,257002,4)])
+
+    def test_routing_only_replays_do_not_inherit_prior_sta(self):
+        self.assertEqual(self.rows("""SELECT r.build,r.overflow_delta,r.ss_setup_delta_ps
+              FROM eng_parent_rerun r JOIN eng_parent_history h USING(build)
+              JOIN eng_parent_history src ON src.build=r.reference_run AND src.nets=h.nets
+              JOIN eng_parent_step s ON s.build=src.build AND s.stage='cts'
+              JOIN eng_member m ON m.archive=s.archive AND m.path=s.odb AND m.sha256=r.restart_sha256
+              WHERE r.arm='negotiate' AND r.block='hbf_dat' AND h.iterations=12 AND r.cell_delta=0
+              AND r.same_rtl AND r.same_netlist AND r.restart_stage='cts' ORDER BY r.build"""),[
+              ('eco12-negotiate-data',-14323,-9328.533),
+              ('eco12-negotiate-drain',90116,-15641.002),
+              ('eco12-negotiate-syncdata',-34872,-4962.271)])

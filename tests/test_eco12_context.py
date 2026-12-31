@@ -13,14 +13,32 @@ class ECO12Context(unittest.TestCase):
     def lookup(self, key, full=False):
         return {r["id"]: r for r in collect(self.db, key, full)["requirements"]}
 
+    def test_checkout_key_keeps_the_assembly_scope_and_rtl_comparison_separate(self):
+        extended = collect(self.db, "ECO12-full")
+        match, = extended["checkout_matches"]
+        self.assertEqual((match["capture"], match["files"]), ("ECO12-full", 43))
+        self.assertEqual({r["id"] for r in extended["requirements"]}, self.lookup(match["digest"]).keys())
+        self.assertIn("nand/N30", self.lookup("checkout:ECO12"))
+        self.assertNotIn("nand/N30", self.lookup("ECO12"))
+        item = self.lookup("need/write_order", True)["need/write_order"]
+        summary = {w["label"]: w for w in item["worktree_summary"] if w["capture"] == "ECO12-full"}
+        drain = summary["eco11-drain"]
+        self.assertEqual(drain["checkout_sha256"], match["digest"])
+        self.assertEqual((drain["matched"], drain["changed"], drain["external"]), (17, 0, 2))
+        self.assertEqual((drain["source_status"], drain["selected_parent"]), ("listed RTL matches", 0))
+        prior = summary["eco8-data"]
+        self.assertEqual((prior["source_status"], prior["selected_parent"]), ("different", 1))
+
     def test_parent_rerun_retains_both_build_hashes_and_the_source_checkpoint(self):
         item = self.lookup("need/channels", True)["need/channels"]
         runs = {r["build"]: r for r in item["parent_pnr"]}
         reruns = {r["build"]: r for r in item["parent_reruns"]}
         repairs = {r["build"]: r for r in item["parent_repairs"]}
         labels = {"baseline": "eco8-read", "data": "eco8-data", "drain": "eco11-drain", "syncdata": "eco11-data"}
+        arms = [("libaware", None), ("resize", "branched"), ("spread", "branched")]
         for tag, label in labels.items():
-            for arm, stage in (("libaware", None), ("resize", "branched"), ("spread", "branched")):
+            routing = [("negotiate", "cts")] if tag != "baseline" else []
+            for arm, stage in arms + routing:
                 key = f"eco12-{arm}-{tag}"
                 trial = reruns[key]
                 previous = runs[trial["reference_run"]]
@@ -35,8 +53,13 @@ class ECO12Context(unittest.TestCase):
                     source = "eco11-" + ("trunk-" if tag == "baseline" else "combo-") + tag
                     self.assertEqual(trial["resumed_from"], source)
                     self.assertEqual(trial["checkpoint_archive"], runs[source]["archive"])
-                    self.assertTrue(trial["checkpoint_odb"].endswith("/branched.odb"))
+                    self.assertTrue(trial["checkpoint_odb"].endswith("/" + stage + ".odb"))
                     self.assertEqual(trial["checkpoint_sha256"], trial["restart_sha256"])
+                    if arm == "negotiate":
+                        self.assertEqual((trial["extra_iterations"], trial["cell_delta"]), (12, 0))
+                        self.assertEqual(previous["build"], source)
+                        self.assertNotIn(key, repairs)
+                        continue
                     self.assertGreater(repairs[key]["changed_cells"], 0)
                     if arm == "spread":
                         self.assertEqual(previous["build"], "eco12-resize-" + tag)
@@ -176,6 +199,49 @@ class ECO12Context(unittest.TestCase):
                          {(b, c) for b in (experiment, "eco12-adapter-tap") for c in ("SS", "FF")})
         self.assertEqual(self.lookup(paths[0]["report_sha256"]).keys(), results.keys())
         self.assertTrue(all(p["buffer_delay_ps"] >= 0 for p in paths))
+
+    def test_hold_estimate_keeps_its_own_checkpoint_and_extracted_result(self):
+        build = "eco12-adapter-hold"
+        results = self.lookup(build, True)
+        item = results["UCIE-CRC"]
+        hold, = [h for h in item["adapter_hold"] if h["build"] == build]
+        rerun, = [r for r in item["parent_reruns"] if r["build"] == build]
+        self.assertEqual((hold["baseline"], rerun["restart_stage"]), ("eco12-adapter-tree", "cts"))
+        self.assertEqual(rerun["resumed_from"], hold["baseline"])
+        self.assertEqual((rerun["same_rtl"], rerun["same_netlist"], rerun["in_candidate"]), (1, 1, 0))
+        self.assertEqual((hold["buffers"], hold["placement_violators"]), (5595, 4873))
+        self.assertEqual((hold["pre_hold_ps"], hold["post_hold_ps"]), (-459.923, -358.304))
+        extracted = {x["corner"]: x["hold_ps"] for x in item["adapter_extraction"] if x["build"] == build}
+        self.assertEqual(extracted, {"SS": -120.715, "FF": -31.956})
+        for field in ("proof_sha256", "digest", "m4_sha256", "interface_sha256"):
+            with self.subTest(field=field):
+                self.assertEqual(self.lookup(hold[field]).keys(), results.keys())
+
+    def test_replaced_routes_do_not_increase_unique_coverage(self):
+        item = self.lookup("need/retry", True)["need/retry"]
+        layouts = {u["revision"]: u for u in item["upper_revisions"]}
+        movement = {m["revision"]: m for m in item["upper_movement"]}
+        self.assertNotIn("ECO14", movement)
+        first = movement["ECO15"]
+        self.assertEqual((first["inserted"], first["retired"], first["unique_gain"]), (1380, 8, 1372))
+        self.assertEqual(first["net_via_change"], 11648)
+        self.assertEqual(first["net_wire_change_um"], 359498.576)
+        if "ECO16" in layouts:
+            second = movement["ECO16"]
+            self.assertEqual((second["inserted"], second["retired"], second["unique_gain"]), (360, 13, 347))
+            self.assertEqual(layouts["ECO16"]["predecessor"], "ECO15")
+            self.assertNotEqual(second["retained_def"], first["retained_def"])
+        for revision, m in movement.items():
+            current = layouts[revision]
+            prior = layouts[current["predecessor"]]
+            self.assertEqual(current["base"], prior["sha256"])
+            self.assertEqual(current["added"], m["inserted"] - m["retired"])
+            self.assertEqual(current["drawn"] - prior["drawn"], m["unique_gain"])
+            self.assertEqual(prior["remaining"] - current["remaining"], m["unique_gain"])
+            self.assertEqual(sum(p["added"] for p in item["upper_pairs"] if p["revision"] == revision), m["unique_gain"])
+            files = {f["sha256"] for f in item["upper_movement_files"] if f["revision"] == revision}
+            self.assertEqual(files, {m["removed_sha256"], m["retained_def"], m["movement_sha256"], m["diagnosis_sha256"]})
+        self.assertEqual(self.lookup(first["movement_sha256"]).keys(), self.lookup(first["archive"]).keys())
 
     def test_die_carries_forward_only_the_previous_layouts(self):
         item = self.lookup("need/retry", True)["need/retry"]

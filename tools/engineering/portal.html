@@ -79,6 +79,7 @@ function versionPage(id){
  const from=original?.label||baseline?.label||local?.label||match?.previous_label||peer?.label||prior[v.label]||(v.origin==='commit'?(vs.find(x=>x.origin==='commit'&&x.id!==v.id)||v).label:v.label.startsWith('plane-')?(v.label==='plane-after'?'plane-before':'plane-after'):'onehot');
  $('panel').innerHTML=heading('RTL version history','Compare the exact inputs of two implementations. The comparison uses source paths and SHA-256. A build also records configuration and output identity.')+
  metrics([['Requirements',d.traces.length],['Builds',d.history.length],['ECO12 directory layouts',d.directoryRoutes.length],['Review decisions',d.decisions.length]])+
+ checkoutOverview()+
  card('Source comparison','<div class="bar">'+menu('left','Reference',options,from)+menu('right','Selected version',options,v.label)+'</div><div id="diff"></div>')+
  '<div id="runs"></div>'+card('Version catalog',table(['Version','Identity','Scope','Files','Base commit','Source digest'],vs.map(x=>[go('rtl',x.label),esc(x.origin),esc(x.scope),x.files,short(x.base_commit),short(x.files_sha256)])));
  const refresh=()=>{
@@ -118,24 +119,37 @@ function synthesisCard(id){
      fmt(s.period_ps),short(s.recipe),short(s.netlist_sha256),go('archive',s.archive,'Reports')]))+'</details>'+
    '<p>'+link('wiki/SynthesisECO11.md','Synthesis and netlist comparison')+' · '+link('wiki/evidence/eco11/synthesis.json','Mapping evidence')+'</p>');
 }
+function captureLink(x){
+ const evidence={'ECO10':'eco10/worktree','ECO11':'eco11/worktree','ECO12':'eco12/worktree',
+  'ECO12-full':'eco12/extended','SDD-adbdae87':'eco10/sdd'}[x.capture];
+ return evidence?link('wiki/evidence/'+evidence+'.json',x.capture):esc(x.capture);
+}
+function sourceStatus(x){
+ return chip(x.source_status,x.source_status==='listed RTL matches'?'ok':'open');
+}
+function checkoutOverview(){
+ const parents=d.checkoutSummary.filter(x=>x.capture==='ECO12-full'&&x.selected_parent);
+ if(!parents.length)return '';
+ return card('Selected GDS parents vs local RTL',
+  '<p>'+captureLink(parents[0])+' captured '+fmt(parents[0].paths)+' distinct RTL paths. Only the inputs for each selected parent appear in its row. A source match gives no timing or verification credit.</p>'+
+  table(['Block','Selected RTL','Source comparison','Matched','Changed','Unobserved','External','Linked netlist'],
+   parents.map(x=>[esc(x.block),go('rtl',x.label),sourceStatus(x),x.matched,x.changed,x.unobserved,x.external,short(x.linked_sha256)]))+
+  '<p>'+link('wiki/VersionAudit.md','Review the changed inputs and P&R history')+'</p>');
+}
 function checkoutCard(id){
  const inputs=d.checkoutReview.filter(f=>f.version===id);
  if(!inputs.length)return '';
- const captures=[['ECO10','ECO10 local','eco10/worktree'],['ECO11','ECO11 local','eco11/worktree'],['ECO12','ECO12 local','eco12/worktree'],['SDD-adbdae87','Design adbdae87','eco10/sdd']]
-  .map(([name,title,path])=>({title,path,files:inputs.filter(f=>f.capture===name)})).filter(c=>c.files.length);
+ const captures=d.checkoutSummary.filter(x=>x.version===id).map(x=>({...x,files:inputs.filter(f=>f.capture===x.capture)}));
  const files=captures[0].files;
  return card('Design worktree and synchronized RTL',
   '<p>Each capture is compared with the build inputs. ECO11 includes the drain scheduler. The ECO12 checkout matched ECO11 on all 28 tracked paths. The synchronized design and the patched FPGA image have separate source records.</p>'+
-  table(['Capture','Observed UTC','Base commit','Same RTL','Changed RTL','Unobserved','External files'],captures.map(c=>{
-    const first=c.files[0];
-    return [link('wiki/evidence/'+c.path+'.json',c.title),esc(first.observed.slice(0,19).replace('T',' ')),short(first.base_commit),
-      ...['same','changed','unobserved','external'].map(state=>c.files.filter(f=>f.comparison===state).length)];
-  }))+
-  table(['Input','Build',...captures.map(c=>c.title)],files.map(f=>[esc(f.path),short(f.expected),...captures.map(c=>{
+  table(['Capture','Observed UTC','Base commit','Paths captured','Source comparison','Same RTL','Changed RTL','Unobserved','External files'],captures.map(c=>[
+   captureLink(c),esc(c.observed.slice(0,19).replace('T',' ')),short(c.base_commit),c.paths,sourceStatus(c),c.matched,c.changed,c.unobserved,c.external]))+
+  table(['Input','Build',...captures.map(c=>c.capture)],files.map(f=>[esc(f.path),short(f.expected),...captures.map(c=>{
     const peer=c.files.find(x=>x.path===f.path);
     return short(peer?.observed_sha256)+' '+chip(peer?.comparison||'unobserved',peer?.comparison==='changed'?'open':'');
   })]))+
-  '<p>'+link('wiki/ParentCI.md','Check a newer design')+'</p>');
+  '<p>'+link('wiki/VersionAudit.md','Review the source audit')+' · '+link('wiki/ParentCI.md','Check a newer design')+'</p>');
 }
 function requirementPage(id){
  const item=d.traces.find(x=>x.id===id)||d.traces.find(x=>x.id==='need/retry');
@@ -382,7 +396,10 @@ function adapterPathComparison(id){
    build(x.build),esc(x.corner),esc(x.startpoint)+' → '+esc(x.endpoint),slack(x.slack_ps),fmt(x.buffers),fmt(x.buffer_delay_ps),archiveFile(x.archive,x.path_report,'Timing report')]));
 }
 function holdDetails(hold){
+ const rule=d.adapterRules.find(x=>x.build===hold.build&&x.rule==='M4.S.2');
  return '<p>This trial resumed the clock tree checkpoint from '+build(hold.baseline)+'. It kept the control trees and inserted '+fmt(hold.buffers)+' hold buffers after placement estimates flagged '+fmt(hold.placement_violators)+' endpoints.</p>'+
+  '<p>The '+link('wiki/evidence/eco12/adapter/hold/m4.json','M4 access check')+' cleared the overlap at the selected SRAM pin. '+
+   (rule?link('wiki/evidence/eco12/adapter/hold/interface.json','The independent interface check')+' still reports '+fmt(rule.markers)+' M4.S.2 markers.':'')+'</p>'+
   '<p>'+archiveFile(hold.archive,hold.proof,'Post-route endpoint checks')+' covered '+fmt(hold.signals)+' signals and '+fmt(hold.terminals)+' terminals.</p>'+
   table(['Placement estimate','Hold slack (ps)','Hold TNS (ps)'],[
    ['Before repair',slack(hold.pre_hold_ps),fmt(hold.pre_hold_tns_ps)],
@@ -445,6 +462,7 @@ function parentDetails(id){
    '<p>'+tag(r.status)+(d.adapterExtraction.some(x=>x.build===id)?' · See the extracted result below. ':' · No detailed DRC. ')+archiveFile(r.archive,r.run_log,'Routing log')+'</p>'+
    '<p>Source '+short(r.files_sha256)+' · Netlist '+short(r.netlist_sha256)+' · P&R recipe '+short(r.recipe)+'</p>'+
    (r.parent?'<p>Started from '+build(r.parent)+' · '+checkpoint+' '+short(r.restart_sha256)+'</p>':'')+
+   (r.arm==='negotiate'?'<p>This trial kept the clock tree placement and ran '+fmt(r.iterations)+' extra global routing iterations to reduce congestion. The comparison below reports the measured change in overflow and estimated slack.</p>':'')+
    '<p>'+esc(r.start_reason)+' · '+(r.in_candidate?'Supplies a partial GDS checkpoint':'Outside the current GDS')+'</p>'+
    physicalChange(id)+repairDetails(id)+
    (peers.length?'<p>Same recipe with another RTL version · '+peers.map(build).join(' · ')+'</p>':'')+
@@ -461,6 +479,20 @@ function parentDetails(id){
    (checks.length?card('Checks linked to the RTL',table(['Test','Scope','Passed','Evidence'],checks.map(x=>[
     esc(x.test),esc(x.scope),fmt(x.passed)+' '+esc(x.unit),x.board_job?go('build',boardFor(x.board_job),x.board_job):go('archive',x.archive,'Reports')]))):'');
 }
+function movementDetails(x,evidence){
+ const m=x.movement;
+ if(!m)return '';
+ const delta=(label,gross,removed)=>[label,fmt(gross),fmt(removed),fmt(gross-removed)];
+ return '<h3>New connections and rerouted nets</h3>'+
+  '<p>'+esc(x.predecessor)+' had '+fmt(x.drawn-x.added)+' drawn nets per channel. '+fmt(x.retained)+' routes stayed in place. This revision retired '+fmt(m.retired)+' routes from '+esc(m.source)+' and reconnected the same terminals. Only the '+fmt(x.added)+' newly connected nets reduce the open count.</p>'+
+  table(['Per channel','Inserted, including replacements','Removed','Net increase'],[
+   delta('Routes',m.inserted,m.retired),
+   delta('Terminals',x.endpoints-x.previous_endpoints+m.terminals,m.terminals),
+   delta('Vias',x.added_vias,m.retired_vias),delta('Wire (µm)',x.wire_um,m.retired_wire_um)])+
+  '<details><summary>'+fmt(m.replaced)+' rerouted nets · unchanged pin locations</summary>'+
+  '<p>'+m.names.map(name=>'<code>'+esc(name)+'</code>').join(' · ')+'</p>'+
+  link(evidence+'movement.json','Route changes')+' · '+link(evidence+'diagnosis.json','Pin access analysis')+'</details>';
+}
 function upperCard(x=d.upperOverlay){
  if(!x)return '';
  const evidence='wiki/evidence/'+x.revision.toLowerCase()+'/';
@@ -468,15 +500,16 @@ function upperCard(x=d.upperOverlay){
  const degrees=Object.entries(x.degrees),methods=Object.entries(x.methods);
  const pending=Object.entries(x.pending).sort((a,b)=>b[1]-a[1]);
  return card(x.revision+' · HBF upper wiring',
-  metrics([['Channels',fmt(x.channels)],['Added per channel',fmt(x.added)],['Drawn per channel',fmt(x.drawn)],['Open per channel',fmt(x.remaining)]])+
+  metrics([['Channels',fmt(x.channels)],['New nets per channel',fmt(x.added)],['Drawn per channel',fmt(x.drawn)],['Open per channel',fmt(x.remaining)]])+
   '<p>'+chip('Partial GDS','open')+' Wiring covers '+(100*x.drawn/x.total).toFixed(2)+'% of '+fmt(x.total)+' upper nets per channel. The open count fell from '+fmt(x.previous_open)+' in '+esc(x.predecessor)+' to '+fmt(x.remaining)+'. The read and data parents keep the ECO8 clock trees. The adapter keeps the ECO7 route. New parent trials remain separate.</p>'+
   '<p>'+go('archive',x.archive,'Restore '+x.revision+' GDS')+' · '+short(x.sha256)+
   (d.parentRuns.some(r=>r.batch===x.revision.toLowerCase())?' · '+link('wiki/Parent'+x.revision+'.md','Parent P&R'):'')+
   (x.revision!=='ECO10'?' · '+link('wiki/Channel'+x.revision+'.md','Channel routing'):'')+' · '+link(evidence+'independent.json','Readback')+' · '+link(evidence+'contacts.json','Contact checks')+'</p>'+
-  '<p>The '+fmt(x.drawn)+' drawn nets reach '+fmt(x.endpoints)+' terminals per channel. Independent readback checked '+fmt(x.pins)+' parent pins and '+fmt(x.added_vias)+' added vias per channel. The stream includes '+fmt(x.abstract_types)+' SRAM abstract types. Routing, timing and signoff remain open.</p>'+
+  movementDetails(x,evidence)+
+  '<p>The '+fmt(x.drawn)+' drawn nets reach '+fmt(x.endpoints)+' terminals per channel. Independent readback checked '+fmt(x.pins)+' parent pins and '+fmt(x.added_vias)+' inserted vias per channel. The stream includes '+fmt(x.abstract_types)+' SRAM abstract types. Routing, timing and signoff remain open.</p>'+
   (degrees.length?'<details><summary>'+fmt(x.endpoints-x.previous_endpoints)+' newly connected terminals per channel</summary>'+
    table(['Terminals per net','Added nets','Added terminals'],degrees.map(([k,n])=>[fmt(k),fmt(n),fmt(k*n)]))+
-   (methods.length?table(['Routing method','Added nets'],methods.map(([k,n])=>[esc(k),fmt(n)])):'')+'</details>':'')+
+   (methods.length?table(['Routing method',x.movement?'Inserted routes, including replacements':'Added nets'],methods.map(([k,n])=>[esc(k),fmt(n)])):'')+'</details>':'')+
   (pending.length?'<details><summary>Open nets by endpoint type</summary>'+table(['Endpoint type','Open per channel'],pending.map(([name,count])=>[esc(name),fmt(count)]))+link(evidence+'residual.json','Open net counts')+'</details>':'')+
   '<details><summary>New connections by interface</summary>'+table(['Interface','Added per channel'],links.map(([name,count])=>[esc(name),fmt(count)]))+'</details>');
 }

@@ -15,7 +15,7 @@ def populate(db, add, member):
 
 
 def populate_revision(db, add, member, *, revision, predecessor, degree, prior_root,
-                      prior_contacts, coverage, geometry):
+                      prior_contacts, coverage, geometry, movement=None):
     """Validate the archived predecessor, stream and channel before inserting any rows."""
     archive = f'gds-{revision.lower()}-assembly'
     previous = f'gds-{predecessor.lower()}-assembly'
@@ -62,6 +62,10 @@ def populate_revision(db, add, member, *, revision, predecessor, degree, prior_r
         require(member(archive, source), 'Missing upper-layer readback evidence ' + source)
 
     added = s['additional']
+    # Replacement routes count toward inserted geometry. Only fresh connections
+    # increase the cumulative net and endpoint totals.
+    retired, changes = movement(receipt, member, archive, a, b, c, s) if movement else ({}, None)
+    removed = sum(retired.values())
     if degree is None:
         endpoints = sum(int(k) * count for k, count in c['new_by_degree'].items())
         ports = c['port_contacts']
@@ -73,9 +77,10 @@ def populate_revision(db, add, member, *, revision, predecessor, degree, prior_r
             and a['remaining'] == s['remaining'] == b['upper_open'] == c['open_per_channel']
             == gap['remaining'] == sum(gap['groups'].values()) == sum(gap['terminals'].values())
             == old['remaining'] - added
-            and a['added'] == c['new'] == added == sum(c['new_by_interface'].values())
+            and a['added'] == c['new'] == added == sum(c['new_by_interface'].values()) - removed
             and c['new_by_interface'] == s['by_interface']
-            and s['existing'] == c['retained'] == old['drawn'] and c['pins'] == prior['pins'] + endpoints
+            and s['existing'] == c['retained'] + removed == old['drawn']
+            and c['pins'] == prior['pins'] + endpoints - 2 * removed
             and s['endpoint_checks'] == c['landed'] == endpoints,
             'Upper net or pin coverage mismatch')
     prior_gap = receipt('residual.json', CHANNEL, predecessor.lower())
@@ -88,8 +93,16 @@ def populate_revision(db, add, member, *, revision, predecessor, degree, prior_r
     add('eng_upper_revision', revision, predecessor, a['top'], archive, path, a['sha256'], a['base'],
         a['def_sha256'], delta, a['channels'], s['total'], added, a['drawn'], a['remaining'], c['pins'],
         a['added_vias'], s['additional_wire_length_um'], 0, 0)
+    if changes:
+        add('eng_upper_movement', revision, changes['inserted'], removed, changes['replaced'],
+            changes['unique_gain'], changes['retired_vias'], changes['retired_wire_um'],
+            changes['removed_sha256'], changes['retained_def'], member(archive, CHANNEL + 'movement.json'),
+            member(archive, 'channel/diagnosis/diagnosis.json'))
     for interface, count in sorted(c['new_by_interface'].items()):
-        add('eng_upper_pair', revision, interface, count)
+        fresh = count - retired.get(interface, 0)
+        require(fresh >= 0, 'More replaced than inserted in ' + interface)
+        if fresh:
+            add('eng_upper_pair', revision, interface, fresh)
 
 
 def check_coverage(contacts, gap, previous, assembly):

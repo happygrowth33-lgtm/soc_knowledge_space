@@ -1,0 +1,1084 @@
+{
+  "blocked_pin_masters": {
+    "AOI21xp33_ASAP7_75t_R:A1": 140,
+    "AOI21xp33_ASAP7_75t_R:B": 124,
+    "BUFx2_ASAP7_75t_R:A": 128,
+    "BUFx2_ASAP7_75t_R:Y": 72,
+    "BUFx8_ASAP7_75t_R:A": 432,
+    "BUFx8_ASAP7_75t_R:Y": 1084,
+    "DFFASRHQNx1_ASAP7_75t_R:RESETN": 304,
+    "DFFASRHQNx1_ASAP7_75t_R:SETN": 304,
+    "INVx1_ASAP7_75t_R:A": 116,
+    "NAND2xp33_ASAP7_75t_R:B": 251,
+    "NOR2xp33_ASAP7_75t_R:B": 81,
+    "OAI21xp33_ASAP7_75t_R:A1": 82,
+    "OAI21xp33_ASAP7_75t_R:A2": 455,
+    "OAI21xp33_ASAP7_75t_R:B": 135,
+    "OAI221xp5_ASAP7_75t_R:B1": 127
+  },
+  "blockers": {
+    "fixed": 608,
+    "single_owner_available": 4841
+  },
+  "cell_totals": {
+    "blocked_pins": 5449,
+    "candidate_pin_rows": 93070,
+    "candidate_sites": 96510,
+    "cell_pins": 19396,
+    "clear_pin_rows": 40568,
+    "clear_sites": 42312,
+    "nets_with_blocked_cell_pins": 4081,
+    "nets_with_cell_pins": 6031,
+    "no_sampled_M3_pins": 349,
+    "sampled_M3_pins": 13598
+  },
+  "eco12_candidates": [
+    {
+      "blocker": "ni_data[951]",
+      "degree": 2,
+      "eco": 12,
+      "max_m2_nm": 161802,
+      "now_eligible": 123,
+      "pins": 123,
+      "sample": [
+        "ni_data[103]",
+        [
+          "wire7533",
+          "Y"
+        ],
+        [
+          412857,
+          1269
+        ]
+      ]
+    },
+    {
+      "blocker": "ni_data[689]",
+      "degree": 2,
+      "eco": 12,
+      "max_m2_nm": 124452,
+      "now_eligible": 182,
+      "pins": 59,
+      "sample": [
+        "ni_data[107]",
+        [
+          "wire7445",
+          "Y"
+        ],
+        [
+          413235,
+          1503
+        ]
+      ]
+    },
+    {
+      "blocker": "ni_data[519]",
+      "degree": 2,
+      "eco": 12,
+      "max_m2_nm": 236286,
+      "now_eligible": 229,
+      "pins": 47,
+      "sample": [
+        "ni_data[0]",
+        [
+          "wire7621",
+          "Y"
+        ],
+        [
+          398331,
+          1035
+        ]
+      ]
+    },
+    {
+      "blocker": "ni_data[1098]",
+      "degree": 2,
+      "eco": 12,
+      "max_m2_nm": 26856,
+      "now_eligible": 270,
+      "pins": 42,
+      "sample": [
+        "ni_data[2060]",
+        [
+          "wire5523",
+          "A"
+        ],
+        [
+          522963,
+          657
+        ]
+      ]
+    },
+    {
+      "blocker": "ni_data[433]",
+      "degree": 2,
+      "eco": 12,
+      "max_m2_nm": 59526,
+      "now_eligible": 304,
+      "pins": 34,
+      "sample": [
+        "ni_data[113]",
+        [
+          "wire7311",
+          "Y"
+        ],
+        [
+          414261,
+          657
+        ]
+      ]
+    },
+    {
+      "blocker": "ni_data[609]",
+      "degree": 2,
+      "eco": 12,
+      "max_m2_nm": 113436,
+      "now_eligible": 337,
+      "pins": 33,
+      "sample": [
+        "ni_data[102]",
+        [
+          "wire7555",
+          "Y"
+        ],
+        [
+          412533,
+          1737
+        ]
+      ]
+    },
+    {
+      "blocker": "ni_data[687]",
+      "degree": 2,
+      "eco": 12,
+      "max_m2_nm": 42750,
+      "now_eligible": 362,
+      "pins": 25,
+      "sample": [
+        "ni_data[1659]",
+        [
+          "wire6413",
+          "A"
+        ],
+        [
+          467829,
+          693
+        ]
+      ]
+    },
+    {
+      "blocker": "ni_data[1129]",
+      "degree": 2,
+      "eco": 12,
+      "max_m2_nm": 24696,
+      "now_eligible": 382,
+      "pins": 20,
+      "sample": [
+        "ni_data[1001]",
+        [
+          "wire7617",
+          "Y"
+        ],
+        [
+          536085,
+          963
+        ]
+      ]
+    },
+    {
+      "blocker": "ni_data[792]",
+      "degree": 2,
+      "eco": 12,
+      "max_m2_nm": 199368,
+      "now_eligible": 401,
+      "pins": 19,
+      "sample": [
+        "ni_data[527]",
+        [
+          "wire6369",
+          "Y"
+        ],
+        [
+          470691,
+          1035
+        ]
+      ]
+    },
+    {
+      "blocker": "ni_data[961]",
+      "degree": 2,
+      "eco": 12,
+      "max_m2_nm": 37494,
+      "now_eligible": 418,
+      "pins": 17,
+      "sample": [
+        "ni_data[2056]",
+        [
+          "wire5531",
+          "A"
+        ],
+        [
+          522153,
+          693
+        ]
+      ]
+    },
+    {
+      "blocker": "ni_data[1078]",
+      "degree": 2,
+      "eco": 12,
+      "max_m2_nm": 236808,
+      "now_eligible": 433,
+      "pins": 15,
+      "sample": [
+        "ni_data[1197]",
+        [
+          "wire6519",
+          "A"
+        ],
+        [
+          404379,
+          2349
+        ]
+      ]
+    },
+    {
+      "blocker": "ni_data[1102]",
+      "degree": 2,
+      "eco": 12,
+      "max_m2_nm": 126396,
+      "now_eligible": 448,
+      "pins": 15,
+      "sample": [
+        "ni_data[1002]",
+        [
+          "wire7615",
+          "Y"
+        ],
+        [
+          536247,
+          1197
+        ]
+      ]
+    },
+    {
+      "blocker": "ni_data[767]",
+      "degree": 2,
+      "eco": 12,
+      "max_m2_nm": 236448,
+      "now_eligible": 463,
+      "pins": 15,
+      "sample": [
+        "ni_data[100]",
+        [
+          "wire7599",
+          "Y"
+        ],
+        [
+          412425,
+          1935
+        ]
+      ]
+    },
+    {
+      "blocker": "ni_data[1147]",
+      "degree": 2,
+      "eco": 12,
+      "max_m2_nm": 39240,
+      "now_eligible": 474,
+      "pins": 11,
+      "sample": [
+        "ni_data[1014]",
+        [
+          "wire7589",
+          "Y"
+        ],
+        [
+          537921,
+          1737
+        ]
+      ]
+    },
+    {
+      "blocker": "ni_data[907]",
+      "degree": 2,
+      "eco": 12,
+      "max_m2_nm": 95724,
+      "now_eligible": 485,
+      "pins": 11,
+      "sample": [
+        "ni_data[696]",
+        [
+          "wire5995",
+          "Y"
+        ],
+        [
+          494289,
+          1467
+        ]
+      ]
+    },
+    {
+      "blocker": "ni_data[864]",
+      "degree": 2,
+      "eco": 12,
+      "max_m2_nm": 34920,
+      "now_eligible": 493,
+      "pins": 8,
+      "sample": [
+        "ni_data[611]",
+        [
+          "wire6181",
+          "Y"
+        ],
+        [
+          482517,
+          1737
+        ]
+      ]
+    },
+    {
+      "blocker": "ni_data[894]",
+      "degree": 2,
+      "eco": 12,
+      "max_m2_nm": 29934,
+      "now_eligible": 498,
+      "pins": 5,
+      "sample": [
+        "ni_data[798]",
+        [
+          "wire5769",
+          "Y"
+        ],
+        [
+          508221,
+          963
+        ]
+      ]
+    },
+    {
+      "blocker": "ni_data[993]",
+      "degree": 2,
+      "eco": 12,
+      "max_m2_nm": 217548,
+      "now_eligible": 503,
+      "pins": 5,
+      "sample": [
+        "ni_data[928]",
+        [
+          "wire5479",
+          "Y"
+        ],
+        [
+          526041,
+          1431
+        ]
+      ]
+    },
+    {
+      "blocker": "ni_data[1145]",
+      "degree": 2,
+      "eco": 12,
+      "max_m2_nm": 228492,
+      "now_eligible": 506,
+      "pins": 3,
+      "sample": [
+        "ni_data[1095]",
+        [
+          "wire7411",
+          "Y"
+        ],
+        [
+          548991,
+          1503
+        ]
+      ]
+    },
+    {
+      "blocker": "ni_data[1146]",
+      "degree": 2,
+      "eco": 12,
+      "max_m2_nm": 6084,
+      "now_eligible": 509,
+      "pins": 3,
+      "sample": [
+        "ni_data[2270]",
+        [
+          "wire7359",
+          "A"
+        ],
+        [
+          551799,
+          1197
+        ]
+      ]
+    },
+    {
+      "blocker": "ni_data[1059]",
+      "degree": 2,
+      "eco": 12,
+      "max_m2_nm": 5976,
+      "now_eligible": 511,
+      "pins": 2,
+      "sample": [
+        "ni_data[1033]",
+        [
+          "wire7547",
+          "Y"
+        ],
+        [
+          540513,
+          1503
+        ]
+      ]
+    },
+    {
+      "blocker": "ni_data[1080]",
+      "degree": 2,
+      "eco": 12,
+      "max_m2_nm": 233892,
+      "now_eligible": 513,
+      "pins": 2,
+      "sample": [
+        "ni_data[1063]",
+        [
+          "wire7481",
+          "Y"
+        ],
+        [
+          544671,
+          2043
+        ]
+      ]
+    },
+    {
+      "blocker": "ni_data[1137]",
+      "degree": 2,
+      "eco": 12,
+      "max_m2_nm": 233820,
+      "now_eligible": 515,
+      "pins": 2,
+      "sample": [
+        "ni_data[2287]",
+        [
+          "wire7321",
+          "A"
+        ],
+        [
+          553851,
+          927
+        ]
+      ]
+    },
+    {
+      "blocker": "ni_data[918]",
+      "degree": 2,
+      "eco": 12,
+      "max_m2_nm": 230832,
+      "now_eligible": 517,
+      "pins": 2,
+      "sample": [
+        "ni_data[899]",
+        [
+          "wire5545",
+          "Y"
+        ],
+        [
+          522099,
+          855
+        ]
+      ]
+    },
+    {
+      "blocker": "ni_data[1039]",
+      "degree": 2,
+      "eco": 12,
+      "max_m2_nm": 101772,
+      "now_eligible": 518,
+      "pins": 1,
+      "sample": [
+        "ni_data[906]",
+        [
+          "wire5527",
+          "Y"
+        ],
+        [
+          523071,
+          2007
+        ]
+      ]
+    },
+    {
+      "blocker": "ni_data[1106]",
+      "degree": 2,
+      "eco": 12,
+      "max_m2_nm": 235008,
+      "now_eligible": 519,
+      "pins": 1,
+      "sample": [
+        "ni_data[2258]",
+        [
+          "wire7385",
+          "A"
+        ],
+        [
+          549963,
+          1269
+        ]
+      ]
+    },
+    {
+      "blocker": "ni_data[1124]",
+      "degree": 2,
+      "eco": 12,
+      "max_m2_nm": 229968,
+      "now_eligible": 520,
+      "pins": 1,
+      "sample": [
+        "ni_data[2276]",
+        [
+          "wire7345",
+          "A"
+        ],
+        [
+          552555,
+          729
+        ]
+      ]
+    }
+  ],
+  "files": {
+    "s12/channel/final/additions.json": "f8f4d8a8bf434183dde726afd827472b7ef808e94b557fef9a94fabcdf093fbc",
+    "s12/channel/final/obstacles.json": "dd3271eaeb99012bdce0591f9c53d75907689345548674aed4946765bcd819b5",
+    "s14/channel/final/additions.json": "2a3de9a702ded05f3b1af5170647f70e7b247b874a0390a0828b3f1c03371314",
+    "s15/channel/final/additions.json": "85a191c3099bce6c539fa84d88a9ebe71debe3c441b281dc046ace72243269fe",
+    "s16/channel/final/additions.json": "5f3eae9594270fef6096231d2f0c447d0e33f88d031ce2b8fb5aeb5a66955c2b",
+    "s18/channel/final/additions.json": "17e73c0104cf6370dc63f9ae5b446df162e64a781b1a22b66437224e0a03fe7c",
+    "s18/channel/final/routed.def": "6dd3efb91930b7564ca37b55c0f251be1dbc0321461b211bfdbb89f1bee1d712"
+  },
+  "groups": {
+    "IO-multi": {
+      "blocked_pins": 24,
+      "cell_pins": 25,
+      "nets": 3,
+      "nets_blocked_at_M2": 3
+    },
+    "IO-pair": {
+      "blocked_pins": 442,
+      "cell_pins": 469,
+      "nets": 469,
+      "nets_all_sampled_M3": 27,
+      "nets_blocked_at_M2": 442
+    },
+    "IO-triple": {
+      "blocked_pins": 107,
+      "cell_pins": 340,
+      "nets": 170,
+      "nets_all_sampled_M3": 64,
+      "nets_blocked_at_M2": 106
+    },
+    "NDR": {
+      "blocked_pins": 7,
+      "cell_pins": 270,
+      "nets": 122,
+      "nets_all_sampled_M3": 115,
+      "nets_blocked_at_M2": 7
+    },
+    "cell-multi": {
+      "blocked_pins": 2408,
+      "cell_pins": 10307,
+      "nets": 1386,
+      "nets_all_sampled_M3": 133,
+      "nets_blocked_at_M2": 1196,
+      "nets_clear_M2_no_sampled_M3": 57,
+      "no_sampled_M3_pins": 255
+    },
+    "cell-pair": {
+      "blocked_pins": 905,
+      "cell_pins": 3906,
+      "nets": 1953,
+      "nets_all_sampled_M3": 1064,
+      "nets_blocked_at_M2": 858,
+      "nets_clear_M2_no_sampled_M3": 31,
+      "no_sampled_M3_pins": 39
+    },
+    "cell-triple": {
+      "blocked_pins": 629,
+      "cell_pins": 2241,
+      "nets": 747,
+      "nets_all_sampled_M3": 164,
+      "nets_blocked_at_M2": 548,
+      "nets_clear_M2_no_sampled_M3": 35,
+      "no_sampled_M3_pins": 50
+    },
+    "io-macro": {
+      "cell_pins": 0,
+      "nets": 166
+    },
+    "macro-multi": {
+      "blocked_pins": 6,
+      "cell_pins": 535,
+      "nets": 35,
+      "nets_all_sampled_M3": 30,
+      "nets_blocked_at_M2": 5
+    },
+    "macro-only": {
+      "cell_pins": 0,
+      "nets": 229
+    },
+    "macro-pair": {
+      "blocked_pins": 766,
+      "cell_pins": 979,
+      "nets": 979,
+      "nets_all_sampled_M3": 210,
+      "nets_blocked_at_M2": 766,
+      "nets_clear_M2_no_sampled_M3": 3,
+      "no_sampled_M3_pins": 3
+    },
+    "macro-triple": {
+      "blocked_pins": 154,
+      "cell_pins": 312,
+      "nets": 156,
+      "nets_all_sampled_M3": 6,
+      "nets_blocked_at_M2": 149,
+      "nets_clear_M2_no_sampled_M3": 1,
+      "no_sampled_M3_pins": 2
+    },
+    "mixed-hier": {
+      "blocked_pins": 1,
+      "cell_pins": 12,
+      "nets": 11,
+      "nets_all_sampled_M3": 10,
+      "nets_blocked_at_M2": 1
+    }
+  },
+  "io_families": {
+    "aon_rst_n": {
+      "blocked_pins": 9,
+      "cell_pins": 10,
+      "nets": 1,
+      "nets_blocked_at_M2": 1
+    },
+    "aq_addr": {
+      "blocked_pins": 4,
+      "cell_pins": 8,
+      "nets": 4,
+      "nets_blocked_at_M2": 4
+    },
+    "lclk": {
+      "cell_pins": 2,
+      "nets": 1,
+      "nets_all_sampled_M3": 1
+    },
+    "lived": {
+      "blocked_pins": 3,
+      "cell_pins": 3,
+      "nets": 1,
+      "nets_blocked_at_M2": 1
+    },
+    "nd_beat": {
+      "blocked_pins": 1,
+      "cell_pins": 1,
+      "nets": 1,
+      "nets_blocked_at_M2": 1
+    },
+    "ni_data": {
+      "blocked_pins": 534,
+      "cell_pins": 783,
+      "nets": 617,
+      "nets_all_sampled_M3": 84,
+      "nets_blocked_at_M2": 533
+    },
+    "np_fail": {
+      "blocked_pins": 1,
+      "cell_pins": 1,
+      "nets": 65,
+      "nets_blocked_at_M2": 1
+    },
+    "np_idle": {
+      "blocked_pins": 1,
+      "cell_pins": 1,
+      "nets": 65,
+      "nets_blocked_at_M2": 1
+    },
+    "nq_data": {
+      "blocked_pins": 7,
+      "cell_pins": 14,
+      "nets": 51,
+      "nets_all_sampled_M3": 7,
+      "nets_blocked_at_M2": 7
+    },
+    "pins_clk": {
+      "cell_pins": 0,
+      "nets": 1
+    },
+    "r_lp_cfg": {
+      "blocked_pins": 1,
+      "cell_pins": 1,
+      "nets": 1,
+      "nets_blocked_at_M2": 1
+    },
+    "refclk": {
+      "cell_pins": 1,
+      "nets": 1,
+      "nets_all_sampled_M3": 1
+    },
+    "sb_rst_n": {
+      "blocked_pins": 12,
+      "cell_pins": 12,
+      "nets": 1,
+      "nets_blocked_at_M2": 1
+    }
+  },
+  "io_selective_estimates": {
+    "1": 123,
+    "13": 412,
+    "4": 257,
+    "8": 352
+  },
+  "io_selective_move": [
+    {
+      "blocker": "ni_data[951]",
+      "degree": 2,
+      "eco": 12,
+      "max_m2_nm": 161802,
+      "now_eligible": 123,
+      "pins": 123,
+      "sample": [
+        "ni_data[103]",
+        [
+          "wire7533",
+          "Y"
+        ],
+        [
+          412857,
+          1269
+        ]
+      ]
+    },
+    {
+      "blocker": "ni_data[689]",
+      "degree": 2,
+      "eco": 12,
+      "max_m2_nm": 124452,
+      "now_eligible": 182,
+      "pins": 59,
+      "sample": [
+        "ni_data[107]",
+        [
+          "wire7445",
+          "Y"
+        ],
+        [
+          413235,
+          1503
+        ]
+      ]
+    },
+    {
+      "blocker": "ni_data[1098]",
+      "degree": 2,
+      "eco": 12,
+      "max_m2_nm": 26856,
+      "now_eligible": 223,
+      "pins": 42,
+      "sample": [
+        "ni_data[2060]",
+        [
+          "wire5523",
+          "A"
+        ],
+        [
+          522963,
+          657
+        ]
+      ]
+    },
+    {
+      "blocker": "ni_data[433]",
+      "degree": 2,
+      "eco": 12,
+      "max_m2_nm": 59526,
+      "now_eligible": 257,
+      "pins": 34,
+      "sample": [
+        "ni_data[113]",
+        [
+          "wire7311",
+          "Y"
+        ],
+        [
+          414261,
+          657
+        ]
+      ]
+    },
+    {
+      "blocker": "ni_data[609]",
+      "degree": 2,
+      "eco": 12,
+      "max_m2_nm": 113436,
+      "now_eligible": 290,
+      "pins": 33,
+      "sample": [
+        "ni_data[102]",
+        [
+          "wire7555",
+          "Y"
+        ],
+        [
+          412533,
+          1737
+        ]
+      ]
+    },
+    {
+      "blocker": "ni_data[687]",
+      "degree": 2,
+      "eco": 12,
+      "max_m2_nm": 42750,
+      "now_eligible": 315,
+      "pins": 25,
+      "sample": [
+        "ni_data[1659]",
+        [
+          "wire6413",
+          "A"
+        ],
+        [
+          467829,
+          693
+        ]
+      ]
+    },
+    {
+      "blocker": "ni_data[1129]",
+      "degree": 2,
+      "eco": 12,
+      "max_m2_nm": 24696,
+      "now_eligible": 335,
+      "pins": 20,
+      "sample": [
+        "ni_data[1001]",
+        [
+          "wire7617",
+          "Y"
+        ],
+        [
+          536085,
+          963
+        ]
+      ]
+    },
+    {
+      "blocker": "ni_data[961]",
+      "degree": 2,
+      "eco": 12,
+      "max_m2_nm": 37494,
+      "now_eligible": 352,
+      "pins": 17,
+      "sample": [
+        "ni_data[2056]",
+        [
+          "wire5531",
+          "A"
+        ],
+        [
+          522153,
+          693
+        ]
+      ]
+    },
+    {
+      "blocker": "ni_data[1078]",
+      "degree": 2,
+      "eco": 12,
+      "max_m2_nm": 236808,
+      "now_eligible": 367,
+      "pins": 15,
+      "sample": [
+        "ni_data[1197]",
+        [
+          "wire6519",
+          "A"
+        ],
+        [
+          404379,
+          2349
+        ]
+      ]
+    },
+    {
+      "blocker": "ni_data[767]",
+      "degree": 2,
+      "eco": 12,
+      "max_m2_nm": 236448,
+      "now_eligible": 382,
+      "pins": 15,
+      "sample": [
+        "ni_data[100]",
+        [
+          "wire7599",
+          "Y"
+        ],
+        [
+          412425,
+          1935
+        ]
+      ]
+    },
+    {
+      "blocker": "ni_data[1147]",
+      "degree": 2,
+      "eco": 12,
+      "max_m2_nm": 39240,
+      "now_eligible": 393,
+      "pins": 11,
+      "sample": [
+        "ni_data[1014]",
+        [
+          "wire7589",
+          "Y"
+        ],
+        [
+          537921,
+          1737
+        ]
+      ]
+    },
+    {
+      "blocker": "ni_data[894]",
+      "degree": 2,
+      "eco": 12,
+      "max_m2_nm": 29934,
+      "now_eligible": 404,
+      "pins": 11,
+      "sample": [
+        "ni_data[683]",
+        [
+          "wire6023",
+          "Y"
+        ],
+        [
+          492075,
+          963
+        ]
+      ]
+    },
+    {
+      "blocker": "ni_data[864]",
+      "degree": 2,
+      "eco": 12,
+      "max_m2_nm": 34920,
+      "now_eligible": 412,
+      "pins": 8,
+      "sample": [
+        "ni_data[611]",
+        [
+          "wire6181",
+          "Y"
+        ],
+        [
+          482517,
+          1737
+        ]
+      ]
+    }
+  ],
+  "open": 6426,
+  "regions": {
+    "bank-gap": {
+      "blocked_pins": 448,
+      "candidate_pin_rows": 10396,
+      "candidate_sites": 10450,
+      "cell_pins": 1937,
+      "clear_pin_rows": 4948,
+      "clear_sites": 4972,
+      "nets": 1215,
+      "nets_blocked_in_region": 330,
+      "no_sampled_M3_pins": 6,
+      "sampled_M3_pins": 1483
+    },
+    "east": {
+      "blocked_pins": 698,
+      "candidate_pin_rows": 18383,
+      "candidate_sites": 19718,
+      "cell_pins": 3601,
+      "clear_pin_rows": 9405,
+      "clear_sites": 10254,
+      "nets": 1513,
+      "nets_blocked_in_region": 563,
+      "no_sampled_M3_pins": 189,
+      "sampled_M3_pins": 2714
+    },
+    "link-route": {
+      "blocked_pins": 331,
+      "candidate_pin_rows": 10277,
+      "candidate_sites": 10948,
+      "cell_pins": 2057,
+      "clear_pin_rows": 4937,
+      "clear_sites": 5243,
+      "nets": 872,
+      "nets_blocked_in_region": 249,
+      "no_sampled_M3_pins": 26,
+      "sampled_M3_pins": 1700
+    },
+    "north": {
+      "blocked_pins": 56,
+      "candidate_pin_rows": 558,
+      "candidate_sites": 587,
+      "cell_pins": 144,
+      "clear_pin_rows": 278,
+      "clear_sites": 279,
+      "nets": 48,
+      "nets_blocked_in_region": 36,
+      "no_sampled_M3_pins": 2,
+      "sampled_M3_pins": 86
+    },
+    "north-east": {
+      "blocked_pins": 2591,
+      "candidate_pin_rows": 42327,
+      "candidate_sites": 43678,
+      "cell_pins": 9802,
+      "clear_pin_rows": 18933,
+      "clear_sites": 19497,
+      "nets": 1914,
+      "nets_blocked_in_region": 1594,
+      "no_sampled_M3_pins": 126,
+      "sampled_M3_pins": 7085
+    },
+    "rd-slot": {
+      "candidate_pin_rows": 809,
+      "candidate_sites": 809,
+      "cell_pins": 135,
+      "clear_pin_rows": 791,
+      "clear_sites": 791,
+      "nets": 96,
+      "nets_blocked_in_region": 0,
+      "sampled_M3_pins": 135
+    },
+    "south": {
+      "blocked_pins": 790,
+      "candidate_pin_rows": 6588,
+      "candidate_sites": 6588,
+      "cell_pins": 1098,
+      "clear_pin_rows": 1189,
+      "clear_sites": 1189,
+      "nets": 961,
+      "nets_blocked_in_region": 784,
+      "sampled_M3_pins": 308
+    },
+    "south-edge": {
+      "blocked_pins": 535,
+      "candidate_pin_rows": 3732,
+      "candidate_sites": 3732,
+      "cell_pins": 622,
+      "clear_pin_rows": 87,
+      "clear_sites": 87,
+      "nets": 622,
+      "nets_blocked_in_region": 535,
+      "sampled_M3_pins": 87
+    }
+  },
+  "site_check_mismatches": 0
+}

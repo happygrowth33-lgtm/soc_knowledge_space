@@ -2,11 +2,20 @@
 
 [Physical build](../engineering.html#build/eco12-adapter-tap) · [Original files](../engineering.html#archive/gds-eco12-adapter) · [ECO11 adapter](AdapterECO11.md) · [Run summary](evidence/eco12/adapter/summary.json)
 
-**Both standalone layouts pass the 30 µm well tap check. Both still fail timing and independent DRC.** The [second run](#what-changed-after-rebuilding-the-control-trees) improves setup timing but leaves an M4 spacing error in the router report. The adapter remains separate from the base die. Its 16 retry SRAMs have outlines and M4 terminals only. This run gives no credit for SRAM internals, a full chip layout, FPGA behavior or signoff.
+**All three ECO12 layouts pass the 30 µm well tap check. Timing and independent DRC remain open.** The [second run](#what-changed-after-rebuilding-the-control-trees) improves setup timing but leaves an M4 spacing error in the router report. The [third run](#what-did-hold-repair-change) clears the router marker and improves hold at both corners, with a small loss in setup slack. The adapter remains separate from the base die. Its 16 retry SRAMs have outlines and M4 terminals only. SRAM internals, full chip routing, FPGA behavior and signoff require separate evidence.
+
+| Build | Starting point | SS setup / hold (ps) | FF setup / hold (ps) | Router markers | Independent markers |
+|---|---|---:|---:|---:|---:|
+| [ECO11 adapter](../engineering.html#build/eco11-adapter-syncadapter) | Mapped RTL | −1,769.841 / −162.091 | −377.278 / −36.891 | 0 | 301,081 |
+| [ECO12 taps](../engineering.html#build/eco12-adapter-tap) | Same netlist, new placement | −1,940.369 / −166.194 | −404.144 / −32.186 | 0 | 37,594 |
+| [ECO12 trees](../engineering.html#build/eco12-adapter-tree) | Tap placement | −746.936 / −177.647 | −268.877 / −34.352 | 1 | 38,372 |
+| [ECO12 hold](../engineering.html#build/eco12-adapter-hold) | Tree run after clock insertion | −781.658 / −120.715 | −271.663 / −31.956 | 0 | 39,018 |
+
+All slack values in this table use extracted wiring parasitics. The router and the independent deck check different rule sets.
 
 ## Why run P&R again on the same RTL?
 
-The ECO11 and both ECO12 builds use RTL version `rtl-85b7692859cdde80` and the same 62,266-cell mapped netlist, whose SHA-256 begins `0c433a5e43e6`. All eight RTL inputs, the macro positions, terminal map, ASAP7 library, OpenROAD version and normalized timing constraints match [ECO11](evidence/eco11/adapter-stream.json). The clock period remains 950 ps. The layout needed a new placement because well taps occupy sites in the standard cell rows.
+The ECO11 build and all three ECO12 runs use RTL version `rtl-85b7692859cdde80` and the same 62,266-cell mapped netlist, whose SHA-256 begins `0c433a5e43e6`. All eight RTL inputs, the macro positions, terminal map, ASAP7 library, OpenROAD version and normalized timing constraints match [ECO11](evidence/eco11/adapter-stream.json). The clock period remains 950 ps. The layout needed a new placement because well taps occupy sites in the standard cell rows.
 
 OpenROAD placed `TAPCELL_ASAP7_75t_R` at the row boundaries and within the rows using a 20 µm distance setting and a 0.54 µm macro halo. It rebuilt the clock tree, routed the design and placed both available sizes of ASAP7 filler in the remaining sites. The trial used eight threads, up from three. The comparison measures the combined effect of the new physical run.
 
@@ -83,15 +92,44 @@ Global overflow remained zero. The router reduced 22,048 markers to one. The rem
 
 The [connectivity check](evidence/eco12/adapter/tree/connect.json) matched 689,093 instances including 72,138 standard cells, 6,173 taps, 610,766 fillers and 16 abstract SRAMs. It recorded 3 unattached fragments. The [independent deck](evidence/eco12/adapter/tree/deck.json) reported 38,372 markers including 15,530 on wires and vias. No device region exceeded 30 µm to a well tap. The farthest distance measured 9.96 µm for both device types.
 
-For the next run, inspect M4 access around column 9 and reduce the delay to the retry memory. Recheck both setup and hold at 950 ps. Keep the reset recovery, output hold and SRAM model checks in scope.
+## What did hold repair change?
+
+[Hold experiment](../engineering.html#build/eco12-adapter-hold) · [Original files](../engineering.html#archive/gds-eco12-adapter-hold) · [Timing and recipes](evidence/eco12/adapter/hold/summary.json) · [GDS record](evidence/eco12/adapter/hold/stream.json)
+
+OpenROAD restarted from the control tree clock database. With propagated clocks it identified 4,873 endpoints failing the placement-based hold estimate. It inserted 5,595 delay buffers with the original 950 ps target and setup checks enabled. The [terminal comparison](evidence/eco12/adapter/hold/terminal-proof.json) checked the same 68,453 signal groups and 209,452 terminals after detailed routing. All 6,173 taps remained in place.
+
+The run also reserved a 24 × 24 nm patch on M4 outside retry SRAM column 9. It prevented the previous via landing near the macro edge. KLayout reported an unmapped M4 `BLK` record during streamout. This DEF record reserves space for the router and adds no conductor to the GDS. The [GDS measurement](evidence/eco12/adapter/hold/m4.json) shows conductor overlap in this patch changed from 576 nm² to 0 nm². The SRAM pin locations and supply geometry remained unchanged. OpenROAD reduced its initial 23,183 markers to 0.
+
+| Extracted result | Tree SS | Hold SS | Tree FF | Hold FF |
+|---|---:|---:|---:|---:|
+| Worst setup slack (ps) | -746.936 | -781.658 | -268.877 | -271.663 |
+| Worst hold slack (ps) | -177.647 | -120.715 | -34.352 | -31.956 |
+| Total negative hold slack (ps) | -255,494.141 | -26,294.807 | -41,885.914 | -37,497.012 |
+| Electrical violations | 267 | 229 | 5 | 1 |
+| Vectorless power (mW) | 74.7 | 75.1 | 89.7 | 90.4 |
+
+After extraction, SS hold slack improved by 56.932 ps and FF hold slack improved by 2.396 ps. Total negative hold slack at SS fell in magnitude by 89.7%. Worst setup slack deteriorated by 34.722 ps at SS and 2.786 ps at FF. Power estimates still carry the activity convergence warning.
+
+The original control path has +20.836 ps of setup slack at SS and +453.074 ps at FF. The worst setup and hold checks still fail. The [connectivity check](evidence/eco12/adapter/hold/connect.json) matched 675,654 instances, including 77,733 standard cells and 591,732 fillers. One 28 nm M2 fragment remains on `clknet_leaf_461_clk`. The [independent deck](evidence/eco12/adapter/hold/deck.json) recorded 39,018 markers, including 16,174 on wires and vias. This is 646 more markers than the control tree layout. The farthest device regions remain within 9.96 µm of the nearest appropriate tap.
+
+The [path groups](evidence/eco12/adapter/hold/summary.json) identify separate constraints for the next run. The worst SS setup path ends at retry SRAM column 15 and the worst FF setup path starts at `r_pl_data[2016]`. SS hold is limited by `r_pl_data[259]` to `_114531_`. FF hold is limited by `_114197_` to `n_replays[30]`. Neither minimum path traverses a newly inserted hold buffer. Check the corresponding maximum paths before adding local delay. The worst reported reset recovery and removal slacks are positive at both corners.
+
+### Why do M4 spacing errors remain?
+
+The [interface analysis](evidence/eco12/adapter/hold/interface.json) compared the geometric coordinates of individual `M4.S.2` marker edges with the LEF pin shapes. The minimum horizontal gap is 40 nm. In each `ram2p_64x127` abstraction, 135 signal or clock edges sit only 24 nm from a VDD or VSS shape. For example, the clock edge at 24 nm faces the VDD edge at 48 nm, over the same vertical interval of 384 to 408 nm.
+
+There are two marked edges per pair. Across 16 SRAMs the LEF predicts 4,320 edges. These match 4,320 markers in the tap layout, 4,320 in the tree layout and 4,320 after hold repair. Keep the markers open. Review supply clearance in the SRAM generator and regenerate matching physical and timing views before testing the change. Repeating route optimization with this same abstract leaves those boundary shapes in place.
 
 ## Reproduce the comparison
+
+Restore `layout/ucie_adapter_wrap_ECO12_hold.gds.gz` from [gds-eco12-adapter-hold](../engineering.html#archive/gds-eco12-adapter-hold). The archive includes the prior CTS input, both extracted corners and the scripts for the terminal and M4 checks.
+
 
 Restore `layout/ucie_adapter_wrap_ECO12.gds.gz` from [gds-eco12-adapter](../engineering.html#archive/gds-eco12-adapter). The archive includes the mapped input at `variants/syncadapter/locked.v`, the placement and routing recipe at `recipe/run.tcl`, the final DEF and netlist under `run/detail/`, and extracted SS and FF reports under `run/detail/` and `run/fast/`. The [summary](evidence/eco12/adapter/summary.json) gives a SHA-256 digest for each supporting file.
 
 For the second layout, restore `layout/ucie_adapter_wrap_ECO12_tree.gds.gz` from [gds-eco12-adapter-tree](../engineering.html#archive/gds-eco12-adapter-tree). Its `layout/focus/` folder contains the two original endpoint reports per corner.
 
-The following query compares extracted timing and independent DRC for all three builds. The identical version and netlist hashes identify the common RTL input. The recipe and build hashes identify each physical run.
+The following query compares extracted timing and independent DRC for all four builds. The identical version and netlist hashes identify the common RTL input. The recipe and build hashes identify each physical run.
 
 ```sql
 SELECT h.build, h.version, h.netlist_sha256, h.recipe, h.build_sha256,
@@ -100,6 +138,6 @@ SELECT h.build, h.version, h.netlist_sha256, h.recipe, h.build_sha256,
 FROM eng_parent_history h
 JOIN eng_adapter_extraction x USING (build)
 JOIN eng_adapter_stream s USING (build)
-WHERE h.build IN ('eco11-adapter-syncadapter', 'eco12-adapter-tap', 'eco12-adapter-tree')
+WHERE h.build IN ('eco11-adapter-syncadapter', 'eco12-adapter-tap', 'eco12-adapter-tree', 'eco12-adapter-hold')
 ORDER BY h.build, x.corner;
 ```

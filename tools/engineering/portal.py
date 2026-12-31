@@ -1,10 +1,11 @@
 """Offline release browser and compact wiki index. SQL remains the source for all counts."""
+from collections import Counter
 from pathlib import Path
 import csv
 import io
 import json
 from .advice import rows,cards
-from .history import ROOT,catalogs,require
+from .history import ROOT,catalogs,require,sha
 
 
 def sync_probe(attempts):
@@ -113,6 +114,30 @@ def build_history(db,directories):
     return history
 
 
+def route_movements(db,folder,overlay,contacts):
+    """The insertion report includes replacement routes. Count each net only once."""
+    if not contacts.get('retired'):
+        return None
+    record,=rows(db,'SELECT * FROM eng_upper_movement WHERE revision=?',overlay['revision'])
+    raw=(folder/'movement.json').read_bytes()
+    move=json.loads(raw)
+    require(sha(raw)==record['movement_sha256']
+            and sha((folder/'diagnosis.json').read_bytes())==record['diagnosis_sha256']
+            and all(move[k]==record[k] for k in ('inserted','retired','replaced','unique_gain',
+                        'retired_vias','retired_wire_um','removed_sha256','retained_def'))
+            and record['unique_gain']==overlay['added']
+            and record['inserted']==contacts['inserted']==record['retired']+record['unique_gain']
+            and record['retired']==record['replaced']==contacts['retired']==contacts['replaced']==len(move['moves'])
+            and move['unchanged']==contacts['retained']
+            and all(m['prior']==m['final'] for m in move['moves'].values()),
+            'Inconsistent rerouted nets in '+overlay['revision'])
+    degrees=Counter(str(len(m['terminals'])) for m in move['moves'].values())
+    require(sum(int(k)*n for k,n in degrees.items())==move['retired_endpoints'],
+            'Inconsistent rerouted terminals in '+overlay['revision'])
+    return dict(record,source=move['source'],degrees=degrees,terminals=move['retired_endpoints'],
+                names=sorted(move['moves']))
+
+
 def upper_overlay(db,revision='ECO10'):
     """Check the selected archive and its actual predecessor, including the ECO8 seed layout."""
     overlay,=rows(db,"""SELECT u.*,a.sha256 AS stored_sha256,b.sha256 AS previous_sha256,
@@ -126,6 +151,10 @@ def upper_overlay(db,revision='ECO10'):
     folder=ROOT/'wiki/evidence'/revision.lower()
     layout,contacts,readback=[json.loads((folder/(name+'.json')).read_text())
                               for name in ('assembly','contacts','independent')]
+    movement=route_movements(db,folder,overlay,contacts)
+    inserted=movement['inserted'] if movement else overlay['added']
+    interfaces=dict(db.execute('SELECT interface,added FROM eng_upper_pair WHERE revision=?',(revision,)))
+    gross=contacts['new_by_interface']
     require(overlay['base']==overlay['previous_sha256']==layout['base']
             and overlay['sha256']==overlay['stored_sha256']==layout['sha256']==readback['sha256']
             and readback['status']=='pass' and readback['unresolved']==0
@@ -135,7 +164,10 @@ def upper_overlay(db,revision='ECO10'):
             and overlay['endpoints']==contacts['pins']
             and overlay['added_vias']==readback['overlay_vias']
             and overlay['remaining']==layout['remaining']==contacts['open_per_channel']==readback['upper_open']
-            and overlay['added']==layout['added']==contacts['new']==sum(contacts['new_by_interface'].values())
+            and overlay['added']==layout['added']==contacts['new']==sum(interfaces.values())
+            and inserted==layout.get('inserted',layout['added'])==sum(gross.values())
+            and all(0<n<=gross.get(k,0) for k,n in interfaces.items())
+            and overlay['drawn']==contacts['retained']+inserted
             and layout['remaining']+layout['added']==overlay['previous_open']
             and layout['drawn']+layout['remaining']==overlay['total']==layout['upper_nets']
             and not layout['fully_routed'] and not layout['signoff'],'Inconsistent upper wiring summary')
@@ -146,16 +178,21 @@ def upper_overlay(db,revision='ECO10'):
         require(residual['sha256']==layout['def_sha256']
                 and residual['remaining']==layout['remaining']==sum(pending.values()),
                 'Mismatched open nets in '+revision)
-    degrees=contacts.get('new_by_degree',{})
+    degrees=contacts.get('new_by_degree',{}).copy()
     methods=contacts.get('methods',{})
+    if movement:
+        for key,n in movement['degrees'].items():
+            require(degrees.get(key,0)>=n,'More replacements than routes in '+revision)
+            degrees[key]-=n
     if degrees:
         require(sum(degrees.values())==overlay['added']
-                and sum(int(k)*n for k,n in degrees.items())==contacts['landed']
+                and sum(int(k)*n for k,n in degrees.items())==contacts['landed']-(movement['terminals'] if movement else 0)
                     ==overlay['endpoints']-overlay['previous_endpoints'],
                 'Mismatched terminal counts in '+revision)
     if methods:
-        require(sum(methods.values())==overlay['added'],'Mismatched routing methods in '+revision)
-    return dict(overlay,pending=pending,interfaces=contacts['new_by_interface'],degrees=degrees,methods=methods,
+        require(sum(methods.values())==inserted,'Mismatched routing methods in '+revision)
+    return dict(overlay,pending=pending,interfaces=interfaces,degrees=degrees,methods=methods,
+                retained=contacts['retained'],inserted=inserted,movement=movement,
                 pins=readback['pins'],abstract_types=readback['abstract_types'])
 
 
@@ -195,11 +232,13 @@ def data(db):
         adapterTaps=q('SELECT * FROM eng_adapter_tap ORDER BY build'),
         adapterRules=q('SELECT * FROM eng_adapter_rule ORDER BY build,markers DESC,rule'),
         adapterTrees=q('SELECT * FROM eng_adapter_tree ORDER BY build,sinks DESC,net'),
-        adapterHolds=q('SELECT * FROM eng_adapter_hold ORDER BY build')
-                     if q("SELECT 1 FROM sqlite_schema WHERE name='eng_adapter_hold'") else [],
+        adapterHolds=q('SELECT * FROM eng_adapter_hold ORDER BY build'),
         adapterPaths=q('SELECT * FROM eng_adapter_path ORDER BY experiment,corner DESC,build'),
         adapterProofs=q('SELECT c.* FROM eng_parent_connectivity c JOIN eng_adapter_stream s USING(build) ORDER BY c.build'),
         checkoutReview=q("SELECT * FROM eng_parent_checkout_review ORDER BY label,capture,path"),
+        checkoutSummary=q("""SELECT s.*,c.paths FROM eng_parent_checkout_summary s JOIN
+                             (SELECT capture,count(*) AS paths FROM eng_parent_checkout_file GROUP BY capture) c
+                             USING(capture) ORDER BY s.observed DESC,s.capture,s.label"""),
         fpgaImpl=q('SELECT * FROM eng_fpga_implementation ORDER BY job'),
         physicalChanges=q('SELECT * FROM eng_parent_physical_delta ORDER BY build'),
         physicalRepairs=q("""SELECT r.*,c.signals,c.terminals,c.endpoints_sha256 FROM eng_parent_repair r
@@ -298,13 +337,38 @@ def outputs(db):
     if overlay:
         revision=overlay['revision']
         lines+=['## Current partial GDS','',
-            f"[{revision} upper wiring](Channel{revision}.md) adds {overlay['added']:,} connections per channel to the {overlay['predecessor']} base. "
+            f"[{revision} upper wiring](Channel{revision}.md) connects {overlay['added']:,} previously open nets per channel on the {overlay['predecessor']} base. "
             f"Each of the {overlay['channels']} channels has {overlay['drawn']:,} drawn and "
-            f"{overlay['remaining']:,} open upper nets. Read and data remain at CTS. "
+            f"{overlay['remaining']:,} open upper nets out of {overlay['total']:,}. Read and data remain at CTS. "
             f"[Restore the partial GDS](../engineering.html#archive/{overlay['archive']}) · "
             f"[Inspect the independent readback](evidence/{revision.lower()}/independent.json)",'']
         lines+=['Earlier partial GDS files · '+' · '.join(
             f"[{r['revision']}](../engineering.html#archive/{r['archive']})" for r in prior),'']
+        if any(r['movement'] for r in (overlay,*prior)):
+            lines+=['## Upper wiring changes per channel','',
+                    'Inserted routes include replacements. A replacement keeps the same endpoints and counts once in the drawn total. Only newly connected nets reduce the open count.','',
+                    '| Revision | Previously drawn | Unchanged routes | Retired and replaced | Inserted routes | Newly connected | Drawn | Open |',
+                    '|---|---:|---:|---:|---:|---:|---:|---:|']
+            for r in (overlay,*prior):
+                movement=r['movement']
+                proof='movement' if movement else 'contacts'
+                replaced=movement['replaced'] if movement else 0
+                lines.append(f"| [{r['revision']}](evidence/{r['revision'].lower()}/{proof}.json) "
+                             f"| {r['drawn']-r['added']:,} | {r['retained']:,} | {replaced:,} "
+                             f"| {r['inserted']:,} | {r['added']:,} | {r['drawn']:,} | {r['remaining']:,} |")
+            lines.append('')
+    selected=q("""SELECT label,matched,changed,unobserved,external FROM eng_parent_checkout_summary
+                  WHERE selected_parent=1 AND capture='ECO12-full' ORDER BY label""")
+    if selected:
+        lines+=['## Current GDS inputs and local RTL','',
+                'The [ECO12-full audit](VersionAudit.md) compares the listed RTL inputs of each selected parent '
+                'with the [extended local checkout](evidence/eco12/extended.json). External files are tracked separately.','',
+                '| Selected version | Matched RTL | Changed RTL | Unobserved | External |',
+                '|---|---:|---:|---:|---:|']
+        for r in selected:
+            lines.append(f"| [{r['label']}](../engineering.html#rtl/{r['label']}) | {r['matched']} | "
+                         f"{r['changed']} | {r['unobserved']} | {r['external']} |")
+        lines.append('')
     reruns=q("""SELECT count(*) AS total,sum(same_rtl AND same_netlist) AS reused,
                        count(restart_stage) AS restarted FROM eng_parent_rerun WHERE batch='eco12'""")[0]
     if reruns['total']:
