@@ -1,0 +1,247 @@
+{
+  "added_vias": 2098,
+  "additional": 343,
+  "additional_segments": {
+    "M2": 357,
+    "M3": 534,
+    "M4": 443,
+    "M5": 515,
+    "M6": 249
+  },
+  "additional_wire_length_um": 107155.669,
+  "additions_sha256": "fc91d8c60a766aa4cb4ff58813e2cb848aa97a8f9145456a9261b839f8e68a7a",
+  "by_interface": {
+    "cell group to u_channel.u_dat": 199,
+    "cell group to u_channel.u_rd": 158
+  },
+  "checks": {
+    "19": {
+      "existing_markers": 0,
+      "extra_dbu2": 0,
+      "intended_pin_overlap_dbu2": 2261952,
+      "macro_halo_dbu2": 0,
+      "macro_intrusion_dbu2": 0,
+      "missing_dbu2": 0,
+      "overlap_dbu2": 0,
+      "overlap_original_def_dbu2": 0,
+      "pieces": 357,
+      "self_markers": 0,
+      "spacing_nm": 18
+    },
+    "20": {
+      "area_markers": 0,
+      "existing_markers": 0,
+      "extra_dbu2": 0,
+      "macro_halo_dbu2": 0,
+      "macro_intrusion_dbu2": 0,
+      "missing_dbu2": 0,
+      "overlap_dbu2": 0,
+      "overlap_original_def_dbu2": 0,
+      "pieces": 357,
+      "self_markers": 0,
+      "spacing_nm": 18
+    },
+    "21": {
+      "existing_markers": 0,
+      "extra_dbu2": 0,
+      "macro_halo_dbu2": 0,
+      "macro_intrusion_dbu2": 0,
+      "missing_dbu2": 0,
+      "overlap_dbu2": 0,
+      "overlap_original_def_dbu2": 0,
+      "pieces": 357,
+      "self_markers": 0,
+      "spacing_nm": 18
+    },
+    "25": {
+      "existing_markers": 0,
+      "extra_dbu2": 0,
+      "macro_halo_dbu2": 0,
+      "macro_intrusion_dbu2": 0,
+      "missing_dbu2": 0,
+      "overlap_dbu2": 0,
+      "overlap_original_def_dbu2": 0,
+      "pieces": 357,
+      "self_markers": 0,
+      "spacing_nm": 18
+    },
+    "30": {
+      "area_markers": 0,
+      "existing_markers": 0,
+      "extra_dbu2": 0,
+      "macro_halo_dbu2": 0,
+      "macro_intrusion_dbu2": 0,
+      "missing_dbu2": 0,
+      "overlap_dbu2": 0,
+      "overlap_original_def_dbu2": 0,
+      "pieces": 534,
+      "self_markers": 0,
+      "spacing_nm": 18
+    },
+    "35": {
+      "existing_markers": 0,
+      "extra_dbu2": 0,
+      "macro_halo_dbu2": 0,
+      "macro_intrusion_dbu2": 0,
+      "missing_dbu2": 0,
+      "overlap_dbu2": 0,
+      "overlap_original_def_dbu2": 0,
+      "pieces": 534,
+      "self_markers": 0,
+      "spacing_nm": 34
+    },
+    "40": {
+      "area_markers": 0,
+      "existing_markers": 0,
+      "extra_dbu2": 0,
+      "macro_halo_dbu2": 0,
+      "macro_intrusion_dbu2": 0,
+      "missing_dbu2": 0,
+      "overlap_dbu2": 0,
+      "overlap_original_def_dbu2": 0,
+      "pieces": 443,
+      "self_markers": 0,
+      "spacing_nm": 24
+    },
+    "45": {
+      "existing_markers": 0,
+      "extra_dbu2": 0,
+      "macro_halo_dbu2": 0,
+      "macro_intrusion_dbu2": 0,
+      "missing_dbu2": 0,
+      "overlap_dbu2": 0,
+      "overlap_original_def_dbu2": 0,
+      "pieces": 352,
+      "self_markers": 0,
+      "spacing_nm": 34
+    },
+    "50": {
+      "area_markers": 0,
+      "existing_markers": 0,
+      "extra_dbu2": 0,
+      "macro_halo_dbu2": 0,
+      "macro_intrusion_dbu2": 0,
+      "missing_dbu2": 0,
+      "overlap_dbu2": 0,
+      "overlap_original_def_dbu2": 0,
+      "pieces": 515,
+      "self_markers": 0,
+      "spacing_nm": 24,
+      "wide_rail_markers": 0
+    },
+    "55": {
+      "existing_markers": 0,
+      "extra_dbu2": 0,
+      "macro_halo_dbu2": 0,
+      "macro_intrusion_dbu2": 0,
+      "missing_dbu2": 0,
+      "overlap_dbu2": 0,
+      "overlap_original_def_dbu2": 0,
+      "pieces": 498,
+      "self_markers": 0,
+      "spacing_nm": 34
+    },
+    "60": {
+      "area_markers": 0,
+      "existing_markers": 0,
+      "extra_dbu2": 0,
+      "macro_halo_dbu2": 0,
+      "macro_intrusion_dbu2": 0,
+      "missing_dbu2": 0,
+      "overlap_dbu2": 0,
+      "overlap_original_def_dbu2": 0,
+      "pieces": 249,
+      "self_markers": 0,
+      "spacing_nm": 32,
+      "wide_rail_markers": 0
+    }
+  },
+  "drawn": 48874,
+  "endpoint_checks": 714,
+  "existing": 48531,
+  "inserted": 357,
+  "junctions": {},
+  "leaves": 714,
+  "methods": {
+    "M4 to M3": 91,
+    "M6 to M3": 86,
+    "bus": 149,
+    "horizontal": 17,
+    "replace": 14
+  },
+  "new_by_degree": {
+    "2": 357
+  },
+  "path_segments": {
+    "4": 108,
+    "6": 163,
+    "8": 86
+  },
+  "prior_via12_arrays": 13001,
+  "remaining": 5134,
+  "removed_sha256": "8916a01031ba9b3dfb91f522a2299384885f720713266a660741f1edf872b8d0",
+  "replaced": 14,
+  "restores_exact_def": true,
+  "retained_def": "d7a0f22fea80c70e2ab5154ff1a2f6d097d50e52b56e98e76366177b33531aa2",
+  "retired": 14,
+  "retired_vias": 56,
+  "retired_wire_um": 2347.662,
+  "scope": "Eight ECO12 routes replaced at the same two contacts. All other channel DEF rows retained. M1 contacts within named LEF pins and GDS master metal. Macro and I/O contacts checked against routing abstracts and independent pin records. Existing power arrays matched by instance and strip keepout. Full process DRC, LVS, extraction and timing remain separate.",
+  "sequences": {
+    "M2 M3 M4 M3": 91,
+    "M2 M3 M4 M5 M5 M6": 163,
+    "M2 M3 M4 M5 M6 M5 M4 M3": 86,
+    "M2 M3 M5 M4": 17
+  },
+  "sha256": "26a996258aa4c6c80b33b5596352d40e88f8fbbaa774143b7a304b49d6955177",
+  "source_def": "15a0d085ef6624dd642bf977663162a26375abf46c7eb16e3e9a38b631c2ffaa",
+  "supplemental_tips": {
+    "20": {
+      "existing_corners": 0,
+      "existing_facing": 0,
+      "existing_tips": 158924,
+      "new_corners": 0,
+      "new_facing": 0,
+      "new_tips": 714
+    },
+    "30": {
+      "existing_corners": 0,
+      "existing_facing": 0,
+      "existing_tips": 615352,
+      "new_corners": 0,
+      "new_facing": 0,
+      "new_tips": 1068
+    },
+    "40": {
+      "existing_corners": 0,
+      "existing_facing": 0,
+      "existing_tips": 595764,
+      "new_corners": 0,
+      "new_facing": 0,
+      "new_tips": 886
+    },
+    "50": {
+      "existing_corners": 0,
+      "existing_facing": 0,
+      "existing_tips": 88096,
+      "new_corners": 0,
+      "new_facing": 0,
+      "new_tips": 1030
+    },
+    "60": {
+      "existing_corners": 0,
+      "existing_facing": 0,
+      "existing_tips": 5898,
+      "new_corners": 0,
+      "new_facing": 0,
+      "new_tips": 498
+    }
+  },
+  "total": 54008,
+  "trees_verified": 357,
+  "via12": 357,
+  "via23": 357,
+  "via34": 534,
+  "via45": 352,
+  "via56": 498
+}

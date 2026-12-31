@@ -106,9 +106,10 @@ class ParentPortalTest(unittest.TestCase):
     def test_directory_summaries_use_target_period_and_exclude_fillers_and_taps(self):
         data=portal.data(self.db)
         layouts=data['directoryRoutes']
-        self.assertEqual([d['build'] for d in layouts],
+        prior=[d for d in layouts if d['build'].startswith('eco12-')]
+        self.assertEqual([d['build'] for d in prior],
                          ['eco12-dir-host','eco12-dir-drive','eco12-dir-sync','eco12-dir-local'])
-        host,drive,sync,local=layouts
+        host,drive,sync,local=prior
         self.assertEqual((host['matched'],sync['matched']),(128,64))
         self.assertEqual(drive['predecessor'],host['build'])
         self.assertEqual(drive['source_archive'],host['archive'])
@@ -132,11 +133,38 @@ class ParentPortalTest(unittest.TestCase):
             self.assertEqual(sum(r['cases'] for r in replay),128)
             self.assertEqual(layout['matched'],sum(r['cases']-r['failures']-r['unknowns'] for r in replay))
             self.assertTrue(all(r['unknowns']+r['failures']<=r['cases'] for r in replay))
-        self.assertEqual({c['build'] for c in data['directoryController']},{host['build'],sync['build']})
-        for c in data['directoryController']:
+        previous=[c for c in data['directoryController'] if c['build'].startswith('eco12-')]
+        self.assertEqual({c['build'] for c in previous},{host['build'],sync['build']})
+        for c in previous:
             self.assertEqual((c['passed'],c['batches'],c['seeds'],c['reads'],c['cycles']),
                              (8,8,512,32768,169677))
             self.assertNotIn(c['build'],{j['build'] for j in data['attempts']})
+
+    def test_selector_proof_is_scoped_to_the_changed_directory(self):
+        data=portal.data(self.db)
+        layouts={r['build']:r for r in data['directoryRoutes']}
+        proof=next(r for r in data['directoryProofs'] if r['build']=='eco13-dir-sense')
+        build=layouts[proof['build']]
+        previous=layouts[proof['previous']]
+        self.assertEqual(previous['build'],'eco12-dir-host')
+        self.assertEqual(build['label'],'eco13-directory-sense')
+        self.assertNotEqual(previous['version'],build['version'])
+        self.assertNotEqual(previous['mapped_sha256'],build['mapped_sha256'])
+        def rtl(layout):
+            return {f['path']:f['sha256'] for f in data['files'] if f['version']==layout['version']}
+        old,new=rtl(previous),rtl(build)
+        self.assertEqual({k for k in old.keys()|new.keys() if old.get(k)!=new.get(k)},
+                         {'rtl/hbf/hbf_rd_dir.sv'})
+        self.assertEqual((proof['selector_inputs'],proof['directed_cases']),(98,128))
+        self.assertEqual((proof['controller_seeds'],proof['controller_reads']),(512,32768))
+        self.assertNotIn(build['build'],{j['build'] for j in data['attempts']})
+        expected={'np_idle','np_idle[7]','np_data','lr_void','wr_busy'}
+        for layout in (previous,build):
+            self.assertEqual({(p['port_group'],p['corner']) for p in data['directoryPaths'] if p['build']==layout['build']},
+                             {(group,corner) for group in expected for corner in ('SS','FF')})
+        gate=next(c for c in data['directoryController'] if c['build']==build['build'])
+        self.assertEqual((gate['passed'],gate['batches'],gate['seeds'],gate['cycles']),
+                         (8,8,proof['controller_seeds'],proof['controller_cycles']))
 
     def test_parent_restarts_and_fresh_placements_reuse_their_own_mapped_inputs(self):
         data=portal.data(self.db)
@@ -290,3 +318,4 @@ class ParentPortalTest(unittest.TestCase):
         self.assertIn('evidence/eco15/movement.json',wiki)
         self.assertIn('Retired and replaced',wiki)
         self.assertIn('[ECO12-full audit](VersionAudit.md)',wiki)
+        self.assertIn(f"covers {len(runs)} P&R attempts across {len({r['version'] for r in runs})} RTL versions",wiki)

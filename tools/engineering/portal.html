@@ -78,7 +78,7 @@ function versionPage(id){
  const baseline=isolated&&d.retryIsolation.find(r=>r.variant==='sdd');
  const from=original?.label||baseline?.label||local?.label||match?.previous_label||peer?.label||prior[v.label]||(v.origin==='commit'?(vs.find(x=>x.origin==='commit'&&x.id!==v.id)||v).label:v.label.startsWith('plane-')?(v.label==='plane-after'?'plane-before':'plane-after'):'onehot');
  $('panel').innerHTML=heading('RTL version history','Compare the exact inputs of two implementations. The comparison uses source paths and SHA-256. A build also records configuration and output identity.')+
- metrics([['Requirements',d.traces.length],['Builds',d.history.length],['ECO12 directory layouts',d.directoryRoutes.length],['Review decisions',d.decisions.length]])+
+ metrics([['Requirements',d.traces.length],['Builds',d.history.length],['Directory layout trials',d.directoryRoutes.length],['Review decisions',d.decisions.length]])+
  checkoutOverview()+
  card('Source comparison','<div class="bar">'+menu('left','Reference',options,from)+menu('right','Selected version',options,v.label)+'</div><div id="diff"></div>')+
  '<div id="runs"></div>'+card('Version catalog',table(['Version','Identity','Scope','Files','Base commit','Source digest'],vs.map(x=>[go('rtl',x.label),esc(x.origin),esc(x.scope),x.files,short(x.base_commit),short(x.files_sha256)])));
@@ -347,14 +347,33 @@ function controllerChecks(layouts){
   table(['Build','Batches passed','Seeds','Reads completed','Cycles','Evidence'],items.map(x=>[
    build(x.build),chip(x.passed+' / 8',x.passed!==x.batches?'bad':x.batches===8?'ok':'open'),fmt(x.seeds),fmt(x.reads),fmt(x.cycles),archiveFile(x.archive,x.evidence,'Report')]));
 }
+function directoryProofs(layouts){
+ const proofs=d.directoryProofs.filter(r=>layouts.some(x=>x.build===r.build));
+ return proofs.map(x=>{
+  const paths=d.directoryPaths.filter(p=>p.build===x.build);
+  const controls=d.directoryPaths.filter(p=>p.build===x.previous);
+  return '<h3>ECO13 · one-hot sense selection</h3>'+
+   '<p>'+build(x.build)+' changes the directory arbiter in '+build(x.previous)+'. The read plane is unchanged. The SAT proof compares one selector transition for all assignments of '+fmt(x.selector_inputs)+' input bits. Its scope ends at the selector.</p>'+
+   '<p>RTL simulation passed '+fmt(x.directed_cases)+' directed cases and '+fmt(x.controller_reads)+' modeled reads over '+fmt(x.controller_seeds)+' seeds in '+fmt(x.controller_cycles)+' cycles. These checks are separate from the routed netlist replay and add no FPGA coverage.</p>'+
+   '<p>'+link('wiki/DirectoryECO13.md','Trial results')+' · '+link('engineering/gds/eco13/sense/sense.patch','RTL change')+' · '+link('engineering/gds/eco13/sense/miter.sv','Formal comparison')+' · '+archiveFile(x.archive,x.proof,'Restore proof log')+'</p>'+
+   (paths.length?'<details><summary>Selected input paths at the 900 ps target</summary>'+
+    '<p>Each row compares worst setup slack within an input group. The slowest endpoint can change between layouts. Positive changes indicate more slack.</p>'+
+    table(['Input group','Corner','Previous (ps)','Selector (ps)','Change (ps)','Selector start','Selector end','Evidence'],paths.map(p=>{
+     const a=controls.find(q=>q.port_group===p.port_group&&q.corner===p.corner);
+     return [esc(p.port_group),esc(p.corner),slack(a?.setup_ps),slack(p.setup_ps),slack(a?p.setup_ps-a.setup_ps:null),
+      esc(p.startpoint),esc(p.endpoint),(a?archiveFile(a.archive,a.report,'Previous')+' · ':'')+archiveFile(p.archive,p.report,'Selector')];
+    }))+'</details>':'');
+ }).join('');
+}
 function directoryChecks(){
- return card('ECO12 · directory gate replay',
+ return card('Directory gate replay',
   '<p>Each standalone netlist ran four scenarios across 32 planes in simulation. These checks add no FPGA coverage.</p>'+
   directoryWarnings(d.directoryRoutes)+
   table(['Routed directory','RTL','Matched','Mismatched','Unknown'],d.directoryRoutes.map(r=>[
    build(r.build),go('rtl',r.label),gateMatches(r),violationCount(r.failures),violationCount(r.unknowns)]))+
   controllerChecks(d.directoryRoutes)+
-  '<p>'+link('wiki/DirectoryECO12.md','Replay conditions and timing results')+'</p>');
+  directoryProofs(d.directoryRoutes)+
+  '<p>'+link('wiki/DirectoryECO12.md','ECO12 replay conditions and timing results')+'</p>');
 }
 function directoryCard(layouts=d.directoryRoutes){
  if(!layouts.length)return '';
@@ -362,7 +381,7 @@ function directoryCard(layouts=d.directoryRoutes){
  const restarts=layouts.filter(x=>x.checkpoint);
  const replay=d.directoryReplay.filter(r=>ids.has(r.build));
  const total=key=>replay.reduce((n,r)=>n+r[key],0);
- return card('ECO12 · standalone read directories',
+ return card('Standalone read directories',
   '<p>The partial die keeps '+build(layouts[0].prior)+'. The table shows the worst slack across both corners at 900 ps. The gate replay covers the routed directory alone. Signoff remains open.</p>'+
   directoryWarnings(layouts)+
   table(['Build','RTL','Gate matches','900 ps timing','Mapped cells','Routed cells','Boundary and pins','Setup (ps)','Hold (ps)','Electrical','Router DRC','Connected','Deck markers','Wire markers','Archive'],
@@ -377,7 +396,7 @@ function directoryCard(layouts=d.directoryRoutes){
   '<details><summary>Boundary checks and layout evidence</summary>'+
   table(['Build','Outline','Matched pins','Matched stripes','Wire (µm)','Taps','Fillers','GDS SHA-256','Evidence'],
    layouts.map(r=>[build(r.build),r.boundary_match?'Matched':'Review',r.pins_matched+' / 396',r.stripes_matched+' / 64',
-    fmt(r.wire_um),fmt(r.taps),fmt(r.fillers),short(r.gds_sha256),link('wiki/evidence/eco12/directory/'+r.variant+'.json','Reports')]))+'</details>'+
+    fmt(r.wire_um),fmt(r.taps),fmt(r.fillers),short(r.gds_sha256),link('wiki/evidence/'+r.build.split('-')[0]+'/directory/'+r.variant+'.json','Reports')]))+'</details>'+
   '<details><summary>Target and relaxed timing on the same wires</summary><p>The 3000 ps diagnostic reuses the extracted parasitics. Only the 900 ps target counts for closure. Vectorless power estimates are provisional.</p>'+
   table(['Build','Period (ps)','Corner','Setup (ps)','Hold (ps)','Setup TNS (ps)','Hold TNS (ps)','Electrical','Provisional power (mW)'],
    corners.map(r=>[build(r.build),r.period_ps,esc(r.corner),slack(r.setup_ps),slack(r.hold_ps),fmt(r.setup_tns_ps),fmt(r.hold_tns_ps),violationCount(r.electrical),fmt(r.power_mw)+(r.power_converged?'':' · '+chip('Did not converge','open'))]))+'</details>'+
@@ -386,7 +405,8 @@ function directoryCard(layouts=d.directoryRoutes){
    table(['Build','Scenario','Matched','Mismatched','Unknown','Evidence'],replay.map(r=>[build(r.build),esc(r.scenario),
     r.cases-r.failures-r.unknowns,violationCount(r.failures),violationCount(r.unknowns),archiveFile(r.archive,r.log,'Replay log')]))+'</details>':'')+
   controllerChecks(layouts)+
-  '<p>'+link('wiki/DirectoryECO12.md','Directory trials and remaining work')+' · Router markers and independent deck markers come from separate checks.</p>');
+  directoryProofs(layouts)+
+  '<p>'+link('wiki/DirectoryECO12.md','ECO12 trials and remaining work')+' · Router markers and independent deck markers come from separate checks.</p>');
 }
 function adapterPathComparison(id){
  const paths=d.adapterPaths.filter(x=>x.experiment===id);
@@ -616,6 +636,7 @@ function revisionTrials(batch){
  const reused=paired.filter(x=>x.same_rtl&&x.same_netlist);
  const resumed=paired.filter(x=>x.restart_stage);
  const explanation=batch==='eco12'&&paired.length?card('Why ECO12 ran P&R again',
+  '<p>'+link('wiki/parent-runs.csv','The full history')+' covers '+fmt(d.parentRuns.length)+' parent P&R attempts across '+fmt(new Set(d.parentRuns.map(r=>r.version)).size)+' RTL versions. '+link('wiki/VersionAudit.md','Which versions feed the partial GDS?')+'</p>'+
   '<p>'+reused.length+' of '+paired.length+' parent comparisons reused their reference RTL and mapped netlist. '+resumed.length+' restarted from checkpoints. Open a build to compare its physical recipe, placement, timing and routing with its reference.</p>'+
   '<p>The '+go('build','kv260-host','KV-018 board image')+' used a changed read plane. The standalone directories below test that change and its controls separately from the parent runs.</p>'):'';
  return explanation+(batch==='eco12'?directoryCard():'')+

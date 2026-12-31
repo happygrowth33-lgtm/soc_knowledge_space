@@ -34,7 +34,8 @@ def verify(db):
                   'eng_adapter_stream', 'eng_adapter_extraction', 'eng_stream_digest',
                   'eng_directory_route', 'eng_directory_corner', 'eng_directory_replay',
                   'eng_adapter_tap', 'eng_adapter_rule', 'eng_adapter_tree', 'eng_adapter_path', 'eng_directory_restart',
-                  'eng_directory_controller', 'eng_adapter_hold',
+                  'eng_directory_controller', 'eng_adapter_hold', 'eng_directory_equivalence',
+                  'eng_directory_input_path',
                   'eng_eco11_regression', 'eng_eco11_failure', 'eng_eco11_plane_latency', 'eng_eco11_stress', 'eng_retry_isolation',
                   'rtl_file', 'rtl_requirement', 'rtl_build', 'rtl_version']
         tables.extend(row[0] for row in fresh.execute(

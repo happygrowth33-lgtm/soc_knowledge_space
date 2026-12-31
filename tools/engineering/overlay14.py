@@ -41,7 +41,7 @@ def check_coverage(c, gap, prior, assembly):
             == c['landed'] - c['macro_or_port_matches'], 'ECO14 pin or open-net attribution changed')
 
 
-def check_geometry(a, b, c, s, tips, spacing, reread):
+def check_geometry(a, b, c, s, tips, spacing, reread, *, allowed_layers=('M1', 'M4', 'M5')):
     """Recover via counts using the number of connections to each metal segment."""
     degrees = c['new_by_degree']
     branches = sum((int(k) - 2) * qty for k, qty in degrees.items())
@@ -61,7 +61,7 @@ def check_geometry(a, b, c, s, tips, spacing, reread):
         for metal in metals:
             segments[metal] += qty
     targets = c['target_layers']
-    require(set(targets) <= {'M1', 'M4', 'M5'} and sum(targets.values()) == c['new'],
+    require(set(targets) <= set(allowed_layers) and sum(targets.values()) == c['new'],
             'ECO14 pin layers changed')
     # Each segment has two ends. Each internal junction adds a via connection.
     # Subtract the actual leaf pins and cuts from below to recover the cuts above.

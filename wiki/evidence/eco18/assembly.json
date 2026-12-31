@@ -1,0 +1,200 @@
+{
+  "directory": "gds-slice0-fit",
+  "directory_sha256": "6d3e8e198ba0267bb18ea70f6e41b66120512d6e68f4a1083dc3757ec7fcd6be",
+  "directory_pins": 396,
+  "directory_stripes": 64,
+  "directory_positions": 64,
+  "file": "hbf_base_die_ECO18_partial.gds.gz",
+  "sha256": "cee8035907c0c0d7bfc34dc7166eebb3d26f1b5750ad8ac94d944d2f14dc32f5",
+  "bytes": 204677953,
+  "base": "dc79d77dcebe31d557b7b97396bf87caa074f7b26aaf38577cad4b2872dbc174",
+  "reader": "KLayout 0.30.4-1",
+  "top": "hbf_base_die",
+  "cells": 1540,
+  "channels": 16,
+  "upper_nets": 54008,
+  "straight": 13113,
+  "remaining": 5134,
+  "previously_abstract": 11234,
+  "upper_std_cells": 27377,
+  "retained_blocks": 6,
+  "read_reparented": 12,
+  "signal_pins": 19879,
+  "new_std_cells": 229619,
+  "new_sram_instances": 71,
+  "new_sram_types": 8,
+  "planned_power_stripes": 496,
+  "physical_stripes": 498,
+  "parents": [
+    {
+      "tag": "adapter",
+      "block": "ucie_adapter_wrap",
+      "arm": "repair",
+      "stage": "routed",
+      "signal_pins": 8631,
+      "physical_stripes": 202,
+      "power_shapes": {
+        "VDD": 101,
+        "VSS": 101
+      },
+      "std_cells": 72694,
+      "sram_instances": 16,
+      "read_children": [],
+      "components": 72710,
+      "source_def": "d41089fb9e66b326fc6a460c9b6a920ebbf2aaba5cbbf59d0fec669513d5b120",
+      "sha256": "bfb789c3340fb1d9b47fe18637234f4e338b072821936ae982373d42a420825a",
+      "width": 435.456,
+      "height": 86.4,
+      "period_ps": 950
+    },
+    {
+      "tag": "data",
+      "block": "hbf_dat",
+      "arm": "runs/branch20_banks",
+      "stage": "cts",
+      "signal_pins": 4421,
+      "physical_stripes": 97,
+      "power_shapes": {
+        "VDD": 48,
+        "VSS": 48
+      },
+      "std_cells": 88712,
+      "sram_instances": 11,
+      "read_children": [],
+      "components": 88723,
+      "source_def": "30b01a8d54cfc20e0abe2d8d36bf7e8f2b8924ca00ba855d5b1891155c6d2357",
+      "sha256": "e563e67d44d54bf02e9b1e645177f38c1412b08343708e39348333e58d4a991c",
+      "width": 209.952,
+      "height": 803.52,
+      "period_ps": 1000
+    },
+    {
+      "tag": "read",
+      "block": "hbf_rd_core",
+      "arm": "runs/branch20_banks",
+      "stage": "cts",
+      "signal_pins": 6827,
+      "physical_stripes": 199,
+      "power_shapes": {
+        "VDD": 99,
+        "VSS": 99
+      },
+      "std_cells": 68213,
+      "sram_instances": 44,
+      "read_children": [
+        [
+          "hbf_rd_port",
+          1294272,
+          6804864
+        ],
+        [
+          "hbf_rd_port",
+          864000,
+          6804864
+        ],
+        [
+          "hbf_rd_dir",
+          902016,
+          6390144
+        ],
+        [
+          "hbf_rd_dir",
+          1332288,
+          6390144
+        ],
+        [
+          "hbf_rd_port",
+          433728,
+          6804864
+        ],
+        [
+          "hbf_rd_port",
+          3456,
+          6804864
+        ],
+        [
+          "hbf_rd_dir",
+          41472,
+          6390144
+        ],
+        [
+          "hbf_rd_dir",
+          471744,
+          6390144
+        ],
+        [
+          "hbf_ecc_dec",
+          3456,
+          43200
+        ],
+        [
+          "hbf_ecc_dec",
+          433728,
+          43200
+        ],
+        [
+          "hbf_ecc_dec",
+          864000,
+          43200
+        ],
+        [
+          "hbf_ecc_dec",
+          1294272,
+          43200
+        ]
+      ],
+      "components": 68269,
+      "source_def": "c9b1daed0a84aeb2a8d058399bb7dc02e7727d7b92eff669aca6ad8ddb16252f",
+      "sha256": "614ddf20de601cf7cb74fe6ea44bf7703d8191d30f2723abb4b1f2d8873826ac",
+      "width": 430.272,
+      "height": 1900.8,
+      "period_ps": 1000
+    }
+  ],
+  "unresolved": 0,
+  "fully_routed": false,
+  "signoff": false,
+  "added": 343,
+  "drawn": 48874,
+  "added_vias": 2098,
+  "boxes": {
+    "19": 357,
+    "21": 357,
+    "20": 1071,
+    "25": 357,
+    "30": 1425,
+    "35": 534,
+    "40": 1329,
+    "45": 352,
+    "50": 1365,
+    "55": 498,
+    "60": 747
+  },
+  "overlay": "hbf_channel_added_ECO18",
+  "def_sha256": "26a996258aa4c6c80b33b5596352d40e88f8fbbaa774143b7a304b49d6955177",
+  "additions_sha256": "fc91d8c60a766aa4cb4ff58813e2cb848aa97a8f9145456a9261b839f8e68a7a",
+  "overlay_xor_dbu2": 0,
+  "port_contacts": 0,
+  "retained_overlay": "hbf_channel_ECO12_retained_ECO18",
+  "retired": 14,
+  "retired_boxes": {
+    "19": 14,
+    "20": 42,
+    "21": 14,
+    "25": 14,
+    "30": 42,
+    "35": 14,
+    "40": 42,
+    "45": 14,
+    "50": 28
+  },
+  "retired_vias": 56,
+  "retired_port_contacts": 0,
+  "retired_macro_contacts": {
+    "u_channel.u_dat": 7,
+    "u_channel.u_rd": 7
+  },
+  "removed_sha256": "8916a01031ba9b3dfb91f522a2299384885f720713266a660741f1edf872b8d0",
+  "inserted": 357,
+  "replacement_xor_dbu2": 0
+}

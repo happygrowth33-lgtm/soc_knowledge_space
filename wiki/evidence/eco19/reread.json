@@ -1,0 +1,62 @@
+{
+  "sha256": "77ce93c03feacfb5a0b2d9f9a00932e17b1aeb3b4825e3c04465670a2815128c",
+  "additions_sha256": "969e68cff5bc4f5e99fbfcd3bf27b9a1a07be27059dee5584f78151bb7b87337",
+  "prior_via12_arrays": 13001,
+  "checks": {
+    "19": {
+      "extra_dbu2": 0,
+      "missing_dbu2": 0,
+      "overlap_original_def_dbu2": 0
+    },
+    "21": {
+      "extra_dbu2": 0,
+      "missing_dbu2": 0,
+      "overlap_original_def_dbu2": 0
+    },
+    "20": {
+      "extra_dbu2": 0,
+      "missing_dbu2": 0,
+      "overlap_original_def_dbu2": 0
+    },
+    "25": {
+      "extra_dbu2": 0,
+      "missing_dbu2": 0,
+      "overlap_original_def_dbu2": 0
+    },
+    "30": {
+      "extra_dbu2": 0,
+      "missing_dbu2": 0,
+      "overlap_original_def_dbu2": 0
+    },
+    "35": {
+      "extra_dbu2": 0,
+      "missing_dbu2": 0,
+      "overlap_original_def_dbu2": 0
+    },
+    "40": {
+      "extra_dbu2": 0,
+      "missing_dbu2": 0,
+      "overlap_original_def_dbu2": 0
+    },
+    "45": {
+      "extra_dbu2": 0,
+      "missing_dbu2": 0,
+      "overlap_original_def_dbu2": 0
+    },
+    "50": {
+      "extra_dbu2": 0,
+      "missing_dbu2": 0,
+      "overlap_original_def_dbu2": 0
+    },
+    "55": {
+      "extra_dbu2": 0,
+      "missing_dbu2": 0,
+      "overlap_original_def_dbu2": 0
+    },
+    "60": {
+      "extra_dbu2": 0,
+      "missing_dbu2": 0,
+      "overlap_original_def_dbu2": 0
+    }
+  }
+}

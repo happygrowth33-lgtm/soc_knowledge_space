@@ -1,0 +1,1773 @@
+{
+  "blocked_pin_masters": {
+    "AOI21xp33_ASAP7_75t_R:A1": 143,
+    "AOI21xp33_ASAP7_75t_R:B": 128,
+    "BUFx2_ASAP7_75t_R:A": 130,
+    "BUFx8_ASAP7_75t_R:A": 202,
+    "BUFx8_ASAP7_75t_R:Y": 488,
+    "DFFASRHQNx1_ASAP7_75t_R:RESETN": 304,
+    "DFFASRHQNx1_ASAP7_75t_R:SETN": 304,
+    "INVx1_ASAP7_75t_R:A": 116,
+    "NAND2xp33_ASAP7_75t_R:A": 74,
+    "NAND2xp33_ASAP7_75t_R:B": 251,
+    "NOR2xp33_ASAP7_75t_R:B": 82,
+    "OAI21xp33_ASAP7_75t_R:A1": 83,
+    "OAI21xp33_ASAP7_75t_R:A2": 461,
+    "OAI21xp33_ASAP7_75t_R:B": 137,
+    "OAI221xp5_ASAP7_75t_R:B1": 127
+  },
+  "blockers": {
+    "fixed": 608,
+    "single_owner_available": 4048
+  },
+  "cell_selective_estimates": {
+    "1": 52,
+    "16": 204,
+    "32": 286,
+    "4": 117,
+    "64": 413,
+    "8": 150,
+    "80": 452
+  },
+  "cell_selective_move": [
+    {
+      "blocker": "net7860",
+      "degree": 2,
+      "eco": 11,
+      "max_m2_nm": 21240,
+      "now_eligible": 52,
+      "pins": 55,
+      "sample": [
+        "net5121",
+        [
+          "wire5121",
+          "Y"
+        ],
+        [
+          568539,
+          1787247
+        ]
+      ]
+    },
+    {
+      "blocker": "net7752",
+      "degree": 2,
+      "eco": 11,
+      "max_m2_nm": 16416,
+      "now_eligible": 96,
+      "pins": 45,
+      "sample": [
+        "net7328",
+        [
+          "wire9632",
+          "Y"
+        ],
+        [
+          579879,
+          1786635
+        ]
+      ]
+    },
+    {
+      "blocker": "net9810",
+      "degree": 2,
+      "eco": 11,
+      "max_m2_nm": 69552,
+      "now_eligible": 107,
+      "pins": 12,
+      "sample": [
+        "net9603",
+        [
+          "wire11907",
+          "Y"
+        ],
+        [
+          353943,
+          81963
+        ]
+      ]
+    },
+    {
+      "blocker": "_03004_",
+      "degree": 2,
+      "eco": 11,
+      "max_m2_nm": 2574,
+      "now_eligible": 117,
+      "pins": 17,
+      "sample": [
+        "_03000_",
+        [
+          "_18606_",
+          "A1"
+        ],
+        [
+          542565,
+          2085021
+        ]
+      ]
+    },
+    {
+      "blocker": "net9852",
+      "degree": 2,
+      "eco": 11,
+      "max_m2_nm": 69714,
+      "now_eligible": 126,
+      "pins": 9,
+      "sample": [
+        "net9755",
+        [
+          "wire12059",
+          "Y"
+        ],
+        [
+          373221,
+          82503
+        ]
+      ]
+    },
+    {
+      "blocker": "net2307",
+      "degree": 2,
+      "eco": 11,
+      "max_m2_nm": 2682,
+      "now_eligible": 134,
+      "pins": 10,
+      "sample": [
+        "net2311",
+        [
+          "_17837_",
+          "B"
+        ],
+        [
+          607905,
+          1038069
+        ]
+      ]
+    },
+    {
+      "blocker": "net7928",
+      "degree": 2,
+      "eco": 11,
+      "max_m2_nm": 23076,
+      "now_eligible": 142,
+      "pins": 9,
+      "sample": [
+        "net1680",
+        [
+          "wire1680",
+          "Y"
+        ],
+        [
+          565353,
+          1634391
+        ]
+      ]
+    },
+    {
+      "blocker": "net9626",
+      "degree": 2,
+      "eco": 11,
+      "max_m2_nm": 69066,
+      "now_eligible": 150,
+      "pins": 8,
+      "sample": [
+        "net9613",
+        [
+          "wire11917",
+          "Y"
+        ],
+        [
+          337635,
+          81117
+        ]
+      ]
+    },
+    {
+      "blocker": "net183",
+      "degree": 2,
+      "eco": 11,
+      "max_m2_nm": 13932,
+      "now_eligible": 157,
+      "pins": 10,
+      "sample": [
+        "_02385_",
+        [
+          "_20222_",
+          "B2"
+        ],
+        [
+          482409,
+          2400651
+        ]
+      ]
+    },
+    {
+      "blocker": "net93",
+      "degree": 2,
+      "eco": 11,
+      "max_m2_nm": 8604,
+      "now_eligible": 164,
+      "pins": 9,
+      "sample": [
+        "_00078_",
+        [
+          "_16444_",
+          "B"
+        ],
+        [
+          486999,
+          2388339
+        ]
+      ]
+    },
+    {
+      "blocker": "net9778",
+      "degree": 2,
+      "eco": 11,
+      "max_m2_nm": 69606,
+      "now_eligible": 171,
+      "pins": 8,
+      "sample": [
+        "net9741",
+        [
+          "wire12045",
+          "Y"
+        ],
+        [
+          360855,
+          82197
+        ]
+      ]
+    },
+    {
+      "blocker": "net9724",
+      "degree": 2,
+      "eco": 11,
+      "max_m2_nm": 69210,
+      "now_eligible": 178,
+      "pins": 8,
+      "sample": [
+        "net9617",
+        [
+          "wire11921",
+          "Y"
+        ],
+        [
+          351729,
+          81693
+        ]
+      ]
+    },
+    {
+      "blocker": "net9648",
+      "degree": 2,
+      "eco": 11,
+      "max_m2_nm": 134712,
+      "now_eligible": 185,
+      "pins": 7,
+      "sample": [
+        "net9430",
+        [
+          "wire11734",
+          "Y"
+        ],
+        [
+          308853,
+          26541
+        ]
+      ]
+    },
+    {
+      "blocker": "net9732",
+      "degree": 2,
+      "eco": 11,
+      "max_m2_nm": 69696,
+      "now_eligible": 192,
+      "pins": 7,
+      "sample": [
+        "net9753",
+        [
+          "wire12057",
+          "Y"
+        ],
+        [
+          373545,
+          82737
+        ]
+      ]
+    },
+    {
+      "blocker": "_05822_",
+      "degree": 2,
+      "eco": 11,
+      "max_m2_nm": 1674,
+      "now_eligible": 198,
+      "pins": 10,
+      "sample": [
+        "_00086_",
+        [
+          "_16459_",
+          "B"
+        ],
+        [
+          489105,
+          2388033
+        ]
+      ]
+    },
+    {
+      "blocker": "_06381_",
+      "degree": 2,
+      "eco": 11,
+      "max_m2_nm": 1791,
+      "now_eligible": 204,
+      "pins": 9,
+      "sample": [
+        "_00145_",
+        [
+          "wire10575",
+          "A"
+        ],
+        [
+          500445,
+          2387799
+        ]
+      ]
+    },
+    {
+      "blocker": "_08717_",
+      "degree": 2,
+      "eco": 11,
+      "max_m2_nm": 2034,
+      "now_eligible": 210,
+      "pins": 7,
+      "sample": [
+        "_00317_",
+        [
+          "_16289_",
+          "A1"
+        ],
+        [
+          517995,
+          2085057
+        ]
+      ]
+    },
+    {
+      "blocker": "_08924_",
+      "degree": 2,
+      "eco": 11,
+      "max_m2_nm": 2628,
+      "now_eligible": 216,
+      "pins": 7,
+      "sample": [
+        "_00138_",
+        [
+          "_20291_",
+          "A1"
+        ],
+        [
+          494181,
+          2390193
+        ]
+      ]
+    },
+    {
+      "blocker": "_09621_",
+      "degree": 2,
+      "eco": 11,
+      "max_m2_nm": 4986,
+      "now_eligible": 221,
+      "pins": 28,
+      "sample": [
+        "_06184_",
+        [
+          "_19637_",
+          "A2"
+        ],
+        [
+          452277,
+          2410173
+        ]
+      ]
+    },
+    {
+      "blocker": "clknet_7_78_0_lclk_regs",
+      "degree": 2,
+      "eco": 11,
+      "max_m2_nm": 21600,
+      "now_eligible": 226,
+      "pins": 15,
+      "sample": [
+        "_00043_",
+        [
+          "_20763_",
+          "A1"
+        ],
+        [
+          489159,
+          2387421
+        ]
+      ]
+    },
+    {
+      "blocker": "_09413_",
+      "degree": 2,
+      "eco": 11,
+      "max_m2_nm": 3114,
+      "now_eligible": 231,
+      "pins": 13,
+      "sample": [
+        "_09610_",
+        [
+          "_21952_",
+          "B2"
+        ],
+        [
+          449901,
+          2408517
+        ]
+      ]
+    },
+    {
+      "blocker": "_02992_",
+      "degree": 2,
+      "eco": 11,
+      "max_m2_nm": 3042,
+      "now_eligible": 236,
+      "pins": 12,
+      "sample": [
+        "_02955_",
+        [
+          "_18517_",
+          "A1"
+        ],
+        [
+          536787,
+          2085291
+        ]
+      ]
+    },
+    {
+      "blocker": "_06202_",
+      "degree": 2,
+      "eco": 11,
+      "max_m2_nm": 4968,
+      "now_eligible": 241,
+      "pins": 12,
+      "sample": [
+        "_06148_",
+        [
+          "_19756_",
+          "A2"
+        ],
+        [
+          448281,
+          2410911
+        ]
+      ]
+    },
+    {
+      "blocker": "_08705_",
+      "degree": 2,
+      "eco": 11,
+      "max_m2_nm": 1170,
+      "now_eligible": 246,
+      "pins": 11,
+      "sample": [
+        "_02947_",
+        [
+          "_18501_",
+          "A1"
+        ],
+        [
+          531765,
+          2085093
+        ]
+      ]
+    },
+    {
+      "blocker": "net2779",
+      "degree": 2,
+      "eco": 11,
+      "max_m2_nm": 5436,
+      "now_eligible": 251,
+      "pins": 11,
+      "sample": [
+        "_00024_[41]",
+        [
+          "load_slew1732",
+          "A"
+        ],
+        [
+          591273,
+          1038771
+        ]
+      ]
+    },
+    {
+      "blocker": "clknet_7_118_0_lclk_regs",
+      "degree": 2,
+      "eco": 11,
+      "max_m2_nm": 15282,
+      "now_eligible": 256,
+      "pins": 9,
+      "sample": [
+        "_07601_",
+        [
+          "_16400_",
+          "Y"
+        ],
+        [
+          500121,
+          2387223
+        ]
+      ]
+    },
+    {
+      "blocker": "_04796_",
+      "degree": 2,
+      "eco": 11,
+      "max_m2_nm": 3510,
+      "now_eligible": 261,
+      "pins": 8,
+      "sample": [
+        "_00024_[33]",
+        [
+          "load_slew1740",
+          "A"
+        ],
+        [
+          590409,
+          1038537
+        ]
+      ]
+    },
+    {
+      "blocker": "net2730",
+      "degree": 2,
+      "eco": 11,
+      "max_m2_nm": 12852,
+      "now_eligible": 266,
+      "pins": 8,
+      "sample": [
+        "net2773",
+        [
+          "wire2773",
+          "Y"
+        ],
+        [
+          581607,
+          1067733
+        ]
+      ]
+    },
+    {
+      "blocker": "_10136_",
+      "degree": 2,
+      "eco": 11,
+      "max_m2_nm": 2052,
+      "now_eligible": 271,
+      "pins": 6,
+      "sample": [
+        "_02376_",
+        [
+          "_20171_",
+          "B2"
+        ],
+        [
+          498285,
+          2403729
+        ]
+      ]
+    },
+    {
+      "blocker": "clknet_7_32_0_lclk_regs",
+      "degree": 2,
+      "eco": 11,
+      "max_m2_nm": 31950,
+      "now_eligible": 276,
+      "pins": 6,
+      "sample": [
+        "net2918",
+        [
+          "wire2918",
+          "Y"
+        ],
+        [
+          565947,
+          1106649
+        ]
+      ]
+    },
+    {
+      "blocker": "net2341",
+      "degree": 2,
+      "eco": 11,
+      "max_m2_nm": 2088,
+      "now_eligible": 281,
+      "pins": 6,
+      "sample": [
+        "net2346",
+        [
+          "_17789_",
+          "B"
+        ],
+        [
+          604233,
+          1037727
+        ]
+      ]
+    },
+    {
+      "blocker": "net7804",
+      "degree": 2,
+      "eco": 11,
+      "max_m2_nm": 18216,
+      "now_eligible": 286,
+      "pins": 5,
+      "sample": [
+        "net7312",
+        [
+          "wire9616",
+          "Y"
+        ],
+        [
+          580149,
+          1787517
+        ]
+      ]
+    },
+    {
+      "blocker": "net7853",
+      "degree": 2,
+      "eco": 11,
+      "max_m2_nm": 10206,
+      "now_eligible": 291,
+      "pins": 5,
+      "sample": [
+        "net7133",
+        [
+          "_17696_",
+          "B"
+        ],
+        [
+          591759,
+          1082889
+        ]
+      ]
+    },
+    {
+      "blocker": "net9638",
+      "degree": 2,
+      "eco": 11,
+      "max_m2_nm": 136638,
+      "now_eligible": 296,
+      "pins": 5,
+      "sample": [
+        "net9443",
+        [
+          "wire11747",
+          "Y"
+        ],
+        [
+          307503,
+          26775
+        ]
+      ]
+    },
+    {
+      "blocker": "_09494_",
+      "degree": 2,
+      "eco": 11,
+      "max_m2_nm": 3492,
+      "now_eligible": 300,
+      "pins": 16,
+      "sample": [
+        "_09579_",
+        [
+          "_21934_",
+          "B2"
+        ],
+        [
+          452277,
+          2413989
+        ]
+      ]
+    },
+    {
+      "blocker": "_09476_",
+      "degree": 2,
+      "eco": 11,
+      "max_m2_nm": 2898,
+      "now_eligible": 304,
+      "pins": 12,
+      "sample": [
+        "_06187_",
+        [
+          "_21897_",
+          "B"
+        ],
+        [
+          451197,
+          2411487
+        ]
+      ]
+    },
+    {
+      "blocker": "_06201_",
+      "degree": 2,
+      "eco": 11,
+      "max_m2_nm": 2628,
+      "now_eligible": 308,
+      "pins": 8,
+      "sample": [
+        "_09491_",
+        [
+          "_21880_",
+          "A1"
+        ],
+        [
+          450387,
+          2411253
+        ]
+      ]
+    },
+    {
+      "blocker": "_09568_",
+      "degree": 2,
+      "eco": 11,
+      "max_m2_nm": 4932,
+      "now_eligible": 312,
+      "pins": 15,
+      "sample": [
+        "_09466_",
+        [
+          "_21863_",
+          "B2"
+        ],
+        [
+          451035,
+          2411829
+        ]
+      ]
+    },
+    {
+      "blocker": "_09667_",
+      "degree": 2,
+      "eco": 11,
+      "max_m2_nm": 3888,
+      "now_eligible": 316,
+      "pins": 12,
+      "sample": [
+        "_09624_",
+        [
+          "_21963_",
+          "A1"
+        ],
+        [
+          455463,
+          2407509
+        ]
+      ]
+    },
+    {
+      "blocker": "_09730_",
+      "degree": 2,
+      "eco": 11,
+      "max_m2_nm": 8550,
+      "now_eligible": 320,
+      "pins": 8,
+      "sample": [
+        "_09572_",
+        [
+          "_21932_",
+          "A1"
+        ],
+        [
+          460971,
+          2407779
+        ]
+      ]
+    },
+    {
+      "blocker": "_11426_",
+      "degree": 2,
+      "eco": 11,
+      "max_m2_nm": 1674,
+      "now_eligible": 324,
+      "pins": 8,
+      "sample": [
+        "_09681_",
+        [
+          "_21993_",
+          "B2"
+        ],
+        [
+          449469,
+          2408823
+        ]
+      ]
+    },
+    {
+      "blocker": "_07820_",
+      "degree": 2,
+      "eco": 11,
+      "max_m2_nm": 954,
+      "now_eligible": 328,
+      "pins": 7,
+      "sample": [
+        "net5650",
+        [
+          "_17568_",
+          "A"
+        ],
+        [
+          582633,
+          1083627
+        ]
+      ]
+    },
+    {
+      "blocker": "_09766_",
+      "degree": 2,
+      "eco": 11,
+      "max_m2_nm": 1080,
+      "now_eligible": 332,
+      "pins": 7,
+      "sample": [
+        "_09610_",
+        [
+          "_19820_",
+          "A2"
+        ],
+        [
+          451467,
+          2410677
+        ]
+      ]
+    },
+    {
+      "blocker": "_02698_",
+      "degree": 2,
+      "eco": 11,
+      "max_m2_nm": 16650,
+      "now_eligible": 336,
+      "pins": 6,
+      "sample": [
+        "a_lp_cfg[6]",
+        [
+          "_15335_",
+          "A"
+        ],
+        [
+          457083,
+          2433321
+        ]
+      ]
+    },
+    {
+      "blocker": "_04819_",
+      "degree": 2,
+      "eco": 11,
+      "max_m2_nm": 4248,
+      "now_eligible": 340,
+      "pins": 6,
+      "sample": [
+        "_01139_",
+        [
+          "_17289_",
+          "A1"
+        ],
+        [
+          593595,
+          1040391
+        ]
+      ]
+    },
+    {
+      "blocker": "net2785",
+      "degree": 2,
+      "eco": 11,
+      "max_m2_nm": 5364,
+      "now_eligible": 345,
+      "pins": 8,
+      "sample": [
+        "_00024_[39]",
+        [
+          "load_slew1734",
+          "A"
+        ],
+        [
+          591165,
+          1040769
+        ]
+      ]
+    },
+    {
+      "blocker": "_09093_",
+      "degree": 2,
+      "eco": 11,
+      "max_m2_nm": 5382,
+      "now_eligible": 349,
+      "pins": 6,
+      "sample": [
+        "_01901_",
+        [
+          "_15440_",
+          "A1"
+        ],
+        [
+          480087,
+          2449251
+        ]
+      ]
+    },
+    {
+      "blocker": "net26",
+      "degree": 2,
+      "eco": 11,
+      "max_m2_nm": 12330,
+      "now_eligible": 353,
+      "pins": 6,
+      "sample": [
+        "_00053_",
+        [
+          "_20786_",
+          "A1"
+        ],
+        [
+          487485,
+          2391741
+        ]
+      ]
+    },
+    {
+      "blocker": "_07625_",
+      "degree": 2,
+      "eco": 11,
+      "max_m2_nm": 2034,
+      "now_eligible": 357,
+      "pins": 7,
+      "sample": [
+        "_00053_",
+        [
+          "_20431_",
+          "A1"
+        ],
+        [
+          493101,
+          2389041
+        ]
+      ]
+    },
+    {
+      "blocker": "_11271_",
+      "degree": 2,
+      "eco": 11,
+      "max_m2_nm": 7614,
+      "now_eligible": 361,
+      "pins": 5,
+      "sample": [
+        "_10141_",
+        [
+          "_21805_",
+          "B2"
+        ],
+        [
+          488619,
+          2403423
+        ]
+      ]
+    },
+    {
+      "blocker": "_11321_",
+      "degree": 2,
+      "eco": 11,
+      "max_m2_nm": 1728,
+      "now_eligible": 365,
+      "pins": 5,
+      "sample": [
+        "_09471_",
+        [
+          "_21871_",
+          "A1"
+        ],
+        [
+          453141,
+          2412099
+        ]
+      ]
+    },
+    {
+      "blocker": "net1643",
+      "degree": 2,
+      "eco": 11,
+      "max_m2_nm": 1512,
+      "now_eligible": 369,
+      "pins": 5,
+      "sample": [
+        "_00592_",
+        [
+          "_18389_",
+          "A1"
+        ],
+        [
+          547911,
+          1786671
+        ]
+      ]
+    },
+    {
+      "blocker": "net230",
+      "degree": 2,
+      "eco": 11,
+      "max_m2_nm": 1098,
+      "now_eligible": 373,
+      "pins": 5,
+      "sample": [
+        "_00148_",
+        [
+          "_18317_",
+          "A"
+        ],
+        [
+          629019,
+          2252961
+        ]
+      ]
+    },
+    {
+      "blocker": "net2584",
+      "degree": 2,
+      "eco": 11,
+      "max_m2_nm": 3492,
+      "now_eligible": 377,
+      "pins": 5,
+      "sample": [
+        "net2543",
+        [
+          "wire2543",
+          "Y"
+        ],
+        [
+          583281,
+          1070127
+        ]
+      ]
+    },
+    {
+      "blocker": "_05377_",
+      "degree": 2,
+      "eco": 11,
+      "max_m2_nm": 846,
+      "now_eligible": 381,
+      "pins": 4,
+      "sample": [
+        "_00596_",
+        [
+          "_18381_",
+          "A1"
+        ],
+        [
+          544941,
+          1787823
+        ]
+      ]
+    },
+    {
+      "blocker": "_09743_",
+      "degree": 2,
+      "eco": 11,
+      "max_m2_nm": 17676,
+      "now_eligible": 385,
+      "pins": 4,
+      "sample": [
+        "_02182_",
+        [
+          "_14861_",
+          "A1"
+        ],
+        [
+          473661,
+          2408589
+        ]
+      ]
+    },
+    {
+      "blocker": "_11226_",
+      "degree": 2,
+      "eco": 11,
+      "max_m2_nm": 216,
+      "now_eligible": 389,
+      "pins": 4,
+      "sample": [
+        "_02614_",
+        [
+          "wire10887",
+          "A"
+        ],
+        [
+          486513,
+          2449629
+        ]
+      ]
+    },
+    {
+      "blocker": "_11286_",
+      "degree": 2,
+      "eco": 11,
+      "max_m2_nm": 7596,
+      "now_eligible": 393,
+      "pins": 4,
+      "sample": [
+        "_10268_",
+        [
+          "_20893_",
+          "B"
+        ],
+        [
+          487539,
+          2396943
+        ]
+      ]
+    },
+    {
+      "blocker": "net2708",
+      "degree": 2,
+      "eco": 11,
+      "max_m2_nm": 3096,
+      "now_eligible": 397,
+      "pins": 4,
+      "sample": [
+        "net2643",
+        [
+          "wire2643",
+          "Y"
+        ],
+        [
+          582201,
+          1065501
+        ]
+      ]
+    },
+    {
+      "blocker": "net2814",
+      "degree": 2,
+      "eco": 11,
+      "max_m2_nm": 12042,
+      "now_eligible": 401,
+      "pins": 4,
+      "sample": [
+        "net1751",
+        [
+          "_16569_",
+          "B"
+        ],
+        [
+          587439,
+          1086633
+        ]
+      ]
+    },
+    {
+      "blocker": "_09661_",
+      "degree": 2,
+      "eco": 11,
+      "max_m2_nm": 4518,
+      "now_eligible": 404,
+      "pins": 10,
+      "sample": [
+        "net1330",
+        [
+          "_22006_",
+          "A2"
+        ],
+        [
+          447957,
+          2409291
+        ]
+      ]
+    },
+    {
+      "blocker": "_04311_",
+      "degree": 2,
+      "eco": 11,
+      "max_m2_nm": 2826,
+      "now_eligible": 407,
+      "pins": 6,
+      "sample": [
+        "_01835_",
+        [
+          "_21650_",
+          "B2"
+        ],
+        [
+          485973,
+          2436669
+        ]
+      ]
+    },
+    {
+      "blocker": "_09414_",
+      "degree": 2,
+      "eco": 11,
+      "max_m2_nm": 3564,
+      "now_eligible": 410,
+      "pins": 6,
+      "sample": [
+        "_09717_",
+        [
+          "_19935_",
+          "B2"
+        ],
+        [
+          453789,
+          2408553
+        ]
+      ]
+    },
+    {
+      "blocker": "_10078_",
+      "degree": 2,
+      "eco": 11,
+      "max_m2_nm": 1584,
+      "now_eligible": 413,
+      "pins": 6,
+      "sample": [
+        "_02399_",
+        [
+          "_20357_",
+          "B2"
+        ],
+        [
+          471123,
+          2394243
+        ]
+      ]
+    },
+    {
+      "blocker": "net1317",
+      "degree": 2,
+      "eco": 11,
+      "max_m2_nm": 4770,
+      "now_eligible": 416,
+      "pins": 6,
+      "sample": [
+        "_10343_",
+        [
+          "_20752_",
+          "A2"
+        ],
+        [
+          480357,
+          2395827
+        ]
+      ]
+    },
+    {
+      "blocker": "net190",
+      "degree": 2,
+      "eco": 11,
+      "max_m2_nm": 19566,
+      "now_eligible": 419,
+      "pins": 4,
+      "sample": [
+        "_00151_",
+        [
+          "_19640_",
+          "A1"
+        ],
+        [
+          487485,
+          2387961
+        ]
+      ]
+    },
+    {
+      "blocker": "_09637_",
+      "degree": 2,
+      "eco": 11,
+      "max_m2_nm": 6948,
+      "now_eligible": 421,
+      "pins": 11,
+      "sample": [
+        "net1336",
+        [
+          "_21869_",
+          "A3"
+        ],
+        [
+          451413,
+          2412873
+        ]
+      ]
+    },
+    {
+      "blocker": "_11316_",
+      "degree": 2,
+      "eco": 11,
+      "max_m2_nm": 4932,
+      "now_eligible": 423,
+      "pins": 10,
+      "sample": [
+        "_09452_",
+        [
+          "_21856_",
+          "B2"
+        ],
+        [
+          448227,
+          2406321
+        ]
+      ]
+    },
+    {
+      "blocker": "_09445_",
+      "degree": 2,
+      "eco": 11,
+      "max_m2_nm": 4086,
+      "now_eligible": 426,
+      "pins": 6,
+      "sample": [
+        "_09459_",
+        [
+          "_21867_",
+          "B2"
+        ],
+        [
+          452277,
+          2406861
+        ]
+      ]
+    },
+    {
+      "blocker": "_09554_",
+      "degree": 2,
+      "eco": 11,
+      "max_m2_nm": 6840,
+      "now_eligible": 429,
+      "pins": 8,
+      "sample": [
+        "_09459_",
+        [
+          "_19655_",
+          "B"
+        ],
+        [
+          453897,
+          2412369
+        ]
+      ]
+    },
+    {
+      "blocker": "_11421_",
+      "degree": 2,
+      "eco": 11,
+      "max_m2_nm": 2178,
+      "now_eligible": 432,
+      "pins": 6,
+      "sample": [
+        "_09668_",
+        [
+          "_21987_",
+          "B2"
+        ],
+        [
+          449145,
+          2409057
+        ]
+      ]
+    },
+    {
+      "blocker": "_09657_",
+      "degree": 2,
+      "eco": 11,
+      "max_m2_nm": 1764,
+      "now_eligible": 434,
+      "pins": 9,
+      "sample": [
+        "_09672_",
+        [
+          "_19887_",
+          "A2"
+        ],
+        [
+          454815,
+          2412567
+        ]
+      ]
+    },
+    {
+      "blocker": "_09504_",
+      "degree": 2,
+      "eco": 11,
+      "max_m2_nm": 3492,
+      "now_eligible": 437,
+      "pins": 8,
+      "sample": [
+        "n_seq[9]",
+        [
+          "_19726_",
+          "C"
+        ],
+        [
+          448767,
+          2415879
+        ]
+      ]
+    },
+    {
+      "blocker": "net179",
+      "degree": 2,
+      "eco": 11,
+      "max_m2_nm": 2376,
+      "now_eligible": 439,
+      "pins": 9,
+      "sample": [
+        "_00102_",
+        [
+          "_16468_",
+          "B"
+        ],
+        [
+          484839,
+          2395287
+        ]
+      ]
+    },
+    {
+      "blocker": "net809",
+      "degree": 2,
+      "eco": 11,
+      "max_m2_nm": 15894,
+      "now_eligible": 442,
+      "pins": 6,
+      "sample": [
+        "_00102_",
+        [
+          "_20105_",
+          "A1"
+        ],
+        [
+          477927,
+          2397141
+        ]
+      ]
+    },
+    {
+      "blocker": "_09643_",
+      "degree": 2,
+      "eco": 11,
+      "max_m2_nm": 1692,
+      "now_eligible": 444,
+      "pins": 8,
+      "sample": [
+        "_09642_",
+        [
+          "_19855_",
+          "A2"
+        ],
+        [
+          453141,
+          2414223
+        ]
+      ]
+    },
+    {
+      "blocker": "_09481_",
+      "degree": 2,
+      "eco": 11,
+      "max_m2_nm": 12852,
+      "now_eligible": 446,
+      "pins": 7,
+      "sample": [
+        "net1176",
+        [
+          "_14938_",
+          "B"
+        ],
+        [
+          476415,
+          2405853
+        ]
+      ]
+    },
+    {
+      "blocker": "_11434_",
+      "degree": 2,
+      "eco": 11,
+      "max_m2_nm": 2916,
+      "now_eligible": 448,
+      "pins": 7,
+      "sample": [
+        "_06160_",
+        [
+          "_21968_",
+          "A2"
+        ],
+        [
+          452871,
+          2414727
+        ]
+      ]
+    },
+    {
+      "blocker": "_05443_",
+      "degree": 2,
+      "eco": 11,
+      "max_m2_nm": 1890,
+      "now_eligible": 450,
+      "pins": 5,
+      "sample": [
+        "_02953_",
+        [
+          "_18513_",
+          "A1"
+        ],
+        [
+          535977,
+          2085129
+        ]
+      ]
+    },
+    {
+      "blocker": "net883",
+      "degree": 2,
+      "eco": 11,
+      "max_m2_nm": 2520,
+      "now_eligible": 452,
+      "pins": 4,
+      "sample": [
+        "_00683_",
+        [
+          "_18202_",
+          "A1"
+        ],
+        [
+          514593,
+          1787625
+        ]
+      ]
+    }
+  ],
+  "cell_totals": {
+    "blocked_pins": 4656,
+    "candidate_pin_rows": 80030,
+    "candidate_sites": 83087,
+    "cell_pins": 17091,
+    "clear_pin_rows": 34954,
+    "clear_sites": 36464,
+    "nets_with_blocked_cell_pins": 3269,
+    "nets_with_cell_pins": 4739,
+    "no_sampled_M3_pins": 383,
+    "sampled_M3_pins": 12052
+  },
+  "files": {
+    "s12/channel/final/additions.json": "f8f4d8a8bf434183dde726afd827472b7ef808e94b557fef9a94fabcdf093fbc",
+    "s12/channel/final/obstacles.json": "dd3271eaeb99012bdce0591f9c53d75907689345548674aed4946765bcd819b5",
+    "s14/channel/final/additions.json": "2a3de9a702ded05f3b1af5170647f70e7b247b874a0390a0828b3f1c03371314",
+    "s15/channel/final/additions.json": "85a191c3099bce6c539fa84d88a9ebe71debe3c441b281dc046ace72243269fe",
+    "s16/channel/final/additions.json": "5f3eae9594270fef6096231d2f0c447d0e33f88d031ce2b8fb5aeb5a66955c2b",
+    "s18/channel/final/additions.json": "17e73c0104cf6370dc63f9ae5b446df162e64a781b1a22b66437224e0a03fe7c",
+    "s19/channel/final/additions.json": "5ace8673c4687f591fa8b93aec446febc4ddabc3fd445a2ff1b0618ddc1988c0",
+    "s20/channel/final/additions.json": "9a22acb3f6157159d271b5a8601c75fa3417a8557264725a5b1b64df94df7513",
+    "s22/channel/final/additions.json": "fc91d8c60a766aa4cb4ff58813e2cb848aa97a8f9145456a9261b839f8e68a7a",
+    "s22/channel/final/routed.def": "26a996258aa4c6c80b33b5596352d40e88f8fbbaa774143b7a304b49d6955177"
+  },
+  "groups": {
+    "IO-multi": {
+      "blocked_pins": 24,
+      "cell_pins": 25,
+      "nets": 3,
+      "nets_blocked_at_M2": 3
+    },
+    "IO-pair": {
+      "blocked_pins": 112,
+      "cell_pins": 168,
+      "nets": 168,
+      "nets_all_sampled_M3": 56,
+      "nets_blocked_at_M2": 112
+    },
+    "IO-triple": {
+      "blocked_pins": 29,
+      "cell_pins": 248,
+      "nets": 124,
+      "nets_all_sampled_M3": 94,
+      "nets_blocked_at_M2": 29,
+      "nets_clear_M2_no_sampled_M3": 1,
+      "no_sampled_M3_pins": 1
+    },
+    "NDR": {
+      "blocked_pins": 8,
+      "cell_pins": 270,
+      "nets": 122,
+      "nets_all_sampled_M3": 114,
+      "nets_blocked_at_M2": 8
+    },
+    "cell-multi": {
+      "blocked_pins": 2430,
+      "cell_pins": 9925,
+      "nets": 1337,
+      "nets_all_sampled_M3": 76,
+      "nets_blocked_at_M2": 1198,
+      "nets_clear_M2_no_sampled_M3": 63,
+      "no_sampled_M3_pins": 279
+    },
+    "cell-pair": {
+      "blocked_pins": 913,
+      "cell_pins": 2962,
+      "nets": 1481,
+      "nets_all_sampled_M3": 579,
+      "nets_blocked_at_M2": 865,
+      "nets_clear_M2_no_sampled_M3": 37,
+      "no_sampled_M3_pins": 46
+    },
+    "cell-triple": {
+      "blocked_pins": 633,
+      "cell_pins": 1998,
+      "nets": 666,
+      "nets_all_sampled_M3": 80,
+      "nets_blocked_at_M2": 550,
+      "nets_clear_M2_no_sampled_M3": 36,
+      "no_sampled_M3_pins": 51
+    },
+    "io-macro": {
+      "cell_pins": 0,
+      "nets": 166
+    },
+    "macro-multi": {
+      "blocked_pins": 6,
+      "cell_pins": 535,
+      "nets": 35,
+      "nets_all_sampled_M3": 30,
+      "nets_blocked_at_M2": 5
+    },
+    "macro-only": {
+      "cell_pins": 0,
+      "nets": 229
+    },
+    "macro-pair": {
+      "blocked_pins": 409,
+      "cell_pins": 636,
+      "nets": 636,
+      "nets_all_sampled_M3": 223,
+      "nets_blocked_at_M2": 409,
+      "nets_clear_M2_no_sampled_M3": 4,
+      "no_sampled_M3_pins": 4
+    },
+    "macro-triple": {
+      "blocked_pins": 91,
+      "cell_pins": 312,
+      "nets": 156,
+      "nets_all_sampled_M3": 66,
+      "nets_blocked_at_M2": 89,
+      "nets_clear_M2_no_sampled_M3": 1,
+      "no_sampled_M3_pins": 2
+    },
+    "mixed-hier": {
+      "blocked_pins": 1,
+      "cell_pins": 12,
+      "nets": 11,
+      "nets_all_sampled_M3": 10,
+      "nets_blocked_at_M2": 1
+    }
+  },
+  "open": 5134,
+  "regions": {
+    "bank-gap": {
+      "blocked_pins": 452,
+      "candidate_pin_rows": 8878,
+      "candidate_sites": 8920,
+      "cell_pins": 1673,
+      "clear_pin_rows": 4110,
+      "clear_sites": 4130,
+      "nets": 987,
+      "nets_blocked_in_region": 332,
+      "no_sampled_M3_pins": 6,
+      "sampled_M3_pins": 1215
+    },
+    "east": {
+      "blocked_pins": 709,
+      "candidate_pin_rows": 15418,
+      "candidate_sites": 16533,
+      "cell_pins": 3084,
+      "clear_pin_rows": 7174,
+      "clear_sites": 7885,
+      "nets": 1167,
+      "nets_blocked_in_region": 568,
+      "no_sampled_M3_pins": 210,
+      "sampled_M3_pins": 2165
+    },
+    "link-route": {
+      "blocked_pins": 342,
+      "candidate_pin_rows": 8065,
+      "candidate_sites": 8680,
+      "cell_pins": 1649,
+      "clear_pin_rows": 3585,
+      "clear_sites": 3861,
+      "nets": 615,
+      "nets_blocked_in_region": 254,
+      "no_sampled_M3_pins": 31,
+      "sampled_M3_pins": 1276
+    },
+    "north": {
+      "blocked_pins": 56,
+      "candidate_pin_rows": 558,
+      "candidate_sites": 587,
+      "cell_pins": 144,
+      "clear_pin_rows": 278,
+      "clear_sites": 279,
+      "nets": 48,
+      "nets_blocked_in_region": 36,
+      "no_sampled_M3_pins": 2,
+      "sampled_M3_pins": 86
+    },
+    "north-east": {
+      "blocked_pins": 2601,
+      "candidate_pin_rows": 40584,
+      "candidate_sites": 41840,
+      "cell_pins": 9453,
+      "clear_pin_rows": 17931,
+      "clear_sites": 18433,
+      "nets": 1802,
+      "nets_blocked_in_region": 1595,
+      "no_sampled_M3_pins": 133,
+      "sampled_M3_pins": 6719
+    },
+    "rd-slot": {
+      "candidate_pin_rows": 599,
+      "candidate_sites": 599,
+      "cell_pins": 100,
+      "clear_pin_rows": 584,
+      "clear_sites": 584,
+      "nets": 62,
+      "nets_blocked_in_region": 0,
+      "sampled_M3_pins": 100
+    },
+    "south": {
+      "blocked_pins": 369,
+      "candidate_pin_rows": 4278,
+      "candidate_sites": 4278,
+      "cell_pins": 713,
+      "clear_pin_rows": 1088,
+      "clear_sites": 1088,
+      "nets": 576,
+      "nets_blocked_in_region": 366,
+      "sampled_M3_pins": 344
+    },
+    "south-edge": {
+      "blocked_pins": 127,
+      "candidate_pin_rows": 1650,
+      "candidate_sites": 1650,
+      "cell_pins": 275,
+      "clear_pin_rows": 204,
+      "clear_sites": 204,
+      "nets": 275,
+      "nets_blocked_in_region": 127,
+      "no_sampled_M3_pins": 1,
+      "sampled_M3_pins": 147
+    }
+  },
+  "site_check_mismatches": 0
+}

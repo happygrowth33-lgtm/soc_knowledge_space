@@ -115,6 +115,12 @@ def collect(db, key, full=False):
         union select s.requirement from eng_build_scope s join eng_directory_restart r using(build)
               join eng_member m on m.archive=r.archive and m.path=r.recipe
               where :key in (r.source_archive,r.checkpoint,r.checkpoint_sha256,r.archive,r.recipe,m.sha256)
+        union select s.requirement from eng_build_scope s join eng_directory_equivalence e using(build)
+              join eng_member m on m.archive=e.archive and m.path in (e.proof,e.miter,e.patch)
+              where :key in (e.archive,m.path,m.sha256)
+        union select s.requirement from eng_build_scope s join eng_directory_input_path p using(build)
+              join eng_member m on m.archive=p.archive and m.path=p.report
+              where :key in (p.archive,p.port_group,p.startpoint,p.endpoint,p.report,m.sha256)
         union select s.requirement from eng_build_scope s join eng_parent_power_report p using(build)
               where :key in (p.report,p.sha256)
         union select s.requirement from eng_build_scope s join eng_adapter_extraction e using(build)
@@ -324,6 +330,18 @@ def collect(db, key, full=False):
                  from eng_directory_restart r join eng_build_scope s using(build)
                  join eng_member m on m.archive=r.archive and m.path=r.recipe
                  where s.requirement=:req order by r.build""",req=k)
+            item["directory_equivalence"]=rows("""select e.*,b.version,a.version as previous_version,
+                 p.sha256 as proof_sha256,m.sha256 as miter_sha256,d.sha256 as patch_sha256
+                 from eng_directory_equivalence e join eng_build_scope s using(build)
+                 join rtl_build b on b.build=e.build join rtl_build a on a.build=e.previous
+                 join eng_member p on p.archive=e.archive and p.path=e.proof
+                 join eng_member m on m.archive=e.archive and m.path=e.miter
+                 join eng_member d on d.archive=e.archive and d.path=e.patch
+                 where s.requirement=:req order by e.build""",req=k)
+            item["directory_input_paths"]=rows("""select p.*,m.sha256 as report_sha256
+                 from eng_directory_input_path p join eng_build_scope s using(build)
+                 join eng_member m on m.archive=p.archive and m.path=p.report
+                 where s.requirement=:req order by p.build,p.port_group,p.corner""",req=k)
             item["upper_ancestry"]=rows("""select u.revision,u.predecessor,d.sha256 as predecessor_sha256
                  from eng_upper_ancestry u join eng_upper_scope s using(revision)
                  join eng_stream_digest d on d.revision=u.predecessor

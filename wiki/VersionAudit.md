@@ -16,6 +16,16 @@ This comparison uses the local design tree at 15:43 UTC on 31 December 2026, bas
 
 The [local scheduler](../engineering.html#rtl/eco11-drain) matches 17 of 17 local RTL files. Its linked netlist is `998012bea5a3…` and has 84,033 mapped cells, up from 83,727. The scheduler passed [276 write checks](RegressionECO11.md) over six seeds. The [physical reruns](ParentECO12.md) still exceed routing capacity and miss timing. Do not transfer their results to the ECO8 layout or treat the scheduler as selected.
 
+## Which changes required a physical rerun?
+
+| Example | RTL and netlist | Where the run started | Result |
+|---|---|---|---|
+| [One-hot directory](DirectoryECO13.md) | New selector RTL. The mapped hash changed from `9bf877b35e50` to `f380433113b5`. | The original slot outline and pin locations were reused. Floorplanning and every subsequent stage ran again. | 26,187 mapped cells. The worst SS setup path lost 99.037 ps at 900 ps. The candidate remains outside the die. |
+| [ECO12 parent studies](ParentECO12.md) | Every recorded trial matches its own control's RTL and linked netlist. | New placement or an exact checkpoint. Check `eng_parent_rerun.start_reason` and `eng_parent_lineage.resumed_from`. | Each recipe has a separate build ID. Compare timing, congestion and cell counts against that build's control. |
+| [ECO18](ChannelECO18.md) and [ECO19](ChannelECO19.md) | Same parent implementations and upper logic. | Existing routed geometry, with selected earlier pairs rerouted. | 642 insertions include 94 replacements. The net increase is 548 wires per channel. |
+
+The one-hot trial brings the comparison to 38 manifests using the same 43 dated paths. Three of its five source hashes match the checkout. Both `hbf_rd_dir.sv` and `hbf_rd_plane.sv` differ. The [selector proof](DirectoryECO13.md) checks one transition function. Use separate simulation and physical results to judge the rest of that build.
+
 ## What can firmware rely on?
 
 The [KV-018](RetryECO12.md) bitstream contains the host retry patch, with plane hash `29080b582932…`. The local working tree contains `eba27e4db06a…`. The [standalone host directory](DirectoryECO12.md) also differs from the local version in `hbf_rd_dir.sv`. Its stronger-buffer rerun changes the physical implementation while preserving the host RTL and linked netlist. The controller-managed regression and host-directed tests exercise different retry modes. The published board result covers a single plane and a modeled NAND response.
@@ -37,7 +47,8 @@ SELECT label, version, matched, changed, unobserved, external, source_status,
 FROM eng_parent_checkout_summary
 WHERE capture = 'ECO12-full'
   AND (selected_parent = 1 OR label IN
-       ('eco11-drain', 'eco11-adapter', 'eco12-host-probe', 'eco12-directory-host'))
+       ('eco11-drain', 'eco11-adapter', 'eco12-host-probe', 'eco12-directory-host',
+        'eco13-directory-sense'))
 ORDER BY label
 ```
 

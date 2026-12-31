@@ -148,6 +148,49 @@ class ECO12Context(unittest.TestCase):
         for field in ("checkpoint_sha256", "recipe_sha256"):
             self.assertEqual(self.lookup(drive[field]).keys(), results.keys())
 
+    def test_one_hot_selector_proof_tracks_the_changed_directory_only(self):
+        key = "eco13-dir-sense"
+        results = self.lookup(key, True)
+        self.assertEqual(set(results), {"need/read_status", "need/retry", "nand/N30"})
+        item = results["need/read_status"]
+        proof, = [e for e in item["directory_equivalence"] if e["build"] == key]
+        self.assertEqual((proof["previous"], proof["selector_inputs"]), ("eco12-dir-host", 98))
+        routes = {r["build"]: r for r in item["directory_routes"]}
+        host, sense = routes[proof["previous"]], routes[key]
+        self.assertEqual((proof["version"], proof["previous_version"]), (sense["version"], host["version"]))
+        self.assertNotEqual(host["version"], sense["version"])
+        self.assertEqual(host["plane_sha256"], sense["plane_sha256"])
+        self.assertNotEqual(host["mapped_sha256"], sense["mapped_sha256"])
+        self.assertEqual((sense["mapped_cells"], sense["timing"], sense["integration"]), (26187, "open", "standalone"))
+        for field in ("proof", "proof_sha256", "miter", "miter_sha256", "patch", "patch_sha256"):
+            with self.subTest(field=field):
+                self.assertEqual(self.lookup(proof[field]).keys(), results.keys())
+        directed = [t for t in item["directory_replay"] if t["build"] == key]
+        self.assertEqual(sum(t["cases"] for t in directed), proof["directed_cases"])
+        self.assertEqual(sum(t["failures"] + t["unknowns"] for t in directed), 0)
+        batches = [t for t in item["directory_controller"] if t["build"] == key]
+        self.assertEqual(sum(t["passed"] for t in batches), 8)
+        for field, expected in (("seeds", 512), ("completed_reads", 32768), ("cycles", 169677)):
+            self.assertEqual(sum(t[field] for t in batches), expected)
+        self.assertEqual((proof["directed_cases"], proof["controller_seeds"], proof["controller_reads"],
+                          proof["controller_cycles"]), (128, 512, 32768, 169677))
+        self.assertFalse(any(f["version"] == sense["version"] for f in item["fpga_implementation"]))
+
+    def test_sense_input_reports_distinguish_the_worst_bit_from_the_old_bit(self):
+        results = self.lookup("np_idle[7]", True)
+        rows = [p for p in results["need/retry"]["directory_input_paths"] if p["archive"] == "gds-eco13-dir-sense"]
+        groups = {"np_idle", "np_idle[7]", "lr_void", "wr_busy", "np_data"}
+        paths = {(p["build"], p["corner"], p["port_group"]): p for p in rows}
+        self.assertEqual(set(paths), {(b, c, g) for b in ("eco12-dir-host", "eco13-dir-sense")
+                                      for c in ("SS", "FF") for g in groups})
+        self.assertEqual(paths["eco12-dir-host", "SS", "np_idle"]["setup_ps"], -725.337)
+        worst = paths["eco13-dir-sense", "SS", "np_idle"]
+        fixed = paths["eco13-dir-sense", "SS", "np_idle[7]"]
+        self.assertEqual((worst["startpoint"], worst["setup_ps"]), ("np_idle[6]", -824.374))
+        self.assertEqual((fixed["startpoint"], fixed["setup_ps"]), ("np_idle[7]", -744.359))
+        for field in ("report", "report_sha256", "startpoint", "endpoint"):
+            self.assertEqual(self.lookup(worst[field]).keys(), results.keys())
+
     def test_controller_replay_does_not_erase_directed_failures(self):
         results = self.lookup("gds-eco12-dir-regression", True)
         item = results["nand/N30"]

@@ -1,5 +1,9 @@
 # SoC Knowledge Space
 
+**[Why P&R ran again](wiki/VersionAudit.md) · [Directory RTL experiment](wiki/DirectoryECO13.md) · [ECO19 partial GDS](wiki/ChannelECO19.md)**
+
+The one-hot directory changed the linked netlist and required a new floorplan, placement, clock tree and route. It passed the tested retry workloads but lost 99.037 ps of worst-case SS setup margin. The parent experiments used existing netlists. [ECO18](wiki/ChannelECO18.md) and ECO19 added 548 connections per channel without changing RTL. The partial layout now has wires on 49,079 of 54,008 upper nets per channel. **4,929 remain open.**
+
 **[Which RTL is in the die?](wiki/VersionAudit.md)** · [Version comparison](engineering.html#rtl/eco8-data) · [100 parent runs](wiki/parent-runs.csv) · [ECO17 partial GDS](wiki/ChannelECO17.md)
 
 The 43-file audit found a scheduler mismatch in the selected data parent. The matching local scheduler has a separate netlist and physical history. ECO15 and ECO16 moved 21 existing routes to make room for 1,719 new connections per channel. ECO17 added 602 more. The layout has wires on 48,531 of 54,008 upper signal nets per channel, leaving 5,477 open.

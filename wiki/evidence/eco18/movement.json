@@ -1,0 +1,526 @@
+{
+  "additions_sha256": "fc91d8c60a766aa4cb4ff58813e2cb848aa97a8f9145456a9261b839f8e68a7a",
+  "def_sha256": "26a996258aa4c6c80b33b5596352d40e88f8fbbaa774143b7a304b49d6955177",
+  "inserted": 357,
+  "moves": {
+    "net4980": {
+      "final": [
+        [
+          315765,
+          128835
+        ],
+        [
+          473916,
+          129642
+        ]
+      ],
+      "new_m2_nm": 36,
+      "old_def_row_sha256": "807f3a5f89bf55a321c8816e02608df9a9e1430881b8622cb1d39eb86accaa0f",
+      "old_m2_nm": 72180,
+      "prior": [
+        [
+          315765,
+          128835
+        ],
+        [
+          473916,
+          129642
+        ]
+      ],
+      "terminals": [
+        [
+          "wire4980",
+          "Y"
+        ],
+        [
+          "u_channel.u_dat",
+          "bq_data[13]"
+        ]
+      ]
+    },
+    "u_channel.bq_data[10]": {
+      "final": [
+        [
+          314415,
+          128835
+        ],
+        [
+          219996,
+          129642
+        ]
+      ],
+      "new_m2_nm": 18,
+      "old_def_row_sha256": "2df82c47ac71a66dde2ed74ccd2516da1712607331b8c244e9862f4b79947b0c",
+      "old_m2_nm": 33678,
+      "prior": [
+        [
+          314415,
+          128835
+        ],
+        [
+          219996,
+          129642
+        ]
+      ],
+      "terminals": [
+        [
+          "wire4983",
+          "A"
+        ],
+        [
+          "u_channel.u_rd",
+          "bq_data[10]"
+        ]
+      ]
+    },
+    "u_channel.bq_data[28]": {
+      "final": [
+        [
+          317655,
+          127755
+        ],
+        [
+          224220,
+          129642
+        ]
+      ],
+      "new_m2_nm": 18,
+      "old_def_row_sha256": "c48fbf6a1256dc0176feb8d8eaeff67509ad7d15d937408feab9d7a63d943409",
+      "old_m2_nm": 41238,
+      "prior": [
+        [
+          317655,
+          127755
+        ],
+        [
+          224220,
+          129642
+        ]
+      ],
+      "terminals": [
+        [
+          "wire4964",
+          "A"
+        ],
+        [
+          "u_channel.u_rd",
+          "bq_data[28]"
+        ]
+      ]
+    },
+    "u_channel.bq_data[38]": {
+      "final": [
+        [
+          319275,
+          128205
+        ],
+        [
+          226620,
+          129642
+        ]
+      ],
+      "new_m2_nm": 18,
+      "old_def_row_sha256": "bb96404fd2f858b5dd7528482fe2abbeb702c134f8b5b4b756c5fbc642c76cf9",
+      "old_m2_nm": 41778,
+      "prior": [
+        [
+          319275,
+          128205
+        ],
+        [
+          226620,
+          129642
+        ]
+      ],
+      "terminals": [
+        [
+          "wire4953",
+          "A"
+        ],
+        [
+          "u_channel.u_rd",
+          "bq_data[38]"
+        ]
+      ]
+    },
+    "u_channel.bq_data[49]": {
+      "final": [
+        [
+          321111,
+          128745
+        ],
+        [
+          229212,
+          129642
+        ]
+      ],
+      "new_m2_nm": 18,
+      "old_def_row_sha256": "f7153ad4bc14d9939b6fd8c0d99e5d46a1bce4aa374b1c9ff14adf89fec2ea9f",
+      "old_m2_nm": 44154,
+      "prior": [
+        [
+          321111,
+          128745
+        ],
+        [
+          229212,
+          129642
+        ]
+      ],
+      "terminals": [
+        [
+          "wire4941",
+          "A"
+        ],
+        [
+          "u_channel.u_rd",
+          "bq_data[49]"
+        ]
+      ]
+    },
+    "u_channel.bq_data[51]": {
+      "final": [
+        [
+          321489,
+          128295
+        ],
+        [
+          229692,
+          129642
+        ]
+      ],
+      "new_m2_nm": 36,
+      "old_def_row_sha256": "212b3167f759ed70b0f61dae88fe91e3bf9cb624a5bfc9426bfe7d5fed73e477",
+      "old_m2_nm": 91728,
+      "prior": [
+        [
+          321489,
+          128295
+        ],
+        [
+          229692,
+          129642
+        ]
+      ],
+      "terminals": [
+        [
+          "wire4938",
+          "A"
+        ],
+        [
+          "u_channel.u_rd",
+          "bq_data[51]"
+        ]
+      ]
+    },
+    "u_channel.np_idle_o[11]": {
+      "final": [
+        [
+          376569,
+          127863
+        ],
+        [
+          451356,
+          129642
+        ]
+      ],
+      "new_m2_nm": 36,
+      "old_def_row_sha256": "d2dd9d3ebea53f21114e3610b9eb752411a14be5c803fb40facffacdc32ef6e5",
+      "old_m2_nm": 74700,
+      "prior": [
+        [
+          376569,
+          127863
+        ],
+        [
+          451356,
+          129642
+        ]
+      ],
+      "terminals": [
+        [
+          "wire5280",
+          "A"
+        ],
+        [
+          "u_channel.u_dat",
+          "np_idle_o[11]"
+        ]
+      ]
+    },
+    "u_channel.np_idle_o[12]": {
+      "final": [
+        [
+          376893,
+          128097
+        ],
+        [
+          451548,
+          129642
+        ]
+      ],
+      "new_m2_nm": 108,
+      "old_def_row_sha256": "efa16c2d2c033d4ef6e9f63d53abcd87ace1e37d0c932fa9d3c304393f78a43d",
+      "old_m2_nm": 74736,
+      "prior": [
+        [
+          376893,
+          128097
+        ],
+        [
+          451548,
+          129642
+        ]
+      ],
+      "terminals": [
+        [
+          "wire5271",
+          "A"
+        ],
+        [
+          "u_channel.u_dat",
+          "np_idle_o[12]"
+        ]
+      ]
+    },
+    "u_channel.np_idle_o[13]": {
+      "final": [
+        [
+          376893,
+          128943
+        ],
+        [
+          451692,
+          129642
+        ]
+      ],
+      "new_m2_nm": 36,
+      "old_def_row_sha256": "be8dbc2e618381f86b7538668d69fb7af9bcb3a4b989fc39d7b60b98e9cc72d3",
+      "old_m2_nm": 74880,
+      "prior": [
+        [
+          376893,
+          128943
+        ],
+        [
+          451692,
+          129642
+        ]
+      ],
+      "terminals": [
+        [
+          "wire5270",
+          "A"
+        ],
+        [
+          "u_channel.u_dat",
+          "np_idle_o[13]"
+        ]
+      ]
+    },
+    "u_channel.np_idle_o[15]": {
+      "final": [
+        [
+          377487,
+          127557
+        ],
+        [
+          452076,
+          129642
+        ]
+      ],
+      "new_m2_nm": 18,
+      "old_def_row_sha256": "0089021d793dd1d287bf62699fe50cc82b99a18f0258d0a76cb72c04c888bba8",
+      "old_m2_nm": 74502,
+      "prior": [
+        [
+          377487,
+          127557
+        ],
+        [
+          452076,
+          129642
+        ]
+      ],
+      "terminals": [
+        [
+          "wire5268",
+          "A"
+        ],
+        [
+          "u_channel.u_dat",
+          "np_idle_o[15]"
+        ]
+      ]
+    },
+    "u_channel.np_idle_o[8]": {
+      "final": [
+        [
+          376569,
+          128403
+        ],
+        [
+          450828,
+          129642
+        ]
+      ],
+      "new_m2_nm": 36,
+      "old_def_row_sha256": "d5ac800a41d32447a64419644b4d56a5a87f336135bd395b4aa467a7109127c0",
+      "old_m2_nm": 74340,
+      "prior": [
+        [
+          376569,
+          128403
+        ],
+        [
+          450828,
+          129642
+        ]
+      ],
+      "terminals": [
+        [
+          "wire5186",
+          "A"
+        ],
+        [
+          "u_channel.u_dat",
+          "np_idle_o[8]"
+        ]
+      ]
+    },
+    "u_channel.np_idle_o[9]": {
+      "final": [
+        [
+          376245,
+          128637
+        ],
+        [
+          451020,
+          129642
+        ]
+      ],
+      "new_m2_nm": 36,
+      "old_def_row_sha256": "a28c7b92f4ab633ba9c3dc046a77d630c21da409e64c8937784c3cfd8f867240",
+      "old_m2_nm": 74844,
+      "prior": [
+        [
+          376245,
+          128637
+        ],
+        [
+          451020,
+          129642
+        ]
+      ],
+      "terminals": [
+        [
+          "wire5175",
+          "A"
+        ],
+        [
+          "u_channel.u_dat",
+          "np_idle_o[9]"
+        ]
+      ]
+    },
+    "u_channel.rc_op[5]": {
+      "final": [
+        [
+          276885,
+          128745
+        ],
+        [
+          205116,
+          129642
+        ]
+      ],
+      "new_m2_nm": 36,
+      "old_def_row_sha256": "979cb1ccc0ef14f492f3bee899476a205485b7bd5c22515236b2a95fe3b3d91b",
+      "old_m2_nm": 71856,
+      "prior": [
+        [
+          276885,
+          128745
+        ],
+        [
+          205116,
+          129642
+        ]
+      ],
+      "terminals": [
+        [
+          "wire4900",
+          "A"
+        ],
+        [
+          "u_channel.u_rd",
+          "nc_op[5]"
+        ]
+      ]
+    },
+    "u_channel.rc_row[26]": {
+      "final": [
+        [
+          284229,
+          128907
+        ],
+        [
+          214764,
+          129642
+        ]
+      ],
+      "new_m2_nm": 36,
+      "old_def_row_sha256": "3fb0759f1cb40d388ab7b657f2a2923aab5e0ffbdc2c65b80ba9c076aade2699",
+      "old_m2_nm": 69552,
+      "prior": [
+        [
+          284229,
+          128907
+        ],
+        [
+          214764,
+          129642
+        ]
+      ],
+      "terminals": [
+        [
+          "wire4867",
+          "A"
+        ],
+        [
+          "u_channel.u_rd",
+          "nc_row[26]"
+        ]
+      ]
+    }
+  },
+  "original_additions_sha256": "2a3de9a702ded05f3b1af5170647f70e7b247b874a0390a0828b3f1c03371314",
+  "removed_sha256": "8916a01031ba9b3dfb91f522a2299384885f720713266a660741f1edf872b8d0",
+  "replaced": 14,
+  "restores_exact_def": true,
+  "retained_def": "d7a0f22fea80c70e2ab5154ff1a2f6d097d50e52b56e98e76366177b33531aa2",
+  "retired": 14,
+  "retired_boxes": {
+    "19": 14,
+    "20": 42,
+    "21": 14,
+    "25": 14,
+    "30": 42,
+    "35": 14,
+    "40": 42,
+    "45": 14,
+    "50": 28
+  },
+  "retired_endpoints": 28,
+  "retired_macro_contacts": {
+    "u_channel.u_dat": 7,
+    "u_channel.u_rd": 7
+  },
+  "retired_port_contacts": 0,
+  "retired_vias": 56,
+  "retired_wire_um": 2347.662,
+  "source": "ECO12",
+  "source_def": "15a0d085ef6624dd642bf977663162a26375abf46c7eb16e3e9a38b631c2ffaa",
+  "unchanged": 48517,
+  "unique_gain": 343
+}

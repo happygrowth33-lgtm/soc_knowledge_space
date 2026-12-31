@@ -966,7 +966,7 @@ CREATE TABLE eng_adapter_stream(
 
 -- Matched ECO12 replacements are standalone child layouts. Their parent is unchanged.
 CREATE TABLE eng_directory_route(
- build TEXT PRIMARY KEY REFERENCES rtl_build, variant TEXT NOT NULL UNIQUE CHECK(variant IN ('host','sync','local','drive')),
+ build TEXT PRIMARY KEY REFERENCES rtl_build, variant TEXT NOT NULL UNIQUE CHECK(variant IN ('host','sync','local','drive','sense')),
  prior TEXT NOT NULL REFERENCES eng_gds, baseline TEXT NOT NULL REFERENCES rtl_version,
  archive TEXT NOT NULL REFERENCES eng_archive, evidence TEXT NOT NULL, gds TEXT NOT NULL,
  mapped_sha256 TEXT NOT NULL CHECK(length(mapped_sha256)=64), gds_sha256 TEXT NOT NULL CHECK(length(gds_sha256)=64),
@@ -1153,3 +1153,22 @@ CREATE VIEW eng_parent_checkout_summary AS
         (SELECT count(*) FROM eng_parent_history h WHERE h.version=s.version) AS parent_runs
  FROM stats s LEFT JOIN eng_parent_model m ON m.version=s.version
  LEFT JOIN eng_member n ON n.archive=m.archive AND n.path=m.netlist;
+CREATE TABLE eng_directory_equivalence(
+ build TEXT PRIMARY KEY REFERENCES eng_directory_route, previous TEXT NOT NULL REFERENCES eng_directory_route,
+ archive TEXT NOT NULL, proof TEXT NOT NULL, miter TEXT NOT NULL, patch TEXT NOT NULL,
+ selector_inputs INTEGER NOT NULL CHECK(selector_inputs>0),
+ directed_cases INTEGER NOT NULL CHECK(directed_cases>0),
+ controller_seeds INTEGER NOT NULL CHECK(controller_seeds>0),
+ controller_reads INTEGER NOT NULL CHECK(controller_reads=controller_seeds*64),
+ controller_cycles INTEGER NOT NULL CHECK(controller_cycles>0),
+ CHECK(previous<>build),
+ FOREIGN KEY(archive,proof) REFERENCES eng_member(archive,path),
+ FOREIGN KEY(archive,miter) REFERENCES eng_member(archive,path),
+ FOREIGN KEY(archive,patch) REFERENCES eng_member(archive,path)
+);
+CREATE TABLE eng_directory_input_path(
+ build TEXT REFERENCES eng_directory_route, corner TEXT CHECK(corner IN ('SS','FF')),
+ port_group TEXT NOT NULL, startpoint TEXT NOT NULL, endpoint TEXT NOT NULL, setup_ps REAL NOT NULL,
+ archive TEXT NOT NULL, report TEXT NOT NULL,
+ PRIMARY KEY(build,corner,port_group), FOREIGN KEY(archive,report) REFERENCES eng_member(archive,path)
+) WITHOUT ROWID;

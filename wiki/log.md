@@ -1,5 +1,9 @@
 # 변경 이력
 
+## 2026-12-31 · Directory arbitration and two routing revisions
+
+The [one-hot directory](DirectoryECO13.md) passed selector equivalence and both retry workloads. Its worst setup path regressed, so it remains a standalone trial. [ECO18](ChannelECO18.md) added 343 read and data connections. [ECO19](ChannelECO19.md) added 205 standard-cell connections. Together the revisions replaced 94 earlier routes, preserving their endpoints.
+
 ## 2026-12-31 · Extended RTL audit and ECO15 to ECO17 channel wiring
 
 The [43-file comparison](VersionAudit.md) covers the RTL paths referenced by the recorded manifests. It identifies the scheduler still present in the partial GDS. [Three data reruns](ParentECO12.md) measured the timing cost of extra routing iterations from the same clock tree. The [adapter hold trial](AdapterECO12.md) resolved the previous M4 router violation but still fails timing and independent DRC. [ECO15](ChannelECO15.md) and [ECO16](ChannelECO16.md) preserve pin locations while rerouting 21 earlier pairs. [ECO17](ChannelECO17.md) connects 602 more nets without removing earlier wires.

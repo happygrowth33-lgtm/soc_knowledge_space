@@ -10,7 +10,8 @@
 | Does it work after ASIC routing? | [Directory builds](DirectoryECO12.md) | The host implementation passed 128 directed gate-level tests. Its synchronized control failed 64. Both miss the 900 ps setup target. |
 | Did a new parent RTL version force P&R? | [Per-build inputs](evidence/eco12/runs.json) and `eng_parent_rerun` | Each physical trial has a reference with the same RTL identity and linked netlist. The physical recipe and output hashes identify the new build. |
 | What happened to the adapter? | [Extracted timing and independent DRC](AdapterECO12.md) | Physical taps removed 256,953 tap-spacing violations. The buffer trees fixed the original setup path. Other paths still miss setup and hold. |
-| Which designs reached the die? | [ECO12](ChannelECO12.md), [ECO13](ChannelECO13.md) and [ECO14](ChannelECO14.md) | The upper wiring changed. The ECO7 adapter, ECO8 read and data parents and previously selected directory are still in place. |
+| Did the directory selector change the netlist? | [One-hot experiment](DirectoryECO13.md) | The new RTL needed a fresh implementation. Its worst SS setup path regressed and the die still uses its earlier directory. |
+| Which designs reached the die? | [ECO12](ChannelECO12.md) through [ECO19](ChannelECO19.md) | The upper wiring changed. The ECO7 adapter, ECO8 read and data parents and previously selected directory are still in place. |
 
 ## Trace a version before comparing numbers
 

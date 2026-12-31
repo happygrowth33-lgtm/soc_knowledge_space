@@ -1,0 +1,58 @@
+--- a/rtl/hbf/hbf_rd_dir.sv
++++ b/rtl/hbf/hbf_rd_dir.sv
+@@ -198,7 +198,36 @@
+     logic   ck_any, sn_any, xf_ld, xf_rdy, ck_ld, sn_ld, xq_v, xf_free;
+     b_t     xq_b;
+     hbf_rr #(.N(NP)) u_ck (.clk, .rst_n, .req(ck_rq), .any(ck_any), .idx(ck_p), .done(ck_ld), .done_idx(ck_p));
+-    hbf_rr #(.N(NP)) u_sn (.clk, .rst_n, .req(sn_rq), .any(sn_any), .idx(sn_p), .done(sn_ld), .done_idx(sn_p));
++    // Keep the winning request one-hot through the per-plane state updates.
++    // The outgoing tag still carries the same binary plane and entry number.
++    logic [NP-1:0] sn_behind, sn_priority, sn_grant, sn_next;
++    assign sn_priority = sn_rq & sn_behind;
++    assign sn_any = |sn_rq;
++    for (genvar p = 0; p < NP; p++) begin : sense_grant
++        localparam logic [NP-1:0] LOWER = (NP'(1) << p) - 1'b1;
++        assign sn_grant[p] = (sn_priority[p] && !(|(sn_priority & LOWER))) ||
++                             (sn_rq[p] && !(|(sn_rq & LOWER)) && !(|sn_priority));
++        assign sn_next[p] = |(sn_grant & LOWER);
++    end
++    always_comb begin
++        sn_p = '0;
++        for (int p = 0; p < NP; p++)
++            sn_p |= {LP_LG{sn_grant[p]}} & lp_t'(p);
++    end
++    always_ff @(posedge clk or negedge rst_n)
++        if (!rst_n) sn_behind <= '0;
++        else if (sn_ld) sn_behind <= sn_next;
++`ifndef SYNTHESIS
++    lp_t sn_ref;
++    logic sn_ref_any;
++    hbf_rr #(.N(NP)) u_sn_ref (.clk, .rst_n, .req(sn_rq), .any(sn_ref_any), .idx(sn_ref),
++                                .done(sn_ref_any && !sn_valid), .done_idx(sn_ref));
++    /* verilator lint_off SYNCASYNCNET */
++    a_sn_mask: assert property (@(posedge clk) disable iff (!rst_n)
++        sn_any == sn_ref_any && (!sn_any || (sn_p == sn_ref && $onehot(sn_grant) &&
++        sn_grant[sn_ref] && (|(sn_grant & sn_e)) == sn_e[sn_ref])));
++    /* verilator lint_on SYNCASYNCNET */
++`endif
+     hbf_rr #(.N(NP)) u_xf (.clk, .rst_n, .req(xf_rq), .any(xf_ld), .idx(xf_p), .done(xf_ld), .done_idx(xf_p));
+     hbf_fifo #(.W(LP_LG+1), .LG(LP_LG)) u_xq (
+         .clk, .rst_n, .i_valid(xf_ld && (xq_v || !xf_free)), .i_ready(xf_rdy), .i_data({xf_p, xf_e[xf_p]}),
+@@ -209,7 +238,7 @@
+     always_comb
+         for (int p = 0; p < NP; p++) begin
+             ck_go[p] = ck_ld && ck_p == lp_t'(p);
+-            sn_go[p] = sn_ld && sn_p == lp_t'(p);
++            sn_go[p] = !sn_valid && sn_grant[p];
+             xf_go[p] = xf_ld && xf_p == lp_t'(p);
+         end
+     always_ff @(posedge clk or negedge rst_n)
+@@ -224,7 +253,7 @@
+         end
+     always_ff @(posedge clk) begin
+         if (ck_ld) ck_b <= {ck_p, ck_e[ck_p]};
+-        if (sn_ld) sn_b <= {sn_p, sn_e[sn_p]};
++        if (sn_ld) sn_b <= {sn_p, |(sn_grant & sn_e)};
+         if (xf_free) xf_b <= xq_v ? xq_b : {xf_p, xf_e[xf_p]};
+     end
+     assign ck_row = row[ck_b];

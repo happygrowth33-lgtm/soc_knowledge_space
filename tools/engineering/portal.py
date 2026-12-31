@@ -223,6 +223,8 @@ def data(db):
         directoryRoutes=directories,
         directoryReplay=q('SELECT * FROM eng_directory_replay ORDER BY build,scenario'),
         directoryController=controller_replays(db),
+        directoryProofs=q('SELECT * FROM eng_directory_equivalence ORDER BY build'),
+        directoryPaths=q('SELECT * FROM eng_directory_input_path ORDER BY build,port_group,corner DESC'),
         directoryCorners=q('SELECT * FROM eng_directory_corner ORDER BY build,period_ps,corner DESC'),
         parentSynthesis=parent_synthesis(db),
         adapterExtraction=q("""SELECT e.*,p.power_warning,p.activity FROM eng_adapter_extraction e
@@ -369,16 +371,19 @@ def outputs(db):
             lines.append(f"| [{r['label']}](../engineering.html#rtl/{r['label']}) | {r['matched']} | "
                          f"{r['changed']} | {r['unobserved']} | {r['external']} |")
         lines.append('')
+    tracked=q("SELECT count(*) AS runs,count(DISTINCT version) AS versions FROM eng_parent_history")[0]
     reruns=q("""SELECT count(*) AS total,sum(same_rtl AND same_netlist) AS reused,
                        count(restart_stage) AS restarted FROM eng_parent_rerun WHERE batch='eco12'""")[0]
     if reruns['total']:
         lines+=['## Why P&R ran again','',
+                f"The [parent run history](parent-runs.csv) covers {tracked['runs']} P&R attempts across "
+                f"{tracked['versions']} RTL versions. "
                 f"Of {reruns['total']} [ECO12 parent comparisons](ParentECO12.md), "
                 f"{reruns['reused']} reused the reference RTL and mapped netlist. "
                 f"{reruns['restarted']} resumed a saved checkpoint. Each build records the physical recipe, "
                 'reference build and measured change. Only the listed source checkpoints feed the partial die.','']
     directories=directory_routes(db)
-    lines+=['The [directory layouts](DirectoryECO12.md) are standalone trials. The 900 ps target must '
+    lines+=['The [ECO12 directory layouts](DirectoryECO12.md) and [ECO13 selector](DirectoryECO13.md) are standalone trials. The 900 ps target must '
             'hold at both corners. The 3000 ps screen uses the same routed wires and leaves the target unchanged. '
             'Gate replay checks the routed netlist in simulation.','',
             '| Directory build | Gate matches | Unknowns | Timing at 900 ps | Router DRC | Independent deck markers | GDS |',
@@ -393,6 +398,12 @@ def outputs(db):
         if r['predecessor']:
             lines+=[f"`{r['build']}` resumed `{r['predecessor']}` at `{r['checkpoint']}` on the same RTL. "
                     +r['change_summary'],'']
+    for proof in q('SELECT * FROM eng_directory_equivalence ORDER BY build'):
+        lines+=[f"[{proof['build']}](DirectoryECO13.md) changed the directory selector from `{proof['previous']}`. "
+                f"The proof covers one selector transition with {proof['selector_inputs']} input bits. "
+                f"RTL simulation passed {proof['directed_cases']} directed cases and "
+                f"{proof['controller_reads']:,} controller-managed reads across {proof['controller_seeds']} seeds. "
+                'These checks cover logic only. The gate replay and physical checks use separate results.','']
     for c in controller_replays(db):
         lines+=[f"Separate zero-delay controller simulation on `{c['build']}` passed "
                 f"{c['passed']}/8 batches, with {c['reads']:,} completed reads over {c['seeds']} seeds. "

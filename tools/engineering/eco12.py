@@ -2,7 +2,7 @@
 import json
 import re
 
-from . import adapter12, directory12, host_probe, overlay12, overlay13, overlay14, overlay15, overlay16, overlay17
+from . import adapter12, directory12, directory13, host_probe, overlay12, overlay13, overlay14, overlay15, overlay16, overlay17, overlay18, overlay19
 from .eco11 import TAGS, MODELS
 from .history import ROOT, canonical, require, sha
 
@@ -43,12 +43,15 @@ def populate(db, add, member, ids, version, build, load_runs):
     host_probe.populate(add,member,version,build)
     adapter12.populate(db,add,member)
     directory12.populate(db,add,member,ids,version,build)
+    directory13.populate(db,add,member,ids,version,build)
     overlay12.populate(db,add,member)
     overlay13.populate(db,add,member)
     overlay14.populate(db,add,member)
     overlay15.populate(db,add,member)
     overlay16.populate(db,add,member)
     overlay17.populate(db,add,member)
+    overlay18.populate(db,add,member)
+    overlay19.populate(db,add,member)
     models = {label:dict(block=block,macros=macros,netlist=netlist,synth=synth)
               for label,block,macros,netlist,synth in db.execute("""
         SELECT v.label,m.block,m.macros,n.sha256,s.sha256 FROM eng_parent_model m

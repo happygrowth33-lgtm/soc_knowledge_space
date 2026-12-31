@@ -33,7 +33,7 @@ class DirectoryEvidence(unittest.TestCase):
         self.assertEqual(host['route']['reports']['ss/eco.odb'], drive['restart']['checkpoint_sha256'])
         self.assertNotEqual(host['route']['reports']['ss/routed.odb'], drive['route']['reports']['ss/routed.odb'])
         self.assertEqual(self.db.execute("""SELECT count(*),count(DISTINCT version),count(DISTINCT build_sha256)
-                   FROM rtl_build WHERE build IN (SELECT build FROM eng_directory_route)""").fetchone(), (4,3,4))
+                   FROM rtl_build WHERE build IN (SELECT build FROM eng_directory_route WHERE build LIKE 'eco12-dir-%')""").fetchone(), (4,3,4))
         for key in ('host','sync','drive','local'):
             row = self.summary(key)
             self.assertEqual(row['compatibility']['prior_gds'], self.member('gds-slice0-fit', directory12.SLOT))
@@ -44,7 +44,7 @@ class DirectoryEvidence(unittest.TestCase):
 
     def test_separate_controller_workload(self):
         rows = self.db.execute("""SELECT build,sum(passed),sum(seeds),sum(completed_reads),sum(cycles)
-                                  FROM eng_directory_controller GROUP BY build ORDER BY build""").fetchall()
+                                  FROM eng_directory_controller WHERE build LIKE 'eco12-dir-%' GROUP BY build ORDER BY build""").fetchall()
         self.assertEqual(rows, [('eco12-dir-host',8,512,32768,169677), ('eco12-dir-sync',8,512,32768,169677)])
         def replaced(archive, path):
             if path == 'host/6/compared.log':
