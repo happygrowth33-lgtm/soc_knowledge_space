@@ -39,7 +39,7 @@ class ParentLineageTest(unittest.TestCase):
             JOIN eng_parent_step s ON s.build=p.build AND r.restart_stage=s.stage
             JOIN eng_member a ON a.archive=s.archive AND a.path=s.odb AND a.sha256=r.restart_sha256
             WHERE r.batch='eco9' AND r.restart_stage='placed'"""),[(12,)])
-        self.assertEqual(self.rows("""SELECT count(*) FROM eng_parent_timing_path WHERE setup_tns_ps<0
+        self.assertEqual(self.rows("""SELECT count(*) FROM eng_parent_timing_path WHERE build LIKE 'eco9-%' AND setup_tns_ps<0
                     AND hold_tns_ps<0 AND startpoint IS NOT NULL AND endpoint IS NOT NULL"""),[(32,)])
         self.assertEqual(self.rows("""SELECT count(*) FROM eng_parent_connectivity WHERE build LIKE 'eco9-%'
                                        AND terminals>100000"""),[(16,)])

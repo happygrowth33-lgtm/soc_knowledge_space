@@ -1,0 +1,325 @@
+{
+  "clean/baseline": {
+    "before": {
+      "sha256": "84e6ff03d9f649f66f53630381866d43db9b7a6a57d2e66e6bdbf5ce524ed263",
+      "nets": 76802,
+      "buffers": 0,
+      "signals": 76802,
+      "terminals": 238835,
+      "digest": "ced1a59b49c6b7976b6c7b89050fa47c1c9c6f07436a6146edd0ab12fc90c2e1"
+    },
+    "after": {
+      "sha256": "e37818f12425c44565f53505deff32fc4bd2bb0d8e307fdcee447d30d4b25c8d",
+      "nets": 82786,
+      "buffers": 5984,
+      "signals": 76802,
+      "terminals": 238835,
+      "digest": "ced1a59b49c6b7976b6c7b89050fa47c1c9c6f07436a6146edd0ab12fc90c2e1"
+    },
+    "stage": "branched"
+  },
+  "clean/reset": {
+    "before": {
+      "sha256": "dc205ae573fc32734954a83b022661cab3a787968430472a2a7e79ed003bc407",
+      "nets": 76432,
+      "buffers": 0,
+      "signals": 76432,
+      "terminals": 237996,
+      "digest": "677d250dea301e889cc719a16bb226475046ad4b2b5defb0040580778daab8fd"
+    },
+    "after": {
+      "sha256": "64e4c5547570a6ea1cb691031627f9417d0be6f0d6428438f51b38a8d9a3556c",
+      "nets": 82445,
+      "buffers": 6013,
+      "signals": 76432,
+      "terminals": 237996,
+      "digest": "677d250dea301e889cc719a16bb226475046ad4b2b5defb0040580778daab8fd"
+    },
+    "stage": "branched"
+  },
+  "lane/baseline": {
+    "before": {
+      "sha256": "539936ead9218bd397832d456c6e7b500678ef93b0ee6552015c56a703383e5c",
+      "nets": 76802,
+      "buffers": 0,
+      "signals": 76802,
+      "terminals": 238835,
+      "digest": "ced1a59b49c6b7976b6c7b89050fa47c1c9c6f07436a6146edd0ab12fc90c2e1"
+    },
+    "after": {
+      "sha256": "c565776677aaf23381bba7d5f041f74da285f69b9439b02002ce8e641afbb3b9",
+      "nets": 82786,
+      "buffers": 5984,
+      "signals": 76802,
+      "terminals": 238835,
+      "digest": "ced1a59b49c6b7976b6c7b89050fa47c1c9c6f07436a6146edd0ab12fc90c2e1"
+    },
+    "stage": "branched"
+  },
+  "lane/reset": {
+    "before": {
+      "sha256": "a028a81aa3de71d9ff1d998c0508de2de32a2c846a6be929ab5d31bf24a29256",
+      "nets": 76432,
+      "buffers": 0,
+      "signals": 76432,
+      "terminals": 237996,
+      "digest": "677d250dea301e889cc719a16bb226475046ad4b2b5defb0040580778daab8fd"
+    },
+    "after": {
+      "sha256": "e0ce23c998f629ce838e7cdbb0129f5cc484ca746fe5ad5f38215d4295f5ec45",
+      "nets": 82445,
+      "buffers": 6013,
+      "signals": 76432,
+      "terminals": 237996,
+      "digest": "677d250dea301e889cc719a16bb226475046ad4b2b5defb0040580778daab8fd"
+    },
+    "stage": "branched"
+  },
+  "rail/baseline": {
+    "before": {
+      "sha256": "7242b92961b6227b12c9e001ed5f6c96f2433e940b15bad3ed52dd7166b4b63e",
+      "nets": 76802,
+      "buffers": 0,
+      "signals": 76802,
+      "terminals": 238835,
+      "digest": "ced1a59b49c6b7976b6c7b89050fa47c1c9c6f07436a6146edd0ab12fc90c2e1"
+    },
+    "after": {
+      "sha256": "994e541aec2def9b78f84df0dce70506662b97299ce27ce4e5439412e630d992",
+      "nets": 82786,
+      "buffers": 5984,
+      "signals": 76802,
+      "terminals": 238835,
+      "digest": "ced1a59b49c6b7976b6c7b89050fa47c1c9c6f07436a6146edd0ab12fc90c2e1"
+    },
+    "stage": "branched"
+  },
+  "rail/reset": {
+    "before": {
+      "sha256": "d18fcc23e1a99eed6234d226c6ed8e04825226a9e9bcdc046891c75b324cbd51",
+      "nets": 76432,
+      "buffers": 0,
+      "signals": 76432,
+      "terminals": 237996,
+      "digest": "677d250dea301e889cc719a16bb226475046ad4b2b5defb0040580778daab8fd"
+    },
+    "after": {
+      "sha256": "80b3337cac6c8573fd6e1c5951e84118e6a8c3f53eb8c557b3a9155094252eb4",
+      "nets": 82445,
+      "buffers": 6013,
+      "signals": 76432,
+      "terminals": 237996,
+      "digest": "677d250dea301e889cc719a16bb226475046ad4b2b5defb0040580778daab8fd"
+    },
+    "stage": "branched"
+  },
+  "relax/baseline": {
+    "before": {
+      "sha256": "04224d812595fdd57ddc2a1b79b99ebf1b3345fbdeb174c5dfeb376c20465f53",
+      "nets": 76802,
+      "buffers": 0,
+      "signals": 76802,
+      "terminals": 238835,
+      "digest": "ced1a59b49c6b7976b6c7b89050fa47c1c9c6f07436a6146edd0ab12fc90c2e1"
+    },
+    "after": {
+      "sha256": "5dda6e080fd7b6f93320186c1f22b16864282d4052132d005d4c93fe4c326bd2",
+      "nets": 82786,
+      "buffers": 5984,
+      "signals": 76802,
+      "terminals": 238835,
+      "digest": "ced1a59b49c6b7976b6c7b89050fa47c1c9c6f07436a6146edd0ab12fc90c2e1"
+    },
+    "stage": "branched"
+  },
+  "relax/data": {
+    "before": {
+      "sha256": "5fccd7491fecb1fc74ec8ecb6a1bc8cda32e8db6a1cc2a170d27b736409d33dc",
+      "nets": 86395,
+      "buffers": 0,
+      "signals": 86395,
+      "terminals": 288666,
+      "digest": "1ade766eee9982b72f4f89852cd1d849f3b404f6457c41e7da15b0c79bfe29cb"
+    },
+    "after": {
+      "sha256": "6a521e8b00df879c0f4532372ebc4448ec5f368634725a21fb07015ed728f407",
+      "nets": 89868,
+      "buffers": 3473,
+      "signals": 86395,
+      "terminals": 288666,
+      "digest": "1ade766eee9982b72f4f89852cd1d849f3b404f6457c41e7da15b0c79bfe29cb"
+    },
+    "stage": "branched"
+  },
+  "relax/reset": {
+    "before": {
+      "sha256": "e9b129f63270c01afe964865d93dd5d9467b6f060d191111f4c2a86093329d80",
+      "nets": 76432,
+      "buffers": 0,
+      "signals": 76432,
+      "terminals": 237996,
+      "digest": "677d250dea301e889cc719a16bb226475046ad4b2b5defb0040580778daab8fd"
+    },
+    "after": {
+      "sha256": "af33332cb3fcb07a88f7ecade2b625f10e1449a8b0697df360d3700fd602836f",
+      "nets": 82445,
+      "buffers": 6013,
+      "signals": 76432,
+      "terminals": 237996,
+      "digest": "677d250dea301e889cc719a16bb226475046ad4b2b5defb0040580778daab8fd"
+    },
+    "stage": "branched"
+  },
+  "settle/baseline": {
+    "before": {
+      "sha256": "004672afa077f846bd53a2bbc66297ea18b262eeb0b52ef8577fb4949ce61b0e",
+      "nets": 76802,
+      "buffers": 0,
+      "signals": 76802,
+      "terminals": 238835,
+      "digest": "ced1a59b49c6b7976b6c7b89050fa47c1c9c6f07436a6146edd0ab12fc90c2e1"
+    },
+    "after": {
+      "sha256": "26943602297c55c3e962795740894996fb7ba869800677a9de62a61fd547eccd",
+      "nets": 82786,
+      "buffers": 5984,
+      "signals": 76802,
+      "terminals": 238835,
+      "digest": "ced1a59b49c6b7976b6c7b89050fa47c1c9c6f07436a6146edd0ab12fc90c2e1"
+    },
+    "stage": "branched"
+  },
+  "settle/data": {
+    "before": {
+      "sha256": "772076f35f7483486527a9c0f1fb4fd25bdf20da3ff307ba81f683a66b1371c3",
+      "nets": 86395,
+      "buffers": 0,
+      "signals": 86395,
+      "terminals": 288666,
+      "digest": "1ade766eee9982b72f4f89852cd1d849f3b404f6457c41e7da15b0c79bfe29cb"
+    },
+    "after": {
+      "sha256": "71a0a516715d019bd04159e31ba17aff934095e1589ae75ac40e0050213914cb",
+      "nets": 89868,
+      "buffers": 3473,
+      "signals": 86395,
+      "terminals": 288666,
+      "digest": "1ade766eee9982b72f4f89852cd1d849f3b404f6457c41e7da15b0c79bfe29cb"
+    },
+    "stage": "branched"
+  },
+  "settle/reset": {
+    "before": {
+      "sha256": "3e99e323bbfd592bda6976aa37fe3e9b6848e5aaf7d9d474dc54a15984d4daee",
+      "nets": 76432,
+      "buffers": 0,
+      "signals": 76432,
+      "terminals": 237996,
+      "digest": "677d250dea301e889cc719a16bb226475046ad4b2b5defb0040580778daab8fd"
+    },
+    "after": {
+      "sha256": "22e4542e86e879f179b88908b7354b8e74584f6e7011c60f34257bcdcfd81be3",
+      "nets": 82445,
+      "buffers": 6013,
+      "signals": 76432,
+      "terminals": 237996,
+      "digest": "677d250dea301e889cc719a16bb226475046ad4b2b5defb0040580778daab8fd"
+    },
+    "stage": "branched"
+  },
+  "tile/baseline": {
+    "before": {
+      "sha256": "5665755c96699313cf172f7c8c7c1fab0cc6f0d6fd7c3036ecc63413c3c80aab",
+      "nets": 76802,
+      "buffers": 0,
+      "signals": 76802,
+      "terminals": 238835,
+      "digest": "ced1a59b49c6b7976b6c7b89050fa47c1c9c6f07436a6146edd0ab12fc90c2e1"
+    },
+    "after": {
+      "sha256": "3e341de525a18bd7a9c2f0441b3716b097bae4cffe10e9cd4356284508ffce1e",
+      "nets": 82786,
+      "buffers": 5984,
+      "signals": 76802,
+      "terminals": 238835,
+      "digest": "ced1a59b49c6b7976b6c7b89050fa47c1c9c6f07436a6146edd0ab12fc90c2e1"
+    },
+    "stage": "branched"
+  },
+  "tile/data": {
+    "before": {
+      "sha256": "3a028e86d6edc3edc494812900cbda14dc4113233d467694f63580502cda12a5",
+      "nets": 86395,
+      "buffers": 0,
+      "signals": 86395,
+      "terminals": 288666,
+      "digest": "1ade766eee9982b72f4f89852cd1d849f3b404f6457c41e7da15b0c79bfe29cb"
+    },
+    "after": {
+      "sha256": "1ce3e0890e0767f1c4138f0b42e94e608d028df71e02b0edfb1a1f92de685d83",
+      "nets": 89868,
+      "buffers": 3473,
+      "signals": 86395,
+      "terminals": 288666,
+      "digest": "1ade766eee9982b72f4f89852cd1d849f3b404f6457c41e7da15b0c79bfe29cb"
+    },
+    "stage": "branched"
+  },
+  "tile/reset": {
+    "before": {
+      "sha256": "442ad01a5091e1dc2a97eaad6d8a56aaa0a3c5b4994cb38511c82a99b84ac3e3",
+      "nets": 76432,
+      "buffers": 0,
+      "signals": 76432,
+      "terminals": 237996,
+      "digest": "677d250dea301e889cc719a16bb226475046ad4b2b5defb0040580778daab8fd"
+    },
+    "after": {
+      "sha256": "b57313066cf6079fb5195af7cae35292bf9eaa5ffbdb1ef2490ecf212ded45d7",
+      "nets": 82445,
+      "buffers": 6013,
+      "signals": 76432,
+      "terminals": 237996,
+      "digest": "677d250dea301e889cc719a16bb226475046ad4b2b5defb0040580778daab8fd"
+    },
+    "stage": "branched"
+  },
+  "wide/baseline": {
+    "before": {
+      "sha256": "086122f222d3ac82d6326435ba6566cda418358763293f20a19311801cf48841",
+      "nets": 76802,
+      "buffers": 0,
+      "signals": 76802,
+      "terminals": 238835,
+      "digest": "ced1a59b49c6b7976b6c7b89050fa47c1c9c6f07436a6146edd0ab12fc90c2e1"
+    },
+    "after": {
+      "sha256": "dad30fe3e3a5d8056ebf359dd609c1d2273df27e5221c5c261f6da14eb5900d7",
+      "nets": 82786,
+      "buffers": 5984,
+      "signals": 76802,
+      "terminals": 238835,
+      "digest": "ced1a59b49c6b7976b6c7b89050fa47c1c9c6f07436a6146edd0ab12fc90c2e1"
+    },
+    "stage": "branched"
+  },
+  "wide/reset": {
+    "before": {
+      "sha256": "bfca9265a7261460269d42253c630ee1a1d7619285fc0d18170e0eb0121f6222",
+      "nets": 76432,
+      "buffers": 0,
+      "signals": 76432,
+      "terminals": 237996,
+      "digest": "677d250dea301e889cc719a16bb226475046ad4b2b5defb0040580778daab8fd"
+    },
+    "after": {
+      "sha256": "d3a0edb5c41cb255c177ae104e6d21178b16b32e13e6fe96c0add6c59d42286d",
+      "nets": 82445,
+      "buffers": 6013,
+      "signals": 76432,
+      "terminals": 237996,
+      "digest": "677d250dea301e889cc719a16bb226475046ad4b2b5defb0040580778daab8fd"
+    },
+    "stage": "branched"
+  }
+}

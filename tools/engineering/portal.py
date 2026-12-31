@@ -4,7 +4,34 @@ import csv
 import io
 import json
 from .advice import rows,cards
-from .history import ROOT,catalogs
+from .history import ROOT,catalogs,require
+
+def upper_overlay(db):
+    """Keep the original assembly and the upper wiring revision individually restorable."""
+    archive='gds-eco10-assembly'
+    member='delivery/hbf_base_die_ECO10_partial.gds.gz'
+    row=db.execute('SELECT sha256 FROM eng_member WHERE archive=? AND path=?',(archive,member)).fetchone()
+    if not row:
+        return None
+    folder=ROOT/'wiki/evidence/eco10'
+    layout,contacts,readback=[json.loads((folder/(name+'.json')).read_text())
+                              for name in ('assembly','contacts','independent')]
+    base=db.execute("""SELECT a.sha256,l.open_per_channel FROM eng_candidate_layout l JOIN eng_member a
+                       ON a.archive=l.archive AND a.path=l.member WHERE revision='ECO8'""").fetchone()
+    require(base and base[0]==layout['base'] and row[0]==layout['sha256']==readback['sha256']
+            and readback['status']=='pass' and readback['unresolved']==0
+            and member=='delivery/'+layout['file'] and layout['channels']==readback['channels']
+            and layout['drawn']==contacts['nets']==readback['upper_drawn']
+            and layout['remaining']==contacts['open_per_channel']==readback['upper_open']
+            and layout['added']==contacts['new']==sum(contacts['new_by_interface'].values())
+            and layout['remaining']+layout['added']==base[1]
+            and layout['drawn']+layout['remaining']==layout['upper_nets']
+            and not layout['fully_routed'] and not layout['signoff'],'Inconsistent upper wiring summary')
+    return dict(archive=archive,member=member,sha256=row[0],channels=layout['channels'],
+                drawn=layout['drawn'],remaining=layout['remaining'],added=layout['added'],
+                interfaces=contacts['new_by_interface'],added_vias=readback['overlay_vias'],
+                pins=readback['pins'],abstract_types=readback['abstract_types'])
+
 
 def data(db):
     q=lambda s:rows(db,s)
@@ -19,18 +46,25 @@ def data(db):
         assembly=q("SELECT * FROM eng_die_assembly")[0],
         channel=q("SELECT * FROM eng_channel_layout")[0],
         integration=q("SELECT * FROM eng_integration WHERE revision='ECO7'")[0],
+        upperOverlay=upper_overlay(db),
+        checkoutReview=q("SELECT * FROM eng_parent_checkout_review WHERE capture='ECO10' ORDER BY label,path"),
+        fpgaImpl=q('SELECT * FROM eng_fpga_implementation ORDER BY job'),
+        physicalChanges=q('SELECT * FROM eng_parent_physical_delta ORDER BY build'),
+        displacement=q('SELECT * FROM eng_parent_displacement ORDER BY build,stage'),
         parentReview=q('SELECT * FROM eng_parent_review ORDER BY version'),
         parentRuns=q("""SELECT h.*,l.start_reason,l.in_candidate,l.matched_rtl_baseline
                        FROM eng_parent_history h JOIN eng_parent_lineage l USING(build)
-                       ORDER BY h.batch='eco9' DESC,h.batch DESC,h.block,h.arm,h.label"""),
+                       ORDER BY CAST(substr(h.batch,4) AS INTEGER) DESC,h.batch DESC,h.block,h.arm,h.label"""),
         parentRegressions=q('SELECT * FROM eng_parent_test_history ORDER BY label,command,current'),
+        retryProbe=json.loads((ROOT/'wiki/evidence/eco10/kv260.json').read_text())
+                    if q("SELECT 1 FROM eng_attempt WHERE id='KV-016' AND build='kv260-retry'") else None,
         regionProbe=json.loads((ROOT/'wiki/evidence/eco9/fpga.json').read_text()),
         parentChecks=q('SELECT * FROM eng_parent_check ORDER BY version,test'),
         parentCorners=q('SELECT * FROM eng_parent_estimate ORDER BY build,corner DESC'),
         parentSteps=q('SELECT * FROM eng_parent_step ORDER BY build,epoch,stage'),
         comparisons=q('SELECT * FROM eng_parent_comparison ORDER BY block,candidate'),
         candidateParents=q("""SELECT p.*,v.label,m.block,m.mapped_cells FROM eng_candidate_parent p
-                            JOIN rtl_version v ON v.id=p.version JOIN eng_parent_model m USING(version) ORDER BY m.block"""),
+                            JOIN rtl_version v ON v.id=p.version JOIN eng_parent_model m USING(version) WHERE p.revision='ECO8' ORDER BY m.block"""),
         candidateLayout=q("""SELECT l.*,a.sha256 FROM eng_candidate_layout l JOIN eng_member a
                             ON a.archive=l.archive AND a.path=l.member WHERE revision='ECO8'""")[0],
         bankProbe=json.loads((ROOT/'wiki/evidence/eco8/fpga.json').read_text()),
@@ -85,10 +119,18 @@ def outputs(db):
     summary=q("""SELECT count(*) AS packages,sum(files) AS files,sum(original_bytes) AS raw,
         sum(compressed_bytes) AS compressed FROM eng_storage_summary""")[0]
     lines=['# Engineering status by RTL version','',
-        '[Why P&R ran again](ParentECO9.md) · [ECO8 source and run comparison](ParentECO8.md) · [Open the offline release dashboard](../engineering.html) · [Directory and board evidence](DirectoryECO.md) · [Previous channel results](ChannelECO.md) · [P0 history](P0.md) · [Previous timing screen](Retiming.md) · [Earlier die](Closure.md) · [First GDS run](GDS.md) · [Operating guide](Engineering.md) · [SQL queries](../db/engineering_queries.sql)','',
+        '[ECO10 parent P&R and upper wiring](ParentECO10.md) · [KV-016 host retry](RetryECO10.md) · [Why P&R ran again](ParentECO9.md) · [ECO8 source and run comparison](ParentECO8.md) · [Open the offline release dashboard](../engineering.html) · [Directory and board evidence](DirectoryECO.md) · [Previous channel results](ChannelECO.md) · [P0 history](P0.md) · [Previous timing screen](Retiming.md) · [Earlier die](Closure.md) · [First GDS run](GDS.md) · [Operating guide](Engineering.md) · [SQL queries](../db/engineering_queries.sql)','',
         'The version identifies the listed source bytes. The build adds a recipe and artifact. Each attempt has its own outcome. The original IP decisions remain independent. GDS counts exclude fillers and taps. Global routing counts show placed logic after CTS. Slack for those rows is estimated. The snapshot comparison covers shared file paths. A file outside the snapshot can still be verified against its archived build inputs.','',
         '## Implementations','','| RTL | Build | Block | Stage | Inputs vs captured commit | Cell count | Setup / hold (ps) |',
         '|---|---|---|---|---|---:|---|']
+    overlay=upper_overlay(db)
+    if overlay:
+        lines[4:4]=['## Current partial GDS','',
+            f"The ECO10 upper wires add {overlay['added']:,} connections per channel to the ECO8 base. "
+            f"Each of the {overlay['channels']} channels has {overlay['drawn']:,} drawn and "
+            f"{overlay['remaining']:,} open upper nets. Read and data remain at CTS. "
+            f"[Restore the partial GDS](../engineering.html#archive/{overlay['archive']}) · "
+            "[Inspect the independent readback](evidence/eco10/independent.json)",'']
     for r in q("""SELECT h.*,t.compared_inputs,t.changed_inputs,t.outside_snapshot FROM eng_history h
                    LEFT JOIN eng_parent_review t ON h.rtl=t.version ORDER BY h.label,h.build"""):
         count=r['layout_cells'] or r['placed_logic']
@@ -105,7 +147,7 @@ def outputs(db):
     lines+=['','## Regression attempts','','| Attempt | Target | Outcome | Restoration | Evidence |','|---|---|---|---|---|']
     for r in q('SELECT * FROM eng_attempt ORDER BY started'):
         log=f"[log](../{r['log_path']})" if r['log_path'] else r['notes']
-        job={'KV-014':'evidence/eco8/kv260.json','KV-015':'evidence/eco9/kv260.json'}.get(r['id']) or f"../engineering/records/jobs/{r['id']}/job.json"
+        job={'KV-014':'evidence/eco8/kv260.json','KV-015':'evidence/eco9/kv260.json','KV-016':'evidence/eco10/kv260.json'}.get(r['id']) or f"../engineering/records/jobs/{r['id']}/job.json"
         lines.append(f"| [{r['id']}]({job}) | {r['build']} | {r['outcome']} | {r['restored'] or 'No receipt'} | {log} |")
     lines+=['','## Coverage','','The combined directory and plane ran under Verilator with 512 shared seeds. Counts refer to instrumented points. Activation records assertion prerequisites.','']
     for r in q('SELECT * FROM eng_coverage ORDER BY metric'):
@@ -127,7 +169,9 @@ def outputs(db):
                    ff_hold_ps,ss_mw,ff_mw,detailed_drc,archive,run_log,guide_odb,guide_def
                    ,(SELECT start_reason FROM eng_parent_lineage l WHERE l.build=h.build) AS start_reason
                    ,(SELECT in_candidate FROM eng_parent_lineage l WHERE l.build=h.build) AS in_candidate
-                   FROM eng_parent_history h ORDER BY batch='eco9' DESC,batch DESC,block,arm""")
+                   ,(SELECT reference_run FROM eng_parent_placement p WHERE p.build=h.build) AS same_netlist_reference
+                   ,(SELECT matched_rtl_baseline FROM eng_parent_lineage l WHERE l.build=h.build) AS paired_rtl_baseline
+                   FROM eng_parent_history h ORDER BY CAST(substr(h.batch,4) AS INTEGER) DESC,batch DESC,block,arm,label""")
     writer=csv.DictWriter(parents,fieldnames=list(attempts[0]),lineterminator='\n')
     writer.writeheader()
     writer.writerows(attempts)

@@ -89,6 +89,8 @@ def populate(db, add, member):
     verify_layout(db,add,member,receipt,ids,lookup)
     from .eco9 import populate as load_eco9
     load_eco9(db,add,member,ids,version,build,load_runs)
+    from .eco10 import populate as load_eco10
+    load_eco10(db,add,member,ids,version,build,load_runs)
 
 
 def load_runs(add,member,build,ids,models,platform,links,runs):
@@ -134,7 +136,7 @@ def load_runs(add,member,build,ids,models,platform,links,runs):
             add('eng_parent_estimate',key,c['corner'],c['setup_ps'],c['hold_ps'],c['electrical'],c['mw'],
                 c['io_latency_ps'],c['normalized_sdc'],arc,*(p+c[n] for n in ('log','sdc','setup','hold','checks','power')))
         if 'branched' in r['steps']:
-            if r['batch']=='eco9':
+            if r['batch'] in ('eco9','eco10'):
                 proof=links['/'.join(p.strip('/').split('/')[-2:])]
                 origin=lookup[r['parent']] if r['parent'] else r
                 end='span' if r['arm']=='span' else 'branched'

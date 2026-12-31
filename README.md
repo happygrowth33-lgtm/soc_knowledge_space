@@ -1,6 +1,10 @@
 # SoC Knowledge Space
 
-**[ECO9 · Why P&R ran again](wiki/ParentECO9.md)** · [Reset](engineering.html#rtl/eco9-reset) · [Segmented mask](engineering.html#rtl/eco9-lanes) · [46 parent runs](wiki/parent-runs.csv) · [KV-015](engineering.html#build/kv260-region)
+**[ECO10 · What changed in P&R](wiki/ParentECO10.md)** · [64 parent runs](wiki/parent-runs.csv) · [Rebuild decisions](wiki/ParentCI.md) · [KV-016](wiki/RetryECO10.md) · [Partial GDS](engineering.html#archive/gds-eco10-assembly)
+
+Eighteen runs reused three existing netlists. Seventeen started fresh placements and one resumed from a clock tree. All still miss timing and routing targets. The partial GDS adds 8,717 upper nets per channel to the earlier layout. Each channel has 32,178 open upper nets.
+
+**[ECO9 · Why P&R ran again](wiki/ParentECO9.md)** · [Reset](engineering.html#rtl/eco9-reset) · [Segmented mask](engineering.html#rtl/eco9-lanes) · [Parent history](wiki/parent-runs.csv) · [KV-015](engineering.html#build/kv260-region)
 
 Two read RTL changes, two unchanged controls and twelve physical restarts are tracked separately. All five final simulation configurations passed. Timing and congestion keep both experiments out of the partial GDS.
 

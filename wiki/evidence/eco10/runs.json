@@ -1,0 +1,3056 @@
+[
+  {
+    "archive": "gds-eco10-clean-baseline",
+    "arm": "clean",
+    "batch": "eco10",
+    "control": "nq_valid[0]",
+    "corners": [
+      {
+        "checks": "global-electrical.rpt",
+        "corner": "SS",
+        "electrical": 70647,
+        "from_pin": "_104785_",
+        "hold": "global-hold.rpt",
+        "hold_ps": -945.546,
+        "hold_tns": -1671696.75,
+        "io_latency_ps": 1156.0,
+        "log": "run.log",
+        "mw": 210.0,
+        "normalized_sdc": "cbc66a698a97e5fa7d3ce48f6f76f95d3a9903dfd370d4078db229533bddd3a4",
+        "power": "power.rpt",
+        "recovery_ps": -2510.707,
+        "sdc": "applied.sdc",
+        "setup": "global-setup.rpt",
+        "setup_ps": -11560.947,
+        "setup_tns": -34339364.0,
+        "to_pin": "_105452_"
+      },
+      {
+        "checks": "ff/electrical.rpt",
+        "corner": "FF",
+        "electrical": 54086,
+        "from_pin": "_104785_",
+        "hold": "ff/hold.rpt",
+        "hold_ps": -660.447,
+        "hold_tns": -1151909.5,
+        "io_latency_ps": 654.5,
+        "log": "ff/run.log",
+        "mw": 265.0,
+        "normalized_sdc": "eab907bde0351d4319d9894024fd234209ce0493a74461a18ba52505167084ce",
+        "power": "ff/power.rpt",
+        "recovery_ps": -1159.601,
+        "sdc": "ff/applied.sdc",
+        "setup": "ff/setup.rpt",
+        "setup_ps": -10777.285,
+        "setup_tns": -16498525.0,
+        "to_pin": "_105452_"
+      }
+    ],
+    "fanout": 33,
+    "flow": {
+      "block": "hbf_rd_core",
+      "buffering": "clean",
+      "cluster": 12,
+      "density": "0.66,0.63,0.5",
+      "extra_iterations": 0,
+      "ff_sdc": "eab907bde0351d4319d9894024fd234209ce0493a74461a18ba52505167084ce",
+      "input_set": "ef5be8cb7a944c1b9e6c4cda2fe45a6f325d50a5594d88359d9740267b285675",
+      "platform": "1575e3fe6a28e6239521ef8f3cb814389229bb1dafae36abf14dc1c51c7dc45e",
+      "sdc": "cbc66a698a97e5fa7d3ce48f6f76f95d3a9903dfd370d4078db229533bddd3a4",
+      "threads": 3
+    },
+    "id": "eco10-clean-baseline",
+    "metrics": {
+      "nets": 85720,
+      "overflow": 3281651,
+      "std_cells": 71036,
+      "wire_um": 10187822
+    },
+    "model": "eco8-read",
+    "parent": null,
+    "parent_hash": null,
+    "parent_stage": null,
+    "placement": {
+      "grid": {
+        "VDD": "OK",
+        "VSS": "OK"
+      },
+      "inputs": {
+        "../common/hbf_dat.sdc": "cdb7b9b7cbae336b73c668072f16fc13622d46de1f9f4b6439fe3cb9b22a727c",
+        "../common/hbf_rd_core.sdc": "d97a1f49af82555aa3686be874703251d51f5ad05a9454c991a55dd6f272f387",
+        "../common/hbf_wr_cores.sdc": "e864fae537b5077137502f361fd6f21de2cf37d79e8f3593afe47489eb30ba64",
+        "../common/pdn.tcl": "699ebc98d6e95fe87679eb97046b6391c69368891fdbfe86860da75a4c450055",
+        "../common/pdn_post.tcl": "335904a8e14197d3f68d072b6f83c5988731084cba12e7bad988286c96b91e52",
+        "../common/strap_ends.tcl": "34f64fdc7671508bc695e503299b4a783d6025155996d3f585ecce5302ab59e5",
+        "../common/tracks.tcl": "e0ca0dda90e1a419f6eaa3f603bebfc41afde9cd4c82f5507ba6de1374a16bf4",
+        "../common/ucie_adapter_wrap.sdc": "562054a75897ee3a1fd49ae2af1b020352152597aff0df234142b8068a837de8",
+        "models/hbf_ecc_dec.lef": "de0d01bbc1de884532a806126f89207ecb13734d230d4f73ed010e921a6c133a",
+        "models/hbf_ecc_dec_FF.lib": "c1e7a0dc08d8aaea56c35eb7b3feff30cc7a338eba020d5fda6f2fdd484528b6",
+        "models/hbf_ecc_dec_SS.lib": "b2acc99fb3114a43d9cf301e6d3a159a6a4c8e1e7a91de1a9983f495b19552d4",
+        "models/hbf_rd_dir.lef": "1313b37485cc951b7b61404675f79826762e50d99ff5cabc498b4d1a9653cfbf",
+        "models/hbf_rd_dir_FF.lib": "252a83f0b6cef9613756286b060ed8b85ba23739d95335ddf007462b76db15f3",
+        "models/hbf_rd_dir_SS.lib": "7d225303d2e389ada7a152d727782efd33c892c8c0b9447834e6ab7f19bde7fb",
+        "models/hbf_rd_port.lef": "333ac1815a25e7eed0357adad50ab1fd430722df45d32429bddcd42bd3d4048d",
+        "models/hbf_rd_port_FF.lib": "b80ecaa1b036bffb76f85c970943a903c78d1b264a231682e8b2d5cefbb4479d",
+        "models/hbf_rd_port_SS.lib": "c7422b247091216bbb9ea1c56213c0a9baab79f5d7d0b7d29c4a8c8105748e1f",
+        "models/ram2p_2048x129.lef": "0a511337498a457932799cbd4f78cb3cd60f3cacb1d8af2cf670eb14ae05de05",
+        "models/ram2p_2048x129_FF.lib": "945a40537f80cae977e9fc77b485e17c9fd646a1b5c5c0aa8df6845c86bfed7c",
+        "models/ram2p_2048x129_SS.lib": "ede00552b73847db58795adb37e0d83765a082cb65327b92eeefc13521cc830a",
+        "models/ram2p_4096x27.lef": "ee5877ba7e474710c317a72d65cfc3880514b6617969ea0e0ea78335dd416bb0",
+        "models/ram2p_4096x27_FF.lib": "f3326ee41041a439cb637825a32f19de6a1b84b2f7a9d29ef12740edb27083aa",
+        "models/ram2p_4096x27_SS.lib": "0201203d9501c84ee8980312ba0977d46ae8ab154d5c4571058ea12a6e9d2f9b",
+        "models/ram2p_512x32m.lef": "694d6907251176c8d4bd0e99dfc48b6cbb55aec92ddafb62cce8439d84278fd1",
+        "models/ram2p_512x32m_FF.lib": "385014fc332e09dd25e21b3abe91b4b302515f027e3d323b01f4ff2cd67f0539",
+        "models/ram2p_512x32m_SS.lib": "6ca8191e9053200ad15e6966db5843628b92ce62630bc66386f15fe898ffe9e2",
+        "pins.tcl": "afbb2f4d1fda856244abcce6d6aef9af2f3e1abee9a3f6c470a0dd118ee51eff",
+        "recipes/clean/alt/room.tcl": "de49d5d48ae39089ceb3dd999b59b4920a6f05a66b0e1364b7ef935877c2db36",
+        "recipes/clean/alt/room_place.py": "20a7b1556cdb774018bd51fb4491f36bf98e343a8b33a2009e90d23578e78151",
+        "recipes/clean/fan.tcl": "5e458748ce19a2ba91ada21d57239f1b14cc4efc7023c218e20192813105a9fc",
+        "recipes/clean/narrow_rows.tcl": "67de9ba492b74ed6e33b07787a5ca012f3c9d7d1211e5909c9d415bea02f0731",
+        "recipes/clean/placement.tcl": "0e03c521ce7bc786593ac0e04568ad614c9511ede16b84a14c615c339de36086",
+        "recipes/clean/run.tcl": "a2abbe91b0f1d8c1fc6546d33a7771e1467bd495bfdc47c863164a1d95a65f51",
+        "recipes/clean/seat.py": "10d79d981f0b0563aab93b716679495ecf6eb946c2e3595a4703ee42cdab8a3b",
+        "recipes/clean/seat.tcl": "410693814059aad563d1a8f825054dc857390ee522906b1de712e3d56b9fb0c8",
+        "vars.tcl": "dd75278484a7ce389a7081d47baf8549c84dc3067da162a0cea3f43ecf65a51d"
+      },
+      "manifest": "646e22dfa1a04897113e6e25b974f5f5434b8661dacaf0c58f7f3caac273dc08",
+      "moves": [
+        [
+          62065,
+          10.331708241364327,
+          108.756
+        ],
+        [
+          68049,
+          2.9157714588013204,
+          95.58
+        ],
+        [
+          71036,
+          1.7105744411283461,
+          125.442
+        ]
+      ],
+      "rows": 29663
+    },
+    "prefix": "runs/clean/baseline/",
+    "recipe": "8c0c2bfa7e55d23281d0c3fb6f2a21fd0e2310d1acd96ca4675fd26eb3dc1c16",
+    "steps": {
+      "branched": {
+        "def": "e37818f12425c44565f53505deff32fc4bd2bb0d8e307fdcee447d30d4b25c8d",
+        "instances": 68105,
+        "odb": "751f10b0dc87ae898d092276761108b0a4a2950f30215858db9e4e2c8b30438c",
+        "timestamp": 1798725471
+      },
+      "cts": {
+        "def": "2dab3a2c127b6994097c980aa3ee45ce74c05909279cbb4623bf1d01b02762ee",
+        "instances": 71092,
+        "odb": "41beb45d6ebf80d1e3c40c17c8192c60d7cbd5db38582477f5752999f0a5ffe1",
+        "timestamp": 1798725478
+      },
+      "floor": {
+        "def": "1eb8227e7c23af1275674f15647e29d07a38a113ff7e148e3ada477c04c3d3c9",
+        "instances": 62121,
+        "odb": "3e0bce47742da7729731080bafe9e7f59c324d38bdb28d2eefc3711441584762",
+        "timestamp": 1798725377
+      },
+      "global": {
+        "def": "37dfbec2b724a7aa93f7d4ced6122dfdecd394ac36f7bfa2ee2da3d6010094a3",
+        "instances": 62121,
+        "odb": "cec37f254f64e20629e28c52f91a8ca463c3d05a517a92bf47d04641a1ab9a9b",
+        "timestamp": 1798725460
+      },
+      "guides": {
+        "def": "924d76ded0bbff54f8342fa28908e827601ebacdafdf28172c9039b6db86ec17",
+        "instances": 71092,
+        "odb": "66e3f4ce92638bcac8cbb6e6edf70e695b44ecbc6c518a51fb59f94f2661b4ec",
+        "timestamp": 1798725661
+      },
+      "placed": {
+        "def": "84e6ff03d9f649f66f53630381866d43db9b7a6a57d2e66e6bdbf5ce524ed263",
+        "instances": 62121,
+        "odb": "067ecac53179f50f8f4dfbc4b3a429969714727023d3a2b3b7d8b87df0fe4817",
+        "timestamp": 1798725466
+      }
+    },
+    "tool": "26Q4-5064-g53b84b1bfd"
+  },
+  {
+    "archive": "gds-eco10-clean-reset",
+    "arm": "clean",
+    "batch": "eco10",
+    "control": "nq_valid[0]",
+    "corners": [
+      {
+        "checks": "global-electrical.rpt",
+        "corner": "SS",
+        "electrical": 68190,
+        "from_pin": "_100599_",
+        "hold": "global-hold.rpt",
+        "hold_ps": -1013.362,
+        "hold_tns": -1847145.75,
+        "io_latency_ps": 1156.0,
+        "log": "run.log",
+        "mw": 207.0,
+        "normalized_sdc": "cbc66a698a97e5fa7d3ce48f6f76f95d3a9903dfd370d4078db229533bddd3a4",
+        "power": "power.rpt",
+        "recovery_ps": -2579.319,
+        "sdc": "applied.sdc",
+        "setup": "global-setup.rpt",
+        "setup_ps": -10466.208,
+        "setup_tns": -32978372.0,
+        "to_pin": "_103872_"
+      },
+      {
+        "checks": "ff/electrical.rpt",
+        "corner": "FF",
+        "electrical": 51292,
+        "from_pin": "_107686_",
+        "hold": "ff/hold.rpt",
+        "hold_ps": -705.717,
+        "hold_tns": -1276139.375,
+        "io_latency_ps": 654.5,
+        "log": "ff/run.log",
+        "mw": 260.0,
+        "normalized_sdc": "eab907bde0351d4319d9894024fd234209ce0493a74461a18ba52505167084ce",
+        "power": "ff/power.rpt",
+        "recovery_ps": -1372.737,
+        "sdc": "ff/applied.sdc",
+        "setup": "ff/setup.rpt",
+        "setup_ps": -6264.698,
+        "setup_tns": -14454327.0,
+        "to_pin": "_105185_"
+      }
+    ],
+    "fanout": 33,
+    "flow": {
+      "block": "hbf_rd_core",
+      "buffering": "clean",
+      "cluster": 12,
+      "density": "0.66,0.63,0.5",
+      "extra_iterations": 0,
+      "ff_sdc": "eab907bde0351d4319d9894024fd234209ce0493a74461a18ba52505167084ce",
+      "input_set": "ef5be8cb7a944c1b9e6c4cda2fe45a6f325d50a5594d88359d9740267b285675",
+      "platform": "1575e3fe6a28e6239521ef8f3cb814389229bb1dafae36abf14dc1c51c7dc45e",
+      "sdc": "cbc66a698a97e5fa7d3ce48f6f76f95d3a9903dfd370d4078db229533bddd3a4",
+      "threads": 3
+    },
+    "id": "eco10-clean-reset",
+    "metrics": {
+      "nets": 85412,
+      "overflow": 3287525,
+      "std_cells": 70728,
+      "wire_um": 9864625
+    },
+    "model": "eco9-reset",
+    "parent": null,
+    "parent_hash": null,
+    "parent_stage": null,
+    "placement": {
+      "grid": {
+        "VDD": "OK",
+        "VSS": "OK"
+      },
+      "inputs": {
+        "../common/hbf_dat.sdc": "cdb7b9b7cbae336b73c668072f16fc13622d46de1f9f4b6439fe3cb9b22a727c",
+        "../common/hbf_rd_core.sdc": "d97a1f49af82555aa3686be874703251d51f5ad05a9454c991a55dd6f272f387",
+        "../common/hbf_wr_cores.sdc": "e864fae537b5077137502f361fd6f21de2cf37d79e8f3593afe47489eb30ba64",
+        "../common/pdn.tcl": "699ebc98d6e95fe87679eb97046b6391c69368891fdbfe86860da75a4c450055",
+        "../common/pdn_post.tcl": "335904a8e14197d3f68d072b6f83c5988731084cba12e7bad988286c96b91e52",
+        "../common/strap_ends.tcl": "34f64fdc7671508bc695e503299b4a783d6025155996d3f585ecce5302ab59e5",
+        "../common/tracks.tcl": "e0ca0dda90e1a419f6eaa3f603bebfc41afde9cd4c82f5507ba6de1374a16bf4",
+        "../common/ucie_adapter_wrap.sdc": "562054a75897ee3a1fd49ae2af1b020352152597aff0df234142b8068a837de8",
+        "models/hbf_ecc_dec.lef": "de0d01bbc1de884532a806126f89207ecb13734d230d4f73ed010e921a6c133a",
+        "models/hbf_ecc_dec_FF.lib": "c1e7a0dc08d8aaea56c35eb7b3feff30cc7a338eba020d5fda6f2fdd484528b6",
+        "models/hbf_ecc_dec_SS.lib": "b2acc99fb3114a43d9cf301e6d3a159a6a4c8e1e7a91de1a9983f495b19552d4",
+        "models/hbf_rd_dir.lef": "1313b37485cc951b7b61404675f79826762e50d99ff5cabc498b4d1a9653cfbf",
+        "models/hbf_rd_dir_FF.lib": "252a83f0b6cef9613756286b060ed8b85ba23739d95335ddf007462b76db15f3",
+        "models/hbf_rd_dir_SS.lib": "7d225303d2e389ada7a152d727782efd33c892c8c0b9447834e6ab7f19bde7fb",
+        "models/hbf_rd_port.lef": "333ac1815a25e7eed0357adad50ab1fd430722df45d32429bddcd42bd3d4048d",
+        "models/hbf_rd_port_FF.lib": "b80ecaa1b036bffb76f85c970943a903c78d1b264a231682e8b2d5cefbb4479d",
+        "models/hbf_rd_port_SS.lib": "c7422b247091216bbb9ea1c56213c0a9baab79f5d7d0b7d29c4a8c8105748e1f",
+        "models/ram2p_2048x129.lef": "0a511337498a457932799cbd4f78cb3cd60f3cacb1d8af2cf670eb14ae05de05",
+        "models/ram2p_2048x129_FF.lib": "945a40537f80cae977e9fc77b485e17c9fd646a1b5c5c0aa8df6845c86bfed7c",
+        "models/ram2p_2048x129_SS.lib": "ede00552b73847db58795adb37e0d83765a082cb65327b92eeefc13521cc830a",
+        "models/ram2p_4096x27.lef": "ee5877ba7e474710c317a72d65cfc3880514b6617969ea0e0ea78335dd416bb0",
+        "models/ram2p_4096x27_FF.lib": "f3326ee41041a439cb637825a32f19de6a1b84b2f7a9d29ef12740edb27083aa",
+        "models/ram2p_4096x27_SS.lib": "0201203d9501c84ee8980312ba0977d46ae8ab154d5c4571058ea12a6e9d2f9b",
+        "models/ram2p_512x32m.lef": "694d6907251176c8d4bd0e99dfc48b6cbb55aec92ddafb62cce8439d84278fd1",
+        "models/ram2p_512x32m_FF.lib": "385014fc332e09dd25e21b3abe91b4b302515f027e3d323b01f4ff2cd67f0539",
+        "models/ram2p_512x32m_SS.lib": "6ca8191e9053200ad15e6966db5843628b92ce62630bc66386f15fe898ffe9e2",
+        "pins.tcl": "afbb2f4d1fda856244abcce6d6aef9af2f3e1abee9a3f6c470a0dd118ee51eff",
+        "recipes/clean/alt/room.tcl": "de49d5d48ae39089ceb3dd999b59b4920a6f05a66b0e1364b7ef935877c2db36",
+        "recipes/clean/alt/room_place.py": "20a7b1556cdb774018bd51fb4491f36bf98e343a8b33a2009e90d23578e78151",
+        "recipes/clean/fan.tcl": "5e458748ce19a2ba91ada21d57239f1b14cc4efc7023c218e20192813105a9fc",
+        "recipes/clean/narrow_rows.tcl": "67de9ba492b74ed6e33b07787a5ca012f3c9d7d1211e5909c9d415bea02f0731",
+        "recipes/clean/placement.tcl": "0e03c521ce7bc786593ac0e04568ad614c9511ede16b84a14c615c339de36086",
+        "recipes/clean/run.tcl": "a2abbe91b0f1d8c1fc6546d33a7771e1467bd495bfdc47c863164a1d95a65f51",
+        "recipes/clean/seat.py": "10d79d981f0b0563aab93b716679495ecf6eb946c2e3595a4703ee42cdab8a3b",
+        "recipes/clean/seat.tcl": "410693814059aad563d1a8f825054dc857390ee522906b1de712e3d56b9fb0c8",
+        "vars.tcl": "dd75278484a7ce389a7081d47baf8549c84dc3067da162a0cea3f43ecf65a51d"
+      },
+      "manifest": "090cbbefb9df6830b2110a4bf37e378055210885dec7e672e6375db535572341",
+      "moves": [
+        [
+          61695,
+          6.410535667396985,
+          107.892
+        ],
+        [
+          67708,
+          3.449542299284681,
+          105.948
+        ],
+        [
+          70728,
+          1.8367772310823423,
+          125.82
+        ]
+      ],
+      "rows": 29663
+    },
+    "prefix": "runs/clean/reset/",
+    "recipe": "8c0c2bfa7e55d23281d0c3fb6f2a21fd0e2310d1acd96ca4675fd26eb3dc1c16",
+    "steps": {
+      "branched": {
+        "def": "64e4c5547570a6ea1cb691031627f9417d0be6f0d6428438f51b38a8d9a3556c",
+        "instances": 67764,
+        "odb": "32d240f5d9a8cfb4532b37c081aa4c623be278045a109bb40b7cdcd7e403c3b5",
+        "timestamp": 1798725463
+      },
+      "cts": {
+        "def": "781b93d6ddb79c8d88062fb4e152c7e0c25aa0df78d7fd891edb409e6cdacefd",
+        "instances": 70784,
+        "odb": "0b259d3f5ecbd728bc3d2ac23e610a37401d2d304ff067aca2ee7a1513cf806e",
+        "timestamp": 1798725470
+      },
+      "floor": {
+        "def": "6af641c918ffa1f01a865730411a82658ac4171da651c52980d99272e319a1bd",
+        "instances": 61751,
+        "odb": "219d606d69d6402e77b2335eb2f12fc7fe680c9eb39fad24c938257b64d94223",
+        "timestamp": 1798725377
+      },
+      "global": {
+        "def": "670126c6b557ee2de4f1cba80d0bc1dca6184cbe6a39e2aff640ad3641fdc87f",
+        "instances": 61751,
+        "odb": "89ed18ffdba82bfb5cd141c0b5f10cfbb8ac0afaecd054266b0d99ca13fd5a0c",
+        "timestamp": 1798725453
+      },
+      "guides": {
+        "def": "c5a342cb05b1bfedffc8fe4589005480f63d89af76eee52a0683b996c55a029b",
+        "instances": 70784,
+        "odb": "5197fe8e7cd08c705ed7678eea92accb962098788166c877693f3633e0c864ed",
+        "timestamp": 1798725649
+      },
+      "placed": {
+        "def": "dc205ae573fc32734954a83b022661cab3a787968430472a2a7e79ed003bc407",
+        "instances": 61751,
+        "odb": "1a8f8fc975c22144be3bb37a09fc98e3e945af75e00e7e5c8914601e2c9be704",
+        "timestamp": 1798725458
+      }
+    },
+    "tool": "26Q4-5064-g53b84b1bfd"
+  },
+  {
+    "archive": "gds-eco10-iterate-data",
+    "arm": "iterate",
+    "batch": "eco10",
+    "control": "cd_v[0]",
+    "corners": [
+      {
+        "checks": "global-electrical.rpt",
+        "corner": "SS",
+        "electrical": 70375,
+        "from_pin": "_153570_",
+        "hold": "global-hold.rpt",
+        "hold_ps": -1222.762,
+        "hold_tns": -768752.0,
+        "io_latency_ps": 600.0,
+        "log": "run.log",
+        "mw": 69.8,
+        "normalized_sdc": "59a9745e2938123abb4aeaa79f8c8bbf54101d0a6927607178d35adf92dd4558",
+        "power": "power.rpt",
+        "recovery_ps": 1254.563,
+        "sdc": "applied.sdc",
+        "setup": "global-setup.rpt",
+        "setup_ps": -9808.039,
+        "setup_tns": -20938742.0,
+        "to_pin": "_153563_"
+      },
+      {
+        "checks": "ff/electrical.rpt",
+        "corner": "FF",
+        "electrical": 28656,
+        "from_pin": "_153574_",
+        "hold": "ff/hold.rpt",
+        "hold_ps": -695.243,
+        "hold_tns": -224513.031,
+        "io_latency_ps": 600.0,
+        "log": "ff/run.log",
+        "mw": 95.2,
+        "normalized_sdc": "59a9745e2938123abb4aeaa79f8c8bbf54101d0a6927607178d35adf92dd4558",
+        "power": "ff/power.rpt",
+        "recovery_ps": 1565.001,
+        "sdc": "ff/applied.sdc",
+        "setup": "ff/setup.rpt",
+        "setup_ps": -5006.411,
+        "setup_tns": -7671740.5,
+        "to_pin": "_145853_"
+      }
+    ],
+    "fanout": null,
+    "flow": {
+      "block": "hbf_dat",
+      "buffering": "iterate",
+      "cluster": 12,
+      "density": "0.66,0.63,0.5",
+      "extra_iterations": 2,
+      "ff_sdc": "59a9745e2938123abb4aeaa79f8c8bbf54101d0a6927607178d35adf92dd4558",
+      "input_set": "f5b23120c2a304eed585eccba01422f3eb86e626af5dd35bee33e1c9abd461f7",
+      "platform": "1575e3fe6a28e6239521ef8f3cb814389229bb1dafae36abf14dc1c51c7dc45e",
+      "sdc": "59a9745e2938123abb4aeaa79f8c8bbf54101d0a6927607178d35adf92dd4558",
+      "threads": 3
+    },
+    "id": "eco10-iterate-data",
+    "metrics": {
+      "nets": 91271,
+      "overflow": 1199271,
+      "std_cells": 88609,
+      "wire_um": 3536121
+    },
+    "model": "eco8-data",
+    "parent": "eco10-tile-data",
+    "parent_hash": "e66d5d7ebd269f7bcb137f062f881d25efeaaf06486e2cc95618bcd1ea2e0f0e",
+    "parent_stage": "cts",
+    "placement": {
+      "grid": {},
+      "inputs": {
+        "../common/hbf_dat.sdc": "cdb7b9b7cbae336b73c668072f16fc13622d46de1f9f4b6439fe3cb9b22a727c",
+        "../common/hbf_rd_core.sdc": "d97a1f49af82555aa3686be874703251d51f5ad05a9454c991a55dd6f272f387",
+        "../common/hbf_wr_cores.sdc": "e864fae537b5077137502f361fd6f21de2cf37d79e8f3593afe47489eb30ba64",
+        "../common/pdn.tcl": "699ebc98d6e95fe87679eb97046b6391c69368891fdbfe86860da75a4c450055",
+        "../common/pdn_post.tcl": "335904a8e14197d3f68d072b6f83c5988731084cba12e7bad988286c96b91e52",
+        "../common/strap_ends.tcl": "34f64fdc7671508bc695e503299b4a783d6025155996d3f585ecce5302ab59e5",
+        "../common/tracks.tcl": "e0ca0dda90e1a419f6eaa3f603bebfc41afde9cd4c82f5507ba6de1374a16bf4",
+        "../common/ucie_adapter_wrap.sdc": "562054a75897ee3a1fd49ae2af1b020352152597aff0df234142b8068a837de8",
+        "models/ram2p_2048x128.lef": "8f771bc26df1943830a47d11f1e3077c524b99792dc07ee815998b66ee224e1c",
+        "models/ram2p_2048x128_FF.lib": "62be5c41fb74c6f3413899c3ef688c267a197cd4d6a16d5d5e33eb3edde4dd27",
+        "models/ram2p_2048x128_SS.lib": "e32fb2ff46a0c7b4273a1e48d45bc4ad0f279a9134c78b8bbd0dbe1c33b1b711",
+        "models/ram2p_256x14.lef": "591a30635af2321fb0b385f42ddceed843eddc2aef2c3a19490e52c0b812b502",
+        "models/ram2p_256x14_FF.lib": "c5c495d5a5a0cc4a6ad15fbc15ea28c10ced34c2ce68bfebf199b6211320c9f7",
+        "models/ram2p_256x14_SS.lib": "641c853559763b1fc56d314d2e336119b1f0bf95d63d03e0c9a263b278669452",
+        "models/ram2p_256x29.lef": "103978ac9792b5446c4afecb6945215276fb4e7cec6abcf590243aa382b5ad31",
+        "models/ram2p_256x29_FF.lib": "0c04dc97e6be8d4e6d9ddeca35ffd293600f5494f9fc430115a46b3e05354c30",
+        "models/ram2p_256x29_SS.lib": "74a81e27655d564a3742cd5cade83d4f64163ba2500404258cc6740419618fe5",
+        "models/ram2p_64x64m.lef": "a206404e8d0b5b1e381655f0a7be7f3f6ab49737596e1912f40108e454ec96c7",
+        "models/ram2p_64x64m_FF.lib": "6278050384977b14cb4b69327e260e266cdd189184630b88075817910d563e71",
+        "models/ram2p_64x64m_SS.lib": "68cf8e9108375c6aafbb7ba553867d8e9dcd2812f3799e629938d9d47067c372",
+        "pins.tcl": "ca5e1a607b59490c8a150b54b62a508131551d55124fdcf834ca266d5f6ecb0e",
+        "placement.tcl": "da9ca3ce850bdef35977b7ef00644ab2207497a6a2402b4639918eb20ce2f8ac",
+        "recipes/tile/alt/room.tcl": "de49d5d48ae39089ceb3dd999b59b4920a6f05a66b0e1364b7ef935877c2db36",
+        "recipes/tile/alt/room_place.py": "f3e252c22d4194c11c6d55cb430c3dc154951982b7605f5fb0442f61464943d1",
+        "recipes/tile/fan.tcl": "5e458748ce19a2ba91ada21d57239f1b14cc4efc7023c218e20192813105a9fc",
+        "recipes/tile/run.tcl": "793d3c83eae756c84f11c47e66af9c44e9883b01b4d9506eefdcffd4395b45b5",
+        "recipes/tile/seat.py": "10d79d981f0b0563aab93b716679495ecf6eb946c2e3595a4703ee42cdab8a3b",
+        "recipes/tile/seat.tcl": "410693814059aad563d1a8f825054dc857390ee522906b1de712e3d56b9fb0c8",
+        "vars.tcl": "6883c155fdf37812d5475b40704cfdf4cdf2ecd6d8fc52e86b51fc90dfc3e82f"
+      },
+      "manifest": "a17359ee93b38d08f7c5385dbfa1414678beff45dc01152a95707b0c65a87cf2",
+      "moves": [],
+      "rows": null
+    },
+    "prefix": "runs/iterate/data/",
+    "recipe": "cd953fa70f6832f06d69ec635a8c0a5c3e55088c5cc7fc2375f446d8bbeda9b0",
+    "steps": {
+      "guides": {
+        "def": "ff029e8997959793674a41cc68dc99c1faa114bffd8974aa31edb3320cdf3b65",
+        "instances": 88620,
+        "odb": "6cc7afd587a57c41978402779d333f733d72a7247d068089b17111dd4f3af6b4",
+        "timestamp": 1798725560
+      }
+    },
+    "tool": "26Q4-5064-g53b84b1bfd"
+  },
+  {
+    "archive": "gds-eco10-lane-baseline",
+    "arm": "lane",
+    "batch": "eco10",
+    "control": "nq_valid[0]",
+    "corners": [
+      {
+        "checks": "global-electrical.rpt",
+        "corner": "SS",
+        "electrical": 56107,
+        "from_pin": "_104728_",
+        "hold": "global-hold.rpt",
+        "hold_ps": -786.8,
+        "hold_tns": -1775873.125,
+        "io_latency_ps": 1156.0,
+        "log": "run.log",
+        "mw": 193.0,
+        "normalized_sdc": "cbc66a698a97e5fa7d3ce48f6f76f95d3a9903dfd370d4078db229533bddd3a4",
+        "power": "power.rpt",
+        "recovery_ps": -2681.982,
+        "sdc": "applied.sdc",
+        "setup": "global-setup.rpt",
+        "setup_ps": -6962.96,
+        "setup_tns": -27466462.0,
+        "to_pin": "_107063_"
+      },
+      {
+        "checks": "ff/electrical.rpt",
+        "corner": "FF",
+        "electrical": 39007,
+        "from_pin": "_108465_",
+        "hold": "ff/hold.rpt",
+        "hold_ps": -523.613,
+        "hold_tns": -1164650.75,
+        "io_latency_ps": 654.5,
+        "log": "ff/run.log",
+        "mw": 238.0,
+        "normalized_sdc": "eab907bde0351d4319d9894024fd234209ce0493a74461a18ba52505167084ce",
+        "power": "ff/power.rpt",
+        "recovery_ps": -1336.766,
+        "sdc": "ff/applied.sdc",
+        "setup": "ff/setup.rpt",
+        "setup_ps": -5031.634,
+        "setup_tns": -9996885.0,
+        "to_pin": "_106293_"
+      }
+    ],
+    "fanout": 33,
+    "flow": {
+      "block": "hbf_rd_core",
+      "buffering": "lane",
+      "cluster": 12,
+      "density": "0.66,0.63,0.5",
+      "extra_iterations": 0,
+      "ff_sdc": "eab907bde0351d4319d9894024fd234209ce0493a74461a18ba52505167084ce",
+      "input_set": "292d5d5a76bd32c30ecee3d3fae07ed0e76a3c786ea3ba84e7f6a2c645590d85",
+      "platform": "1575e3fe6a28e6239521ef8f3cb814389229bb1dafae36abf14dc1c51c7dc45e",
+      "sdc": "cbc66a698a97e5fa7d3ce48f6f76f95d3a9903dfd370d4078db229533bddd3a4",
+      "threads": 3
+    },
+    "id": "eco10-lane-baseline",
+    "metrics": {
+      "nets": 84871,
+      "overflow": 1660155,
+      "std_cells": 70187,
+      "wire_um": 8830924
+    },
+    "model": "eco8-read",
+    "parent": null,
+    "parent_hash": null,
+    "parent_stage": null,
+    "placement": {
+      "grid": {
+        "VDD": "OK",
+        "VSS": "OK"
+      },
+      "inputs": {
+        "../common/hbf_dat.sdc": "cdb7b9b7cbae336b73c668072f16fc13622d46de1f9f4b6439fe3cb9b22a727c",
+        "../common/hbf_rd_core.sdc": "d97a1f49af82555aa3686be874703251d51f5ad05a9454c991a55dd6f272f387",
+        "../common/hbf_wr_cores.sdc": "e864fae537b5077137502f361fd6f21de2cf37d79e8f3593afe47489eb30ba64",
+        "../common/pdn.tcl": "699ebc98d6e95fe87679eb97046b6391c69368891fdbfe86860da75a4c450055",
+        "../common/pdn_post.tcl": "335904a8e14197d3f68d072b6f83c5988731084cba12e7bad988286c96b91e52",
+        "../common/strap_ends.tcl": "34f64fdc7671508bc695e503299b4a783d6025155996d3f585ecce5302ab59e5",
+        "../common/tracks.tcl": "e0ca0dda90e1a419f6eaa3f603bebfc41afde9cd4c82f5507ba6de1374a16bf4",
+        "../common/ucie_adapter_wrap.sdc": "562054a75897ee3a1fd49ae2af1b020352152597aff0df234142b8068a837de8",
+        "models/hbf_ecc_dec.lef": "de0d01bbc1de884532a806126f89207ecb13734d230d4f73ed010e921a6c133a",
+        "models/hbf_ecc_dec_FF.lib": "c1e7a0dc08d8aaea56c35eb7b3feff30cc7a338eba020d5fda6f2fdd484528b6",
+        "models/hbf_ecc_dec_SS.lib": "b2acc99fb3114a43d9cf301e6d3a159a6a4c8e1e7a91de1a9983f495b19552d4",
+        "models/hbf_rd_dir.lef": "1313b37485cc951b7b61404675f79826762e50d99ff5cabc498b4d1a9653cfbf",
+        "models/hbf_rd_dir_FF.lib": "252a83f0b6cef9613756286b060ed8b85ba23739d95335ddf007462b76db15f3",
+        "models/hbf_rd_dir_SS.lib": "7d225303d2e389ada7a152d727782efd33c892c8c0b9447834e6ab7f19bde7fb",
+        "models/hbf_rd_port.lef": "333ac1815a25e7eed0357adad50ab1fd430722df45d32429bddcd42bd3d4048d",
+        "models/hbf_rd_port_FF.lib": "b80ecaa1b036bffb76f85c970943a903c78d1b264a231682e8b2d5cefbb4479d",
+        "models/hbf_rd_port_SS.lib": "c7422b247091216bbb9ea1c56213c0a9baab79f5d7d0b7d29c4a8c8105748e1f",
+        "models/ram2p_2048x129.lef": "0a511337498a457932799cbd4f78cb3cd60f3cacb1d8af2cf670eb14ae05de05",
+        "models/ram2p_2048x129_FF.lib": "945a40537f80cae977e9fc77b485e17c9fd646a1b5c5c0aa8df6845c86bfed7c",
+        "models/ram2p_2048x129_SS.lib": "ede00552b73847db58795adb37e0d83765a082cb65327b92eeefc13521cc830a",
+        "models/ram2p_4096x27.lef": "ee5877ba7e474710c317a72d65cfc3880514b6617969ea0e0ea78335dd416bb0",
+        "models/ram2p_4096x27_FF.lib": "f3326ee41041a439cb637825a32f19de6a1b84b2f7a9d29ef12740edb27083aa",
+        "models/ram2p_4096x27_SS.lib": "0201203d9501c84ee8980312ba0977d46ae8ab154d5c4571058ea12a6e9d2f9b",
+        "models/ram2p_512x32m.lef": "694d6907251176c8d4bd0e99dfc48b6cbb55aec92ddafb62cce8439d84278fd1",
+        "models/ram2p_512x32m_FF.lib": "385014fc332e09dd25e21b3abe91b4b302515f027e3d323b01f4ff2cd67f0539",
+        "models/ram2p_512x32m_SS.lib": "6ca8191e9053200ad15e6966db5843628b92ce62630bc66386f15fe898ffe9e2",
+        "pins.tcl": "afbb2f4d1fda856244abcce6d6aef9af2f3e1abee9a3f6c470a0dd118ee51eff",
+        "recipes/lane/alt/room.tcl": "de49d5d48ae39089ceb3dd999b59b4920a6f05a66b0e1364b7ef935877c2db36",
+        "recipes/lane/alt/room_place.py": "20a7b1556cdb774018bd51fb4491f36bf98e343a8b33a2009e90d23578e78151",
+        "recipes/lane/fan.tcl": "5e458748ce19a2ba91ada21d57239f1b14cc4efc7023c218e20192813105a9fc",
+        "recipes/lane/placement.tcl": "97a6c0cb28c2cf45ba5aa4cdd41b152e32ec24168011b8e3b9189de9ac4db299",
+        "recipes/lane/run.tcl": "1842990d1d6eb660a5f5c14c9f0941a3a94787939ba95cf61babdcad1fce6a8a",
+        "recipes/lane/seat.py": "10d79d981f0b0563aab93b716679495ecf6eb946c2e3595a4703ee42cdab8a3b",
+        "recipes/lane/seat.tcl": "410693814059aad563d1a8f825054dc857390ee522906b1de712e3d56b9fb0c8",
+        "vars.tcl": "dd75278484a7ce389a7081d47baf8549c84dc3067da162a0cea3f43ecf65a51d"
+      },
+      "manifest": "b1f16d34f79f9ef03e82c10150f1ea57bfe9f339dac235d22caa80ba20e8fad9",
+      "moves": [
+        [
+          62065,
+          0.7065869330540456,
+          15.606
+        ],
+        [
+          68049,
+          0.7042631926994042,
+          52.002
+        ],
+        [
+          70187,
+          0.23358094803882598,
+          52.434
+        ]
+      ],
+      "rows": null
+    },
+    "prefix": "runs/lane/baseline/",
+    "recipe": "2998c6a92c2801ccef07d1fbf8bfcb61fc8cbdf8a51f11f0946a2b473b072a90",
+    "steps": {
+      "branched": {
+        "def": "c565776677aaf23381bba7d5f041f74da285f69b9439b02002ce8e641afbb3b9",
+        "instances": 68105,
+        "odb": "d799ca2e9e0a0dcb248f1eb891c2c4b3ca0061039e4fa7def9e33ee53435bfd5",
+        "timestamp": 1798725446
+      },
+      "cts": {
+        "def": "5e9367915f8825083a36139e6f438d317b396768adbe0e7d8e6b3d6cbaf052ca",
+        "instances": 70243,
+        "odb": "c5a5a41d68e083290e95a884154195c3e4a70d4be462bcd3366c6e1e627ec872",
+        "timestamp": 1798725453
+      },
+      "floor": {
+        "def": "c0d13ae97462c1dc9e8b5b93f2b473dff109fe18c34e8ca4a9e2bf180a1c7abe",
+        "instances": 62121,
+        "odb": "f45116a3a8e9b0a25d8a09625968f5a1ea23c882cfff561e905bb08637d0c8bf",
+        "timestamp": 1798725358
+      },
+      "global": {
+        "def": "5e13fdcb5cd79d8b40f4320208ece19ad649b110555bf7eabc40d876818c380e",
+        "instances": 62121,
+        "odb": "6bc345b600fe6f34315f8d79127e54d7bd7e6bd5f1a4cd95c4852a5bdf32b4ea",
+        "timestamp": 1798725435
+      },
+      "guides": {
+        "def": "18ec0effe18c94cdf04689daf8bc9ea5d972bbce72aa64921ad8b024ca9ea1bc",
+        "instances": 70243,
+        "odb": "52953420fb2c96161a1d026cff84de81104b22ea69ff28f0399efccd297dde7c",
+        "timestamp": 1798725634
+      },
+      "placed": {
+        "def": "539936ead9218bd397832d456c6e7b500678ef93b0ee6552015c56a703383e5c",
+        "instances": 62121,
+        "odb": "87c159ce5419b5b528ff41385eab08d7b9c3c35cb605f0780eb8be44640c4f32",
+        "timestamp": 1798725441
+      }
+    },
+    "tool": "26Q4-5064-g53b84b1bfd"
+  },
+  {
+    "archive": "gds-eco10-lane-reset",
+    "arm": "lane",
+    "batch": "eco10",
+    "control": "nq_valid[0]",
+    "corners": [
+      {
+        "checks": "global-electrical.rpt",
+        "corner": "SS",
+        "electrical": 56736,
+        "from_pin": "_100599_",
+        "hold": "global-hold.rpt",
+        "hold_ps": -1088.809,
+        "hold_tns": -1660848.125,
+        "io_latency_ps": 1156.0,
+        "log": "run.log",
+        "mw": 199.0,
+        "normalized_sdc": "cbc66a698a97e5fa7d3ce48f6f76f95d3a9903dfd370d4078db229533bddd3a4",
+        "power": "power.rpt",
+        "recovery_ps": -2085.589,
+        "sdc": "applied.sdc",
+        "setup": "global-setup.rpt",
+        "setup_ps": -7923.34,
+        "setup_tns": -27591124.0,
+        "to_pin": "_103826_"
+      },
+      {
+        "checks": "ff/electrical.rpt",
+        "corner": "FF",
+        "electrical": 39759,
+        "from_pin": "_103586_",
+        "hold": "ff/hold.rpt",
+        "hold_ps": -746.767,
+        "hold_tns": -1070633.125,
+        "io_latency_ps": 654.5,
+        "log": "ff/run.log",
+        "mw": 247.0,
+        "normalized_sdc": "eab907bde0351d4319d9894024fd234209ce0493a74461a18ba52505167084ce",
+        "power": "ff/power.rpt",
+        "recovery_ps": -1036.129,
+        "sdc": "ff/applied.sdc",
+        "setup": "ff/setup.rpt",
+        "setup_ps": -4260.504,
+        "setup_tns": -10064227.0,
+        "to_pin": "grp[2].half[1].u_buf.m.col[1].u_ram"
+      }
+    ],
+    "fanout": 33,
+    "flow": {
+      "block": "hbf_rd_core",
+      "buffering": "lane",
+      "cluster": 12,
+      "density": "0.66,0.63,0.5",
+      "extra_iterations": 0,
+      "ff_sdc": "eab907bde0351d4319d9894024fd234209ce0493a74461a18ba52505167084ce",
+      "input_set": "292d5d5a76bd32c30ecee3d3fae07ed0e76a3c786ea3ba84e7f6a2c645590d85",
+      "platform": "1575e3fe6a28e6239521ef8f3cb814389229bb1dafae36abf14dc1c51c7dc45e",
+      "sdc": "cbc66a698a97e5fa7d3ce48f6f76f95d3a9903dfd370d4078db229533bddd3a4",
+      "threads": 3
+    },
+    "id": "eco10-lane-reset",
+    "metrics": {
+      "nets": 85412,
+      "overflow": 1678322,
+      "std_cells": 70728,
+      "wire_um": 8912948
+    },
+    "model": "eco9-reset",
+    "parent": null,
+    "parent_hash": null,
+    "parent_stage": null,
+    "placement": {
+      "grid": {
+        "VDD": "OK",
+        "VSS": "OK"
+      },
+      "inputs": {
+        "../common/hbf_dat.sdc": "cdb7b9b7cbae336b73c668072f16fc13622d46de1f9f4b6439fe3cb9b22a727c",
+        "../common/hbf_rd_core.sdc": "d97a1f49af82555aa3686be874703251d51f5ad05a9454c991a55dd6f272f387",
+        "../common/hbf_wr_cores.sdc": "e864fae537b5077137502f361fd6f21de2cf37d79e8f3593afe47489eb30ba64",
+        "../common/pdn.tcl": "699ebc98d6e95fe87679eb97046b6391c69368891fdbfe86860da75a4c450055",
+        "../common/pdn_post.tcl": "335904a8e14197d3f68d072b6f83c5988731084cba12e7bad988286c96b91e52",
+        "../common/strap_ends.tcl": "34f64fdc7671508bc695e503299b4a783d6025155996d3f585ecce5302ab59e5",
+        "../common/tracks.tcl": "e0ca0dda90e1a419f6eaa3f603bebfc41afde9cd4c82f5507ba6de1374a16bf4",
+        "../common/ucie_adapter_wrap.sdc": "562054a75897ee3a1fd49ae2af1b020352152597aff0df234142b8068a837de8",
+        "models/hbf_ecc_dec.lef": "de0d01bbc1de884532a806126f89207ecb13734d230d4f73ed010e921a6c133a",
+        "models/hbf_ecc_dec_FF.lib": "c1e7a0dc08d8aaea56c35eb7b3feff30cc7a338eba020d5fda6f2fdd484528b6",
+        "models/hbf_ecc_dec_SS.lib": "b2acc99fb3114a43d9cf301e6d3a159a6a4c8e1e7a91de1a9983f495b19552d4",
+        "models/hbf_rd_dir.lef": "1313b37485cc951b7b61404675f79826762e50d99ff5cabc498b4d1a9653cfbf",
+        "models/hbf_rd_dir_FF.lib": "252a83f0b6cef9613756286b060ed8b85ba23739d95335ddf007462b76db15f3",
+        "models/hbf_rd_dir_SS.lib": "7d225303d2e389ada7a152d727782efd33c892c8c0b9447834e6ab7f19bde7fb",
+        "models/hbf_rd_port.lef": "333ac1815a25e7eed0357adad50ab1fd430722df45d32429bddcd42bd3d4048d",
+        "models/hbf_rd_port_FF.lib": "b80ecaa1b036bffb76f85c970943a903c78d1b264a231682e8b2d5cefbb4479d",
+        "models/hbf_rd_port_SS.lib": "c7422b247091216bbb9ea1c56213c0a9baab79f5d7d0b7d29c4a8c8105748e1f",
+        "models/ram2p_2048x129.lef": "0a511337498a457932799cbd4f78cb3cd60f3cacb1d8af2cf670eb14ae05de05",
+        "models/ram2p_2048x129_FF.lib": "945a40537f80cae977e9fc77b485e17c9fd646a1b5c5c0aa8df6845c86bfed7c",
+        "models/ram2p_2048x129_SS.lib": "ede00552b73847db58795adb37e0d83765a082cb65327b92eeefc13521cc830a",
+        "models/ram2p_4096x27.lef": "ee5877ba7e474710c317a72d65cfc3880514b6617969ea0e0ea78335dd416bb0",
+        "models/ram2p_4096x27_FF.lib": "f3326ee41041a439cb637825a32f19de6a1b84b2f7a9d29ef12740edb27083aa",
+        "models/ram2p_4096x27_SS.lib": "0201203d9501c84ee8980312ba0977d46ae8ab154d5c4571058ea12a6e9d2f9b",
+        "models/ram2p_512x32m.lef": "694d6907251176c8d4bd0e99dfc48b6cbb55aec92ddafb62cce8439d84278fd1",
+        "models/ram2p_512x32m_FF.lib": "385014fc332e09dd25e21b3abe91b4b302515f027e3d323b01f4ff2cd67f0539",
+        "models/ram2p_512x32m_SS.lib": "6ca8191e9053200ad15e6966db5843628b92ce62630bc66386f15fe898ffe9e2",
+        "pins.tcl": "afbb2f4d1fda856244abcce6d6aef9af2f3e1abee9a3f6c470a0dd118ee51eff",
+        "recipes/lane/alt/room.tcl": "de49d5d48ae39089ceb3dd999b59b4920a6f05a66b0e1364b7ef935877c2db36",
+        "recipes/lane/alt/room_place.py": "20a7b1556cdb774018bd51fb4491f36bf98e343a8b33a2009e90d23578e78151",
+        "recipes/lane/fan.tcl": "5e458748ce19a2ba91ada21d57239f1b14cc4efc7023c218e20192813105a9fc",
+        "recipes/lane/placement.tcl": "97a6c0cb28c2cf45ba5aa4cdd41b152e32ec24168011b8e3b9189de9ac4db299",
+        "recipes/lane/run.tcl": "1842990d1d6eb660a5f5c14c9f0941a3a94787939ba95cf61babdcad1fce6a8a",
+        "recipes/lane/seat.py": "10d79d981f0b0563aab93b716679495ecf6eb946c2e3595a4703ee42cdab8a3b",
+        "recipes/lane/seat.tcl": "410693814059aad563d1a8f825054dc857390ee522906b1de712e3d56b9fb0c8",
+        "vars.tcl": "dd75278484a7ce389a7081d47baf8549c84dc3067da162a0cea3f43ecf65a51d"
+      },
+      "manifest": "f87cf2dd41fc895adec591544f864af5652733864925eb629b59d4951b40065e",
+      "moves": [
+        [
+          61695,
+          0.7285908096279754,
+          18.522
+        ],
+        [
+          67708,
+          0.7006752820937104,
+          52.812
+        ],
+        [
+          70728,
+          0.2789083814048473,
+          52.65
+        ]
+      ],
+      "rows": null
+    },
+    "prefix": "runs/lane/reset/",
+    "recipe": "2998c6a92c2801ccef07d1fbf8bfcb61fc8cbdf8a51f11f0946a2b473b072a90",
+    "steps": {
+      "branched": {
+        "def": "e0ce23c998f629ce838e7cdbb0129f5cc484ca746fe5ad5f38215d4295f5ec45",
+        "instances": 67764,
+        "odb": "1e587d652d401edfd12d63893397d4c7d4ecfa5e401579899aadcf7f63e2150e",
+        "timestamp": 1798725453
+      },
+      "cts": {
+        "def": "80df8eb27b8f8dcef29b612e45d2e826294102e59e687de7049482da2e159f0d",
+        "instances": 70784,
+        "odb": "54f227231fe7666e8ba463da82eba73babbb57c62b1ab8c8ff63055373e4a9c7",
+        "timestamp": 1798725460
+      },
+      "floor": {
+        "def": "81cc7525bb15b2a90f0f740deaffec45ab44333cd5fbc5449e75d04593f3fb6b",
+        "instances": 61751,
+        "odb": "b7f092e092505aa8d087c631f257edf60404f09b6b9073d2f29f895210f16044",
+        "timestamp": 1798725360
+      },
+      "global": {
+        "def": "46351e8e0a65358ff4e7f4f8e76dc94b70333560d1ed7d56431e175cb416a630",
+        "instances": 61751,
+        "odb": "0a5d3bcedf8221297739b4ab0b8b6fb604caa0632cdeadf2f00c7769286c15d0",
+        "timestamp": 1798725440
+      },
+      "guides": {
+        "def": "e1f62481ffa740f5fff8bbaf50aa625104f019b9a962b78d51a24ed49c2deb77",
+        "instances": 70784,
+        "odb": "3cf48327c01dcbc7a9f2d34822504c32f4edaa79c9006e3ee3242ba6731b6b4a",
+        "timestamp": 1798725641
+      },
+      "placed": {
+        "def": "a028a81aa3de71d9ff1d998c0508de2de32a2c846a6be929ab5d31bf24a29256",
+        "instances": 61751,
+        "odb": "6d52f0fdbb55e76d4ccdb9749b89b0dcd52a2863395a5912e6860683777dad7d",
+        "timestamp": 1798725447
+      }
+    },
+    "tool": "26Q4-5064-g53b84b1bfd"
+  },
+  {
+    "archive": "gds-eco10-rail-baseline",
+    "arm": "rail",
+    "batch": "eco10",
+    "control": "nq_valid[0]",
+    "corners": [
+      {
+        "checks": "global-electrical.rpt",
+        "corner": "SS",
+        "electrical": 56394,
+        "from_pin": "_104728_",
+        "hold": "global-hold.rpt",
+        "hold_ps": -930.851,
+        "hold_tns": -1834357.375,
+        "io_latency_ps": 1156.0,
+        "log": "run.log",
+        "mw": 194.0,
+        "normalized_sdc": "cbc66a698a97e5fa7d3ce48f6f76f95d3a9903dfd370d4078db229533bddd3a4",
+        "power": "power.rpt",
+        "recovery_ps": -2387.052,
+        "sdc": "applied.sdc",
+        "setup": "global-setup.rpt",
+        "setup_ps": -6314.998,
+        "setup_tns": -28523484.0,
+        "to_pin": "_107070_"
+      },
+      {
+        "checks": "ff/electrical.rpt",
+        "corner": "FF",
+        "electrical": 44862,
+        "from_pin": "_108456_",
+        "hold": "ff/hold.rpt",
+        "hold_ps": -647.45,
+        "hold_tns": -1176310.5,
+        "io_latency_ps": 654.5,
+        "log": "ff/run.log",
+        "mw": 239.0,
+        "normalized_sdc": "eab907bde0351d4319d9894024fd234209ce0493a74461a18ba52505167084ce",
+        "power": "ff/power.rpt",
+        "recovery_ps": -1095.306,
+        "sdc": "ff/applied.sdc",
+        "setup": "ff/setup.rpt",
+        "setup_ps": -5358.211,
+        "setup_tns": -10699624.0,
+        "to_pin": "_106244_"
+      }
+    ],
+    "fanout": 33,
+    "flow": {
+      "block": "hbf_rd_core",
+      "buffering": "rail",
+      "cluster": 12,
+      "density": "0.66,0.63,0.5",
+      "extra_iterations": 0,
+      "ff_sdc": "eab907bde0351d4319d9894024fd234209ce0493a74461a18ba52505167084ce",
+      "input_set": "a05121beba0b5f8d7495d168609987892049c884bdd4dd39366103f640af42a2",
+      "platform": "1575e3fe6a28e6239521ef8f3cb814389229bb1dafae36abf14dc1c51c7dc45e",
+      "sdc": "cbc66a698a97e5fa7d3ce48f6f76f95d3a9903dfd370d4078db229533bddd3a4",
+      "threads": 3
+    },
+    "id": "eco10-rail-baseline",
+    "metrics": {
+      "nets": 84882,
+      "overflow": 1827415,
+      "std_cells": 70198,
+      "wire_um": 8904970
+    },
+    "model": "eco8-read",
+    "parent": null,
+    "parent_hash": null,
+    "parent_stage": null,
+    "placement": {
+      "grid": {
+        "VDD": "OK",
+        "VSS": "OK"
+      },
+      "inputs": {
+        "../common/hbf_dat.sdc": "cdb7b9b7cbae336b73c668072f16fc13622d46de1f9f4b6439fe3cb9b22a727c",
+        "../common/hbf_rd_core.sdc": "d97a1f49af82555aa3686be874703251d51f5ad05a9454c991a55dd6f272f387",
+        "../common/hbf_wr_cores.sdc": "e864fae537b5077137502f361fd6f21de2cf37d79e8f3593afe47489eb30ba64",
+        "../common/pdn.tcl": "699ebc98d6e95fe87679eb97046b6391c69368891fdbfe86860da75a4c450055",
+        "../common/pdn_post.tcl": "335904a8e14197d3f68d072b6f83c5988731084cba12e7bad988286c96b91e52",
+        "../common/strap_ends.tcl": "34f64fdc7671508bc695e503299b4a783d6025155996d3f585ecce5302ab59e5",
+        "../common/tracks.tcl": "e0ca0dda90e1a419f6eaa3f603bebfc41afde9cd4c82f5507ba6de1374a16bf4",
+        "../common/ucie_adapter_wrap.sdc": "562054a75897ee3a1fd49ae2af1b020352152597aff0df234142b8068a837de8",
+        "models/hbf_ecc_dec.lef": "de0d01bbc1de884532a806126f89207ecb13734d230d4f73ed010e921a6c133a",
+        "models/hbf_ecc_dec_FF.lib": "c1e7a0dc08d8aaea56c35eb7b3feff30cc7a338eba020d5fda6f2fdd484528b6",
+        "models/hbf_ecc_dec_SS.lib": "b2acc99fb3114a43d9cf301e6d3a159a6a4c8e1e7a91de1a9983f495b19552d4",
+        "models/hbf_rd_dir.lef": "1313b37485cc951b7b61404675f79826762e50d99ff5cabc498b4d1a9653cfbf",
+        "models/hbf_rd_dir_FF.lib": "252a83f0b6cef9613756286b060ed8b85ba23739d95335ddf007462b76db15f3",
+        "models/hbf_rd_dir_SS.lib": "7d225303d2e389ada7a152d727782efd33c892c8c0b9447834e6ab7f19bde7fb",
+        "models/hbf_rd_port.lef": "333ac1815a25e7eed0357adad50ab1fd430722df45d32429bddcd42bd3d4048d",
+        "models/hbf_rd_port_FF.lib": "b80ecaa1b036bffb76f85c970943a903c78d1b264a231682e8b2d5cefbb4479d",
+        "models/hbf_rd_port_SS.lib": "c7422b247091216bbb9ea1c56213c0a9baab79f5d7d0b7d29c4a8c8105748e1f",
+        "models/ram2p_2048x129.lef": "0a511337498a457932799cbd4f78cb3cd60f3cacb1d8af2cf670eb14ae05de05",
+        "models/ram2p_2048x129_FF.lib": "945a40537f80cae977e9fc77b485e17c9fd646a1b5c5c0aa8df6845c86bfed7c",
+        "models/ram2p_2048x129_SS.lib": "ede00552b73847db58795adb37e0d83765a082cb65327b92eeefc13521cc830a",
+        "models/ram2p_4096x27.lef": "ee5877ba7e474710c317a72d65cfc3880514b6617969ea0e0ea78335dd416bb0",
+        "models/ram2p_4096x27_FF.lib": "f3326ee41041a439cb637825a32f19de6a1b84b2f7a9d29ef12740edb27083aa",
+        "models/ram2p_4096x27_SS.lib": "0201203d9501c84ee8980312ba0977d46ae8ab154d5c4571058ea12a6e9d2f9b",
+        "models/ram2p_512x32m.lef": "694d6907251176c8d4bd0e99dfc48b6cbb55aec92ddafb62cce8439d84278fd1",
+        "models/ram2p_512x32m_FF.lib": "385014fc332e09dd25e21b3abe91b4b302515f027e3d323b01f4ff2cd67f0539",
+        "models/ram2p_512x32m_SS.lib": "6ca8191e9053200ad15e6966db5843628b92ce62630bc66386f15fe898ffe9e2",
+        "pins.tcl": "afbb2f4d1fda856244abcce6d6aef9af2f3e1abee9a3f6c470a0dd118ee51eff",
+        "recipes/rail/alt/room.tcl": "de49d5d48ae39089ceb3dd999b59b4920a6f05a66b0e1364b7ef935877c2db36",
+        "recipes/rail/alt/room_place.py": "20a7b1556cdb774018bd51fb4491f36bf98e343a8b33a2009e90d23578e78151",
+        "recipes/rail/fan.tcl": "5e458748ce19a2ba91ada21d57239f1b14cc4efc7023c218e20192813105a9fc",
+        "recipes/rail/narrow_rows.tcl": "67de9ba492b74ed6e33b07787a5ca012f3c9d7d1211e5909c9d415bea02f0731",
+        "recipes/rail/placement.tcl": "5a4843682922ca175534157820293ec7e8fabc6b25d8471d7d6de950a43a1008",
+        "recipes/rail/run.tcl": "a2abbe91b0f1d8c1fc6546d33a7771e1467bd495bfdc47c863164a1d95a65f51",
+        "recipes/rail/seat.py": "10d79d981f0b0563aab93b716679495ecf6eb946c2e3595a4703ee42cdab8a3b",
+        "recipes/rail/seat.tcl": "410693814059aad563d1a8f825054dc857390ee522906b1de712e3d56b9fb0c8",
+        "vars.tcl": "dd75278484a7ce389a7081d47baf8549c84dc3067da162a0cea3f43ecf65a51d"
+      },
+      "manifest": "0587af034c23a852ae39d54ad914729bc0ef79585f22a3ed057ee392c09c2643",
+      "moves": [
+        [
+          62065,
+          0.6921883831465984,
+          16.47
+        ],
+        [
+          68049,
+          0.5881967993651991,
+          52.11
+        ],
+        [
+          70198,
+          0.34755528647545275,
+          122.364
+        ]
+      ],
+      "rows": 29663
+    },
+    "prefix": "runs/rail/baseline/",
+    "recipe": "0726dc362ee7469f64ada91acb07b22959a4a74fd10de1121646b25c403fc85f",
+    "steps": {
+      "branched": {
+        "def": "994e541aec2def9b78f84df0dce70506662b97299ce27ce4e5439412e630d992",
+        "instances": 68105,
+        "odb": "7c46c4a355b487c2b67b31f6b6c97e3224d92f876721bdf66d5532441bad7a0d",
+        "timestamp": 1798725479
+      },
+      "cts": {
+        "def": "3466e0fc8c6d40ce7755de055f2974a174c7fb26bcb61d0c79c1ab0b8307ed7e",
+        "instances": 70254,
+        "odb": "e82c0c3adbec667adb6596894862ca1c195c5766b9b89329dbafc7cad24ab30e",
+        "timestamp": 1798725485
+      },
+      "floor": {
+        "def": "7f14a8e8db68ab28196b15739795ccf4393b98f9cbdf4c62d6b17eedbd81f15d",
+        "instances": 62121,
+        "odb": "20f7b84054a0a99dffcdf86794370ab4b84c54de55d964e5db1be39f8282141f",
+        "timestamp": 1798725381
+      },
+      "global": {
+        "def": "291a143e175163f6400a0db23e03f601d931e1ab0da7f4f1580844102deb0593",
+        "instances": 62121,
+        "odb": "88df522993df7a2ca421536c102822c0b3b887917a93193161ae29e66620440e",
+        "timestamp": 1798725467
+      },
+      "guides": {
+        "def": "ca6befa08b74e8db40772ba9739f75b14f793f457d4ff46a50a496ff14149752",
+        "instances": 70254,
+        "odb": "6700d1bf0e7365bbbfd8a25a9dccf5f8997edf15442a2ef38cd222775198956b",
+        "timestamp": 1798725658
+      },
+      "placed": {
+        "def": "7242b92961b6227b12c9e001ed5f6c96f2433e940b15bad3ed52dd7166b4b63e",
+        "instances": 62121,
+        "odb": "271494428beab8b87e97edd55341682f6740f7bb492ab0b24f72c44cce8b6296",
+        "timestamp": 1798725473
+      }
+    },
+    "tool": "26Q4-5064-g53b84b1bfd"
+  },
+  {
+    "archive": "gds-eco10-rail-reset",
+    "arm": "rail",
+    "batch": "eco10",
+    "control": "nq_valid[0]",
+    "corners": [
+      {
+        "checks": "global-electrical.rpt",
+        "corner": "SS",
+        "electrical": 56542,
+        "from_pin": "_100599_",
+        "hold": "global-hold.rpt",
+        "hold_ps": -932.324,
+        "hold_tns": -1761917.25,
+        "io_latency_ps": 1156.0,
+        "log": "run.log",
+        "mw": 199.0,
+        "normalized_sdc": "cbc66a698a97e5fa7d3ce48f6f76f95d3a9903dfd370d4078db229533bddd3a4",
+        "power": "power.rpt",
+        "recovery_ps": -2163.889,
+        "sdc": "applied.sdc",
+        "setup": "global-setup.rpt",
+        "setup_ps": -6860.196,
+        "setup_tns": -28100684.0,
+        "to_pin": "_105913_"
+      },
+      {
+        "checks": "ff/electrical.rpt",
+        "corner": "FF",
+        "electrical": 44590,
+        "from_pin": "_103647_",
+        "hold": "ff/hold.rpt",
+        "hold_ps": -594.788,
+        "hold_tns": -1130929.875,
+        "io_latency_ps": 654.5,
+        "log": "ff/run.log",
+        "mw": 247.0,
+        "normalized_sdc": "eab907bde0351d4319d9894024fd234209ce0493a74461a18ba52505167084ce",
+        "power": "ff/power.rpt",
+        "recovery_ps": -1002.984,
+        "sdc": "ff/applied.sdc",
+        "setup": "ff/setup.rpt",
+        "setup_ps": -4055.614,
+        "setup_tns": -10252054.0,
+        "to_pin": "grp[3].half[1].u_buf.m.col[3].u_ram"
+      }
+    ],
+    "fanout": 33,
+    "flow": {
+      "block": "hbf_rd_core",
+      "buffering": "rail",
+      "cluster": 12,
+      "density": "0.66,0.63,0.5",
+      "extra_iterations": 0,
+      "ff_sdc": "eab907bde0351d4319d9894024fd234209ce0493a74461a18ba52505167084ce",
+      "input_set": "a05121beba0b5f8d7495d168609987892049c884bdd4dd39366103f640af42a2",
+      "platform": "1575e3fe6a28e6239521ef8f3cb814389229bb1dafae36abf14dc1c51c7dc45e",
+      "sdc": "cbc66a698a97e5fa7d3ce48f6f76f95d3a9903dfd370d4078db229533bddd3a4",
+      "threads": 3
+    },
+    "id": "eco10-rail-reset",
+    "metrics": {
+      "nets": 85406,
+      "overflow": 1740491,
+      "std_cells": 70722,
+      "wire_um": 8914397
+    },
+    "model": "eco9-reset",
+    "parent": null,
+    "parent_hash": null,
+    "parent_stage": null,
+    "placement": {
+      "grid": {
+        "VDD": "OK",
+        "VSS": "OK"
+      },
+      "inputs": {
+        "../common/hbf_dat.sdc": "cdb7b9b7cbae336b73c668072f16fc13622d46de1f9f4b6439fe3cb9b22a727c",
+        "../common/hbf_rd_core.sdc": "d97a1f49af82555aa3686be874703251d51f5ad05a9454c991a55dd6f272f387",
+        "../common/hbf_wr_cores.sdc": "e864fae537b5077137502f361fd6f21de2cf37d79e8f3593afe47489eb30ba64",
+        "../common/pdn.tcl": "699ebc98d6e95fe87679eb97046b6391c69368891fdbfe86860da75a4c450055",
+        "../common/pdn_post.tcl": "335904a8e14197d3f68d072b6f83c5988731084cba12e7bad988286c96b91e52",
+        "../common/strap_ends.tcl": "34f64fdc7671508bc695e503299b4a783d6025155996d3f585ecce5302ab59e5",
+        "../common/tracks.tcl": "e0ca0dda90e1a419f6eaa3f603bebfc41afde9cd4c82f5507ba6de1374a16bf4",
+        "../common/ucie_adapter_wrap.sdc": "562054a75897ee3a1fd49ae2af1b020352152597aff0df234142b8068a837de8",
+        "models/hbf_ecc_dec.lef": "de0d01bbc1de884532a806126f89207ecb13734d230d4f73ed010e921a6c133a",
+        "models/hbf_ecc_dec_FF.lib": "c1e7a0dc08d8aaea56c35eb7b3feff30cc7a338eba020d5fda6f2fdd484528b6",
+        "models/hbf_ecc_dec_SS.lib": "b2acc99fb3114a43d9cf301e6d3a159a6a4c8e1e7a91de1a9983f495b19552d4",
+        "models/hbf_rd_dir.lef": "1313b37485cc951b7b61404675f79826762e50d99ff5cabc498b4d1a9653cfbf",
+        "models/hbf_rd_dir_FF.lib": "252a83f0b6cef9613756286b060ed8b85ba23739d95335ddf007462b76db15f3",
+        "models/hbf_rd_dir_SS.lib": "7d225303d2e389ada7a152d727782efd33c892c8c0b9447834e6ab7f19bde7fb",
+        "models/hbf_rd_port.lef": "333ac1815a25e7eed0357adad50ab1fd430722df45d32429bddcd42bd3d4048d",
+        "models/hbf_rd_port_FF.lib": "b80ecaa1b036bffb76f85c970943a903c78d1b264a231682e8b2d5cefbb4479d",
+        "models/hbf_rd_port_SS.lib": "c7422b247091216bbb9ea1c56213c0a9baab79f5d7d0b7d29c4a8c8105748e1f",
+        "models/ram2p_2048x129.lef": "0a511337498a457932799cbd4f78cb3cd60f3cacb1d8af2cf670eb14ae05de05",
+        "models/ram2p_2048x129_FF.lib": "945a40537f80cae977e9fc77b485e17c9fd646a1b5c5c0aa8df6845c86bfed7c",
+        "models/ram2p_2048x129_SS.lib": "ede00552b73847db58795adb37e0d83765a082cb65327b92eeefc13521cc830a",
+        "models/ram2p_4096x27.lef": "ee5877ba7e474710c317a72d65cfc3880514b6617969ea0e0ea78335dd416bb0",
+        "models/ram2p_4096x27_FF.lib": "f3326ee41041a439cb637825a32f19de6a1b84b2f7a9d29ef12740edb27083aa",
+        "models/ram2p_4096x27_SS.lib": "0201203d9501c84ee8980312ba0977d46ae8ab154d5c4571058ea12a6e9d2f9b",
+        "models/ram2p_512x32m.lef": "694d6907251176c8d4bd0e99dfc48b6cbb55aec92ddafb62cce8439d84278fd1",
+        "models/ram2p_512x32m_FF.lib": "385014fc332e09dd25e21b3abe91b4b302515f027e3d323b01f4ff2cd67f0539",
+        "models/ram2p_512x32m_SS.lib": "6ca8191e9053200ad15e6966db5843628b92ce62630bc66386f15fe898ffe9e2",
+        "pins.tcl": "afbb2f4d1fda856244abcce6d6aef9af2f3e1abee9a3f6c470a0dd118ee51eff",
+        "recipes/rail/alt/room.tcl": "de49d5d48ae39089ceb3dd999b59b4920a6f05a66b0e1364b7ef935877c2db36",
+        "recipes/rail/alt/room_place.py": "20a7b1556cdb774018bd51fb4491f36bf98e343a8b33a2009e90d23578e78151",
+        "recipes/rail/fan.tcl": "5e458748ce19a2ba91ada21d57239f1b14cc4efc7023c218e20192813105a9fc",
+        "recipes/rail/narrow_rows.tcl": "67de9ba492b74ed6e33b07787a5ca012f3c9d7d1211e5909c9d415bea02f0731",
+        "recipes/rail/placement.tcl": "5a4843682922ca175534157820293ec7e8fabc6b25d8471d7d6de950a43a1008",
+        "recipes/rail/run.tcl": "a2abbe91b0f1d8c1fc6546d33a7771e1467bd495bfdc47c863164a1d95a65f51",
+        "recipes/rail/seat.py": "10d79d981f0b0563aab93b716679495ecf6eb946c2e3595a4703ee42cdab8a3b",
+        "recipes/rail/seat.tcl": "410693814059aad563d1a8f825054dc857390ee522906b1de712e3d56b9fb0c8",
+        "vars.tcl": "dd75278484a7ce389a7081d47baf8549c84dc3067da162a0cea3f43ecf65a51d"
+      },
+      "manifest": "78f7687bd13db653cccde3271436c963204796a9084b8d947c67fd385ff6157b",
+      "moves": [
+        [
+          61695,
+          0.6217741794311376,
+          7.56
+        ],
+        [
+          67708,
+          0.5278598097714244,
+          52.11
+        ],
+        [
+          70722,
+          0.4119063374905412,
+          122.58
+        ]
+      ],
+      "rows": 29663
+    },
+    "prefix": "runs/rail/reset/",
+    "recipe": "0726dc362ee7469f64ada91acb07b22959a4a74fd10de1121646b25c403fc85f",
+    "steps": {
+      "branched": {
+        "def": "80b3337cac6c8573fd6e1c5951e84118e6a8c3f53eb8c557b3a9155094252eb4",
+        "instances": 67764,
+        "odb": "f9b612f3bf495b900479abca54064282c1d27fcbc53f3ea88d43d91f232f0bb5",
+        "timestamp": 1798725467
+      },
+      "cts": {
+        "def": "cb3afd4d8d46fc1192a739879d8facb344cb3366725c68012931106956e000cd",
+        "instances": 70778,
+        "odb": "a6723fdd25bd3c8b93332c4b6b55aaf6f0e07059751c9ce1d162a4f776df8015",
+        "timestamp": 1798725474
+      },
+      "floor": {
+        "def": "cd60567912c70ada8d5e824606aeb7c093f8c83da8de7733864d4454a9dba725",
+        "instances": 61751,
+        "odb": "ca7763add69a60683517abd42176179048dcc499f5401e7635ba0dafe4ca5375",
+        "timestamp": 1798725377
+      },
+      "global": {
+        "def": "f870f63f1394cbdf1d74892a4e7d94947b875f090add4631a1f9140e8b5df494",
+        "instances": 61751,
+        "odb": "f9a450a639e150c8c59c33d93b2d2bb425e8f10e8326b25600f4e0dc41287dd3",
+        "timestamp": 1798725455
+      },
+      "guides": {
+        "def": "cdad3930e701238d47fa6e03f7eeb6ba91431471d18cd2420c0f0b7b2c909788",
+        "instances": 70778,
+        "odb": "4136858e6da018066daa6190c287aef6ec5bd4086d3e52ec255cafdf1ef635f2",
+        "timestamp": 1798725648
+      },
+      "placed": {
+        "def": "d18fcc23e1a99eed6234d226c6ed8e04825226a9e9bcdc046891c75b324cbd51",
+        "instances": 61751,
+        "odb": "d7fbef40f088a999fbbdcfd1661597268ee7769d9329df477a480493bd6e2474",
+        "timestamp": 1798725461
+      }
+    },
+    "tool": "26Q4-5064-g53b84b1bfd"
+  },
+  {
+    "archive": "gds-eco10-relax-baseline",
+    "arm": "relax",
+    "batch": "eco10",
+    "control": "nq_valid[0]",
+    "corners": [
+      {
+        "checks": "global-electrical.rpt",
+        "corner": "SS",
+        "electrical": 65115,
+        "from_pin": "_104785_",
+        "hold": "global-hold.rpt",
+        "hold_ps": -942.211,
+        "hold_tns": -1514829.75,
+        "io_latency_ps": 1156.0,
+        "log": "run.log",
+        "mw": 203.0,
+        "normalized_sdc": "cbc66a698a97e5fa7d3ce48f6f76f95d3a9903dfd370d4078db229533bddd3a4",
+        "power": "power.rpt",
+        "recovery_ps": -2495.559,
+        "sdc": "applied.sdc",
+        "setup": "global-setup.rpt",
+        "setup_ps": -9146.101,
+        "setup_tns": -33838704.0,
+        "to_pin": "_105706_"
+      },
+      {
+        "checks": "ff/electrical.rpt",
+        "corner": "FF",
+        "electrical": 47232,
+        "from_pin": "_104785_",
+        "hold": "ff/hold.rpt",
+        "hold_ps": -625.714,
+        "hold_tns": -1053264.875,
+        "io_latency_ps": 654.5,
+        "log": "ff/run.log",
+        "mw": 253.0,
+        "normalized_sdc": "eab907bde0351d4319d9894024fd234209ce0493a74461a18ba52505167084ce",
+        "power": "ff/power.rpt",
+        "recovery_ps": -1167.429,
+        "sdc": "ff/applied.sdc",
+        "setup": "ff/setup.rpt",
+        "setup_ps": -7753.704,
+        "setup_tns": -15485413.0,
+        "to_pin": "_105575_"
+      }
+    ],
+    "fanout": 33,
+    "flow": {
+      "block": "hbf_rd_core",
+      "buffering": "relax",
+      "cluster": 12,
+      "density": "0.54,0.49,0.42",
+      "extra_iterations": 0,
+      "ff_sdc": "eab907bde0351d4319d9894024fd234209ce0493a74461a18ba52505167084ce",
+      "input_set": "5f538be6271c573df1d033cb0dbbb0fdbabf3964658c7887e8ccf2708ce52786",
+      "platform": "1575e3fe6a28e6239521ef8f3cb814389229bb1dafae36abf14dc1c51c7dc45e",
+      "sdc": "cbc66a698a97e5fa7d3ce48f6f76f95d3a9903dfd370d4078db229533bddd3a4",
+      "threads": 3
+    },
+    "id": "eco10-relax-baseline",
+    "metrics": {
+      "nets": 84872,
+      "overflow": 2721788,
+      "std_cells": 70188,
+      "wire_um": 9204983
+    },
+    "model": "eco8-read",
+    "parent": null,
+    "parent_hash": null,
+    "parent_stage": null,
+    "placement": {
+      "grid": {},
+      "inputs": {
+        "../common/hbf_dat.sdc": "cdb7b9b7cbae336b73c668072f16fc13622d46de1f9f4b6439fe3cb9b22a727c",
+        "../common/hbf_rd_core.sdc": "d97a1f49af82555aa3686be874703251d51f5ad05a9454c991a55dd6f272f387",
+        "../common/hbf_wr_cores.sdc": "e864fae537b5077137502f361fd6f21de2cf37d79e8f3593afe47489eb30ba64",
+        "../common/pdn.tcl": "699ebc98d6e95fe87679eb97046b6391c69368891fdbfe86860da75a4c450055",
+        "../common/pdn_post.tcl": "335904a8e14197d3f68d072b6f83c5988731084cba12e7bad988286c96b91e52",
+        "../common/strap_ends.tcl": "34f64fdc7671508bc695e503299b4a783d6025155996d3f585ecce5302ab59e5",
+        "../common/tracks.tcl": "e0ca0dda90e1a419f6eaa3f603bebfc41afde9cd4c82f5507ba6de1374a16bf4",
+        "../common/ucie_adapter_wrap.sdc": "562054a75897ee3a1fd49ae2af1b020352152597aff0df234142b8068a837de8",
+        "models/hbf_ecc_dec.lef": "de0d01bbc1de884532a806126f89207ecb13734d230d4f73ed010e921a6c133a",
+        "models/hbf_ecc_dec_FF.lib": "c1e7a0dc08d8aaea56c35eb7b3feff30cc7a338eba020d5fda6f2fdd484528b6",
+        "models/hbf_ecc_dec_SS.lib": "b2acc99fb3114a43d9cf301e6d3a159a6a4c8e1e7a91de1a9983f495b19552d4",
+        "models/hbf_rd_dir.lef": "1313b37485cc951b7b61404675f79826762e50d99ff5cabc498b4d1a9653cfbf",
+        "models/hbf_rd_dir_FF.lib": "252a83f0b6cef9613756286b060ed8b85ba23739d95335ddf007462b76db15f3",
+        "models/hbf_rd_dir_SS.lib": "7d225303d2e389ada7a152d727782efd33c892c8c0b9447834e6ab7f19bde7fb",
+        "models/hbf_rd_port.lef": "333ac1815a25e7eed0357adad50ab1fd430722df45d32429bddcd42bd3d4048d",
+        "models/hbf_rd_port_FF.lib": "b80ecaa1b036bffb76f85c970943a903c78d1b264a231682e8b2d5cefbb4479d",
+        "models/hbf_rd_port_SS.lib": "c7422b247091216bbb9ea1c56213c0a9baab79f5d7d0b7d29c4a8c8105748e1f",
+        "models/ram2p_2048x129.lef": "0a511337498a457932799cbd4f78cb3cd60f3cacb1d8af2cf670eb14ae05de05",
+        "models/ram2p_2048x129_FF.lib": "945a40537f80cae977e9fc77b485e17c9fd646a1b5c5c0aa8df6845c86bfed7c",
+        "models/ram2p_2048x129_SS.lib": "ede00552b73847db58795adb37e0d83765a082cb65327b92eeefc13521cc830a",
+        "models/ram2p_4096x27.lef": "ee5877ba7e474710c317a72d65cfc3880514b6617969ea0e0ea78335dd416bb0",
+        "models/ram2p_4096x27_FF.lib": "f3326ee41041a439cb637825a32f19de6a1b84b2f7a9d29ef12740edb27083aa",
+        "models/ram2p_4096x27_SS.lib": "0201203d9501c84ee8980312ba0977d46ae8ab154d5c4571058ea12a6e9d2f9b",
+        "models/ram2p_512x32m.lef": "694d6907251176c8d4bd0e99dfc48b6cbb55aec92ddafb62cce8439d84278fd1",
+        "models/ram2p_512x32m_FF.lib": "385014fc332e09dd25e21b3abe91b4b302515f027e3d323b01f4ff2cd67f0539",
+        "models/ram2p_512x32m_SS.lib": "6ca8191e9053200ad15e6966db5843628b92ce62630bc66386f15fe898ffe9e2",
+        "pins.tcl": "afbb2f4d1fda856244abcce6d6aef9af2f3e1abee9a3f6c470a0dd118ee51eff",
+        "placement.tcl": "0e03c521ce7bc786593ac0e04568ad614c9511ede16b84a14c615c339de36086",
+        "recipes/relax/alt/room.tcl": "de49d5d48ae39089ceb3dd999b59b4920a6f05a66b0e1364b7ef935877c2db36",
+        "recipes/relax/alt/room_place.py": "20a7b1556cdb774018bd51fb4491f36bf98e343a8b33a2009e90d23578e78151",
+        "recipes/relax/fan.tcl": "5e458748ce19a2ba91ada21d57239f1b14cc4efc7023c218e20192813105a9fc",
+        "recipes/relax/run.tcl": "793d3c83eae756c84f11c47e66af9c44e9883b01b4d9506eefdcffd4395b45b5",
+        "recipes/relax/seat.py": "10d79d981f0b0563aab93b716679495ecf6eb946c2e3595a4703ee42cdab8a3b",
+        "recipes/relax/seat.tcl": "410693814059aad563d1a8f825054dc857390ee522906b1de712e3d56b9fb0c8",
+        "vars.tcl": "dd75278484a7ce389a7081d47baf8549c84dc3067da162a0cea3f43ecf65a51d"
+      },
+      "manifest": "304d33c323b6039410407d05ae60fac06fa07ebd3d939e477c953bd2c9615606",
+      "moves": [
+        [
+          62065,
+          9.586338580525547,
+          110.646
+        ],
+        [
+          68049,
+          1.430431424414711,
+          62.856
+        ],
+        [
+          70188,
+          0.6587679945289482,
+          62.748
+        ]
+      ],
+      "rows": null
+    },
+    "prefix": "runs/relax/baseline/",
+    "recipe": "47be40238bfcfcebe8d9e854913ab3f7d6de4b2e2c289356d254cd8ce8fb7f79",
+    "steps": {
+      "branched": {
+        "def": "5dda6e080fd7b6f93320186c1f22b16864282d4052132d005d4c93fe4c326bd2",
+        "instances": 68105,
+        "odb": "6440512005fc1e1e1e8de33f7653b7312709967b02aaf817c59204918bce160e",
+        "timestamp": 1798725349
+      },
+      "cts": {
+        "def": "7aaa3c25850036481c85968255a3c1d5a04f6fb6565f33adff5bb93da7a8a0c8",
+        "instances": 70244,
+        "odb": "873791e4861acab5914d1c5b355075e17efaf477a14d74d25aebbc3f2002840a",
+        "timestamp": 1798725356
+      },
+      "floor": {
+        "def": "bc2c985fb11fa1c74749d892f9706e03e06c3b09d14e1329603094712284de8f",
+        "instances": 62121,
+        "odb": "fa8a5cd56ad095a86a1131c48a52ebe97e210324f29983f9de60b3babd6a40f3",
+        "timestamp": 1798725269
+      },
+      "global": {
+        "def": "00398e91c8c98473380136ac841045b6267234a2e183dad60d07bd4e29817ca8",
+        "instances": 62121,
+        "odb": "acedc8c9cbfb9dd766b93388ccd60567f860228beae0cea94624c4b418d4ee5c",
+        "timestamp": 1798725339
+      },
+      "guides": {
+        "def": "a8a68239c29b86f32378ad7c9a6b904d6a8a02f2bb1446f945fc8f556dc01477",
+        "instances": 70244,
+        "odb": "a0f7bfa8049a7923a3fe9a6fbfc169432959bdf328f239252a450a4544c67234",
+        "timestamp": 1798725446
+      },
+      "placed": {
+        "def": "04224d812595fdd57ddc2a1b79b99ebf1b3345fbdeb174c5dfeb376c20465f53",
+        "instances": 62121,
+        "odb": "9f447a3869b1895353c06a063688850a919853539ed3cc6430e45334198bb394",
+        "timestamp": 1798725344
+      }
+    },
+    "tool": "26Q4-5064-g53b84b1bfd"
+  },
+  {
+    "archive": "gds-eco10-relax-data",
+    "arm": "relax",
+    "batch": "eco10",
+    "control": "cd_v[0]",
+    "corners": [
+      {
+        "checks": "global-electrical.rpt",
+        "corner": "SS",
+        "electrical": 67938,
+        "from_pin": "_153570_",
+        "hold": "global-hold.rpt",
+        "hold_ps": -1241.242,
+        "hold_tns": -798247.312,
+        "io_latency_ps": 600.0,
+        "log": "run.log",
+        "mw": 75.6,
+        "normalized_sdc": "59a9745e2938123abb4aeaa79f8c8bbf54101d0a6927607178d35adf92dd4558",
+        "power": "power.rpt",
+        "recovery_ps": 1429.197,
+        "sdc": "applied.sdc",
+        "setup": "global-setup.rpt",
+        "setup_ps": -8550.549,
+        "setup_tns": -17325540.0,
+        "to_pin": "_149113_"
+      },
+      {
+        "checks": "ff/electrical.rpt",
+        "corner": "FF",
+        "electrical": 22496,
+        "from_pin": "_153570_",
+        "hold": "ff/hold.rpt",
+        "hold_ps": -683.792,
+        "hold_tns": -218457.906,
+        "io_latency_ps": 600.0,
+        "log": "ff/run.log",
+        "mw": 105.0,
+        "normalized_sdc": "59a9745e2938123abb4aeaa79f8c8bbf54101d0a6927607178d35adf92dd4558",
+        "power": "ff/power.rpt",
+        "recovery_ps": 1692.525,
+        "sdc": "ff/applied.sdc",
+        "setup": "ff/setup.rpt",
+        "setup_ps": -3738.172,
+        "setup_tns": -5045454.5,
+        "to_pin": "_149113_"
+      }
+    ],
+    "fanout": 19,
+    "flow": {
+      "block": "hbf_dat",
+      "buffering": "relax",
+      "cluster": 12,
+      "density": "0.54,0.49,0.42",
+      "extra_iterations": 0,
+      "ff_sdc": "59a9745e2938123abb4aeaa79f8c8bbf54101d0a6927607178d35adf92dd4558",
+      "input_set": "7022ddf79ef774e903a78e6381d20876b7c34e14c8411d44f54aed72f78d1003",
+      "platform": "1575e3fe6a28e6239521ef8f3cb814389229bb1dafae36abf14dc1c51c7dc45e",
+      "sdc": "59a9745e2938123abb4aeaa79f8c8bbf54101d0a6927607178d35adf92dd4558",
+      "threads": 3
+    },
+    "id": "eco10-relax-data",
+    "metrics": {
+      "nets": 92692,
+      "overflow": 1678594,
+      "std_cells": 90030,
+      "wire_um": 3426035
+    },
+    "model": "eco8-data",
+    "parent": null,
+    "parent_hash": null,
+    "parent_stage": null,
+    "placement": {
+      "grid": {},
+      "inputs": {
+        "../common/hbf_dat.sdc": "cdb7b9b7cbae336b73c668072f16fc13622d46de1f9f4b6439fe3cb9b22a727c",
+        "../common/hbf_rd_core.sdc": "d97a1f49af82555aa3686be874703251d51f5ad05a9454c991a55dd6f272f387",
+        "../common/hbf_wr_cores.sdc": "e864fae537b5077137502f361fd6f21de2cf37d79e8f3593afe47489eb30ba64",
+        "../common/pdn.tcl": "699ebc98d6e95fe87679eb97046b6391c69368891fdbfe86860da75a4c450055",
+        "../common/pdn_post.tcl": "335904a8e14197d3f68d072b6f83c5988731084cba12e7bad988286c96b91e52",
+        "../common/strap_ends.tcl": "34f64fdc7671508bc695e503299b4a783d6025155996d3f585ecce5302ab59e5",
+        "../common/tracks.tcl": "e0ca0dda90e1a419f6eaa3f603bebfc41afde9cd4c82f5507ba6de1374a16bf4",
+        "../common/ucie_adapter_wrap.sdc": "562054a75897ee3a1fd49ae2af1b020352152597aff0df234142b8068a837de8",
+        "models/ram2p_2048x128.lef": "8f771bc26df1943830a47d11f1e3077c524b99792dc07ee815998b66ee224e1c",
+        "models/ram2p_2048x128_FF.lib": "62be5c41fb74c6f3413899c3ef688c267a197cd4d6a16d5d5e33eb3edde4dd27",
+        "models/ram2p_2048x128_SS.lib": "e32fb2ff46a0c7b4273a1e48d45bc4ad0f279a9134c78b8bbd0dbe1c33b1b711",
+        "models/ram2p_256x14.lef": "591a30635af2321fb0b385f42ddceed843eddc2aef2c3a19490e52c0b812b502",
+        "models/ram2p_256x14_FF.lib": "c5c495d5a5a0cc4a6ad15fbc15ea28c10ced34c2ce68bfebf199b6211320c9f7",
+        "models/ram2p_256x14_SS.lib": "641c853559763b1fc56d314d2e336119b1f0bf95d63d03e0c9a263b278669452",
+        "models/ram2p_256x29.lef": "103978ac9792b5446c4afecb6945215276fb4e7cec6abcf590243aa382b5ad31",
+        "models/ram2p_256x29_FF.lib": "0c04dc97e6be8d4e6d9ddeca35ffd293600f5494f9fc430115a46b3e05354c30",
+        "models/ram2p_256x29_SS.lib": "74a81e27655d564a3742cd5cade83d4f64163ba2500404258cc6740419618fe5",
+        "models/ram2p_64x64m.lef": "a206404e8d0b5b1e381655f0a7be7f3f6ab49737596e1912f40108e454ec96c7",
+        "models/ram2p_64x64m_FF.lib": "6278050384977b14cb4b69327e260e266cdd189184630b88075817910d563e71",
+        "models/ram2p_64x64m_SS.lib": "68cf8e9108375c6aafbb7ba553867d8e9dcd2812f3799e629938d9d47067c372",
+        "pins.tcl": "ca5e1a607b59490c8a150b54b62a508131551d55124fdcf834ca266d5f6ecb0e",
+        "placement.tcl": "da9ca3ce850bdef35977b7ef00644ab2207497a6a2402b4639918eb20ce2f8ac",
+        "recipes/relax/alt/room.tcl": "de49d5d48ae39089ceb3dd999b59b4920a6f05a66b0e1364b7ef935877c2db36",
+        "recipes/relax/alt/room_place.py": "20a7b1556cdb774018bd51fb4491f36bf98e343a8b33a2009e90d23578e78151",
+        "recipes/relax/fan.tcl": "5e458748ce19a2ba91ada21d57239f1b14cc4efc7023c218e20192813105a9fc",
+        "recipes/relax/run.tcl": "793d3c83eae756c84f11c47e66af9c44e9883b01b4d9506eefdcffd4395b45b5",
+        "recipes/relax/seat.py": "10d79d981f0b0563aab93b716679495ecf6eb946c2e3595a4703ee42cdab8a3b",
+        "recipes/relax/seat.tcl": "410693814059aad563d1a8f825054dc857390ee522906b1de712e3d56b9fb0c8",
+        "vars.tcl": "6883c155fdf37812d5475b40704cfdf4cdf2ecd6d8fc52e86b51fc90dfc3e82f"
+      },
+      "manifest": "3dbec144cc5b428877837a3a7873f1166c04760cbd1dc6d9af25b04421c864fb",
+      "moves": [
+        [
+          83727,
+          6.523244759756342,
+          43.578
+        ],
+        [
+          87200,
+          1.4919363990824865,
+          42.444
+        ],
+        [
+          90030,
+          0.9708369876706672,
+          38.394
+        ]
+      ],
+      "rows": null
+    },
+    "prefix": "runs/relax/data/",
+    "recipe": "5655c48ff5fbd782d5fe807f89d24e3c9b585a66b0955ef753a3c6e8bdfd53bd",
+    "steps": {
+      "branched": {
+        "def": "6a521e8b00df879c0f4532372ebc4448ec5f368634725a21fb07015ed728f407",
+        "instances": 87211,
+        "odb": "c19b359359597451015844bcac9ce46fa812517de42d9dcff9a2f17389377389",
+        "timestamp": 1798725330
+      },
+      "cts": {
+        "def": "1713e30c4a8c40d869e1a55121ee7dbb991304670e5fb5ebb58f127dd7000d8a",
+        "instances": 90041,
+        "odb": "bb3efffa1f72357d282a4df756dc63a7350f0281291585ddcfedc12673fe3028",
+        "timestamp": 1798725335
+      },
+      "floor": {
+        "def": "d8a584e2ad6814ee6bc2ed30d28b44a0d5b77becc83d6c2f4473e0a10877f4d5",
+        "instances": 83738,
+        "odb": "57c8911da3f69bc8fb49f2a11e71b3158a5176de81d426c21813251835626296",
+        "timestamp": 1798725251
+      },
+      "global": {
+        "def": "40186521c4a8f82020ae45ad91362b63fcd04ccaea78782e9c6887fb4eadba0c",
+        "instances": 83738,
+        "odb": "f80e2b01fe929f400f106d831e1d7efc0e6407c13adb32426fd97ec02dc68f82",
+        "timestamp": 1798725322
+      },
+      "guides": {
+        "def": "63a5f3e7b3c1ee1aecea3e4c6a06e0b69f6d2686e25dfb80e520c993a1b9f441",
+        "instances": 90041,
+        "odb": "0d23f6fc202a0dc6dc294fce0fe71ecd7a166a23d8fd4e16d5a874a2572bcbf3",
+        "timestamp": 1798725360
+      },
+      "placed": {
+        "def": "5fccd7491fecb1fc74ec8ecb6a1bc8cda32e8db6a1cc2a170d27b736409d33dc",
+        "instances": 83738,
+        "odb": "0c548feb9ba3aa7bce0dafce43e17b41fc7359aaaa735e679c29df4bdf6afb3a",
+        "timestamp": 1798725326
+      }
+    },
+    "tool": "26Q4-5064-g53b84b1bfd"
+  },
+  {
+    "archive": "gds-eco10-relax-reset",
+    "arm": "relax",
+    "batch": "eco10",
+    "control": "nq_valid[0]",
+    "corners": [
+      {
+        "checks": "global-electrical.rpt",
+        "corner": "SS",
+        "electrical": 67953,
+        "from_pin": "_104016_",
+        "hold": "global-hold.rpt",
+        "hold_ps": -963.248,
+        "hold_tns": -1517330.5,
+        "io_latency_ps": 1156.0,
+        "log": "run.log",
+        "mw": 206.0,
+        "normalized_sdc": "cbc66a698a97e5fa7d3ce48f6f76f95d3a9903dfd370d4078db229533bddd3a4",
+        "power": "power.rpt",
+        "recovery_ps": -2717.324,
+        "sdc": "applied.sdc",
+        "setup": "global-setup.rpt",
+        "setup_ps": -9369.87,
+        "setup_tns": -32840526.0,
+        "to_pin": "_104660_"
+      },
+      {
+        "checks": "ff/electrical.rpt",
+        "corner": "FF",
+        "electrical": 50131,
+        "from_pin": "_104015_",
+        "hold": "ff/hold.rpt",
+        "hold_ps": -654.42,
+        "hold_tns": -1011936.125,
+        "io_latency_ps": 654.5,
+        "log": "ff/run.log",
+        "mw": 259.0,
+        "normalized_sdc": "eab907bde0351d4319d9894024fd234209ce0493a74461a18ba52505167084ce",
+        "power": "ff/power.rpt",
+        "recovery_ps": -1941.748,
+        "sdc": "ff/applied.sdc",
+        "setup": "ff/setup.rpt",
+        "setup_ps": -7116.17,
+        "setup_tns": -14577382.0,
+        "to_pin": "_104660_"
+      }
+    ],
+    "fanout": 33,
+    "flow": {
+      "block": "hbf_rd_core",
+      "buffering": "relax",
+      "cluster": 12,
+      "density": "0.54,0.49,0.42",
+      "extra_iterations": 0,
+      "ff_sdc": "eab907bde0351d4319d9894024fd234209ce0493a74461a18ba52505167084ce",
+      "input_set": "5f538be6271c573df1d033cb0dbbb0fdbabf3964658c7887e8ccf2708ce52786",
+      "platform": "1575e3fe6a28e6239521ef8f3cb814389229bb1dafae36abf14dc1c51c7dc45e",
+      "sdc": "cbc66a698a97e5fa7d3ce48f6f76f95d3a9903dfd370d4078db229533bddd3a4",
+      "threads": 3
+    },
+    "id": "eco10-relax-reset",
+    "metrics": {
+      "nets": 85406,
+      "overflow": 2798134,
+      "std_cells": 70722,
+      "wire_um": 9710601
+    },
+    "model": "eco9-reset",
+    "parent": null,
+    "parent_hash": null,
+    "parent_stage": null,
+    "placement": {
+      "grid": {},
+      "inputs": {
+        "../common/hbf_dat.sdc": "cdb7b9b7cbae336b73c668072f16fc13622d46de1f9f4b6439fe3cb9b22a727c",
+        "../common/hbf_rd_core.sdc": "d97a1f49af82555aa3686be874703251d51f5ad05a9454c991a55dd6f272f387",
+        "../common/hbf_wr_cores.sdc": "e864fae537b5077137502f361fd6f21de2cf37d79e8f3593afe47489eb30ba64",
+        "../common/pdn.tcl": "699ebc98d6e95fe87679eb97046b6391c69368891fdbfe86860da75a4c450055",
+        "../common/pdn_post.tcl": "335904a8e14197d3f68d072b6f83c5988731084cba12e7bad988286c96b91e52",
+        "../common/strap_ends.tcl": "34f64fdc7671508bc695e503299b4a783d6025155996d3f585ecce5302ab59e5",
+        "../common/tracks.tcl": "e0ca0dda90e1a419f6eaa3f603bebfc41afde9cd4c82f5507ba6de1374a16bf4",
+        "../common/ucie_adapter_wrap.sdc": "562054a75897ee3a1fd49ae2af1b020352152597aff0df234142b8068a837de8",
+        "models/hbf_ecc_dec.lef": "de0d01bbc1de884532a806126f89207ecb13734d230d4f73ed010e921a6c133a",
+        "models/hbf_ecc_dec_FF.lib": "c1e7a0dc08d8aaea56c35eb7b3feff30cc7a338eba020d5fda6f2fdd484528b6",
+        "models/hbf_ecc_dec_SS.lib": "b2acc99fb3114a43d9cf301e6d3a159a6a4c8e1e7a91de1a9983f495b19552d4",
+        "models/hbf_rd_dir.lef": "1313b37485cc951b7b61404675f79826762e50d99ff5cabc498b4d1a9653cfbf",
+        "models/hbf_rd_dir_FF.lib": "252a83f0b6cef9613756286b060ed8b85ba23739d95335ddf007462b76db15f3",
+        "models/hbf_rd_dir_SS.lib": "7d225303d2e389ada7a152d727782efd33c892c8c0b9447834e6ab7f19bde7fb",
+        "models/hbf_rd_port.lef": "333ac1815a25e7eed0357adad50ab1fd430722df45d32429bddcd42bd3d4048d",
+        "models/hbf_rd_port_FF.lib": "b80ecaa1b036bffb76f85c970943a903c78d1b264a231682e8b2d5cefbb4479d",
+        "models/hbf_rd_port_SS.lib": "c7422b247091216bbb9ea1c56213c0a9baab79f5d7d0b7d29c4a8c8105748e1f",
+        "models/ram2p_2048x129.lef": "0a511337498a457932799cbd4f78cb3cd60f3cacb1d8af2cf670eb14ae05de05",
+        "models/ram2p_2048x129_FF.lib": "945a40537f80cae977e9fc77b485e17c9fd646a1b5c5c0aa8df6845c86bfed7c",
+        "models/ram2p_2048x129_SS.lib": "ede00552b73847db58795adb37e0d83765a082cb65327b92eeefc13521cc830a",
+        "models/ram2p_4096x27.lef": "ee5877ba7e474710c317a72d65cfc3880514b6617969ea0e0ea78335dd416bb0",
+        "models/ram2p_4096x27_FF.lib": "f3326ee41041a439cb637825a32f19de6a1b84b2f7a9d29ef12740edb27083aa",
+        "models/ram2p_4096x27_SS.lib": "0201203d9501c84ee8980312ba0977d46ae8ab154d5c4571058ea12a6e9d2f9b",
+        "models/ram2p_512x32m.lef": "694d6907251176c8d4bd0e99dfc48b6cbb55aec92ddafb62cce8439d84278fd1",
+        "models/ram2p_512x32m_FF.lib": "385014fc332e09dd25e21b3abe91b4b302515f027e3d323b01f4ff2cd67f0539",
+        "models/ram2p_512x32m_SS.lib": "6ca8191e9053200ad15e6966db5843628b92ce62630bc66386f15fe898ffe9e2",
+        "pins.tcl": "afbb2f4d1fda856244abcce6d6aef9af2f3e1abee9a3f6c470a0dd118ee51eff",
+        "placement.tcl": "0e03c521ce7bc786593ac0e04568ad614c9511ede16b84a14c615c339de36086",
+        "recipes/relax/alt/room.tcl": "de49d5d48ae39089ceb3dd999b59b4920a6f05a66b0e1364b7ef935877c2db36",
+        "recipes/relax/alt/room_place.py": "20a7b1556cdb774018bd51fb4491f36bf98e343a8b33a2009e90d23578e78151",
+        "recipes/relax/fan.tcl": "5e458748ce19a2ba91ada21d57239f1b14cc4efc7023c218e20192813105a9fc",
+        "recipes/relax/run.tcl": "793d3c83eae756c84f11c47e66af9c44e9883b01b4d9506eefdcffd4395b45b5",
+        "recipes/relax/seat.py": "10d79d981f0b0563aab93b716679495ecf6eb946c2e3595a4703ee42cdab8a3b",
+        "recipes/relax/seat.tcl": "410693814059aad563d1a8f825054dc857390ee522906b1de712e3d56b9fb0c8",
+        "vars.tcl": "dd75278484a7ce389a7081d47baf8549c84dc3067da162a0cea3f43ecf65a51d"
+      },
+      "manifest": "691c2810d79e9779349675d76c5a6a85734c4a1a2f9d79b047e3e010b30752c3",
+      "moves": [
+        [
+          61695,
+          5.747249890591884,
+          107.028
+        ],
+        [
+          67708,
+          3.4496388019136957,
+          105.894
+        ],
+        [
+          70722,
+          1.3794998727410805,
+          105.624
+        ]
+      ],
+      "rows": null
+    },
+    "prefix": "runs/relax/reset/",
+    "recipe": "47be40238bfcfcebe8d9e854913ab3f7d6de4b2e2c289356d254cd8ce8fb7f79",
+    "steps": {
+      "branched": {
+        "def": "af33332cb3fcb07a88f7ecade2b625f10e1449a8b0697df360d3700fd602836f",
+        "instances": 67764,
+        "odb": "e726fedae714425be0171a5fdc869d468309567d3ac878ca1a2eb344ae20d480",
+        "timestamp": 1798725351
+      },
+      "cts": {
+        "def": "12ca2f2b42a95a586e60f21f9c07c72bb4891f8f955c8153b7327fc5d0403fa8",
+        "instances": 70778,
+        "odb": "59470ec930e00dab62bec2fb8dbfd118eaefa297f0bcdc9f92203f0497fd0b76",
+        "timestamp": 1798725357
+      },
+      "floor": {
+        "def": "121cabc62f928adc0d695d15b2b9d3e6824b49694235838a998d71d6761f070d",
+        "instances": 61751,
+        "odb": "d75fc8b7c7b817b893e2eb57c5c111cf4efe137c04bb40245b1f7636691df126",
+        "timestamp": 1798725269
+      },
+      "global": {
+        "def": "e5e6720d6bb7154ee8c8ecd68989b04a9c6d0bbc837a979cdbb846fa299cc1fc",
+        "instances": 61751,
+        "odb": "5d6e2d08fef93033e008b5e1a855edab04586816e760c8a7a88dab6130e3ede8",
+        "timestamp": 1798725341
+      },
+      "guides": {
+        "def": "93d27460050ab56153edd76ec39e66a71e3ff6ce0e7c1f95f74ee1cd076d2c6d",
+        "instances": 70778,
+        "odb": "93de4667f780a1489a87e3d8daca5a2a8121e35750a2ea6eba840fbf01bb53a8",
+        "timestamp": 1798725461
+      },
+      "placed": {
+        "def": "e9b129f63270c01afe964865d93dd5d9467b6f060d191111f4c2a86093329d80",
+        "instances": 61751,
+        "odb": "adb1753f0d139c1ccfa2cc0a7a767989940ecc674dee6bba812af1e957289f63",
+        "timestamp": 1798725346
+      }
+    },
+    "tool": "26Q4-5064-g53b84b1bfd"
+  },
+  {
+    "archive": "gds-eco10-settle-baseline",
+    "arm": "settle",
+    "batch": "eco10",
+    "control": "nq_valid[0]",
+    "corners": [
+      {
+        "checks": "global-electrical.rpt",
+        "corner": "SS",
+        "electrical": 68420,
+        "from_pin": "_104786_",
+        "hold": "global-hold.rpt",
+        "hold_ps": -1067.462,
+        "hold_tns": -1551774.25,
+        "io_latency_ps": 1156.0,
+        "log": "run.log",
+        "mw": 204.0,
+        "normalized_sdc": "cbc66a698a97e5fa7d3ce48f6f76f95d3a9903dfd370d4078db229533bddd3a4",
+        "power": "power.rpt",
+        "recovery_ps": -2546.359,
+        "sdc": "applied.sdc",
+        "setup": "global-setup.rpt",
+        "setup_ps": -9675.175,
+        "setup_tns": -32323936.0,
+        "to_pin": "_105537_"
+      },
+      {
+        "checks": "ff/electrical.rpt",
+        "corner": "FF",
+        "electrical": 52495,
+        "from_pin": "_104783_",
+        "hold": "ff/hold.rpt",
+        "hold_ps": -712.171,
+        "hold_tns": -1047899.125,
+        "io_latency_ps": 654.5,
+        "log": "ff/run.log",
+        "mw": 254.0,
+        "normalized_sdc": "eab907bde0351d4319d9894024fd234209ce0493a74461a18ba52505167084ce",
+        "power": "ff/power.rpt",
+        "recovery_ps": -1129.689,
+        "sdc": "ff/applied.sdc",
+        "setup": "ff/setup.rpt",
+        "setup_ps": -7971.245,
+        "setup_tns": -14270347.0,
+        "to_pin": "_105451_"
+      }
+    ],
+    "fanout": 33,
+    "flow": {
+      "block": "hbf_rd_core",
+      "buffering": "settle",
+      "cluster": 12,
+      "density": "0.66,0.63,0.5",
+      "extra_iterations": 0,
+      "ff_sdc": "eab907bde0351d4319d9894024fd234209ce0493a74461a18ba52505167084ce",
+      "input_set": "4d99d58ca4468ea71308ddcbcf363f77c0844f8c4fcd07decd7bcdb2cd2b1142",
+      "platform": "1575e3fe6a28e6239521ef8f3cb814389229bb1dafae36abf14dc1c51c7dc45e",
+      "sdc": "cbc66a698a97e5fa7d3ce48f6f76f95d3a9903dfd370d4078db229533bddd3a4",
+      "threads": 3
+    },
+    "id": "eco10-settle-baseline",
+    "metrics": {
+      "nets": 84859,
+      "overflow": 3160370,
+      "std_cells": 70175,
+      "wire_um": 9946778
+    },
+    "model": "eco8-read",
+    "parent": null,
+    "parent_hash": null,
+    "parent_stage": null,
+    "placement": {
+      "grid": {},
+      "inputs": {
+        "../common/hbf_dat.sdc": "cdb7b9b7cbae336b73c668072f16fc13622d46de1f9f4b6439fe3cb9b22a727c",
+        "../common/hbf_rd_core.sdc": "d97a1f49af82555aa3686be874703251d51f5ad05a9454c991a55dd6f272f387",
+        "../common/hbf_wr_cores.sdc": "e864fae537b5077137502f361fd6f21de2cf37d79e8f3593afe47489eb30ba64",
+        "../common/pdn.tcl": "699ebc98d6e95fe87679eb97046b6391c69368891fdbfe86860da75a4c450055",
+        "../common/pdn_post.tcl": "335904a8e14197d3f68d072b6f83c5988731084cba12e7bad988286c96b91e52",
+        "../common/strap_ends.tcl": "34f64fdc7671508bc695e503299b4a783d6025155996d3f585ecce5302ab59e5",
+        "../common/tracks.tcl": "e0ca0dda90e1a419f6eaa3f603bebfc41afde9cd4c82f5507ba6de1374a16bf4",
+        "../common/ucie_adapter_wrap.sdc": "562054a75897ee3a1fd49ae2af1b020352152597aff0df234142b8068a837de8",
+        "models/hbf_ecc_dec.lef": "de0d01bbc1de884532a806126f89207ecb13734d230d4f73ed010e921a6c133a",
+        "models/hbf_ecc_dec_FF.lib": "c1e7a0dc08d8aaea56c35eb7b3feff30cc7a338eba020d5fda6f2fdd484528b6",
+        "models/hbf_ecc_dec_SS.lib": "b2acc99fb3114a43d9cf301e6d3a159a6a4c8e1e7a91de1a9983f495b19552d4",
+        "models/hbf_rd_dir.lef": "1313b37485cc951b7b61404675f79826762e50d99ff5cabc498b4d1a9653cfbf",
+        "models/hbf_rd_dir_FF.lib": "252a83f0b6cef9613756286b060ed8b85ba23739d95335ddf007462b76db15f3",
+        "models/hbf_rd_dir_SS.lib": "7d225303d2e389ada7a152d727782efd33c892c8c0b9447834e6ab7f19bde7fb",
+        "models/hbf_rd_port.lef": "333ac1815a25e7eed0357adad50ab1fd430722df45d32429bddcd42bd3d4048d",
+        "models/hbf_rd_port_FF.lib": "b80ecaa1b036bffb76f85c970943a903c78d1b264a231682e8b2d5cefbb4479d",
+        "models/hbf_rd_port_SS.lib": "c7422b247091216bbb9ea1c56213c0a9baab79f5d7d0b7d29c4a8c8105748e1f",
+        "models/ram2p_2048x129.lef": "0a511337498a457932799cbd4f78cb3cd60f3cacb1d8af2cf670eb14ae05de05",
+        "models/ram2p_2048x129_FF.lib": "945a40537f80cae977e9fc77b485e17c9fd646a1b5c5c0aa8df6845c86bfed7c",
+        "models/ram2p_2048x129_SS.lib": "ede00552b73847db58795adb37e0d83765a082cb65327b92eeefc13521cc830a",
+        "models/ram2p_4096x27.lef": "ee5877ba7e474710c317a72d65cfc3880514b6617969ea0e0ea78335dd416bb0",
+        "models/ram2p_4096x27_FF.lib": "f3326ee41041a439cb637825a32f19de6a1b84b2f7a9d29ef12740edb27083aa",
+        "models/ram2p_4096x27_SS.lib": "0201203d9501c84ee8980312ba0977d46ae8ab154d5c4571058ea12a6e9d2f9b",
+        "models/ram2p_512x32m.lef": "694d6907251176c8d4bd0e99dfc48b6cbb55aec92ddafb62cce8439d84278fd1",
+        "models/ram2p_512x32m_FF.lib": "385014fc332e09dd25e21b3abe91b4b302515f027e3d323b01f4ff2cd67f0539",
+        "models/ram2p_512x32m_SS.lib": "6ca8191e9053200ad15e6966db5843628b92ce62630bc66386f15fe898ffe9e2",
+        "pins.tcl": "afbb2f4d1fda856244abcce6d6aef9af2f3e1abee9a3f6c470a0dd118ee51eff",
+        "placement.tcl": "0e03c521ce7bc786593ac0e04568ad614c9511ede16b84a14c615c339de36086",
+        "recipes/settle/alt/room.tcl": "de49d5d48ae39089ceb3dd999b59b4920a6f05a66b0e1364b7ef935877c2db36",
+        "recipes/settle/alt/room_place.py": "20a7b1556cdb774018bd51fb4491f36bf98e343a8b33a2009e90d23578e78151",
+        "recipes/settle/fan.tcl": "5e458748ce19a2ba91ada21d57239f1b14cc4efc7023c218e20192813105a9fc",
+        "recipes/settle/run.tcl": "793d3c83eae756c84f11c47e66af9c44e9883b01b4d9506eefdcffd4395b45b5",
+        "recipes/settle/seat.py": "10d79d981f0b0563aab93b716679495ecf6eb946c2e3595a4703ee42cdab8a3b",
+        "recipes/settle/seat.tcl": "410693814059aad563d1a8f825054dc857390ee522906b1de712e3d56b9fb0c8",
+        "vars.tcl": "dd75278484a7ce389a7081d47baf8549c84dc3067da162a0cea3f43ecf65a51d"
+      },
+      "manifest": "629f0d81398d6056b3a18bf30b444eb9eba7bd7d3d85544547eda9580c4a924d",
+      "moves": [
+        [
+          62065,
+          8.485592975108215,
+          109.134
+        ],
+        [
+          68049,
+          3.1189160163994885,
+          105.732
+        ],
+        [
+          70175,
+          1.5746623156393933,
+          104.436
+        ]
+      ],
+      "rows": null
+    },
+    "prefix": "runs/settle/baseline/",
+    "recipe": "39d7d455016531fdc4b1a995eb60e0c168934ac11b2380c95306a831484acc88",
+    "steps": {
+      "branched": {
+        "def": "26943602297c55c3e962795740894996fb7ba869800677a9de62a61fd547eccd",
+        "instances": 68105,
+        "odb": "54fee01bcb6262b1f9dc804c7504bc960ae6efc66f103017b13a1feb8a956a1d",
+        "timestamp": 1798725349
+      },
+      "cts": {
+        "def": "3026a84a576da4807788556144971c0a70fc4fc951e09243918aa14469f8660a",
+        "instances": 70231,
+        "odb": "2935a0465be00ca931cabb67f674643be534d38cfcefd2e79d0f859a7e878190",
+        "timestamp": 1798725356
+      },
+      "floor": {
+        "def": "bc2c985fb11fa1c74749d892f9706e03e06c3b09d14e1329603094712284de8f",
+        "instances": 62121,
+        "odb": "fa8a5cd56ad095a86a1131c48a52ebe97e210324f29983f9de60b3babd6a40f3",
+        "timestamp": 1798725269
+      },
+      "global": {
+        "def": "25cdc327e5faafdf71ab4e03a343d6d0b2fcc65e879a44bfbd376fec71284a5c",
+        "instances": 62121,
+        "odb": "72e1af5e5177909d19551e714375837c9276f65408268e932b4385384c334e3d",
+        "timestamp": 1798725339
+      },
+      "guides": {
+        "def": "f90300e5f6ff6bf37952867f5ebd75c761e2b3a8dd69f22802007a5f36040e3b",
+        "instances": 70231,
+        "odb": "c28a10b178d2689be4d526e0aae924c3721a22b0551a7bce43db2be3aabe00c2",
+        "timestamp": 1798725448
+      },
+      "placed": {
+        "def": "004672afa077f846bd53a2bbc66297ea18b262eeb0b52ef8577fb4949ce61b0e",
+        "instances": 62121,
+        "odb": "9fc759534a556d8651fdeaa4e4826e61545c1850f5c0707aefd1fcfc3dca8bbb",
+        "timestamp": 1798725344
+      }
+    },
+    "tool": "26Q4-5064-g53b84b1bfd"
+  },
+  {
+    "archive": "gds-eco10-settle-data",
+    "arm": "settle",
+    "batch": "eco10",
+    "control": "cd_v[0]",
+    "corners": [
+      {
+        "checks": "global-electrical.rpt",
+        "corner": "SS",
+        "electrical": 57280,
+        "from_pin": "_153557_",
+        "hold": "global-hold.rpt",
+        "hold_ps": -1165.939,
+        "hold_tns": -708558.875,
+        "io_latency_ps": 600.0,
+        "log": "run.log",
+        "mw": 67.7,
+        "normalized_sdc": "59a9745e2938123abb4aeaa79f8c8bbf54101d0a6927607178d35adf92dd4558",
+        "power": "power.rpt",
+        "recovery_ps": 1418.728,
+        "sdc": "applied.sdc",
+        "setup": "global-setup.rpt",
+        "setup_ps": -8762.279,
+        "setup_tns": -15901633.0,
+        "to_pin": "_153573_"
+      },
+      {
+        "checks": "ff/electrical.rpt",
+        "corner": "FF",
+        "electrical": 17913,
+        "from_pin": "_153557_",
+        "hold": "ff/hold.rpt",
+        "hold_ps": -649.788,
+        "hold_tns": -185565.25,
+        "io_latency_ps": 600.0,
+        "log": "ff/run.log",
+        "mw": 91.9,
+        "normalized_sdc": "59a9745e2938123abb4aeaa79f8c8bbf54101d0a6927607178d35adf92dd4558",
+        "power": "ff/power.rpt",
+        "recovery_ps": 1700.066,
+        "sdc": "ff/applied.sdc",
+        "setup": "ff/setup.rpt",
+        "setup_ps": -4040.469,
+        "setup_tns": -4407666.0,
+        "to_pin": "_153573_"
+      }
+    ],
+    "fanout": 19,
+    "flow": {
+      "block": "hbf_dat",
+      "buffering": "settle",
+      "cluster": 12,
+      "density": "0.66,0.63,0.5",
+      "extra_iterations": 0,
+      "ff_sdc": "59a9745e2938123abb4aeaa79f8c8bbf54101d0a6927607178d35adf92dd4558",
+      "input_set": "6f2ae4aec8e5b65c908553ab1f3fe4fe6ae9a3f95d0c00c81aff3a5117e7c149",
+      "platform": "1575e3fe6a28e6239521ef8f3cb814389229bb1dafae36abf14dc1c51c7dc45e",
+      "sdc": "59a9745e2938123abb4aeaa79f8c8bbf54101d0a6927607178d35adf92dd4558",
+      "threads": 3
+    },
+    "id": "eco10-settle-data",
+    "metrics": {
+      "nets": 91274,
+      "overflow": 1213409,
+      "std_cells": 88612,
+      "wire_um": 3101831
+    },
+    "model": "eco8-data",
+    "parent": null,
+    "parent_hash": null,
+    "parent_stage": null,
+    "placement": {
+      "grid": {},
+      "inputs": {
+        "../common/hbf_dat.sdc": "cdb7b9b7cbae336b73c668072f16fc13622d46de1f9f4b6439fe3cb9b22a727c",
+        "../common/hbf_rd_core.sdc": "d97a1f49af82555aa3686be874703251d51f5ad05a9454c991a55dd6f272f387",
+        "../common/hbf_wr_cores.sdc": "e864fae537b5077137502f361fd6f21de2cf37d79e8f3593afe47489eb30ba64",
+        "../common/pdn.tcl": "699ebc98d6e95fe87679eb97046b6391c69368891fdbfe86860da75a4c450055",
+        "../common/pdn_post.tcl": "335904a8e14197d3f68d072b6f83c5988731084cba12e7bad988286c96b91e52",
+        "../common/strap_ends.tcl": "34f64fdc7671508bc695e503299b4a783d6025155996d3f585ecce5302ab59e5",
+        "../common/tracks.tcl": "e0ca0dda90e1a419f6eaa3f603bebfc41afde9cd4c82f5507ba6de1374a16bf4",
+        "../common/ucie_adapter_wrap.sdc": "562054a75897ee3a1fd49ae2af1b020352152597aff0df234142b8068a837de8",
+        "models/ram2p_2048x128.lef": "8f771bc26df1943830a47d11f1e3077c524b99792dc07ee815998b66ee224e1c",
+        "models/ram2p_2048x128_FF.lib": "62be5c41fb74c6f3413899c3ef688c267a197cd4d6a16d5d5e33eb3edde4dd27",
+        "models/ram2p_2048x128_SS.lib": "e32fb2ff46a0c7b4273a1e48d45bc4ad0f279a9134c78b8bbd0dbe1c33b1b711",
+        "models/ram2p_256x14.lef": "591a30635af2321fb0b385f42ddceed843eddc2aef2c3a19490e52c0b812b502",
+        "models/ram2p_256x14_FF.lib": "c5c495d5a5a0cc4a6ad15fbc15ea28c10ced34c2ce68bfebf199b6211320c9f7",
+        "models/ram2p_256x14_SS.lib": "641c853559763b1fc56d314d2e336119b1f0bf95d63d03e0c9a263b278669452",
+        "models/ram2p_256x29.lef": "103978ac9792b5446c4afecb6945215276fb4e7cec6abcf590243aa382b5ad31",
+        "models/ram2p_256x29_FF.lib": "0c04dc97e6be8d4e6d9ddeca35ffd293600f5494f9fc430115a46b3e05354c30",
+        "models/ram2p_256x29_SS.lib": "74a81e27655d564a3742cd5cade83d4f64163ba2500404258cc6740419618fe5",
+        "models/ram2p_64x64m.lef": "a206404e8d0b5b1e381655f0a7be7f3f6ab49737596e1912f40108e454ec96c7",
+        "models/ram2p_64x64m_FF.lib": "6278050384977b14cb4b69327e260e266cdd189184630b88075817910d563e71",
+        "models/ram2p_64x64m_SS.lib": "68cf8e9108375c6aafbb7ba553867d8e9dcd2812f3799e629938d9d47067c372",
+        "pins.tcl": "ca5e1a607b59490c8a150b54b62a508131551d55124fdcf834ca266d5f6ecb0e",
+        "placement.tcl": "da9ca3ce850bdef35977b7ef00644ab2207497a6a2402b4639918eb20ce2f8ac",
+        "recipes/settle/alt/room.tcl": "de49d5d48ae39089ceb3dd999b59b4920a6f05a66b0e1364b7ef935877c2db36",
+        "recipes/settle/alt/room_place.py": "20a7b1556cdb774018bd51fb4491f36bf98e343a8b33a2009e90d23578e78151",
+        "recipes/settle/fan.tcl": "5e458748ce19a2ba91ada21d57239f1b14cc4efc7023c218e20192813105a9fc",
+        "recipes/settle/run.tcl": "793d3c83eae756c84f11c47e66af9c44e9883b01b4d9506eefdcffd4395b45b5",
+        "recipes/settle/seat.py": "10d79d981f0b0563aab93b716679495ecf6eb946c2e3595a4703ee42cdab8a3b",
+        "recipes/settle/seat.tcl": "410693814059aad563d1a8f825054dc857390ee522906b1de712e3d56b9fb0c8",
+        "vars.tcl": "6883c155fdf37812d5475b40704cfdf4cdf2ecd6d8fc52e86b51fc90dfc3e82f"
+      },
+      "manifest": "1e36892837d3504ad9fa684e13c7e2cec5029c97f1ce2d478e39d38c2b80e6aa",
+      "moves": [
+        [
+          83727,
+          3.9844553369882405,
+          43.038
+        ],
+        [
+          87200,
+          1.825066857797916,
+          31.806
+        ],
+        [
+          88612,
+          0.6479067620638069,
+          41.094
+        ]
+      ],
+      "rows": null
+    },
+    "prefix": "runs/settle/data/",
+    "recipe": "8bc133aaf85a9b5f01c05049ef56d000d6589e4d10e5436bdde28facb1626a12",
+    "steps": {
+      "branched": {
+        "def": "71a0a516715d019bd04159e31ba17aff934095e1589ae75ac40e0050213914cb",
+        "instances": 87211,
+        "odb": "cf10fcaad8243a9adeacc2c33e4717b129236a7734790c4d72ed163513afafa8",
+        "timestamp": 1798725330
+      },
+      "cts": {
+        "def": "c83aff4ccf9370249c3bf65a4a0bd58d4aa651822af608654ef80b3c61306c1a",
+        "instances": 88623,
+        "odb": "0c97c53c9d9592b6c22887b3530e43601630c81c8c93b790c43038a491e75016",
+        "timestamp": 1798725335
+      },
+      "floor": {
+        "def": "d8a584e2ad6814ee6bc2ed30d28b44a0d5b77becc83d6c2f4473e0a10877f4d5",
+        "instances": 83738,
+        "odb": "57c8911da3f69bc8fb49f2a11e71b3158a5176de81d426c21813251835626296",
+        "timestamp": 1798725251
+      },
+      "global": {
+        "def": "8a34cdae20c2236a7ddb821a21df54752b09a40880aae6cc786a7a99e5f9b825",
+        "instances": 83738,
+        "odb": "535547571fe67c92bce7c845b6dd93295eb5f0e1498e0c842fb66a7606aaf284",
+        "timestamp": 1798725322
+      },
+      "guides": {
+        "def": "cfa0ea457f26b5cabf7d10d2d8a8cca2a23dca0e963c02579d0d76ebc094aeeb",
+        "instances": 88623,
+        "odb": "5c4f740357dce9bcc8d4b19c1df058293f1ca8c7ffb0c776abab1abd5a3ebefb",
+        "timestamp": 1798725357
+      },
+      "placed": {
+        "def": "772076f35f7483486527a9c0f1fb4fd25bdf20da3ff307ba81f683a66b1371c3",
+        "instances": 83738,
+        "odb": "41ce579bd80a79f6b29d625006c08b47a70d8a622b60baee4accbf5884b00000",
+        "timestamp": 1798725326
+      }
+    },
+    "tool": "26Q4-5064-g53b84b1bfd"
+  },
+  {
+    "archive": "gds-eco10-settle-reset",
+    "arm": "settle",
+    "batch": "eco10",
+    "control": "nq_valid[0]",
+    "corners": [
+      {
+        "checks": "global-electrical.rpt",
+        "corner": "SS",
+        "electrical": 67701,
+        "from_pin": "_104011_",
+        "hold": "global-hold.rpt",
+        "hold_ps": -1141.219,
+        "hold_tns": -1485269.75,
+        "io_latency_ps": 1156.0,
+        "log": "run.log",
+        "mw": 203.0,
+        "normalized_sdc": "cbc66a698a97e5fa7d3ce48f6f76f95d3a9903dfd370d4078db229533bddd3a4",
+        "power": "power.rpt",
+        "recovery_ps": -2221.35,
+        "sdc": "applied.sdc",
+        "setup": "global-setup.rpt",
+        "setup_ps": -9336.87,
+        "setup_tns": -30983206.0,
+        "to_pin": "_105069_"
+      },
+      {
+        "checks": "ff/electrical.rpt",
+        "corner": "FF",
+        "electrical": 51661,
+        "from_pin": "_104011_",
+        "hold": "ff/hold.rpt",
+        "hold_ps": -769.573,
+        "hold_tns": -1018543.688,
+        "io_latency_ps": 654.5,
+        "log": "ff/run.log",
+        "mw": 253.0,
+        "normalized_sdc": "eab907bde0351d4319d9894024fd234209ce0493a74461a18ba52505167084ce",
+        "power": "ff/power.rpt",
+        "recovery_ps": -935.807,
+        "sdc": "ff/applied.sdc",
+        "setup": "ff/setup.rpt",
+        "setup_ps": -6444.794,
+        "setup_tns": -13106631.0,
+        "to_pin": "_105069_"
+      }
+    ],
+    "fanout": 33,
+    "flow": {
+      "block": "hbf_rd_core",
+      "buffering": "settle",
+      "cluster": 12,
+      "density": "0.66,0.63,0.5",
+      "extra_iterations": 0,
+      "ff_sdc": "eab907bde0351d4319d9894024fd234209ce0493a74461a18ba52505167084ce",
+      "input_set": "4d99d58ca4468ea71308ddcbcf363f77c0844f8c4fcd07decd7bcdb2cd2b1142",
+      "platform": "1575e3fe6a28e6239521ef8f3cb814389229bb1dafae36abf14dc1c51c7dc45e",
+      "sdc": "cbc66a698a97e5fa7d3ce48f6f76f95d3a9903dfd370d4078db229533bddd3a4",
+      "threads": 3
+    },
+    "id": "eco10-settle-reset",
+    "metrics": {
+      "nets": 84525,
+      "overflow": 2902776,
+      "std_cells": 69841,
+      "wire_um": 9885115
+    },
+    "model": "eco9-reset",
+    "parent": null,
+    "parent_hash": null,
+    "parent_stage": null,
+    "placement": {
+      "grid": {},
+      "inputs": {
+        "../common/hbf_dat.sdc": "cdb7b9b7cbae336b73c668072f16fc13622d46de1f9f4b6439fe3cb9b22a727c",
+        "../common/hbf_rd_core.sdc": "d97a1f49af82555aa3686be874703251d51f5ad05a9454c991a55dd6f272f387",
+        "../common/hbf_wr_cores.sdc": "e864fae537b5077137502f361fd6f21de2cf37d79e8f3593afe47489eb30ba64",
+        "../common/pdn.tcl": "699ebc98d6e95fe87679eb97046b6391c69368891fdbfe86860da75a4c450055",
+        "../common/pdn_post.tcl": "335904a8e14197d3f68d072b6f83c5988731084cba12e7bad988286c96b91e52",
+        "../common/strap_ends.tcl": "34f64fdc7671508bc695e503299b4a783d6025155996d3f585ecce5302ab59e5",
+        "../common/tracks.tcl": "e0ca0dda90e1a419f6eaa3f603bebfc41afde9cd4c82f5507ba6de1374a16bf4",
+        "../common/ucie_adapter_wrap.sdc": "562054a75897ee3a1fd49ae2af1b020352152597aff0df234142b8068a837de8",
+        "models/hbf_ecc_dec.lef": "de0d01bbc1de884532a806126f89207ecb13734d230d4f73ed010e921a6c133a",
+        "models/hbf_ecc_dec_FF.lib": "c1e7a0dc08d8aaea56c35eb7b3feff30cc7a338eba020d5fda6f2fdd484528b6",
+        "models/hbf_ecc_dec_SS.lib": "b2acc99fb3114a43d9cf301e6d3a159a6a4c8e1e7a91de1a9983f495b19552d4",
+        "models/hbf_rd_dir.lef": "1313b37485cc951b7b61404675f79826762e50d99ff5cabc498b4d1a9653cfbf",
+        "models/hbf_rd_dir_FF.lib": "252a83f0b6cef9613756286b060ed8b85ba23739d95335ddf007462b76db15f3",
+        "models/hbf_rd_dir_SS.lib": "7d225303d2e389ada7a152d727782efd33c892c8c0b9447834e6ab7f19bde7fb",
+        "models/hbf_rd_port.lef": "333ac1815a25e7eed0357adad50ab1fd430722df45d32429bddcd42bd3d4048d",
+        "models/hbf_rd_port_FF.lib": "b80ecaa1b036bffb76f85c970943a903c78d1b264a231682e8b2d5cefbb4479d",
+        "models/hbf_rd_port_SS.lib": "c7422b247091216bbb9ea1c56213c0a9baab79f5d7d0b7d29c4a8c8105748e1f",
+        "models/ram2p_2048x129.lef": "0a511337498a457932799cbd4f78cb3cd60f3cacb1d8af2cf670eb14ae05de05",
+        "models/ram2p_2048x129_FF.lib": "945a40537f80cae977e9fc77b485e17c9fd646a1b5c5c0aa8df6845c86bfed7c",
+        "models/ram2p_2048x129_SS.lib": "ede00552b73847db58795adb37e0d83765a082cb65327b92eeefc13521cc830a",
+        "models/ram2p_4096x27.lef": "ee5877ba7e474710c317a72d65cfc3880514b6617969ea0e0ea78335dd416bb0",
+        "models/ram2p_4096x27_FF.lib": "f3326ee41041a439cb637825a32f19de6a1b84b2f7a9d29ef12740edb27083aa",
+        "models/ram2p_4096x27_SS.lib": "0201203d9501c84ee8980312ba0977d46ae8ab154d5c4571058ea12a6e9d2f9b",
+        "models/ram2p_512x32m.lef": "694d6907251176c8d4bd0e99dfc48b6cbb55aec92ddafb62cce8439d84278fd1",
+        "models/ram2p_512x32m_FF.lib": "385014fc332e09dd25e21b3abe91b4b302515f027e3d323b01f4ff2cd67f0539",
+        "models/ram2p_512x32m_SS.lib": "6ca8191e9053200ad15e6966db5843628b92ce62630bc66386f15fe898ffe9e2",
+        "pins.tcl": "afbb2f4d1fda856244abcce6d6aef9af2f3e1abee9a3f6c470a0dd118ee51eff",
+        "placement.tcl": "0e03c521ce7bc786593ac0e04568ad614c9511ede16b84a14c615c339de36086",
+        "recipes/settle/alt/room.tcl": "de49d5d48ae39089ceb3dd999b59b4920a6f05a66b0e1364b7ef935877c2db36",
+        "recipes/settle/alt/room_place.py": "20a7b1556cdb774018bd51fb4491f36bf98e343a8b33a2009e90d23578e78151",
+        "recipes/settle/fan.tcl": "5e458748ce19a2ba91ada21d57239f1b14cc4efc7023c218e20192813105a9fc",
+        "recipes/settle/run.tcl": "793d3c83eae756c84f11c47e66af9c44e9883b01b4d9506eefdcffd4395b45b5",
+        "recipes/settle/seat.py": "10d79d981f0b0563aab93b716679495ecf6eb946c2e3595a4703ee42cdab8a3b",
+        "recipes/settle/seat.tcl": "410693814059aad563d1a8f825054dc857390ee522906b1de712e3d56b9fb0c8",
+        "vars.tcl": "dd75278484a7ce389a7081d47baf8549c84dc3067da162a0cea3f43ecf65a51d"
+      },
+      "manifest": "f3d68f7c8870b88ac0997c89aef0f68606a437591690e7a46cbd851bdd7f61d7",
+      "moves": [
+        [
+          61695,
+          7.576414004377377,
+          107.568
+        ],
+        [
+          67708,
+          3.225205588704027,
+          106.434
+        ],
+        [
+          69841,
+          1.2564469580904465,
+          105.678
+        ]
+      ],
+      "rows": null
+    },
+    "prefix": "runs/settle/reset/",
+    "recipe": "39d7d455016531fdc4b1a995eb60e0c168934ac11b2380c95306a831484acc88",
+    "steps": {
+      "branched": {
+        "def": "22e4542e86e879f179b88908b7354b8e74584f6e7011c60f34257bcdcfd81be3",
+        "instances": 67764,
+        "odb": "31e2879744dfbaf05ca298a3826bc0268fd0de734fa74b305a69876fb331287b",
+        "timestamp": 1798725351
+      },
+      "cts": {
+        "def": "0238463f9c7ce15cc2c9959b06e9f4901bc0bdb5c79ef64b31297856a0cf72e8",
+        "instances": 69897,
+        "odb": "1af91138824b8fe7ef5f34064c770f955809515818b2a41555db77cacd2ac2da",
+        "timestamp": 1798725358
+      },
+      "floor": {
+        "def": "121cabc62f928adc0d695d15b2b9d3e6824b49694235838a998d71d6761f070d",
+        "instances": 61751,
+        "odb": "d75fc8b7c7b817b893e2eb57c5c111cf4efe137c04bb40245b1f7636691df126",
+        "timestamp": 1798725270
+      },
+      "global": {
+        "def": "f40ff43809601c10dfabb55581ca6f1227a3ca7aacb37d881e3582add0be7d1f",
+        "instances": 61751,
+        "odb": "656a3972ec8fcb5bd9614b5c3a7dff72d9b18e9fe7efbe8dc3a0cc10d32f5c97",
+        "timestamp": 1798725341
+      },
+      "guides": {
+        "def": "0aca7ac543fb52fca1236fafd5723ac618343081df3454f64863efb3e630ede9",
+        "instances": 69897,
+        "odb": "8ce3d838cc8e52359beaa8cac288580af1e58a9728598663c6d43e9215f5a1e3",
+        "timestamp": 1798725465
+      },
+      "placed": {
+        "def": "3e99e323bbfd592bda6976aa37fe3e9b6848e5aaf7d9d474dc54a15984d4daee",
+        "instances": 61751,
+        "odb": "c1dc70652fbb049cbb2005293f18bd915ed9d2e45f1d9d0834ee5afe2edf2c9f",
+        "timestamp": 1798725346
+      }
+    },
+    "tool": "26Q4-5064-g53b84b1bfd"
+  },
+  {
+    "archive": "gds-eco10-tile-baseline",
+    "arm": "tile",
+    "batch": "eco10",
+    "control": "nq_valid[0]",
+    "corners": [
+      {
+        "checks": "global-electrical.rpt",
+        "corner": "SS",
+        "electrical": 69360,
+        "from_pin": "_108457_",
+        "hold": "global-hold.rpt",
+        "hold_ps": -883.224,
+        "hold_tns": -1485322.875,
+        "io_latency_ps": 1156.0,
+        "log": "run.log",
+        "mw": 209.0,
+        "normalized_sdc": "cbc66a698a97e5fa7d3ce48f6f76f95d3a9903dfd370d4078db229533bddd3a4",
+        "power": "power.rpt",
+        "recovery_ps": -2691.587,
+        "sdc": "applied.sdc",
+        "setup": "global-setup.rpt",
+        "setup_ps": -9262.263,
+        "setup_tns": -31915130.0,
+        "to_pin": "_106174_"
+      },
+      {
+        "checks": "ff/electrical.rpt",
+        "corner": "FF",
+        "electrical": 53130,
+        "from_pin": "_108457_",
+        "hold": "ff/hold.rpt",
+        "hold_ps": -513.039,
+        "hold_tns": -996986.5,
+        "io_latency_ps": 654.5,
+        "log": "ff/run.log",
+        "mw": 262.0,
+        "normalized_sdc": "eab907bde0351d4319d9894024fd234209ce0493a74461a18ba52505167084ce",
+        "power": "ff/power.rpt",
+        "recovery_ps": -1328.452,
+        "sdc": "ff/applied.sdc",
+        "setup": "ff/setup.rpt",
+        "setup_ps": -7005.873,
+        "setup_tns": -13275267.0,
+        "to_pin": "_106174_"
+      }
+    ],
+    "fanout": 33,
+    "flow": {
+      "block": "hbf_rd_core",
+      "buffering": "tile",
+      "cluster": 12,
+      "density": "0.66,0.63,0.5",
+      "extra_iterations": 0,
+      "ff_sdc": "eab907bde0351d4319d9894024fd234209ce0493a74461a18ba52505167084ce",
+      "input_set": "0adb9a930bf1a5504911a948cb87c3a1ead3ee8ac6943052051ef6e4d2d30cf0",
+      "platform": "1575e3fe6a28e6239521ef8f3cb814389229bb1dafae36abf14dc1c51c7dc45e",
+      "sdc": "cbc66a698a97e5fa7d3ce48f6f76f95d3a9903dfd370d4078db229533bddd3a4",
+      "threads": 3
+    },
+    "id": "eco10-tile-baseline",
+    "metrics": {
+      "nets": 85724,
+      "overflow": 2896288,
+      "std_cells": 71040,
+      "wire_um": 10066928
+    },
+    "model": "eco8-read",
+    "parent": null,
+    "parent_hash": null,
+    "parent_stage": null,
+    "placement": {
+      "grid": {},
+      "inputs": {
+        "../common/hbf_dat.sdc": "cdb7b9b7cbae336b73c668072f16fc13622d46de1f9f4b6439fe3cb9b22a727c",
+        "../common/hbf_rd_core.sdc": "d97a1f49af82555aa3686be874703251d51f5ad05a9454c991a55dd6f272f387",
+        "../common/hbf_wr_cores.sdc": "e864fae537b5077137502f361fd6f21de2cf37d79e8f3593afe47489eb30ba64",
+        "../common/pdn.tcl": "699ebc98d6e95fe87679eb97046b6391c69368891fdbfe86860da75a4c450055",
+        "../common/pdn_post.tcl": "335904a8e14197d3f68d072b6f83c5988731084cba12e7bad988286c96b91e52",
+        "../common/strap_ends.tcl": "34f64fdc7671508bc695e503299b4a783d6025155996d3f585ecce5302ab59e5",
+        "../common/tracks.tcl": "e0ca0dda90e1a419f6eaa3f603bebfc41afde9cd4c82f5507ba6de1374a16bf4",
+        "../common/ucie_adapter_wrap.sdc": "562054a75897ee3a1fd49ae2af1b020352152597aff0df234142b8068a837de8",
+        "models/hbf_ecc_dec.lef": "de0d01bbc1de884532a806126f89207ecb13734d230d4f73ed010e921a6c133a",
+        "models/hbf_ecc_dec_FF.lib": "c1e7a0dc08d8aaea56c35eb7b3feff30cc7a338eba020d5fda6f2fdd484528b6",
+        "models/hbf_ecc_dec_SS.lib": "b2acc99fb3114a43d9cf301e6d3a159a6a4c8e1e7a91de1a9983f495b19552d4",
+        "models/hbf_rd_dir.lef": "1313b37485cc951b7b61404675f79826762e50d99ff5cabc498b4d1a9653cfbf",
+        "models/hbf_rd_dir_FF.lib": "252a83f0b6cef9613756286b060ed8b85ba23739d95335ddf007462b76db15f3",
+        "models/hbf_rd_dir_SS.lib": "7d225303d2e389ada7a152d727782efd33c892c8c0b9447834e6ab7f19bde7fb",
+        "models/hbf_rd_port.lef": "333ac1815a25e7eed0357adad50ab1fd430722df45d32429bddcd42bd3d4048d",
+        "models/hbf_rd_port_FF.lib": "b80ecaa1b036bffb76f85c970943a903c78d1b264a231682e8b2d5cefbb4479d",
+        "models/hbf_rd_port_SS.lib": "c7422b247091216bbb9ea1c56213c0a9baab79f5d7d0b7d29c4a8c8105748e1f",
+        "models/ram2p_2048x129.lef": "0a511337498a457932799cbd4f78cb3cd60f3cacb1d8af2cf670eb14ae05de05",
+        "models/ram2p_2048x129_FF.lib": "945a40537f80cae977e9fc77b485e17c9fd646a1b5c5c0aa8df6845c86bfed7c",
+        "models/ram2p_2048x129_SS.lib": "ede00552b73847db58795adb37e0d83765a082cb65327b92eeefc13521cc830a",
+        "models/ram2p_4096x27.lef": "ee5877ba7e474710c317a72d65cfc3880514b6617969ea0e0ea78335dd416bb0",
+        "models/ram2p_4096x27_FF.lib": "f3326ee41041a439cb637825a32f19de6a1b84b2f7a9d29ef12740edb27083aa",
+        "models/ram2p_4096x27_SS.lib": "0201203d9501c84ee8980312ba0977d46ae8ab154d5c4571058ea12a6e9d2f9b",
+        "models/ram2p_512x32m.lef": "694d6907251176c8d4bd0e99dfc48b6cbb55aec92ddafb62cce8439d84278fd1",
+        "models/ram2p_512x32m_FF.lib": "385014fc332e09dd25e21b3abe91b4b302515f027e3d323b01f4ff2cd67f0539",
+        "models/ram2p_512x32m_SS.lib": "6ca8191e9053200ad15e6966db5843628b92ce62630bc66386f15fe898ffe9e2",
+        "pins.tcl": "afbb2f4d1fda856244abcce6d6aef9af2f3e1abee9a3f6c470a0dd118ee51eff",
+        "placement.tcl": "0e03c521ce7bc786593ac0e04568ad614c9511ede16b84a14c615c339de36086",
+        "recipes/tile/alt/room.tcl": "de49d5d48ae39089ceb3dd999b59b4920a6f05a66b0e1364b7ef935877c2db36",
+        "recipes/tile/alt/room_place.py": "f3e252c22d4194c11c6d55cb430c3dc154951982b7605f5fb0442f61464943d1",
+        "recipes/tile/fan.tcl": "5e458748ce19a2ba91ada21d57239f1b14cc4efc7023c218e20192813105a9fc",
+        "recipes/tile/run.tcl": "793d3c83eae756c84f11c47e66af9c44e9883b01b4d9506eefdcffd4395b45b5",
+        "recipes/tile/seat.py": "10d79d981f0b0563aab93b716679495ecf6eb946c2e3595a4703ee42cdab8a3b",
+        "recipes/tile/seat.tcl": "410693814059aad563d1a8f825054dc857390ee522906b1de712e3d56b9fb0c8",
+        "vars.tcl": "dd75278484a7ce389a7081d47baf8549c84dc3067da162a0cea3f43ecf65a51d"
+      },
+      "manifest": "6d4e6d3ca20ca42f95e4923841755bad4e7c427115140e98f953fd684daba453",
+      "moves": [
+        [
+          62065,
+          10.21191724805077,
+          108.54
+        ],
+        [
+          68049,
+          3.2234998016130714,
+          106.326
+        ],
+        [
+          71040,
+          1.687778969594482,
+          105.678
+        ]
+      ],
+      "rows": null
+    },
+    "prefix": "runs/tile/baseline/",
+    "recipe": "4f4fcb80ec9674d14edb1671563c58424e378a0bb870439882008b10aab99b1c",
+    "steps": {
+      "branched": {
+        "def": "3e341de525a18bd7a9c2f0441b3716b097bae4cffe10e9cd4356284508ffce1e",
+        "instances": 68105,
+        "odb": "2852abc6dc9a4c9bf960533b48feb7b43518f483b387455fb14f5c46501f8b4b",
+        "timestamp": 1798725349
+      },
+      "cts": {
+        "def": "bb92fdf0525d0561c6f7c1152db1245db62a3afcd776fc790068aa79c162f676",
+        "instances": 71096,
+        "odb": "5882e5dc73d03092209135e1a140ab9c8775a958fd10d5c1a1b3c3bf1ca40bfc",
+        "timestamp": 1798725357
+      },
+      "floor": {
+        "def": "bc2c985fb11fa1c74749d892f9706e03e06c3b09d14e1329603094712284de8f",
+        "instances": 62121,
+        "odb": "fa8a5cd56ad095a86a1131c48a52ebe97e210324f29983f9de60b3babd6a40f3",
+        "timestamp": 1798725269
+      },
+      "global": {
+        "def": "2a06f8b11e8e2c0d34ce9fd436f550aa1117c8dd39e9f43a77a04f096a3beffc",
+        "instances": 62121,
+        "odb": "db449f3beaceaad8e84970fddccf7ef0aadc6131ba2f10837901bd0afce6c870",
+        "timestamp": 1798725339
+      },
+      "guides": {
+        "def": "2d5abda76c78bf341ae84728706544d3cb97e06b0a605aeedd57ccdcebd51ffd",
+        "instances": 71096,
+        "odb": "59f011724e425ef5f92c83a2f849661db9326807b83b3a5679b4351cb008c0a3",
+        "timestamp": 1798725460
+      },
+      "placed": {
+        "def": "5665755c96699313cf172f7c8c7c1fab0cc6f0d6fd7c3036ecc63413c3c80aab",
+        "instances": 62121,
+        "odb": "1228e0d5f29bce937794653f690f56b2d7c44dff9c5157041d813be253937a06",
+        "timestamp": 1798725345
+      }
+    },
+    "tool": "26Q4-5064-g53b84b1bfd"
+  },
+  {
+    "archive": "gds-eco10-tile-data",
+    "arm": "tile",
+    "batch": "eco10",
+    "control": "cd_v[0]",
+    "corners": [
+      {
+        "checks": "global-electrical.rpt",
+        "corner": "SS",
+        "electrical": 57824,
+        "from_pin": "_153557_",
+        "hold": "global-hold.rpt",
+        "hold_ps": -1103.563,
+        "hold_tns": -724359.75,
+        "io_latency_ps": 600.0,
+        "log": "run.log",
+        "mw": 67.8,
+        "normalized_sdc": "59a9745e2938123abb4aeaa79f8c8bbf54101d0a6927607178d35adf92dd4558",
+        "power": "power.rpt",
+        "recovery_ps": 1373.655,
+        "sdc": "applied.sdc",
+        "setup": "global-setup.rpt",
+        "setup_ps": -7616.967,
+        "setup_tns": -15373271.0,
+        "to_pin": "_153571_"
+      },
+      {
+        "checks": "ff/electrical.rpt",
+        "corner": "FF",
+        "electrical": 17425,
+        "from_pin": "_153557_",
+        "hold": "ff/hold.rpt",
+        "hold_ps": -599.727,
+        "hold_tns": -194585.969,
+        "io_latency_ps": 600.0,
+        "log": "ff/run.log",
+        "mw": 92.0,
+        "normalized_sdc": "59a9745e2938123abb4aeaa79f8c8bbf54101d0a6927607178d35adf92dd4558",
+        "power": "ff/power.rpt",
+        "recovery_ps": 1661.282,
+        "sdc": "ff/applied.sdc",
+        "setup": "ff/setup.rpt",
+        "setup_ps": -3276.551,
+        "setup_tns": -4099308.25,
+        "to_pin": "_153573_"
+      }
+    ],
+    "fanout": 19,
+    "flow": {
+      "block": "hbf_dat",
+      "buffering": "tile",
+      "cluster": 12,
+      "density": "0.66,0.63,0.5",
+      "extra_iterations": 0,
+      "ff_sdc": "59a9745e2938123abb4aeaa79f8c8bbf54101d0a6927607178d35adf92dd4558",
+      "input_set": "f5b23120c2a304eed585eccba01422f3eb86e626af5dd35bee33e1c9abd461f7",
+      "platform": "1575e3fe6a28e6239521ef8f3cb814389229bb1dafae36abf14dc1c51c7dc45e",
+      "sdc": "59a9745e2938123abb4aeaa79f8c8bbf54101d0a6927607178d35adf92dd4558",
+      "threads": 3
+    },
+    "id": "eco10-tile-data",
+    "metrics": {
+      "nets": 91271,
+      "overflow": 1157565,
+      "std_cells": 88609,
+      "wire_um": 3041991
+    },
+    "model": "eco8-data",
+    "parent": null,
+    "parent_hash": null,
+    "parent_stage": null,
+    "placement": {
+      "grid": {},
+      "inputs": {
+        "../common/hbf_dat.sdc": "cdb7b9b7cbae336b73c668072f16fc13622d46de1f9f4b6439fe3cb9b22a727c",
+        "../common/hbf_rd_core.sdc": "d97a1f49af82555aa3686be874703251d51f5ad05a9454c991a55dd6f272f387",
+        "../common/hbf_wr_cores.sdc": "e864fae537b5077137502f361fd6f21de2cf37d79e8f3593afe47489eb30ba64",
+        "../common/pdn.tcl": "699ebc98d6e95fe87679eb97046b6391c69368891fdbfe86860da75a4c450055",
+        "../common/pdn_post.tcl": "335904a8e14197d3f68d072b6f83c5988731084cba12e7bad988286c96b91e52",
+        "../common/strap_ends.tcl": "34f64fdc7671508bc695e503299b4a783d6025155996d3f585ecce5302ab59e5",
+        "../common/tracks.tcl": "e0ca0dda90e1a419f6eaa3f603bebfc41afde9cd4c82f5507ba6de1374a16bf4",
+        "../common/ucie_adapter_wrap.sdc": "562054a75897ee3a1fd49ae2af1b020352152597aff0df234142b8068a837de8",
+        "models/ram2p_2048x128.lef": "8f771bc26df1943830a47d11f1e3077c524b99792dc07ee815998b66ee224e1c",
+        "models/ram2p_2048x128_FF.lib": "62be5c41fb74c6f3413899c3ef688c267a197cd4d6a16d5d5e33eb3edde4dd27",
+        "models/ram2p_2048x128_SS.lib": "e32fb2ff46a0c7b4273a1e48d45bc4ad0f279a9134c78b8bbd0dbe1c33b1b711",
+        "models/ram2p_256x14.lef": "591a30635af2321fb0b385f42ddceed843eddc2aef2c3a19490e52c0b812b502",
+        "models/ram2p_256x14_FF.lib": "c5c495d5a5a0cc4a6ad15fbc15ea28c10ced34c2ce68bfebf199b6211320c9f7",
+        "models/ram2p_256x14_SS.lib": "641c853559763b1fc56d314d2e336119b1f0bf95d63d03e0c9a263b278669452",
+        "models/ram2p_256x29.lef": "103978ac9792b5446c4afecb6945215276fb4e7cec6abcf590243aa382b5ad31",
+        "models/ram2p_256x29_FF.lib": "0c04dc97e6be8d4e6d9ddeca35ffd293600f5494f9fc430115a46b3e05354c30",
+        "models/ram2p_256x29_SS.lib": "74a81e27655d564a3742cd5cade83d4f64163ba2500404258cc6740419618fe5",
+        "models/ram2p_64x64m.lef": "a206404e8d0b5b1e381655f0a7be7f3f6ab49737596e1912f40108e454ec96c7",
+        "models/ram2p_64x64m_FF.lib": "6278050384977b14cb4b69327e260e266cdd189184630b88075817910d563e71",
+        "models/ram2p_64x64m_SS.lib": "68cf8e9108375c6aafbb7ba553867d8e9dcd2812f3799e629938d9d47067c372",
+        "pins.tcl": "ca5e1a607b59490c8a150b54b62a508131551d55124fdcf834ca266d5f6ecb0e",
+        "placement.tcl": "da9ca3ce850bdef35977b7ef00644ab2207497a6a2402b4639918eb20ce2f8ac",
+        "recipes/tile/alt/room.tcl": "de49d5d48ae39089ceb3dd999b59b4920a6f05a66b0e1364b7ef935877c2db36",
+        "recipes/tile/alt/room_place.py": "f3e252c22d4194c11c6d55cb430c3dc154951982b7605f5fb0442f61464943d1",
+        "recipes/tile/fan.tcl": "5e458748ce19a2ba91ada21d57239f1b14cc4efc7023c218e20192813105a9fc",
+        "recipes/tile/run.tcl": "793d3c83eae756c84f11c47e66af9c44e9883b01b4d9506eefdcffd4395b45b5",
+        "recipes/tile/seat.py": "10d79d981f0b0563aab93b716679495ecf6eb946c2e3595a4703ee42cdab8a3b",
+        "recipes/tile/seat.tcl": "410693814059aad563d1a8f825054dc857390ee522906b1de712e3d56b9fb0c8",
+        "vars.tcl": "6883c155fdf37812d5475b40704cfdf4cdf2ecd6d8fc52e86b51fc90dfc3e82f"
+      },
+      "manifest": "a17359ee93b38d08f7c5385dbfa1414678beff45dc01152a95707b0c65a87cf2",
+      "moves": [
+        [
+          83727,
+          4.310794582393126,
+          37.152
+        ],
+        [
+          87200,
+          1.2198965366971368,
+          30.294
+        ],
+        [
+          88609,
+          0.49188515839248415,
+          12.312
+        ]
+      ],
+      "rows": null
+    },
+    "prefix": "runs/tile/data/",
+    "recipe": "2e80379a29cec92be2ca540ca824eab7ee1863b7b14b5744f4297036cb8789da",
+    "steps": {
+      "branched": {
+        "def": "1ce3e0890e0767f1c4138f0b42e94e608d028df71e02b0edfb1a1f92de685d83",
+        "instances": 87211,
+        "odb": "731bd0374fe1c875834c1610e1bc7f1016894e1221dc27e73ea678ae8975a8fc",
+        "timestamp": 1798725328
+      },
+      "cts": {
+        "def": "1f8854112ec25877735e34dfec55b90dfb8d43f6338098e820457a7b8f02f38b",
+        "instances": 88620,
+        "odb": "e66d5d7ebd269f7bcb137f062f881d25efeaaf06486e2cc95618bcd1ea2e0f0e",
+        "timestamp": 1798725333
+      },
+      "floor": {
+        "def": "d8a584e2ad6814ee6bc2ed30d28b44a0d5b77becc83d6c2f4473e0a10877f4d5",
+        "instances": 83738,
+        "odb": "57c8911da3f69bc8fb49f2a11e71b3158a5176de81d426c21813251835626296",
+        "timestamp": 1798725251
+      },
+      "global": {
+        "def": "d1cd3729bf5954d53a3f33141ad6b29a760ee7fbc34278af564b635a769c63db",
+        "instances": 83738,
+        "odb": "990f602a088c4fb8f2a9abd6c7e8994ca16937579465bc681202e182ef61e5b3",
+        "timestamp": 1798725320
+      },
+      "guides": {
+        "def": "ff029e8997959793674a41cc68dc99c1faa114bffd8974aa31edb3320cdf3b65",
+        "instances": 88620,
+        "odb": "eef969b81870b06cad74a468009820e514607a864fc2130876edb9191d7e5ced",
+        "timestamp": 1798725355
+      },
+      "placed": {
+        "def": "3a028e86d6edc3edc494812900cbda14dc4113233d467694f63580502cda12a5",
+        "instances": 83738,
+        "odb": "64c70346bc4680f37380a10826bf01e2962574cfe8180ac465795d2280d75593",
+        "timestamp": 1798725325
+      }
+    },
+    "tool": "26Q4-5064-g53b84b1bfd"
+  },
+  {
+    "archive": "gds-eco10-tile-reset",
+    "arm": "tile",
+    "batch": "eco10",
+    "control": "nq_valid[0]",
+    "corners": [
+      {
+        "checks": "global-electrical.rpt",
+        "corner": "SS",
+        "electrical": 68820,
+        "from_pin": "_107686_",
+        "hold": "global-hold.rpt",
+        "hold_ps": -1113.585,
+        "hold_tns": -1481798.5,
+        "io_latency_ps": 1156.0,
+        "log": "run.log",
+        "mw": 204.0,
+        "normalized_sdc": "cbc66a698a97e5fa7d3ce48f6f76f95d3a9903dfd370d4078db229533bddd3a4",
+        "power": "power.rpt",
+        "recovery_ps": -2113.815,
+        "sdc": "applied.sdc",
+        "setup": "global-setup.rpt",
+        "setup_ps": -8780.967,
+        "setup_tns": -31188730.0,
+        "to_pin": "_105425_"
+      },
+      {
+        "checks": "ff/electrical.rpt",
+        "corner": "FF",
+        "electrical": 53188,
+        "from_pin": "_099146_",
+        "hold": "ff/hold.rpt",
+        "hold_ps": -743.047,
+        "hold_tns": -1029647.0,
+        "io_latency_ps": 654.5,
+        "log": "ff/run.log",
+        "mw": 255.0,
+        "normalized_sdc": "eab907bde0351d4319d9894024fd234209ce0493a74461a18ba52505167084ce",
+        "power": "ff/power.rpt",
+        "recovery_ps": -928.906,
+        "sdc": "ff/applied.sdc",
+        "setup": "ff/setup.rpt",
+        "setup_ps": -6254.5,
+        "setup_tns": -12904920.0,
+        "to_pin": "_099146_"
+      }
+    ],
+    "fanout": 33,
+    "flow": {
+      "block": "hbf_rd_core",
+      "buffering": "tile",
+      "cluster": 12,
+      "density": "0.66,0.63,0.5",
+      "extra_iterations": 0,
+      "ff_sdc": "eab907bde0351d4319d9894024fd234209ce0493a74461a18ba52505167084ce",
+      "input_set": "0adb9a930bf1a5504911a948cb87c3a1ead3ee8ac6943052051ef6e4d2d30cf0",
+      "platform": "1575e3fe6a28e6239521ef8f3cb814389229bb1dafae36abf14dc1c51c7dc45e",
+      "sdc": "cbc66a698a97e5fa7d3ce48f6f76f95d3a9903dfd370d4078db229533bddd3a4",
+      "threads": 3
+    },
+    "id": "eco10-tile-reset",
+    "metrics": {
+      "nets": 84519,
+      "overflow": 2850348,
+      "std_cells": 69835,
+      "wire_um": 10024038
+    },
+    "model": "eco9-reset",
+    "parent": null,
+    "parent_hash": null,
+    "parent_stage": null,
+    "placement": {
+      "grid": {},
+      "inputs": {
+        "../common/hbf_dat.sdc": "cdb7b9b7cbae336b73c668072f16fc13622d46de1f9f4b6439fe3cb9b22a727c",
+        "../common/hbf_rd_core.sdc": "d97a1f49af82555aa3686be874703251d51f5ad05a9454c991a55dd6f272f387",
+        "../common/hbf_wr_cores.sdc": "e864fae537b5077137502f361fd6f21de2cf37d79e8f3593afe47489eb30ba64",
+        "../common/pdn.tcl": "699ebc98d6e95fe87679eb97046b6391c69368891fdbfe86860da75a4c450055",
+        "../common/pdn_post.tcl": "335904a8e14197d3f68d072b6f83c5988731084cba12e7bad988286c96b91e52",
+        "../common/strap_ends.tcl": "34f64fdc7671508bc695e503299b4a783d6025155996d3f585ecce5302ab59e5",
+        "../common/tracks.tcl": "e0ca0dda90e1a419f6eaa3f603bebfc41afde9cd4c82f5507ba6de1374a16bf4",
+        "../common/ucie_adapter_wrap.sdc": "562054a75897ee3a1fd49ae2af1b020352152597aff0df234142b8068a837de8",
+        "models/hbf_ecc_dec.lef": "de0d01bbc1de884532a806126f89207ecb13734d230d4f73ed010e921a6c133a",
+        "models/hbf_ecc_dec_FF.lib": "c1e7a0dc08d8aaea56c35eb7b3feff30cc7a338eba020d5fda6f2fdd484528b6",
+        "models/hbf_ecc_dec_SS.lib": "b2acc99fb3114a43d9cf301e6d3a159a6a4c8e1e7a91de1a9983f495b19552d4",
+        "models/hbf_rd_dir.lef": "1313b37485cc951b7b61404675f79826762e50d99ff5cabc498b4d1a9653cfbf",
+        "models/hbf_rd_dir_FF.lib": "252a83f0b6cef9613756286b060ed8b85ba23739d95335ddf007462b76db15f3",
+        "models/hbf_rd_dir_SS.lib": "7d225303d2e389ada7a152d727782efd33c892c8c0b9447834e6ab7f19bde7fb",
+        "models/hbf_rd_port.lef": "333ac1815a25e7eed0357adad50ab1fd430722df45d32429bddcd42bd3d4048d",
+        "models/hbf_rd_port_FF.lib": "b80ecaa1b036bffb76f85c970943a903c78d1b264a231682e8b2d5cefbb4479d",
+        "models/hbf_rd_port_SS.lib": "c7422b247091216bbb9ea1c56213c0a9baab79f5d7d0b7d29c4a8c8105748e1f",
+        "models/ram2p_2048x129.lef": "0a511337498a457932799cbd4f78cb3cd60f3cacb1d8af2cf670eb14ae05de05",
+        "models/ram2p_2048x129_FF.lib": "945a40537f80cae977e9fc77b485e17c9fd646a1b5c5c0aa8df6845c86bfed7c",
+        "models/ram2p_2048x129_SS.lib": "ede00552b73847db58795adb37e0d83765a082cb65327b92eeefc13521cc830a",
+        "models/ram2p_4096x27.lef": "ee5877ba7e474710c317a72d65cfc3880514b6617969ea0e0ea78335dd416bb0",
+        "models/ram2p_4096x27_FF.lib": "f3326ee41041a439cb637825a32f19de6a1b84b2f7a9d29ef12740edb27083aa",
+        "models/ram2p_4096x27_SS.lib": "0201203d9501c84ee8980312ba0977d46ae8ab154d5c4571058ea12a6e9d2f9b",
+        "models/ram2p_512x32m.lef": "694d6907251176c8d4bd0e99dfc48b6cbb55aec92ddafb62cce8439d84278fd1",
+        "models/ram2p_512x32m_FF.lib": "385014fc332e09dd25e21b3abe91b4b302515f027e3d323b01f4ff2cd67f0539",
+        "models/ram2p_512x32m_SS.lib": "6ca8191e9053200ad15e6966db5843628b92ce62630bc66386f15fe898ffe9e2",
+        "pins.tcl": "afbb2f4d1fda856244abcce6d6aef9af2f3e1abee9a3f6c470a0dd118ee51eff",
+        "placement.tcl": "0e03c521ce7bc786593ac0e04568ad614c9511ede16b84a14c615c339de36086",
+        "recipes/tile/alt/room.tcl": "de49d5d48ae39089ceb3dd999b59b4920a6f05a66b0e1364b7ef935877c2db36",
+        "recipes/tile/alt/room_place.py": "f3e252c22d4194c11c6d55cb430c3dc154951982b7605f5fb0442f61464943d1",
+        "recipes/tile/fan.tcl": "5e458748ce19a2ba91ada21d57239f1b14cc4efc7023c218e20192813105a9fc",
+        "recipes/tile/run.tcl": "793d3c83eae756c84f11c47e66af9c44e9883b01b4d9506eefdcffd4395b45b5",
+        "recipes/tile/seat.py": "10d79d981f0b0563aab93b716679495ecf6eb946c2e3595a4703ee42cdab8a3b",
+        "recipes/tile/seat.tcl": "410693814059aad563d1a8f825054dc857390ee522906b1de712e3d56b9fb0c8",
+        "vars.tcl": "dd75278484a7ce389a7081d47baf8549c84dc3067da162a0cea3f43ecf65a51d"
+      },
+      "manifest": "5dfa52efc6faacb83e52404fecb5bbf7c0efe5c0e87a3160449de31dd259fbab",
+      "moves": [
+        [
+          61695,
+          11.01852253829788,
+          108.378
+        ],
+        [
+          67708,
+          3.2368895846867467,
+          106.164
+        ],
+        [
+          69835,
+          1.36780410968704,
+          106.002
+        ]
+      ],
+      "rows": null
+    },
+    "prefix": "runs/tile/reset/",
+    "recipe": "4f4fcb80ec9674d14edb1671563c58424e378a0bb870439882008b10aab99b1c",
+    "steps": {
+      "branched": {
+        "def": "b57313066cf6079fb5195af7cae35292bf9eaa5ffbdb1ef2490ecf212ded45d7",
+        "instances": 67764,
+        "odb": "76a4141446728f8587b0f8be7b713258b8e0509d77ae91b255549159676ddc95",
+        "timestamp": 1798725352
+      },
+      "cts": {
+        "def": "3bf02fbfdbf0b1fe887c1d62a223ee6cf2788d29a58f719b848334705e401dd2",
+        "instances": 69891,
+        "odb": "438b9e5c958af1d50d21eb365a157655dda4609baab8d68c2baf47c2011a8fba",
+        "timestamp": 1798725360
+      },
+      "floor": {
+        "def": "121cabc62f928adc0d695d15b2b9d3e6824b49694235838a998d71d6761f070d",
+        "instances": 61751,
+        "odb": "d75fc8b7c7b817b893e2eb57c5c111cf4efe137c04bb40245b1f7636691df126",
+        "timestamp": 1798725269
+      },
+      "global": {
+        "def": "8b3252beb4725244349146892df7558bb8954d07e5acd850f377b71a2917262e",
+        "instances": 61751,
+        "odb": "66146480fa7758b406f6822c77ba00177215c7ba53e361548bc62aa806b62ecb",
+        "timestamp": 1798725342
+      },
+      "guides": {
+        "def": "a3360ab57855ca2f9082610688b5d0d3b533eaf7c592d35d50bb8bf97ccfd85b",
+        "instances": 69891,
+        "odb": "0636fc2c371874ac0b019199991e7aa9e5fe8700e2d7121c9f8e5389aa75476f",
+        "timestamp": 1798725465
+      },
+      "placed": {
+        "def": "442ad01a5091e1dc2a97eaad6d8a56aaa0a3c5b4994cb38511c82a99b84ac3e3",
+        "instances": 61751,
+        "odb": "0a488654036abde2e8548de742613139f655ef8e1c0d01dc5e78908b29433003",
+        "timestamp": 1798725347
+      }
+    },
+    "tool": "26Q4-5064-g53b84b1bfd"
+  },
+  {
+    "archive": "gds-eco10-wide-baseline",
+    "arm": "wide",
+    "batch": "eco10",
+    "control": "nq_valid[0]",
+    "corners": [
+      {
+        "checks": "global-electrical.rpt",
+        "corner": "SS",
+        "electrical": 56723,
+        "from_pin": "_104728_",
+        "hold": "global-hold.rpt",
+        "hold_ps": -1080.404,
+        "hold_tns": -1738603.375,
+        "io_latency_ps": 1156.0,
+        "log": "run.log",
+        "mw": 198.0,
+        "normalized_sdc": "cbc66a698a97e5fa7d3ce48f6f76f95d3a9903dfd370d4078db229533bddd3a4",
+        "power": "power.rpt",
+        "recovery_ps": -2536.419,
+        "sdc": "applied.sdc",
+        "setup": "global-setup.rpt",
+        "setup_ps": -6538.481,
+        "setup_tns": -28285632.0,
+        "to_pin": "_107063_"
+      },
+      {
+        "checks": "ff/electrical.rpt",
+        "corner": "FF",
+        "electrical": 44537,
+        "from_pin": "_104426_",
+        "hold": "ff/hold.rpt",
+        "hold_ps": -713.136,
+        "hold_tns": -1077220.625,
+        "io_latency_ps": 654.5,
+        "log": "ff/run.log",
+        "mw": 246.0,
+        "normalized_sdc": "eab907bde0351d4319d9894024fd234209ce0493a74461a18ba52505167084ce",
+        "power": "ff/power.rpt",
+        "recovery_ps": -1172.561,
+        "sdc": "ff/applied.sdc",
+        "setup": "ff/setup.rpt",
+        "setup_ps": -4257.353,
+        "setup_tns": -10020825.0,
+        "to_pin": "grp[3].half[1].u_buf.m.col[3].u_ram"
+      }
+    ],
+    "fanout": 33,
+    "flow": {
+      "block": "hbf_rd_core",
+      "buffering": "wide",
+      "cluster": 12,
+      "density": "0.66,0.63,0.5",
+      "extra_iterations": 0,
+      "ff_sdc": "eab907bde0351d4319d9894024fd234209ce0493a74461a18ba52505167084ce",
+      "input_set": "60add65bba71780783a65b6834b5f21c4ba2b628c582a927c59f1a7c6e764f14",
+      "platform": "1575e3fe6a28e6239521ef8f3cb814389229bb1dafae36abf14dc1c51c7dc45e",
+      "sdc": "cbc66a698a97e5fa7d3ce48f6f76f95d3a9903dfd370d4078db229533bddd3a4",
+      "threads": 3
+    },
+    "id": "eco10-wide-baseline",
+    "metrics": {
+      "nets": 85724,
+      "overflow": 1756357,
+      "std_cells": 71040,
+      "wire_um": 8897737
+    },
+    "model": "eco8-read",
+    "parent": null,
+    "parent_hash": null,
+    "parent_stage": null,
+    "placement": {
+      "grid": {
+        "VDD": "OK",
+        "VSS": "OK"
+      },
+      "inputs": {
+        "../common/hbf_dat.sdc": "cdb7b9b7cbae336b73c668072f16fc13622d46de1f9f4b6439fe3cb9b22a727c",
+        "../common/hbf_rd_core.sdc": "d97a1f49af82555aa3686be874703251d51f5ad05a9454c991a55dd6f272f387",
+        "../common/hbf_wr_cores.sdc": "e864fae537b5077137502f361fd6f21de2cf37d79e8f3593afe47489eb30ba64",
+        "../common/pdn.tcl": "699ebc98d6e95fe87679eb97046b6391c69368891fdbfe86860da75a4c450055",
+        "../common/pdn_post.tcl": "335904a8e14197d3f68d072b6f83c5988731084cba12e7bad988286c96b91e52",
+        "../common/strap_ends.tcl": "34f64fdc7671508bc695e503299b4a783d6025155996d3f585ecce5302ab59e5",
+        "../common/tracks.tcl": "e0ca0dda90e1a419f6eaa3f603bebfc41afde9cd4c82f5507ba6de1374a16bf4",
+        "../common/ucie_adapter_wrap.sdc": "562054a75897ee3a1fd49ae2af1b020352152597aff0df234142b8068a837de8",
+        "models/hbf_ecc_dec.lef": "de0d01bbc1de884532a806126f89207ecb13734d230d4f73ed010e921a6c133a",
+        "models/hbf_ecc_dec_FF.lib": "c1e7a0dc08d8aaea56c35eb7b3feff30cc7a338eba020d5fda6f2fdd484528b6",
+        "models/hbf_ecc_dec_SS.lib": "b2acc99fb3114a43d9cf301e6d3a159a6a4c8e1e7a91de1a9983f495b19552d4",
+        "models/hbf_rd_dir.lef": "1313b37485cc951b7b61404675f79826762e50d99ff5cabc498b4d1a9653cfbf",
+        "models/hbf_rd_dir_FF.lib": "252a83f0b6cef9613756286b060ed8b85ba23739d95335ddf007462b76db15f3",
+        "models/hbf_rd_dir_SS.lib": "7d225303d2e389ada7a152d727782efd33c892c8c0b9447834e6ab7f19bde7fb",
+        "models/hbf_rd_port.lef": "333ac1815a25e7eed0357adad50ab1fd430722df45d32429bddcd42bd3d4048d",
+        "models/hbf_rd_port_FF.lib": "b80ecaa1b036bffb76f85c970943a903c78d1b264a231682e8b2d5cefbb4479d",
+        "models/hbf_rd_port_SS.lib": "c7422b247091216bbb9ea1c56213c0a9baab79f5d7d0b7d29c4a8c8105748e1f",
+        "models/ram2p_2048x129.lef": "0a511337498a457932799cbd4f78cb3cd60f3cacb1d8af2cf670eb14ae05de05",
+        "models/ram2p_2048x129_FF.lib": "945a40537f80cae977e9fc77b485e17c9fd646a1b5c5c0aa8df6845c86bfed7c",
+        "models/ram2p_2048x129_SS.lib": "ede00552b73847db58795adb37e0d83765a082cb65327b92eeefc13521cc830a",
+        "models/ram2p_4096x27.lef": "ee5877ba7e474710c317a72d65cfc3880514b6617969ea0e0ea78335dd416bb0",
+        "models/ram2p_4096x27_FF.lib": "f3326ee41041a439cb637825a32f19de6a1b84b2f7a9d29ef12740edb27083aa",
+        "models/ram2p_4096x27_SS.lib": "0201203d9501c84ee8980312ba0977d46ae8ab154d5c4571058ea12a6e9d2f9b",
+        "models/ram2p_512x32m.lef": "694d6907251176c8d4bd0e99dfc48b6cbb55aec92ddafb62cce8439d84278fd1",
+        "models/ram2p_512x32m_FF.lib": "385014fc332e09dd25e21b3abe91b4b302515f027e3d323b01f4ff2cd67f0539",
+        "models/ram2p_512x32m_SS.lib": "6ca8191e9053200ad15e6966db5843628b92ce62630bc66386f15fe898ffe9e2",
+        "pins.tcl": "afbb2f4d1fda856244abcce6d6aef9af2f3e1abee9a3f6c470a0dd118ee51eff",
+        "recipes/wide/alt/room.tcl": "de49d5d48ae39089ceb3dd999b59b4920a6f05a66b0e1364b7ef935877c2db36",
+        "recipes/wide/alt/room_place.py": "20a7b1556cdb774018bd51fb4491f36bf98e343a8b33a2009e90d23578e78151",
+        "recipes/wide/fan.tcl": "5e458748ce19a2ba91ada21d57239f1b14cc4efc7023c218e20192813105a9fc",
+        "recipes/wide/placement.tcl": "5a4843682922ca175534157820293ec7e8fabc6b25d8471d7d6de950a43a1008",
+        "recipes/wide/run.tcl": "1842990d1d6eb660a5f5c14c9f0941a3a94787939ba95cf61babdcad1fce6a8a",
+        "recipes/wide/seat.py": "10d79d981f0b0563aab93b716679495ecf6eb946c2e3595a4703ee42cdab8a3b",
+        "recipes/wide/seat.tcl": "410693814059aad563d1a8f825054dc857390ee522906b1de712e3d56b9fb0c8",
+        "vars.tcl": "dd75278484a7ce389a7081d47baf8549c84dc3067da162a0cea3f43ecf65a51d"
+      },
+      "manifest": "69958fdbc195a30b646b3249d47c53be0e4fed61a553881e88c31ce794d276b7",
+      "moves": [
+        [
+          62065,
+          0.7455236606781056,
+          22.734
+        ],
+        [
+          68049,
+          0.5972638539875855,
+          52.164
+        ],
+        [
+          71040,
+          0.2499978040540815,
+          52.542
+        ]
+      ],
+      "rows": null
+    },
+    "prefix": "runs/wide/baseline/",
+    "recipe": "7db28128fa7984ca312db4354edf37ed8cea935d296e747815744fff28dadb3a",
+    "steps": {
+      "branched": {
+        "def": "dad30fe3e3a5d8056ebf359dd609c1d2273df27e5221c5c261f6da14eb5900d7",
+        "instances": 68105,
+        "odb": "d41c6f0593e056ade0d28359bc7a4796359dfbbceecc6cd91c02620046a8ce3a",
+        "timestamp": 1798725451
+      },
+      "cts": {
+        "def": "ff38c9f17ba8509ce248f3c781f46eea6062c8152ef891024f0bb19b460abdcf",
+        "instances": 71096,
+        "odb": "d5976159f7ef3ce2601575b836d7ef1201b7117478f8ceaece6b13c8465b9f5a",
+        "timestamp": 1798725458
+      },
+      "floor": {
+        "def": "e021934414691c191afb2ee439d9c734c3a90c02ccd194df51364af472c895bd",
+        "instances": 62121,
+        "odb": "91f0313095c0026fcb22f60bee48426ed34762a3f0580313bd203016b9aea678",
+        "timestamp": 1798725359
+      },
+      "global": {
+        "def": "2c84a2f7fab682eaa7ff4c55be6bc398a637a8f92da21d7ef239ae87d83bede0",
+        "instances": 62121,
+        "odb": "82cbb02898fd5600897dfec4bd3343eaceda34c8e8b058177fcb0f577417c505",
+        "timestamp": 1798725440
+      },
+      "guides": {
+        "def": "872a98d05893cc4ecc30cbd6a507801b7380426efe29c472476904d92a98dfd7",
+        "instances": 71096,
+        "odb": "d503ea0e87f87fb35b18c5b7ec69775c17a1ba04c41ea90d43ae355fb38efc71",
+        "timestamp": 1798725634
+      },
+      "placed": {
+        "def": "086122f222d3ac82d6326435ba6566cda418358763293f20a19311801cf48841",
+        "instances": 62121,
+        "odb": "5dacc5b3ee0a6f383cc4ce06ca6514d3f6c0d6ee634d0e5707d28099889ffd0a",
+        "timestamp": 1798725446
+      }
+    },
+    "tool": "26Q4-5064-g53b84b1bfd"
+  },
+  {
+    "archive": "gds-eco10-wide-reset",
+    "arm": "wide",
+    "batch": "eco10",
+    "control": "nq_valid[0]",
+    "corners": [
+      {
+        "checks": "global-electrical.rpt",
+        "corner": "SS",
+        "electrical": 56317,
+        "from_pin": "_100598_",
+        "hold": "global-hold.rpt",
+        "hold_ps": -994.331,
+        "hold_tns": -2171552.5,
+        "io_latency_ps": 1156.0,
+        "log": "run.log",
+        "mw": 199.0,
+        "normalized_sdc": "cbc66a698a97e5fa7d3ce48f6f76f95d3a9903dfd370d4078db229533bddd3a4",
+        "power": "power.rpt",
+        "recovery_ps": -2189.195,
+        "sdc": "applied.sdc",
+        "setup": "global-setup.rpt",
+        "setup_ps": -6090.174,
+        "setup_tns": -29447436.0,
+        "to_pin": "_105913_"
+      },
+      {
+        "checks": "ff/electrical.rpt",
+        "corner": "FF",
+        "electrical": 44751,
+        "from_pin": "_103648_",
+        "hold": "ff/hold.rpt",
+        "hold_ps": -679.711,
+        "hold_tns": -1400991.5,
+        "io_latency_ps": 654.5,
+        "log": "ff/run.log",
+        "mw": 247.0,
+        "normalized_sdc": "eab907bde0351d4319d9894024fd234209ce0493a74461a18ba52505167084ce",
+        "power": "ff/power.rpt",
+        "recovery_ps": -1455.835,
+        "sdc": "ff/applied.sdc",
+        "setup": "ff/setup.rpt",
+        "setup_ps": -4874.998,
+        "setup_tns": -11076024.0,
+        "to_pin": "grp[3].half[1].u_buf.m.col[2].u_ram"
+      }
+    ],
+    "fanout": 33,
+    "flow": {
+      "block": "hbf_rd_core",
+      "buffering": "wide",
+      "cluster": 12,
+      "density": "0.66,0.63,0.5",
+      "extra_iterations": 0,
+      "ff_sdc": "eab907bde0351d4319d9894024fd234209ce0493a74461a18ba52505167084ce",
+      "input_set": "60add65bba71780783a65b6834b5f21c4ba2b628c582a927c59f1a7c6e764f14",
+      "platform": "1575e3fe6a28e6239521ef8f3cb814389229bb1dafae36abf14dc1c51c7dc45e",
+      "sdc": "cbc66a698a97e5fa7d3ce48f6f76f95d3a9903dfd370d4078db229533bddd3a4",
+      "threads": 3
+    },
+    "id": "eco10-wide-reset",
+    "metrics": {
+      "nets": 85397,
+      "overflow": 1683035,
+      "std_cells": 70713,
+      "wire_um": 8925977
+    },
+    "model": "eco9-reset",
+    "parent": null,
+    "parent_hash": null,
+    "parent_stage": null,
+    "placement": {
+      "grid": {
+        "VDD": "OK",
+        "VSS": "OK"
+      },
+      "inputs": {
+        "../common/hbf_dat.sdc": "cdb7b9b7cbae336b73c668072f16fc13622d46de1f9f4b6439fe3cb9b22a727c",
+        "../common/hbf_rd_core.sdc": "d97a1f49af82555aa3686be874703251d51f5ad05a9454c991a55dd6f272f387",
+        "../common/hbf_wr_cores.sdc": "e864fae537b5077137502f361fd6f21de2cf37d79e8f3593afe47489eb30ba64",
+        "../common/pdn.tcl": "699ebc98d6e95fe87679eb97046b6391c69368891fdbfe86860da75a4c450055",
+        "../common/pdn_post.tcl": "335904a8e14197d3f68d072b6f83c5988731084cba12e7bad988286c96b91e52",
+        "../common/strap_ends.tcl": "34f64fdc7671508bc695e503299b4a783d6025155996d3f585ecce5302ab59e5",
+        "../common/tracks.tcl": "e0ca0dda90e1a419f6eaa3f603bebfc41afde9cd4c82f5507ba6de1374a16bf4",
+        "../common/ucie_adapter_wrap.sdc": "562054a75897ee3a1fd49ae2af1b020352152597aff0df234142b8068a837de8",
+        "models/hbf_ecc_dec.lef": "de0d01bbc1de884532a806126f89207ecb13734d230d4f73ed010e921a6c133a",
+        "models/hbf_ecc_dec_FF.lib": "c1e7a0dc08d8aaea56c35eb7b3feff30cc7a338eba020d5fda6f2fdd484528b6",
+        "models/hbf_ecc_dec_SS.lib": "b2acc99fb3114a43d9cf301e6d3a159a6a4c8e1e7a91de1a9983f495b19552d4",
+        "models/hbf_rd_dir.lef": "1313b37485cc951b7b61404675f79826762e50d99ff5cabc498b4d1a9653cfbf",
+        "models/hbf_rd_dir_FF.lib": "252a83f0b6cef9613756286b060ed8b85ba23739d95335ddf007462b76db15f3",
+        "models/hbf_rd_dir_SS.lib": "7d225303d2e389ada7a152d727782efd33c892c8c0b9447834e6ab7f19bde7fb",
+        "models/hbf_rd_port.lef": "333ac1815a25e7eed0357adad50ab1fd430722df45d32429bddcd42bd3d4048d",
+        "models/hbf_rd_port_FF.lib": "b80ecaa1b036bffb76f85c970943a903c78d1b264a231682e8b2d5cefbb4479d",
+        "models/hbf_rd_port_SS.lib": "c7422b247091216bbb9ea1c56213c0a9baab79f5d7d0b7d29c4a8c8105748e1f",
+        "models/ram2p_2048x129.lef": "0a511337498a457932799cbd4f78cb3cd60f3cacb1d8af2cf670eb14ae05de05",
+        "models/ram2p_2048x129_FF.lib": "945a40537f80cae977e9fc77b485e17c9fd646a1b5c5c0aa8df6845c86bfed7c",
+        "models/ram2p_2048x129_SS.lib": "ede00552b73847db58795adb37e0d83765a082cb65327b92eeefc13521cc830a",
+        "models/ram2p_4096x27.lef": "ee5877ba7e474710c317a72d65cfc3880514b6617969ea0e0ea78335dd416bb0",
+        "models/ram2p_4096x27_FF.lib": "f3326ee41041a439cb637825a32f19de6a1b84b2f7a9d29ef12740edb27083aa",
+        "models/ram2p_4096x27_SS.lib": "0201203d9501c84ee8980312ba0977d46ae8ab154d5c4571058ea12a6e9d2f9b",
+        "models/ram2p_512x32m.lef": "694d6907251176c8d4bd0e99dfc48b6cbb55aec92ddafb62cce8439d84278fd1",
+        "models/ram2p_512x32m_FF.lib": "385014fc332e09dd25e21b3abe91b4b302515f027e3d323b01f4ff2cd67f0539",
+        "models/ram2p_512x32m_SS.lib": "6ca8191e9053200ad15e6966db5843628b92ce62630bc66386f15fe898ffe9e2",
+        "pins.tcl": "afbb2f4d1fda856244abcce6d6aef9af2f3e1abee9a3f6c470a0dd118ee51eff",
+        "recipes/wide/alt/room.tcl": "de49d5d48ae39089ceb3dd999b59b4920a6f05a66b0e1364b7ef935877c2db36",
+        "recipes/wide/alt/room_place.py": "20a7b1556cdb774018bd51fb4491f36bf98e343a8b33a2009e90d23578e78151",
+        "recipes/wide/fan.tcl": "5e458748ce19a2ba91ada21d57239f1b14cc4efc7023c218e20192813105a9fc",
+        "recipes/wide/placement.tcl": "5a4843682922ca175534157820293ec7e8fabc6b25d8471d7d6de950a43a1008",
+        "recipes/wide/run.tcl": "1842990d1d6eb660a5f5c14c9f0941a3a94787939ba95cf61babdcad1fce6a8a",
+        "recipes/wide/seat.py": "10d79d981f0b0563aab93b716679495ecf6eb946c2e3595a4703ee42cdab8a3b",
+        "recipes/wide/seat.tcl": "410693814059aad563d1a8f825054dc857390ee522906b1de712e3d56b9fb0c8",
+        "vars.tcl": "dd75278484a7ce389a7081d47baf8549c84dc3067da162a0cea3f43ecf65a51d"
+      },
+      "manifest": "5ac29fa8fd808a5f7e8093e1bd122c3db39091f382e540d4aadda3817e2781cf",
+      "moves": [
+        [
+          61695,
+          0.6305400437637099,
+          12.636
+        ],
+        [
+          67708,
+          0.5374063921545954,
+          52.002
+        ],
+        [
+          70713,
+          0.2529545628102584,
+          54.054
+        ]
+      ],
+      "rows": null
+    },
+    "prefix": "runs/wide/reset/",
+    "recipe": "7db28128fa7984ca312db4354edf37ed8cea935d296e747815744fff28dadb3a",
+    "steps": {
+      "branched": {
+        "def": "d3a0edb5c41cb255c177ae104e6d21178b16b32e13e6fe96c0add6c59d42286d",
+        "instances": 67764,
+        "odb": "83b47703118586a8346f6a4085002319a94a58e9bc9ee692edd4540dc42a7ade",
+        "timestamp": 1798725450
+      },
+      "cts": {
+        "def": "3fe5fa765d370a2a5f61f5defaa0d91da2afed5650a780444a06fcca2f9c11c2",
+        "instances": 70769,
+        "odb": "75996457061ad5bdea4f6779e5cd663a939dca8571b016f9273fb3b1a4e99017",
+        "timestamp": 1798725456
+      },
+      "floor": {
+        "def": "aa35b0609013b9f13dc1aaf56faaff618e014ace50ff5b88173d876faf89938f",
+        "instances": 61751,
+        "odb": "c60844685b7c9a05cd7767734a2b61d978d9e4343e236c000bc1fd2e8db76e4a",
+        "timestamp": 1798725361
+      },
+      "global": {
+        "def": "d31114861cbae41deac257ccb275cbfba1c0180d66627cdd9a1f44e4da128dd9",
+        "instances": 61751,
+        "odb": "c81852dea2032b8abb7b3cc8678b80333b6f73af6e3e71636c34c277cf58d70d",
+        "timestamp": 1798725440
+      },
+      "guides": {
+        "def": "79118b4b3a1a904e29f58851993a394d7016470eef25572fe2c9efb0545a6fac",
+        "instances": 70769,
+        "odb": "4ef36a67c5b915378c84ca3003beb7007c2b552eba2a8e81f3b8bbdcbdff12e8",
+        "timestamp": 1798725633
+      },
+      "placed": {
+        "def": "bfca9265a7261460269d42253c630ee1a1d7619285fc0d18170e0eb0121f6222",
+        "instances": 61751,
+        "odb": "e7880543b4c4fafcd8711c511bdf275b143f754cafa75d9e5278cde91e786fc0",
+        "timestamp": 1798725445
+      }
+    },
+    "tool": "26Q4-5064-g53b84b1bfd"
+  }
+]

@@ -40,6 +40,8 @@ def run(cmd,data=None,timeout=180):
     return subprocess.run(cmd,input=data,stdout=subprocess.PIPE,timeout=timeout,check=True).stdout
 
 def reference(build=None):
+    if build=='kv260-retry':
+        return ROOT/'wiki/evidence/eco10/xsim.log'
     if build=='kv260-region':
         return ROOT/'wiki/evidence/eco9/xsim.log'
     if build=='kv260-banks':
@@ -77,9 +79,8 @@ def rx_compare(raw,frames):
     return sha(frames)
 
 def bank_compare(raw,build='kv260-banks'):
-    region=build=='kv260-region'
-    prefix='REGION' if region else 'BANK'
-    counter='check_steps' if region else 'capture_steps'
+    prefix={'kv260-region':'REGION','kv260-retry':'RETRY','kv260-banks':'BANK'}[build]
+    counter='capture_steps' if prefix=='BANK' else 'check_steps'
     # The low bits encode a signature of observed register contents.
     reference_lines=reference(build).read_text().splitlines()
     lines=raw.decode().splitlines()
@@ -100,7 +101,7 @@ def bank_compare(raw,build='kv260-banks'):
 
 
 def compare(raw,board,build=None):
-    if board and build in ('kv260-banks','kv260-region'):
+    if board and build in ('kv260-banks','kv260-region','kv260-retry'):
         return bank_compare(raw,build)
     if board and build=='kv260-evtbnd':
         return rx_compare(raw,reference(build).read_bytes())
@@ -186,7 +187,7 @@ def gate(a,r):
 def kv260(a,r):
     # Pass only the explicitly supplied package. The reference lives in this checkout.
     build=getattr(a,'build','kv260-stress')
-    if build not in ('kv260-stress','kv260-reset','kv260-direct','kv260-tile','kv260-tileq','kv260-duoq','kv260-tagq','kv260-evtbnd','kv260-capq','kv260-pick0','kv260-sliceq','kv260-slice0','kv260-banks','kv260-region'):
+    if build not in ('kv260-stress','kv260-reset','kv260-direct','kv260-tile','kv260-tileq','kv260-duoq','kv260-tagq','kv260-evtbnd','kv260-capq','kv260-pick0','kv260-sliceq','kv260-slice0','kv260-banks','kv260-region','kv260-retry'):
         raise ValueError('Unknown KV260 build')
     m=RUN/'fpga/package.sha256' if build=='kv260-stress' else ROOT/'engineering/records/board'/(build+'.sha256')
     files=verified(a.inputs,m)
@@ -231,7 +232,7 @@ def main():
     p.add_argument('out',type=Path)
     p.add_argument('--target',required=True)
     p.add_argument('--route',default='local_both')
-    p.add_argument('--build',choices=['kv260-stress','kv260-reset','kv260-direct','kv260-tile','kv260-tileq','kv260-duoq','kv260-tagq','kv260-evtbnd','kv260-capq','kv260-pick0','kv260-sliceq','kv260-slice0','kv260-banks','kv260-region'],default='kv260-stress')
+    p.add_argument('--build',choices=['kv260-stress','kv260-reset','kv260-direct','kv260-tile','kv260-tileq','kv260-duoq','kv260-tagq','kv260-evtbnd','kv260-capq','kv260-pick0','kv260-sliceq','kv260-slice0','kv260-banks','kv260-region','kv260-retry'],default='kv260-stress')
     p.add_argument('--project')
     p.add_argument('--zone')
     p.add_argument('--manage-vm',action='store_true')
@@ -256,7 +257,7 @@ def main():
         receipt.update(state='pass',vectors_sha256=proof,log_sha256=sha(raw))
         if a.job=='kv260' and a.build=='kv260-evtbnd':
             receipt.update(seeds=8,cycles=512,pins=2075,injected=8,detected=8)
-        elif a.job=='kv260' and a.build=='kv260-region':
+        elif a.job=='kv260' and a.build in ('kv260-region','kv260-retry'):
             receipt.update(seeds=512,check_steps=32768)
         elif a.job=='kv260' and a.build=='kv260-banks':
             receipt.update(seeds=512,capture_steps=32768)

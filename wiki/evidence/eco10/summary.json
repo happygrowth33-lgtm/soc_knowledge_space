@@ -1,0 +1,73 @@
+{
+  "additional": 8717,
+  "additional_segments": {
+    "M3": 1946,
+    "M4": 11146,
+    "M5": 16865
+  },
+  "additional_wire_length_um": 269307.48,
+  "additions_sha256": "61986a7b1196f49325d03cd75f4b2124b6aaeb87f24b72a7eb0e2bd7729a60db",
+  "by_interface": {
+    "PIN to u_channel.u_dat": 59,
+    "PIN to u_channel.u_rd": 1255,
+    "u_adapter to PIN": 141,
+    "u_channel.u_blk to u_channel.u_mgt": 715,
+    "u_channel.u_boot to u_channel.u_blk": 71,
+    "u_channel.u_ctl to u_channel.u_route": 2048,
+    "u_channel.u_dat to u_channel.u_boot": 161,
+    "u_channel.u_mgt to u_channel.u_ctl": 72,
+    "u_channel.u_rd to u_channel.u_ctl": 49,
+    "u_channel.u_rd to u_channel.u_dat": 477,
+    "u_channel.u_rd to u_channel.u_route": 92,
+    "u_channel.u_route to u_link": 3431,
+    "u_link to u_adapter": 146
+  },
+  "checks": {
+    "30": {
+      "existing_markers": 0,
+      "extra_dbu2": 0,
+      "missing_dbu2": 0,
+      "overlap_dbu2": 0,
+      "pieces": 1946,
+      "self_markers": 0,
+      "spacing_nm": 18
+    },
+    "40": {
+      "existing_markers": 0,
+      "extra_dbu2": 0,
+      "missing_dbu2": 0,
+      "overlap_dbu2": 0,
+      "pieces": 11146,
+      "self_markers": 0,
+      "spacing_nm": 24
+    },
+    "45": {
+      "existing_markers": 0,
+      "extra_dbu2": 0,
+      "missing_dbu2": 0,
+      "overlap_dbu2": 0,
+      "pieces": 21240,
+      "self_markers": 0,
+      "spacing_nm": 34
+    },
+    "50": {
+      "existing_markers": 0,
+      "extra_dbu2": 0,
+      "missing_dbu2": 0,
+      "overlap_dbu2": 0,
+      "pieces": 16865,
+      "self_markers": 0,
+      "spacing_nm": 24
+    }
+  },
+  "drawn": 21830,
+  "endpoint_checks": 17434,
+  "existing": 13113,
+  "remaining": 32178,
+  "restores_exact_def": true,
+  "scope": "KLayout checks on the upper-level DEF. Adjacent macro interiors, timing and full DRC are separate.",
+  "sha256": "a8bcfe37325070ba5694197178dcada9fa7a01b9e3cbdd113a336855af6b50b9",
+  "source_def": "76ebb2860dae230292288eabf7ca2b99a92c7538480c2e3b3b8621ba2e08c1ba",
+  "total": 54008,
+  "via45": 21240
+}

@@ -714,7 +714,7 @@ CREATE VIEW eng_parent_comparison AS
         b.ss_hold_ps-a.ss_hold_ps AS ss_hold_delta_ps,b.ff_setup_ps-a.ff_setup_ps AS ff_setup_delta_ps,
         b.ff_hold_ps-a.ff_hold_ps AS ff_hold_delta_ps
  FROM eng_parent_history a JOIN eng_parent_history b USING(block,batch,recipe)
- JOIN eng_parent_model m ON b.version=m.version AND a.version=m.previous WHERE a.batch IN ('rerun','eco9');
+ JOIN eng_parent_model m ON b.version=m.version AND a.version=m.previous WHERE a.batch IN ('rerun','eco9','eco10');
 -- Keep failed and superseded checks even after a testbench correction.
 CREATE TABLE eng_parent_regression(
  attempt TEXT PRIMARY KEY, version TEXT NOT NULL REFERENCES eng_parent_model,
@@ -751,6 +751,7 @@ CREATE VIEW eng_parent_lineage AS
         c.baseline AS matched_rtl_baseline,
         CASE WHEN r.parent IS NOT NULL THEN 'physical restart'
              WHEN r.replay_of IS NOT NULL THEN 'replay'
+             WHEN r.batch='eco10' THEN 'physical experiment'
              WHEN c.baseline IS NOT NULL THEN 'RTL change'
              WHEN r.batch='eco9' THEN 'unchanged RTL control'
              ELSE 'independent run' END AS start_reason,
@@ -762,4 +763,75 @@ CREATE VIEW eng_parent_lineage AS
 CREATE TABLE eng_parent_regression_scope(
  attempt TEXT REFERENCES eng_parent_regression, requirement TEXT REFERENCES requirement(id),
  scope TEXT NOT NULL, PRIMARY KEY(attempt,requirement)
+);
+
+-- Keep the earlier run on identical logic separate from the paired RTL comparison.
+CREATE TABLE eng_parent_placement(
+ build TEXT PRIMARY KEY REFERENCES eng_parent_run,
+ reference_run TEXT NOT NULL REFERENCES eng_parent_run,
+ manifest_sha256 TEXT NOT NULL CHECK(length(manifest_sha256)=64),
+ floorplan_sha256 TEXT NOT NULL CHECK(length(floorplan_sha256)=64),
+ moved_macros INTEGER NOT NULL, narrow_rows_removed INTEGER NOT NULL CHECK(narrow_rows_removed IN (0,1)),
+ remaining_rows INTEGER, vdd TEXT, vss TEXT,
+ CHECK((narrow_rows_removed=1)=(remaining_rows IS NOT NULL))
+);
+CREATE TABLE eng_parent_displacement(
+ build TEXT REFERENCES eng_parent_placement,stage TEXT NOT NULL,
+ cells INTEGER NOT NULL CHECK(cells>0),mean_um REAL NOT NULL CHECK(mean_um>=0),
+ max_um REAL NOT NULL CHECK(max_um>=mean_um),PRIMARY KEY(build,stage),
+ FOREIGN KEY(build,stage) REFERENCES eng_parent_step
+);
+CREATE VIEW eng_parent_physical_delta AS
+ SELECT p.*,b.version,b.label,b.netlist_sha256,b.recipe,l.start_reason,l.matched_rtl_baseline,
+        b.std_cells-a.std_cells AS cell_delta,b.overflow-a.overflow AS overflow_delta,
+        b.ss_setup_ps-a.ss_setup_ps AS ss_setup_delta_ps,b.ff_setup_ps-a.ff_setup_ps AS ff_setup_delta_ps,
+        b.ss_hold_ps-a.ss_hold_ps AS ss_hold_delta_ps,b.ff_hold_ps-a.ff_hold_ps AS ff_hold_delta_ps,
+        b.ss_mw-a.ss_mw AS ss_power_delta_mw,b.ff_mw-a.ff_mw AS ff_power_delta_mw
+ FROM eng_parent_placement p JOIN eng_parent_history b USING(build) JOIN eng_parent_lineage l USING(build)
+ JOIN eng_parent_history a ON a.build=p.reference_run AND a.version=b.version AND a.netlist_sha256=b.netlist_sha256;
+
+-- An overlay keeps the predecessor's parent placements. No new trial enters the GDS by implication.
+CREATE TABLE eng_upper_revision(
+ revision TEXT PRIMARY KEY, predecessor TEXT NOT NULL REFERENCES eng_candidate_layout,
+ top TEXT NOT NULL, archive TEXT NOT NULL, member TEXT NOT NULL,
+ sha256 TEXT NOT NULL UNIQUE, base TEXT NOT NULL, def_sha256 TEXT NOT NULL, additions_sha256 TEXT NOT NULL,
+ channels INTEGER NOT NULL, total INTEGER NOT NULL, added INTEGER NOT NULL, drawn INTEGER NOT NULL,
+ remaining INTEGER NOT NULL, endpoints INTEGER NOT NULL, added_vias INTEGER NOT NULL, wire_um REAL NOT NULL,
+ fully_routed INTEGER NOT NULL CHECK(fully_routed=0), signoff INTEGER NOT NULL CHECK(signoff=0),
+ CHECK(total=drawn+remaining AND drawn>=added AND remaining>0 AND endpoints=2*drawn),
+ FOREIGN KEY(archive,member) REFERENCES eng_member(archive,path)
+);
+CREATE TABLE eng_upper_pair(
+ revision TEXT REFERENCES eng_upper_revision,interface TEXT NOT NULL,
+ added INTEGER NOT NULL CHECK(added>0),PRIMARY KEY(revision,interface)
+);
+CREATE VIEW eng_upper_scope AS
+ SELECT DISTINCT s.requirement,u.revision FROM eng_channel_scope s JOIN eng_upper_revision u USING(top)
+ UNION
+ SELECT r.requirement,u.revision FROM eng_upper_revision u
+ JOIN eng_candidate_parent c ON c.revision=u.predecessor JOIN rtl_requirement r USING(version);
+
+-- A dated observation of the design worktree is independent of the pinned design snapshot.
+CREATE TABLE eng_parent_checkout(
+ capture TEXT PRIMARY KEY, observed TEXT NOT NULL, base_commit TEXT NOT NULL CHECK(length(base_commit)=40),
+ digest TEXT NOT NULL CHECK(length(digest)=64)
+);
+CREATE TABLE eng_parent_checkout_file(
+ capture TEXT REFERENCES eng_parent_checkout, path TEXT NOT NULL, sha256 TEXT NOT NULL CHECK(length(sha256)=64),
+ PRIMARY KEY(capture,path)
+);
+CREATE VIEW eng_parent_checkout_review AS
+ SELECT c.capture,c.observed,c.base_commit,r.version,v.label,f.path,f.sha256 AS expected,
+        s.sha256 AS observed_sha256,
+        CASE WHEN f.path NOT LIKE 'rtl/%' THEN 'external'
+             WHEN s.sha256 IS NULL THEN 'unobserved'
+             WHEN f.sha256=s.sha256 THEN 'same' ELSE 'changed' END AS comparison
+ FROM eng_parent_reference r JOIN rtl_file f USING(version) JOIN rtl_version v ON v.id=r.version
+ CROSS JOIN eng_parent_checkout c LEFT JOIN eng_parent_checkout_file s ON s.capture=c.capture AND s.path=f.path;
+
+CREATE TABLE eng_fpga_implementation(
+ job TEXT PRIMARY KEY REFERENCES eng_attempt, archive TEXT NOT NULL, manifest TEXT NOT NULL,
+ setup_ns REAL NOT NULL, hold_ns REAL NOT NULL, clb_luts INTEGER NOT NULL, clb_registers INTEGER NOT NULL,
+ drc INTEGER NOT NULL, routing_errors INTEGER NOT NULL,
+ FOREIGN KEY(archive,manifest) REFERENCES eng_member(archive,path)
 );

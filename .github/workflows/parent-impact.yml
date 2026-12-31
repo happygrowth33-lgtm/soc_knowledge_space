@@ -1,0 +1,70 @@
+name: Parent RTL impact
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'engineering/**'
+      - 'wiki/evidence/**'
+      - 'db/**'
+      - 'tools/engineering/**'
+      - 'tools/status.py'
+      - 'tests/test_parent*.py'
+      - 'tests/test_eco*.py'
+      - '.github/workflows/parent-impact.yml'
+  pull_request:
+    paths:
+      - 'engineering/**'
+      - 'wiki/evidence/**'
+      - 'db/**'
+      - 'tools/engineering/**'
+      - 'tools/status.py'
+      - 'tests/test_parent*.py'
+      - 'tests/test_eco*.py'
+      - '.github/workflows/parent-impact.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  parents:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+    steps:
+      - name: Check out proposed knowledge snapshot
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          path: review
+          persist-credentials: false
+      - name: Check out earlier manifests and parent RTL
+        if: env.BASE != '' && env.BASE != '0000000000000000000000000000000000000000'
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          path: prior
+          ref: ${{ env.BASE }}
+          persist-credentials: false
+          sparse-checkout: |
+            db
+            engineering/gds
+      - name: Compare parent inputs and replay evidence imports offline
+        working-directory: review
+        run: |
+          set -euo pipefail
+          args=()
+          if [[ -d ../prior ]]; then args+=(--baseline ../prior); fi
+          python3 tools/engineering/parent_ci.py "${args[@]}" | tee "$RUNNER_TEMP/parent-impact.json"
+          python3 tools/status.py check
+          python3 -Werror -m unittest discover -s tests -p 'test_parent*.py'
+          python3 -Werror -m unittest discover -s tests -p 'test_eco*.py'
+      - name: Record affected builds and requirements
+        if: always()
+        run: |
+          if [[ -s "$RUNNER_TEMP/parent-impact.json" ]]; then
+            echo '### Parent impact' >> "$GITHUB_STEP_SUMMARY"
+            echo 'These are historical build IDs. No design, board or cloud jobs started.' >> "$GITHUB_STEP_SUMMARY"
+            echo >> "$GITHUB_STEP_SUMMARY"
+            sed 's/^/    /' "$RUNNER_TEMP/parent-impact.json" >> "$GITHUB_STEP_SUMMARY"
+          fi

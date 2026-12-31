@@ -1,5 +1,9 @@
 # 변경 이력
 
+## 2026-12-31 · ECO10 physical trials and host retry
+
+[Parent routing](ParentECO10.md) adds 18 OpenROAD runs, 103 saved stages and 36 timing estimates across three unchanged netlists. The [impact checker](ParentCI.md) identifies new placement work and checkpoint dependencies. The new GDS keeps the earlier parents and adds 8,717 upper nets per channel. Timing and 32,178 upper nets per channel remain open. [KV-016](RetryECO10.md) passed 512 retry cases with the original firmware restored. The [private archive inventory](../engineering/records/archives/gds-20261231-eco10.json) pins the original data to 22 object generations.
+
 ## 2026-12-31 · ECO9 parent RTL and checkpoint history
 
 [Read experiments](ParentECO9.md) added 16 physical runs, 32 corner estimates and the versioned checker history. Two 32-plane failures now point to their passing reruns. [KV-015](evidence/eco9/board.log) passed the release and mask comparison. Setup, hold and congestion remain open. The [ECO8 partial stream](ParentECO8.md) retains the same source checkpoints.

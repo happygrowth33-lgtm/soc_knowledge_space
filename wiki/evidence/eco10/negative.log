@@ -1,0 +1,3 @@
+missing_restart expected=192 detected=192 unexpected=0 scenarios=[0, 1, 3]
+drop_younger expected=64 detected=64 unexpected=0 scenarios=[1]
+unconditional_restart expected=128 detected=128 unexpected=0 scenarios=[6, 7]

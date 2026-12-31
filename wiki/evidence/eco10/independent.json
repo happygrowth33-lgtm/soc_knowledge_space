@@ -1,0 +1,33 @@
+{
+  "overlay_boxes": 93677,
+  "overlay_vias": 21240,
+  "upper_drawn": 21830,
+  "upper_open": 32178,
+  "directory_positions": 64,
+  "directory_pins": 396,
+  "directory_sha256": "6d3e8e198ba0267bb18ea70f6e41b66120512d6e68f4a1083dc3757ec7fcd6be",
+  "reader": "gdstk 1.0.3",
+  "top": "hbf_base_die",
+  "sha256": "4139d8e8b3f52de1d95b30f5479a069eb6318d4b207b162da9af1196a7f80324",
+  "channels": 16,
+  "unresolved": 0,
+  "abstract_types": 29,
+  "pins": 19879,
+  "cells": 1532,
+  "child_counts": {
+    "hbf_rd_core_ECO8": 1,
+    "hbf_wr_ctl_detail": 1,
+    "hbf_blk_detail": 1,
+    "hbf_link_dev_detail": 1,
+    "hbf_mgt_detail": 1,
+    "hbf_boot_detail": 1,
+    "hbf_route_detail": 1,
+    "hbf_upper_detailDirect": 1,
+    "ucie_adapter_wrap_ECO7": 1,
+    "hbf_dat_ECO8": 1
+  },
+  "read_children": 12,
+  "upper_std_cells": 27377,
+  "top_references": 37770,
+  "status": "pass"
+}

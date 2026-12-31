@@ -66,6 +66,8 @@ def collect(db, key, full=False):
         union select r.requirement from eng_candidate_layout c join eng_candidate_parent p using(revision)
               join rtl_requirement r using(version) join eng_member m on m.archive=c.archive and m.path=c.member
               where ?1 in (c.revision,c.archive,c.member,m.sha256)
+        union select requirement from eng_upper_scope join eng_upper_revision using(revision)
+              where ?1 in (revision,archive,member,sha256,def_sha256,additions_sha256)
         union select requirement from eng_channel_scope where ?1 in (channel,sha256,archive)
         union select s.requirement from eng_integration_scope s join eng_integration a using(revision)
               where ?1 in (a.revision,a.sha256,a.member,a.archive)
@@ -204,6 +206,13 @@ def collect(db, key, full=False):
                  l.start_reason,l.matched_rtl_baseline,l.in_candidate
                  from eng_parent_history h join eng_build_scope s using(build) join eng_parent_lineage l using(build)
                  where s.requirement=? order by h.build""",k)
+        item["upper_revisions"]=rows("""select u.* from eng_upper_revision u join eng_upper_scope s using(revision)
+                 where s.requirement=? order by revision""",k)
+        if full:
+            item["upper_pairs"]=rows("""select p.* from eng_upper_pair p join eng_upper_scope s using(revision)
+                 where s.requirement=? order by p.revision,p.interface""",k)
+            item["physical_deltas"]=rows("""select d.* from eng_parent_physical_delta d
+                 join eng_build_scope s using(build) where s.requirement=? order by d.build""",k)
         item["parent_checks"]=rows("""select v.label,c.* from eng_parent_check c join rtl_requirement r using(version)
                  join rtl_version v on v.id=c.version where r.requirement=? order by v.label,c.test""",k)
         item["candidate_layouts"]=rows("""select l.*,v.label,p.build,p.stage,m.sha256 from eng_candidate_parent p
@@ -218,6 +227,11 @@ def collect(db, key, full=False):
                  order by t.label,t.command,t.current""",k)
             item["parent_paths"]=rows("""select t.* from eng_parent_timing_path t join eng_build_scope s using(build)
                  where s.requirement=? order by t.build,t.corner""",k)
+            item["worktree_review"]=rows("""select w.* from eng_parent_checkout_review w
+                 join rtl_requirement r using(version) where r.requirement=? order by w.capture,w.label,w.path""",k)
+            item["fpga_implementation"]=rows("""select f.* from eng_fpga_implementation f
+                 join eng_attempt a on a.id=f.job join eng_build_scope s using(build)
+                 where s.requirement=? order by f.job""",k)
             item["parent_snapshot"]=rows("""select v.label,s.* from eng_parent_review s join rtl_requirement r using(version)
                  join rtl_version v on v.id=s.version where r.requirement=? order by v.label""",k)
             item["parent_files"]=rows("""select v.label,f.* from eng_parent_change f join rtl_requirement r using(version)

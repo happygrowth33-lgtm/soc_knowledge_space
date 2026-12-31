@@ -1,0 +1,14 @@
+{
+  "build": "kv260-retry",
+  "check_steps": 32768,
+  "ended": "2026-12-31T14:04:09+00:00",
+  "input_sha256": "63a64f591060f1bf149a5d61c821c5caf6d37a7e75a9d79b9dad60c65ba79603",
+  "job": "kv260",
+  "log_sha256": "f64ff0dd4e0b2c4d18cd0eeb50fc98a423339cb572e9ab98cb25af1f583b920a",
+  "reference_sha256": "18c43676c282ca1ffe3dc39fc9b8a267fa598cc2178b02fcd56f1cb18febaded",
+  "restored": "k26-starter-kits.bit.bin operating",
+  "seeds": 512,
+  "started": "2026-12-31T14:03:36+00:00",
+  "state": "pass",
+  "vectors_sha256": "0064b2d7de57fddd933a3edeb8ef7436c0b54a3d37c440a44574093ae4f28d93"
+}
