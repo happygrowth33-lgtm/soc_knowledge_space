@@ -1,5 +1,9 @@
 # 변경 이력
 
+## 2026-12-31 · ECO12 hardware and physical trials, ECO13 and ECO14 channel wiring
+
+[KV-018](RetryECO12.md) passed the 512 cases that exposed the KV-017 failure. The [standalone directory](DirectoryECO12.md) and [adapter](AdapterECO12.md) have separate timing, connectivity and physical checks. The [physical controls](ParentECO12.md) expose the reference run, the restart ODB and the exact synthesis inputs. The [ECO14 stream](ChannelECO14.md) adds 11,666 named routes per channel over ECO11. KLayout, gdstk and OpenDB agree on the wiring inventory. Each of the [ECO12](ChannelECO12.md), [ECO13](ChannelECO13.md) and ECO14 archives was restored from its private object generation and the GDS matched the local file byte for byte.
+
 ## 2026-12-31 · Host retry isolation
 
 [One-file substitutions](RetryIsolation.md) isolate the host retry failure on the synchronized design. Four new full read runs and five simulated probe traces are linked to the exact RTL versions. The [minimal patch](../engineering/gds/eco11/host/retry.patch) passed the read suite and matched the previously recorded KV-016 words. Board and GDS acceptance are unchanged.

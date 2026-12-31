@@ -40,6 +40,8 @@ def run(cmd,data=None,timeout=180):
     return subprocess.run(cmd,input=data,stdout=subprocess.PIPE,timeout=timeout,check=True).stdout
 
 def reference(build=None):
+    if build=='kv260-host':
+        return ROOT/'wiki/evidence/eco12/xsim.log'
     if build=='kv260-sync':
         return ROOT/'wiki/evidence/eco11/xsim.log'
     if build=='kv260-retry':
@@ -81,7 +83,7 @@ def rx_compare(raw,frames):
     return sha(frames)
 
 def bank_compare(raw,build='kv260-banks'):
-    prefix={'kv260-region':'REGION','kv260-retry':'RETRY','kv260-banks':'BANK'}[build]
+    prefix={'kv260-region':'REGION','kv260-retry':'RETRY','kv260-host':'RETRY','kv260-banks':'BANK'}[build]
     counter='capture_steps' if prefix=='BANK' else 'check_steps'
     # The low bits encode a signature of observed register contents.
     reference_lines=reference(build).read_text().splitlines()
@@ -99,6 +101,18 @@ def bank_compare(raw,build='kv260-banks'):
               'BOOT_UNCHANGED','PACKAGE_REMOVED']
     if not all(line in lines for line in required):
         raise ValueError('Incomplete register test or restoration')
+    if build=='kv260-host':
+        # The host-only patch should restore every KV-016 response on a new image.
+        package=ROOT/'engineering/records/board/kv260-host.sha256'
+        image=[line.split()[0] for line in package.read_text().splitlines()
+               if line.endswith('  kv260-hbf-probe.bit.bin')]
+        if len(image)!=1 or reference('kv260-retry').read_text().splitlines()!=cases:
+            raise ValueError('Host-only image or required reference mismatch')
+        markers=['HOST_IMAGE sha256='+image[0],'BEFORE k26-starter-kits.bit.bin operating',
+                 'LOADED kv260-hbf-probe.bit.bin operating',*cases,*required]
+        prefixes=('HOST_','BEFORE','LOADED','SYNC_','N30_','RETRY_','RESTORED','BOOT_UNCHANGED','PACKAGE_REMOVED','FAIL')
+        if [line for line in lines if line.startswith(prefixes)]!=markers:
+            raise ValueError('Missing or inconsistent host-only board evidence')
     return sha(''.join(vectors).encode())
 
 
@@ -151,7 +165,7 @@ def sync_compare(raw):
 def compare(raw,board,build=None):
     if board and build=='kv260-sync':
         return sync_compare(raw)
-    if board and build in ('kv260-banks','kv260-region','kv260-retry'):
+    if board and build in ('kv260-banks','kv260-region','kv260-retry','kv260-host'):
         return bank_compare(raw,build)
     if board and build=='kv260-evtbnd':
         return rx_compare(raw,reference(build).read_bytes())
@@ -237,7 +251,7 @@ def gate(a,r):
 def kv260(a,r):
     # Pass only the explicitly supplied package. The reference lives in this checkout.
     build=getattr(a,'build','kv260-stress')
-    if build not in ('kv260-stress','kv260-reset','kv260-direct','kv260-tile','kv260-tileq','kv260-duoq','kv260-tagq','kv260-evtbnd','kv260-capq','kv260-pick0','kv260-sliceq','kv260-slice0','kv260-banks','kv260-region','kv260-retry','kv260-sync'):
+    if build not in ('kv260-stress','kv260-reset','kv260-direct','kv260-tile','kv260-tileq','kv260-duoq','kv260-tagq','kv260-evtbnd','kv260-capq','kv260-pick0','kv260-sliceq','kv260-slice0','kv260-banks','kv260-region','kv260-retry','kv260-sync','kv260-host'):
         raise ValueError('Unknown KV260 build')
     m=RUN/'fpga/package.sha256' if build=='kv260-stress' else ROOT/'engineering/records/board'/(build+'.sha256')
     files=verified(a.inputs,m)
@@ -259,10 +273,13 @@ test ! -e /lib/firmware/xilinx/kv260-hbf-probe
         run(ssh+['cd '+remote+' && cc -O2 -Wall test_probe.c -o test_probe && test -x ./test_probe'])
         pwd=(getpass.getpass('KV260 sudo: ')+'\n').encode() if a.prompt else None
         sudo="sudo -S -p ''" if a.prompt else 'sudo -n'
+        image_check=("sha256sum kv260-hbf-probe.bit.bin | awk '{print \"HOST_IMAGE sha256=\" $1}'"
+                     if build=='kv260-host' else '')
         command=pre+f"""
 cd {remote}
 boot_hash() {{ find /boot -type f -readable -exec sha256sum {{}} + | LC_ALL=C sort | sha256sum; }}
 before=$(boot_hash)
+{image_check}
 {sudo} bash ./run_board_test.sh
 test "$before" = "$(boot_hash)"
 echo BOOT_UNCHANGED
@@ -282,7 +299,7 @@ def main():
     p.add_argument('out',type=Path)
     p.add_argument('--target',required=True)
     p.add_argument('--route',default='local_both')
-    p.add_argument('--build',choices=['kv260-stress','kv260-reset','kv260-direct','kv260-tile','kv260-tileq','kv260-duoq','kv260-tagq','kv260-evtbnd','kv260-capq','kv260-pick0','kv260-sliceq','kv260-slice0','kv260-banks','kv260-region','kv260-retry','kv260-sync'],default='kv260-stress')
+    p.add_argument('--build',choices=['kv260-stress','kv260-reset','kv260-direct','kv260-tile','kv260-tileq','kv260-duoq','kv260-tagq','kv260-evtbnd','kv260-capq','kv260-pick0','kv260-sliceq','kv260-slice0','kv260-banks','kv260-region','kv260-retry','kv260-sync','kv260-host'],default='kv260-stress')
     p.add_argument('--project')
     p.add_argument('--zone')
     p.add_argument('--manage-vm',action='store_true')
@@ -314,7 +331,7 @@ def main():
         receipt.update(state='pass',vectors_sha256=proof,log_sha256=sha(raw))
         if a.job=='kv260' and a.build=='kv260-evtbnd':
             receipt.update(seeds=8,cycles=512,pins=2075,injected=8,detected=8)
-        elif a.job=='kv260' and a.build in ('kv260-region','kv260-retry','kv260-sync'):
+        elif a.job=='kv260' and a.build in ('kv260-region','kv260-retry','kv260-sync','kv260-host'):
             receipt.update(seeds=512,check_steps=32768)
         elif a.job=='kv260' and a.build=='kv260-banks':
             receipt.update(seeds=512,capture_steps=32768)

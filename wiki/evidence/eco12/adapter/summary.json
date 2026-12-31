@@ -1,0 +1,294 @@
+{
+  "baseline": "eco11-adapter-syncadapter",
+  "build": "eco12-adapter-tap",
+  "control": "rst_n",
+  "estimated": {
+    "FF": {
+      "electrical": 0,
+      "hold_ps": -9.248,
+      "hold_tns_ps": -30.169,
+      "io_latency_ps": 375.0,
+      "normalized_sdc": "ff6361bc913b80754a0ec337ec2e4143d656f7feef6de6699c2688d7b58de4dd",
+      "power_mw": 89.9,
+      "power_warning": "STA-2402",
+      "setup_ps": -385.587,
+      "setup_tns_ps": -488084.031,
+      "timing_met": false,
+      "worst": {
+        "max": {
+          "asynchronous_ps": 157.032,
+          "end": "_112017_",
+          "group": "clk",
+          "start": "_110848_"
+        },
+        "min": {
+          "asynchronous_ps": 94.124,
+          "end": "_116497_",
+          "group": "clk",
+          "start": "r_pl_cfg_vld"
+        }
+      }
+    },
+    "SS": {
+      "electrical": 29,
+      "hold_ps": -250.279,
+      "hold_tns_ps": -608619.438,
+      "io_latency_ps": 375.0,
+      "normalized_sdc": "ff6361bc913b80754a0ec337ec2e4143d656f7feef6de6699c2688d7b58de4dd",
+      "power_mw": 74.7,
+      "power_warning": "STA-2402",
+      "setup_ps": -1897.516,
+      "setup_tns_ps": -7890638.0,
+      "timing_met": false,
+      "worst": {
+        "max": {
+          "asynchronous_ps": -153.69,
+          "end": "_112017_",
+          "group": "clk",
+          "start": "_110848_"
+        },
+        "min": {
+          "asynchronous_ps": -66.949,
+          "end": "_108858_",
+          "group": "clk",
+          "start": "lp_wake_req"
+        }
+      }
+    }
+  },
+  "extracted": {
+    "FF": {
+      "electrical": 0,
+      "hold_ps": -32.186,
+      "hold_tns_ps": -40720.77,
+      "io_latency_ps": 375.0,
+      "normalized_sdc": "ff6361bc913b80754a0ec337ec2e4143d656f7feef6de6699c2688d7b58de4dd",
+      "power_mw": 89.7,
+      "power_warning": "STA-2402",
+      "routed": 1,
+      "setup_ps": -404.144,
+      "setup_tns_ps": -473225.844,
+      "timing_met": false,
+      "vdd": "OK",
+      "vss": "OK",
+      "worst": {
+        "max": {
+          "asynchronous_ps": 151.915,
+          "end": "_112017_",
+          "group": "clk",
+          "start": "_110848_"
+        },
+        "min": {
+          "asynchronous_ps": 151.436,
+          "end": "n_replays[30]",
+          "group": "io",
+          "start": "_114197_"
+        }
+      }
+    },
+    "SS": {
+      "electrical": 181,
+      "hold_ps": -166.194,
+      "hold_tns_ps": -257736.359,
+      "io_latency_ps": 375.0,
+      "normalized_sdc": "ff6361bc913b80754a0ec337ec2e4143d656f7feef6de6699c2688d7b58de4dd",
+      "power_mw": 74.6,
+      "power_warning": "STA-2402",
+      "routed": 1,
+      "setup_ps": -1940.369,
+      "setup_tns_ps": -7754817.5,
+      "timing_met": false,
+      "vdd": "OK",
+      "vss": "OK",
+      "worst": {
+        "max": {
+          "asynchronous_ps": -141.291,
+          "end": "_112017_",
+          "group": "clk",
+          "start": "_110848_"
+        },
+        "min": {
+          "asynchronous_ps": 17.868,
+          "end": "_116497_",
+          "group": "clk",
+          "start": "r_pl_cfg_vld"
+        }
+      }
+    }
+  },
+  "fanout": 657,
+  "geometry_items": 37594,
+  "nets": 78788,
+  "overflow": 0,
+  "recipe": {
+    "arm": "tap",
+    "cluster": 0,
+    "density": "0.50",
+    "extra_iterations": 6,
+    "fill_after_route": true,
+    "halo_um": 0.54,
+    "master": "TAPCELL_ASAP7_75t_R",
+    "tap_distance_um": 20,
+    "threads": 8
+  },
+  "router_drc": [
+    19931,
+    2391,
+    1305,
+    23,
+    3,
+    3,
+    0
+  ],
+  "source": {
+    "check.log": "1322ba5b7de8c959b8ff9f0a080d2564e15ab1a7557f9869659dd6f8cb0d6836",
+    "check/archive.py": "ee8f1c490bc7edba9f1dbd431b0472fd5ed5c4b352c2a3193e8ec6e6368a678f",
+    "check/audit.json": "f91e32e9ac038f856b559440a1f04c327f5ef36d5699c5dbba707b32aca4c72f",
+    "check/eco11-deck.json": "a073105a3ee39b089432257bd4837aaa5e2282eb6fee384d7eb422beeb65f305",
+    "check/eco11.json": "96974fb206b1c8948c4045728067a7e53f1b1ddf08f83ac3d59f0e8a93f52a1e",
+    "check/ports.json": "a053e01c6b6b140ec3b2a192492c25574454ceedf58a0f9e09bfe084c6ccfde0",
+    "check/run.sh": "493830827284d807ec2d1948ff8fb80a58b9b49ed10a4a4ec12cd3596d9bcc7a",
+    "check/stream.py": "42573b788841f5454a09ea658e628ef543b73e1edaa563d08d77a7a343d2baa2",
+    "checks.sha256": "81c543f4c5b3b7cb289524fef1fe77362e1c21547936949a5f2c0bfa50992efe",
+    "go.sh": "044530ddd040f1ee58ade5ce096eeedd044ea9c77d809113fe129e1a465ee943",
+    "inputs.sha256": "1df11e21dbec5ca164aa7e80f20e77abbf9dd03fecd098a7435ef847ee166265",
+    "kit/asap7_drc.py": "82bfbbb72fd1f7dd447dcbb6fbcf162f16708d41d16110f6e25dadd93e15a6cd",
+    "kit/ucie_adapter_wrap.lef": "02b7c58e35d91fc2e2b6e4cd44d65f590e96c22ab94888ec074125573586cd6c",
+    "launch.log": "b667adc831bd5a71d752c2978faad4899c18d66678d4991131f5873348796a56",
+    "layout/checked.sha256": "68efafe9e0ab257b0a0b7dc72d5a7a6c566aa1f34431de0a9ff7d6359a7c2d66",
+    "layout/checker.sha256": "a2f94c3d4ce14a7b17f0900007db6ddfb259d8902f9f76e050c48e12f9af9253",
+    "layout/connect.json": "3c03fd3ccd8627640d1c568621d9762f6ac731ec90da808f4409e48c9f197952",
+    "layout/connect.log": "1aec1b7b2f377981d8f179a83621f0a0cb6bc9f863cd9babdd298e502aab509b",
+    "layout/connect.rc": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "layout/deck.json": "193d0cf72d8fd34343f6709669ad6a870b9a3c9ddc8e99b41ff16ce8bf6501fb",
+    "layout/deck.log": "9fa16b6bac1506469205f0932cb063056cb5eae2a13a44dcf84ce8a162899f92",
+    "layout/deck.lyrdb.gz": "e56878cd477ccacd022394fd3b0704bef10e48c2bd081d4bf841498b39c4d90d",
+    "layout/deck.rc": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "layout/stream.json": "4a48c39285229357fe1009a160fecabf64200a8115a85c70e374974bd416cf6e",
+    "layout/stream.log": "3a8efcc0dd11b2afed2b11188882e6f5251998e68df99a59d12565b9d78e3a98",
+    "layout/ucie_adapter_wrap_ECO12.gds.gz": "324e849ba1bff98e3318c55509f54173a75c6be437664225491b20ade78d6c69",
+    "pack.py": "6e7739823f52e8f844a50e8932f44f8d47d5d89e70d0fb012baa9bafb5430221",
+    "platform.sha256": "9060c567d15007ead93827c4f9073714aabd2ce26f8a2c080e61cc6b5209c365",
+    "recipe/run.tcl": "0c9e8d034b76436539916cd7dc97638c21c05f26c08f5155308b5b632a9630e5",
+    "results.sha256": "0194509826311652a38879f4f3b2df0787059f4c0543ef23f0986012f2003cf6",
+    "run/applied.sdc": "4986da0df97c2f29d51c14994730f59a4b557b15a0b1067f94cbc37ac5b4d69a",
+    "run/cts.def": "ed1950c0b2b3daaca1efecb6d5003f830820bd301326aea33992320bae7ee0ba",
+    "run/cts.odb": "b600d63a650522772e5d17ee12358b25558e11958c9fd1141e3c6b64e5786f32",
+    "run/detail/applied.sdc": "4bf4bbc6c8da10c787a0d22f8a46812b7a1d37ead989495d4280b252874318a2",
+    "run/detail/drc.rpt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "run/detail/electrical.rpt": "95b3d0f35dde4889bc35bafed605c9a8ad524fdb163fd61b78ba02f5ba44ebfd",
+    "run/detail/hold.rpt": "6c2cec3be35e96a8d4361d78e4f0b463638872a974d19b2aaa3671479d4a9086",
+    "run/detail/paths-max.rpt": "3b3860e26eb1a4dcb904e976dfdfec4b65a58faef11889c8b849c8672675eee6",
+    "run/detail/paths-min.rpt": "9a949ebe0a377534ca3417853bfe7415ff8d5afa86b7701db2ae2cad15156f29",
+    "run/detail/power.rpt": "537763353b6657b4979f743cd545e139298d7ff427f0f4309167069737c88d08",
+    "run/detail/prefill.def": "651f810a7f47dcaed88a4b36141dff95abfb62f16c2441768689b97cdedcf57c",
+    "run/detail/prefill.odb": "b5cb94e7fb44db9db3ad3dbd48d71cbb6391da21c035ade165694de1d2ccc096",
+    "run/detail/routed.def": "d0b0b358379eaa7d878255c562fb8386981bb1655008a046c4d1455aa0c1b99d",
+    "run/detail/routed.odb": "975cd22c1728b29bcee64f9d7741f9c8cef8de8a325b4a45dea189964dcd8532",
+    "run/detail/routed.spef": "78fff92bf89b19c52efad09136dad553fca5d531865e83f275e39568f5b9e847",
+    "run/detail/routed.v": "bd9a2f3d6980266dcc8891cc6a183451173a90a8a22b85f86fdaaff6f84bb64f",
+    "run/detail/run.log": "72133bfc8e504b2f7efe43b9c84af62661980fc1a85120e89ace0c6097349ecf",
+    "run/detail/run.rc": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "run/detail/setup.rpt": "3c4223fc1d9c94051b4d4d4a2295f14b8a417ae295ab681906d208fa8c3cfc3c",
+    "run/fast/applied.sdc": "090a69cedfb57cac78bdea2759517bb164cbd52581e988b09434f97934d0dab3",
+    "run/fast/electrical.rpt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "run/fast/hold.rpt": "c399efd5e29f80cdbbedfc66853b8f705c2bb030ef7dd446907c9b66951e14d6",
+    "run/fast/paths-max.rpt": "09c087332597513e2f835b54fcdb0e43e5bbd444bd20acdb30033b58bb1dc558",
+    "run/fast/paths-min.rpt": "df46dc67a211f99f1dc3c8f2d20113d3cddf0c496067e05599f7aa1ccafd7f31",
+    "run/fast/power.rpt": "62a2105e4a65b61216f93704db964ad85460a900122db5d7068fd87803eda1e5",
+    "run/fast/routed.spef": "f709ff73e4ddfdcef020fe193c3f193d4411e750110254d212052da5a9b1c665",
+    "run/fast/run.log": "0b6446a3c4c8f638f0a5b3437dcf4eaae0c306c8d4af65f7c6b8b3bf51f650ef",
+    "run/fast/run.rc": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "run/fast/setup.rpt": "618a99db214d62b6e06d905108151aa79a75624dfce882b05cc10a6c2424152b",
+    "run/ff/applied.sdc": "fee121deedab681a282ab76980e239969da0048c5c2505f2cb13450fe2bf2d8b",
+    "run/ff/electrical.rpt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "run/ff/hold.rpt": "ac1e54d5f78de5eefbd7090efc26bb078120a565592457680282faedaadc5c4f",
+    "run/ff/paths-max.rpt": "1557963411d6646435f8a9420ce4eab9493f48c0422d5bd6b2a6158278ebee73",
+    "run/ff/paths-min.rpt": "b4eb268e90191b532565cde09cc1abfa2112ec75a02c71e9e97dd23a3840959f",
+    "run/ff/power.rpt": "d98ca6810c6a02c5a09e26d2430d4c981bd062da1eb9e5f50938cadb3c732443",
+    "run/ff/run.log": "ddda51813d62857acd60a58f3c002e1c002ff152822bc677c31dbe0b71ca2d06",
+    "run/ff/run.rc": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "run/ff/setup.rpt": "5eaa041bd5af9e5d2d69f487150cb9123e4da8b101a3a324380380ae4d10baa3",
+    "run/floor.def": "07c97400e0f4f96c47f008a6c965a54a2ffd345c37df337d90d9291ee608066c",
+    "run/floor.odb": "2580bac5d43cfd84eaa0e7a53aca36ecb70affaf9aeea189955b903751109781",
+    "run/global-electrical.rpt": "62348162eb0df8e7c1fa36aabe6bf55306dfe35c8c92e104c8a046d049b0d12d",
+    "run/global-hold.rpt": "8042f0a78d54db6a607d5268a075c9b4e8ea3495ea6fe154cb5ca0154637690f",
+    "run/global-setup.rpt": "0853b0393bbb8aab35e59cb94c6eb8488c115c3bde39d4ae013b8f0b3c9d8440",
+    "run/global.def": "05e36e243f6a34a306d862df52c34ec8ed5ddf6251e4eb3bc2c5d8d11527c4ec",
+    "run/global.odb": "be52dddb1acd1dc2cca0d80cd273c8035e04389a33f83321c3c08a0afd9ed071",
+    "run/guides.def": "b7f21361e78179b560a9eba5d884d6b08dad1901df588c636baa698cb6f160bd",
+    "run/guides.odb": "725a1cd55ad4edebfd9f43504558b5f295b497890a24bdeeaed603d6b083e379",
+    "run/openroad.txt": "6cffda0e750edc0d2d7280a08bae5a5fedabf162bdf15cd0d6ebba64064c2798",
+    "run/paths-max.rpt": "5a42d2db46b7edecf0a93daabcdcee38fdc023af99b7a66174e7ae11d8a3b718",
+    "run/paths-min.rpt": "c2449ee12641604e6a572337fd9fbf8ff8af273f082c4138c9b8bb7b6d28cf82",
+    "run/placed.def": "7786daddf7259d04c87d9c9d9db176f019379f952ed2e113cf41d560cd3b3fbe",
+    "run/placed.odb": "a7de9dffa16d96976f2fe664767afda14baa92248d47e65381bde97011a29b44",
+    "run/power.rpt": "27adf3ea0fc958b0c5db0f604c82c12083563dc03ec8bd6ab48a9efaf5ca0fb4",
+    "run/repaired.def": "5064aba3f999d3b88037ce2d1af209179650c896f74882cfca2bcc6ed4005156",
+    "run/repaired.odb": "00e6b86598b94d5454a34347a9d044cec3a8bd037f7505188c9be72883064aee",
+    "run/route.guide": "3acd05ddf76d65ec7f6e0183d7395a4558311a68893cdc54aabe197ba16c4606",
+    "run/run.log": "78c0336e7b4ed8c33c9f041963c60b7f04724febce5dbf5138c30028d512f153",
+    "run/run.rc": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "stage/checks/connect.py": "d54b713c9e3482d81008adc70de2932a2960a3e60139113d0aa1ca0ea7232408",
+    "stage/checks/drc_asap7.py": "7d5e91b39004e6060c84e3811197917d6a031ab3ad6a7ac6d78c23b6992c1884",
+    "stage/checks/drc_own.py": "2e5136d761ade117eddfe8a8aae900e6bf8e1db5921142feaa5429e576a3b7d2",
+    "stage/checks/mdrc.cpp": "b2ac7e4ff4a7197dd14b13592240e78878cf84ee6a43eea43900c45e22984da3",
+    "stage/checks/mdrc.py": "f1cb5a8657360214dca283ced5ade57d1d214493c63fdb9a8cb196dddd386d52",
+    "variants/common/hbf_dat.sdc": "cdb7b9b7cbae336b73c668072f16fc13622d46de1f9f4b6439fe3cb9b22a727c",
+    "variants/common/hbf_dat_place.txt": "5c97ee3f7ad02c740a719adf53607e40429ef5143131857ed1f78029ff194c09",
+    "variants/common/hbf_rd_core.sdc": "d97a1f49af82555aa3686be874703251d51f5ad05a9454c991a55dd6f272f387",
+    "variants/common/hbf_rd_core_place.txt": "21de777250e1e21d74fedcb460c70cd97cf9c5f210400d79c8f9483dcb14ba87",
+    "variants/common/hbf_wr_cores.sdc": "e864fae537b5077137502f361fd6f21de2cf37d79e8f3593afe47489eb30ba64",
+    "variants/common/pdn.tcl": "699ebc98d6e95fe87679eb97046b6391c69368891fdbfe86860da75a4c450055",
+    "variants/common/pdn_post.tcl": "335904a8e14197d3f68d072b6f83c5988731084cba12e7bad988286c96b91e52",
+    "variants/common/strap_ends.tcl": "34f64fdc7671508bc695e503299b4a783d6025155996d3f585ecce5302ab59e5",
+    "variants/common/tracks.tcl": "e0ca0dda90e1a419f6eaa3f603bebfc41afde9cd4c82f5507ba6de1374a16bf4",
+    "variants/common/ucie_adapter_wrap.sdc": "562054a75897ee3a1fd49ae2af1b020352152597aff0df234142b8068a837de8",
+    "variants/syncadapter/interface.json": "1e3c4e775a4a3638446096d93603416d7b7ef40c4362bf5c5059b442086dd199",
+    "variants/syncadapter/locked.v": "0c433a5e43e61360d2aab9456383f40520487c8169e08450e3668c6cfba4d0af",
+    "variants/syncadapter/models/ram2p_64x127.lef": "589caebaeb20cf34b9f03de7f1f6e64ea72f9cdac4cb3028ebfed90fb9d9df7a",
+    "variants/syncadapter/models/ram2p_64x127_FF.lib": "aa99cfa8b96b3cedd8f2842ed2d49511fc8262b9c93e28fed9901cb7214e55d3",
+    "variants/syncadapter/models/ram2p_64x127_SS.lib": "9face645d612e9869b889ddc117276a464b2657698322dd8b316ddfb9f921ed0",
+    "variants/syncadapter/pins.tcl": "f2856b0caed8b65309746980727045edce0661180842e4c194b79a6017e9be4a",
+    "variants/syncadapter/placement.tcl": "c09011dd3198c9ab60bb4adf2801be5d469de2f6499dc0be36d7c6b487549d14",
+    "variants/syncadapter/rtl.json": "f5acd6281fe052553e6ebf43d510415017f301aca0c83362bb60ba863b7ef899",
+    "variants/syncadapter/vars.tcl": "9e5be796cfd6e01ab0306f3971ea7217acbaac9f8ac34bfe6cd0d112792548d1"
+  },
+  "steps": {
+    "cts": {
+      "epoch": 1798729338,
+      "instances": 78844
+    },
+    "floor": {
+      "epoch": 1798729321,
+      "instances": 68455
+    },
+    "global": {
+      "epoch": 1798729327,
+      "instances": 68455
+    },
+    "guides": {
+      "epoch": 1798729349,
+      "instances": 78844
+    },
+    "placed": {
+      "epoch": 1798729329,
+      "instances": 68455
+    },
+    "prefill": {
+      "epoch": 1798729552,
+      "instances": 78844
+    },
+    "repaired": {
+      "epoch": 1798729336,
+      "instances": 77852
+    },
+    "routed": {
+      "epoch": 1798729559,
+      "instances": 702091
+    }
+  },
+  "taps": 6173,
+  "tool": "26Q4-5064-g53b84b1bfd",
+  "wire_um": 913641
+}

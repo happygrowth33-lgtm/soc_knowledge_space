@@ -2,7 +2,7 @@
 import json
 import sqlite3
 import unittest
-from unittest.mock import Mock
+from unittest.mock import patch
 
 from tools.engineering import portal
 
@@ -39,13 +39,125 @@ class ParentPortalTest(unittest.TestCase):
             h['rtl'] for h in data['history'] if h['stage']=='FPGA'))
 
     def test_latest_layout_uses_the_previous_partial_gds(self):
-        latest=portal.upper_overlay(self.db,'ECO11')
-        previous=portal.upper_overlay(self.db,'ECO10')
-        self.assertEqual(latest['base'],previous['sha256'])
-        self.assertEqual(latest['added']+latest['remaining'],previous['remaining'])
-        self.assertEqual(sum(latest['pending'].values()),latest['remaining'])
-        self.assertEqual(latest['drawn']-latest['added'],previous['drawn'])
-        self.assertNotEqual(latest['archive'],previous['archive'])
+        history=portal.upper_history(self.db)
+        self.assertEqual([r['revision'] for r in history[-3:]],['ECO12','ECO11','ECO10'])
+        for latest,previous in zip(history,history[1:]):
+            self.assertEqual(latest['base'],previous['sha256'])
+            self.assertEqual(latest['predecessor'],previous['revision'])
+            self.assertEqual(latest['added']+latest['remaining'],previous['remaining'])
+            self.assertEqual(sum(latest['pending'].values()),latest['remaining'])
+            self.assertEqual(latest['drawn']-latest['added'],previous['drawn'])
+            self.assertNotEqual(latest['archive'],previous['archive'])
+            if latest['revision']=='ECO13':
+                self.assertEqual(latest['endpoints']-previous['endpoints'],3*latest['added'])
+            if latest['degrees']:
+                self.assertEqual(sum(latest['degrees'].values()),latest['added'])
+                self.assertEqual(sum(int(k)*n for k,n in latest['degrees'].items()),
+                                 latest['endpoints']-previous['endpoints'])
+
+    def test_kv018_preserves_original_board_failure(self):
+        jobs=portal.rows(self.db,"SELECT * FROM eng_attempt WHERE id IN ('KV-016','KV-017','KV-018')")
+        host=portal.host_probe(jobs)
+        self.assertEqual((host['state'],host['recovered'],host['preserved']),('pass',192,320))
+        self.assertEqual(portal.sync_probe(jobs)['design_state'],'failed')
+        self.assertEqual({r[0] for r in self.db.execute(
+            'SELECT requirement FROM eng_build_scope WHERE build=?',(host['build'],))},
+            {'nand/N30','need/retry'})
+        for field in ('input_sha256','log_sha256','proof_sha256'):
+            altered=[dict(j,**{field:'0'*64}) if j['id']=='KV-018' else j for j in jobs]
+            with self.subTest(field=field),self.assertRaisesRegex(ValueError,'KV-018'):
+                portal.host_probe(altered)
+
+    def test_directory_summaries_use_target_period_and_exclude_fillers_and_taps(self):
+        data=portal.data(self.db)
+        layouts=data['directoryRoutes']
+        self.assertEqual([d['build'] for d in layouts],
+                         ['eco12-dir-host','eco12-dir-drive','eco12-dir-sync','eco12-dir-local'])
+        host,drive,sync,local=layouts
+        self.assertEqual((host['matched'],sync['matched']),(128,64))
+        self.assertEqual(drive['predecessor'],host['build'])
+        self.assertEqual(drive['source_archive'],host['archive'])
+        self.assertEqual(drive['version'],host['version'])
+        self.assertEqual(drive['mapped_sha256'],host['mapped_sha256'])
+        self.assertNotEqual(drive['gds_sha256'],host['gds_sha256'])
+        self.assertFalse(local['connected'])
+        self.assertGreater(local['route_drc'],0)
+        for layout in layouts:
+            key=layout['build']
+            build=next(b for b in data['history'] if b['build']==key)
+            self.assertEqual(build['layout_cells'],layout['components']-layout['fillers']-layout['taps'])
+            if not layout['connected'] or layout['route_drc']:
+                self.assertIn('diagnostic only',build['summary_stage'])
+            corners=[c for c in data['directoryCorners'] if c['build']==key]
+            self.assertEqual({(c['corner'],c['period_ps']) for c in corners},
+                             {(x,y) for x in ('SS','FF') for y in (900,3000)})
+            for metric in ('setup_ps','hold_ps'):
+                self.assertEqual(build['worst_'+metric],min(c[metric] for c in corners if c['period_ps']==900))
+            replay=[r for r in data['directoryReplay'] if r['build']==key]
+            self.assertEqual(sum(r['cases'] for r in replay),128)
+            self.assertEqual(layout['matched'],sum(r['cases']-r['failures']-r['unknowns'] for r in replay))
+            self.assertTrue(all(r['unknowns']+r['failures']<=r['cases'] for r in replay))
+        self.assertEqual({c['build'] for c in data['directoryController']},{host['build'],sync['build']})
+        for c in data['directoryController']:
+            self.assertEqual((c['passed'],c['batches'],c['seeds'],c['reads'],c['cycles']),
+                             (8,8,512,32768,169677))
+            self.assertNotIn(c['build'],{j['build'] for j in data['attempts']})
+
+    def test_parent_restarts_and_fresh_placements_reuse_their_own_mapped_inputs(self):
+        data=portal.data(self.db)
+        runs={r['build']:r for r in data['parentRuns']}
+        repairs={r['build']:r for r in data['physicalRepairs']}
+        evidence=json.loads((portal.ROOT/'wiki/evidence/eco12/runs.json').read_text())
+        evidence.extend(json.loads((portal.ROOT/'wiki/evidence/eco12/spread/runs.json').read_text()))
+        for case in evidence:
+            key=case['id']
+            run=runs[key]
+            reference=runs[run['reference_run']]
+            self.assertEqual((run['parent'],run['restart_stage']),(case['parent'],case['parent_stage']))
+            self.assertTrue(run['same_rtl'] and run['same_netlist'])
+            for field in ('version','netlist_sha256'):
+                self.assertEqual(run[field],reference[field])
+            if run['arm']=='libaware':
+                self.assertEqual({m['master'] for m in data['macroTiming'] if m['build']==key},
+                                 set(case['libraries']))
+                self.assertIsNone(run['parent'])
+            if run['arm']=='resize':
+                self.assertEqual(repairs[key]['stage'],'resized')
+                self.assertGreater(repairs[key]['changed_cells'],0)
+                self.assertEqual(run['restart_stage'],'branched')
+            if run['arm']=='spread':
+                self.assertNotEqual(run['reference_run'],run['parent'])
+                self.assertEqual(repairs[key]['endpoints_sha256'],repairs[run['reference_run']]['endpoints_sha256'])
+                spread=next(r for r in data['spreadRuns'] if r['build']==key)
+                self.assertEqual(spread['moved'],case['spread']['moved'])
+
+    def test_adapter_summary_uses_extracted_timing_and_keeps_control_paths_separate(self):
+        data=portal.data(self.db)
+        builds={r['build']:r for r in data['history']}
+        self.assertIn('eco12-adapter-tree',{r['build'] for r in data['adapterProofs']})
+        for stream in data['adapterStreams']:
+            key=stream['build']
+            summary=builds[key]
+            self.assertEqual(summary['summary_stage'],'Standalone GDS')
+            self.assertEqual(summary['layout_cells'],stream['std_cells'])
+            measurements=[r for r in data['adapterExtraction'] if r['build']==key]
+            self.assertEqual({r['corner'] for r in measurements},{'SS','FF'})
+            for metric in ('setup_ps','hold_ps'):
+                self.assertEqual(summary['worst_'+metric],min(r[metric] for r in measurements))
+        for proof in data['adapterProofs']:
+            key=proof['build']
+            tree=next(t for t in data['adapterTaps'] if t['build']==key)
+            self.assertEqual(builds[key]['rtl'],builds[tree['baseline']]['rtl'])
+            nets=[r for r in data['adapterTrees'] if r['build']==key]
+            self.assertEqual(sum(n['buffers'] for n in nets),proof['buffers'])
+            paths=[r for r in data['adapterPaths'] if r['experiment']==key]
+            self.assertEqual({(r['build'],r['corner']) for r in paths},
+                             {(b,c) for b in (key,tree['baseline']) for c in ('SS','FF')})
+        for hold in data['adapterHolds']:
+            current=next(r for r in data['adapterStreams'] if r['build']==hold['build'])
+            self.assertEqual((current['parent'],current['restart_stage']),(hold['baseline'],'cts'))
+            self.assertEqual(builds[hold['build']]['rtl'],builds[hold['baseline']]['rtl'])
+            self.assertFalse(any(r['build']==hold['build'] for r in data['adapterTrees']))
 
     def test_synchronized_and_local_synthesis_use_matching_targets(self):
         mappings={r['build']:r for r in portal.parent_synthesis(self.db)}
@@ -60,27 +172,16 @@ class ParentPortalTest(unittest.TestCase):
         self.assertEqual(mappings['eco11-map-worktree-read']['label'],'eco8-read')
 
     def test_overlay_requires_the_same_stream_and_base(self):
-        layout = json.loads((portal.ROOT/'wiki/evidence/eco10/assembly.json').read_text())
-        db = Mock(wraps=self.db)
-        stream = Mock()
-        stream.fetchone.return_value = (layout['sha256'],)
-        base = self.db.execute("""SELECT a.sha256,l.open_per_channel FROM eng_candidate_layout l
-                JOIN eng_member a ON l.archive=a.archive AND l.member=a.path
-                WHERE l.revision='ECO8'""").fetchone()
-        original = Mock()
-        original.fetchone.return_value = base
-        db.execute.side_effect = [stream, original]
-        report = portal.upper_overlay(db)
-        self.assertEqual(report['remaining'] + report['added'], base[1])
+        report = portal.upper_overlay(self.db)
+        self.assertEqual(report['remaining'] + report['added'],report['previous_open'])
         self.assertEqual(report['added'], sum(report['interfaces'].values()))
-        self.assertEqual(report['drawn'] + report['remaining'], layout['upper_nets'])
-        self.assertEqual(report['member'], 'delivery/'+layout['file'])
-        for actual, prior in [(('0'*64,), base), ((layout['sha256'],), ('0'*64,base[1]))]:
-            stream.fetchone.return_value = actual
-            original.fetchone.return_value = prior
-            db.execute.side_effect = [stream, original]
-            with self.assertRaisesRegex(ValueError, 'Inconsistent upper wiring'):
-                portal.upper_overlay(db)
+        self.assertEqual(report['drawn'] + report['remaining'], report['total'])
+        self.assertEqual(report['member'],'delivery/hbf_base_die_ECO10_partial.gds.gz')
+        for key in ('stored_sha256','previous_sha256'):
+            altered=dict(report,**{key:'0'*64})
+            with self.subTest(key=key),patch.object(portal,'rows',return_value=[altered]):
+                with self.assertRaisesRegex(ValueError, 'Inconsistent upper wiring'):
+                    portal.upper_overlay(self.db)
 
     def test_run_order_and_receipt_links(self):
         data = portal.data(self.db)
@@ -95,6 +196,7 @@ class ParentPortalTest(unittest.TestCase):
                  if r['label']=='eco8-data' and r['path']=='rtl/hbf/hbf_wr_pln.sv'}
         self.assertEqual(planner['ECO10']['comparison'],'same')
         self.assertEqual(planner['ECO11']['comparison'],'changed')
+        self.assertEqual(planner['ECO11']['observed_sha256'],planner['ECO12']['observed_sha256'])
         self.assertNotEqual(planner['ECO11']['observed_sha256'],planner['SDD-adbdae87']['observed_sha256'])
         overlay = data['upperOverlay']
         self.assertNotEqual(overlay['sha256'],data['candidateLayout']['sha256'])
@@ -108,9 +210,10 @@ class ParentPortalTest(unittest.TestCase):
         self.assertEqual(sync['n30_failures'],192)
         self.assertEqual({s['requirement'] for s in data['scope'] if s['build']==sync['build']},
                          {'need/retry','nand/N30'})
-        self.assertEqual(data['upperOverlay']['revision'],'ECO11')
-        self.assertEqual(data['previousUpper']['revision'],'ECO10')
-        adapter=data['adapterStream']
+        self.assertEqual(data['upperOverlay']['predecessor'],data['earlierUppers'][0]['revision'])
+        self.assertEqual([u['revision'] for u in data['earlierUppers'][-2:]],['ECO11','ECO10'])
+        adapters={a['build']:a for a in data['adapterStreams']}
+        adapter=adapters['eco11-adapter-syncadapter']
         self.assertEqual(adapter['member'],'adapter_local/ucie_adapter_wrap_ECO11.gds.gz')
         self.assertNotEqual(adapter['sha256'],data['upperOverlay']['sha256'])
         self.assertEqual(adapter['router_drc'],0)
@@ -119,6 +222,13 @@ class ParentPortalTest(unittest.TestCase):
         self.assertFalse(adapter['in_base_die'] or adapter['signoff'])
         self.assertEqual({r['corner'] for r in data['adapterExtraction'] if r['build']=='eco11-adapter-syncadapter'},
                          {'SS','FF'})
+        tap=next(t for t in data['adapterTaps'] if t['build']=='eco12-adapter-tap')
+        self.assertEqual(tap['baseline'],adapter['build'])
+        revised=adapters[tap['build']]
+        self.assertEqual(revised['latchup'],0)
+        self.assertGreater(revised['geometry_markers'],0)
+        self.assertFalse(revised['in_base_die'] or revised['signoff'])
+        self.assertEqual(revised['violations'],sum(r['markers'] for r in data['adapterRules'] if r['build']==tap['build']))
         evidence=json.loads((portal.ROOT/'wiki/evidence/eco11/simulations.json').read_text())['runs']
         self.assertEqual({r['attempt']:(r['passed'],r['failed']) for r in data['eco11Regressions']},
                          {'eco11-'+key:(item['passed'],len(item['failed'])) for key,item in evidence.items()})
@@ -128,5 +238,8 @@ class ParentPortalTest(unittest.TestCase):
         wiki=pages[portal.ROOT/'wiki/V10.md']
         self.assertIn('[KV-016](evidence/eco10/kv260.json) | kv260-retry | pass |',wiki)
         self.assertIn('[KV-017](evidence/eco11/kv260.json) | kv260-sync | failed |',wiki)
+        self.assertIn('[KV-018](evidence/eco12/kv260.json) | kv260-host | pass |',wiki)
         self.assertIn('#archive/gds-eco11-assembly',wiki)
         self.assertIn('#archive/gds-eco11-adapter',wiki)
+        self.assertIn('#archive/gds-eco12-assembly',wiki)
+        self.assertIn('#archive/gds-eco12-adapter',wiki)

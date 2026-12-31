@@ -1,0 +1,38 @@
+{
+  "additions_sha256": "85a191c3099bce6c539fa84d88a9ebe71debe3c441b281dc046ace72243269fe",
+  "scope": "M2/M3 new versus new and old. Opposing ends within 12.5 nm transverse extension require 31 nm gap. M2/M3 exposed convex corners require 20 nm. M4/M5 opposing ends require 40 nm within 72 nm transverse extension.",
+  "checks": {
+    "20": {
+      "new_tips": 14076,
+      "new_corners": 0,
+      "new_facing": 0,
+      "existing_tips": 113642,
+      "existing_corners": 0,
+      "existing_facing": 0
+    },
+    "30": {
+      "new_tips": 6070,
+      "new_corners": 0,
+      "new_facing": 0,
+      "existing_tips": 586024,
+      "existing_corners": 0,
+      "existing_facing": 0
+    },
+    "40": {
+      "new_tips": 1102,
+      "new_corners": 0,
+      "new_facing": 0,
+      "existing_tips": 579532,
+      "existing_corners": 0,
+      "existing_facing": 0
+    },
+    "50": {
+      "new_tips": 370,
+      "new_corners": 0,
+      "new_facing": 0,
+      "existing_tips": 74182,
+      "existing_corners": 0,
+      "existing_facing": 0
+    }
+  }
+}

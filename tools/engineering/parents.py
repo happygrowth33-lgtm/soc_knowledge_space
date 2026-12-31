@@ -93,13 +93,15 @@ def populate(db, add, member):
     load_eco10(db,add,member,ids,version,build,load_runs)
     from .eco11 import populate as load_eco11
     load_eco11(db,add,member,ids,version,build,load_runs)
+    from .eco12 import populate as load_eco12
+    load_eco12(db,add,member,ids,version,build,load_runs)
 
 
 def load_runs(add,member,build,ids,models,platform,links,runs,*,earlier=()):
     lookup={r['id']:r for r in (*earlier,*runs)}
     require(len(lookup)==len(earlier)+len(runs),'Duplicate parent build')
     def order(r):
-        return (r['batch'], {None:0,'placed':1,'cts':2}[r['parent_stage']],r['id'])
+        return (r['batch'], {None:0,'placed':1,'branched':2,'cts':3}[r['parent_stage']],r['id'])
     for r in sorted(runs,key=order):
         key,arc,p,flow=r['id'],r['archive'],r['prefix'],r['flow']
         uid=ids[r['model']]
@@ -115,7 +117,8 @@ def load_runs(add,member,build,ids,models,platform,links,runs,*,earlier=()):
             before=lookup[r['parent']]
             expected=before['steps'][r['parent_stage']]['odb']
             same_batch=before['batch']==r['batch']
-            linked_batch=(before['batch'],r['batch'],r['parent_stage'])==('eco10','eco11','placed')
+            linked_batch=(before['batch'],r['batch'],r['parent_stage']) in {
+                ('eco10','eco11','placed'),('eco11','eco12','branched'),('eco11','eco12','cts')}
             require(before['model']==r['model'] and (same_batch or linked_batch)
                     and r['parent_hash']==expected,'Restart mismatch '+key)
         config=dict(flow=flow,netlist=m['netlist'],synthesis=m['synth'],tool=r['tool'],
@@ -141,7 +144,7 @@ def load_runs(add,member,build,ids,models,platform,links,runs,*,earlier=()):
             add('eng_parent_estimate',key,c['corner'],c['setup_ps'],c['hold_ps'],c['electrical'],c['mw'],
                 c['io_latency_ps'],c['normalized_sdc'],arc,*(p+c[n] for n in ('log','sdc','setup','hold','checks','power')))
         if 'branched' in r['steps']:
-            if r['batch'] in ('eco9','eco10','eco11'):
+            if r['batch'] in ('eco9','eco10','eco11','eco12'):
                 proof=links['/'.join(p.strip('/').split('/')[-2:])]
                 origin=lookup[r['parent']] if r['parent'] else r
                 end='span' if r['arm']=='span' else 'branched'

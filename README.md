@@ -1,5 +1,9 @@
 # SoC Knowledge Space
 
+**[ECO12 · Which RTL changed?](wiki/ParentECO12.md)** · [P&R history](wiki/parent-runs.csv) · [KV-018](wiki/RetryECO12.md) · [Directory](wiki/DirectoryECO12.md) · [Adapter](wiki/AdapterECO12.md) · [ECO14 partial GDS](wiki/ChannelECO14.md)
+
+The host retry patch corrected all 192 observed FPGA failures. The new directory passed 128 directed gate-level tests but still misses timing. Twelve read and data trials and two adapter layouts reused existing RTL. The die contains the previous parent layouts. Per channel, 46,210 of 54,008 upper signal nets have wires. Timing, routing and signoff remain open.
+
 **[ECO11 · Host retry fix](wiki/RetryIsolation.md)** · [Minimal RTL patch](engineering/gds/eco11/host/retry.patch) · [Five simulation variants](engineering.html#rtl/eco11-isolate-host)
 
 Changing only the host retry logic cleared the read failure and matched all 512 KV-016 words in simulation. KV-017 remains a hardware failure on the synchronized source.

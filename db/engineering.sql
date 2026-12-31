@@ -650,7 +650,7 @@ CREATE TABLE eng_parent_run(
  nets INTEGER NOT NULL, wire_um INTEGER NOT NULL, overflow INTEGER NOT NULL CHECK(overflow>=0),
  archive TEXT NOT NULL, run_log TEXT NOT NULL, guide_odb TEXT, guide_def TEXT,
  CHECK((parent IS NULL AND restart_sha256 IS NULL AND restart_stage IS NULL)
-    OR (parent IS NOT NULL AND length(restart_sha256)=64 AND restart_stage IN ('placed','cts'))),
+    OR (parent IS NOT NULL AND length(restart_sha256)=64 AND restart_stage IN ('placed','branched','cts'))),
  FOREIGN KEY(archive,run_log) REFERENCES eng_member(archive,path),
  FOREIGN KEY(archive,guide_odb) REFERENCES eng_member(archive,path),
  FOREIGN KEY(archive,guide_def) REFERENCES eng_member(archive,path)
@@ -714,7 +714,7 @@ CREATE VIEW eng_parent_comparison AS
         b.ss_hold_ps-a.ss_hold_ps AS ss_hold_delta_ps,b.ff_setup_ps-a.ff_setup_ps AS ff_setup_delta_ps,
         b.ff_hold_ps-a.ff_hold_ps AS ff_hold_delta_ps
  FROM eng_parent_history a JOIN eng_parent_history b USING(block,batch,recipe)
- JOIN eng_parent_model m ON b.version=m.version AND a.version=m.previous WHERE a.batch IN ('rerun','eco9','eco10','eco11');
+ JOIN eng_parent_model m ON b.version=m.version AND a.version=m.previous WHERE a.batch IN ('rerun','eco9','eco10','eco11','eco12');
 -- Keep failed and superseded checks even after a testbench correction.
 CREATE TABLE eng_parent_regression(
  attempt TEXT PRIMARY KEY, version TEXT NOT NULL REFERENCES eng_parent_model,
@@ -751,7 +751,7 @@ CREATE VIEW eng_parent_lineage AS
         c.baseline AS matched_rtl_baseline,
         CASE WHEN r.parent IS NOT NULL THEN 'physical restart'
              WHEN r.replay_of IS NOT NULL THEN 'replay'
-             WHEN r.batch='eco10' THEN 'physical experiment'
+             WHEN r.batch IN ('eco10','eco12') THEN 'physical experiment'
              WHEN r.batch='eco11' AND r.label IN ('eco11-drain','eco11-data','eco11-adapter') THEN 'RTL change'
              WHEN r.batch='eco11' AND r.label='eco7-read' THEN 'remapped identical logic'
              WHEN r.batch='eco11' THEN 'physical experiment'
@@ -808,7 +808,7 @@ CREATE TABLE eng_upper_revision(
  channels INTEGER NOT NULL, total INTEGER NOT NULL, added INTEGER NOT NULL, drawn INTEGER NOT NULL,
  remaining INTEGER NOT NULL, endpoints INTEGER NOT NULL, added_vias INTEGER NOT NULL, wire_um REAL NOT NULL,
  fully_routed INTEGER NOT NULL CHECK(fully_routed=0), signoff INTEGER NOT NULL CHECK(signoff=0),
- CHECK(total=drawn+remaining AND drawn>=added AND remaining>0 AND endpoints=2*drawn),
+ CHECK(total=drawn+remaining AND drawn>=added AND remaining>0 AND endpoints>=2*drawn),
  FOREIGN KEY(archive,member) REFERENCES eng_member(archive,path),
  FOREIGN KEY(predecessor,base) REFERENCES eng_stream_digest(revision,sha256)
 );
@@ -962,4 +962,146 @@ CREATE TABLE eng_adapter_stream(
  FOREIGN KEY(archive,deck) REFERENCES eng_member(archive,path),
  FOREIGN KEY(archive,connectivity) REFERENCES eng_member(archive,path),
  FOREIGN KEY(archive,markers) REFERENCES eng_member(archive,path)
+);
+
+-- Matched ECO12 replacements are standalone child layouts. Their parent is unchanged.
+CREATE TABLE eng_directory_route(
+ build TEXT PRIMARY KEY REFERENCES rtl_build, variant TEXT NOT NULL UNIQUE CHECK(variant IN ('host','sync','local','drive')),
+ prior TEXT NOT NULL REFERENCES eng_gds, baseline TEXT NOT NULL REFERENCES rtl_version,
+ archive TEXT NOT NULL REFERENCES eng_archive, evidence TEXT NOT NULL, gds TEXT NOT NULL,
+ mapped_sha256 TEXT NOT NULL CHECK(length(mapped_sha256)=64), gds_sha256 TEXT NOT NULL CHECK(length(gds_sha256)=64),
+ mapped_cells INTEGER NOT NULL CHECK(mapped_cells>0), components INTEGER NOT NULL, fillers INTEGER NOT NULL,
+ taps INTEGER NOT NULL, area_um2 REAL NOT NULL CHECK(area_um2>0), wire_um INTEGER NOT NULL CHECK(wire_um>0),
+ pins_matched INTEGER NOT NULL CHECK(pins_matched BETWEEN 0 AND 396),
+ stripes_matched INTEGER NOT NULL CHECK(stripes_matched BETWEEN 0 AND 64),
+ boundary_match INTEGER NOT NULL CHECK(boundary_match IN (0,1)),
+ route_drc INTEGER NOT NULL CHECK(route_drc>=0), connected INTEGER NOT NULL CHECK(connected IN (0,1)),
+ deck_rules INTEGER NOT NULL CHECK(deck_rules>0), markers INTEGER NOT NULL, wire_markers INTEGER NOT NULL,
+ CHECK(components>fillers+taps AND fillers>=0 AND taps>=0 AND markers>=wire_markers AND wire_markers>=0),
+ FOREIGN KEY(archive,evidence) REFERENCES eng_member(archive,path),
+ FOREIGN KEY(archive,gds) REFERENCES eng_member(archive,path)
+);
+CREATE TABLE eng_directory_corner(
+ build TEXT REFERENCES eng_directory_route, corner TEXT CHECK(corner IN ('SS','FF')),
+ period_ps INTEGER CHECK(period_ps IN (900,3000)), setup_ps REAL NOT NULL, hold_ps REAL NOT NULL,
+ setup_tns_ps REAL NOT NULL CHECK(setup_tns_ps<=0), hold_tns_ps REAL NOT NULL CHECK(hold_tns_ps<=0),
+ electrical INTEGER NOT NULL CHECK(electrical>=0), power_mw REAL NOT NULL CHECK(power_mw>0),
+ power_converged INTEGER NOT NULL CHECK(power_converged IN (0,1)),
+ setup_start TEXT NOT NULL, setup_end TEXT NOT NULL, hold_start TEXT NOT NULL, hold_end TEXT NOT NULL,
+ archive TEXT NOT NULL, log TEXT NOT NULL, spef TEXT NOT NULL, constraints TEXT NOT NULL,
+ PRIMARY KEY(build,corner,period_ps), FOREIGN KEY(archive,log) REFERENCES eng_member(archive,path),
+ FOREIGN KEY(archive,spef) REFERENCES eng_member(archive,path),
+ FOREIGN KEY(archive,constraints) REFERENCES eng_member(archive,path)
+) WITHOUT ROWID;
+CREATE VIEW eng_directory_status AS
+ SELECT d.*,r.version,v.label,d.components-d.fillers-d.taps AS routed_cells,
+ CASE WHEN pins_matched=396 AND stripes_matched=64 AND boundary_match=1 THEN 'matched' ELSE 'review' END AS pin_fit,
+ min(c.setup_ps) AS worst_setup_ps,min(c.hold_ps) AS worst_hold_ps,max(c.electrical) AS max_electrical,
+ CASE WHEN count(*)=2 AND min(c.setup_ps)>=0 AND min(c.hold_ps)>=0 THEN 'met' ELSE 'open' END AS timing,
+ 'standalone' AS integration,'not assessed' AS signoff
+ FROM eng_directory_route d JOIN rtl_build r USING(build) JOIN rtl_version v ON v.id=r.version
+ JOIN eng_directory_corner c ON d.build=c.build AND d.archive=c.archive AND c.period_ps=900 GROUP BY d.build;
+
+-- A layout-only revision keeps the same RTL version and records all physical-only instances separately.
+CREATE TABLE eng_adapter_tap(
+ build TEXT PRIMARY KEY REFERENCES eng_adapter_stream, baseline TEXT NOT NULL REFERENCES eng_adapter_stream,
+ master TEXT NOT NULL, distance_um REAL NOT NULL CHECK(distance_um>0),
+ taps INTEGER NOT NULL CHECK(taps>0), fillers INTEGER NOT NULL CHECK(fillers>=0),
+ components INTEGER NOT NULL CHECK(components>taps+fillers),
+ nmos_devices INTEGER NOT NULL, pmos_devices INTEGER NOT NULL,
+ nmos_farthest_um REAL NOT NULL, pmos_farthest_um REAL NOT NULL,
+ nmos_beyond_30_um INTEGER NOT NULL, pmos_beyond_30_um INTEGER NOT NULL,
+ CHECK(build<>baseline AND nmos_devices>0 AND pmos_devices>0),
+ CHECK(nmos_farthest_um>=0 AND pmos_farthest_um>=0),
+ CHECK(nmos_beyond_30_um BETWEEN 0 AND nmos_devices AND pmos_beyond_30_um BETWEEN 0 AND pmos_devices)
+);
+CREATE TABLE eng_adapter_rule(
+ build TEXT REFERENCES eng_adapter_stream, rule TEXT, markers INTEGER NOT NULL CHECK(markers>=0),
+ wire_markers INTEGER NOT NULL CHECK(wire_markers BETWEEN 0 AND markers),
+ PRIMARY KEY(build,rule)
+);
+CREATE TABLE eng_directory_replay(
+ build TEXT REFERENCES eng_directory_route, scenario TEXT CHECK(scenario IN ('no invalidate','page','block','other page')),
+ cases INTEGER NOT NULL CHECK(cases=32), failures INTEGER NOT NULL CHECK(failures>=0),
+ unknowns INTEGER NOT NULL CHECK(unknowns>=0 AND unknowns+failures<=cases),
+ archive TEXT NOT NULL, log TEXT NOT NULL, netlist TEXT NOT NULL,
+ PRIMARY KEY(build,scenario), FOREIGN KEY(archive,log) REFERENCES eng_member(archive,path),
+ FOREIGN KEY(archive,netlist) REFERENCES eng_member(archive,path)
+) WITHOUT ROWID;
+
+-- Count leaf loads and bypasses on each tree independently from the timing result.
+CREATE TABLE eng_adapter_tree(
+ build TEXT NOT NULL REFERENCES eng_adapter_stream,net TEXT NOT NULL,
+ sinks INTEGER NOT NULL CHECK(sinks>0),buffers INTEGER NOT NULL CHECK(buffers>0),
+ bypass INTEGER NOT NULL CHECK(bypass BETWEEN 0 AND sinks),
+ PRIMARY KEY(build,net)
+);
+CREATE TABLE eng_adapter_path(
+ experiment TEXT NOT NULL REFERENCES eng_adapter_stream,
+ build TEXT NOT NULL REFERENCES eng_adapter_stream,corner TEXT NOT NULL,
+ startpoint TEXT NOT NULL,endpoint TEXT NOT NULL,slack_ps REAL NOT NULL,
+ buffers INTEGER NOT NULL CHECK(buffers>=0),buffer_delay_ps REAL NOT NULL CHECK(buffer_delay_ps>=0),
+ archive TEXT NOT NULL,path_report TEXT NOT NULL,
+ PRIMARY KEY(experiment,build,corner),
+ FOREIGN KEY(build,corner) REFERENCES eng_adapter_extraction,
+ FOREIGN KEY(archive,path_report) REFERENCES eng_member(archive,path)
+);
+-- A replay of the global routing checkpoint keeps the original and resumed commands distinct.
+CREATE TABLE eng_directory_restart(
+ build TEXT PRIMARY KEY REFERENCES eng_directory_route, predecessor TEXT REFERENCES eng_directory_route,
+ source_archive TEXT NOT NULL, checkpoint TEXT NOT NULL, checkpoint_sha256 TEXT NOT NULL CHECK(length(checkpoint_sha256)=64),
+ archive TEXT NOT NULL, recipe TEXT NOT NULL, threads INTEGER NOT NULL CHECK(threads>0),
+ end_iteration INTEGER NOT NULL CHECK(end_iteration>0), change_summary TEXT NOT NULL,
+ FOREIGN KEY(source_archive,checkpoint) REFERENCES eng_member(archive,path),
+ FOREIGN KEY(archive,recipe) REFERENCES eng_member(archive,path)
+);
+
+-- Separate the arithmetic used during placement from the timing analysis after routing.
+CREATE TABLE eng_parent_macro_timing(
+ build TEXT REFERENCES eng_parent_run, master TEXT NOT NULL, setup_groups INTEGER CHECK(setup_groups>0),
+ clock_to_q_groups INTEGER CHECK(clock_to_q_groups>0), timed_pins INTEGER NOT NULL CHECK(timed_pins>0),
+ archive TEXT NOT NULL, liberty TEXT NOT NULL, PRIMARY KEY(build,master),
+ FOREIGN KEY(archive,liberty) REFERENCES eng_member(archive,path)
+);
+CREATE TABLE eng_parent_repair(
+ build TEXT PRIMARY KEY REFERENCES eng_parent_connectivity, stage TEXT NOT NULL,
+ changed_cells INTEGER NOT NULL CHECK(changed_cells>=0), inserted INTEGER NOT NULL CHECK(inserted>0),
+ source_def TEXT NOT NULL CHECK(length(source_def)=64), result_def TEXT NOT NULL CHECK(length(result_def)=64),
+ archive TEXT NOT NULL, evidence TEXT NOT NULL,
+ FOREIGN KEY(build,stage) REFERENCES eng_parent_step,
+ FOREIGN KEY(archive,evidence) REFERENCES eng_member(archive,path)
+);
+CREATE VIEW eng_parent_rerun AS
+ SELECT n.build,n.block,n.label,n.version,n.batch,n.arm,n.recipe,p.reference_run,
+        n.version=b.version AS same_rtl,n.netlist_sha256=b.netlist_sha256 AS same_netlist,
+        l.start_reason,l.restart_stage,l.restart_sha256,
+        n.std_cells-b.std_cells AS cell_delta,n.overflow-b.overflow AS overflow_delta,
+        round(n.ss_setup_ps-b.ss_setup_ps,3) AS ss_setup_delta_ps,
+        round(n.ff_setup_ps-b.ff_setup_ps,3) AS ff_setup_delta_ps,
+        round(n.ss_hold_ps-b.ss_hold_ps,3) AS ss_hold_delta_ps,
+        round(n.ff_hold_ps-b.ff_hold_ps,3) AS ff_hold_delta_ps,l.in_candidate
+ FROM eng_parent_placement p JOIN eng_parent_history n USING(build)
+ JOIN eng_parent_history b ON b.build=p.reference_run
+ JOIN eng_parent_lineage l ON l.build=n.build;
+-- Separate workload from eng_directory_replay. Each seed completes 64 controller-managed reads.
+CREATE TABLE eng_directory_controller(
+ build TEXT REFERENCES eng_directory_route, batch INTEGER CHECK(batch BETWEEN 0 AND 7),
+ seeds INTEGER NOT NULL CHECK(seeds BETWEEN 0 AND 64),
+ completed_reads INTEGER NOT NULL CHECK(completed_reads=seeds*64),
+ cycles INTEGER NOT NULL CHECK(cycles>=0), passed INTEGER NOT NULL CHECK(passed IN (0,1) AND (passed=0 OR seeds=64)),
+ archive TEXT NOT NULL, vectors TEXT NOT NULL, log TEXT NOT NULL, evidence TEXT NOT NULL,
+ PRIMARY KEY(build,batch),
+ FOREIGN KEY(archive,vectors) REFERENCES eng_member(archive,path),
+ FOREIGN KEY(archive,log) REFERENCES eng_member(archive,path),
+ FOREIGN KEY(archive,evidence) REFERENCES eng_member(archive,path)
+) WITHOUT ROWID;
+
+CREATE TABLE eng_parent_spread(
+ build TEXT PRIMARY KEY REFERENCES eng_parent_run,
+ cells INTEGER NOT NULL, moved INTEGER NOT NULL CHECK(moved>0 AND moved<=cells),
+ repeaters INTEGER NOT NULL CHECK(repeaters>0 AND repeaters<=cells),
+ hold_buffers INTEGER NOT NULL CHECK(hold_buffers>0 AND hold_buffers<=repeaters),
+ archive TEXT NOT NULL, before_placement TEXT NOT NULL, after_placement TEXT NOT NULL,
+ FOREIGN KEY(archive,before_placement) REFERENCES eng_member(archive,path),
+ FOREIGN KEY(archive,after_placement) REFERENCES eng_member(archive,path)
 );

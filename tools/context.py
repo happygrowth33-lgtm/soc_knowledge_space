@@ -66,16 +66,52 @@ def collect(db, key, full=False):
               where :key in (p.build,p.block,p.archive,p.prefix,p.recipe,p.netlist_sha256,v.files_sha256)
         union select s.requirement from eng_build_scope s join eng_parent_inputs p using(build)
               where :key in (p.sha256,p.placement_sha256)
+        union select s.requirement from eng_build_scope s join eng_parent_macro_timing p using(build)
+              join eng_member m on m.archive=p.archive and m.path=p.liberty
+              where :key in (p.master,p.liberty,m.sha256)
+        union select s.requirement from eng_build_scope s join eng_parent_repair p using(build)
+              join eng_parent_connectivity c using(build) join eng_member m on m.archive=p.archive and m.path=p.evidence
+              where :key in (p.source_def,p.result_def,p.archive,p.evidence,m.sha256,c.endpoints_sha256)
+        union select s.requirement from eng_build_scope s join eng_parent_spread p using(build)
+              join eng_member m on m.archive=p.archive and m.path in (p.before_placement,p.after_placement)
+              where :key in (m.path,m.sha256)
         union select m.requirement from rtl_requirement m join eng_eco11_regression t using(version)
               left join eng_eco11_plane_latency l using(attempt)
               where :key in (t.attempt,t.archive,t.log,t.xml,t.result,t.checker_sha256,t.source_sha256,l.trace)
         union select m.requirement from rtl_requirement m join eng_retry_isolation t using(version)
               where :key in (t.attempt,t.archive,t.trace,t.trace_sha256,t.read_log,t.read_xml,t.plane_sha256)
+        union select s.requirement from eng_fpga_implementation f
+              join eng_attempt a on a.id=f.job join eng_build_scope s using(build)
+              join rtl_build b using(build) join eng_member m on m.archive=f.archive and m.path=f.manifest
+              where :key in (f.archive,f.manifest,m.sha256,a.input_sha256,a.proof_sha256,a.log_path,a.log_sha256,
+                             json_extract(b.configuration,'$.recovery_sha256'),json_extract(b.configuration,'$.seeds_sha256'))
         union select m.requirement from rtl_requirement m join eng_eco11_stress t using(version)
               where :key in (t.attempt,t.archive,t.log,t.xml,t.binary_sha256)
         union select s.requirement from eng_build_scope s join eng_adapter_stream a using(build)
               where :key in (a.archive,a.member,a.sha256,a.gds_sha256,a.def_sha256,a.routed_v_sha256,
                              a.manifest,a.deck,a.connectivity,a.markers)
+        union select s.requirement from eng_build_scope s join eng_adapter_rule r using(build)
+              where r.rule=:key
+        union select s.requirement from eng_build_scope s join eng_adapter_tree t using(build)
+              where t.net=:key
+        union select s.requirement from eng_build_scope s join eng_adapter_path p using(build)
+              join eng_member m on m.archive=p.archive and m.path=p.path_report
+              where :key in (p.path_report,m.sha256,p.startpoint,p.endpoint)
+        union select s.requirement from eng_build_scope s join eng_directory_route d using(build)
+              join eng_member m on m.archive=d.archive and m.path in (d.evidence,d.gds)
+              where :key in (d.archive,d.evidence,d.gds,d.gds_sha256,d.mapped_sha256,m.sha256)
+        union select s.requirement from eng_build_scope s join eng_directory_corner c using(build)
+              join eng_member m on m.archive=c.archive and m.path in (c.log,c.spef,c.constraints)
+              where :key in (m.path,m.sha256)
+        union select s.requirement from eng_build_scope s join eng_directory_replay t using(build)
+              join eng_member m on m.archive=t.archive and m.path in (t.log,t.netlist)
+              where :key in (t.archive,t.log,t.netlist,m.sha256)
+        union select s.requirement from eng_build_scope s join eng_directory_controller t using(build)
+              join eng_member m on m.archive=t.archive and m.path in (t.log,t.vectors,t.evidence)
+              where :key in (t.archive,m.path,m.sha256)
+        union select s.requirement from eng_build_scope s join eng_directory_restart r using(build)
+              join eng_member m on m.archive=r.archive and m.path=r.recipe
+              where :key in (r.source_archive,r.checkpoint,r.checkpoint_sha256,r.archive,r.recipe,m.sha256)
         union select s.requirement from eng_build_scope s join eng_parent_power_report p using(build)
               where :key in (p.report,p.sha256)
         union select s.requirement from eng_build_scope s join eng_adapter_extraction e using(build)
@@ -223,7 +259,7 @@ def collect(db, key, full=False):
             item["die_assembly"]["components"]=rows("select * from eng_die_component order by cell")
             if full:
                 item["die_assembly"]["memory"]=rows("select * from eng_die_ram order by cell")
-        item["parent_pnr"]=rows("""select h.build,h.label,h.version,h.block,h.batch,h.replay_of,h.parent,
+        item["parent_pnr"]=rows("""select h.build,h.build_sha256,h.label,h.version,h.files_sha256,h.block,h.batch,h.replay_of,h.parent,
                  h.stage,h.status,h.mapped_cells,h.std_cells,h.overflow,h.ss_setup_ps,h.ss_hold_ps,h.ff_setup_ps,
                  h.ff_hold_ps,h.timing_basis,h.archive,h.netlist_sha256,h.recipe,h.restart_stage,h.restart_sha256,
                  l.start_reason,l.matched_rtl_baseline,l.in_candidate,i.mapped_by
@@ -232,7 +268,40 @@ def collect(db, key, full=False):
                  where s.requirement=? order by h.build""",k)
         item["upper_revisions"]=rows("""select u.* from eng_upper_revision u join eng_upper_scope s using(revision)
                  where s.requirement=? order by revision""",k)
+        item["directory_routes"]=rows("""select d.*,p.sha256 as plane_sha256,m.sha256 as evidence_sha256,
+                 g.sha256 as member_sha256,y.period_ps as target_period_ps
+                 from eng_directory_status d join eng_build_scope s using(build)
+                 join eng_parent_synthesis y on y.build=d.build and y.version=d.version and y.netlist_sha256=d.mapped_sha256
+                 join eng_member m on m.archive=d.archive and m.path=d.evidence
+                 join eng_member g on g.archive=d.archive and g.path=d.gds
+                 left join rtl_file p on p.version=d.version and p.path='rtl/hbf/hbf_rd_plane.sv'
+                 where s.requirement=:req order by d.build""",req=k)
         if full:
+            item["directory_corners"]=rows("""select c.*,l.sha256 as log_sha256,p.sha256 as spef_sha256,
+                 m.sha256 as constraints_sha256 from eng_directory_corner c join eng_build_scope s using(build)
+                 join eng_member l on l.archive=c.archive and l.path=c.log
+                 join eng_member p on p.archive=c.archive and p.path=c.spef
+                 join eng_member m on m.archive=c.archive and m.path=c.constraints
+                 where s.requirement=:req order by c.build,c.period_ps,c.corner""",req=k)
+            item["directory_replay"]=rows("""select t.*,m.sha256 as log_sha256,n.sha256 as netlist_sha256
+                 from eng_directory_replay t join eng_build_scope s using(build)
+                 join eng_member m on m.archive=t.archive and m.path=t.log
+                 join eng_member n on n.archive=t.archive and n.path=t.netlist
+                 where s.requirement=:req order by t.build,t.scenario""",req=k)
+            item["directory_controller"]=rows("""select t.*,l.sha256 as log_sha256,v.sha256 as vectors_sha256,
+                 m.sha256 as evidence_sha256 from eng_directory_controller t join eng_build_scope s using(build)
+                 join eng_member l on l.archive=t.archive and l.path=t.log
+                 join eng_member v on v.archive=t.archive and v.path=t.vectors
+                 join eng_member m on m.archive=t.archive and m.path=t.evidence
+                 where s.requirement=:req order by t.build,t.batch""",req=k)
+            item["directory_restarts"]=rows("""select r.*,m.sha256 as recipe_sha256
+                 from eng_directory_restart r join eng_build_scope s using(build)
+                 join eng_member m on m.archive=r.archive and m.path=r.recipe
+                 where s.requirement=:req order by r.build""",req=k)
+            item["upper_ancestry"]=rows("""select u.revision,u.predecessor,d.sha256 as predecessor_sha256
+                 from eng_upper_ancestry u join eng_upper_scope s using(revision)
+                 join eng_stream_digest d on d.revision=u.predecessor
+                 where s.requirement=:req order by u.revision,u.predecessor""",req=k)
             item["upper_pairs"]=rows("""select p.* from eng_upper_pair p join eng_upper_scope s using(revision)
                  where s.requirement=? order by p.revision,p.interface""",k)
             item["physical_deltas"]=rows("""select d.* from eng_parent_physical_delta d
@@ -249,6 +318,28 @@ def collect(db, key, full=False):
                  where r.requirement=? order by p.build""",k)
             item["parent_inputs"]=rows("""select i.* from eng_parent_inputs i join eng_build_scope s using(build)
                  where s.requirement=? order by i.build""",k)
+            item["parent_reruns"]=rows("""select r.*,b.label as reference_label,b.version as reference_version,
+                 b.build_sha256 as reference_build_sha256,b.netlist_sha256 as reference_netlist_sha256,
+                 n.build_sha256,n.netlist_sha256,n.parent as resumed_from,t.archive as checkpoint_archive,
+                 t.odb as checkpoint_odb,m.sha256 as checkpoint_sha256
+                 from eng_parent_rerun r join eng_build_scope s using(build)
+                 join eng_parent_history b on b.build=r.reference_run join eng_parent_history n on n.build=r.build
+                 left join eng_parent_step t on t.build=n.parent and t.stage=n.restart_stage
+                 left join eng_member m on m.archive=t.archive and m.path=t.odb
+                 where s.requirement=:req order by r.build""",req=k)
+            item["parent_macro_timing"]=rows("""select p.*,m.sha256 as liberty_sha256
+                 from eng_parent_macro_timing p join eng_build_scope s using(build)
+                 join eng_member m on m.archive=p.archive and m.path=p.liberty
+                 where s.requirement=:req order by p.build,p.master""",req=k)
+            item["parent_repairs"]=rows("""select p.*,c.signals,c.terminals,c.endpoints_sha256,m.sha256 as evidence_sha256
+                 from eng_parent_repair p join eng_build_scope s using(build) join eng_parent_connectivity c using(build)
+                 join eng_member m on m.archive=p.archive and m.path=p.evidence
+                 where s.requirement=:req order by p.build""",req=k)
+            item["parent_spread"]=rows("""select p.*,a.sha256 as before_sha256,b.sha256 as after_sha256
+                 from eng_parent_spread p join eng_build_scope s using(build)
+                 join eng_member a on a.archive=p.archive and a.path=p.before_placement
+                 join eng_member b on b.archive=p.archive and b.path=p.after_placement
+                 where s.requirement=:req order by p.build""",req=k)
             item["eco11_regressions"]=rows("""select v.label,r.basis,t.*,l.plane,l.acquired,l.started,
                  l.finished,l.released,l.overhead_cycles,l.bound_cycles,l.trace from eng_eco11_regression t
                  join rtl_requirement r using(version) join rtl_version v on v.id=t.version
@@ -265,6 +356,15 @@ def collect(db, key, full=False):
                  where r.requirement=? order by t.seed""",k)
             item["adapter_streams"]=rows("""select a.* from eng_adapter_stream a join eng_build_scope s using(build)
                  where s.requirement=? order by a.build""",k)
+            item["adapter_taps"]=rows("""select t.* from eng_adapter_tap t join eng_build_scope s using(build)
+                 where s.requirement=:req order by t.build""",req=k)
+            item["adapter_rules"]=rows("""select r.* from eng_adapter_rule r join eng_build_scope s using(build)
+                 where s.requirement=:req order by r.build,r.rule""",req=k)
+            item["adapter_trees"]=rows("""select t.* from eng_adapter_tree t join eng_build_scope s using(build)
+                 where s.requirement=:req order by t.build,t.net""",req=k)
+            item["adapter_paths"]=rows("""select p.*,m.sha256 as report_sha256 from eng_adapter_path p
+                 join eng_build_scope s using(build) join eng_member m on m.archive=p.archive and m.path=p.path_report
+                 where s.requirement=:req order by p.experiment,p.build,p.corner""",req=k)
             item["parent_power_reports"]=rows("""select p.* from eng_parent_power_report p
                  join eng_build_scope s using(build) where s.requirement=? order by p.build,p.stage,p.corner""",k)
             item["adapter_extraction"]=rows("""select e.*,p.power_warning from eng_adapter_extraction e
@@ -280,9 +380,6 @@ def collect(db, key, full=False):
                  where s.requirement=? order by t.build,t.corner""",k)
             item["worktree_review"]=rows("""select w.* from eng_parent_checkout_review w
                  join rtl_requirement r using(version) where r.requirement=? order by w.capture,w.label,w.path""",k)
-            item["fpga_implementation"]=rows("""select f.* from eng_fpga_implementation f
-                 join eng_attempt a on a.id=f.job join eng_build_scope s using(build)
-                 where s.requirement=? order by f.job""",k)
             item["parent_snapshot"]=rows("""select v.label,s.* from eng_parent_review s join rtl_requirement r using(version)
                  join rtl_version v on v.id=s.version where r.requirement=? order by v.label""",k)
             item["parent_files"]=rows("""select v.label,f.* from eng_parent_change f join rtl_requirement r using(version)
@@ -318,6 +415,18 @@ def collect(db, key, full=False):
         item["ppa_changes"]=rows("select * from ppa_change_trace where requirement=? order by id",k)
         item["experiments"] = rows("select * from requirement_run where requirement=? order by run_date desc,id",k)
         item["fpga"] = rows("select fpga_status,board_runs,builds,strongest_coverage from fpga_status where id=?",k)[0]
+        item["fpga_implementation"]=rows("""select f.*,a.build,b.version,v.label,v.scope,r.basis,
+             a.outcome,a.input_sha256,a.proof_sha256,a.log_path,a.log_sha256,a.restored,a.notes,
+             p.sha256 as plane_sha256,m.sha256 as manifest_sha256,
+             json_extract(b.configuration,'$.recovery_sha256') as recovery_sha256,
+             json_extract(b.configuration,'$.seeds_sha256') as seeds_sha256
+             from eng_fpga_implementation f
+             join eng_attempt a on a.id=f.job join eng_build_scope s using(build)
+             join rtl_build b using(build) join rtl_version v on v.id=b.version
+             join eng_member m on m.archive=f.archive and m.path=f.manifest
+             left join rtl_requirement r on r.version=b.version and r.requirement=s.requirement
+             left join rtl_file p on p.version=b.version and p.path='rtl/hbf/hbf_rd_plane.sv'
+             where s.requirement=:req order by f.job""",req=k)
         item["fpga"]["evidence"] = rows("select * from fpga_evidence where requirement=? order by run_order desc",k)
         item["physical_trials"] = rows("""select * from linked_trial where requirement=?
             and (selected or name=?) order by block,corner desc""",k,key)

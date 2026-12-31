@@ -1,0 +1,38 @@
+{
+ "top": "ucie_adapter_wrap",
+ "instances": 689093,
+ "of_them_in_netlist": 689093,
+ "pins": 1607384,
+ "nets": 78327,
+ "ports": 8631,
+ "polygons": 1151088,
+ "wires": 786607,
+ "pieces_vdd": 1,
+ "pieces_vss": 1,
+ "vias_without_metal": 0,
+ "wires_with_another_name": 0,
+ "pins_on_constants": 0,
+ "crumbs": 3,
+ "longest_crumb_um": 0.046,
+ "crumbs_at": [
+  "clknet_leaf_461_clk on M2 at 286.160,77.292",
+  "eco12_net_705 on M3 at 369.540,58.721",
+  "_032208_ on M6 at 290.147,22.784"
+ ],
+ "faults": {},
+ "examples": {},
+ "layout": "7131f5f3f3715501",
+ "own_pins_in_lef": 8833,
+ "macros": {
+  "ram2p_64x127": {
+   "placed": 16,
+   "pins": 350,
+   "layout": "6c4ae1a0cfe6d850"
+  }
+ },
+ "supply_shapes_of_macros": 32,
+ "of_them_without_a_wire": 0,
+ "clean": true,
+ "seconds": 21,
+ "memory_mb": 1953
+}

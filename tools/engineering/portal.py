@@ -21,6 +21,28 @@ def sync_probe(attempts):
     return receipt
 
 
+def host_probe(attempts):
+    """Keep the host-only patch result tied to the tested FPGA image and both prior trials."""
+    jobs={r['id']:r for r in attempts}
+    job=jobs.get('KV-018')
+    if not job:
+        return None
+    folder=ROOT/'wiki/evidence/eco12'
+    result=json.loads((folder/'kv260.json').read_text())
+    cases=[json.loads(line) for line in (folder/'seeds.jsonl').read_text().splitlines()]
+    recovered=sum(r['recovered'] for r in cases)
+    old=sync_probe(attempts)
+    reference=jobs.get('KV-016')
+    require(old and reference and recovered==old['n30_failures'] and len(cases)==old['seeds']==result['seeds']
+            and job['build']==result['build']=='kv260-host' and job['outcome']==result['state']=='pass'
+            and job['log_sha256']==result['log_sha256'] and job['restored']==result['restored']
+            and job['input_sha256']==result['input_sha256'] not in (old['input_sha256'],reference['input_sha256'])
+            and job['proof_sha256']==result['vectors_sha256']==reference['proof_sha256']
+            and all(r['observed']==r['required'] and r['recovered']==(r['previous']!=r['observed']) for r in cases),
+            'KV-018 board result or per-seed recovery changed')
+    return dict(result,recovered=recovered,preserved=len(cases)-recovered)
+
+
 def parent_synthesis(db):
     """Pair matching synthesis targets, keeping plane parameters and RX choices distinct."""
     mappings=rows(db,"""SELECT s.*,v.label,prior.label AS previous_label FROM eng_parent_synthesis s
@@ -38,55 +60,116 @@ def parent_synthesis(db):
     return mappings
 
 
-def adapter_stream(db):
-    streams=rows(db,"SELECT * FROM eng_adapter_stream WHERE build='eco11-adapter-syncadapter'")
-    return streams[0] if streams else None
+def directory_routes(db):
+    return rows(db,"""SELECT d.*,r.replay_cases,r.matched,r.failures,r.unknowns,
+                             n.predecessor,n.source_archive,n.checkpoint,n.checkpoint_sha256,
+                             n.recipe,n.threads,n.end_iteration,n.change_summary
+                      FROM eng_directory_status d JOIN (
+                        SELECT build,sum(cases) AS replay_cases,sum(cases-failures-unknowns) AS matched,
+                               sum(failures) AS failures,sum(unknowns) AS unknowns
+                        FROM eng_directory_replay GROUP BY build
+                      ) r USING(build)
+                      LEFT JOIN eng_directory_restart n USING(build)
+                      ORDER BY CASE d.variant WHEN 'host' THEN 1 WHEN 'drive' THEN 2
+                               WHEN 'sync' THEN 3 WHEN 'local' THEN 4 ELSE 5 END,d.build""")
 
 
-def upper_overlay(db, revision='ECO10'):
-    """Keep the original assembly and the upper wiring revision individually restorable."""
-    predecessor={'ECO10':'ECO8','ECO11':'ECO10'}[revision]
-    archive=f'gds-{revision.lower()}-assembly'
-    member=f'delivery/hbf_base_die_{revision}_partial.gds.gz'
-    row=db.execute('SELECT sha256 FROM eng_member WHERE archive=? AND path=?',(archive,member)).fetchone()
-    if not row:
-        return None
+def controller_replays(db):
+    """Keep the controller workload separate from directed invalidation and physical FPGA trials."""
+    return rows(db,"""SELECT build,count(*) AS batches,sum(passed) AS passed,sum(seeds) AS seeds,
+                             sum(completed_reads) AS reads,sum(cycles) AS cycles,archive,evidence
+                      FROM eng_directory_controller GROUP BY build,archive,evidence ORDER BY build""")
+
+
+def adapter_streams(db):
+    return rows(db,"""SELECT s.*,r.parent,r.restart_stage FROM eng_adapter_stream s
+                      JOIN eng_parent_run r USING(build)
+                      ORDER BY CAST(substr(s.build,4) AS INTEGER) DESC,
+                        CASE r.restart_stage WHEN 'cts' THEN 3 WHEN 'branched' THEN 2
+                             WHEN 'placed' THEN 1 ELSE 0 END DESC,s.build DESC""")
+
+
+def build_history(db,directories):
+    """Use final standalone measurements where available. Keep parent estimates in their own view."""
+    history=rows(db,"""SELECT h.*,b.configuration,x.variant,x.digest_kind,x.digest,
+                              t.compared_inputs,t.changed_inputs,t.outside_snapshot
+                       FROM eng_history h JOIN rtl_build b USING(build) JOIN eng_build x ON x.id=b.build
+                       LEFT JOIN eng_parent_review t ON h.rtl=t.version ORDER BY h.build""")
+    by_build={h['build']:h for h in history}
+    for d in directories:
+        h=by_build[d['build']]
+        require(h['rtl']==d['version'],'Directory build and RTL differ')
+        h.update(layout_cells=d['routed_cells'],routed_instances=d['components'],area_um2=d['area_um2'],
+                 worst_setup_ps=d['worst_setup_ps'],worst_hold_ps=d['worst_hold_ps'])
+        if not d['connected'] or d['route_drc']:
+            h['summary_stage']='GDS · failed physical checks · diagnostic only'
+    for a in rows(db,"""SELECT s.build,s.std_cells,count(*) AS corners,min(e.setup_ps) AS setup_ps,
+                               min(e.hold_ps) AS hold_ps
+                        FROM eng_adapter_stream s JOIN eng_adapter_extraction e USING(build)
+                        GROUP BY s.build"""):
+        require(a['corners']==2,'Missing an extracted adapter corner')
+        by_build[a['build']].update(summary_stage='Standalone GDS',layout_cells=a['std_cells'],
+                                    worst_setup_ps=a['setup_ps'],worst_hold_ps=a['hold_ps'])
+    return history
+
+
+def upper_overlay(db,revision='ECO10'):
+    """Check the selected archive and its actual predecessor, including the ECO8 seed layout."""
+    overlay,=rows(db,"""SELECT u.*,a.sha256 AS stored_sha256,b.sha256 AS previous_sha256,
+                       coalesce(p.remaining,l.open_per_channel) AS previous_open,p.endpoints AS previous_endpoints
+                       FROM eng_upper_revision u
+                       JOIN eng_member a ON a.archive=u.archive AND a.path=u.member
+                       LEFT JOIN eng_upper_revision p ON p.revision=u.predecessor
+                       LEFT JOIN eng_candidate_layout l ON l.revision=u.predecessor
+                       JOIN eng_member b ON b.archive=coalesce(p.archive,l.archive)
+                         AND b.path=coalesce(p.member,l.member) WHERE u.revision=?""",revision)
     folder=ROOT/'wiki/evidence'/revision.lower()
     layout,contacts,readback=[json.loads((folder/(name+'.json')).read_text())
                               for name in ('assembly','contacts','independent')]
-    if predecessor=='ECO8':
-        base=db.execute("""SELECT a.sha256,l.open_per_channel FROM eng_candidate_layout l JOIN eng_member a
-                           ON a.archive=l.archive AND a.path=l.member WHERE revision='ECO8'""").fetchone()
-    else:
-        base=db.execute('SELECT sha256,remaining FROM eng_upper_revision WHERE revision=?',(predecessor,)).fetchone()
-    require(base and base[0]==layout['base'] and row[0]==layout['sha256']==readback['sha256']
+    require(overlay['base']==overlay['previous_sha256']==layout['base']
+            and overlay['sha256']==overlay['stored_sha256']==layout['sha256']==readback['sha256']
             and readback['status']=='pass' and readback['unresolved']==0
-            and member=='delivery/'+layout['file'] and layout['channels']==readback['channels']
-            and layout['drawn']==contacts['nets']==readback['upper_drawn']
-            and layout['remaining']==contacts['open_per_channel']==readback['upper_open']
-            and layout['added']==contacts['new']==sum(contacts['new_by_interface'].values())
-            and layout['remaining']+layout['added']==base[1]
-            and layout['drawn']+layout['remaining']==layout['upper_nets']
+            and overlay['member']=='delivery/'+layout['file']
+            and overlay['channels']==layout['channels']==readback['channels']
+            and overlay['drawn']==layout['drawn']==contacts['nets']==readback['upper_drawn']
+            and overlay['endpoints']==contacts['pins']
+            and overlay['added_vias']==readback['overlay_vias']
+            and overlay['remaining']==layout['remaining']==contacts['open_per_channel']==readback['upper_open']
+            and overlay['added']==layout['added']==contacts['new']==sum(contacts['new_by_interface'].values())
+            and layout['remaining']+layout['added']==overlay['previous_open']
+            and layout['drawn']+layout['remaining']==overlay['total']==layout['upper_nets']
             and not layout['fully_routed'] and not layout['signoff'],'Inconsistent upper wiring summary')
     pending={}
-    if revision=='ECO11':
+    if revision!='ECO10':
         residual=json.loads((folder/'residual.json').read_text())
         pending=residual['groups']
         require(residual['sha256']==layout['def_sha256']
                 and residual['remaining']==layout['remaining']==sum(pending.values()),
-                'Mismatched open nets in ECO11')
-    return dict(revision=revision,predecessor=predecessor,base=base[0],previous_open=base[1],
-                archive=archive,member=member,sha256=row[0],channels=layout['channels'],
-                drawn=layout['drawn'],remaining=layout['remaining'],added=layout['added'],pending=pending,
-                interfaces=contacts['new_by_interface'],added_vias=readback['overlay_vias'],
+                'Mismatched open nets in '+revision)
+    degrees=contacts.get('new_by_degree',{})
+    methods=contacts.get('methods',{})
+    if degrees:
+        require(sum(degrees.values())==overlay['added']
+                and sum(int(k)*n for k,n in degrees.items())==contacts['landed']
+                    ==overlay['endpoints']-overlay['previous_endpoints'],
+                'Mismatched terminal counts in '+revision)
+    if methods:
+        require(sum(methods.values())==overlay['added'],'Mismatched routing methods in '+revision)
+    return dict(overlay,pending=pending,interfaces=contacts['new_by_interface'],degrees=degrees,methods=methods,
                 pins=readback['pins'],abstract_types=readback['abstract_types'])
+
+
+def upper_history(db):
+    revisions=db.execute("""SELECT revision FROM eng_upper_revision
+                            ORDER BY CAST(substr(revision,4) AS INTEGER) DESC""")
+    return [upper_overlay(db,revision) for revision, in revisions]
 
 
 def data(db):
     q=lambda s:rows(db,s)
     attempts=q('SELECT * FROM eng_attempt ORDER BY started DESC')
-    prior=upper_overlay(db)
-    latest=upper_overlay(db,'ECO11')
+    overlays=upper_history(db)
+    directories=directory_routes(db)
     return dict(
         versions=q('SELECT v.*,count(f.path) AS files FROM rtl_version v LEFT JOIN rtl_file f ON f.version=v.id GROUP BY v.id ORDER BY label'),
         files=q('SELECT * FROM rtl_file ORDER BY version,path'),
@@ -98,18 +181,37 @@ def data(db):
         assembly=q("SELECT * FROM eng_die_assembly")[0],
         channel=q("SELECT * FROM eng_channel_layout")[0],
         integration=q("SELECT * FROM eng_integration WHERE revision='ECO7'")[0],
-        upperOverlay=latest or prior,
-        previousUpper=prior if latest else None,
+        upperOverlay=overlays[0],
+        earlierUppers=overlays[1:],
+        directoryRoutes=directories,
+        directoryReplay=q('SELECT * FROM eng_directory_replay ORDER BY build,scenario'),
+        directoryController=controller_replays(db),
+        directoryCorners=q('SELECT * FROM eng_directory_corner ORDER BY build,period_ps,corner DESC'),
         parentSynthesis=parent_synthesis(db),
-        adapterExtraction=q('SELECT * FROM eng_adapter_extraction ORDER BY build,corner DESC'),
-        adapterStream=adapter_stream(db),
+        adapterExtraction=q("""SELECT e.*,p.power_warning,p.activity FROM eng_adapter_extraction e
+                               LEFT JOIN eng_parent_power_report p ON p.build=e.build AND p.corner=e.corner
+                               AND p.stage='extracted' ORDER BY e.build,e.corner DESC"""),
+        adapterStreams=adapter_streams(db),
+        adapterTaps=q('SELECT * FROM eng_adapter_tap ORDER BY build'),
+        adapterRules=q('SELECT * FROM eng_adapter_rule ORDER BY build,markers DESC,rule'),
+        adapterTrees=q('SELECT * FROM eng_adapter_tree ORDER BY build,sinks DESC,net'),
+        adapterHolds=q('SELECT * FROM eng_adapter_hold ORDER BY build')
+                     if q("SELECT 1 FROM sqlite_schema WHERE name='eng_adapter_hold'") else [],
+        adapterPaths=q('SELECT * FROM eng_adapter_path ORDER BY experiment,corner DESC,build'),
+        adapterProofs=q('SELECT c.* FROM eng_parent_connectivity c JOIN eng_adapter_stream s USING(build) ORDER BY c.build'),
         checkoutReview=q("SELECT * FROM eng_parent_checkout_review ORDER BY label,capture,path"),
         fpgaImpl=q('SELECT * FROM eng_fpga_implementation ORDER BY job'),
         physicalChanges=q('SELECT * FROM eng_parent_physical_delta ORDER BY build'),
+        physicalRepairs=q("""SELECT r.*,c.signals,c.terminals,c.endpoints_sha256 FROM eng_parent_repair r
+                             JOIN eng_parent_connectivity c USING(build) ORDER BY build"""),
+        spreadRuns=q('SELECT * FROM eng_parent_spread ORDER BY build'),
+        macroTiming=q('SELECT * FROM eng_parent_macro_timing ORDER BY build,master'),
         displacement=q('SELECT * FROM eng_parent_displacement ORDER BY build,stage'),
         parentReview=q('SELECT * FROM eng_parent_review ORDER BY version'),
-        parentRuns=q("""SELECT h.*,l.start_reason,l.in_candidate,l.matched_rtl_baseline
+        parentRuns=q("""SELECT h.*,l.start_reason,l.in_candidate,l.matched_rtl_baseline,
+                              r.reference_run,r.same_rtl,r.same_netlist
                        FROM eng_parent_history h JOIN eng_parent_lineage l USING(build)
+                       LEFT JOIN eng_parent_rerun r USING(build)
                        ORDER BY CAST(substr(h.batch,4) AS INTEGER) DESC,h.batch DESC,h.block,h.arm,h.label"""),
         parentRegressions=q('SELECT * FROM eng_parent_test_history ORDER BY label,command,current'),
         eco11Regressions=q("""SELECT r.*,v.label,p.overhead_cycles,p.bound_cycles
@@ -125,6 +227,7 @@ def data(db):
         retryProbe=json.loads((ROOT/'wiki/evidence/eco10/kv260.json').read_text())
                     if q("SELECT 1 FROM eng_attempt WHERE id='KV-016' AND build='kv260-retry'") else None,
         syncProbe=sync_probe(attempts),
+        hostProbe=host_probe(attempts),
         regionProbe=json.loads((ROOT/'wiki/evidence/eco9/fpga.json').read_text()),
         parentChecks=q('SELECT * FROM eng_parent_check ORDER BY version,test'),
         parentCorners=q("""SELECT e.*,p.power_warning,p.sha256 AS power_sha256
@@ -151,8 +254,7 @@ def data(db):
         endpoints=q("SELECT * FROM eng_p0_path ORDER BY build,corner DESC,mode DESC"),
         die=q("SELECT * FROM eng_die")[0],
         macros=q("SELECT * FROM eng_die_macro ORDER BY cell"),
-        history=q("""SELECT h.*,b.configuration,x.variant,x.digest_kind,x.digest FROM eng_history h
-                   JOIN rtl_build b USING(build) JOIN eng_build x ON x.id=b.build ORDER BY h.build"""),
+        history=build_history(db,directories),
         synthesis=q('SELECT * FROM eng_synthesis ORDER BY version'),
         original=q('''SELECT p.id,p.block,p.stage,p.run,p.impact,p.violations,l.cells,l.macros
                       FROM pnr p LEFT JOIN eng_original_layout l ON p.id=l.target ORDER BY p.block'''),
@@ -189,30 +291,60 @@ def outputs(db):
     summary=q("""SELECT count(*) AS packages,sum(files) AS files,sum(original_bytes) AS raw,
         sum(compressed_bytes) AS compressed FROM eng_storage_summary""")[0]
     lines=['# Engineering status by RTL version','',
+        '[ECO12 parent P&R](ParentECO12.md) · [ECO12 channel and GDS](ChannelECO12.md) · [Directory layouts](DirectoryECO12.md) · [Adapter taps and routing](AdapterECO12.md) · [KV-018 host retry patch](RetryECO12.md)','',
         '[ECO11 parent P&R](ParentECO11.md) · [ECO11 channel and GDS](ChannelECO11.md) · [Synchronized and local synthesis](SynthesisECO11.md) · [Read and write regressions](RegressionECO11.md) · [KV-017 retry failure](RetryECO11.md)','',
         '[ECO10 parent P&R and upper wiring](ParentECO10.md) · [KV-016 host retry](RetryECO10.md) · [Why P&R ran again](ParentECO9.md) · [ECO8 source and run comparison](ParentECO8.md) · [Open the offline release dashboard](../engineering.html) · [Directory and board evidence](DirectoryECO.md) · [Previous channel results](ChannelECO.md) · [P0 history](P0.md) · [Previous timing screen](Retiming.md) · [Earlier die](Closure.md) · [First GDS run](GDS.md) · [Operating guide](Engineering.md) · [SQL queries](../db/engineering_queries.sql)','']
-    overlay=upper_overlay(db,'ECO11') or upper_overlay(db)
+    overlay,*prior=upper_history(db)
     if overlay:
         revision=overlay['revision']
         lines+=['## Current partial GDS','',
-            f"[{revision} upper wiring](Parent{revision}.md) adds {overlay['added']:,} connections per channel to the {overlay['predecessor']} base. "
+            f"[{revision} upper wiring](Channel{revision}.md) adds {overlay['added']:,} connections per channel to the {overlay['predecessor']} base. "
             f"Each of the {overlay['channels']} channels has {overlay['drawn']:,} drawn and "
             f"{overlay['remaining']:,} open upper nets. Read and data remain at CTS. "
             f"[Restore the partial GDS](../engineering.html#archive/{overlay['archive']}) · "
             f"[Inspect the independent readback](evidence/{revision.lower()}/independent.json)",'']
-    adapter=adapter_stream(db)
-    if adapter:
-        lines+=['The [standalone ECO11 adapter](AdapterECO11.md) remains outside the partial die. '
+        lines+=['Earlier partial GDS files · '+' · '.join(
+            f"[{r['revision']}](../engineering.html#archive/{r['archive']})" for r in prior),'']
+    reruns=q("""SELECT count(*) AS total,sum(same_rtl AND same_netlist) AS reused,
+                       count(restart_stage) AS restarted FROM eng_parent_rerun WHERE batch='eco12'""")[0]
+    if reruns['total']:
+        lines+=['## Why P&R ran again','',
+                f"Of {reruns['total']} [ECO12 parent comparisons](ParentECO12.md), "
+                f"{reruns['reused']} reused the reference RTL and mapped netlist. "
+                f"{reruns['restarted']} resumed a saved checkpoint. Each build records the physical recipe, "
+                'reference build and measured change. Only the listed source checkpoints feed the partial die.','']
+    directories=directory_routes(db)
+    lines+=['The [directory layouts](DirectoryECO12.md) are standalone trials. The 900 ps target must '
+            'hold at both corners. The 3000 ps screen uses the same routed wires and leaves the target unchanged. '
+            'Gate replay checks the routed netlist in simulation.','',
+            '| Directory build | Gate matches | Unknowns | Timing at 900 ps | Router DRC | Independent deck markers | GDS |',
+            '|---|---:|---:|---|---:|---:|---|']
+    for r in directories:
+        timing=r['timing'] if r['connected'] and not r['route_drc'] else 'Physical checks failed · diagnostic only'
+        lines.append(f"| [{r['build']}](../engineering.html#build/{r['build']}) | {r['matched']}/{r['replay_cases']} "
+                     f"| {r['unknowns']} | {timing} | {r['route_drc']} | {r['markers']:,} "
+                     f"| [Restore](../engineering.html#archive/{r['archive']}) |")
+    lines.append('')
+    for r in directories:
+        if r['predecessor']:
+            lines+=[f"`{r['build']}` resumed `{r['predecessor']}` at `{r['checkpoint']}` on the same RTL. "
+                    +r['change_summary'],'']
+    for c in controller_replays(db):
+        lines+=[f"Separate zero-delay controller simulation on `{c['build']}` passed "
+                f"{c['passed']}/8 batches, with {c['reads']:,} completed reads over {c['seeds']} seeds. "
+                "This workload adds no FPGA or timing coverage.",'']
+    for adapter in adapter_streams(db):
+        revision=adapter['build'].split('-')[0].upper()
+        lines+=[f"The [standalone {adapter['build']}](Adapter{revision}.md) remains outside the partial die. "
                 f"OpenROAD reported {adapter['router_drc']} router DRC markers. "
                 f"The independent deck flagged {adapter['violations']:,} items, including "
                 f"{adapter['wire_markers']:,} wire markers. "
                 f'Signoff remains open. [Restore the adapter GDS](../engineering.html#archive/{adapter["archive"]})','']
     lines+=[
-        'The version identifies the listed source bytes. The build adds a recipe and artifact. Each attempt has its own outcome. The original IP decisions remain independent. GDS counts exclude fillers and taps. Global routing counts show placed logic after CTS. Slack for those rows is estimated. The snapshot comparison covers shared file paths. A file outside the snapshot can still be verified against its archived build inputs.','',
+        'The version identifies the listed source bytes. The build adds a recipe and artifact. Each attempt has its own outcome. The original IP decisions remain independent. GDS counts exclude fillers and taps. Standalone adapter rows show final standard cells and extracted slack. Global routing counts show placed logic after CTS. Slack for those rows is estimated. The snapshot comparison covers shared file paths. A file outside the snapshot can still be verified against its archived build inputs.','',
         '## Implementations','','| RTL | Build | Block | Stage | Inputs vs captured commit | Cell count | Setup / hold (ps) |',
         '|---|---|---|---|---|---:|---|']
-    for r in q("""SELECT h.*,t.compared_inputs,t.changed_inputs,t.outside_snapshot FROM eng_history h
-                   LEFT JOIN eng_parent_review t ON h.rtl=t.version ORDER BY h.label,h.build"""):
+    for r in sorted(build_history(db,directories),key=lambda row:(row['label'],row['build'])):
         count=r['layout_cells'] or r['placed_logic']
         cells=f"{count:,}" if count else '—'
         comparison=r['inputs_vs_snapshot']
@@ -220,13 +352,20 @@ def outputs(db):
             comparison=(f"{r['changed_inputs']} changed of {r['compared_inputs']} compared"
                         if r['compared_inputs'] else 'No common paths') + f", {r['outside_snapshot']} outside"
         slacks=f"{r['worst_setup_ps']:+.3f} / {r['worst_hold_ps']:+.3f}" if r['worst_setup_ps'] is not None else '—'
-        lines.append(f"| {r['label']} | [{r['build']}](../engineering.html#build/{r['build']}) | {r['block']} | {r['stage']} | {comparison} | {cells} | {slacks} |")
+        stage=r.get('summary_stage',r['stage'])
+        lines.append(f"| {r['label']} | [{r['build']}](../engineering.html#build/{r['build']}) | {r['block']} | {stage} | {comparison} | {cells} | {slacks} |")
     lines+=['','## Changes and review','','| Change | Target | Passed | Failed | Open | Review |','|---|---|---:|---:|---:|---|']
     for r in q('SELECT * FROM eng_review ORDER BY eco'):
         lines.append(f"| [{r['eco']}](../engineering.html#eco/{r['eco']}) | {r['build']} | {r['passed']} | {r['failed']} | {r['pending']} | {r['status']} |")
     attempts=q('SELECT * FROM eng_attempt ORDER BY started')
     sync=sync_probe(attempts)
+    host=host_probe(attempts)
     lines+=['','## Regression attempts','']
+    if host:
+        lines+=[f"**[KV-018 passed on the patched host retry plane](RetryECO12.md).** The KV260 matched "
+                f"the KV-016 reference on all {host['seeds']} seeds, correcting {host['recovered']} KV-017 "
+                f"responses and preserving the other {host['preserved']}. Device retry, data freshness "
+                "and full-channel behavior remain open.",'']
     if sync:
         lines+=[f"**KV-017 failed N30 on synchronized RTL.** The KV260 returned the wrong retry level "
                 f"for {sync['n30_failures']} of {sync['seeds']} seeds. The replay matched the simulation "
@@ -235,7 +374,8 @@ def outputs(db):
     for r in attempts:
         log=f"[log](../{r['log_path']})" if r['log_path'] else r['notes']
         job={'KV-014':'evidence/eco8/kv260.json','KV-015':'evidence/eco9/kv260.json',
-             'KV-016':'evidence/eco10/kv260.json','KV-017':'evidence/eco11/kv260.json'}.get(r['id']) or f"../engineering/records/jobs/{r['id']}/job.json"
+             'KV-016':'evidence/eco10/kv260.json','KV-017':'evidence/eco11/kv260.json',
+             'KV-018':'evidence/eco12/kv260.json'}.get(r['id']) or f"../engineering/records/jobs/{r['id']}/job.json"
         lines.append(f"| [{r['id']}]({job}) | {r['build']} | {r['outcome']} | {r['restored'] or 'No receipt'} | {log} |")
     lines+=['','## Coverage','','The combined directory and plane ran under Verilator with 512 shared seeds. Counts refer to instrumented points. Activation records assertion prerequisites.','']
     for r in q('SELECT * FROM eng_coverage ORDER BY metric'):

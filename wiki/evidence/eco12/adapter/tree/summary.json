@@ -1,0 +1,479 @@
+{
+  "baseline": "eco12-adapter-tap",
+  "build": "eco12-adapter-tree",
+  "control": "rst_n",
+  "estimated": {
+    "FF": {
+      "electrical": 4,
+      "hold_ps": -20.982,
+      "hold_tns_ps": -627.238,
+      "io_latency_ps": 375.0,
+      "normalized_sdc": "ff6361bc913b80754a0ec337ec2e4143d656f7feef6de6699c2688d7b58de4dd",
+      "power_mw": 89.9,
+      "power_warning": "STA-2402",
+      "setup_ps": -186.312,
+      "setup_tns_ps": -13256.108,
+      "timing_met": false,
+      "worst": {
+        "max": {
+          "asynchronous_ps": 346.827,
+          "end": "_116344_",
+          "group": "clk",
+          "start": "r_pl_data[2018]"
+        },
+        "min": {
+          "asynchronous_ps": 77.94,
+          "end": "_116497_",
+          "group": "clk",
+          "start": "r_pl_cfg_vld"
+        }
+      }
+    },
+    "SS": {
+      "electrical": 61,
+      "hold_ps": -263.207,
+      "hold_tns_ps": -624451.938,
+      "io_latency_ps": 375.0,
+      "normalized_sdc": "ff6361bc913b80754a0ec337ec2e4143d656f7feef6de6699c2688d7b58de4dd",
+      "power_mw": 74.8,
+      "power_warning": "STA-2402",
+      "setup_ps": -682.818,
+      "setup_tns_ps": -869314.25,
+      "timing_met": false,
+      "worst": {
+        "max": {
+          "asynchronous_ps": 341.596,
+          "end": "u_retry.m.col[15].u_ram",
+          "group": "clk",
+          "start": "_108430_"
+        },
+        "min": {
+          "asynchronous_ps": -92.255,
+          "end": "_116497_",
+          "group": "clk",
+          "start": "r_pl_cfg_vld"
+        }
+      }
+    }
+  },
+  "extracted": {
+    "FF": {
+      "electrical": 5,
+      "hold_ps": -34.352,
+      "hold_tns_ps": -41885.914,
+      "io_latency_ps": 375.0,
+      "normalized_sdc": "ff6361bc913b80754a0ec337ec2e4143d656f7feef6de6699c2688d7b58de4dd",
+      "power_mw": 89.7,
+      "power_warning": "STA-2402",
+      "routed": 1,
+      "setup_ps": -268.877,
+      "setup_tns_ps": -13740.258,
+      "timing_met": false,
+      "vdd": "OK",
+      "vss": "OK",
+      "worst": {
+        "max": {
+          "asynchronous_ps": 281.38,
+          "end": "_116344_",
+          "group": "clk",
+          "start": "r_pl_data[2018]"
+        },
+        "min": {
+          "asynchronous_ps": 140.127,
+          "end": "pl_data[1538]",
+          "group": "io",
+          "start": "_115810_"
+        }
+      }
+    },
+    "SS": {
+      "electrical": 267,
+      "hold_ps": -177.647,
+      "hold_tns_ps": -255494.141,
+      "io_latency_ps": 375.0,
+      "normalized_sdc": "ff6361bc913b80754a0ec337ec2e4143d656f7feef6de6699c2688d7b58de4dd",
+      "power_mw": 74.7,
+      "power_warning": "STA-2402",
+      "routed": 1,
+      "setup_ps": -746.936,
+      "setup_tns_ps": -738895.938,
+      "timing_met": false,
+      "vdd": "OK",
+      "vss": "OK",
+      "worst": {
+        "max": {
+          "asynchronous_ps": 251.822,
+          "end": "u_retry.m.col[15].u_ram",
+          "group": "clk",
+          "start": "_108430_"
+        },
+        "min": {
+          "asynchronous_ps": -1.547,
+          "end": "_116497_",
+          "group": "clk",
+          "start": "r_pl_cfg_vld"
+        }
+      }
+    }
+  },
+  "fanout": 657,
+  "focus": {
+    "tap": {
+      "FF": {
+        "buffer_delay_ps": 1152.32,
+        "buffers": 34,
+        "odb": "975cd22c1728b29bcee64f9d7741f9c8cef8de8a325b4a45dea189964dcd8532",
+        "slack_ps": -404.144,
+        "spef": "f709ff73e4ddfdcef020fe193c3f193d4411e750110254d212052da5a9b1c665"
+      },
+      "SS": {
+        "buffer_delay_ps": 2516.708,
+        "buffers": 34,
+        "odb": "975cd22c1728b29bcee64f9d7741f9c8cef8de8a325b4a45dea189964dcd8532",
+        "slack_ps": -1940.369,
+        "spef": "78fff92bf89b19c52efad09136dad553fca5d531865e83f275e39568f5b9e847"
+      }
+    },
+    "tree": {
+      "FF": {
+        "buffer_delay_ps": 272.1,
+        "buffers": 9,
+        "odb": "03cf4f23ee4945442b318723fb0591376298eebeddeb6eecf793a32e8ed5939b",
+        "slack_ps": 486.768,
+        "spef": "fc397d1407d0d0211e0e105e39e23b6861f6f249569278be11b2ee6094509275"
+      },
+      "SS": {
+        "buffer_delay_ps": 535.639,
+        "buffers": 9,
+        "odb": "03cf4f23ee4945442b318723fb0591376298eebeddeb6eecf793a32e8ed5939b",
+        "slack_ps": 64.963,
+        "spef": "cc9014b7a91c26de692e8ae8bc93a7c310e23bdbad67342f7e3186e77b1be44e"
+      }
+    }
+  },
+  "geometry_items": 38372,
+  "nets": 78271,
+  "overflow": 0,
+  "recipe": {
+    "arm": "tree",
+    "cluster": 12,
+    "density": "0.50",
+    "extra_iterations": 6,
+    "fill_after_route": true,
+    "halo_um": 0.54,
+    "master": "TAPCELL_ASAP7_75t_R",
+    "tap_distance_um": 20,
+    "threads": 6,
+    "threshold": 180
+  },
+  "restart": {
+    "archive": "gds-eco12-adapter",
+    "archive_sha256": "1dbfc86e1cd431c3a0db4f1844af62a19501bdf249228d5f3e3c2f38e3cfd88a",
+    "layout_def": "7786daddf7259d04c87d9c9d9db176f019379f952ed2e113cf41d560cd3b3fbe",
+    "odb": "a7de9dffa16d96976f2fe664767afda14baa92248d47e65381bde97011a29b44",
+    "stage": "placed"
+  },
+  "router_drc": [
+    22048,
+    2597,
+    1458,
+    23,
+    4,
+    3,
+    3,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+  ],
+  "router_report": "violation type: Metal Spacing\n\tsrcs: inst:u_retry.m.col\\[9\\].u_ram net:ram_wdata[1175]\n\tbbox = (235.3720, 54.9120) - (235.4400, 54.9360) on Layer M4\n",
+  "source": {
+    "check.log": "f95d5f7b93560df826fca10da842158b34840bcc74dbd134b99ad2d31c0b145f",
+    "check/archive.py": "ee8f1c490bc7edba9f1dbd431b0472fd5ed5c4b352c2a3193e8ec6e6368a678f",
+    "check/audit.json": "f91e32e9ac038f856b559440a1f04c327f5ef36d5699c5dbba707b32aca4c72f",
+    "check/eco11-deck.json": "a073105a3ee39b089432257bd4837aaa5e2282eb6fee384d7eb422beeb65f305",
+    "check/eco11.json": "96974fb206b1c8948c4045728067a7e53f1b1ddf08f83ac3d59f0e8a93f52a1e",
+    "check/ports.json": "a053e01c6b6b140ec3b2a192492c25574454ceedf58a0f9e09bfe084c6ccfde0",
+    "check/run.sh": "f319ca0eee42db288cc84f5358009b3ccd6a9391de01c5c4aeb7b1341ca74262",
+    "check/stream.py": "24ed2715a72cefead976d906f8f8edd885a132f29871fdea515000db7df366d2",
+    "checks.sha256": "5d106178b63484abbd3d0fe5d21897ce520d1a59bc6d4530bb8cbbe87c80f49d",
+    "extra.log": "2ee075bd9189e86884a4b86fb9dfe7ff8c6013d516d4c91d2e9cf909ccd98646",
+    "extra.sh": "d90c1ebff1f4f54a4055637069a4ee84e7f4742a56b5f74039b3cdc7985da3f0",
+    "focus.tcl": "42846ece086574504f8179d1373a597743e1b7aa267dc494394fc142f0ed33c4",
+    "go.sh": "e7192c282a93581f2b3f8ea88e5ccb89586ca9f5a9d6b93e4a7266d62a084202",
+    "inputs.sha256": "131254e57bd2081860f4328683aa57586d3a9547f4bc6936c6204bfd470787eb",
+    "kit/asap7_drc.py": "82bfbbb72fd1f7dd447dcbb6fbcf162f16708d41d16110f6e25dadd93e15a6cd",
+    "kit/ucie_adapter_wrap.lef": "02b7c58e35d91fc2e2b6e4cd44d65f590e96c22ab94888ec074125573586cd6c",
+    "launch.log": "f05af8bccd5eca6328c47bea00259a5c34c593f51819316f6afc2270a6ec1863",
+    "layout/checked.sha256": "06ae6c0c2bd6c2d6dfe16efc25e696f33bdb1c272323ac3d848b4e184be7448c",
+    "layout/checker.sha256": "a2f94c3d4ce14a7b17f0900007db6ddfb259d8902f9f76e050c48e12f9af9253",
+    "layout/connect.json": "153d08df9699b4443ce47e4df870f4e44f40432cdb0706521c0b03bfbd701f90",
+    "layout/connect.log": "10f37e5a0fab4a1e8867c4904fe80403ccfdfbb170c9763b12ad31e6c72f1222",
+    "layout/connect.rc": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "layout/deck.json": "f9402ee98a183aecf6be9aa4037aebc587d58a2d9a394bff48faf1cc8a0e9648",
+    "layout/deck.log": "54d1454d1cba52430654ca543c7a101f201a52a275497fae9f00e3af97eb8c66",
+    "layout/deck.lyrdb.gz": "87a8693bda188cbf39fb75e3383d9e1fa6c17e7d6440959e93bf35f6a2d5f29c",
+    "layout/deck.rc": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "layout/focus/tap/FF/focus.rpt": "fc7e1f73f7bab3baab432a8250e4e1a332d83965cd50094ab336f2697d138beb",
+    "layout/focus/tap/FF/run.log": "1b19f1d75db1afd7505a941d5a2d228e5a8ef8fb98ecdffc36f4623d6060faea",
+    "layout/focus/tap/SS/focus.rpt": "7cc247b496639cd2a6c30bce65bdec5b27962ddc5080f64e7b2dff2293d7f587",
+    "layout/focus/tap/SS/run.log": "7761043ff1027f4d47b6bc5cab91e25e3eaed4990fe66305b8488ba0e57b21f8",
+    "layout/focus/tree/FF/focus.rpt": "d38a82b5706b42dfa30f105005d9d3efb7499275644ab777c374b9e745560f12",
+    "layout/focus/tree/FF/run.log": "036091e873d915ed79645e01c83a74d6c8b550e0bec7bbb2c737680ee5c433a8",
+    "layout/focus/tree/SS/focus.rpt": "2c65bff3689d825465b8ac417e7e6e7de7206e5fba95e7b3fb7b1600e1478d5d",
+    "layout/focus/tree/SS/run.log": "98613eace3a9971bcc37720ed2e34a3f95e8adf8cf9cf04c05ebe492a3fd2180",
+    "layout/stream.json": "8c55588fdc350f748209f337674efca34cdb62823c6e9f16993aa97c9ba174b7",
+    "layout/stream.log": "b713964e9bafc5c3d720ee381829269cb423b53de4a03246679185c8d3c90425",
+    "layout/terminal-proof.json": "e8ab2a5f0f8b4367e3f2dbf36ee6996399f0763740adeb4b108beb16b227a4fb",
+    "layout/ucie_adapter_wrap_ECO12_tree.gds.gz": "7e0b84d0a55a49b8eb4c6b2cb071f8ed48cebe39eed42ba0958fbc480fb7f3a3",
+    "pack.py": "8767c556d72baa70b87a470bf626bc2809721e68469da7e9ec4261108026aeb5",
+    "platform.sha256": "9060c567d15007ead93827c4f9073714aabd2ce26f8a2c080e61cc6b5209c365",
+    "recipe/fan.tcl": "ee7ec3d209a8f99355a2cba2cf81b3084f4c4463e819c4a030243a489e1d3c6f",
+    "recipe/proof.py": "abf33ac28c1e7945e993a2e57a48e022d1cd66a73c737dba27ed7b681d9e1e7e",
+    "recipe/run.tcl": "a6d2056162d716e8f129bc81216f3c2934b7afa3006aadb2c9de15f924ebd14c",
+    "reconcile.py": "0e59cfdf860b5589e8e6a499eac230a33392d3c5ce389ff36592bb6900be8366",
+    "restart.sha256": "1dbf685114ae5591ccc0f03f2964d11148d6d2b86648b76364522f44e55433fc",
+    "results.sha256": "d3a7cf2048888f15db70b807d02bd6f159b30c844ebec829ce5a7ab357b8227e",
+    "run/applied.sdc": "fb7492252fab115c0c1cf2ff38f5debe79d5aa61e13cb08f35adf05256a03706",
+    "run/branched.def": "0286c1e770f126d6d3cd970e0a04cb3388733cf2aa32b85654026ea6762402a5",
+    "run/branched.odb": "30e7478ab78a9144c089247aca3f255364f491d7d5e669470b35b0e0bb710bed",
+    "run/branched.v": "47249580b6f598007cbd6aa093c392006b7d179d4ef2c8ba6c0105a0446b7ae3",
+    "run/cts.def": "19537dc5ceb1e396b73394d9a83bced1aebabecabcf84329d652e6e850d496c2",
+    "run/cts.odb": "5a695e29be949f6955a474b821f3378a70cc6bc9c734895a0408eafb886b8368",
+    "run/detail/applied.sdc": "8e19d834d0bf45f493949ff2307ae6ed35256076a7f5ac59259c97a5a5af14f1",
+    "run/detail/drc.rpt": "72f105479fd2bb54029fa893ae379b8e580db9b5cf6998cbe826977810b7b737",
+    "run/detail/electrical.rpt": "7b074d61265f03c4f8f5380495faded24c62256984dc5c3f492ee48496fc2385",
+    "run/detail/hold.rpt": "f3aaf2850a9e4d2e2e48147bc7c7f951bc0bde77700c34e77439a70ee0eac580",
+    "run/detail/paths-max.rpt": "882e1a38cc731f011bc5fef84aea18eb60293d14457154253a24ed6962ed3951",
+    "run/detail/paths-min.rpt": "7a5c5a1684e44ab671050bfdf76a5c6124a0d136f2086cf24a28ff03c0c38b34",
+    "run/detail/power.rpt": "363a60b418a9c89a192b5db1e0e8b6a6da7b0e269b181036609fd4ce4d0a062d",
+    "run/detail/prefill.def": "7fc8e6803bb1bb7d15c87c65be3ba7d60cb828d723e6e6cc21ef33720db4e6df",
+    "run/detail/prefill.odb": "d1f8ba8e23c3ae112860742ecb15134fc08014ef16a3ed61895c75a92fcf8b72",
+    "run/detail/routed.def": "c059fe99475ed38304eaaf953ced8a19bf60add93776aebf78107df67a222ec1",
+    "run/detail/routed.odb": "03cf4f23ee4945442b318723fb0591376298eebeddeb6eecf793a32e8ed5939b",
+    "run/detail/routed.spef": "cc9014b7a91c26de692e8ae8bc93a7c310e23bdbad67342f7e3186e77b1be44e",
+    "run/detail/routed.v": "5ca01449af061017a3676fec32df25149429d51d51e4b67119ca6eb780a05f72",
+    "run/detail/run.log": "c0ac3c388d72d9adb7b1cb9246617dfadd8b2e7583e21b03e812b4f5aec3a871",
+    "run/detail/run.rc": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "run/detail/setup.rpt": "e5532f6e231d0d27d327e94ec5f0b160e4711272aba630795673ef80136a7349",
+    "run/fast/applied.sdc": "e834d073ae3b48fbc76c8332059627f3b55ef41763cdaf99df069f9938f0e8cf",
+    "run/fast/electrical.rpt": "08c6b0566062cb975e501f12315233f3a005967c14902b7e04348dbc5fdc5fa3",
+    "run/fast/hold.rpt": "90a6d59b5ec534d9ada5f8d7d94821d7acf8e700725b3f6c5f567afcfbb6513b",
+    "run/fast/paths-max.rpt": "316800dc91b7337bb2639d52c926c90bf8e985867f9eb2af9ae42ca8b0d4b369",
+    "run/fast/paths-min.rpt": "0373d2583ae88b5d8b575893ced3144518b4e152cde044f4b49e8d3f73306b13",
+    "run/fast/power.rpt": "2b4ab6f61fab14df226cf539f71813e0bcc024eab3616eefe05a40d27e3e72c3",
+    "run/fast/routed.spef": "fc397d1407d0d0211e0e105e39e23b6861f6f249569278be11b2ee6094509275",
+    "run/fast/run.log": "3fe98e030a2df1cf52c82db825ac3e60037976c4b6fda32aeaeb2f376a840d59",
+    "run/fast/run.rc": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "run/fast/setup.rpt": "cde65569a2a20e797426aca6af84b3576a817f16f5d654ae015173b46cfce2c9",
+    "run/ff/applied.sdc": "eaf33877252a3699ad2a1556b7f567a7762c2fde004b49d7049672283bd70e38",
+    "run/ff/electrical.rpt": "106310b23c8136730b94b340de8378d282fddc5bda35f95fe86ef8df5b287f2a",
+    "run/ff/hold.rpt": "3472b63f21543c2e04a6155c2e6fdeb39a7cf022e8f35842866e8f4d7c034cef",
+    "run/ff/paths-max.rpt": "d1d23dce03f708778d4de8b3cca77a725271374f3a0e7b2a9228b77fb5f50e96",
+    "run/ff/paths-min.rpt": "60ead2d84200fe606d70a9968c0c4fd0e4c6644e37e7942f528e8d25429c73c4",
+    "run/ff/power.rpt": "70aa1f58dcf32e51facb43744a14cfa8e454dcbbacd3de615c26814859bdeea1",
+    "run/ff/run.log": "3b7326819e77f89821ca4486aa698b8e8174125f0950589b939953c79a8dd8da",
+    "run/ff/run.rc": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "run/ff/setup.rpt": "3b5165186898051e0ee44d43b4e66ac5bc9dd3545eda836b8fa3dc0f0622d628",
+    "run/global-electrical.rpt": "f222b57ad2de0f7c30fe03b9b44c882c6b63dcf2a0563b147665ddb5750f6c1b",
+    "run/global-hold.rpt": "d2c839cf67d58cd4b876feebb8fc52e5aa146629ff9f139b8b252e57823c3d1b",
+    "run/global-setup.rpt": "12166b97e2034cab0eceecc1ca1443a2cd5efa04ad405454ee1657b33b01901f",
+    "run/guides.def": "f7268e0b426748569d6cbb64e1474e80f778345ecb6cd29acb1ea3a5356846da",
+    "run/guides.odb": "859e087f0c40ed6f15a42d31a5573dc97e98cbdcc118d91ff88352e65d7aa7cd",
+    "run/openroad.txt": "6cffda0e750edc0d2d7280a08bae5a5fedabf162bdf15cd0d6ebba64064c2798",
+    "run/paths-max.rpt": "52a6bc9fd3814e6ead4eb2ddccbf51d9e08ec1122084ca4e0d9dfce5f9efcdba",
+    "run/paths-min.rpt": "eb6da944f2395938fa0179153fdf0980cfb6e1ab25269779cf3aab388794efbb",
+    "run/placed.def": "7786daddf7259d04c87d9c9d9db176f019379f952ed2e113cf41d560cd3b3fbe",
+    "run/placed.odb": "a7de9dffa16d96976f2fe664767afda14baa92248d47e65381bde97011a29b44",
+    "run/power.rpt": "887051377b5df80582cb2da3d8ec5fc13a6b3b0808fc554f5b2183ef38369c41",
+    "run/proof.json": "b3035120bbb18f9ddfd67c38f8b8ae46de2ceea4eca0a8bcf19a19453b410853",
+    "run/repaired.def": "8101ad1d2dd0d0cf6221eef6938feaa9453217b90a8745ab6c86de3d1ce04cbb",
+    "run/repaired.odb": "564591e6522e533d56e0e4756d0e44cd7e8ef11c1e540c6c9da11f5f01df437b",
+    "run/route.guide": "c720e21fac0dd8aaf4cb7cb235c48d156ed31a8fa9a205d934542e7b9d248f2a",
+    "run/run.log": "2f20cb3abb4391b3b172f875276f5409af3229a2ccc41df6da7d55caf257131e",
+    "run/run.rc": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "stage/checks/connect.py": "d54b713c9e3482d81008adc70de2932a2960a3e60139113d0aa1ca0ea7232408",
+    "stage/checks/drc_asap7.py": "7d5e91b39004e6060c84e3811197917d6a031ab3ad6a7ac6d78c23b6992c1884",
+    "stage/checks/drc_own.py": "2e5136d761ade117eddfe8a8aae900e6bf8e1db5921142feaa5429e576a3b7d2",
+    "stage/checks/mdrc.cpp": "b2ac7e4ff4a7197dd14b13592240e78878cf84ee6a43eea43900c45e22984da3",
+    "stage/checks/mdrc.py": "f1cb5a8657360214dca283ced5ade57d1d214493c63fdb9a8cb196dddd386d52",
+    "variants/common/hbf_dat.sdc": "cdb7b9b7cbae336b73c668072f16fc13622d46de1f9f4b6439fe3cb9b22a727c",
+    "variants/common/hbf_dat_place.txt": "5c97ee3f7ad02c740a719adf53607e40429ef5143131857ed1f78029ff194c09",
+    "variants/common/hbf_rd_core.sdc": "d97a1f49af82555aa3686be874703251d51f5ad05a9454c991a55dd6f272f387",
+    "variants/common/hbf_rd_core_place.txt": "21de777250e1e21d74fedcb460c70cd97cf9c5f210400d79c8f9483dcb14ba87",
+    "variants/common/hbf_wr_cores.sdc": "e864fae537b5077137502f361fd6f21de2cf37d79e8f3593afe47489eb30ba64",
+    "variants/common/pdn.tcl": "699ebc98d6e95fe87679eb97046b6391c69368891fdbfe86860da75a4c450055",
+    "variants/common/pdn_post.tcl": "335904a8e14197d3f68d072b6f83c5988731084cba12e7bad988286c96b91e52",
+    "variants/common/strap_ends.tcl": "34f64fdc7671508bc695e503299b4a783d6025155996d3f585ecce5302ab59e5",
+    "variants/common/tracks.tcl": "e0ca0dda90e1a419f6eaa3f603bebfc41afde9cd4c82f5507ba6de1374a16bf4",
+    "variants/common/ucie_adapter_wrap.sdc": "562054a75897ee3a1fd49ae2af1b020352152597aff0df234142b8068a837de8",
+    "variants/syncadapter/interface.json": "1e3c4e775a4a3638446096d93603416d7b7ef40c4362bf5c5059b442086dd199",
+    "variants/syncadapter/locked.v": "0c433a5e43e61360d2aab9456383f40520487c8169e08450e3668c6cfba4d0af",
+    "variants/syncadapter/models/ram2p_64x127.lef": "589caebaeb20cf34b9f03de7f1f6e64ea72f9cdac4cb3028ebfed90fb9d9df7a",
+    "variants/syncadapter/models/ram2p_64x127_FF.lib": "aa99cfa8b96b3cedd8f2842ed2d49511fc8262b9c93e28fed9901cb7214e55d3",
+    "variants/syncadapter/models/ram2p_64x127_SS.lib": "9face645d612e9869b889ddc117276a464b2657698322dd8b316ddfb9f921ed0",
+    "variants/syncadapter/pins.tcl": "f2856b0caed8b65309746980727045edce0661180842e4c194b79a6017e9be4a",
+    "variants/syncadapter/placement.tcl": "c09011dd3198c9ab60bb4adf2801be5d469de2f6499dc0be36d7c6b487549d14",
+    "variants/syncadapter/rtl.json": "f5acd6281fe052553e6ebf43d510415017f301aca0c83362bb60ba863b7ef899",
+    "variants/syncadapter/vars.tcl": "9e5be796cfd6e01ab0306f3971ea7217acbaac9f8ac34bfe6cd0d112792548d1"
+  },
+  "steps": {
+    "branched": {
+      "epoch": 1798730096,
+      "instances": 72475
+    },
+    "cts": {
+      "epoch": 1798730106,
+      "instances": 78327
+    },
+    "guides": {
+      "epoch": 1798730119,
+      "instances": 78327
+    },
+    "prefill": {
+      "epoch": 1798730394,
+      "instances": 78327
+    },
+    "repaired": {
+      "epoch": 1798730103,
+      "instances": 77337
+    },
+    "routed": {
+      "epoch": 1798730401,
+      "instances": 689093
+    }
+  },
+  "taps": 6173,
+  "tool": "26Q4-5064-g53b84b1bfd",
+  "trees": {
+    "_000063_": {
+      "buffers": 407,
+      "bypass": 1,
+      "sinks": 2047
+    },
+    "_000075_": {
+      "buffers": 36,
+      "bypass": 0,
+      "sinks": 248
+    },
+    "_000078_": {
+      "buffers": 35,
+      "bypass": 0,
+      "sinks": 258
+    },
+    "_000079_": {
+      "buffers": 31,
+      "bypass": 0,
+      "sinks": 258
+    },
+    "_000080_": {
+      "buffers": 31,
+      "bypass": 0,
+      "sinks": 258
+    },
+    "_000081_": {
+      "buffers": 31,
+      "bypass": 0,
+      "sinks": 258
+    },
+    "_000086_": {
+      "buffers": 31,
+      "bypass": 0,
+      "sinks": 258
+    },
+    "_000087_": {
+      "buffers": 31,
+      "bypass": 0,
+      "sinks": 258
+    },
+    "_000088_": {
+      "buffers": 31,
+      "bypass": 0,
+      "sinks": 258
+    },
+    "_000089_": {
+      "buffers": 31,
+      "bypass": 0,
+      "sinks": 258
+    },
+    "_000090_": {
+      "buffers": 31,
+      "bypass": 0,
+      "sinks": 258
+    },
+    "_000091_": {
+      "buffers": 31,
+      "bypass": 0,
+      "sinks": 258
+    },
+    "_000094_": {
+      "buffers": 539,
+      "bypass": 0,
+      "sinks": 4148
+    },
+    "_009112_": {
+      "buffers": 432,
+      "bypass": 2,
+      "sinks": 2017
+    },
+    "_009131_": {
+      "buffers": 31,
+      "bypass": 0,
+      "sinks": 258
+    },
+    "_009135_": {
+      "buffers": 31,
+      "bypass": 0,
+      "sinks": 258
+    },
+    "_009136_": {
+      "buffers": 31,
+      "bypass": 0,
+      "sinks": 258
+    },
+    "_009137_": {
+      "buffers": 31,
+      "bypass": 0,
+      "sinks": 258
+    },
+    "_009138_": {
+      "buffers": 31,
+      "bypass": 0,
+      "sinks": 258
+    },
+    "_030861_": {
+      "buffers": 531,
+      "bypass": 0,
+      "sinks": 4013
+    },
+    "_035002_": {
+      "buffers": 531,
+      "bypass": 0,
+      "sinks": 4083
+    },
+    "_040236_": {
+      "buffers": 531,
+      "bypass": 0,
+      "sinks": 4083
+    },
+    "pl_trdy": {
+      "buffers": 422,
+      "bypass": 0,
+      "sinks": 2005
+    },
+    "rst_n": {
+      "buffers": 122,
+      "bypass": 0,
+      "sinks": 657
+    }
+  },
+  "wire_um": 939330
+}

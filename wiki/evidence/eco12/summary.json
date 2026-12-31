@@ -1,0 +1,206 @@
+{
+  "added_vias": 25849,
+  "additional": 6517,
+  "additional_segments": {
+    "M2": 6984,
+    "M3": 7060,
+    "M4": 6175,
+    "M5": 5369
+  },
+  "additional_wire_length_um": 577556.808,
+  "additions_sha256": "2a3de9a702ded05f3b1af5170647f70e7b247b874a0390a0828b3f1c03371314",
+  "by_interface": {
+    "standard cell to PIN": 1636,
+    "standard cell to standard cell": 261,
+    "standard cell to u_adapter": 181,
+    "standard cell to u_channel.u_blk": 143,
+    "standard cell to u_channel.u_boot": 40,
+    "standard cell to u_channel.u_ctl": 573,
+    "standard cell to u_channel.u_dat": 2182,
+    "standard cell to u_channel.u_mgt": 279,
+    "standard cell to u_channel.u_rd": 1061,
+    "standard cell to u_channel.u_route": 56,
+    "standard cell to u_link": 105
+  },
+  "checks": {
+    "19": {
+      "existing_markers": 0,
+      "extra_dbu2": 0,
+      "intended_pin_overlap_dbu2": 42945408,
+      "macro_halo_dbu2": 0,
+      "macro_intrusion_dbu2": 0,
+      "missing_dbu2": 0,
+      "overlap_dbu2": 0,
+      "overlap_original_def_dbu2": 0,
+      "pieces": 6778,
+      "self_markers": 0,
+      "spacing_nm": 18
+    },
+    "20": {
+      "area_markers": 0,
+      "existing_markers": 0,
+      "extra_dbu2": 0,
+      "macro_halo_dbu2": 0,
+      "macro_intrusion_dbu2": 0,
+      "missing_dbu2": 0,
+      "overlap_dbu2": 0,
+      "overlap_original_def_dbu2": 0,
+      "pieces": 6984,
+      "self_markers": 0,
+      "spacing_nm": 18
+    },
+    "21": {
+      "existing_markers": 0,
+      "extra_dbu2": 0,
+      "macro_halo_dbu2": 0,
+      "macro_intrusion_dbu2": 0,
+      "missing_dbu2": 0,
+      "overlap_dbu2": 0,
+      "overlap_original_def_dbu2": 0,
+      "pieces": 6778,
+      "self_markers": 0,
+      "spacing_nm": 18
+    },
+    "25": {
+      "existing_markers": 0,
+      "extra_dbu2": 0,
+      "macro_halo_dbu2": 0,
+      "macro_intrusion_dbu2": 0,
+      "missing_dbu2": 0,
+      "overlap_dbu2": 0,
+      "overlap_original_def_dbu2": 0,
+      "pieces": 7190,
+      "self_markers": 0,
+      "spacing_nm": 18
+    },
+    "30": {
+      "area_markers": 0,
+      "existing_markers": 0,
+      "extra_dbu2": 0,
+      "macro_halo_dbu2": 0,
+      "macro_intrusion_dbu2": 0,
+      "missing_dbu2": 0,
+      "overlap_dbu2": 0,
+      "overlap_original_def_dbu2": 0,
+      "pieces": 7060,
+      "self_markers": 0,
+      "spacing_nm": 18
+    },
+    "35": {
+      "existing_markers": 0,
+      "extra_dbu2": 0,
+      "macro_halo_dbu2": 0,
+      "macro_intrusion_dbu2": 0,
+      "missing_dbu2": 0,
+      "overlap_dbu2": 0,
+      "overlap_original_def_dbu2": 0,
+      "pieces": 6512,
+      "self_markers": 0,
+      "spacing_nm": 34
+    },
+    "40": {
+      "area_markers": 0,
+      "existing_markers": 0,
+      "extra_dbu2": 0,
+      "macro_halo_dbu2": 0,
+      "macro_intrusion_dbu2": 0,
+      "missing_dbu2": 0,
+      "overlap_dbu2": 0,
+      "overlap_original_def_dbu2": 0,
+      "pieces": 6175,
+      "self_markers": 0,
+      "spacing_nm": 24
+    },
+    "45": {
+      "existing_markers": 0,
+      "extra_dbu2": 0,
+      "macro_halo_dbu2": 0,
+      "macro_intrusion_dbu2": 0,
+      "missing_dbu2": 0,
+      "overlap_dbu2": 0,
+      "overlap_original_def_dbu2": 0,
+      "pieces": 5369,
+      "self_markers": 0,
+      "spacing_nm": 34
+    },
+    "50": {
+      "area_markers": 0,
+      "existing_markers": 0,
+      "extra_dbu2": 0,
+      "macro_halo_dbu2": 0,
+      "macro_intrusion_dbu2": 0,
+      "missing_dbu2": 0,
+      "overlap_dbu2": 0,
+      "overlap_original_def_dbu2": 0,
+      "pieces": 5369,
+      "self_markers": 0,
+      "spacing_nm": 24,
+      "wide_rail_markers": 0
+    }
+  },
+  "drawn": 41061,
+  "endpoint_checks": 13034,
+  "existing": 34544,
+  "path_segments": {
+    "2": 330,
+    "3": 386,
+    "4": 5346,
+    "5": 344,
+    "6": 111
+  },
+  "prior_via12_arrays": 13001,
+  "remaining": 12947,
+  "restores_exact_def": true,
+  "scope": "Frozen channel DEF. M1 contacts within named LEF pins and GDS master metal. Macro and I/O contacts checked against routing abstracts and independent pin records. Existing power arrays matched by instance and strip keepout. Full process DRC, LVS, extraction and timing remain separate.",
+  "sequences": {
+    "M2 M3": 330,
+    "M2 M3 M2 M3": 12,
+    "M2 M3 M2 M3 M4": 83,
+    "M2 M3 M2 M3 M4 M5": 111,
+    "M2 M3 M4": 386,
+    "M2 M3 M4 M3": 76,
+    "M2 M3 M4 M3 M2": 261,
+    "M2 M3 M4 M5": 5258
+  },
+  "sha256": "12aba2f706176259e38b72d42490be7f310d039c0f706fac63adfcfbb9ee246e",
+  "source_def": "078a0b7c8ca8bab2f42bea7044cf3e1d29b175d1f12009ce4cc85926c106779b",
+  "supplemental_tips": {
+    "20": {
+      "existing_corners": 0,
+      "existing_facing": 0,
+      "existing_tips": 99674,
+      "new_corners": 0,
+      "new_facing": 0,
+      "new_tips": 13968
+    },
+    "30": {
+      "existing_corners": 0,
+      "existing_facing": 0,
+      "existing_tips": 571904,
+      "new_corners": 0,
+      "new_facing": 0,
+      "new_tips": 14120
+    },
+    "40": {
+      "existing_corners": 0,
+      "existing_facing": 0,
+      "existing_tips": 567182,
+      "new_corners": 0,
+      "new_facing": 0,
+      "new_tips": 12350
+    },
+    "50": {
+      "existing_corners": 0,
+      "existing_facing": 0,
+      "existing_tips": 63444,
+      "new_corners": 0,
+      "new_facing": 0,
+      "new_tips": 10738
+    }
+  },
+  "total": 54008,
+  "via12": 6778,
+  "via23": 7190,
+  "via34": 6512,
+  "via45": 5369
+}

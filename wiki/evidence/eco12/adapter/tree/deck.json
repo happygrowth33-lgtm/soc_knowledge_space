@@ -1,0 +1,59 @@
+{
+ "top": "ucie_adapter_wrap",
+ "rules_checked": 266,
+ "violations": 38372,
+ "wires": 15530,
+ "by_rule": {
+  "V1.S.4": 10211,
+  "LIG.S.4-5": 8438,
+  "M4.S.5": 6706,
+  "M4.S.2": 4320,
+  "LIG.LISD.S.7": 2668,
+  "M4.S.3": 2373,
+  "V0.S.1": 1324,
+  "M5.S.5": 1150,
+  "LIG.SDT.S.8": 657,
+  "M1.S.6": 423,
+  "M4.S.4": 99,
+  "GATE.S.1": 3
+ },
+ "origin": {
+  "cells": {
+   "V1.S.4": 9752,
+   "LIG.S.4-5": 8438,
+   "LIG.LISD.S.7": 2668,
+   "V0.S.1": 1324,
+   "LIG.SDT.S.8": 657,
+   "GATE.S.1": 3
+  },
+  "wires": {
+   "M4.S.5": 6706,
+   "M4.S.2": 4320,
+   "M4.S.3": 2373,
+   "M5.S.5": 1150,
+   "V1.S.4": 459,
+   "M1.S.6": 423,
+   "M4.S.4": 99
+  }
+ },
+ "latchup": {
+  "nmos": {
+   "devices": 128357,
+   "taps": 6173,
+   "farthest_um": 9.96,
+   "beyond_30_um": 0
+  },
+  "pmos": {
+   "devices": 127700,
+   "taps": 6173,
+   "farthest_um": 9.96,
+   "beyond_30_um": 0
+  }
+ },
+ "windows": 45,
+ "upper_metals_only": 0,
+ "inside": {},
+ "seconds": 66,
+ "processor_seconds": 159,
+ "memory_mb": 954
+}

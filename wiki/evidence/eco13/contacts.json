@@ -1,0 +1,92 @@
+{
+  "additional_segments": {
+    "M2": 7038,
+    "M3": 3035,
+    "M4": 551,
+    "M5": 185
+  },
+  "additional_vias": {
+    "VIA12": 7037,
+    "VIA23": 7040,
+    "VIA34": 1155,
+    "VIA45": 185
+  },
+  "additional_wire_length_um": 75152.371,
+  "additions_sha256": "85a191c3099bce6c539fa84d88a9ebe71debe3c441b281dc046ace72243269fe",
+  "by_segments": {
+    "3": 1,
+    "4": 1940,
+    "5": 185,
+    "7": 303
+  },
+  "def_sha256": "1c23933189dd97976d4ddcda26899d2fcfc2674ad026c5719ce2b114648802bc",
+  "inputs": {
+    "s14/channel/final/contacts.json": "11e910077e910833bce72c9ecade0f3b410639a06850ccdb770fbd0ec4862d1f",
+    "s14/channel/final/routed.def": "12aba2f706176259e38b72d42490be7f310d039c0f706fac63adfcfbb9ee246e",
+    "s9/out/gds/asap7sc7p5t_28_R_220121a.gds": "f43d5b33df635cf9e66cbca66b6bdd05364f824d8040cd21528b9e12808b9263",
+    "stage/flow/kit/asap7_tech_1x_201209.lef": "7694bf4f8ef2f9745e4579f454788a0cf048e8605320f32d1d83ec540ed4ca41",
+    "stage/flow/kit/asap7sc7p5t_28_R_1x_220121a.lef": "4eb73f825720d95eba4da455c7b2e7a28e444e88e9d8595d13492cf5eecfc0d1"
+  },
+  "junctions": {
+    "M2": 1,
+    "M3": 2126,
+    "M4": 302
+  },
+  "landed": 7287,
+  "leaves": 7287,
+  "macro_or_port_matches": 250,
+  "named_lef_pin_pad_matches": 7037,
+  "nets": 43490,
+  "new": 2429,
+  "new_by_interface": {
+    "three cells": 2179,
+    "two cells and PIN": 131,
+    "two cells and u_adapter": 61,
+    "two cells and u_channel.u_blk": 1,
+    "two cells and u_channel.u_ctl": 16,
+    "two cells and u_channel.u_dat": 2,
+    "two cells and u_channel.u_mgt": 38,
+    "two cells and u_link": 1
+  },
+  "new_by_kind": {
+    "three cells": 2179,
+    "two cells and placed": 2,
+    "two cells and port": 131,
+    "two cells and prior": 56,
+    "two cells and routed": 61
+  },
+  "open_per_channel": 10518,
+  "physical_gds_pin_pad_matches": 7037,
+  "pins": 89409,
+  "pins_source": {
+    "macro/adapter/ports.json": "a053e01c6b6b140ec3b2a192492c25574454ceedf58a0f9e09bfe084c6ccfde0",
+    "macro/data/ports.json": "d4b5bde1fd74aa0d9c7e16809c52176c761fa3f1122f2cfdb77d85bfd22104ab",
+    "macro/read/ports.json": "7ad6a7d4408e2d46d621e46fbb40768f514b88774c18516b1519cec9a16f7a4e",
+    "models/boundary.tcl": "3b741b1ddf8293ddba2a3a16dfd6e15fe5bd9a5fec465f8de057679feb1d3b10",
+    "pins/hbf_blk.json": "e409b748244341fafd6c9e7686f10c2fdf37e7adf4011b51f384f7f4fad46c16",
+    "pins/hbf_boot.json": "c259179f0dc6034eca1683dc3d5e6b028221ef0b7ad8b40d5b0269bb6731e8d9",
+    "pins/hbf_link_dev.json": "483aeb7f414ee082b8f6c290492796d13ea1d44304264ade85661aef1bcba188",
+    "pins/hbf_mgt.json": "5bdf883f5e2b0f5f5ede9ec689f440b74178e0062de240c55dba356b1b75d073",
+    "pins/hbf_route.json": "8324187cdfaac5ffe142931554649140166429e467eb0fcdba25cb0a7da3bc60",
+    "pins/hbf_wr_ctl.json": "b299c6bc76ec16887d260f9aa24a1e95ab45c784b518c69cac9c85968640859c"
+  },
+  "restores_exact_def": true,
+  "retained": 41061,
+  "sequences": {
+    "M2 M2 M2 M3": 1876,
+    "M2 M2 M3": 1,
+    "M2 M2 M3 M4": 64,
+    "M2 M2 M3 M4 M5": 185,
+    "M2 M3 M2 M3 M2 M3 M2": 1,
+    "M2 M3 M2 M3 M2 M3 M4": 302
+  },
+  "target_layers": {
+    "M1": 2179,
+    "M3": 1,
+    "M4": 64,
+    "M5": 185
+  },
+  "tree_edges": 28655,
+  "tree_nodes": 31084,
+  "trees_verified": 2429
+}

@@ -1,0 +1,99 @@
+{
+  "bounds_um": [
+    [
+      0.0,
+      0.0
+    ],
+    [
+      435.456,
+      86.4
+    ]
+  ],
+  "bytes": 20136538,
+  "cells": 83,
+  "components": 689093,
+  "dbu_um": 0.00025,
+  "empty": 0,
+  "file": "ucie_adapter_wrap_ECO12_tree.gds.gz",
+  "fillers": 610766,
+  "gds_bytes": 142784084,
+  "gds_file": "ucie_adapter_wrap_ECO12_tree.gds",
+  "gds_sha256": "b55b934146ff3c321cfbe19662cf9abde6373cf082cceee7721dfd6c9e33741d",
+  "gdstk": "1.0.3",
+  "in_base_die": false,
+  "kit": {
+    "asap7.lyt": "c0d9587a636ca54246cdbdbded3919a7e49efcf50904700335432017a6d8fba2",
+    "asap7_tech_1x_201209.lef": "7694bf4f8ef2f9745e4579f454788a0cf048e8605320f32d1d83ec540ed4ca41",
+    "asap7sc7p5t_28_R_1x_220121a.lef": "4eb73f825720d95eba4da455c7b2e7a28e444e88e9d8595d13492cf5eecfc0d1",
+    "asap7sc7p5t_28_R_220121a.gds": "f43d5b33df635cf9e66cbca66b6bdd05364f824d8040cd21528b9e12808b9263",
+    "ram2p_64x127.lef": "589caebaeb20cf34b9f03de7f1f6e64ea72f9cdac4cb3028ebfed90fb9d9df7a",
+    "ucie_adapter_wrap.lef": "02b7c58e35d91fc2e2b6e4cd44d65f590e96c22ab94888ec074125573586cd6c"
+  },
+  "klayout": "0.30.4-1",
+  "labels": 8633,
+  "layers": {
+    "19/0": 2221,
+    "20/0": 332834,
+    "235/0": 1,
+    "30/0": 281333,
+    "40/0": 121427,
+    "40/251": 394,
+    "50/0": 46514,
+    "50/251": 8237,
+    "60/0": 9619,
+    "70/0": 1290,
+    "70/251": 202
+  },
+  "mapped_logic": 62266,
+  "mapped_netlist": "0c433a5e43e61360d2aab9456383f40520487c8169e08450e3668c6cfba4d0af",
+  "masters": 71,
+  "period_ps": 950,
+  "pin_metal_added_dbu2": {
+    "M3": 0,
+    "M4": 5446656,
+    "M5": 102463488,
+    "M6": 0
+  },
+  "pins_sha256": "a053e01c6b6b140ec3b2a192492c25574454ceedf58a0f9e09bfe084c6ccfde0",
+  "power_shapes": {
+    "VDD": 101,
+    "VSS": 101
+  },
+  "route_inputs_sha256": "131254e57bd2081860f4328683aa57586d3a9547f4bc6936c6204bfd470787eb",
+  "rtl": {
+    "gds-evtbnd-bank/synth/src/ucie_adapter_rx.sv": "f6e18ecb2ee9abc840ef8aaaeb2578227edf4362363064bf3b91888c26699069",
+    "lay/host/rams_adapter/rams.sv": "13fe6d669928a2a970a6eca460a1d2104973682fa68bada22042e03d6dc421a6",
+    "rtl/ucie/ucie_adapter.sv": "896b8ddeb243d7230a71566b7fe1fe8ce0fd841fe41da72c72324932eb1fb050",
+    "rtl/ucie/ucie_adapter_lsm.sv": "ec7803a240e3293eeedc0c4fb3e6b57c0c833167ac3ece2b677c56a7b4a1557a",
+    "rtl/ucie/ucie_adapter_pkg.sv": "0a46a0e042e9b19115a327300f18ba4507953c5a554bc534cdf17db76dd4d30d",
+    "rtl/ucie/ucie_adapter_sb.sv": "f4c903cc0aa4c4ff53699f7135ed961a38045897878ba33c198eb587ac4ae872",
+    "rtl/ucie/ucie_adapter_tx.sv": "4ed948bca4c51f2cf5c9a73d73501c5b187e064b4d028cbf37e01c29c4a46604",
+    "rtl/ucie/ucie_adapter_wrap.sv": "d0f68761dfa4429b4368d189582509ccf286b4a988675bc0cf2ad56dc13b9805"
+  },
+  "scope": "standalone adapter only",
+  "sha256": "7e0b84d0a55a49b8eb4c6b2cb071f8ed48cebe39eed42ba0958fbc480fb7f3a3",
+  "signal_pins": 8631,
+  "signal_pins_by_layer": {
+    "M3": 0,
+    "M4": 394,
+    "M5": 8237,
+    "M6": 0
+  },
+  "signoff": false,
+  "source_def": "c059fe99475ed38304eaaf953ced8a19bf60add93776aebf78107df67a222ec1",
+  "sram": {
+    "bitcell_layout": false,
+    "instances": 16,
+    "master": "ram2p_64x127",
+    "pin_names": 271,
+    "pin_shapes": 350,
+    "view": "LEF outline and M4 pin metal only"
+  },
+  "stage": "detailed_route",
+  "std_cells": 72138,
+  "synthesis": "f91e32e9ac038f856b559440a1f04c327f5ef36d5699c5dbba707b32aca4c72f",
+  "taps": 6173,
+  "top": "ucie_adapter_wrap",
+  "unresolved": 0,
+  "vias": 913811
+}

@@ -21,7 +21,7 @@ class ECO11Context(unittest.TestCase):
         self.assertEqual((model["label"], model["logic"]), ("eco11-drain", 84033))
         for key in (model["netlist_sha256"], model["label"], model["prefix"]):
             self.assertEqual(self.lookup(key).keys(), results.keys())
-        runs = [p for p in item["parent_pnr"] if p["mapped_by"] == mapping]
+        runs = [p for p in item["parent_pnr"] if p["mapped_by"] == mapping and p["build"].startswith("eco11-")]
         self.assertEqual(len(runs), 4)
         self.assertTrue(all(r["netlist_sha256"] == model["netlist_sha256"] and
                             r["version"] == model["version"] and not r["in_candidate"] for r in runs))
@@ -56,12 +56,12 @@ class ECO11Context(unittest.TestCase):
     def test_standalone_stream_keeps_extracted_corners_and_deck_failures(self):
         results = self.lookup("gds-eco11-adapter", True)
         item = results["UCIE-CRC"]
-        stream, = item["adapter_streams"]
+        stream, = [s for s in item["adapter_streams"] if s["build"] == "eco11-adapter-syncadapter"]
         for field in ("member", "sha256", "gds_sha256", "def_sha256", "routed_v_sha256"):
             self.assertEqual(self.lookup(stream[field]).keys(), results.keys())
         self.assertEqual((stream["router_drc"], stream["violations"]), (0, 301081))
         self.assertEqual((stream["in_base_die"], stream["signoff"]), (0, 0))
-        extracted = item["adapter_extraction"]
+        extracted = [e for e in item["adapter_extraction"] if e["build"] == stream["build"]]
         self.assertEqual({x["corner"]: x["setup_ps"] for x in extracted}, {"SS": -1769.841, "FF": -377.278})
         self.assertTrue(all(x["build"] == stream["build"] and "STA-2402" in x["power_warning"]
                             for x in extracted))
