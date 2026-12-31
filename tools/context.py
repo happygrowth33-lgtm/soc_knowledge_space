@@ -60,7 +60,7 @@ def collect(db, key, full=False):
         union select m.requirement from rtl_requirement m join rtl_file f using(version)
               where :key in (f.path,f.sha256) and f.version in (
                  select version from eng_parent_model union select version from eng_parent_synthesis
-                 union select version from eng_eco11_regression)
+                 union select version from eng_eco11_regression union select version from eng_retry_isolation)
         union select m.requirement from rtl_requirement m join eng_parent_synthesis p using(version)
               join rtl_version v on v.id=p.version
               where :key in (p.build,p.block,p.archive,p.prefix,p.recipe,p.netlist_sha256,v.files_sha256)
@@ -69,6 +69,8 @@ def collect(db, key, full=False):
         union select m.requirement from rtl_requirement m join eng_eco11_regression t using(version)
               left join eng_eco11_plane_latency l using(attempt)
               where :key in (t.attempt,t.archive,t.log,t.xml,t.result,t.checker_sha256,t.source_sha256,l.trace)
+        union select m.requirement from rtl_requirement m join eng_retry_isolation t using(version)
+              where :key in (t.attempt,t.archive,t.trace,t.trace_sha256,t.read_log,t.read_xml,t.plane_sha256)
         union select m.requirement from rtl_requirement m join eng_eco11_stress t using(version)
               where :key in (t.attempt,t.archive,t.log,t.xml,t.binary_sha256)
         union select s.requirement from eng_build_scope s join eng_adapter_stream a using(build)
@@ -255,6 +257,9 @@ def collect(db, key, full=False):
             item["eco11_failures"]=rows("""select f.* from eng_eco11_failure f join eng_eco11_regression t
                  using(attempt) join rtl_requirement r using(version)
                  where r.requirement=? order by f.attempt,f.test""",k)
+            item["retry_isolation"]=rows("""select t.*,v.label from eng_retry_isolation t
+                 join rtl_requirement r using(version) join rtl_version v on v.id=t.version
+                 where r.requirement=? order by t.attempt""",k)
             item["eco11_stress"]=rows("""select v.label,r.basis,t.* from eng_eco11_stress t
                  join rtl_requirement r using(version) join rtl_version v on v.id=t.version
                  where r.requirement=? order by t.seed""",k)

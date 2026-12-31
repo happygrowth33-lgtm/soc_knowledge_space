@@ -32,7 +32,7 @@ def verify(db):
         tables = ['eng_archive', 'eng_member', 'eng_attempt', 'eng_candidate_layout', 'eng_candidate_parent',
                   'eng_upper_revision', 'eng_upper_pair', 'eng_fpga_implementation', 'eng_build', 'eng_build_scope',
                   'eng_adapter_stream', 'eng_adapter_extraction', 'eng_stream_digest',
-                  'eng_eco11_regression', 'eng_eco11_failure', 'eng_eco11_plane_latency', 'eng_eco11_stress',
+                  'eng_eco11_regression', 'eng_eco11_failure', 'eng_eco11_plane_latency', 'eng_eco11_stress', 'eng_retry_isolation',
                   'rtl_file', 'rtl_requirement', 'rtl_build', 'rtl_version']
         tables.extend(row[0] for row in fresh.execute(
             "SELECT name FROM sqlite_master WHERE type='table' AND name GLOB 'eng_parent_*' ORDER BY name"))

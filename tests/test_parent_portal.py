@@ -23,6 +23,21 @@ class ParentPortalTest(unittest.TestCase):
             with self.subTest(change=change),self.assertRaisesRegex(ValueError,'KV-017 design failure'):
                 portal.sync_probe([dict(job,**change)])
 
+    def test_retry_isolation_keeps_read_checks_separate_from_board_runs(self):
+        data=portal.data(self.db)
+        runs=data['retryIsolation']
+        self.assertEqual([r['variant'] for r in runs],['sdd','host','internal','both','localplane'])
+        self.assertEqual({r['archive'] for r in runs},{'gds-eco11-isolation'})
+        self.assertTrue(all(r['simulation_only'] and r['reference_job']=='KV-016' for r in runs))
+        self.assertEqual({r['passed']+r['failed'] for r in runs},{30})
+        self.assertEqual({r['seeds'] for r in runs},{512})
+        self.assertEqual([r['mismatches'] for r in runs],[192,0,192,0,0])
+        planes={(f['version'],f['sha256']) for f in data['files'] if f['path']=='rtl/hbf/hbf_rd_plane.sv'}
+        self.assertTrue({(r['version'],r['plane_sha256']) for r in runs} <= planes)
+        self.assertTrue({r['attempt'] for r in runs}.isdisjoint(a['id'] for a in data['attempts']))
+        self.assertTrue({r['version'] for r in runs}.isdisjoint(
+            h['rtl'] for h in data['history'] if h['stage']=='FPGA'))
+
     def test_latest_layout_uses_the_previous_partial_gds(self):
         latest=portal.upper_overlay(self.db,'ECO11')
         previous=portal.upper_overlay(self.db,'ECO10')

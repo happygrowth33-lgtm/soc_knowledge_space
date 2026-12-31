@@ -4,6 +4,8 @@
 
 **Nine of 18 P&R runs used changed RTL.** Two remapped the synchronized read logic to an existing ECO7 netlist, two tried different physical settings on existing RTL and five resumed from earlier placed databases. All 18 miss setup and hold. The [partial GDS](ChannelECO11.md) adds 12,714 upper nets per channel to ECO10. It retains the previous parent blocks.
 
+The [subsequent retry experiment](RetryIsolation.md) corrected the observed failure with one RTL file change in simulation. Its [separate archive](../engineering/records/archives/gds-20261231-eco11-isolation.json) is additional to the 26 original objects. No new P&R result is attributed to that change.
+
 ## What changed in the sources?
 
 The [synchronized design](evidence/eco10/sdd.json) differs from both [the earlier worktree](evidence/eco10/worktree.json) and [the new local capture](evidence/eco11/worktree.json) on 7 of the 28 tracked paths. The local captures differ on one file, `hbf_wr_pln.sv`. Use the manifest for each build because simulation, synthesis, physical design and board tests include different sets of sources.

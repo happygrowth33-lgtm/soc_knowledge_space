@@ -1,5 +1,7 @@
 # A different read plane changed the retry result
 
+[Follow-up simulation](RetryIsolation.md) isolated the host retry logic and verified a small patch against the recorded status words. The board result below still describes the synchronized RTL.
+
 **KV-017 failed the N30 component check on 192 of 512 seeds.** The board reproduced all 512 responses predicted for the synchronized RTL. The [job receipt](evidence/eco11/kv260.json) records this distinction in two fields. `state=pass` means evidence collection and firmware restoration succeeded. `design_state=failed` is the result recorded for KV-017 in the engineering database.
 
 [ARD-03](trace/ARD-03.md) → [SOC-03](trace/SOC-03.md) → [SS-ECC](trace/SS-ECC.md) → [nand/N30](trace/IP-nand-N30.md) and [need/retry](trace/IP-hbf-retry.md)

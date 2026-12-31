@@ -1,0 +1,26 @@
+--- a/rtl/hbf/hbf_rd_plane.sv
++++ b/rtl/hbf/hbf_rd_plane.sv
+@@ -107,2 +107,8 @@
+     logic [1:0] same, again, hit, gone, free, many;
++    // A write can invalidate a failed host read before the next retry command.
++    // Remember the invalidation while this row tag is resident. Only a later
++    // stage for that failed row is stale. Other host-supplied levels are legal.
++    logic [1:0] invalidated;
++    logic restart_host;
++    assign restart_host = cfg_retry_host && |(invalidated & eq & bad & later);
+     logic       e_old, fresh;
+@@ -182,2 +188,3 @@
+             newest <= 1'b0;
++            invalidated <= '0;
+         end else begin
+@@ -196,2 +203,5 @@
+             for (int i = 0; i < 2; i++) begin
++                if (q_inv && same[i]) invalidated[i] <= cfg_retry_host;
++                // Consume the old tag even when the other buffer is allocated.
++                if (fresh && (eq[i] || e_old == 1'(i))) invalidated[i] <= 1'b0;
+                 if (q_inv && same[i])  v[i] <= 1'b0;
+@@ -214,3 +224,3 @@
+             row[e_old]  <= q_row;
+-            lvl[e_old]  <= q_stage;
++            lvl[e_old]  <= restart_host ? 3'd0 : q_stage;
+             bad[e_old]  <= 1'b0;

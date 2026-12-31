@@ -1,5 +1,9 @@
 # SoC Knowledge Space
 
+**[ECO11 · Host retry fix](wiki/RetryIsolation.md)** · [Minimal RTL patch](engineering/gds/eco11/host/retry.patch) · [Five simulation variants](engineering.html#rtl/eco11-isolate-host)
+
+Changing only the host retry logic cleared the read failure and matched all 512 KV-016 words in simulation. KV-017 remains a hardware failure on the synchronized source.
+
 **[ECO11 · Why we reran P&R](wiki/ParentECO11.md)** · [82 parent runs](wiki/parent-runs.csv) · [Synthesis](wiki/SynthesisECO11.md) · [Regression tests](wiki/RegressionECO11.md) · [KV-017](wiki/RetryECO11.md) · [Adapter](wiki/AdapterECO11.md) · [Partial GDS](wiki/ChannelECO11.md)
 
 Nine of 18 new P&R runs used changed RTL. The local write scheduler passed 276 checks across six seeds. The synchronized read plane failed 192 of 512 retry cases on KV260. Timing remains open on all 18 builds. The partial die keeps the previous parent blocks and now has 34,544 of 54,008 upper nets wired per channel.

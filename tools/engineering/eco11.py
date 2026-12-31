@@ -19,6 +19,8 @@ def populate(db, add, member, ids, version, build, load_runs):
 
     models = synthesis11.populate(db,add,member,ids,version)
     regression11.populate(db,add,member,ids,version)
+    from .retry_isolation import populate as isolate
+    isolate(add,member,ids,version)
     stress(add,member,ids,receipt)
     sync_probe.populate(add,member,version,build)
     overlay11.populate(db,add,member)

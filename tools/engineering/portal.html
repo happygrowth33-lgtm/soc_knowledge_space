@@ -71,7 +71,9 @@ function versionPage(id){
  const local=d.parentSynthesis.find(s=>s.build===match?.local_build);
  const run=d.eco11Regressions.find(r=>r.version===v.id);
  const peer=run&&d.eco11Regressions.find(r=>r.suite===run.suite&&r.seed===run.seed&&r.variant===(run.variant==='local'?'sdd':'local'));
- const from=local?.label||match?.previous_label||peer?.label||prior[v.label]||(v.origin==='commit'?(vs.find(x=>x.origin==='commit'&&x.id!==v.id)||v).label:v.label.startsWith('plane-')?(v.label==='plane-after'?'plane-before':'plane-after'):'onehot');
+ const isolated=d.retryIsolation.some(r=>r.version===v.id&&r.variant!=='sdd');
+ const baseline=isolated&&d.retryIsolation.find(r=>r.variant==='sdd');
+ const from=baseline?.label||local?.label||match?.previous_label||peer?.label||prior[v.label]||(v.origin==='commit'?(vs.find(x=>x.origin==='commit'&&x.id!==v.id)||v).label:v.label.startsWith('plane-')?(v.label==='plane-after'?'plane-before':'plane-after'):'onehot');
  $('panel').innerHTML=heading('RTL version history','Compare the exact inputs of two implementations. The comparison uses source paths and SHA-256. A build also records configuration and output identity.')+
  metrics([['Requirements',d.traces.length],['Builds',d.history.length],['Directory layouts',d.routes.length/2],['Review decisions',d.decisions.length]])+
  card('Source comparison','<div class="bar">'+menu('left','Reference',options,from)+menu('right','Selected version',options,v.label)+'</div><div id="diff"></div>')+
@@ -187,10 +189,24 @@ function parentList(rows,title='Parent P&R attempts'){
  return card(title+' · '+rows.length,'<p>Each row is one run. Open the run for its checkpoint, both corners and original logs. Timing uses global routing estimates.</p>'+
    grid(current)+(previous.length?'<details><summary>Initial attempts · '+previous.length+'</summary>'+grid(previous)+'</details>':''));
 }
+function retryIsolationCard(versions){
+ const runs=d.retryIsolation.filter(r=>!versions||versions.has(r.version));
+ if(!runs.length)return '';
+ const names={sdd:'Synchronized baseline',host:'Host retry only',internal:'Internal retry only',both:'Both changes',localplane:'Local read plane'};
+ const readArchives=[...new Set(runs.map(r=>r.read_archive))].filter(a=>a!==runs[0].archive);
+ return card('Host retry isolation · simulation only',
+  '<p>The full read suite tests each RTL version. A separate simulation compares one status word per seed with the KV-016 reference. These runs add no FPGA coverage.</p>'+
+  table(['Read plane','RTL version','Plane SHA-256','Read tests passed','Read tests failed','KV-016 mismatches / seeds'],
+   runs.map(r=>[esc(names[r.variant]),go('rtl',r.label)+'<br><code>'+esc(r.version)+'</code>',short(r.plane_sha256),
+    fmt(r.passed),chip(fmt(r.failed),r.failed?'bad':''),chip(fmt(r.mismatches)+' / '+fmt(r.seeds),r.mismatches?'bad':'')]))+
+  '<p>'+link('wiki/RetryIsolation.md','How the variants differ')+' · '+go('archive',runs[0].archive,'Simulation archive')+
+   readArchives.map(a=>' · '+go('archive',a,'Baseline read reports')).join('')+'</p>');
+}
 function regressionCard(versions){
  const runs=d.eco11Regressions.filter(r=>!versions||versions.has(r.version));
  const stress=d.eco11Stress.filter(r=>!versions||versions.has(r.version));
- if(!runs.length&&!stress.length)return '';
+ const isolation=retryIsolationCard(versions);
+ if(!runs.length&&!stress.length)return isolation;
  const failures=d.eco11Failures.filter(f=>runs.some(r=>r.attempt===f.attempt));
  const failed=runs.filter(r=>r.failed>0).length;
  return card('ECO11 · read and write simulations',
@@ -203,7 +219,7 @@ function regressionCard(versions){
     r.overhead_cycles==null?'—':fmt(r.overhead_cycles)+' / '+fmt(r.bound_cycles),short(r.checker_sha256),go('archive',r.archive,'Reports')]))+'</details>'+
   (stress.length?'<h3>Additional scheduler stress tests</h3><p>These seeds are counted separately from the comparison above. '+link('wiki/evidence/eco11/stress.json','Stress evidence')+'</p>'+
    table(['RTL','Seed','Passed','Failed','Overhead / bound (cycles)','Archive'],stress.map(s=>[go('rtl',s.label),s.seed,s.passed,s.failed,
-     fmt(s.overhead_cycles)+' / '+fmt(s.bound_cycles),go('archive',s.archive,'Reports')])):''));
+     fmt(s.overhead_cycles)+' / '+fmt(s.bound_cycles),go('archive',s.archive,'Reports')])):''))+isolation;
 }
 function fpgaMetrics(job){
  const impl=d.fpgaImpl.find(x=>x.job===job);

@@ -1,5 +1,9 @@
 # 변경 이력
 
+## 2026-12-31 · Host retry isolation
+
+[One-file substitutions](RetryIsolation.md) isolate the host retry failure on the synchronized design. Four new full read runs and five simulated probe traces are linked to the exact RTL versions. The [minimal patch](../engineering/gds/eco11/host/retry.patch) passed the read suite and matched the previously recorded KV-016 words. Board and GDS acceptance are unchanged.
+
 ## 2026-12-31 · ECO11 source comparison, retry failure and physical revision
 
 [Parent history](ParentECO11.md) adds 18 OpenROAD runs across seven linked netlists. [Synthesis](SynthesisECO11.md) checks the changed inputs against earlier physical cuts. The [local scheduler](RegressionECO11.md) passed six seeds but its timing and congestion still fail. [KV-017](RetryECO11.md) reproduced a retry defect on the synchronized plane. The [standalone adapter](AdapterECO11.md) has detailed routing and independent design rule results. The [partial GDS](ChannelECO11.md) adds 12,714 upper nets per channel and retains the previous parent blocks. The [catalog](../engineering/records/archives/gds-20261231-eco11.json) records 26 immutable object generations.

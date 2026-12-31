@@ -879,6 +879,20 @@ CREATE TABLE eng_eco11_regression(
  FOREIGN KEY(archive,xml) REFERENCES eng_member(archive,path),
  FOREIGN KEY(archive,result) REFERENCES eng_member(archive,path)
 );
+-- One synchronized baseline and four single-file substitutions. Traces are simulations.
+CREATE TABLE eng_retry_isolation(
+ attempt TEXT PRIMARY KEY,version TEXT NOT NULL REFERENCES rtl_version,
+ variant TEXT NOT NULL UNIQUE,plane_sha256 TEXT NOT NULL CHECK(length(plane_sha256)=64),
+ passed INTEGER NOT NULL CHECK(passed>=0),failed INTEGER NOT NULL CHECK(failed>=0 AND passed+failed=30),
+ seeds INTEGER NOT NULL CHECK(seeds=512),mismatches INTEGER NOT NULL CHECK(mismatches BETWEEN 0 AND seeds),
+ archive TEXT NOT NULL,scope TEXT NOT NULL,trace TEXT NOT NULL,trace_sha256 TEXT NOT NULL,
+ read_archive TEXT NOT NULL,read_log TEXT NOT NULL,read_xml TEXT NOT NULL,seed INTEGER NOT NULL,
+ failed_tests TEXT NOT NULL,baseline TEXT NOT NULL REFERENCES eng_eco11_regression,
+ reference_job TEXT NOT NULL REFERENCES eng_attempt,simulation_only INTEGER NOT NULL CHECK(simulation_only=1),
+ FOREIGN KEY(archive,trace) REFERENCES eng_member(archive,path),
+ FOREIGN KEY(read_archive,read_log) REFERENCES eng_member(archive,path),
+ FOREIGN KEY(read_archive,read_xml) REFERENCES eng_member(archive,path)
+);
 CREATE TABLE eng_eco11_failure(
  attempt TEXT REFERENCES eng_eco11_regression, test TEXT, detail TEXT NOT NULL, PRIMARY KEY(attempt,test)
 );

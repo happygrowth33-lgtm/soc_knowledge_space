@@ -119,6 +119,9 @@ def data(db):
         eco11Failures=q('SELECT * FROM eng_eco11_failure ORDER BY attempt,test'),
         eco11Stress=q("""SELECT s.*,v.label FROM eng_eco11_stress s
                          JOIN rtl_version v ON v.id=s.version ORDER BY s.seed"""),
+        retryIsolation=q("""SELECT i.*,v.label FROM eng_retry_isolation i JOIN rtl_version v ON v.id=i.version
+                            ORDER BY CASE i.variant WHEN 'sdd' THEN 1 WHEN 'host' THEN 2
+                                     WHEN 'internal' THEN 3 WHEN 'both' THEN 4 WHEN 'localplane' THEN 5 END"""),
         retryProbe=json.loads((ROOT/'wiki/evidence/eco10/kv260.json').read_text())
                     if q("SELECT 1 FROM eng_attempt WHERE id='KV-016' AND build='kv260-retry'") else None,
         syncProbe=sync_probe(attempts),
