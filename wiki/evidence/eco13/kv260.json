@@ -1,0 +1,14 @@
+{
+  "build": "kv260-sense",
+  "check_steps": 32768,
+  "ended": "2026-12-31T16:13:12+00:00",
+  "input_sha256": "5c33dc71ac7a1f99599adec82a20f0375e84be09e9a86326e9426ccfe45b5c70",
+  "job": "kv260",
+  "log_sha256": "0828f0dc304c1d61738555a41c9fc05ff4327b9d9d9047326ffdc292bbbe0da4",
+  "reference_sha256": "6c1fb743c5b93843bad1f5ab1ee9a4bba422468a715c09ae5100d042b525d270",
+  "restored": "k26-starter-kits.bit.bin operating",
+  "seeds": 512,
+  "started": "2026-12-31T16:12:39+00:00",
+  "state": "pass",
+  "vectors_sha256": "56d24f0b1e242262ef40754742ad53ce9d8da66ec8a4fb37837184cdc13ea204"
+}

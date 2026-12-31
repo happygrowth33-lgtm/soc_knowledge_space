@@ -54,7 +54,7 @@ const table=(labels,rows)=>rows.length?'<div class="grid"><table><thead><tr>'+la
 const menu=(name,title,options,v)=>'<label>'+esc(title)+'<select id="'+name+'">'+options.map(([k,t])=>'<option value="'+esc(k)+'"'+(k===v?' selected':'')+'>'+esc(t)+'</option>').join('')+'</select></label>';
 const tabs={rtl:'RTL versions',req:'Requirements',build:'Builds & P&R',gds:'GDS',eco:'ECO & lessons',power:'Power',coverage:'Verification',archive:'Archive',advice:'Design review'};
 const jobTable=items=>table(['Run','Build','Result','Started UTC','Restored','Evidence'],items.map(r=>[
- esc(r.id),build(r.build),tag(r.outcome)+(r.id==='KV-017'?' · N30 design':r.id==='KV-018'?' · Host retry only':''),esc(r.started.slice(0,19).replace('T',' ')),esc(r.restored),r.log_path?link(r.log_path,'Log'):link('engineering/records/jobs/'+r.id+'/job.json',r.notes)]));
+ esc(r.id),build(r.build),tag(r.outcome)+(r.id==='KV-017'?' · N30 design':r.id==='KV-018'?' · Host retry only':r.id==='KV-019'?' · 32-plane directory':''),esc(r.started.slice(0,19).replace('T',' ')),esc(r.restored),r.log_path?link(r.log_path,'Log'):link('engineering/records/jobs/'+r.id+'/job.json',r.notes)]));
 function inputReview(x,detail=false){
  const v=d.parentReview.find(s=>s.version===x.rtl);
  if(!v)return tag(x.inputs_vs_snapshot);
@@ -63,11 +63,12 @@ function inputReview(x,detail=false){
         esc(summary)+' · '+v.outside_snapshot+' outside';
 }
 const buildTable=items=>table(['Build','RTL','Stage','Inputs vs snapshot','Cells in GDS or after CTS','Worst setup (ps)','Worst hold (ps)'],items.map(x=>[
- build(x.build)+(x.build===d.syncProbe?.build?' · N30 '+tag(d.syncProbe.design_state):x.build===d.hostProbe?.build?' · Host retry '+tag(d.hostProbe.state):''),go('rtl',x.label),esc(x.summary_stage??x.stage),inputReview(x),fmt(x.layout_cells??x.placed_logic),slack(x.worst_setup_ps),slack(x.worst_hold_ps)]));
+ build(x.build)+(x.build===d.syncProbe?.build?' · N30 '+tag(d.syncProbe.design_state):x.build===d.hostProbe?.build?' · Host retry '+tag(d.hostProbe.state):x.build===d.senseProbe?.build?' · Directory '+tag(d.senseProbe.state):''),go('rtl',x.label),esc(x.summary_stage??x.stage),inputReview(x),fmt(x.layout_cells??x.placed_logic),slack(x.worst_setup_ps),slack(x.worst_hold_ps)]));
 function versionPage(id){
  const vs=d.versions,options=vs.map(v=>[v.label,v.label+' · '+v.scope]);
  const v=vs.find(x=>[x.label,x.id].includes(id))||vs.find(x=>x.label==='both');
  const prior={'eco12-host-probe':'eco11-sync-probe','eco11-sync-probe':'eco10-retry-probe','eco10-retry-probe':'plane-after','eco9-lanes':'eco8-read','eco9-reset':'eco8-read','onehot':'both'};
+ if(d.senseProbe)prior[d.senseProbe.label]=d.senseProbe.source_label;
  const directory=d.directoryRoutes.find(x=>x.version===v.id&&x.version!==x.baseline);
  const original=directory&&vs.find(x=>x.id===directory.baseline);
  const match=d.parentSynthesis.find(s=>s.version===v.id&&s.build.startsWith('eco11-map-'));
@@ -241,10 +242,37 @@ function regressionCard(versions){
      fmt(s.overhead_cycles)+' / '+fmt(s.bound_cycles),go('archive',s.archive,'Reports')])):''))+isolation;
 }
 function fpgaMetrics(job){
- const impl=d.fpgaImpl.find(x=>x.job===job);
+ return implementationMetrics(d.fpgaImpl.find(x=>x.job===job));
+}
+function implementationMetrics(impl){
  return impl?metrics([['FPGA setup (ns)',impl.setup_ns],['FPGA hold (ns)',impl.hold_ns],['CLB LUTs',fmt(impl.clb_luts)],['CLB registers',fmt(impl.clb_registers)]]):'';
 }
+function initialSenseImage(x){
+ return card('Initial DSP implementation · no board run',
+  '<p>'+build(x.build)+' · '+chip(x.drc+' DRC warnings','open')+' · Image '+short(x.image)+'</p>'+
+  '<p>The checker used a DSP multiplier. This build met FPGA timing and stopped after implementation. The same RTL was remapped for the '+go('build','kv260-sense','board trial')+'. Each image keeps its own result.</p>'+
+  implementationMetrics(x)+
+  '<p>'+link('wiki/evidence/eco13/initial.json','Initial reports')+' · '+link('wiki/evidence/eco13/initial.sha256','Output hashes')+' · '+archiveFile(x.archive,x.member,'Restore untested image')+'</p>');
+}
 function retryBoards(builds){
+ const r=d.senseProbe,initial=d.senseInitial;
+ const earlier=retryHistory(builds);
+ if(initial&&builds?.includes(initial.build)&&!builds.includes(r?.build))return initialSenseImage(initial)+earlier;
+ if(!r||builds&&!builds.includes(r.build))return earlier;
+ const job=d.attempts.find(x=>x.id==='KV-019');
+ const scope=d.scope.filter(x=>x.build===r.build).map(x=>req(x.requirement));
+ return card('KV-019 · '+r.planes+'-plane directory on KV260',
+  '<p>'+tag(job.outcome)+' The FPGA build used all '+r.shared_rtl_files+' RTL files from '+build(r.directory)+' plus its own diagnostic wrapper. '+go('rtl',r.label,'Compare FPGA and directory sources')+'</p>'+
+  metrics([['Board signatures',fmt(r.seeds)],['Directed cases',fmt(r.directed_cases)],['Contended cases',fmt(r.contended_cases)],['Clocks',fmt(r.check_steps)]])+
+  '<p>The board returned one signature per seed using modeled NAND responses. Simulation recorded '+fmt(r.simulated_senses)+' raw sense events. ASIC timing, physical NAND and full-channel verification remain open.</p>'+
+  fpgaMetrics(job.id)+
+  '<p>Image '+short(r.input_sha256)+' · '+esc(job.restored)+' · '+build(r.build)+' · '+scope.join(' · ')+'</p>'+
+  '<p>'+link('wiki/RetryECO13.md','Workload and firmware scope')+' · '+link('wiki/evidence/eco13/kv260.json','Board receipt')+' · '+link(job.log_path,'Board log')+' · '+link('wiki/evidence/eco13/fpga.json','FPGA reports')+' · '+archiveFile(r.archive,r.member,'Restore tested image')+'</p>'+
+  '<p>'+link('wiki/evidence/eco13/xsim.log','XSim signatures')+' · '+archiveFile(r.archive,r.events,'Simulated events')+'</p>')+
+  (initial?'<details><summary>Same RTL · earlier FPGA image with DSP warnings</summary>'+initialSenseImage(initial)+'</details>':'')+
+  (earlier?'<details><summary>Earlier single-plane checks</summary>'+earlier+'</details>':'');
+}
+function retryHistory(builds){
  const show=key=>!builds||builds.includes(key);
  const earlier=(show('kv260-sync')?syncCard():'')+(show('kv260-retry')?retryCard():'');
  if(!show('kv260-host')||!d.hostProbe)return earlier;
@@ -354,6 +382,7 @@ function directoryProofs(layouts){
   const controls=d.directoryPaths.filter(p=>p.build===x.previous);
   return '<h3>ECO13 · one-hot sense selection</h3>'+
    '<p>'+build(x.build)+' changes the directory arbiter in '+build(x.previous)+'. The read plane is unchanged. The SAT proof compares one selector transition for all assignments of '+fmt(x.selector_inputs)+' input bits. Its scope ends at the selector.</p>'+
+   (d.senseProbe?.directory===x.build?'<p>'+go('build',d.senseProbe.build,'KV-019 on KV260')+' '+tag(d.senseProbe.state)+' · The separate FPGA image uses the same five RTL files and an added wrapper. FPGA timing applies only to that image.</p>':'')+
    '<p>RTL simulation passed '+fmt(x.directed_cases)+' directed cases and '+fmt(x.controller_reads)+' modeled reads over '+fmt(x.controller_seeds)+' seeds in '+fmt(x.controller_cycles)+' cycles. These checks are separate from the routed netlist replay and add no FPGA coverage.</p>'+
    '<p>'+link('wiki/DirectoryECO13.md','Trial results')+' · '+link('engineering/gds/eco13/sense/sense.patch','RTL change')+' · '+link('engineering/gds/eco13/sense/miter.sv','Formal comparison')+' · '+archiveFile(x.archive,x.proof,'Restore proof log')+'</p>'+
    (paths.length?'<details><summary>Selected input paths at the 900 ps target</summary>'+
@@ -741,7 +770,9 @@ function verificationPage(){
 function archivePage(id=''){
  const [label,...path]=id.split('/');
  const rec=d.archive.find(x=>x.label===label)||d.archive.find(x=>x.label===d.upperOverlay?.archive)||d.archive.find(x=>x.label==='route-local_both');
- const selected=rec.members.find(x=>x[0]===path.join('/'));
+ const probe=[d.senseProbe,d.senseInitial].find(x=>x?.archive===rec.label);
+ const preferred=path.length?path.join('/'):probe?.member;
+ const selected=rec.members.find(x=>x[0]===preferred);
  const assembly=[d.upperOverlay,...d.earlierUppers,...d.adapterStreams].find(x=>x.archive===rec.label);
  const directory=d.directoryRoutes.find(x=>x.archive===rec.label);
  const total=k=>d.storage.reduce((v,x)=>v+x[k],0);

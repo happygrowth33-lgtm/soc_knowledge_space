@@ -1172,3 +1172,102 @@ CREATE TABLE eng_directory_input_path(
  archive TEXT NOT NULL, report TEXT NOT NULL,
  PRIMARY KEY(build,corner,port_group), FOREIGN KEY(archive,report) REFERENCES eng_member(archive,path)
 ) WITHOUT ROWID;
+-- The FPGA image adds a checker and wrapper to one exact read-directory source set.
+-- Simulated sense events are reference data. The board returns one status signature per seed.
+CREATE TABLE eng_directory_probe(
+ job TEXT PRIMARY KEY REFERENCES eng_fpga_implementation, build TEXT NOT NULL REFERENCES eng_directory_equivalence,
+ shared_rtl_files INTEGER NOT NULL CHECK(shared_rtl_files>0), planes INTEGER NOT NULL CHECK(planes>0),
+ seeds INTEGER NOT NULL CHECK(seeds>0), check_steps INTEGER NOT NULL CHECK(check_steps>0),
+ directed_cases INTEGER NOT NULL CHECK(directed_cases>0), contended_cases INTEGER NOT NULL CHECK(contended_cases>=0),
+ simulated_senses INTEGER NOT NULL CHECK(simulated_senses>0), archive TEXT NOT NULL,
+ xsim TEXT NOT NULL, events TEXT NOT NULL, summary TEXT NOT NULL,
+ CHECK(directed_cases+contended_cases=seeds),
+ FOREIGN KEY(archive,xsim) REFERENCES eng_member(archive,path),
+ FOREIGN KEY(archive,events) REFERENCES eng_member(archive,path),
+ FOREIGN KEY(archive,summary) REFERENCES eng_member(archive,path)
+);
+
+-- A completed implementation can have reports even when it never ran on a board.
+CREATE TABLE eng_fpga_trial(
+ build TEXT PRIMARY KEY REFERENCES rtl_build,
+ archive TEXT NOT NULL, summary TEXT NOT NULL,
+ setup_ns REAL NOT NULL, hold_ns REAL NOT NULL,
+ clb_luts INTEGER NOT NULL CHECK(clb_luts>=0), clb_registers INTEGER NOT NULL CHECK(clb_registers>=0),
+ drc INTEGER NOT NULL CHECK(drc>=0), routing_errors INTEGER NOT NULL CHECK(routing_errors>=0),
+ FOREIGN KEY(archive,summary) REFERENCES eng_member(archive,path)
+);
+-- Explicit comparison pairs for experiments that use separate control implementations.
+CREATE TABLE eng_build_control(
+ build TEXT PRIMARY KEY REFERENCES rtl_build, control TEXT NOT NULL REFERENCES rtl_build,
+ purpose TEXT NOT NULL CHECK(length(purpose)>0), CHECK(build<>control)
+);
+
+-- One row per build. Keep measurements at the same scope, including physical stage and units.
+CREATE VIEW eng_build_review AS
+ WITH adapter AS (
+   SELECT s.build,s.std_cells,s.router_drc,s.violations,min(e.setup_ps) AS setup,min(e.hold_ps) AS hold
+   FROM eng_adapter_stream s JOIN eng_adapter_extraction e USING(build)
+   GROUP BY s.build HAVING count(DISTINCT corner)=2
+ ), boards AS (
+   SELECT build,count(*) AS trials,sum(outcome='pass') AS passed,sum(outcome='failed') AS failed
+   FROM eng_attempt WHERE platform='kv260' GROUP BY build
+ ), images AS (
+   SELECT a.build,f.setup_ns,f.hold_ns,f.clb_luts,f.clb_registers,f.drc,f.routing_errors
+   FROM eng_fpga_implementation f JOIN eng_attempt a ON a.id=f.job
+   UNION ALL
+   SELECT build,setup_ns,hold_ns,clb_luts,clb_registers,drc,routing_errors FROM eng_fpga_trial
+ ), directed AS (
+   SELECT build,sum(cases) AS cases,sum(failures) AS failures,sum(unknowns) AS unknowns
+   FROM eng_directory_replay GROUP BY build
+ ), regression AS (
+   SELECT build,sum(seeds) AS seeds,sum(passed) AS passed,count(*) AS batches
+   FROM eng_directory_controller GROUP BY build
+ ), refs AS (
+   SELECT b.build,coalesce(k.control,r.reference_run,l.matched_rtl_baseline,l.replay_of) AS control,
+          coalesce(k.purpose,l.start_reason) AS purpose,
+          coalesce(l.resumed_from,z.predecessor) AS resumed_from,
+          coalesce(l.restart_stage,z.checkpoint) AS restart_stage,
+          coalesce(l.restart_sha256,z.checkpoint_sha256) AS restart_sha256,
+          coalesce(l.netlist_sha256,d.mapped_sha256) AS netlist_sha256
+   FROM rtl_build b LEFT JOIN eng_build_control k USING(build)
+   LEFT JOIN eng_parent_rerun r USING(build) LEFT JOIN eng_parent_lineage l USING(build)
+   LEFT JOIN eng_directory_restart z USING(build) LEFT JOIN eng_directory_route d USING(build)
+ )
+ SELECT h.build,h.block,h.label,h.rtl AS version,h.build_sha256,v.files_sha256,
+        c.capture,c.observed,c.matched,c.changed,c.unobserved,c.external,c.source_status,
+        ref.control,ref.purpose,h.rtl=old.version AS same_rtl,
+        ref.netlist_sha256,ref.netlist_sha256=prev.netlist_sha256 AS same_netlist,
+        ref.resumed_from,ref.restart_stage,ref.restart_sha256,
+        CASE WHEN a.build IS NOT NULL OR d.build IS NOT NULL THEN 'standalone GDS'
+             WHEN g.build IS NOT NULL THEN 'GDS' ELSE h.stage END AS stage,
+        coalesce(d.mapped_cells,p.mapped_cells) AS mapped_cells,h.placed_logic,
+        coalesce(d.routed_cells,a.std_cells,h.layout_cells) AS layout_cells,
+        coalesce(d.components,h.routed_instances) AS components,
+        CASE WHEN a.build IS NOT NULL OR d.build IS NOT NULL THEN 'extracted'
+             WHEN p.build IS NOT NULL THEN p.timing_basis
+             WHEN h.worst_setup_ps IS NOT NULL THEN 'route report' END AS timing_basis,
+        coalesce(a.setup,d.worst_setup_ps,h.worst_setup_ps) AS setup_ps,
+        coalesce(a.hold,d.worst_hold_ps,h.worst_hold_ps) AS hold_ps,
+        p.overflow AS global_overflow,coalesce(a.router_drc,d.route_drc,g.router_drc) AS router_drc,
+        coalesce(a.violations,d.markers,g.markers) AS deck_markers,
+        cp.stage AS die_parent_stage,cp.revision AS die_parent_selection,
+        t.cases AS directed_cases,t.failures AS directed_failures,t.unknowns AS directed_unknowns,
+        x.seeds AS controller_seeds,x.passed AS controller_batches_passed,x.batches AS controller_batches,
+        f.clb_luts,f.clb_registers,f.setup_ns AS fpga_setup_ns,f.hold_ns AS fpga_hold_ns,
+        f.drc AS fpga_drc,f.routing_errors AS fpga_routing_errors,
+        coalesce(b.trials,0) AS board_trials,coalesce(b.passed,0) AS board_passes,
+        coalesce(b.failed,0) AS board_failures,
+        (SELECT group_concat(id,' ') FROM (SELECT id FROM eng_attempt
+           WHERE build=h.build AND platform='kv260' ORDER BY id)) AS board_jobs,
+        (SELECT group_concat(requirement,' ') FROM (SELECT requirement FROM eng_build_scope
+           WHERE build=h.build ORDER BY requirement)) AS requirements,
+        (SELECT group_concat(archive,' ') FROM (SELECT archive FROM eng_storage_link
+           WHERE build=h.build ORDER BY archive)) AS archives
+ FROM eng_history h JOIN rtl_version v ON h.rtl=v.id JOIN refs ref ON ref.build=h.build
+ LEFT JOIN rtl_build old ON old.build=ref.control LEFT JOIN refs prev ON prev.build=ref.control
+ LEFT JOIN eng_parent_checkout_summary c ON c.version=h.rtl AND c.capture='ECO12-full'
+ LEFT JOIN eng_parent_history p ON p.build=h.build LEFT JOIN eng_candidate_parent cp ON cp.build=h.build
+ LEFT JOIN eng_gds_status g ON g.build=h.build LEFT JOIN eng_directory_status d ON d.build=h.build
+ LEFT JOIN adapter a ON a.build=h.build LEFT JOIN boards b ON b.build=h.build
+ LEFT JOIN images f ON f.build=h.build LEFT JOIN directed t ON t.build=h.build
+ LEFT JOIN regression x ON x.build=h.build;

@@ -44,6 +44,57 @@ def host_probe(attempts):
     return dict(result,recovered=recovered,preserved=len(cases)-recovered)
 
 
+def sense_probe(db,attempts):
+    """Credit the board wrapper only after verifying every listed directory source."""
+    job=next((r for r in attempts if r['id']=='KV-019'),None)
+    if not job:
+        return None
+    result=json.loads((ROOT/'wiki/evidence/eco13/kv260.json').read_text())
+    require(job['build']==result['build']=='kv260-sense' and job['outcome']==result['state']
+            and job['log_sha256']==result['log_sha256'] and job['restored']==result['restored']
+            and job['input_sha256']==result['input_sha256'] and job['proof_sha256']==result['vectors_sha256']
+            and result['seeds']==512,'KV-019 board receipt changed')
+    context,=rows(db,"""SELECT p.archive,b.version,v.label,g.build AS directory,g.version AS source,
+                               g.label AS source_label,p.shared_rtl_files,p.planes,p.seeds,p.check_steps,
+                               p.directed_cases,p.contended_cases,p.simulated_senses,p.xsim,p.events
+                        FROM eng_directory_probe p JOIN eng_fpga_implementation f USING(job,archive)
+                        JOIN eng_attempt j ON j.id=f.job JOIN rtl_build b ON b.build=j.build
+                        JOIN rtl_version v ON v.id=b.version JOIN eng_directory_status g ON g.build=p.build
+                        WHERE j.id='KV-019'""")
+    def files(version):
+        return dict(db.execute('SELECT path,sha256 FROM rtl_file WHERE version=?',(version,)))
+    board=files(context['version'])
+    source=files(context['source'])
+    require(len(source)==context['shared_rtl_files']==5 and source.items()<board.items(),
+            'KV-019 board and directory sources differ')
+    require(context['check_steps']==result['check_steps'] and context['seeds']==result['seeds']
+            and context['directed_cases']+context['contended_cases']==context['seeds'],
+            'KV-019 workload changed')
+    image=db.execute("""SELECT path FROM eng_member WHERE archive=? AND sha256=?
+                        AND path LIKE '%/out/kv260-hbf-probe.bit.bin' ORDER BY path LIMIT 1""",
+                     (context['archive'],job['input_sha256'])).fetchone()
+    require(image,'KV-019 image missing from the FPGA archive')
+    return dict(result,**context,member=image[0])
+
+
+def sense_initial(db,attempts):
+    """Keep the untested DSP implementation distinct from the board image on the same RTL."""
+    initial=rows(db,"""SELECT t.*,b.version,b.configuration,g.digest AS image,m.path AS member
+                       FROM eng_fpga_trial t JOIN rtl_build b USING(build) JOIN eng_build g ON g.id=t.build
+                       JOIN eng_member m ON m.archive=t.archive AND m.sha256=g.digest
+                       WHERE t.build='kv260-sense-dsp' AND m.path LIKE '%/out/kv260-hbf-probe.bit.bin'""")
+    if not initial:
+        return None
+    row,=initial
+    summary=json.loads((ROOT/'wiki/evidence/eco13/initial.json').read_text())
+    config=json.loads(row.pop('configuration'))
+    require(config['board_tested'] is False and config['summary']==summary
+            and all(row[k]==summary[k] for k in ('setup_ns','hold_ns','clb_luts','clb_registers','drc','routing_errors'))
+            and not any(j['build']==row['build'] for j in attempts),
+            'KV-019 initial implementation acquired board credit or changed reports')
+    return row
+
+
 def parent_synthesis(db):
     """Pair matching synthesis targets, keeping plane parameters and RX choices distinct."""
     mappings=rows(db,"""SELECT s.*,v.label,prior.label AS previous_label FROM eng_parent_synthesis s
@@ -104,6 +155,8 @@ def build_history(db,directories):
                  worst_setup_ps=d['worst_setup_ps'],worst_hold_ps=d['worst_hold_ps'])
         if not d['connected'] or d['route_drc']:
             h['summary_stage']='GDS · failed physical checks · diagnostic only'
+    if 'kv260-sense-dsp' in by_build:
+        by_build['kv260-sense-dsp']['summary_stage']='FPGA · no board run'
     for a in rows(db,"""SELECT s.build,s.std_cells,count(*) AS corners,min(e.setup_ps) AS setup_ps,
                                min(e.hold_ps) AS hold_ps
                         FROM eng_adapter_stream s JOIN eng_adapter_extraction e USING(build)
@@ -269,6 +322,8 @@ def data(db):
                     if q("SELECT 1 FROM eng_attempt WHERE id='KV-016' AND build='kv260-retry'") else None,
         syncProbe=sync_probe(attempts),
         hostProbe=host_probe(attempts),
+        senseProbe=sense_probe(db,attempts),
+        senseInitial=sense_initial(db,attempts),
         regionProbe=json.loads((ROOT/'wiki/evidence/eco9/fpga.json').read_text()),
         parentChecks=q('SELECT * FROM eng_parent_check ORDER BY version,test'),
         parentCorners=q("""SELECT e.*,p.power_warning,p.sha256 AS power_sha256
@@ -332,6 +387,8 @@ def outputs(db):
     summary=q("""SELECT count(*) AS packages,sum(files) AS files,sum(original_bytes) AS raw,
         sum(compressed_bytes) AS compressed FROM eng_storage_summary""")[0]
     lines=['# Engineering status by RTL version','',
+        '[All builds](build-history.csv) · [Column guide](BuildHistory.md) · [RTL comparison](VersionAudit.md) · '
+        '[KV-019](RetryECO13.md) · [Directory arbitration](DirectoryECO13.md) · [ECO19 wiring](ChannelECO19.md)','',
         '[ECO12 parent P&R](ParentECO12.md) · [ECO12 channel and GDS](ChannelECO12.md) · [Directory layouts](DirectoryECO12.md) · [Adapter taps and routing](AdapterECO12.md) · [KV-018 host retry patch](RetryECO12.md)','',
         '[ECO11 parent P&R](ParentECO11.md) · [ECO11 channel and GDS](ChannelECO11.md) · [Synchronized and local synthesis](SynthesisECO11.md) · [Read and write regressions](RegressionECO11.md) · [KV-017 retry failure](RetryECO11.md)','',
         '[ECO10 parent P&R and upper wiring](ParentECO10.md) · [KV-016 host retry](RetryECO10.md) · [Why P&R ran again](ParentECO9.md) · [ECO8 source and run comparison](ParentECO8.md) · [Open the offline release dashboard](../engineering.html) · [Directory and board evidence](DirectoryECO.md) · [Previous channel results](ChannelECO.md) · [P0 history](P0.md) · [Previous timing screen](Retiming.md) · [Earlier die](Closure.md) · [First GDS run](GDS.md) · [Operating guide](Engineering.md) · [SQL queries](../db/engineering_queries.sql)','']
@@ -435,7 +492,20 @@ def outputs(db):
     attempts=q('SELECT * FROM eng_attempt ORDER BY started')
     sync=sync_probe(attempts)
     host=host_probe(attempts)
+    sense=sense_probe(db,attempts)
+    initial=sense_initial(db,attempts)
     lines+=['','## Regression attempts','']
+    if sense:
+        lines+=[f"**[KV-019 · {sense['planes']}-plane directory](RetryECO13.md) · {sense['state']}**. "
+                f"The [board image](../engineering.html#build/{sense['build']}) used the five RTL files from "
+                f"[{sense['directory']}](../engineering.html#build/{sense['directory']}) with its own FPGA wrapper. "
+                f"The board returned {sense['seeds']} signatures, covering {sense['directed_cases']} directed "
+                f"and {sense['contended_cases']} contended cases. The {sense['simulated_senses']:,} raw sense events "
+                'come from simulation. ASIC timing and full-channel verification remain open.','']
+    if initial:
+        lines+=[f"[The initial DSP implementation](evidence/eco13/initial.json) produced "
+                f"{initial['drc']} DRC warnings. This image did not run on the board. "
+                f"[Open the separate build](../engineering.html#build/{initial['build']}).",'']
     if host:
         lines+=[f"**[KV-018 passed on the patched host retry plane](RetryECO12.md).** The KV260 matched "
                 f"the KV-016 reference on all {host['seeds']} seeds, correcting {host['recovered']} KV-017 "
@@ -450,7 +520,7 @@ def outputs(db):
         log=f"[log](../{r['log_path']})" if r['log_path'] else r['notes']
         job={'KV-014':'evidence/eco8/kv260.json','KV-015':'evidence/eco9/kv260.json',
              'KV-016':'evidence/eco10/kv260.json','KV-017':'evidence/eco11/kv260.json',
-             'KV-018':'evidence/eco12/kv260.json'}.get(r['id']) or f"../engineering/records/jobs/{r['id']}/job.json"
+             'KV-018':'evidence/eco12/kv260.json','KV-019':'evidence/eco13/kv260.json'}.get(r['id']) or f"../engineering/records/jobs/{r['id']}/job.json"
         lines.append(f"| [{r['id']}]({job}) | {r['build']} | {r['outcome']} | {r['restored'] or 'No receipt'} | {log} |")
     lines+=['','## Coverage','','The combined directory and plane ran under Verilator with 512 shared seeds. Counts refer to instrumented points. Activation records assertion prerequisites.','']
     for r in q('SELECT * FROM eng_coverage ORDER BY metric'):
@@ -478,4 +548,12 @@ def outputs(db):
     writer=csv.DictWriter(parents,fieldnames=list(attempts[0]),lineterminator='\n')
     writer.writeheader()
     writer.writerows(attempts)
-    return {ROOT/'wiki/parent-runs.csv':parents.getvalue(),ROOT/'wiki/gds.csv':out.getvalue(),ROOT/'wiki/V10.md':'\n'.join(lines)+'\n'}
+    review=io.StringIO()
+    history=q("SELECT * FROM eng_build_review ORDER BY block,label,build")
+    require(len(history)==len({r['build'] for r in history})==db.execute('SELECT count(*) FROM rtl_build').fetchone()[0],
+            'Expected one review record per build')
+    writer=csv.DictWriter(review,fieldnames=list(history[0]),lineterminator='\n')
+    writer.writeheader()
+    writer.writerows(history)
+    return {ROOT/'wiki/parent-runs.csv':parents.getvalue(),ROOT/'wiki/gds.csv':out.getvalue(),
+            ROOT/'wiki/build-history.csv':review.getvalue(),ROOT/'wiki/V10.md':'\n'.join(lines)+'\n'}

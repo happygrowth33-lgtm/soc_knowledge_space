@@ -32,7 +32,7 @@ The [selector comparison](../engineering/gds/eco13/sense/miter.sv) checks the ol
 | Modeled reads | 32,768 | 32,768 |
 | Simulated cycles | 169,677 | 169,677 |
 
-The 128 directed checks span 32 planes and four invalidation scenarios. Every observed level matched and none contained unknown bits. The controller workload reused the original vectors and checked each seed, status word and cycle count. Verilator enabled a shadow of the original arbiter for RTL assertions. Icarus checked zero-delay logic from the physical netlist after omitting only portless fillers and taps. [KV-018](RetryECO12.md) covers the shared read plane. It did not exercise this new directory arbiter on the board.
+The 128 directed checks span 32 planes and four invalidation scenarios. Every observed level matched and none contained unknown bits. The controller workload reused the original vectors and checked each seed, status word and cycle count. Verilator enabled a shadow of the original arbiter for RTL assertions. Icarus checked zero-delay logic from the physical netlist after omitting only portless fillers and taps. [KV-018](RetryECO12.md) covers the shared read plane. [KV-019](RetryECO13.md) subsequently exercised this arbiter on the board with modeled NAND responses. Its FPGA image passed 512 status checks. The ASIC timing below still applies to the standalone layout.
 
 ## Where did timing move?
 

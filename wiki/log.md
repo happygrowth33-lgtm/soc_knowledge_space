@@ -1,5 +1,9 @@
 # 변경 이력
 
+## 2026-12-31 · One record per build and a 32-plane hardware check
+
+[Build history](BuildHistory.md) now combines version, reference, restart, timing, cell counts and verification in a [single export](build-history.csv). The two FPGA builds for [KV-019](RetryECO13.md) illustrate how recipe changes affect the same RTL. Only the second ran on the board. It passed all 128 retry cases and 384 arbitration cases using modeled NAND responses.
+
 ## 2026-12-31 · Directory arbitration and two routing revisions
 
 The [one-hot directory](DirectoryECO13.md) passed selector equivalence and both retry workloads. Its worst setup path regressed, so it remains a standalone trial. [ECO18](ChannelECO18.md) added 343 read and data connections. [ECO19](ChannelECO19.md) added 205 standard-cell connections. Together the revisions replaced 94 earlier routes, preserving their endpoints.

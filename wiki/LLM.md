@@ -1,5 +1,7 @@
 # SoC knowledge space for LLMs
 
+For a status question, first query [`eng_build_review`](BuildHistory.md) or its [CSV export](build-history.csv). Identify the build and compare its RTL, linked netlist, control and restart source. Empty comparison fields mean the evidence is unavailable. Use [KV-019](RetryECO13.md) for 512 board signatures from the 32-plane directory with modeled responses. The 2,944 individual sense events come from simulation. The first FPGA implementation, `kv260-sense-dsp`, has no hardware attempt.
+
 For the current comparison, read [Version audit](VersionAudit.md) and query `eng_parent_checkout_summary` with `capture='ECO12-full'`. Use `selected_parent` to distinguish the layout from a later candidate. The 43 recorded RTL paths match the listed adapter and read parent inputs. The data parent still uses the earlier write scheduler. The standalone directory and FPGA experiments refer to different manifests. Use `python3 tools/context.py ECO12-full --full` to inspect affected requirements. The audit covers a dated observation, so run the read-only scan again before assuming a new checkout matches.
 
 For the [one-hot directory](DirectoryECO13.md), compare `eco13-dir-sense` with `eco12-dir-host`. The new selector changes the linked netlist and was placed and routed again from the floorplan. Check `eng_directory_equivalence` for the selector model and `eng_directory_input_path` for the two layouts. The standalone experiment is outside the selected die.

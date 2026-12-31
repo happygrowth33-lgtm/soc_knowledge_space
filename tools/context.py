@@ -85,6 +85,9 @@ def collect(db, key, full=False):
               join rtl_build b using(build) join eng_member m on m.archive=f.archive and m.path=f.manifest
               where :key in (f.archive,f.manifest,m.sha256,a.input_sha256,a.proof_sha256,a.log_path,a.log_sha256,
                              json_extract(b.configuration,'$.recovery_sha256'),json_extract(b.configuration,'$.seeds_sha256'))
+        union select s.requirement from eng_build_scope s join eng_fpga_trial f using(build)
+              join eng_build b on b.id=f.build join eng_member m on m.archive=f.archive and m.path=f.summary
+              where :key in (f.archive,f.summary,m.sha256,b.digest)
         union select m.requirement from rtl_requirement m join eng_eco11_stress t using(version)
               where :key in (t.attempt,t.archive,t.log,t.xml,t.binary_sha256)
         union select s.requirement from eng_build_scope s join eng_adapter_stream a using(build)
@@ -118,6 +121,12 @@ def collect(db, key, full=False):
         union select s.requirement from eng_build_scope s join eng_directory_equivalence e using(build)
               join eng_member m on m.archive=e.archive and m.path in (e.proof,e.miter,e.patch)
               where :key in (e.archive,m.path,m.sha256)
+        union select s.requirement from eng_directory_probe p join eng_attempt a on a.id=p.job
+              join eng_build_scope s on s.build=a.build join rtl_build b on b.build=a.build
+              join eng_member m on m.archive=p.archive and (m.path in (p.xsim,p.events,p.summary)
+                   or m.sha256 in (json_extract(b.configuration,'$.grants'),json_extract(b.configuration,'$.records'),
+                                   json_extract(b.configuration,'$.monitor'),json_extract(b.configuration,'$.fault_log')))
+              where :key in (p.archive,m.path,m.sha256)
         union select s.requirement from eng_build_scope s join eng_directory_input_path p using(build)
               join eng_member m on m.archive=p.archive and m.path=p.report
               where :key in (p.archive,p.port_group,p.startpoint,p.endpoint,p.report,m.sha256)
@@ -308,7 +317,33 @@ def collect(db, key, full=False):
                  join eng_member g on g.archive=d.archive and g.path=d.gds
                  left join rtl_file p on p.version=d.version and p.path='rtl/hbf/hbf_rd_plane.sv'
                  where s.requirement=:req order by d.build""",req=k)
+        # The probe references the directory's input RTL. Only the FPGA build establishes board scope.
+        item["directory_probes"]=rows("""select p.job,a.build as fpga_build,b.version as fpga_version,
+                 b.build_sha256 as fpga_build_sha256,p.build as directory_build,d.version as directory_version,
+                 d.build_sha256 as directory_build_sha256,p.shared_rtl_files,
+                 p.planes,p.seeds,p.check_steps,p.directed_cases,p.contended_cases,p.simulated_senses,
+                 a.outcome as board_outcome,a.input_sha256 as image_sha256,a.proof_sha256 as signatures_sha256,
+                 a.log_path as board_log,a.log_sha256 as board_log_sha256,a.restored,a.notes,
+                 p.archive,p.xsim,x.sha256 as xsim_sha256,p.events,e.sha256 as events_sha256,
+                 p.summary,m.sha256 as summary_sha256,
+                 json_extract(b.configuration,'$.monitor') as monitor_sha256,
+                 json_extract(b.configuration,'$.grants') as simulated_grants_sha256,
+                 json_extract(b.configuration,'$.records') as records_sha256,
+                 json_extract(b.configuration,'$.fault_log') as fault_log_sha256
+                 from eng_directory_probe p join eng_attempt a on a.id=p.job
+                 join eng_build_scope s on s.build=a.build join rtl_build b on b.build=a.build
+                 join rtl_build d on d.build=p.build
+                 join eng_member x on x.archive=p.archive and x.path=p.xsim
+                 join eng_member e on e.archive=p.archive and e.path=p.events
+                 join eng_member m on m.archive=p.archive and m.path=p.summary
+                 where s.requirement=:req order by p.job""",req=k)
         if full:
+            item["directory_probe_files"]=rows("""select p.job,a.build as fpga_build,p.build as directory_build,
+                 f.path,f.sha256 from eng_directory_probe p join eng_attempt a on a.id=p.job
+                 join eng_build_scope s on s.build=a.build join rtl_build b on b.build=a.build
+                 join rtl_build d on d.build=p.build join rtl_file f on f.version=b.version
+                 join rtl_file g on g.version=d.version and g.path=f.path and g.sha256=f.sha256
+                 where s.requirement=:req order by p.job,f.path""",req=k)
             item["directory_corners"]=rows("""select c.*,l.sha256 as log_sha256,p.sha256 as spef_sha256,
                  m.sha256 as constraints_sha256 from eng_directory_corner c join eng_build_scope s using(build)
                  join eng_member l on l.archive=c.archive and l.path=c.log
@@ -450,6 +485,15 @@ def collect(db, key, full=False):
         item["gds"] = rows("select * from eng_gds_trace where requirement=? order by kind desc,build",k)
         item["builds"] = rows("""select h.* from eng_history h join eng_build_scope s using(build)
                  where s.requirement=? order by h.build""",k)
+        # Include explicit controls only for requirements shared by both implementations.
+        item["build_controls"]=rows("""select c.build,c.control,c.purpose,b.version,v.label,b.build_sha256,
+                 a.version as control_version,w.label as control_label,a.build_sha256 as control_build_sha256,
+                 b.version=a.version as same_rtl from eng_build_control c
+                 join eng_build_scope s on s.build=c.build
+                 join eng_build_scope t on t.build=c.control and t.requirement=s.requirement
+                 join rtl_build b on b.build=c.build join rtl_version v on v.id=b.version
+                 join rtl_build a on a.build=c.control join rtl_version w on w.id=a.version
+                 where s.requirement=:req order by c.build""",req=k)
         if full:
             item["p0_paths"]=rows("""select p.* from eng_p0_path p join eng_build_scope s using(build)
                                      where s.requirement=? order by slack_ps""",k)
@@ -474,6 +518,11 @@ def collect(db, key, full=False):
         item["ppa_changes"]=rows("select * from ppa_change_trace where requirement=? order by id",k)
         item["experiments"] = rows("select * from requirement_run where requirement=? order by run_date desc,id",k)
         item["fpga"] = rows("select fpga_status,board_runs,builds,strongest_coverage from fpga_status where id=?",k)[0]
+        item["fpga_trials"]=rows("""select f.*,b.version,b.build_sha256,e.digest as image_sha256,
+             m.sha256 as summary_sha256,(select count(*) from eng_attempt a where a.build=f.build) as board_attempts
+             from eng_fpga_trial f join eng_build_scope s using(build) join rtl_build b using(build)
+             join eng_build e on e.id=f.build join eng_member m on m.archive=f.archive and m.path=f.summary
+             where s.requirement=:req order by f.build""",req=k)
         item["fpga_implementation"]=rows("""select f.*,a.build,b.version,v.label,v.scope,r.basis,
              a.outcome,a.input_sha256,a.proof_sha256,a.log_path,a.log_sha256,a.restored,a.notes,
              p.sha256 as plane_sha256,m.sha256 as manifest_sha256,

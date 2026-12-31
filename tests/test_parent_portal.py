@@ -103,6 +103,30 @@ class ParentPortalTest(unittest.TestCase):
         self.assertEqual({r['path'] for r in data['checkoutReview'] if r['capture']=='ECO12-full'
                           and r['label']=='eco8-data' and r['comparison']=='changed'},{'rtl/hbf/hbf_wr_pln.sv'})
 
+    def test_directory_probe_is_a_separate_fpga_implementation(self):
+        data=portal.data(self.db)
+        run=data['senseProbe']
+        self.assertEqual((run['build'],run['directory']),('kv260-sense','eco13-dir-sense'))
+        self.assertEqual((run['shared_rtl_files'],run['planes'],run['seeds'],run['check_steps']),(5,32,512,32768))
+        self.assertEqual((run['directed_cases'],run['contended_cases']),(128,384))
+        self.assertNotEqual(run['version'],run['source'])
+        self.assertNotEqual(run['input_sha256'],data['hostProbe']['input_sha256'])
+        initial=data['senseInitial']
+        self.assertEqual(initial['version'],run['version'])
+        self.assertNotEqual(initial['image'],run['input_sha256'])
+        self.assertEqual(initial['drc'],3)
+        self.assertNotIn(initial['build'],{j['build'] for j in data['attempts']})
+        with self.assertRaisesRegex(ValueError,'initial implementation'):
+            portal.sense_initial(self.db,[dict(build=initial['build'])])
+        self.assertEqual({r['requirement'] for r in data['scope'] if r['build']==run['build']},
+                         {'nand/N30','need/retry'})
+        jobs=data['attempts']
+        self.assertIsNone(portal.sense_probe(self.db,[j for j in jobs if j['id']!='KV-019']))
+        for field in ('input_sha256','proof_sha256','log_sha256'):
+            changed=[dict(j,**{field:'0'*64}) if j['id']=='KV-019' else j for j in jobs]
+            with self.subTest(field=field),self.assertRaisesRegex(ValueError,'KV-019'):
+                portal.sense_probe(self.db,changed)
+
     def test_directory_summaries_use_target_period_and_exclude_fillers_and_taps(self):
         data=portal.data(self.db)
         layouts=data['directoryRoutes']
@@ -310,6 +334,7 @@ class ParentPortalTest(unittest.TestCase):
         self.assertIn('[KV-016](evidence/eco10/kv260.json) | kv260-retry | pass |',wiki)
         self.assertIn('[KV-017](evidence/eco11/kv260.json) | kv260-sync | failed |',wiki)
         self.assertIn('[KV-018](evidence/eco12/kv260.json) | kv260-host | pass |',wiki)
+        self.assertIn('[KV-019](evidence/eco13/kv260.json) | kv260-sense |',wiki)
         self.assertIn('#archive/gds-eco11-assembly',wiki)
         self.assertIn('#archive/gds-eco11-adapter',wiki)
         self.assertIn('#archive/gds-eco12-assembly',wiki)

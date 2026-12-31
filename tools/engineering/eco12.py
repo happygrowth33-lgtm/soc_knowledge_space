@@ -2,7 +2,7 @@
 import json
 import re
 
-from . import adapter12, directory12, directory13, host_probe, overlay12, overlay13, overlay14, overlay15, overlay16, overlay17, overlay18, overlay19
+from . import adapter12, directory12, directory13, host_probe, sense_probe, overlay12, overlay13, overlay14, overlay15, overlay16, overlay17, overlay18, overlay19
 from .eco11 import TAGS, MODELS
 from .history import ROOT, canonical, require, sha
 
@@ -44,6 +44,17 @@ def populate(db, add, member, ids, version, build, load_runs):
     adapter12.populate(db,add,member)
     directory12.populate(db,add,member,ids,version,build)
     directory13.populate(db,add,member,ids,version,build)
+    sense_probe.populate(db,add,member,ids,version,build)
+    for current,control,reason in (
+        ('eco12-dir-host','eco12-dir-sync','host retry RTL'),
+        ('eco12-dir-local','eco12-dir-sync','local directory and plane RTL'),
+        ('eco12-dir-drive','eco12-dir-host','buffer drive strength'),
+        ('eco13-dir-sense','eco12-dir-host','one-hot sense selector'),
+        ('kv260-sync','kv260-retry','synchronized read plane'),
+        ('kv260-host','kv260-sync','host retry RTL'),
+        ('kv260-sense','kv260-sense-dsp','disable DSP inference for the checker row stimulus'),
+    ):
+        add('eng_build_control',current,control,reason)
     overlay12.populate(db,add,member)
     overlay13.populate(db,add,member)
     overlay14.populate(db,add,member)

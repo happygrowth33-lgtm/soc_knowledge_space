@@ -24,11 +24,13 @@ The [local scheduler](../engineering.html#rtl/eco11-drain) matches 17 of 17 loca
 | [ECO12 parent studies](ParentECO12.md) | Every recorded trial matches its own control's RTL and linked netlist. | New placement or an exact checkpoint. Check `eng_parent_rerun.start_reason` and `eng_parent_lineage.resumed_from`. | Each recipe has a separate build ID. Compare timing, congestion and cell counts against that build's control. |
 | [ECO18](ChannelECO18.md) and [ECO19](ChannelECO19.md) | Same parent implementations and upper logic. | Existing routed geometry, with selected earlier pairs rerouted. | 642 insertions include 94 replacements. The net increase is 548 wires per channel. |
 
-The one-hot trial brings the comparison to 38 manifests using the same 43 dated paths. Three of its five source hashes match the checkout. Both `hbf_rd_dir.sv` and `hbf_rd_plane.sv` differ. The [selector proof](DirectoryECO13.md) checks one transition function. Use separate simulation and physical results to judge the rest of that build.
+The one-hot directory and its FPGA wrapper bring the comparison to 39 manifests using the same 43 dated paths. Three of the directory's five source hashes match the checkout. Both `hbf_rd_dir.sv` and `hbf_rd_plane.sv` differ. The [selector proof](DirectoryECO13.md) checks one transition function. Use separate simulation and physical results to judge the rest of that build.
 
 ## What can firmware rely on?
 
 The [KV-018](RetryECO12.md) bitstream contains the host retry patch, with plane hash `29080b582932…`. The local working tree contains `eba27e4db06a…`. The [standalone host directory](DirectoryECO12.md) also differs from the local version in `hbf_rd_dir.sv`. Its stronger-buffer rerun changes the physical implementation while preserving the host RTL and linked netlist. The controller-managed regression and host-directed tests exercise different retry modes. The published board result covers a single plane and a modeled NAND response.
+
+[KV-019](RetryECO13.md) ran 128 retry and 384 contention cases on the new directory. Its five design files match the ASIC candidate. Two extra files define the FPGA diagnostic and wrapper. Both FPGA implementations share that version. Only the second image ran on the board. See [build history](BuildHistory.md) for the physical and hardware evidence.
 
 ## Reproduce the comparison
 

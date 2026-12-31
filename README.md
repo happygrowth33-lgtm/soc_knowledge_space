@@ -1,5 +1,9 @@
 # SoC Knowledge Space
 
+**[All builds by RTL version](wiki/build-history.csv) · [How to read the results](wiki/BuildHistory.md) · [KV-019 board evidence](wiki/RetryECO13.md)**
+
+Filter the build history by requirement, RTL label or build ID to see the control, restart checkpoint, P&R stage and recorded checks. The two FPGA builds for the 32-plane directory share the same RTL. The first had three DSP warnings. The second passed all 512 hardware cases with modeled NAND responses.
+
 **[Why P&R ran again](wiki/VersionAudit.md) · [Directory RTL experiment](wiki/DirectoryECO13.md) · [ECO19 partial GDS](wiki/ChannelECO19.md)**
 
 The one-hot directory changed the linked netlist and required a new floorplan, placement, clock tree and route. It passed the tested retry workloads but lost 99.037 ps of worst-case SS setup margin. The parent experiments used existing netlists. [ECO18](wiki/ChannelECO18.md) and ECO19 added 548 connections per channel without changing RTL. The partial layout now has wires on 49,079 of 54,008 upper nets per channel. **4,929 remain open.**

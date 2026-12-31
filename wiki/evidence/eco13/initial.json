@@ -1,0 +1,16 @@
+{
+  "reports": {
+    "drc": "da127a2808f43e3651185039349ffb7e6eb9c2d2c0b04b99cd2c94fd6fd8d79e",
+    "timing": "c80befd8c1d363702edb231fc83e66e8aeb2b31074faf7aeb54d95d5998fbe55",
+    "route": "a6704053190c4be896730d16f403acd991f35b7ebf2de2ed16c4c238e078819e",
+    "utilization": "6da73482d0c3e237be4ac2219744d9160b15f9e571163c5215ec45ff65758b5f"
+  },
+  "setup_ns": 2.427,
+  "hold_ns": 0.015,
+  "setup_failing": 0,
+  "hold_failing": 0,
+  "clb_luts": 6147,
+  "clb_registers": 4235,
+  "drc": 3,
+  "routing_errors": 0
+}
