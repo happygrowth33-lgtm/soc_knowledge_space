@@ -40,11 +40,34 @@ def populate(db, add, member):
                 and r['cycles'] == sum(int(w,16) & 0x7fff for _,w in words), 'Queue oracle mismatch')
     require(proof['tile']['sha256'] != proof['tileq']['sha256'], 'Shared queue reference')
 
+    eco_sim = 'gds-eco5-sim'
+    raw = (ROOT/'wiki/evidence/eco5/sim.json').read_bytes()
+    require(sha(raw) == member(eco_sim, 'sim.json'), 'Changed ECO simulation receipt')
+    eco = json.loads(raw)
+    for source in (eco_sim, 'gds-eco5-window'):
+        require(member(source, 'rx/measured.txt') == member(source, 'rx/verilator.txt')
+                == member('gds-rx-compare', 'compare/measured.txt') == eco['rx']['measured_sha256'],
+                'Event simulation mismatch')
+        for i in range(1,9):
+            name = f'stimulus_{i}.hex'
+            require(member(source, 'rx/'+name)==member('gds-rx-compare', 'compare/'+name), 'Different input stream')
+    for key in ('duoq','tagq'):
+        fp = 'gds-fpga-'+key
+        require(member(eco_sim,key+'/reference.hex')==proof['tileq']['sha256']
+                and member(fp,'xsim.log')==member(fp,'verilator.log')==eco[key]['measured_sha256'],
+                'Wrong queued reference')
+        for i,digest in enumerate(proof['tileq']['logs']):
+            require(member(eco_sim, f'{key}/xsim/x{i}.log')==digest==member(eco_sim,f'{key}/verilator/v{i}.log'),
+                    'Different directory status or counters')
+
     for build, settings in db.execute("""SELECT build,configuration FROM rtl_build
-                                    WHERE json_extract(configuration,'$.campaign')='P0'"""):
+                                    WHERE json_extract(configuration,'$.campaign') IN ('P0','ECO5')"""):
         cfg = json.loads(settings)
         name = build.removeprefix('gds-')
         base, recipe = name.split('-')
+        latest = cfg['campaign']=='ECO5'
+        series = cfg['campaign'].lower()
+        source = 'gds-eco5-window' if base in ('evtcmp','evtbnd') else eco_sim if latest else sim
         data = load('records/streamout/' + build + '.json')
         info = data['run']
         require(sha((json.dumps(info,indent=2)+'\n').encode()) == member(build, 'route/completed.json')
@@ -53,34 +76,55 @@ def populate(db, add, member):
                 and info['hold_pre']==cfg['pre_hold_ps'] and cfg['libraries']==member('gds-pvt','library.json'),
                 'Inconsistent physical run ' + build)
         sweeps = db.execute("""SELECT count(*),count(DISTINCT period_ps) FROM eng_gds_sweep
-                               WHERE build=? AND archive='gds-p0-sta'""", (build,)).fetchone()
+                               WHERE build=? AND archive=?""", (build, 'gds-'+series+'-sta')).fetchone()
         require(tuple(sweeps)==(10,5), 'Missing P0 sensitivity data')
-        board = {'tile':'KV-005','tileq':'KV-006'}.get(base)
+        board = {'tile':'KV-005','tileq':'KV-006','duoq':'KV-007','tagq':'KV-008'}.get(base)
         prior = cfg.get('rtl_parent',cfg.get('baseline'))
         mode = 'RTL' if 'rtl_parent' in cfg else 'physical'
         status = 'Same mapped netlist as parent'
         if mode == 'RTL':
-            require(sha((ENG/'gds/p0'/(base+'.patch')).read_bytes()) == cfg['candidate_patch']
+            require(sha((ENG/'gds'/series/(base+'.patch')).read_bytes()) == cfg['candidate_patch']
                     == member(build, 'synth/candidate.patch'), 'RTL diff mismatch')
-            rx = base.startswith('rx')
-            scope = base[2:]+'-bit CRC groups' if rx else ('Directory, NP_Q=LAT_Q=1' if base.endswith('q') else 'Probe, NP_Q=LAT_Q=0')
+            rx = base.startswith(('rx','evt'))
+            scope = str(cfg['crc_chunk_bits'])+'-bit CRC groups' if rx else ('Directory, NP_Q=LAT_Q=1' if base.endswith('q') else 'Probe, NP_Q=LAT_Q=0')
             status = board+' passed' if board else 'RTL matched'
-            if not rx:
+            if latest:
+                if 'checkpoint' in info:
+                    checkpoint = cfg['eco_checkpoint']
+                    require(checkpoint=='gds-'+info['checkpoint'] and
+                            info['source_odb_sha256']==cfg['eco_input']==member(checkpoint,'route/ss/eco.odb')
+                            and member(build,'synth/mapped.v')==member(checkpoint,'synth/mapped.v'),
+                            'Incorrect hold ECO checkpoint')
+                    add('eng_storage_link',build,checkpoint,'Pre-route hold ECO input')
+                require(prior==('gds-rx512-port' if rx else 'gds-tileq-base'), 'Wrong comparison parent')
+                if base in eco:
+                    require(cfg['mapped_sha256']==eco[base]['mapped_sha256']
+                            and cfg['candidate_patch']==eco[base]['delta_sha256'], 'Different ECO source')
+                if not rx:
+                    dut = load('records/builds/'+build+'.json')
+                    board_dut = load('records/builds/kv260-'+base+'.json')
+                    require(dut['files']==board_dut['files']==eco[base]['rtl']
+                            and set(cfg['parameters'])=={'PL_LG=7','NP_Q=1','LAT_Q=1'}
+                            and set(board_dut['config']['parameters'])==set(cfg['parameters'])|{'BLK_LG=10'},
+                            'Wrong FPGA DUT or queue settings')
+            if not rx and (not latest or recipe=='base'):
                 r = data['replay']
-                require(r['key']==name and r['cycles']==proof[base]['cycles']
-                        and r['reference_sha256']==proof[base]['sha256'], 'Wrong HBF replay')
+                ref = proof['tileq'] if latest else proof[base]
+                require(r['key']==name and r['cycles']==ref['cycles']
+                        and r['reference_sha256']==ref['sha256'], 'Wrong HBF replay')
                 for i in range(8):
                     require(member(build, f'replay/{i}/vectors.hex') ==
                             sha(''.join(k+w+'\n' for k,w in runner.expected('kv260-tileq' if base.endswith('q')
                             else 'kv260-tile')[64*i:64*(i+1)]).encode()), 'Wrong replay shard')
-            else:
-                require(cfg['crc_chunk_bits']==int(base[2:]), 'Wrong CRC width')
+            elif rx:
+                width = (1024 if base=='evtwide' else 512) if latest else int(base[2:])
+                require(cfg['crc_chunk_bits']==width, 'Wrong CRC width')
             replay = 'rx_replay' in data or 'replay' in data
             detail = 'Verilator and XSim agree. ' + ('Netlist replay passed.' if replay else 'This route has no gate replay.')
-            if board=='KV-006':
+            if board in ('KV-006','KV-007','KV-008'):
                 detail += ' The board wraps the same queued DUT.'
             add('eng_candidate',build,prior,status,scope,detail,'Timing and geometry review')
-            add('eng_storage_link',build,sim,'RTL comparison')
+            add('eng_storage_link',build,source,'RTL comparison')
         add('eng_p0_run',build,recipe,prior,mode,board,status,round(info['ended']-info['started'],3))
         add('eng_storage_link',build,'gds-pvt','Aligned Liberty files')
         require(len(data['paths'])==4,'Incomplete timing paths')

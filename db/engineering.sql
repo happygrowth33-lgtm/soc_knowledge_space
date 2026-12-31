@@ -433,14 +433,14 @@ CREATE TABLE eng_p0_power(
  FOREIGN KEY(build,report) REFERENCES eng_member(archive,path)
 ) WITHOUT ROWID;
 CREATE VIEW eng_p0 AS
- SELECT p.*,s.top,s.version,s.period_ps,s.non_fill_tap,s.worst_setup_ps,s.worst_hold_ps,
+ SELECT p.*,json_extract(b.configuration,'$.campaign') AS campaign,s.top,s.version,s.period_ps,s.non_fill_tap,s.worst_setup_ps,s.worst_hold_ps,
  s.router_drc,s.max_electrical,s.wire_markers,s.markers,s.connectivity,s.timing,s.replay,s.cycles,
  s.gds_sha256,s.signoff,v.ss_mw,v.ff_mw,a.first_screen_ps
- FROM eng_p0_run p JOIN eng_gds_status s USING(build)
+ FROM eng_p0_run p JOIN eng_gds_status s USING(build) JOIN rtl_build b USING(build)
  JOIN (SELECT build,max(CASE WHEN corner='SS' THEN total_mw END) ss_mw,
        max(CASE WHEN corner='FF' THEN total_mw END) ff_mw FROM eng_p0_power GROUP BY build) v USING(build)
  LEFT JOIN (SELECT build,min(period_ps) first_screen_ps FROM
-       (SELECT build,period_ps FROM eng_gds_sweep WHERE archive='gds-p0-sta' GROUP BY build,period_ps
+       (SELECT build,period_ps FROM eng_gds_sweep WHERE archive IN ('gds-p0-sta','gds-eco5-sta') GROUP BY build,period_ps
         HAVING count(*)=2 AND min(setup_ps)>=0 AND min(hold_ps)>=0 AND max(electrical)=0) GROUP BY build) a USING(build);
 
 CREATE TABLE eng_die_assembly(
@@ -470,3 +470,31 @@ CREATE TABLE eng_p0_path(
  PRIMARY KEY(build,corner,mode),FOREIGN KEY(build,corner) REFERENCES eng_gds_corner(build,corner),
  FOREIGN KEY(build,report) REFERENCES eng_member(archive,path)
 ) WITHOUT ROWID;
+
+-- A physical hierarchy has its own completion criteria. Child timing is tracked per build.
+CREATE TABLE eng_channel_layout(
+ top TEXT PRIMARY KEY REFERENCES eng_die_assembly,channel TEXT NOT NULL,archive TEXT NOT NULL,
+ member TEXT NOT NULL,sha256 TEXT NOT NULL,source_sha256 TEXT NOT NULL,channels INTEGER NOT NULL,
+ std_per_channel INTEGER NOT NULL,physical_pin_count INTEGER NOT NULL,planned_pin_count INTEGER NOT NULL,
+ signal_ports INTEGER NOT NULL,rails INTEGER NOT NULL,signal_nets INTEGER NOT NULL,
+ drawn INTEGER NOT NULL,undrawn INTEGER NOT NULL,planned_endpoint INTEGER NOT NULL,
+ routed INTEGER NOT NULL CHECK(routed IN (0,1)),signoff INTEGER NOT NULL CHECK(signoff IN (0,1)),
+ CHECK(drawn+undrawn=signal_nets AND planned_endpoint<=drawn AND (routed=0 OR undrawn=0)),
+ CHECK(signoff=0 OR (routed AND planned_pin_count=0)),
+ FOREIGN KEY(archive,member) REFERENCES eng_member(archive,path)
+);
+CREATE TABLE eng_channel_grt(
+ trial TEXT PRIMARY KEY,top TEXT NOT NULL REFERENCES eng_channel_layout,
+ power_grid INTEGER NOT NULL,highest_layer INTEGER NOT NULL,iterations INTEGER NOT NULL,
+ aligned INTEGER NOT NULL,guide_nets INTEGER NOT NULL,length_um INTEGER NOT NULL,
+ overflow INTEGER NOT NULL,estimated_setup_ps REAL NOT NULL,estimated_hold_ps REAL NOT NULL,
+ electrical INTEGER NOT NULL,archive TEXT NOT NULL,report TEXT NOT NULL,
+ FOREIGN KEY(archive,report) REFERENCES eng_member(archive,path)
+);
+CREATE VIEW eng_channel_scope AS
+ SELECT DISTINCT requirement,c.top,c.channel,c.archive,c.sha256
+ FROM eng_build_scope b JOIN eng_p0 p USING(build) CROSS JOIN eng_channel_layout c
+ WHERE p.campaign='ECO5'
+ UNION
+ SELECT t.id,c.top,c.channel,c.archive,c.sha256
+ FROM trace t JOIN eng_channel_layout c ON t.block=c.channel;

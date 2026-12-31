@@ -1,0 +1,76 @@
+--- a/hbf_rd_dir.sv
++++ b/hbf_rd_dir.sv
+@@ -212,12 +212,20 @@
+     lp_t    ck_p, sn_p, xf_p;
+     logic   ck_any, sn_any, xf_ld, xf_rdy, ck_ld, sn_ld, xq_v, xf_free;
+     b_t     xq_b;
++    // The queue carries two partial decodes. A waiting transfer pays no binary-to-one-hot decode on dequeue.
++    localparam int LO=LP_LG/2;
++    localparam int NH=1<<(LP_LG-LO);
++    localparam int NL=1<<LO;
++    wire [NL-1:0] incoming_lo, queued_lo;
++    wire [NH-1:0] incoming_hi, queued_hi;
++    assign incoming_lo = NL'(1) << xf_p[LO-1:0];
++    assign incoming_hi = NH'(1) << xf_p[LP_LG-1:LO];
+     hbf_rr #(.N(NP)) u_ck (.clk, .rst_n, .req(ck_rq), .any(ck_any), .idx(ck_p), .done(ck_ld), .done_idx(ck_p));
+     hbf_rr #(.N(NP)) u_sn (.clk, .rst_n, .req(sn_rq), .any(sn_any), .idx(sn_p), .done(sn_ld), .done_idx(sn_p));
+     hbf_rr #(.N(NP)) u_xf (.clk, .rst_n, .req(xf_rq), .any(xf_ld), .idx(xf_p), .done(xf_ld), .done_idx(xf_p));
+-    hbf_fifo #(.W(LP_LG+1), .LG(LP_LG)) u_xq (
+-        .clk, .rst_n, .i_valid(xf_ld && (xq_v || !xf_free)), .i_ready(xf_rdy), .i_data({xf_p, xf_e[xf_p]}),
+-        .o_valid(xq_v), .o_ready(xf_free), .o_data(xq_b));
++    hbf_fifo #(.W(LP_LG+1+NL+NH), .LG(LP_LG)) u_xq (
++        .clk, .rst_n, .i_valid(xf_ld && (xq_v || !xf_free)), .i_ready(xf_rdy), .i_data({incoming_hi, incoming_lo, xf_p, xf_e[xf_p]}),
++        .o_valid(xq_v), .o_ready(xf_free), .o_data({queued_hi, queued_lo, xq_b}));
+     assign xf_free = !xf_valid || xf_take;
+     assign ck_ld = ck_any && !ck_valid;
+     assign sn_ld = sn_any && !sn_valid;
+@@ -248,18 +256,34 @@
+     // Decode the grant alongside its binary tag. A late binary bit would
+     // otherwise drive a 64-way mux on every row and retry-level output.
+     // The data stays in the plane, including while the consumer stalls.
+-    logic [NB-1:0] ck_sel, sn_sel, xf_sel;
++    logic [NB-1:0] ck_sel, sn_sel;
+     for (genvar b = 0; b < NB; b++) begin : grants
+         localparam int P = b / 2;
+         always_ff @(posedge clk) begin
+-            if (!rst_n) {ck_sel[b], sn_sel[b], xf_sel[b]} <= '0;
++            if (!rst_n) {ck_sel[b], sn_sel[b]} <= '0;
+             else begin
+             if (ck_ld) ck_sel[b] <= ck_p == lp_t'(P) && ck_e[P] == 1'(b);
+             if (sn_ld) sn_sel[b] <= sn_p == lp_t'(P) && sn_e[P] == 1'(b);
+-            if (xf_free)
+-                xf_sel[b] <= xq_v ? xq_b == b_t'(b) : xf_p == lp_t'(P) && xf_e[P] == 1'(b);
+-            end
+-        end
++            end
++        end
++    end
++    // The FIFO and bypass tags are compared in parallel. Both registers freeze on a stalled offer.
++    (* keep *) logic [NP-1:0] xf_first, xf_second;
++    wire [NB-1:0] xf_sel;
++    for (genvar p = 0; p < NP; p++) begin : local_transfer
++        wire from_fifo = xq_v && queued_hi[p / NL] && queued_lo[p % NL];
++        wire bypass = !xq_v && xf_p == lp_t'(p);
++        always_ff @(posedge clk) begin
++            if (!rst_n) begin
++                xf_first[p] <= 1'b0;
++                xf_second[p] <= 1'b0;
++            end else if (xf_free) begin
++                xf_first[p] <= (from_fifo && !xq_b[0]) || (bypass && !xf_e[p]);
++                xf_second[p] <= (from_fifo && xq_b[0]) || (bypass && xf_e[p]);
++            end
++        end
++        assign xf_sel[2*p] = xf_first[p];
++        assign xf_sel[2*p+1] = xf_second[p];
+     end
+     for (genvar i = 0; i < ROW_W+3; i++) begin : fields
+         logic [NB-1:0] column;
+@@ -272,7 +296,7 @@
+         end
+         // Compute the one-hot products locally, then reduce the lane groups.
+         // The registered grant remains stable for the entire stalled offer.
+-        localparam int GROUP = NB < 8 ? NB : 8;
++        localparam int GROUP = NB < 4 ? NB : 4;
+         localparam int GROUPS = NB / GROUP;
+         (* keep *) wire [GROUPS-1:0] check_bits, sense_bits, transfer_bits;
+         for (genvar g = 0; g < GROUPS; g++) begin : local_mux

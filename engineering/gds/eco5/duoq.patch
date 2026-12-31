@@ -1,0 +1,52 @@
+--- a/hbf_rd_dir.sv
++++ b/hbf_rd_dir.sv
+@@ -248,18 +248,34 @@
+     // Decode the grant alongside its binary tag. A late binary bit would
+     // otherwise drive a 64-way mux on every row and retry-level output.
+     // The data stays in the plane, including while the consumer stalls.
+-    logic [NB-1:0] ck_sel, sn_sel, xf_sel;
++    logic [NB-1:0] ck_sel, sn_sel;
+     for (genvar b = 0; b < NB; b++) begin : grants
+         localparam int P = b / 2;
+         always_ff @(posedge clk) begin
+-            if (!rst_n) {ck_sel[b], sn_sel[b], xf_sel[b]} <= '0;
++            if (!rst_n) {ck_sel[b], sn_sel[b]} <= '0;
+             else begin
+             if (ck_ld) ck_sel[b] <= ck_p == lp_t'(P) && ck_e[P] == 1'(b);
+             if (sn_ld) sn_sel[b] <= sn_p == lp_t'(P) && sn_e[P] == 1'(b);
+-            if (xf_free)
+-                xf_sel[b] <= xq_v ? xq_b == b_t'(b) : xf_p == lp_t'(P) && xf_e[P] == 1'(b);
+-            end
+-        end
++            end
++        end
++    end
++    // The FIFO and bypass tags are compared in parallel. Both registers freeze on a stalled offer.
++    (* keep *) logic [NP-1:0] xf_first, xf_second;
++    wire [NB-1:0] xf_sel;
++    for (genvar p = 0; p < NP; p++) begin : local_transfer
++        wire from_fifo = xq_v && xq_b[LP_LG:1] == lp_t'(p);
++        wire bypass = !xq_v && xf_p == lp_t'(p);
++        always_ff @(posedge clk) begin
++            if (!rst_n) begin
++                xf_first[p] <= 1'b0;
++                xf_second[p] <= 1'b0;
++            end else if (xf_free) begin
++                xf_first[p] <= (from_fifo && !xq_b[0]) || (bypass && !xf_e[p]);
++                xf_second[p] <= (from_fifo && xq_b[0]) || (bypass && xf_e[p]);
++            end
++        end
++        assign xf_sel[2*p] = xf_first[p];
++        assign xf_sel[2*p+1] = xf_second[p];
+     end
+     for (genvar i = 0; i < ROW_W+3; i++) begin : fields
+         logic [NB-1:0] column;
+@@ -272,7 +288,7 @@
+         end
+         // Compute the one-hot products locally, then reduce the lane groups.
+         // The registered grant remains stable for the entire stalled offer.
+-        localparam int GROUP = NB < 8 ? NB : 8;
++        localparam int GROUP = NB < 4 ? NB : 4;
+         localparam int GROUPS = NB / GROUP;
+         (* keep *) wire [GROUPS-1:0] check_bits, sense_bits, transfer_bits;
+         for (genvar g = 0; g < GROUPS; g++) begin : local_mux

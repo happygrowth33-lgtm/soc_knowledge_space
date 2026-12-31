@@ -1,0 +1,46 @@
+{
+  "archive": "gds-evtwide-port",
+  "artifact_sha256": "c9049f87c19f3c97d303110b473daf779bdfc93c0b398828d8e1731d4c68183b",
+  "base": "6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2",
+  "block": "ucie_adapter_rx",
+  "config": {
+    "campaign": "ECO5",
+    "candidate_patch": "7bbbf3ce7abb2277d257f88940b94fe889c676e5b9e0218d9eeea83952fbe1d4",
+    "constraints_sha256": "051571534166cb04b806ca0af253f0c595e9b5bf2a8550a1f5e848dbdddc6765",
+    "crc_chunk_bits": 1024,
+    "flow_sha256": "051571534166cb04b806ca0af253f0c595e9b5bf2a8550a1f5e848dbdddc6765",
+    "global_repair": true,
+    "hold_margin_ps": 58,
+    "host": "Google Cloud Seoul",
+    "libraries": "42129a70aad3d17ba22f297fa751b0f0ac067411397fa26ce0f4d454621e3554",
+    "m4_pitch_um": 0.096,
+    "mapped_sha256": "930cc275c93ce9209a9aa578bd3f36718fe528ef0c5f33a302498ab6dbc2723d",
+    "parameters": [
+      "module defaults"
+    ],
+    "period_ps": 1000,
+    "pre_hold_ps": 10,
+    "recipe": "port",
+    "routing_lef_sha256": "f5c2eaaedb3d5dc4c0c9633993d5c7e1629d602c2bdf57d8e4acc68840de25e7",
+    "rtl_parent": "gds-rx512-port",
+    "size_um": 139,
+    "target": "ASAP7 RVT 7.5t",
+    "tool": "OpenROAD 26Q4-5064-g53b84b1bfd",
+    "via_in_m1_pin": true
+  },
+  "files": {
+    "rtl/ucie/ucie_adapter_pkg.sv": "98c011652d2ab1dc5f0c9957bd71b1441c5aac4f0a41f85e5d2a39011b5c584c",
+    "rtl/ucie/ucie_adapter_rx.sv": "7c4a314ced1bc55c70c55b072abd09f2220ded934f48ff0be19cb5b78311b60a"
+  },
+  "id": "gds-evtwide-port",
+  "member": "route/ss/routed.def",
+  "origin": "working",
+  "requirements": [
+    "ucie/1014",
+    "ucie/999_2",
+    "UCIE-HDR",
+    "UCIE-CRC",
+    "UCIE-CANCEL"
+  ],
+  "stage": "routed"
+}

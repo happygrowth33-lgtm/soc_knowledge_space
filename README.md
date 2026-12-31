@@ -1,8 +1,8 @@
 # SoC Knowledge Space
 
-**[P0 engineering results](wiki/P0.md)** · [HBF placement map](wiki/hbf-assembly.svg) · [Interactive results](engineering.html#gds) · [72 block layouts](wiki/gds.csv) · [Private archive catalog](engineering/records/archives/gds-20261231-p0.json)
+**[RX closure and HBF routing](wiki/ChannelECO.md)** · [Interactive results](engineering.html#gds) · [98 block layouts](wiki/gds.csv) · [Earlier P0 work](wiki/P0.md) · [Private channel archive](engineering/records/archives/gds-20261231-eco5-channel.json)
 
-The RX512 input-buffer route reached −113.343 ps setup and +4.765 ps hold with no electrical violations at 1,000 ps. The 900 ps HBF directory remains open. [KV-005](runs/2026-12-31-tile/README.md) and [KV-006](runs/2026-12-31-tileq/README.md) each passed 32,768 modeled reads at 100 MHz. The [HBF engineering assembly](wiki/evidence/p0/resolved.json) now has 288 channel placements and 128 pin-chain sites. Full-chip routing, SRAM interiors and signoff remain open.
+Three RX layouts met the 1,000 ps target at SS and FF. The queued HBF directory still misses its 900 ps target. [KV-007](runs/2026-12-31-duoq/README.md) and [KV-008](runs/2026-12-31-tagq/README.md) each passed 32,768 modeled reads on a KV260 at 100 MHz. The [HBF base die](wiki/evidence/eco5/assembly.json) now has 5,980 of 54,008 upper signal nets drawn per channel. Physical signoff remains open.
 
 **[V10.1 · Physical design and PPA](wiki/physical/index.md)** · [NPU](wiki/physical/compute.md) · [HBF](wiki/physical/base.md) · [English dashboard](physical.html) · [SQL queries](db/physical_queries.sql)
 
@@ -49,11 +49,11 @@ Compare RTL manifests, investigate a failed test and open the implementation beh
 
 Follow an IP requirement through its design plan, RTL, verification and PnR. Browse 52 draft plans for the 200 reviewed requirements and 13 proposed plans for 62 additional requirements. Open [DMA recovery](wiki/microarchitecture/MA-DMA.md) to see how one IP participates in several plans.
 
-**[FPGA verification by requirement](wiki/FPGA.md)** · [Interactive dashboard](index.html#fpga/need/retry) · [Google Cloud results](wiki/cloud.md) · [Physical KV260 log](runs/2026-12-31-reset/fpga/board.log)
+**[FPGA verification by requirement](wiki/FPGA.md)** · [Interactive dashboard](index.html#fpga/need/retry) · [Google Cloud results](wiki/cloud.md) · [Physical KV260 log](runs/2026-12-31-tagq/fpga/board.log)
 
 Four requirements have evidence from the latest KV260 run. Five more have evidence only from earlier probes. The other 253 have no recorded board test. Open a requirement to see the tested behavior, remaining work, board log and Vivado timing report.
 
-The [latest KV260 run](runs/2026-12-31-direct/README.md) matched 512 seeds across Verilator, XSim, gate simulation and the physical board. Its 100 MHz diagnostic passed. ASIC setup slack worsened from −172.827 to −425.404 ps at 900 ps versus the [reset probe](runs/2026-12-31-reset/README.md). The [earlier stress run](runs/2026-12-30-cloud/README.md) covers the twelve directory layouts.
+The [earlier direct probe](runs/2026-12-31-direct/README.md) matched 512 seeds across Verilator, XSim, gate simulation and the physical board. Its 100 MHz diagnostic passed. ASIC setup slack worsened from −172.827 to −425.404 ps at 900 ps versus the [reset probe](runs/2026-12-31-reset/README.md). The [earlier stress run](runs/2026-12-30-cloud/README.md) covers the twelve directory layouts.
 
 **[V8.1 · Sync Status](wiki/V8.1.md)** · [English dashboard](sdd.html#sys/S31) · [Version and mapping ledger](sync/state.json)
 

@@ -1,0 +1,49 @@
+{
+  "archive": "gds-duoq-near",
+  "artifact_sha256": "67455e571191e389152357d12f91365fda82b146878ad68e83a2330d153f11bc",
+  "base": "6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2",
+  "block": "hbf_rd_dir",
+  "config": {
+    "campaign": "ECO5",
+    "candidate_patch": "477393baf39aa759d00fc38ce52e3c56f329da170b7c1ff793392443393908ab",
+    "constraints_sha256": "f9a900d0f30bbe0a6497b2ea197b09e99205f7f62bcf54ccfba57ef2bcc16e5b",
+    "flow_sha256": "7d73f55f97afff5b74f607bf542b8a195feac6f25f86c6e9031605012575e855",
+    "global_repair": true,
+    "hold_margin_ps": 20,
+    "host": "Google Cloud Seoul",
+    "libraries": "42129a70aad3d17ba22f297fa751b0f0ac067411397fa26ce0f4d454621e3554",
+    "m4_pitch_um": 0.096,
+    "mapped_sha256": "f6d52f885ecd6ba501913363e0a9f08769735bcaa9a4785fd89966579ad25a09",
+    "parameters": [
+      "PL_LG=7",
+      "NP_Q=1",
+      "LAT_Q=1"
+    ],
+    "period_ps": 900,
+    "pre_hold_ps": 24,
+    "recipe": "near",
+    "routing_lef_sha256": "f5c2eaaedb3d5dc4c0c9633993d5c7e1629d602c2bdf57d8e4acc68840de25e7",
+    "rtl_parent": "gds-tileq-base",
+    "size_um": 96,
+    "target": "ASAP7 RVT 7.5t",
+    "tool": "OpenROAD 26Q4-5064-g53b84b1bfd",
+    "via_in_m1_pin": true
+  },
+  "files": {
+    "rtl/hbf/hbf_fifo.sv": "43a053d3f8d3c884cf44ac3eb23b6f3742cf5c368ce4cd9c16f446cbb0e2defd",
+    "rtl/hbf/hbf_pkg.sv": "d8ebbfdde12aa02bab22a58a3a027bd2b1a257ddb5a8dc8ded9f0a9713759bff",
+    "rtl/hbf/hbf_rd_dir.sv": "24a4fc0200b7a668bb9fd668782aebc02fbc4750a01f4be09db962ab2d5a8a7d",
+    "rtl/hbf/hbf_rd_plane.sv": "59064eb5bcbe954c33b709502eee7a44672f68ce5f3c3958a7f54065bfea8c9f",
+    "rtl/hbf/hbf_rr.sv": "ad3aa4bd7f9462f4ce1af43e40f475bfe06c4f53a6757a1ba36cacd1338ef365"
+  },
+  "id": "gds-duoq-near",
+  "member": "route/ss/routed.def",
+  "origin": "working",
+  "requirements": [
+    "NAND-BW-02",
+    "nand/N29",
+    "need/read_status",
+    "need/retry"
+  ],
+  "stage": "routed"
+}

@@ -68,6 +68,8 @@ def populate(db, add):
         db.execute("INSERT OR IGNORE INTO eng_storage_link VALUES(?, 'gds-pvt', 'Aligned corners')", (build,))
     from .p0 import populate as add_p0
     add_p0(db, add, member)
+    from .channel import populate as add_channel
+    add_channel(db, add, member)
     require(not db.execute("""SELECT g.build FROM eng_gds g LEFT JOIN eng_candidate c USING(build)
                               LEFT JOIN eng_p0_run p USING(build)
                               LEFT JOIN eng_retime r USING(build) GROUP BY g.build

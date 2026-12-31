@@ -51,6 +51,7 @@ def collect(db, key, full=False):
         union select requirement from ma_allocation where plan=?1
         union select requirement from eng_lookup where key=?1
         union select requirement from eng_gds_trace where ?1 in (archive,gds_sha256,def_sha256)
+        union select requirement from eng_channel_scope where ?1 in (channel,sha256,archive)
         union select 'need/ecc' from eng_die_assembly where ?1 in (top,sha256,archive,'hbf_ecc_dec')
         union select requirement from eng_grid_history join eng_build_scope using(build) where archive=?1
         union select requirement from register_link where reg=upper(?1)
@@ -155,6 +156,10 @@ def collect(db, key, full=False):
                             where s.requirement=? order by build,corner""",k)
         item["p0"]=rows("""select p.* from eng_p0 p join eng_build_scope s using(build)
                           where s.requirement=? order by build""",k)
+        if rows("select 1 from eng_channel_scope where requirement=?", k):
+            item["channel_layout"]=rows("select * from eng_channel_layout")[0]
+            if full:
+                item["channel_grt"]=rows("select * from eng_channel_grt order by trial")
         if ss=='SS-ECC':
             item["die_assembly"]=rows("select * from eng_die_assembly")[0]
             item["die_assembly"]["missing"]=json.loads(item["die_assembly"]["missing"])
@@ -171,7 +176,7 @@ def collect(db, key, full=False):
                                      where s.requirement=? order by slack_ps""",k)
             item["gds_changes"]=rows("""select d.* from eng_gds_delta d join eng_build_scope s using(build)
                              where s.requirement=? order by build""",k)
-            item["gds_sensitivity"]=rows("""select a.*,case when a.corner='FF' and a.archive not in ('gds-pvt','gds-p0-sta')
+            item["gds_sensitivity"]=rows("""select a.*,case when a.corner='FF' and a.archive not in ('gds-pvt','gds-p0-sta','gds-eco5-sta')
                              then 'historical mixed FF' else 'aligned' end as library
                              from eng_gds_sweep a join eng_build_scope s using(build)
                              where s.requirement=? order by build,period_ps,corner""",k)

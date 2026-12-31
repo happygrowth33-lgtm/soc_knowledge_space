@@ -123,22 +123,35 @@ function gridCard(rows){
    go('archive',x.archive,'Reports')]))+
   '<small>Both rail columns list VDD first. Each value is a separate maximum. Chip totals and silicon measurements are unavailable.</small>');
 }
+function channelCard(){
+ const c=d.channel;
+ return card('HBF channel · partial signal routing',
+  metrics([['Standard cells per channel',fmt(c.std_per_channel)],['Nets with wires',fmt(c.drawn)],
+    ['Nets awaiting wiring',fmt(c.undrawn)],['Channels in the die',c.channels]])+
+  '<p>'+fmt(c.planned_endpoint)+' drawn nets reach a planned pin. The physical design still needs three macro implementations, memory device layouts and top-level interfaces. The rows below use estimated parasitics and macro models.</p>'+
+  table(['Trial','Power grid','Pin map','Top layer','Guide nets','Overflow','Setup (ps)','Hold (ps)'],
+    d.routing.map(x=>[esc(x.trial),x.power_grid?'Yes':'No',x.aligned?'Matched':'Superseded','M'+x.highest_layer,fmt(x.guide_nets),fmt(x.overflow),slack(x.estimated_setup_ps),slack(x.estimated_hold_ps)]))+
+  '<p>'+link('wiki/ChannelECO.md','Scope and evidence')+' · '+go('archive',c.archive,'Restore partial GDS')+' · '+short(c.sha256)+'</p>');
+}
 function assemblyCard(){
  const a=d.assembly;
- return card('HBF base die · engineering assembly',
+ return card('Earlier HBF assembly · hierarchy before channel routing',
   metrics([['Channels',a.channels],['Channel placements',a.channel_placements],['Pin chain',a.pin_chain],['SRAM abstracts',a.ram_abstracts]])+
   '<p>KLayout and '+esc(a.reader)+' reopened '+fmt(a.hierarchy_cells)+' cell definitions with '+fmt(a.unresolved)+' unresolved references. Memory interiors and top-level checks remain open.</p>'+
   table(['Added master','Placements','Signals','On metal','Window errors'],d.components.map(x=>[esc(x.cell),fmt(x.placements),fmt(x.signals),fmt(x.pins_on_metal),x.errors]))+
   '<p><a href="wiki/hbf-assembly.svg"><img style="display:block;width:100%;max-width:1180px;height:auto" src="wiki/hbf-assembly.svg" alt="HBF base die with 16 channel placements and a close-up of one channel"></a></p>'+
   '<p>Open work · '+esc(JSON.parse(a.missing).join(', '))+'.</p><p>'+go('archive',a.archive,'Restore assembly')+' · '+short(a.sha256)+' · '+link('wiki/P0.md','P0 report')+'</p>');
 }
+function boardFor(job){
+ return {'KV-005':'kv260-tile','KV-006':'kv260-tileq','KV-007':'kv260-duoq','KV-008':'kv260-tagq'}[job];
+}
 function p0Card(){
  return card('P0 · verification, timing and power',
   '<p>Board results apply to the tested directory and queue parameters. The first passing period is a sampled point with nonnegative setup and hold and no electrical violations in both corners. Power is vectorless at the target period.</p>'+
-  table(['Build','Board','Gate replay','Setup (ps)','Hold (ps)','Electrical','First pass (ps)','SS / FF (mW)'],d.p0.map(x=>[
-    build(x.build),x.board_job?go('build',x.board_job==='KV-005'?'kv260-tile':'kv260-tileq',x.board_job):'—',
+  table(['Series','Build','Board','Gate replay','Setup (ps)','Hold (ps)','Electrical','First pass (ps)','SS / FF (mW)'],d.p0.map(x=>[
+    esc(x.campaign),build(x.build),x.board_job?go('build',boardFor(x.board_job),x.board_job):'—',
     esc(x.replay),slack(x.worst_setup_ps),slack(x.worst_hold_ps),x.max_electrical,x.first_screen_ps||'—',fmt(x.ss_mw)+' / '+fmt(x.ff_mw)]))+
-  '<p>'+link('wiki/P0.md','Read the P0 results')+' · '+link('engineering/records/archives/gds-20261231-p0.json','P0 archive catalog')+'</p>');
+  '<p>'+link('wiki/ChannelECO.md','Channel and timing results')+' · '+link('wiki/P0.md','Read the P0 results')+' · '+link('engineering/records/archives/gds-20261231-p0.json','P0 archive catalog')+'</p>');
 }
 function dieCard(){
  const n=replaced=>d.macros.filter(x=>x.replaced===replaced).reduce((a,x)=>a+x.placements,0);
@@ -175,7 +188,7 @@ function gdsPage(){
  $('panel').innerHTML=heading('ASAP7 block layouts','Open each build for both timing corners, the GDS hash and requirement links. A successful stream or gate replay does not establish signoff.')+
   '<aside><strong>Five earlier layouts now fail hold.</strong> Rechecking 46 layouts with the corrected FF library exposed five hold violations. All '+a.length+' layouts use SS at 0.63 V and 100 °C and FF at 0.77 V and 0 °C for this screen. '+link('engineering/records/pvt-libraries.json','Inspect the libraries')+'</aside>'+
   metrics([['New routes',s.length],['Existing DEF exports',a.length-s.length],['Connected',a.filter(x=>x.faults===0).length],['Met in timing screen',a.filter(x=>x.timing==='met').length]])+
-  assemblyCard()+p0Card()+candidateCard(d.candidates)+changesCard()+
+  channelCard()+assemblyCard()+p0Card()+candidateCard(d.candidates)+changesCard()+
   '<details><summary>Previous die assembly</summary>'+dieCard()+'</details>'+
   card('New routes',streamTable(s))+
   card('Independent checks','<p>Router DRC covers detailed routing. The geometry check also sees the cell library, power grid and final metal. Every layout with markers needs review. The zero-delay gate tests use archived board responses for HBF and reference RTL frames for RX.</p>'+link('wiki/GDS.md','Read the results and limitations'))+
@@ -193,9 +206,9 @@ function streamDetails(id){
     table(['Corner','Check','Group','From','To','Slack (ps)','TNS (ps)'],paths.map(r=>[
       r.corner,esc(r.mode),esc(r.path_group),esc(r.startpoint),esc(r.endpoint),slack(r.slack_ps),slack(r.tns_ps)]))+
     '<p>Vectorless power estimate · SS '+fmt(run.ss_mw)+' mW · FF '+fmt(run.ff_mw)+' mW</p>'+
-    '<p>Gate replay · '+esc(run.replay)+' · '+(run.board_job?go('build',run.board_job==='KV-005'?'kv260-tile':'kv260-tileq',run.board_job+' on KV260'):'No board result for this build')+'</p>':'')+
+    '<p>Gate replay · '+esc(run.replay)+' · '+(run.board_job?go('build',boardFor(run.board_job),run.board_job+' on KV260'):'No board result for this build')+'</p>':'')+
   (times.length?'<details><summary>Other periods on this same route</summary>'+
-    table(['Period (ps)','Corner','Setup (ps)','Hold (ps)','Electrical'],times.map(r=>[r.period_ps,r.corner+(r.corner==='FF'&&!['gds-pvt','gds-p0-sta'].includes(r.archive)?' (historical mixed FF)':''),slack(r.setup_ps),slack(r.hold_ps),r.electrical]))+
+    table(['Period (ps)','Corner','Setup (ps)','Hold (ps)','Electrical'],times.map(r=>[r.period_ps,r.corner+(r.corner==='FF'&&!['gds-pvt','gds-p0-sta','gds-eco5-sta'].includes(r.archive)?' (historical mixed FF)':''),slack(r.setup_ps),slack(r.hold_ps),r.electrical]))+
     '<small>These experiments leave the original target unchanged.</small></details>':'')+
   table(['Corner','Setup (ps)','Hold (ps)'],[['SS',slack(x.ss_setup_ps),slack(x.ss_hold_ps)],['FF',slack(x.ff_setup_ps),slack(x.ff_hold_ps)]])+
   '<p>'+fmt(x.width_um)+' × '+fmt(x.height_um)+' µm · '+fmt(x.components)+' components · '+fmt(x.fillers)+' fillers · '+fmt(x.taps)+' taps · '+fmt(x.pins)+' pins</p>'+
@@ -261,7 +274,7 @@ function archivePage(id){
  const total=k=>d.storage.reduce((v,x)=>v+x[k],0);
  $('panel').innerHTML=heading('Private run archive','Originals are compressed by run. Git retains the catalog, identities and review evidence. Set SOC_PNR_BUCKET to the private bucket URI in your environment.')+
  metrics([['Packages',d.storage.length],['Files',total('files')],['Original GB',(total('original_bytes')/1e9).toFixed(3)],['Stored MB',(total('compressed_bytes')/1e6).toFixed(1)]])+
- card('Restore a file','<div class="bar">'+menu('pick','Archive',d.archive.map(x=>[x.label,x.label]),rec.label)+menu('member','Original file',rec.members.map(x=>[x[0],x[0]]),rec.members.find(x=>x[0]===d.assembly.member||x[0]===d.die.member||/^results\/fpga_(tileq?|duoq|tagq)\/out\/kv260-hbf-probe\.bit\.bin$/.test(x[0])||x[0]==='results/fpga_reset/out/kv260-hbf-probe.bit.bin'||x[0]==='results/fpga_direct/out/kv260-hbf-probe.bit.bin'||x[0]==='power/ss/power.rpt'||(x[0].startsWith('layout/')&&x[0].endsWith('.gds')))?.[0]??rec.members.find(x=>x[0]==='ss/route.log')?.[0]??rec.members[0][0])+'</div>'+
+ card('Restore a file','<div class="bar">'+menu('pick','Archive',d.archive.map(x=>[x.label,x.label]),rec.label)+menu('member','Original file',rec.members.map(x=>[x[0],x[0]]),rec.members.find(x=>x[0]===d.channel.member||x[0]===d.assembly.member||x[0]===d.die.member||/^results\/fpga_(tileq?|duoq|tagq)\/out\/kv260-hbf-probe\.bit\.bin$/.test(x[0])||x[0]==='results/fpga_reset/out/kv260-hbf-probe.bit.bin'||x[0]==='results/fpga_direct/out/kv260-hbf-probe.bit.bin'||x[0]==='power/ss/power.rpt'||(x[0].startsWith('layout/')&&x[0].endsWith('.gds')))?.[0]??rec.members.find(x=>x[0]==='ss/route.log')?.[0]??rec.members[0][0])+'</div>'+
  '<p>Generation '+esc(rec.generation)+' · '+fmt(rec.bytes)+' bytes</p><code>'+esc(rec.key)+'</code><div id="command"></div><small>The client downloads one package, verifies SHA-256 and restores only the selected member into a new file.</small>')+
  card('Archive catalog',table(['Package','Files','Original bytes','Stored bytes','Generation'],d.storage.map(x=>[go('archive',x.label),x.files,fmt(x.original_bytes),fmt(x.compressed_bytes),esc(x.generation)])));
  $('pick').onchange=()=>location.hash='archive/'+$('pick').value;

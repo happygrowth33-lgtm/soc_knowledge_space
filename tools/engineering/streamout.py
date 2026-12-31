@@ -95,7 +95,7 @@ def populate(db,add):
                         == member(root+'measured.txt',evidence)==sha(b'GATE_RX_PASS cycles=4096 pins=2075\n'*8),
                         'Incomplete RX gate cross-check')
                 target=root
-            elif config.get('campaign')=='P0':
+            elif config.get('campaign') in ('P0','ECO5'):
                 target='replay/'
                 evidence=label
             require(build=='gds-'+key and a['top']=='ucie_adapter_rx' and replay['status']=='pass'
@@ -113,8 +113,9 @@ def populate(db,add):
         elif result=='pass':
             proof('replay/result.json',replay,2)
             require(replay['net_sha256']==member('route/ss/routed.v') and
-                    replay['reference_sha256']==(member(row['run']['name'].split('-')[0]+'/reference.hex','gds-p0-sim')
-                        if config.get('campaign')=='P0' else member('stage/bench/reference.hex','gds-methods'))
+                    replay['reference_sha256']==(member(row['run']['name'].split('-')[0]+'/reference.hex',
+                        'gds-eco5-sim' if config.get('campaign')=='ECO5' else 'gds-p0-sim')
+                        if config.get('campaign') in ('P0','ECO5') else member('stage/bench/reference.hex','gds-methods'))
                     and replay['seeds']==512 and replay['completions']==32768,'Replay identity mismatch')
             for i in range(8): member('replay/'+str(i)+'/run.log')
         elif result=='fail':
@@ -159,6 +160,9 @@ def populate(db,add):
     p0=ENG/'records/p0-clock.json'
     require(sha(p0.read_bytes())==digest('gds-p0-sta','sweep/summary.json'),'P0 sweep mismatch')
     sources.extend(('gds-p0-sta',r) for r in json.loads(p0.read_text()))
+    eco=ENG/'records/eco5-clock.json'
+    require(sha(eco.read_bytes())==digest('gds-eco5-sta','sweep/summary.json'),'ECO5 sweep mismatch')
+    sources.extend(('gds-eco5-sta',r) for r in json.loads(eco.read_text()))
     for source,row in sources+[('gds-pvt',r) for r in json.loads(latest.read_text())]:
         c=row['corner']
         b='gds-'+row['key']

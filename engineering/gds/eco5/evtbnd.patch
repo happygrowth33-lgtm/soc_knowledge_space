@@ -1,0 +1,47 @@
+--- a/ucie_adapter_rx.sv
++++ b/ucie_adapter_rx.sv
+@@ -151,7 +151,15 @@
+ 
+     assign good    = d_v && d_ok;
+     assign ahead   = seq_dist(d_num, want);
+-    assign gap     = good && !d_hold && d_known && ahead < 8'(MAX_UNACKED);
++    // Track the first excluded number on the 1..255 ring. The lower bound is inclusive.
++    logic [7:0] limit;
++    always_ff @(posedge clk or negedge rst_n)
++        if (!rst_n) limit <= 8'(MAX_UNACKED + 1);
++        else if (take) limit <= seq_next(limit);
++    wire before_limit = d_num < limit;
++    wire at_or_after = d_num >= want;
++    wire in_window = want > 8'(255-MAX_UNACKED) ? (at_or_after || before_limit) : (at_or_after && before_limit);
++    assign gap     = good && !d_hold && d_known && in_window;
+     assign old     = good && !d_hold && d_known && !gap;
+     // The numbers go up until the repeat begins. If they fall back without E, its first flit is lost.
+     // A NOP has the number of the flit before it, so an equal number means nothing there.
+@@ -196,7 +204,26 @@
+ 
+     assign ev_good = take;
+     assign ev_crc  = d_v && (!good || d_zero);
+-    assign ev_seq  = gap && !asked && !hold;
++    // Predict the three reasons to suppress the gap event in parallel.
++    // The control inputs are available before the last parity group.
++    wire allow_p = c_v && !c_err;
++    wire explicit_num = c_kind == K_EXPL;
++    wire explicit_ok = (pl_valid && c_num == want) || (allow_p && c_num == last);
++    wire implicit_ok = step && (c_nop ? allow_p : pl_valid);
++    wire plain_ok = explicit_num ? explicit_ok : implicit_ok;
++    (* keep *) wire [3:0] miss_e, miss_p, nonzero;
++    for (genvar part = 0; part < 4; part++) begin : event_decode
++        localparam int W = CRC_W / 4;
++        wire [W-1:0] a = rem0[part*W +: W];
++        wire [W-1:0] b = rem1[part*W +: W];
++        assign miss_e[part] = |((a ^ ref_e[part*W +: W]) | (b ^ ref_e[part*W +: W]));
++        assign miss_p[part] = |((a ^ ref_p[part*W +: W]) | (b ^ ref_p[part*W +: W]));
++        assign nonzero[part] = |(a | b);
++    end
++    (* keep *) wire event_e = !pl_valid || (|miss_e);
++    (* keep *) wire event_p = !allow_p || (|miss_p);
++    (* keep *) wire event_plain = !plain_ok || (|nonzero);
++    assign ev_seq = gap && !asked && event_e && event_p && event_plain;
+ 
+ `ifndef SYNTHESIS
+     /* verilator lint_off SYNCASYNCNET */

@@ -1,0 +1,46 @@
+{
+  "archive": "gds-evtbnd-ring",
+  "artifact_sha256": "ed6facd1f404b30db235bee3786174a8cd0bbec082e418646a7ec1fc6f41de4c",
+  "base": "6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2",
+  "block": "ucie_adapter_rx",
+  "config": {
+    "campaign": "ECO5",
+    "candidate_patch": "76767bad9359ca7efdbd5cecba8de0a8f6944f2b6e3377b9ea4385082f524650",
+    "constraints_sha256": "1288c2bdc6c1ad11935b1d67d08c1aa85421b70c164a6c275d9594f2fe4fcdcd",
+    "crc_chunk_bits": 512,
+    "flow_sha256": "1288c2bdc6c1ad11935b1d67d08c1aa85421b70c164a6c275d9594f2fe4fcdcd",
+    "global_repair": true,
+    "hold_margin_ps": 122,
+    "host": "Google Cloud Seoul",
+    "libraries": "42129a70aad3d17ba22f297fa751b0f0ac067411397fa26ce0f4d454621e3554",
+    "m4_pitch_um": 0.096,
+    "mapped_sha256": "33c1f41e72d93e0273dec5556397a02cbf32669a8bba87fa7e454edde208da05",
+    "parameters": [
+      "module defaults"
+    ],
+    "period_ps": 1000,
+    "pre_hold_ps": 72,
+    "recipe": "ring",
+    "routing_lef_sha256": "f5c2eaaedb3d5dc4c0c9633993d5c7e1629d602c2bdf57d8e4acc68840de25e7",
+    "rtl_parent": "gds-rx512-port",
+    "size_um": 139,
+    "target": "ASAP7 RVT 7.5t",
+    "tool": "OpenROAD 26Q4-5064-g53b84b1bfd",
+    "via_in_m1_pin": true
+  },
+  "files": {
+    "rtl/ucie/ucie_adapter_pkg.sv": "98c011652d2ab1dc5f0c9957bd71b1441c5aac4f0a41f85e5d2a39011b5c584c",
+    "rtl/ucie/ucie_adapter_rx.sv": "f6e18ecb2ee9abc840ef8aaaeb2578227edf4362363064bf3b91888c26699069"
+  },
+  "id": "gds-evtbnd-ring",
+  "member": "route/ss/routed.def",
+  "origin": "working",
+  "requirements": [
+    "ucie/1014",
+    "ucie/999_2",
+    "UCIE-HDR",
+    "UCIE-CRC",
+    "UCIE-CANCEL"
+  ],
+  "stage": "routed"
+}

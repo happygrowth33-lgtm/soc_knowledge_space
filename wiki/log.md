@@ -1,5 +1,9 @@
 # 변경 이력
 
+## 2026-12-31 · RX at 1 GHz and the HBF routing limit
+
+[Measured results](ChannelECO.md) cover 26 new GDS files, 260 timing samples, the two KV260 builds and the partially routed HBF base die. Three receiver layouts meet both timing corners. The directory and full die remain open. The [dashboard](../engineering.html#gds) distinguishes per-build timing, estimates from global routing, and physical wire counts.
+
 ## 2026-12-31 · First channel signal metal in the HBF base die
 
 [Channel integration](ChannelECO.md) adds 5,980 straight connections per channel with geometry checks on the serialized GDS. All 9,418 top-level signal locations and 1,152 power rails now agree with the inherited die. Full-channel routing remains congested.

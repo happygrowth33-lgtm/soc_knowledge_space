@@ -23,12 +23,12 @@ class StreamTest(unittest.TestCase):
 
     def test_scope_and_verdict(self):
         self.assertEqual(self.rows('SELECT kind,count(*),sum(faults) FROM eng_gds_status GROUP BY kind ORDER BY kind'),
-                         [('existing DEF',12,0),('new route',60,0)])
+                         [('existing DEF',12,0),('new route',86,0)])
         self.assertEqual(self.rows("""SELECT count(DISTINCT gds_sha256),sum(router_drc),sum(markers>0),
-              sum(signoff='not assessed'),sum(matched_labels=pins) FROM eng_gds_status"""),[(72,0,72,72,72)])
+              sum(signoff='not assessed'),sum(matched_labels=pins) FROM eng_gds_status"""),[(98,0,98,98,98)])
         self.assertEqual(self.rows("SELECT top,count(*) FROM eng_gds_status WHERE timing='met' GROUP BY top ORDER BY top"),
-                         [('hbf_rd_plane',8),('ucie_adapter_lsm',8)])
-        self.assertEqual(self.rows('SELECT count(*) FROM eng_gds_corner'),[(144,)])
+                         [('hbf_rd_plane',8),('ucie_adapter_lsm',8),('ucie_adapter_rx',3)])
+        self.assertEqual(self.rows('SELECT count(*) FROM eng_gds_corner'),[(196,)])
         self.assertEqual(self.rows('SELECT count(DISTINCT requirement) FROM eng_gds_trace'),[(27,)])
         self.assertEqual(self.rows('SELECT standard_cells FROM ppa_package_totals'),[(1485861708,)])
         self.assertEqual(self.rows('PRAGMA foreign_key_check'),[])
@@ -75,7 +75,7 @@ class StreamTest(unittest.TestCase):
         self.assertEqual(self.rows('SELECT count(*) FROM eng_retime'), [(92,)])
         self.assertEqual(self.rows("""SELECT count(*) FROM eng_history h JOIN eng_gds_status s USING(build)
                                WHERE h.layout_cells=s.non_fill_tap AND h.worst_setup_ps=s.worst_setup_ps
-                               AND h.worst_hold_ps=s.worst_hold_ps"""), [(72,)])
+                               AND h.worst_hold_ps=s.worst_hold_ps"""), [(98,)])
         self.assertEqual(self.rows('SELECT count(*) FROM eng_latest_corner WHERE first_hold_ps>=0 AND hold_ps<0'), [(5,)])
         self.assertEqual(self.rows("""SELECT nominal_v,nominal_c,count(*) FROM eng_aligned_liberty
                                 GROUP BY nominal_v,nominal_c ORDER BY nominal_v"""), [(0.63,100,5),(0.77,0,5)])
@@ -84,7 +84,7 @@ class StreamTest(unittest.TestCase):
 
     def test_rtl_candidate_evidence(self):
         self.assertEqual(self.rows("""SELECT count(*),sum(check_status='Not tested'),sum(check_status='XSim failed')
-                                FROM eng_candidate_delta"""), [(20,2,1)])
+                                FROM eng_candidate_delta"""), [(46,2,1)])
         self.assertEqual(self.rows("""SELECT replay,rtl_check FROM eng_gds_status WHERE build='gds-bank-guard-p2via'"""),
                          [('pass','XSim failed')])
         self.assertEqual(self.rows("""SELECT count(*),count(DISTINCT version) FROM rtl_build
@@ -97,21 +97,52 @@ class StreamTest(unittest.TestCase):
                          [('gds-rx128-guard-p2via',32768,'pass',-667.652,-177.742,1.289,8),
                           ('gds-rx64-guard-p2via',32768,'pass',-667.652,-227.858,-2.058,0)])
         rx=collect(self.db,'UCIE-HDR',True)['requirements'][0]
-        self.assertEqual(len(rx['gds_candidates']),12)
+        self.assertEqual(len(rx['gds_candidates']),34)
         self.assertEqual({r['library'] for r in rx['gds_sensitivity']},{'aligned','historical mixed FF'})
-        self.assertEqual(self.rows('SELECT count(*) FROM eng_gds_sweep'), [(260,)])
+        self.assertEqual(self.rows('SELECT count(*) FROM eng_gds_sweep'), [(520,)])
+
+    def test_eco5_physical_and_board_scope(self):
+        self.assertEqual(self.rows("""SELECT count(*),sum(replay='pass'),count(DISTINCT board_job),
+            sum(board_job IS NOT NULL),count(DISTINCT version),sum(signoff='not assessed')
+            FROM eng_p0 WHERE campaign='ECO5'"""),[(26,20,2,4,6,26)])
+        self.assertEqual(self.rows("""SELECT board_job,count(*),sum(cycles=170769)
+            FROM eng_p0 WHERE campaign='ECO5' AND board_job IS NOT NULL GROUP BY board_job ORDER BY board_job"""),
+            [('KV-007',2,1),('KV-008',2,1)])
+        self.assertEqual(self.rows("""SELECT count(*) FROM eng_gds_sweep WHERE archive='gds-eco5-sta'"""),[(260,)])
+        self.assertEqual(self.rows("""SELECT count(*) FROM eng_p0 WHERE campaign='ECO5'
+            AND top='ucie_adapter_rx' AND board_job IS NOT NULL"""), [(0,)])
+
+    def test_rx_event_margin_and_readback(self):
+        self.assertEqual(self.rows("""SELECT build,worst_setup_ps,worst_hold_ps,cycles,router_drc,max_electrical
+                FROM eng_p0 WHERE campaign='ECO5' AND timing='met' ORDER BY build"""),
+                [('gds-evtbnd-bank',8.3,7.568,32768,0,0),('gds-evtbnd-bank4',2.841,7.351,32768,0,0),
+                 ('gds-evtbnd-row',9.031,6.405,32768,0,0)])
+        self.assertEqual(self.rows("""SELECT count(*) FROM eng_p0 WHERE campaign='ECO5' AND timing='met'
+                AND markers>0 AND signoff='not assessed' AND replay='pass'"""),[(3,)])
+
+    def test_channel_layout_is_partial(self):
+        self.assertEqual(self.rows("""SELECT channels,std_per_channel,physical_pin_count,planned_pin_count,
+            signal_ports,rails,signal_nets,drawn,undrawn,planned_endpoint,routed,signoff FROM eng_channel_layout"""),
+            [(16,27377,25462,19879,9418,1152,54008,5980,48028,4101,0,0)])
+        self.assertEqual(self.rows("""SELECT count(*),sum(aligned),sum(overflow>0) FROM eng_channel_grt"""),[(5,2,5)])
+        rows=collect(self.db,'hbf_base_die_ch',True)['requirements']
+        self.assertEqual(len(rows),12)
+        self.assertTrue({'NAND-BW-03','need/channels','need/rate'} <= {r['id'] for r in rows})
+        self.assertEqual({r['id'] for r in rows},
+            {r['id'] for r in collect(self.db,'gds-eco5-channel',True)['requirements']})
+        self.assertTrue(all(r['channel_layout']['routed']==0 and len(r['channel_grt'])==5 for r in rows))
 
     def test_p0_replay_and_power(self):
         self.assertEqual(self.rows("""SELECT count(*),sum(replay='pass'),sum(timing='met'),sum(board_job IS NOT NULL),
-                           sum(first_screen_ps IS NOT NULL),count(DISTINCT gds_sha256) FROM eng_p0"""),
+                           sum(first_screen_ps IS NOT NULL),count(DISTINCT gds_sha256) FROM eng_p0 WHERE campaign='P0'"""),
                          [(20,9,0,2,5,20)])
         self.assertEqual(self.rows("""SELECT board_job,cycles,worst_setup_ps,worst_hold_ps FROM eng_p0
-                               WHERE board_job IS NOT NULL ORDER BY board_job"""),
+                               WHERE campaign='P0' AND board_job IS NOT NULL ORDER BY board_job"""),
                          [('KV-005',169677,-253.845,-3.016),('KV-006',170769,-409.993,-0.148)])
         self.assertEqual(self.rows("""SELECT build,first_screen_ps,worst_setup_ps,worst_hold_ps FROM eng_p0
-                 WHERE top='ucie_adapter_rx' AND max_electrical=0 AND worst_hold_ps>=0
+                 WHERE campaign='P0' AND top='ucie_adapter_rx' AND max_electrical=0 AND worst_hold_ps>=0
                  ORDER BY worst_setup_ps DESC LIMIT 1"""), [('gds-rx512-port',1150,-113.343,4.765)])
-        self.assertEqual(self.rows("SELECT count(*) FROM eng_p0_power WHERE total_mw>0"),[(40,)])
+        self.assertEqual(self.rows("SELECT count(*) FROM eng_p0_power WHERE total_mw>0"),[(92,)])
         self.assertEqual(self.rows("""SELECT count(*) FROM eng_p0 WHERE build IN
                   (SELECT build FROM eng_gds_delta) AND mode='physical'"""), [(6,)])
         self.assertEqual(self.rows("SELECT count(*) FROM eng_gds_sweep WHERE archive='gds-p0-sta'"),[(200,)])
