@@ -38,6 +38,12 @@ class PhysicalTrials(unittest.TestCase):
               GROUP BY label ORDER BY label"""),
               [('eco10-retry-probe',2,0),('eco8-data',17,0),('eco8-read',7,0),
                ('eco9-lanes',5,2),('eco9-reset',6,1)])
+        self.assertEqual(self.rows("""SELECT count(*),sum(a.sha256<>b.sha256)
+              FROM eng_parent_checkout_file a JOIN eng_parent_checkout_file b USING(path)
+              WHERE a.capture='ECO10' AND b.capture='SDD-adbdae87'"""),[(28,7)])
+        self.assertEqual(self.rows("""SELECT path FROM eng_parent_checkout_review
+              WHERE capture='SDD-adbdae87' AND label='eco10-retry-probe' AND comparison='changed'"""),
+              [('rtl/hbf/hbf_rd_plane.sv',)])
         self.assertEqual(self.rows("""SELECT setup_ns,hold_ns,clb_luts,clb_registers,drc,routing_errors
               FROM eng_fpga_implementation WHERE job='KV-016'"""),[(6.684,0.017,940,1259,0,0)])
 

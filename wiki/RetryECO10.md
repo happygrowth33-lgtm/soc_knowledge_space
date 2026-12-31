@@ -53,4 +53,6 @@ At 100 MHz the revised image had **+6.684 ns setup slack and +0.017 ns hold slac
 
 [KV-016 build](../engineering.html#build/kv260-retry) · [RTL version](../engineering.html#rtl/eco10-retry-probe) · [Private archive](../engineering.html#archive/gds-eco10-fpga)
 
+The probe used the [local worktree](evidence/eco10/worktree.json) version of `hbf_rd_plane.sv`. The [synchronized design](evidence/eco10/sdd.json) at `adbdae87` has different bytes for this file. KV-016 applies to the bitstream and inputs recorded here.
+
 The component test models lookup, sense, transfer and fill responses. [N30 acceptance](trace/V-nand-N30.md) still needs end-to-end data version checks under concurrent writes and reads, including eviction. [Host and device retry acceptance](trace/V-hbf-retry.md) also needs the retry limits, final data and status across the complete path. A probe result alone cannot qualify NAND hardware or close ASIC timing.

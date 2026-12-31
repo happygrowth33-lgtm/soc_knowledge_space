@@ -22,6 +22,19 @@ At 14:12 UTC on 31 December 2026, the [worktree check](evidence/eco10/worktree.j
 
 The [RTL version page](../engineering.html#rtl/eco9-reset) and `eng_parent_checkout_review` show these dated observations. The build table compares against the separate imported snapshot `0b531130`. Keep those two comparisons separate. External memory models, wrappers, constraints and physical recipes need their own checks. A match on the listed RTL files alone cannot certify a whole checkout or authorize reuse of timing results.
 
+### What changed in the synchronized design?
+
+The [design commit](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/commit/adbdae87028454664a39f33ec55fdc32b1b54b9e) differs from the [local observation](evidence/eco10/worktree.json) on 7 of 28 paths. The [design manifest](evidence/eco10/sdd.json) records hashes computed directly from Git blobs. Use capture `SDD-adbdae87` for that commit and `ECO10` for the local worktree.
+
+| Build inputs | Files that differ from the synchronized design |
+|---|---|
+| ECO8 read | `hbf_rd_fill.sv`, `hbf_rd_xbar.sv` |
+| ECO8 data | `hbf_cmd.sv`, `hbf_wr_dat.sv`, `hbf_wr_pln.sv` |
+| ECO7 adapter | `ucie_adapter_pkg.sv` |
+| KV-016 | `hbf_rd_plane.sv` |
+
+To qualify the design commit, rerun the affected functional checks and compare newly synthesized linked netlists. Rebuild placement when the linked logic or relevant physical inputs change. Repeat the board probe for a different read plane before attributing its result to that version. The [revalidation queue](V8.md) tracks the wider requirements impact. Equal requirement records across repositories do not imply that their local RTL files match.
+
 ## What changed in each trial?
 
 | Trial | Change from its reference |

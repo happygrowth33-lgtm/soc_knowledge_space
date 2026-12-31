@@ -1,5 +1,9 @@
 # 변경 이력
 
+## 2026-12-31 · Separate worktree and synchronized design checks
+
+[RTL comparison](ParentECO10.md#what-changed-in-the-synchronized-design) records 7 differences across 28 paths between the development worktree and design revision `adbdae87`. Keep KV-016 attached to the tested plane. The synchronization job now publishes the engineering dashboard with the refreshed revalidation queue. Context lookups bind repeated SQLite parameters by name across Python versions.
+
 ## 2026-12-31 · ECO10 physical trials and host retry
 
 [Parent routing](ParentECO10.md) adds 18 OpenROAD runs, 103 saved stages and 36 timing estimates across three unchanged netlists. The [impact checker](ParentCI.md) identifies new placement work and checkpoint dependencies. The new GDS keeps the earlier parents and adds 8,717 upper nets per channel. Timing and 32,178 upper nets per channel remain open. [KV-016](RetryECO10.md) passed 512 retry cases with the original firmware restored. The [private archive inventory](../engineering/records/archives/gds-20261231-eco10.json) pins the original data to 22 object generations.

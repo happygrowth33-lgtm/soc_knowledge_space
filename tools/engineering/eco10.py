@@ -82,17 +82,21 @@ def populate(db, add, member, ids, version, build, load_runs):
 
 
 def checkout(db,add):
-    raw = (BASE/'eco10/worktree.json').read_bytes()
-    require(sha(raw)=='30dbb687eeb8e7b5817429f0cd45def1a115c16fdd7fc635640a813cc123a348',
-            'Worktree observation changed')
-    capture = json.loads(raw)
-    files = capture['files']
+    sources = [
+        ('ECO10','worktree.json','30dbb687eeb8e7b5817429f0cd45def1a115c16fdd7fc635640a813cc123a348'),
+        ('SDD-adbdae87','sdd.json','6d8f51498a9d286bda241be441b3f4a79113cc7418c01d4ebc6e6b07e837c458'),
+    ]
     paths = {r[0] for r in db.execute("""SELECT DISTINCT path FROM rtl_file JOIN eng_parent_reference
                                        USING(version) WHERE path LIKE 'rtl/%'""")}
-    require(set(files)<=paths and len(files)==28, 'Invalid worktree comparison')
-    add('eng_parent_checkout','ECO10',capture['observed'],capture['base_commit'],sha(canonical(files).encode()))
-    for path,digest in sorted(files.items()):
-        add('eng_parent_checkout_file','ECO10',path,digest)
+    for name,filename,expected in sources:
+        raw = (BASE/'eco10'/filename).read_bytes()
+        require(sha(raw)==expected, 'RTL observation changed '+name)
+        capture = json.loads(raw)
+        files = capture['files']
+        require(set(files)<=paths and len(files)==28, 'Invalid checkout comparison')
+        add('eng_parent_checkout',name,capture['observed'],capture['base_commit'],sha(canonical(files).encode()))
+        for path,digest in sorted(files.items()):
+            add('eng_parent_checkout_file',name,path,digest)
 
 
 def overlay(add,member,receipt):

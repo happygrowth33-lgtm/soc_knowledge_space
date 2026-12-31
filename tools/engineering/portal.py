@@ -47,7 +47,7 @@ def data(db):
         channel=q("SELECT * FROM eng_channel_layout")[0],
         integration=q("SELECT * FROM eng_integration WHERE revision='ECO7'")[0],
         upperOverlay=upper_overlay(db),
-        checkoutReview=q("SELECT * FROM eng_parent_checkout_review WHERE capture='ECO10' ORDER BY label,path"),
+        checkoutReview=q("SELECT * FROM eng_parent_checkout_review ORDER BY label,capture,path"),
         fpgaImpl=q('SELECT * FROM eng_fpga_implementation ORDER BY job'),
         physicalChanges=q('SELECT * FROM eng_parent_physical_delta ORDER BY build'),
         displacement=q('SELECT * FROM eng_parent_displacement ORDER BY build,stage'),

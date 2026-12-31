@@ -70,7 +70,7 @@ jobs:
           make
           python3 tools/v8.py "$RUNNER_TEMP/design" --check
           python3 tools/sync81.py "$RUNNER_TEMP/design" --knowledge . --v8 data/v8.json --output sync/state.json --check
-          git add -- sync/state.json data/v8.json db/soc.sqlite index.html sdd.html wiki/V8.md wiki/v8.csv wiki/microarchitecture
+          git add -- sync/state.json data/v8.json db/soc.sqlite index.html sdd.html engineering.html wiki/V8.md wiki/v8.csv wiki/microarchitecture
           git diff --cached --check
           git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
             commit -m "Refresh V8 requirement evidence and revalidation queue"

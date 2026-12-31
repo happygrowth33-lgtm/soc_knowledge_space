@@ -87,14 +87,19 @@ function versionPage(id){
  $('left').onchange=refresh;$('right').onchange=()=>{historyState('rtl',$('right').value);refresh()};refresh();
 }
 function checkoutCard(id){
- const files=d.checkoutReview.filter(f=>f.version===id);
+ const files=d.checkoutReview.filter(f=>f.version===id&&f.capture==='ECO10');
+ const design=new Map(d.checkoutReview.filter(f=>f.version===id&&f.capture==='SDD-adbdae87').map(f=>[f.path,f]));
  if(!files.length)return '';
  const count=state=>files.filter(f=>f.comparison===state).length;
  return card('Design worktree at '+esc(files[0].observed.slice(0,19).replace('T',' '))+' UTC',
-  '<p>Based on '+short(files[0].base_commit)+'. Local edits are included. The imported review snapshot is tracked separately.</p>'+
+  '<p>Based on '+short(files[0].base_commit)+'. Local edits are included. Compare both with the committed design '+link('wiki/evidence/eco10/sdd.json','adbdae87')+
+  '. The imported review snapshot is tracked separately.</p>'+
   metrics([['Same RTL',count('same')],['Changed RTL',count('changed')],['Unobserved',count('unobserved')],['External files',count('external')]])+
-  table(['Input','Build','Worktree','Comparison'],files.map(f=>[esc(f.path),short(f.expected),
-    f.observed_sha256?short(f.observed_sha256):'—',esc(f.comparison)]))+
+  table(['Input','Build','Worktree','Local vs build','Design adbdae87','Design vs build'],files.map(f=>{
+    const peer=design.get(f.path);
+    return [esc(f.path),short(f.expected),f.observed_sha256?short(f.observed_sha256):'—',esc(f.comparison),
+      peer?.observed_sha256?short(peer.observed_sha256):'—',esc(peer?.comparison||'unobserved')];
+  }))+
   '<p>'+link('wiki/ParentCI.md','Check a newer design')+'</p>');
 }
 function requirementPage(id){
