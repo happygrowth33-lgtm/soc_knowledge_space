@@ -1,5 +1,18 @@
 # SoC Knowledge Space
 
+## Project status through ECO29
+
+**The current GDS is a partial integration.** The database and dashboards linked below show an earlier public snapshot. This summary covers subsequent work.
+
+| Area | Progress | Still open |
+|---|---|---|
+| Verification | KV260 diagnostics passed for the tested directory and receive-counter scenarios. | Full link interoperability, firmware integration and device qualification |
+| RTL and timing | The revised receive counter passed setup and hold after routing at both tested corners. | Timing closure for the preceding event logic and the complete adapter |
+| Physical design | Placement trials reduced data-path congestion. Additional signal and clock routes were checked in the partial layout. | Remaining routes, qualified SRAM layouts, full-chip timing, design rule checks and layout versus schematic verification |
+| Traceability | The engineering records link requirements to source versions, FPGA images, implementation runs and selected layout inputs. | Final qualification of the integrated revision |
+
+## Earlier public snapshot
+
 **[All builds by RTL version](wiki/build-history.csv) · [How to read the results](wiki/BuildHistory.md) · [KV-019 board evidence](wiki/RetryECO13.md)**
 
 Filter the build history by requirement, RTL label or build ID to see the control, restart checkpoint, P&R stage and recorded checks. The two FPGA builds for the 32-plane directory share the same RTL. The first had three DSP warnings. The second passed all 512 hardware cases with modeled NAND responses.
