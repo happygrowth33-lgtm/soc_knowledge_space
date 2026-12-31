@@ -59,6 +59,10 @@ def collect(db, key, full=False):
               join eng_parent_model p using(version) where ?1 in (f.path,f.sha256)
         union select s.requirement from eng_build_scope s join eng_parent_history h using(build)
               where ?1 in (h.build,h.recipe,h.build_sha256,h.archive,h.netlist_sha256,h.restart_sha256)
+        union select r.requirement from eng_parent_regression_scope r join eng_parent_test_history t using(attempt)
+              where ?1 in (t.attempt,t.checker_sha256,t.trace_sha256,t.nand_sha256)
+        union select m.requirement from rtl_requirement m join eng_parent_test_history t using(version)
+              where ?1 in (t.attempt,t.checker_sha256,t.trace_sha256,t.nand_sha256)
         union select r.requirement from eng_candidate_layout c join eng_candidate_parent p using(revision)
               join rtl_requirement r using(version) join eng_member m on m.archive=c.archive and m.path=c.member
               where ?1 in (c.revision,c.archive,c.member,m.sha256)
@@ -196,7 +200,9 @@ def collect(db, key, full=False):
                 item["die_assembly"]["memory"]=rows("select * from eng_die_ram order by cell")
         item["parent_pnr"]=rows("""select h.build,h.label,h.version,h.block,h.batch,h.replay_of,h.parent,
                  h.stage,h.status,h.mapped_cells,h.std_cells,h.overflow,h.ss_setup_ps,h.ss_hold_ps,h.ff_setup_ps,
-                 h.ff_hold_ps,h.timing_basis,h.archive from eng_parent_history h join eng_build_scope s using(build)
+                 h.ff_hold_ps,h.timing_basis,h.archive,h.netlist_sha256,h.recipe,h.restart_stage,h.restart_sha256,
+                 l.start_reason,l.matched_rtl_baseline,l.in_candidate
+                 from eng_parent_history h join eng_build_scope s using(build) join eng_parent_lineage l using(build)
                  where s.requirement=? order by h.build""",k)
         item["parent_checks"]=rows("""select v.label,c.* from eng_parent_check c join rtl_requirement r using(version)
                  join rtl_version v on v.id=c.version where r.requirement=? order by v.label,c.test""",k)
@@ -205,6 +211,13 @@ def collect(db, key, full=False):
                  join rtl_version v on v.id=p.version join eng_member m on m.archive=l.archive and m.path=l.member
                  where r.requirement=? order by v.label""",k)
         if full:
+            item["parent_regressions"]=rows("""select t.*,s.scope as scenario from eng_parent_test_history t
+                 left join eng_parent_regression_scope s on s.attempt=t.attempt and s.requirement=?1
+                 where s.requirement is not null or exists (select 1 from rtl_requirement r
+                         where r.version=t.version and r.requirement=?1)
+                 order by t.label,t.command,t.current""",k)
+            item["parent_paths"]=rows("""select t.* from eng_parent_timing_path t join eng_build_scope s using(build)
+                 where s.requirement=? order by t.build,t.corner""",k)
             item["parent_snapshot"]=rows("""select v.label,s.* from eng_parent_review s join rtl_requirement r using(version)
                  join rtl_version v on v.id=s.version where r.requirement=? order by v.label""",k)
             item["parent_files"]=rows("""select v.label,f.* from eng_parent_change f join rtl_requirement r using(version)

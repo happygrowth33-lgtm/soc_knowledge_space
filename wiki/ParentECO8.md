@@ -1,6 +1,6 @@
 # Which RTL produced the ECO8 layout?
 
-[Open the GDS dashboard](../engineering.html#gds) · [Compare read RTL](../engineering.html#rtl/eco8-read) · [Compare data RTL](../engineering.html#rtl/eco8-data) · [All 30 attempts](parent-runs.csv) · [KV-014](../engineering.html#build/kv260-banks)
+[Open the GDS dashboard](../engineering.html#gds) · [Compare read RTL](../engineering.html#rtl/eco8-read) · [Compare data RTL](../engineering.html#rtl/eco8-data) · [All parent attempts](parent-runs.csv) · [Later ECO9 experiments](ParentECO9.md) · [KV-014](../engineering.html#build/kv260-banks)
 
 **Decision — keep ECO8 as a review candidate.** Both HBF parents still exceed routing capacity and miss timing. The data block improves under the same physical recipe. The read core regresses. ECO7 remains the [integration baseline](IntegrationECO7.md). Neither snapshot is ready for fabrication.
 

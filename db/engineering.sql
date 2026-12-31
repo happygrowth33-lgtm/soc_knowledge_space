@@ -714,4 +714,52 @@ CREATE VIEW eng_parent_comparison AS
         b.ss_hold_ps-a.ss_hold_ps AS ss_hold_delta_ps,b.ff_setup_ps-a.ff_setup_ps AS ff_setup_delta_ps,
         b.ff_hold_ps-a.ff_hold_ps AS ff_hold_delta_ps
  FROM eng_parent_history a JOIN eng_parent_history b USING(block,batch,recipe)
- JOIN eng_parent_model m ON b.version=m.version AND a.version=m.previous WHERE a.batch='rerun';
+ JOIN eng_parent_model m ON b.version=m.version AND a.version=m.previous WHERE a.batch IN ('rerun','eco9');
+-- Keep failed and superseded checks even after a testbench correction.
+CREATE TABLE eng_parent_regression(
+ attempt TEXT PRIMARY KEY, version TEXT NOT NULL REFERENCES eng_parent_model,
+ command TEXT NOT NULL, checker_sha256 TEXT NOT NULL CHECK(length(checker_sha256)=64),
+ passed INTEGER NOT NULL CHECK(passed>=0), failed INTEGER NOT NULL CHECK(failed>=0),
+ supersedes TEXT REFERENCES eng_parent_regression, archive TEXT NOT NULL, log TEXT NOT NULL,
+ results TEXT NOT NULL, trace TEXT NOT NULL, nand_trace TEXT NOT NULL,
+ FOREIGN KEY(archive,log) REFERENCES eng_member(archive,path),
+ FOREIGN KEY(archive,results) REFERENCES eng_member(archive,path),
+ FOREIGN KEY(archive,trace) REFERENCES eng_member(archive,path),
+ FOREIGN KEY(archive,nand_trace) REFERENCES eng_member(archive,path)
+);
+CREATE VIEW eng_parent_test_history AS
+ SELECT a.*,v.label,d.sha256 AS trace_sha256,n.sha256 AS nand_sha256,
+        CASE WHEN a.failed>0 THEN 'failed' ELSE 'passed' END AS status,
+        NOT EXISTS(SELECT 1 FROM eng_parent_regression b WHERE b.supersedes=a.attempt) AS current
+ FROM eng_parent_regression a JOIN rtl_version v ON v.id=a.version
+ JOIN eng_member d ON d.archive=a.archive AND d.path=a.trace
+ JOIN eng_member n ON n.archive=a.archive AND n.path=a.nand_trace;
+
+CREATE TABLE eng_parent_timing_path(
+ build TEXT, corner TEXT, startpoint TEXT NOT NULL, endpoint TEXT NOT NULL,
+ setup_tns_ps REAL NOT NULL, hold_tns_ps REAL NOT NULL, recovery_ps REAL,
+ archive TEXT NOT NULL, path_report TEXT NOT NULL, hold_report TEXT NOT NULL,
+ PRIMARY KEY(build,corner), FOREIGN KEY(build,corner) REFERENCES eng_parent_estimate,
+ FOREIGN KEY(archive,path_report) REFERENCES eng_member(archive,path),
+ FOREIGN KEY(archive,hold_report) REFERENCES eng_member(archive,path)
+);
+
+-- Compare an actual rerun with the matching synthesized input or with its parent checkpoint.
+CREATE VIEW eng_parent_lineage AS
+ SELECT r.build,r.label,r.block,r.version,r.netlist_sha256,r.recipe,r.batch,r.arm,
+        r.parent AS resumed_from,r.restart_stage,r.restart_sha256,r.replay_of,
+        c.baseline AS matched_rtl_baseline,
+        CASE WHEN r.parent IS NOT NULL THEN 'physical restart'
+             WHEN r.replay_of IS NOT NULL THEN 'replay'
+             WHEN c.baseline IS NOT NULL THEN 'RTL change'
+             WHEN r.batch='eco9' THEN 'unchanged RTL control'
+             ELSE 'independent run' END AS start_reason,
+        r.stage,r.status,r.archive,
+        EXISTS(SELECT 1 FROM eng_candidate_parent p WHERE p.build=r.build) AS in_candidate
+ FROM eng_parent_history r LEFT JOIN eng_parent_comparison c ON c.candidate=r.build;
+
+-- A checker scenario can cover a child outside the parent synthesis boundary.
+CREATE TABLE eng_parent_regression_scope(
+ attempt TEXT REFERENCES eng_parent_regression, requirement TEXT REFERENCES requirement(id),
+ scope TEXT NOT NULL, PRIMARY KEY(attempt,requirement)
+);

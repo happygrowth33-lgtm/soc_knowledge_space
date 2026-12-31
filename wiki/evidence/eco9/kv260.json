@@ -1,0 +1,14 @@
+{
+  "build": "kv260-region",
+  "check_steps": 32768,
+  "ended": "2026-12-31T13:30:17+00:00",
+  "input_sha256": "3561fb21d9c9f812c6eac7f6090cf2106bae4f5b0c60c07dcdf280d248423707",
+  "job": "kv260",
+  "log_sha256": "b234a0a5567d976b1f8da54aa9f55c5afa19326ac2135876d48df23d9e0938d6",
+  "reference_sha256": "43f2d7ea4534c458bc2f51b08d1dab70b45fccbc7504fd20be483fded84785db",
+  "restored": "k26-starter-kits.bit.bin operating",
+  "seeds": 512,
+  "started": "2026-12-31T13:29:45+00:00",
+  "state": "pass",
+  "vectors_sha256": "d24d48e0b85247d7d5c03fec5f550b5295dce63fb4ab0dc191f5864d54021a00"
+}

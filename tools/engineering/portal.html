@@ -66,7 +66,7 @@ const buildTable=items=>table(['Build','RTL','Stage','Inputs vs snapshot','Cells
 function versionPage(id){
  const vs=d.versions,options=vs.map(v=>[v.label,v.label+' · '+v.scope]);
  const v=vs.find(x=>[x.label,x.id].includes(id))||vs.find(x=>x.label==='both');
- const from=['eco8-read','eco8-data'].includes(v.label)?v.label.replace('eco8','eco7'):v.label==='onehot'?'both':v.origin==='commit'?(vs.find(x=>x.origin==='commit'&&x.id!==v.id)||v).label:v.label.startsWith('plane-')?(v.label==='plane-after'?'plane-before':'plane-after'):'onehot';
+ const from=['eco9-lanes','eco9-reset'].includes(v.label)?'eco8-read':['eco8-read','eco8-data'].includes(v.label)?v.label.replace('eco8','eco7'):v.label==='onehot'?'both':v.origin==='commit'?(vs.find(x=>x.origin==='commit'&&x.id!==v.id)||v).label:v.label.startsWith('plane-')?(v.label==='plane-after'?'plane-before':'plane-after'):'onehot';
  $('panel').innerHTML=heading('RTL version history','Compare the exact inputs of two implementations. The comparison uses source paths and SHA-256. A build also records configuration and output identity.')+
  metrics([['Requirements',d.traces.length],['Builds',d.history.length],['Directory layouts',d.routes.length/2],['Review decisions',d.decisions.length]])+
  card('Source comparison','<div class="bar">'+menu('left','Reference',options,from)+menu('right','Selected version',options,v.label)+'</div><div id="diff"></div>')+
@@ -133,12 +133,19 @@ function gridCard(rows){
 }
 function parentList(rows){
  if(!rows.length)return '';
- const current=rows.filter(x=>x.batch==='rerun'), previous=rows.filter(x=>x.batch==='initial');
- const grid=r=>table(['Run','RTL','Buffering','Extra iterations','Mapped cells','After CTS','Overflow','SS setup (ps)','SS hold (ps)','Result'],
-   r.map(x=>[build(x.build),go('rtl',x.label),esc(x.buffering)+(x.cluster?' · '+x.cluster:''),x.iterations,
+ const current=rows.filter(x=>x.batch!=='initial'), previous=rows.filter(x=>x.batch==='initial');
+ const grid=r=>table(['Run','RTL','Why it ran','Buffering','Extra iterations','Mapped cells','After CTS','Overflow','SS setup (ps)','SS hold (ps)','Result'],
+   r.map(x=>[build(x.build),go('rtl',x.label),esc(x.start_reason),esc(x.buffering)+(x.cluster?' · '+x.cluster:''),x.iterations,
     fmt(x.mapped_cells),fmt(x.std_cells),fmt(x.overflow),slack(x.ss_setup_ps),slack(x.ss_hold_ps),tag(x.status)]));
  return card('Parent P&R attempts','<p>Each row is one run. Open the run for its checkpoint, both corners and original logs. Timing uses global routing estimates.</p>'+
    grid(current)+'<details><summary>Initial attempts · '+previous.length+'</summary>'+grid(previous)+'</details>');
+}
+function regionCard(){
+ const f=d.regionProbe;
+ return card('KV-015 · release and mask checks',
+  metrics([['Seeds','512'],['Checks','32,768'],['FPGA setup (ns)',fmt(f.wns_ns)],['FPGA hold (ns)',fmt(f.whs_ns)]])+
+  '<p>The KV260 matched the host model, both Verilator builds and XSim. The test covers the six reset outputs and the mask generator. Channel traffic remains untested on this probe.</p>'+
+  '<p>'+go('build','kv260-region','Probe build')+' · '+link('wiki/evidence/eco9/board.log','Board log')+' · '+go('archive','gds-eco9-fpga','Implementation files')+'</p>');
 }
 function bankCard(){
  const f=d.bankProbe;
@@ -151,30 +158,33 @@ function parentDetails(id){
  const r=d.parentRuns.find(x=>x.build===id);
  if(!r)return '';
  const checks=d.parentChecks.filter(x=>x.version===r.version);
- const pair=d.comparisons.find(x=>x.candidate===id||x.baseline===id);
- const partner=pair?(id===pair.baseline?pair.candidate:pair.baseline):null;
+ const peers=d.comparisons.filter(x=>x.candidate===id||x.baseline===id).map(x=>id===x.baseline?x.candidate:x.baseline);
+ const history=d.parentRegressions.filter(x=>x.version===r.version);
  return card('Global routing · estimated',metrics([['Mapped logic',fmt(r.mapped_cells)],['After CTS',fmt(r.std_cells)],['Overflow',fmt(r.overflow)],['Period (ps)',fmt(r.period_ps)]])+
    '<p>'+tag(r.status)+' · No detailed DRC. '+go('archive',r.archive,'Original reports')+'</p>'+
    '<p>Source '+short(r.files_sha256)+' · Netlist '+short(r.netlist_sha256)+' · P&R recipe '+short(r.recipe)+'</p>'+
    (r.parent?'<p>Started from '+build(r.parent)+' · '+esc(r.restart_stage)+' '+short(r.restart_sha256)+'</p>':'')+
-   (partner?'<p>Same recipe with another RTL version · '+build(partner)+'</p>':'')+
+   '<p>'+esc(r.start_reason)+' · '+(r.in_candidate?'Supplies a partial GDS checkpoint':'Outside the current GDS')+'</p>'+
+   (peers.length?'<p>Same recipe with another RTL version · '+peers.map(build).join(' · ')+'</p>':'')+
    (r.replay_of?'<p>Repeated '+build(r.replay_of)+' with matching metrics.</p>':'')+
    table(['Stage','Instances incl. macros','OpenDB','DEF'],d.parentSteps.filter(x=>x.build===id).sort((a,b)=>a.epoch-b.epoch).map(x=>[esc(x.stage),fmt(x.instances),esc(x.odb||'Report only'),esc(x.layout_def)]))+
    table(['Corner','I/O latency (ps)','Setup (ps)','Hold (ps)','Electrical','Power (mW)','Constraints'],
     d.parentCorners.filter(x=>x.build===id).map(x=>[x.corner,fmt(x.io_latency_ps),slack(x.setup_ps),slack(x.hold_ps),fmt(x.electrical),fmt(x.power_mw),short(x.constraints_sha256)]))+
    '<small>Power uses default switching activity. The source and timing views are specific to this block.</small>')+
-   (checks.length?card('Checks linked to the changed RTL',table(['Test','Scope','Passed','Evidence'],checks.map(x=>[
-    esc(x.test),esc(x.scope),fmt(x.passed)+' '+esc(x.unit),x.board_job?go('build','kv260-banks',x.board_job):go('archive',x.archive,'Reports')]))):'');
+   (history.length?card('Simulation history',table(['Run','Checker','Passed','Failed','State'],history.map(x=>[
+    go('archive',x.archive,x.attempt),short(x.checker_sha256),x.passed,x.failed,x.current?tag(x.status):'Superseded']))):'')+
+   (checks.length?card('Checks linked to the RTL',table(['Test','Scope','Passed','Evidence'],checks.map(x=>[
+    esc(x.test),esc(x.scope),fmt(x.passed)+' '+esc(x.unit),x.board_job?go('build',x.board_job==='KV-015'?'kv260-region':'kv260-banks',x.board_job):go('archive',x.archive,'Reports')]))):'');
 }
 function candidateLayoutCard(){
  const x=d.candidateLayout;
- return card('ECO8 · RTL and P&R history',
+ return card('ECO9 · RTL and P&R history',
   metrics([['P&R runs',d.parentRuns.length],['Matched comparisons',d.comparisons.length],['Channels',x.channels],['Open per channel',fmt(x.open_per_channel)]])+
-  '<p>'+chip('Partial GDS','open')+' The read and data blocks use the new RTL. The adapter reuses its ECO7 layout. Routing and timing remain open.</p>'+
+  '<p>'+chip('Partial GDS','open')+' The partial GDS still uses ECO8 read and data plus the routed ECO7 adapter. Both ECO9 read variants are experiments. Routing and timing remain open.</p>'+
   table(['Block','RTL snapshot','Mapped logic','GDS source','Stage'],d.candidateParents.map(p=>[
     esc(p.block),go('rtl',p.label),fmt(p.mapped_cells),p.build?build(p.build):go('archive','gds-eco7-final','Reused ECO7'),esc(p.stage)]))+
-  '<p>'+link('wiki/ParentECO8.md','Review changes')+' · '+go('archive',x.archive,'Restore ECO8 GDS')+' · '+link('wiki/parent-runs.csv','Download runs')+' · '+go('build','kv260-banks','KV-014')+'</p>'+
-  '<details><summary>Compare matching P&R recipes</summary><p>Each change is ECO8 minus ECO7. A lower overflow or higher slack is better.</p>'+
+  '<p>'+link('wiki/ParentECO9.md','Why P&R ran again')+' · '+go('build','kv260-region','KV-015')+' · '+link('wiki/ParentECO8.md','GDS inputs')+' · '+go('archive',x.archive,'Restore ECO8 GDS')+' · '+link('wiki/parent-runs.csv','Download runs')+' · '+go('build','kv260-banks','KV-014')+'</p>'+
+  '<details><summary>Compare matching P&R recipes</summary><p>Each row subtracts the baseline from a candidate with the same P&R recipe. A lower overflow or higher slack is better.</p>'+
   table(['Baseline','Candidate','Mapped cells Δ','Overflow Δ','SS setup Δ (ps)','SS hold Δ (ps)'],d.comparisons.map(y=>[
     build(y.baseline),build(y.candidate),fmt(y.mapped_delta),fmt(y.overflow_delta),fmt(y.ss_setup_delta_ps),fmt(y.ss_hold_delta_ps)]))+'</details>');
 }
@@ -268,7 +278,7 @@ function gdsPage(){
  $('panel').innerHTML=heading('ASAP7 block layouts','Open each build for both timing corners, the GDS hash and requirement links. A successful stream or gate replay does not establish signoff.')+
   '<aside><strong>Five earlier layouts now fail hold.</strong> Rechecking 46 layouts with the corrected FF library exposed five hold violations. All '+a.length+' layouts use SS at 0.63 V and 100 °C and FF at 0.77 V and 0 °C for this screen. '+link('engineering/records/pvt-libraries.json','Inspect the libraries')+'</aside>'+
   metrics([['New routes',s.length],['Existing DEF exports',a.length-s.length],['Connected',a.filter(x=>x.faults===0).length],['Met in timing screen',a.filter(x=>x.timing==='met').length]])+
-  candidateLayoutCard()+integrationCard()+channelCard()+assemblyCard()+p0Card()+candidateCard(d.candidates)+changesCard()+
+  candidateLayoutCard()+parentList(d.parentRuns.filter(x=>x.batch==='eco9'))+integrationCard()+channelCard()+assemblyCard()+p0Card()+candidateCard(d.candidates)+changesCard()+
   '<details><summary>Previous die assembly</summary>'+dieCard()+'</details>'+
   card('New routes',streamTable(s))+
   card('Independent checks','<p>Router DRC covers detailed routing. The geometry check also sees the cell library, power grid and final metal. Every layout with markers needs review. The zero-delay gate tests use archived board responses for HBF and reference RTL frames for RX.</p>'+link('wiki/GDS.md','Read the results and limitations'))+
@@ -307,7 +317,7 @@ function buildPage(id){
     table(['Corner','Setup (ps)','Hold (ps)','TNS (ps)','DRC','Electrical','Report'],runs.map(x=>[x.corner,slack(x.setup_ps),slack(x.hold_ps),fmt(x.setup_tns_ps),x.drc,x.electrical,link(x.report,'Open')]))+
     '<p>'+go('archive',b.build,'Find the original files')+'</p>':'')+
   '<details><summary>Build identity and configuration</summary><pre>'+esc(b.build_sha256+'\n'+JSON.stringify(data,null,2))+'</pre></details>');
- $('panel').innerHTML=heading('Builds and physical design','A routed block has one implementation and several corner reports. The original block review is listed separately.')+selected+parentDetails(b.build)+(b.build==='kv260-banks'?bankCard()+jobTable(d.attempts.filter(x=>x.build===b.build)):'')+streamDetails(b.build)+gridCard(d.grid.filter(x=>x.build===b.build))+
+ $('panel').innerHTML=heading('Builds and physical design','A routed block has one implementation and several corner reports. The original block review is listed separately.')+selected+parentDetails(b.build)+(b.build==='kv260-region'?regionCard():'')+(b.build==='kv260-banks'?bankCard()+jobTable(d.attempts.filter(x=>x.build===b.build)):'')+streamDetails(b.build)+gridCard(d.grid.filter(x=>x.build===b.build))+
  (['kv260-tile','kv260-tileq','kv260-duoq','kv260-tagq','kv260-capq','kv260-pick0','kv260-sliceq','kv260-slice0'].includes(b.build)?card('Grouped directory on KV260','<p>'+link('runs/2026-12-31-'+b.build.slice(6)+'/README.md','512 seeds on hardware')+' · '+go('archive','gds-fpga-'+b.build.slice(6),'Build package')+'</p>'):'')+
  (b.build==='kv260-evtbnd'?card('KV260 RX regression','<p>'+link('runs/2026-12-31-evtbnd/README.md','512 cycles, 2,075 outputs and eight negative controls')+'</p>'):'')+
  (b.build==='kv260-direct'?card('KV260 direct grant regression','<p>'+link('runs/2026-12-31-direct/README.md','512 seeds on hardware')+' · '+go('archive','gds-fpga-direct','Implementation package')+'</p>'+jobTable(d.attempts.filter(x=>x.build===b.build))):'')+
@@ -346,7 +356,7 @@ function powerPage(){
 function verificationPage(){
  $('panel').innerHTML=heading('Verification and coverage','Directory runs use 512 seeds and 32,768 reads. RX checks use 512 cycles and eight negative controls. Repeated runs measure repeatability under the same stimulus.')+
  metrics(d.coverage.map(x=>[x.metric.replaceAll('_',' '),x.covered+' / '+x.total]))+
- bankCard()+card('Job history',jobTable(d.attempts)+'<p>Each successful board job requires matching vectors and restoration evidence. A failed attempt is retained.</p>')+
+ regionCard()+bankCard()+card('Job history',jobTable(d.attempts)+'<p>Each successful board job requires matching vectors and restoration evidence. A failed attempt is retained.</p>')+
  card('Unhit Verilator points','<p>Line and branch points cover the directory and plane only. The assertion metric counts exercised antecedents, not proof or exhaustive assertion coverage.</p>'+
  table(['Metric','File','Line','Column','Point'],d.missing.map(x=>[esc(x.metric),esc(x.path),x.line,x.col,esc(x.name)]))+'<p>'+build('coverage-both')+' · '+go('archive','coverage','Original coverage data')+'</p>');
 }

@@ -1,6 +1,10 @@
 # SoC Knowledge Space
 
-**[ECO8 · RTL versions and P&R history](wiki/ParentECO8.md)** · [Compare read](engineering.html#rtl/eco8-read) · [Compare data](engineering.html#rtl/eco8-data) · [30 attempts](wiki/parent-runs.csv) · [KV-014](engineering.html#build/kv260-banks) · [Restore the partial GDS](engineering.html#archive/gds-eco8-assembly)
+**[ECO9 · Why P&R ran again](wiki/ParentECO9.md)** · [Reset](engineering.html#rtl/eco9-reset) · [Segmented mask](engineering.html#rtl/eco9-lanes) · [46 parent runs](wiki/parent-runs.csv) · [KV-015](engineering.html#build/kv260-region)
+
+Two read RTL changes, two unchanged controls and twelve physical restarts are tracked separately. All five final simulation configurations passed. Timing and congestion keep both experiments out of the partial GDS.
+
+**[ECO8 · RTL versions and P&R history](wiki/ParentECO8.md)** · [Compare read](engineering.html#rtl/eco8-read) · [Compare data](engineering.html#rtl/eco8-data) · [ECO8 history](wiki/ParentECO8.md) · [KV-014](engineering.html#build/kv260-banks) · [Restore the partial GDS](engineering.html#archive/gds-eco8-assembly)
 
 The new data path improves under matched conditions. Read timing and congestion regress. The 16-channel HBF candidate reuses the routed ECO7 adapter. Timing and routing remain open.
 

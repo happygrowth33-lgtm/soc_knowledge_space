@@ -20,7 +20,11 @@ def data(db):
         channel=q("SELECT * FROM eng_channel_layout")[0],
         integration=q("SELECT * FROM eng_integration WHERE revision='ECO7'")[0],
         parentReview=q('SELECT * FROM eng_parent_review ORDER BY version'),
-        parentRuns=q('SELECT * FROM eng_parent_history ORDER BY batch DESC,block,arm'),
+        parentRuns=q("""SELECT h.*,l.start_reason,l.in_candidate,l.matched_rtl_baseline
+                       FROM eng_parent_history h JOIN eng_parent_lineage l USING(build)
+                       ORDER BY h.batch='eco9' DESC,h.batch DESC,h.block,h.arm,h.label"""),
+        parentRegressions=q('SELECT * FROM eng_parent_test_history ORDER BY label,command,current'),
+        regionProbe=json.loads((ROOT/'wiki/evidence/eco9/fpga.json').read_text()),
         parentChecks=q('SELECT * FROM eng_parent_check ORDER BY version,test'),
         parentCorners=q('SELECT * FROM eng_parent_estimate ORDER BY build,corner DESC'),
         parentSteps=q('SELECT * FROM eng_parent_step ORDER BY build,epoch,stage'),
@@ -81,7 +85,7 @@ def outputs(db):
     summary=q("""SELECT count(*) AS packages,sum(files) AS files,sum(original_bytes) AS raw,
         sum(compressed_bytes) AS compressed FROM eng_storage_summary""")[0]
     lines=['# Engineering status by RTL version','',
-        '[ECO8 source and run comparison](ParentECO8.md) · [Open the offline release dashboard](../engineering.html) · [Directory and board evidence](DirectoryECO.md) · [Previous channel results](ChannelECO.md) · [P0 history](P0.md) · [Previous timing screen](Retiming.md) · [Earlier die](Closure.md) · [First GDS run](GDS.md) · [Operating guide](Engineering.md) · [SQL queries](../db/engineering_queries.sql)','',
+        '[Why P&R ran again](ParentECO9.md) · [ECO8 source and run comparison](ParentECO8.md) · [Open the offline release dashboard](../engineering.html) · [Directory and board evidence](DirectoryECO.md) · [Previous channel results](ChannelECO.md) · [P0 history](P0.md) · [Previous timing screen](Retiming.md) · [Earlier die](Closure.md) · [First GDS run](GDS.md) · [Operating guide](Engineering.md) · [SQL queries](../db/engineering_queries.sql)','',
         'The version identifies the listed source bytes. The build adds a recipe and artifact. Each attempt has its own outcome. The original IP decisions remain independent. GDS counts exclude fillers and taps. Global routing counts show placed logic after CTS. Slack for those rows is estimated. The snapshot comparison covers shared file paths. A file outside the snapshot can still be verified against its archived build inputs.','',
         '## Implementations','','| RTL | Build | Block | Stage | Inputs vs captured commit | Cell count | Setup / hold (ps) |',
         '|---|---|---|---|---|---:|---|']
@@ -101,7 +105,7 @@ def outputs(db):
     lines+=['','## Regression attempts','','| Attempt | Target | Outcome | Restoration | Evidence |','|---|---|---|---|---|']
     for r in q('SELECT * FROM eng_attempt ORDER BY started'):
         log=f"[log](../{r['log_path']})" if r['log_path'] else r['notes']
-        job='evidence/eco8/kv260.json' if r['id']=='KV-014' else f"../engineering/records/jobs/{r['id']}/job.json"
+        job={'KV-014':'evidence/eco8/kv260.json','KV-015':'evidence/eco9/kv260.json'}.get(r['id']) or f"../engineering/records/jobs/{r['id']}/job.json"
         lines.append(f"| [{r['id']}]({job}) | {r['build']} | {r['outcome']} | {r['restored'] or 'No receipt'} | {log} |")
     lines+=['','## Coverage','','The combined directory and plane ran under Verilator with 512 shared seeds. Counts refer to instrumented points. Activation records assertion prerequisites.','']
     for r in q('SELECT * FROM eng_coverage ORDER BY metric'):
@@ -121,7 +125,9 @@ def outputs(db):
                    restart_stage,restart_sha256,block,stage,status,buffering,density,cluster,iterations,mapped_cells,
                    std_cells,control,loads,nets,wire_um,overflow,timing_basis,ss_setup_ps,ss_hold_ps,ff_setup_ps,
                    ff_hold_ps,ss_mw,ff_mw,detailed_drc,archive,run_log,guide_odb,guide_def
-                   FROM eng_parent_history ORDER BY batch DESC,block,arm""")
+                   ,(SELECT start_reason FROM eng_parent_lineage l WHERE l.build=h.build) AS start_reason
+                   ,(SELECT in_candidate FROM eng_parent_lineage l WHERE l.build=h.build) AS in_candidate
+                   FROM eng_parent_history h ORDER BY batch='eco9' DESC,batch DESC,block,arm""")
     writer=csv.DictWriter(parents,fieldnames=list(attempts[0]),lineterminator='\n')
     writer.writeheader()
     writer.writerows(attempts)

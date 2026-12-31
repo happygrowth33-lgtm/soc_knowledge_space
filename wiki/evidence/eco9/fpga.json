@@ -1,0 +1,16 @@
+{
+  "drc": 0,
+  "flip_flops": 2176,
+  "hold_failing": 0,
+  "luts_as_logic": 1915,
+  "reports": {
+    "drc": "8f7a1e28e407a1df0e0a1ab04a191510198562d2f8e0f76ef32f653c86438a19",
+    "route": "36ddb6eff83b97b546ff598e6a200fed7457d09b4304d70ad7b3431a50ac9a76",
+    "timing": "1d305208e33cb04873a60462c6f01ab4b59e07cf5da96b81e591cc5200f415e7",
+    "utilization": "ed69e957e1dfac4649c260ad8e045ed9cc1548dadae318d2569f3619f4201bde"
+  },
+  "routing_errors": 0,
+  "setup_failing": 0,
+  "whs_ns": 0.019,
+  "wns_ns": 6.351
+}

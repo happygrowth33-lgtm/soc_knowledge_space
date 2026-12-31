@@ -1,5 +1,9 @@
 # 변경 이력
 
+## 2026-12-31 · ECO9 parent RTL and checkpoint history
+
+[Read experiments](ParentECO9.md) added 16 physical runs, 32 corner estimates and the versioned checker history. Two 32-plane failures now point to their passing reruns. [KV-015](evidence/eco9/board.log) passed the release and mask comparison. Setup, hold and congestion remain open. The [ECO8 partial stream](ParentECO8.md) retains the same source checkpoints.
+
 ## 2026-12-31 · Grant capture on KV260 and the three channel parents
 
 [KV-010 and KV-011](DirectoryECO.md) checked 65,536 modeled reads in total on two directory configurations. Both passed and restored the starter firmware. The two runs repeat four existing requirement links. The three mapped parent netlists matched the names and directions of all 19,879 planned signal pins.

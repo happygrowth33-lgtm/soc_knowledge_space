@@ -1,0 +1,73 @@
+{
+  "eco8-data": {
+    "archive": "gds-eco8-models",
+    "block": "hbf_dat",
+    "buffer": "61196b5706969f76b8fa63238863aa916567b8879f7d6104898a6f41bd79938f",
+    "changes": [
+      "rtl/hbf/hbf_cmd.sv",
+      "rtl/hbf/hbf_wr_dat.sv"
+    ],
+    "macros": 11,
+    "mapped": 83727,
+    "netlist": "0c07ab06f9aeda200632af95bc5c0b3a54b7586822041565da3f02a5509b3f2e",
+    "period_ps": 1000,
+    "pins": 4421,
+    "prefix": "macro/data/",
+    "synth": "af57149aacc860cf95946ea9ded500e698ebd925bb8b9be9b737f6db39d0a7d7",
+    "synth_log": "da03d9c7acb2a2511d2864567a54890c70247b9c6d8571417eda7522b29a749a"
+  },
+  "eco8-read": {
+    "archive": "gds-eco8-models",
+    "block": "hbf_rd_core",
+    "buffer": "61196b5706969f76b8fa63238863aa916567b8879f7d6104898a6f41bd79938f",
+    "changes": [
+      "rtl/hbf/hbf_rd_fill.sv",
+      "rtl/hbf/hbf_rd_xbar.sv"
+    ],
+    "macros": 56,
+    "mapped": 62065,
+    "netlist": "2aa0600f789bdf64cd6a0531b20331a6bda57a3e955d81e882d092b9f5b9dbf6",
+    "period_ps": 1000,
+    "pins": 6827,
+    "prefix": "macro/read/",
+    "synth": "b92f05580ca3ec9329f194a262bf0aafd4ce9a1ce10c995ffaf2707f842affa7",
+    "synth_log": "80d1de8db7f5d17a687d9b547ffe7ef792b5c4bb4160749a8e7b5a0086741eb8"
+  },
+  "eco9-lanes": {
+    "archive": "gds-eco9-models",
+    "block": "hbf_rd_core",
+    "buffer": "61196b5706969f76b8fa63238863aa916567b8879f7d6104898a6f41bd79938f",
+    "changes": [
+      "rtl/hbf/hbf_rd_core.sv",
+      "rtl/hbf/hbf_rd_fill.sv"
+    ],
+    "macros": 56,
+    "mapped": 67669,
+    "netlist": "80ee6687beab919dc21ffb80bbc55e269cdab09f45ae8131d31283f691e8cc1d",
+    "period_ps": 1000,
+    "pins": 6827,
+    "prefix": "variants/lanes/",
+    "releases": 6,
+    "synth": "b92f05580ca3ec9329f194a262bf0aafd4ce9a1ce10c995ffaf2707f842affa7",
+    "synth_log": "3a2da58698214289e866032609c15b93b450d9afb190bd9ae5f60a2ec4eb8b08",
+    "taps": 768
+  },
+  "eco9-reset": {
+    "archive": "gds-eco9-models",
+    "block": "hbf_rd_core",
+    "buffer": "61196b5706969f76b8fa63238863aa916567b8879f7d6104898a6f41bd79938f",
+    "changes": [
+      "rtl/hbf/hbf_rd_core.sv"
+    ],
+    "macros": 56,
+    "mapped": 61695,
+    "netlist": "a59fd72dc72ac88b66a4aceb3c888b742dc2edb29b9dfbea7bd675b6a98eed63",
+    "period_ps": 1000,
+    "pins": 6827,
+    "prefix": "variants/reset/",
+    "releases": 6,
+    "synth": "b92f05580ca3ec9329f194a262bf0aafd4ce9a1ce10c995ffaf2707f842affa7",
+    "synth_log": "5b5be9f553122ce1d7c903723d814a3d00eb1ad84294c64be6aef664273bc396",
+    "taps": 0
+  }
+}

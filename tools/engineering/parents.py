@@ -84,6 +84,14 @@ def populate(db, add, member):
 
     links=receipt('links.json')
     runs=receipt('runs.json')
+    lookup=load_runs(add,member,build,ids,models,platform,links,runs)
+    verify_board(add,member,receipt,version,build,ids)
+    verify_layout(db,add,member,receipt,ids,lookup)
+    from .eco9 import populate as load_eco9
+    load_eco9(db,add,member,ids,version,build,load_runs)
+
+
+def load_runs(add,member,build,ids,models,platform,links,runs):
     lookup={r['id']:r for r in runs}
     def order(r):
         return (r['batch'], {None:0,'placed':1,'cts':2}[r['parent_stage']],r['id'])
@@ -93,7 +101,7 @@ def populate(db, add, member):
         m=models[r['model']]
         require(sha(canonical(flow).encode())==r['recipe'] and flow['platform']==platform
                 and flow['block']==m['block'],'Recipe mismatch '+key)
-        if r['replay_of']:
+        if r.get('replay_of'):
             prior=lookup[r['replay_of']]
             require(prior['batch']=='initial' and r['batch']=='rerun'
                     and all(prior[n]==r[n] for n in ('model','recipe','metrics','corners','fanout')),
@@ -110,7 +118,7 @@ def populate(db, add, member):
         require(metrics['std_cells']+m['macros']==r['steps']['guides']['instances'],'Wrong cell count')
         stored=bool(r['steps']['guides']['odb'])
         require(stored or r['batch']=='initial','Missing replay checkpoint')
-        add('eng_parent_run',key,r['batch'],r['arm'],r['recipe'],r['replay_of'],r['parent'],r['parent_stage'],
+        add('eng_parent_run',key,r['batch'],r['arm'],r['recipe'],r.get('replay_of'),r['parent'],r['parent_stage'],
             r['parent_hash'],flow['density'],flow['buffering'],flow['cluster'],flow['extra_iterations'],r['tool'],
             metrics['std_cells'],r['control'],r['fanout'],metrics['nets'],metrics['wire_um'],metrics['overflow'],
             arc,p+'run.log',p+'guides.odb' if stored else None,p+'guides.def' if stored else None)
@@ -126,14 +134,20 @@ def populate(db, add, member):
             add('eng_parent_estimate',key,c['corner'],c['setup_ps'],c['hold_ps'],c['electrical'],c['mw'],
                 c['io_latency_ps'],c['normalized_sdc'],arc,*(p+c[n] for n in ('log','sdc','setup','hold','checks','power')))
         if 'branched' in r['steps']:
-            proof=links[r['arm']+'/'+r['model'].split('-')[1]]
+            if r['batch']=='eco9':
+                proof=links['/'.join(p.strip('/').split('/')[-2:])]
+                origin=lookup[r['parent']] if r['parent'] else r
+                end='span' if r['arm']=='span' else 'branched'
+                require(proof['stage']==end,'Wrong stage for endpoint check '+key)
+            else:
+                proof=links[r['arm']+'/'+r['model'].split('-')[1]]
+                origin,end=before,'branched'
             a,b=proof['before'],proof['after']
-            require(a['sha256']==before['steps']['placed']['def'] and b['sha256']==r['steps']['branched']['def']
+            require(a['sha256']==origin['steps']['placed']['def'] and b['sha256']==r['steps'][end]['def']
                     and all(a[n]==b[n] for n in ('signals','terminals','digest')) and b['buffers']>0,
                     'Connectivity differs '+key)
             add('eng_parent_connectivity',key,b['buffers'],b['signals'],b['terminals'],b['digest'])
-    verify_board(add,member,receipt,version,build,ids)
-    verify_layout(db,add,member,receipt,ids,lookup)
+    return lookup
 
 
 def verify_board(add,member,receipt,version,build,ids):
