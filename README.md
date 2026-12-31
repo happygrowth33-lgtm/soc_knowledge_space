@@ -1,15 +1,18 @@
 # SoC Knowledge Space
 
-## Project status through ECO31
+## Project status through ECO32
 
-**The integrated HBF layout is still partial.** The linked database and dashboards below show an earlier public snapshot. Current engineering evidence and detailed build history are kept privately.
+**The integrated HBF layout remains partial.** Links below the summary point to an earlier public snapshot. The current database, detailed reports and raw build artifacts are held privately.
 
 | Area | What changed | What remains open |
 |---|---|---|
-| Verification | The KV260 receiver diagnostic passed the same fault-injection workload after the CRC logic changed. | Full link interoperability, firmware integration and device qualification |
-| RX implementation | The counter checks passed. Smaller CRC groups improved input timing but reduced timing margin at the event register. The standalone layout has shorts and stays out of the integrated die. | Route repair, setup and hold closure |
-| Physical design | The data block reached zero global overflow. Detailed routing still showed design rule violations and both power rail checks failed. Upper wiring changes reduced regional violations and kept the previous connections. | Route and power grid repairs, open connections, SRAM qualification, full-chip timing, DRC and LVS |
-| Traceability | The records distinguish a change in RTL from a placement experiment and a restart using an existing clock tree. Board results are tied to the programmed image. | Qualification of the selected integrated revision |
+| Receiver | The revised receiver passed the KV260 diagnostic. A separate test found more switching when the input changed during a stall. | Full link interoperability and power under representative traffic |
+| Standalone implementation | The adapter passed the router and GDS connectivity checks. The independent rule deck and timing checks still fail. | Layout repair, setup and hold closure |
+| Power grid | Both supply networks passed connectivity checks after a local repair. A separate geometry check still flags potential shorts. | Supply and signal rule violations, timing and electrical qualification |
+| Integrated layout | Revised channel wiring reduced regional violations. The assembled layout retains earlier parent blocks. | Open connections, SRAM qualification, full-chip timing, DRC and LVS |
+| Traceability | Build history distinguishes the comparison run from the checkpoint used to restart P&R. Board results are tied to the tested image and workload. | Review and approval of a unified revision |
+
+**ECO33 trials remain separate.** Additional wiring reduced the open count but exposed clock transition failures. Transmitter and directory changes improved selected paths while other paths became slower. These experiments have no board or full-chip approval.
 
 ## Earlier public snapshot
 
