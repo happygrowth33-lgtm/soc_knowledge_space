@@ -101,7 +101,7 @@ def populate(insert,read):
         folder="runs/"+probe["run"]+"/fpga/"
         insert("fpga_run",probe["id"],probe["title"],probe["run"],probe["bitstream"],
                probe["setup_ns"],probe["hold_ns"],folder+"route.rpt",folder+"timing.rpt",
-               folder+"board.log" if probe.get("board_pass",False) else None, int(i==len(ledger["boards"])-1))
+               folder+"board.log" if probe.get("board_pass",False) else None, int(i==len(ledger["boards"])-1),i+1,probe["clock_mhz"])
         for key,case in probe["checks"].items():
             insert("fpga_case",key,probe["id"],*case)
     insert("metadata","last_experiment",bundles[-1]["date"])
@@ -155,12 +155,12 @@ def outputs(root,db,table):
              f"Of {sum(counts.values())} requirements, {counts.get('Latest board run',0)} have evidence from the latest physical test and {counts.get('Earlier board run',0)} more have evidence only from earlier tests. The other {counts.get('No board record',0)} have no recorded board test.",
              "A **scenario** checks one defined behavior on a physical KV260. A **component** check covers part of a wider protocol or data path. Each row records the remaining acceptance conditions. Timing closure in Vivado alone gives no board credit.",
              "## Implementation and board runs",
-             table(["Probe","Build at 100 MHz","Setup / hold (ns)","Physical log","Bitstream SHA-256 prefix"],(
-                 (f"[{key}](../runs/{folder}/README.md)",f"[{title}](../{timing})",f"{setup:+.3f} / {hold:+.3f}",
+             table(["Probe","Implementation","MHz","Setup / hold (ns)","Physical log","Bitstream SHA-256 prefix"],(
+                 (f"[{key}](../runs/{folder}/README.md)",f"[{title}](../{timing})",str(mhz),f"{setup:+.3f} / {hold:+.3f}",
                   (f"[KV260 pass](../{log})" if log else "Build only"),f"`{digest[:12]}`")
-                 for key,title,folder,setup,hold,timing,log,digest in db.execute(
-                 "select id,title,folder,setup_ns,hold_ns,timing_report,board_log,bitstream_sha256 from fpga_run order by rowid desc")))]
-    for key,title in db.execute("select id,title from fpga_run where board_log is not null order by rowid desc"):
+                 for key,title,folder,setup,hold,timing,log,digest,mhz in db.execute(
+                 "select id,title,folder,setup_ns,hold_ns,timing_report,board_log,bitstream_sha256,clock_mhz from fpga_run order by run_order desc")))]
+    for key,title in db.execute("select id,title from fpga_run where board_log is not null order by run_order desc"):
         board.extend([f"## {key} · {title}",
                       table(["Requirement","Scope","Passed on KV260","Still unverified on this probe"],(
                           (f"[{k}](trace/{check}.md)",scope,observed,remaining)

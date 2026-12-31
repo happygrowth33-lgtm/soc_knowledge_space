@@ -100,3 +100,7 @@ SELECT trial,layer,overflow FROM eng_channel_overflow WHERE trial IN ('facing-6'
 SELECT requirement,channel,archive,sha256 FROM eng_channel_scope ORDER BY requirement;
 SELECT trial,edge_ps,inner_ps,io_ps,setup_from,setup_to,setup_ps,hold_from,hold_to,hold_ps
   FROM eng_channel_ss ORDER BY trial;
+SELECT i.trial,g.iterations AS requested,i.started,i.batches,i.ndr_changes,i.changed_nets,g.overflow
+  FROM eng_channel_iteration i JOIN eng_channel_grt g USING(trial) ORDER BY i.trial;
+SELECT trial,started,batches,exit_code,reason,archive,report FROM eng_channel_stop;
+SELECT first_pin,second_pin,net_count FROM eng_channel_contacts ORDER BY net_count DESC;

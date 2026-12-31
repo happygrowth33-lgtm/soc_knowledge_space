@@ -26,6 +26,8 @@ Corrupt either half while the receiver is stalled. Check that the cancelled copy
 
 **Verification** · [V-UCIE-CANCEL](../trace/V-UCIE-CANCEL.md) · planned · No reviewed criteria · 0 evidence records · [Revalidation · review](../../sdd.html#UCIE-CANCEL)
 
+**KV260** · K26-EVTBND · [Component · physical log](../../runs/2026-12-31-evtbnd/fpga/board.log) · All 145 cancel assertions matched the reference at the RX boundary. Still open · Confirm cancelled data never reaches AXI or application state. · [Timing](../../runs/2026-12-31-evtbnd/fpga/timing.rpt)
+
 **PnR** · Physical scope for this IP
 
 - [PNR-hbf_link_dev](../trace/PNR-hbf_link_dev.md) · not_run · [Historical accepted · hbf_link_dev_asap7_1000_RX_W168_cg_d19_e1](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2/docs/layout_state.md#L38)

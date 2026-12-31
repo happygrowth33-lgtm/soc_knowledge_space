@@ -1,0 +1,88 @@
+[
+  {
+    "name": "facing-10",
+    "plan": "facing",
+    "sub": "ten",
+    "layer": 7,
+    "iterations": 10,
+    "passes": [
+      10
+    ],
+    "relaxed_ndr": [
+      "clknet_0_lclk",
+      "clknet_1_0_0_lclk",
+      "clknet_1_1_0_lclk",
+      "clknet_2_2_1_lclk_regs",
+      "clknet_2_3_1_lclk_regs",
+      "clknet_3_7_3_lclk_regs",
+      "delaynet_0_clk"
+    ],
+    "guides": 54008,
+    "length_um": 2901767,
+    "overflow": 77746,
+    "by_layer": {
+      "M1": 0,
+      "M2": 4431,
+      "M3": 29951,
+      "M4": 4889,
+      "M5": 24798,
+      "M6": 13162,
+      "M7": 515
+    },
+    "setup_ps": -4552.45,
+    "hold_ps": -4421.714,
+    "electrical": 4145,
+    "log_sha256": "2716bd8ba5573686a959b74b2e310b004c917bbf2de11bbff07c5ccdebb30e85",
+    "guide_sha256": "a0a4a1c2f42104b1d0ee9081ea6c132c4c0ec1ce8ab95e01fec2d8ec4ef82e16",
+    "def_sha256": "e56a105ff183f04a9dadc3689c1dde6148a18fc63e7cbc3c6b7d05f6e7782707"
+  },
+  {
+    "name": "wide-20",
+    "plan": "wide",
+    "sub": "final",
+    "layer": 8,
+    "iterations": 20,
+    "passes": [
+      15,
+      20,
+      20
+    ],
+    "relaxed_ndr": [
+      "clknet_2_2_1_lclk_regs",
+      "clknet_2_3_1_lclk_regs",
+      "delaynet_0_clk",
+      "clknet_0_lclk",
+      "clknet_1_0_0_lclk",
+      "clknet_1_1_0_lclk",
+      "lclk",
+      "lclk_regs",
+      "clknet_0_lclk_regs",
+      "clknet_1_0_0_lclk_regs",
+      "clknet_2_3_2_lclk_regs",
+      "clknet_3_1_3_lclk_regs",
+      "clknet_3_4_1_lclk_regs",
+      "clknet_3_4_2_lclk_regs",
+      "clknet_3_6_0_lclk_regs",
+      "clknet_3_7_4_lclk"
+    ],
+    "guides": 54008,
+    "length_um": 2937356,
+    "overflow": 48784,
+    "by_layer": {
+      "M1": 0,
+      "M2": 9044,
+      "M3": 15292,
+      "M4": 4016,
+      "M5": 13677,
+      "M6": 5462,
+      "M7": 114,
+      "M8": 1179
+    },
+    "setup_ps": -7549.955,
+    "hold_ps": -4722.019,
+    "electrical": 4398,
+    "log_sha256": "2d60f80dbd1ed133e5c42804c94c05397d9ab10f10f86e6e6775dc3e703bc8b0",
+    "guide_sha256": "c80aeaf022a15f36fb598a3161688ff76da5e4ce2eb2b7c3453f59a18137766d",
+    "def_sha256": "e56a105ff183f04a9dadc3689c1dde6148a18fc63e7cbc3c6b7d05f6e7782707"
+  }
+]

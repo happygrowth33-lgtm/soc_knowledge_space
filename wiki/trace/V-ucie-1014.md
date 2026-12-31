@@ -30,6 +30,7 @@ The scenarios below passed on the board. Product acceptance remains separate.
 
 | Board log | Scope | What passed | What remains |
 | --- | --- | --- | --- |
+| [K26-EVTBND](../../runs/2026-12-31-evtbnd/fpga/board.log) | Scenario | The hardware compared 2,075 RX outputs on every cycle of eight 64-cycle reference sequences. | Inject each individual payload and header bit and check the standard CRC independently. |
 | [K26-RETRY](../../runs/2026-12-29-retry/fpga/board.log) | Component | Checked 765 header combinations and a 126-byte CRC input with 1,008 basis vectors, zeros and a ramp. | Test both flit halves, injected errors, receiver rejection and retry. |
 
 [Compare FPGA runs](../FPGA.md)

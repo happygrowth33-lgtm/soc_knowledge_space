@@ -355,12 +355,12 @@ def load_jobs(db,add):
         if r['job']=='kv260':
             board={'kv260-stress':'K26-STRESS','kv260-reset':'K26-RESET','kv260-direct':'K26-DIRECT',
                    'kv260-tile':'K26-TILE','kv260-tileq':'K26-TILEQ',
-                   'kv260-duoq':'K26-DUOQ','kv260-tagq':'K26-TAGQ'}.get(r['build'])
+                   'kv260-duoq':'K26-DUOQ','kv260-tagq':'K26-TAGQ','kv260-evtbnd':'K26-EVTBND'}.get(r['build'])
             require(board,'Unknown probe')
             expected=db.execute("SELECT bitstream_sha256 FROM fpga_run WHERE id=?",(board,)).fetchone()[0]
             require(expected==db.execute('SELECT digest FROM eng_build WHERE id=?',(r['build'],)).fetchone()[0],
                     'Board and build identify different bitstreams')
-            if board in ('K26-RESET','K26-DIRECT','K26-TILE','K26-TILEQ','K26-DUOQ','K26-TAGQ'):
+            if board in ('K26-RESET','K26-DIRECT','K26-TILE','K26-TILEQ','K26-DUOQ','K26-TAGQ','K26-EVTBND'):
                 require(manifest((ENG/'records/board'/(r['build']+'.sha256')).read_text())['kv260-hbf-probe.bit.bin']==expected,
                         'Board package mismatch')
         else:
@@ -372,11 +372,16 @@ def load_jobs(db,add):
             raw=(p.parent/'run.log').read_bytes()
             require(sha(raw)==r['log_sha256'] and runner.compare(raw,r['job']=='kv260',r['build'])==r['vectors_sha256'],
                     'Invalid job result')
-            require(r['seeds']==512 and r['reads']==32768,'Incorrect totals')
+            if r['build']=='kv260-evtbnd':
+                require((r['seeds'],r['cycles'],r['pins'],r['injected'],r['detected'])==(8,512,2075,8,8),
+                        'Incorrect RX totals')
+            else:
+                require(r['seeds']==512 and r['reads']==32768,'Incorrect totals')
             log=str((p.parent/'run.log').relative_to(ROOT))
         add('eng_attempt',p.parent.name,r['build'],r['job'],r['started'],r['ended'],r['state'],
             r['input_sha256'],r.get('vectors_sha256'),log,r.get('log_sha256'),r.get('restored'),
-            r.get('reason','512 vectors matched the pinned reference'))
+            r.get('reason','512 RX cycles and eight negative controls' if r['build']=='kv260-evtbnd'
+                  else '512 vectors matched the pinned reference'))
     for row in load('records/decisions.json'):
         add('eng_decision',*(row[k] for k in ('eco','build','scope','outcome','reviewer','reviewed_utc',
                                                 'rationale','source','expires_utc')))

@@ -22,6 +22,16 @@ Integration test · [Link retries](SS-REPLAY.md)
 
 [ucie_adapter_wrap](PNR-ucie_adapter_wrap.md) · Not run (previously clock tree) · review needed
 
+## FPGA evidence · KV260
+
+The scenarios below passed on the board. Product acceptance remains separate.
+
+| Board log | Scope | What passed | What remains |
+| --- | --- | --- | --- |
+| [K26-EVTBND](../../runs/2026-12-31-evtbnd/fpga/board.log) | Component | The receiver matched the reference on 45 ACK-valid cycles, including the response number and kind. | Cover reserved encodings, PID fields and exhaustive header mutations. |
+
+[Compare FPGA runs](../FPGA.md)
+
 ## 설계 기록 · 재시도 헤더와 NOP
 
 [홈](../../README.md) · [전체 목록](index.md) · [판정 기준](../method.md) · [원문 목록](../../raw/README.md)

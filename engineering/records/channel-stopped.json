@@ -1,0 +1,23 @@
+{
+  "name": "facing-20",
+  "started": 88,
+  "passes": 5,
+  "ndr": [
+    "clknet_2_2_1_lclk_regs",
+    "clknet_2_3_1_lclk_regs",
+    "delaynet_0_clk",
+    "clknet_0_lclk",
+    "clknet_1_0_0_lclk",
+    "clknet_1_1_0_lclk",
+    "clknet_3_6_0_lclk_regs",
+    "lclk",
+    "clknet_3_4_2_lclk_regs",
+    "lclk_regs",
+    "clknet_3_6_1_lclk_regs",
+    "clknet_3_7_4_lclk"
+  ],
+  "exit_code": 143,
+  "log": "0b66dfa542a926a24d8b4f25a79760ef513ca448066cc62a5a0204b392fed444",
+  "state": "stopped",
+  "reason": "Repeated restarts with additional nondefault clock rules disabled. No final global report."
+}

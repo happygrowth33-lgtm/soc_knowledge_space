@@ -28,6 +28,7 @@ The scenarios below passed on the board. Product acceptance remains separate.
 
 | Board log | Scope | What passed | What remains |
 | --- | --- | --- | --- |
+| [K26-EVTBND](../../runs/2026-12-31-evtbnd/fpga/board.log) | Component | RX replay matched 64 CRC or framing events across 512 cycles. | Check the independent padding oracle and each CRC bit. |
 | [K26-RETRY](../../runs/2026-12-29-retry/fpga/board.log) | Component | Exercised the CRC function on 1,008 basis vectors plus all-zero and ramp patterns. | Validate both receiver halves and reject faulty traffic against an independent implementation. |
 
 [Compare FPGA runs](../FPGA.md)

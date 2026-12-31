@@ -493,6 +493,7 @@
   "boards": [
     {
       "id": "K26-RETRY",
+      "clock_mhz": 100,
       "title": "Retry state and Format 6",
       "run": "2026-12-29-retry",
       "setup_ns": 5.469,
@@ -544,6 +545,7 @@
     },
     {
       "id": "K26-GRANT",
+      "clock_mhz": 100,
       "title": "Directory grant and queue",
       "run": "2026-12-30-directory",
       "setup_ns": 4.1,
@@ -570,6 +572,7 @@
     },
     {
       "id": "K26-STRESS",
+      "clock_mhz": 100,
       "title": "Cancellation and retry",
       "run": "2026-12-30-cloud",
       "setup_ns": 3.756,
@@ -601,6 +604,7 @@
     },
     {
       "id": "K26-RESET",
+      "clock_mhz": 100,
       "title": "Reset candidate on the 32-plane directory",
       "run": "2026-12-31-reset",
       "setup_ns": 3.658,
@@ -632,6 +636,7 @@
     },
     {
       "id": "K26-DIRECT",
+      "clock_mhz": 100,
       "title": "Direct grants on the 32-plane directory",
       "run": "2026-12-31-direct",
       "setup_ns": 3.548,
@@ -663,6 +668,7 @@
     },
     {
       "id": "K26-TILE",
+      "clock_mhz": 100,
       "title": "Grouped directory mux · unqueued",
       "run": "2026-12-31-tile",
       "setup_ns": 3.75,
@@ -694,6 +700,7 @@
     },
     {
       "id": "K26-TILEQ",
+      "clock_mhz": 100,
       "title": "Grouped directory mux · queued",
       "run": "2026-12-31-tileq",
       "setup_ns": 4.114,
@@ -725,6 +732,7 @@
     },
     {
       "id": "K26-DUOQ",
+      "clock_mhz": 100,
       "title": "Queued directory · transfer selects",
       "run": "2026-12-31-duoq",
       "setup_ns": 2.945,
@@ -756,6 +764,7 @@
     },
     {
       "id": "K26-TAGQ",
+      "clock_mhz": 100,
       "title": "Queued directory · FIFO plane tags",
       "run": "2026-12-31-tagq",
       "setup_ns": 3.383,
@@ -781,6 +790,43 @@
           "Component",
           "After retry the directory returned the incremented level and zero error fields in g2_info on 32,768 reads.",
           "This is the directory status. Check all final host response codes and data in the channel."
+        ]
+      },
+      "board_pass": true
+    },
+    {
+      "id": "K26-EVTBND",
+      "clock_mhz": 50,
+      "title": "RX sequence window · 50 MHz",
+      "run": "2026-12-31-evtbnd",
+      "setup_ns": 14.276,
+      "hold_ns": 0.013,
+      "bitstream": "8aa7c86666fbec04658f3e7510aa5d2a9127eecaac7b79385e3fdcd549474c80",
+      "checks": {
+        "UCIE-CRC": [
+          "Component",
+          "RX replay matched 64 CRC or framing events across 512 cycles.",
+          "Check the independent padding oracle and each CRC bit."
+        ],
+        "UCIE-CANCEL": [
+          "Component",
+          "All 145 cancel assertions matched the reference at the RX boundary.",
+          "Confirm cancelled data never reaches AXI or application state."
+        ],
+        "UCIE-HDR": [
+          "Component",
+          "The receiver matched the reference on 45 ACK-valid cycles, including the response number and kind.",
+          "Cover reserved encodings, PID fields and exhaustive header mutations."
+        ],
+        "ucie/1014": [
+          "Scenario",
+          "The hardware compared 2,075 RX outputs on every cycle of eight 64-cycle reference sequences.",
+          "Inject each individual payload and header bit and check the standard CRC independently."
+        ],
+        "ucie/999_2": [
+          "Component",
+          "The event-window RTL reported 21 sequence errors and 156 accepted payloads. All eight deliberate comparison errors were detected.",
+          "Prove ordering across repeated losses and ACK drops with a sender and a complete link."
         ]
       },
       "board_pass": true

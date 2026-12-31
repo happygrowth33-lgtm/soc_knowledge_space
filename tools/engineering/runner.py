@@ -40,6 +40,8 @@ def run(cmd,data=None,timeout=180):
     return subprocess.run(cmd,input=data,stdout=subprocess.PIPE,timeout=timeout,check=True).stdout
 
 def reference(build=None):
+    if build=='kv260-evtbnd':
+        return ROOT/'runs/2026-12-31-evtbnd/xsim.log'
     if build in ('kv260-tileq','kv260-duoq','kv260-tagq'):
         return ROOT/'runs/2026-12-31-tileq/xsim.log'
     return RUN/'sim/xsim.log'
@@ -51,7 +53,26 @@ def expected(build=None):
         raise ValueError('Bad stress reference')
     return words
 
+def rx_compare(raw,frames):
+    """Match hardware observations plus the injected single-bit failures."""
+    pattern=rb'^RX_PROBE mode=([01]) seed=([1-8]) word=([a-f0-9]{8})$'
+    words=re.findall(pattern,frames,re.M)
+    if len(words)!=16 or re.findall(pattern,raw,re.M)!=words:
+        raise ValueError('RX response mismatch')
+    for i,(mode,seed,word) in enumerate(words):
+        if int(mode)!=i//8 or int(seed)!=i%8+1 or int(word,16)>>16!=0x8040+0x4000*(i//8):
+            raise ValueError('Bad seed, cycle count, done bit or comparison flag')
+        if i>=8 and int(word,16)^int(words[i-8][2],16)!=0x40000000:
+            raise ValueError('Injected error changed the RX event counts')
+    required=[b'RX_BOARD_PASS sequences=8 cycles=512 pins=2075 injected=8 detected=8',
+              b'RESTORED k26-starter-kits.bit.bin operating',b'BOOT_UNCHANGED',b'PACKAGE_REMOVED']
+    if not all(mark in raw.splitlines() for mark in required):
+        raise ValueError('Missing RX hardware or restoration evidence')
+    return sha(frames)
+
 def compare(raw,board,build=None):
+    if board and build=='kv260-evtbnd':
+        return rx_compare(raw,reference(build).read_bytes())
     text=raw.decode()
     words=re.findall(r'^DIR_CASE seed=(\w{4}) status=(\w{8})$',text,re.M)
     if words!=expected(build):
@@ -134,7 +155,7 @@ def gate(a,r):
 def kv260(a,r):
     # Pass only the explicitly supplied package. The reference lives in this checkout.
     build=getattr(a,'build','kv260-stress')
-    if build not in ('kv260-stress','kv260-reset','kv260-direct','kv260-tile','kv260-tileq','kv260-duoq','kv260-tagq'):
+    if build not in ('kv260-stress','kv260-reset','kv260-direct','kv260-tile','kv260-tileq','kv260-duoq','kv260-tagq','kv260-evtbnd'):
         raise ValueError('Unknown KV260 build')
     m=RUN/'fpga/package.sha256' if build=='kv260-stress' else ROOT/'engineering/records/board'/(build+'.sha256')
     files=verified(a.inputs,m)
@@ -179,7 +200,7 @@ def main():
     p.add_argument('out',type=Path)
     p.add_argument('--target',required=True)
     p.add_argument('--route',default='local_both')
-    p.add_argument('--build',choices=['kv260-stress','kv260-reset','kv260-direct','kv260-tile','kv260-tileq','kv260-duoq','kv260-tagq'],default='kv260-stress')
+    p.add_argument('--build',choices=['kv260-stress','kv260-reset','kv260-direct','kv260-tile','kv260-tileq','kv260-duoq','kv260-tagq','kv260-evtbnd'],default='kv260-stress')
     p.add_argument('--project')
     p.add_argument('--zone')
     p.add_argument('--manage-vm',action='store_true')
@@ -201,14 +222,18 @@ def main():
         raw=gate(a,receipt) if a.job=='gate' else kv260(a,receipt)
         (a.out/'run.log').write_bytes(raw)
         proof=compare(raw,a.job=='kv260',a.build if a.job=='kv260' else None)
-        receipt.update(state='pass',vectors_sha256=proof,log_sha256=sha(raw),seeds=512,reads=32768)
+        receipt.update(state='pass',vectors_sha256=proof,log_sha256=sha(raw))
+        if a.job=='kv260' and a.build=='kv260-evtbnd':
+            receipt.update(seeds=8,cycles=512,pins=2075,injected=8,detected=8)
+        else:
+            receipt.update(seeds=512,reads=32768)
     except BaseException as error:
         receipt.update(state='failed',reason=type(error).__name__)
         raise
     finally:
         receipt['ended']=now()
         save()
-    print('PASS',receipt['job'],receipt['seeds'],receipt['reads'])
+    print('PASS',receipt['job'],receipt['seeds'],receipt.get('cycles',receipt.get('reads')))
 
 if __name__=='__main__':
     main()

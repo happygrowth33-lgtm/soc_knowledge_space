@@ -22,6 +22,16 @@ Integration test · [FDI and RDI](SS-IFACE.md)
 
 [ucie_adapter_wrap](PNR-ucie_adapter_wrap.md) · Not run (previously clock tree) · review needed<br>[hbf_link_dev](PNR-hbf_link_dev.md) · Not run (previously block accepted)
 
+## FPGA evidence · KV260
+
+The scenarios below passed on the board. Product acceptance remains separate.
+
+| Board log | Scope | What passed | What remains |
+| --- | --- | --- | --- |
+| [K26-EVTBND](../../runs/2026-12-31-evtbnd/fpga/board.log) | Component | All 145 cancel assertions matched the reference at the RX boundary. | Confirm cancelled data never reaches AXI or application state. |
+
+[Compare FPGA runs](../FPGA.md)
+
 ## 설계 기록 · 저지연 플릿의 수신 취소
 
 [홈](../../README.md) · [전체 목록](index.md) · [판정 기준](../method.md) · [원문 목록](../../raw/README.md)

@@ -401,7 +401,7 @@ def candidate_files(knowledge):
         return json.loads(knowledge.read("engineering/records/builds/" + name + ".json"))
 
     jobs = {"K26-RESET": "KV-003", "K26-DIRECT": "KV-004", "K26-TILE": "KV-005", "K26-TILEQ": "KV-006",
-            "K26-DUOQ": "KV-007", "K26-TAGQ": "KV-008"}
+            "K26-DUOQ": "KV-007", "K26-TAGQ": "KV-008", "K26-EVTBND": "KV-009"}
     for board in json.loads(knowledge.read(EXPERIMENTS)).get("boards", []):
         if board["id"] not in jobs:
             continue
@@ -422,8 +422,18 @@ def candidate_files(knowledge):
                 or digest(read("fpga/inputs.sha256")) != build["config"]["inputs_manifest"]
                 or board["bitstream"] + "  kv260-hbf-probe.bit.bin" not in read("fpga/MANIFEST").decode().splitlines()):
             raise ValueError("Different probe inputs or observations " + job)
-        vectors = re.findall(r"^DIR_CASE seed=(\w+) status=(\w+)", cases.decode(), re.M)
-        if (len(vectors) != len({s for s, _ in vectors}) or len(vectors) != receipt["seeds"]
+        if job == "KV-009":
+            if __package__:
+                from .engineering.runner import rx_compare
+            else:
+                from engineering.runner import rx_compare
+            if (rx_compare(log, cases) != receipt["vectors_sha256"] or
+                    [receipt[k] for k in ("seeds","cycles","pins","injected","detected")] != [8,512,2075,8,8]):
+                raise ValueError("Incomplete RX board replay")
+            vectors = None
+        else:
+            vectors = re.findall(r"^DIR_CASE seed=(\w+) status=(\w+)", cases.decode(), re.M)
+        if vectors is not None and (len(vectors) != len({s for s, _ in vectors}) or len(vectors) != receipt["seeds"]
                 or directory_outcome({"log":"fpga/board.log", "total":receipt["reads"], "passed":receipt["reads"]},
                                      log.decode(), ((receipt["seeds"], receipt["reads"]), vectors), True) != "pass"):
             raise ValueError("Incomplete board replay " + job)

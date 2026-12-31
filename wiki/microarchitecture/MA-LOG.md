@@ -126,19 +126,19 @@ Other plans · [MA-READ-ECC](MA-READ-ECC.md)
 
 **KV260** · K26-TAGQ · [Component · physical log](../../runs/2026-12-31-tagq/fpga/board.log) · After retry the directory returned the incremented level and zero error fields in g2_info on 32,768 reads. Still open · This is the directory status. Check all final host response codes and data in the channel. · [Timing](../../runs/2026-12-31-tagq/fpga/timing.rpt)
 
-**KV260** · K26-DIRECT · [Component · physical log](../../runs/2026-12-31-direct/fpga/board.log) · After retry the directory returned the incremented level and zero error fields in g2_info on 32,768 reads. Still open · This is the directory status. Check all final host response codes and data in the channel. · [Timing](../../runs/2026-12-31-direct/fpga/timing.rpt)
-
 **KV260** · K26-DUOQ · [Component · physical log](../../runs/2026-12-31-duoq/fpga/board.log) · After retry the directory returned the incremented level and zero error fields in g2_info on 32,768 reads. Still open · This is the directory status. Check all final host response codes and data in the channel. · [Timing](../../runs/2026-12-31-duoq/fpga/timing.rpt)
 
-**KV260** · K26-RESET · [Component · physical log](../../runs/2026-12-31-reset/fpga/board.log) · After retry the directory returned the incremented level and zero error fields in g2_info on 32,768 reads. Still open · This is the directory status. Check all final host response codes and data in the channel. · [Timing](../../runs/2026-12-31-reset/fpga/timing.rpt)
-
-**KV260** · K26-RETRY · [Component · physical log](../../runs/2026-12-29-retry/fpga/board.log) · Checked the plane's decision for 16 modeled outcomes. Still open · Check host-visible status encoding, payload and error routing. · [Timing](../../runs/2026-12-29-retry/fpga/timing.rpt)
-
-**KV260** · K26-STRESS · [Component · physical log](../../runs/2026-12-30-cloud/fpga/board.log) · After retry the directory returned the incremented level and zero error fields in g2_info on 32,768 reads. Still open · This is the directory status. Check all final host response codes and data in the channel. · [Timing](../../runs/2026-12-30-cloud/fpga/timing.rpt)
+**KV260** · K26-TILEQ · [Component · physical log](../../runs/2026-12-31-tileq/fpga/board.log) · After retry the directory returned the incremented level and zero error fields in g2_info on 32,768 reads. Still open · This is the directory status. Check all final host response codes and data in the channel. · [Timing](../../runs/2026-12-31-tileq/fpga/timing.rpt)
 
 **KV260** · K26-TILE · [Component · physical log](../../runs/2026-12-31-tile/fpga/board.log) · After retry the directory returned the incremented level and zero error fields in g2_info on 32,768 reads. Still open · This is the directory status. Check all final host response codes and data in the channel. · [Timing](../../runs/2026-12-31-tile/fpga/timing.rpt)
 
-**KV260** · K26-TILEQ · [Component · physical log](../../runs/2026-12-31-tileq/fpga/board.log) · After retry the directory returned the incremented level and zero error fields in g2_info on 32,768 reads. Still open · This is the directory status. Check all final host response codes and data in the channel. · [Timing](../../runs/2026-12-31-tileq/fpga/timing.rpt)
+**KV260** · K26-DIRECT · [Component · physical log](../../runs/2026-12-31-direct/fpga/board.log) · After retry the directory returned the incremented level and zero error fields in g2_info on 32,768 reads. Still open · This is the directory status. Check all final host response codes and data in the channel. · [Timing](../../runs/2026-12-31-direct/fpga/timing.rpt)
+
+**KV260** · K26-RESET · [Component · physical log](../../runs/2026-12-31-reset/fpga/board.log) · After retry the directory returned the incremented level and zero error fields in g2_info on 32,768 reads. Still open · This is the directory status. Check all final host response codes and data in the channel. · [Timing](../../runs/2026-12-31-reset/fpga/timing.rpt)
+
+**KV260** · K26-STRESS · [Component · physical log](../../runs/2026-12-30-cloud/fpga/board.log) · After retry the directory returned the incremented level and zero error fields in g2_info on 32,768 reads. Still open · This is the directory status. Check all final host response codes and data in the channel. · [Timing](../../runs/2026-12-30-cloud/fpga/timing.rpt)
+
+**KV260** · K26-RETRY · [Component · physical log](../../runs/2026-12-29-retry/fpga/board.log) · Checked the plane's decision for 16 modeled outcomes. Still open · Check host-visible status encoding, payload and error routing. · [Timing](../../runs/2026-12-29-retry/fpga/timing.rpt)
 
 **PnR** · Physical scope for this IP
 

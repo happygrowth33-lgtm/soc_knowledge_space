@@ -195,7 +195,7 @@ def render(db):
         order by case fpga_status when 'Latest board run' then 1 when 'Earlier board run' then 2
         when 'Build only' then 3 else 4 end, strongest_coverage desc, id""")}
     board = {}
-    for r in query("select * from fpga_evidence order by latest desc, probe"):
+    for r in query("select * from fpga_evidence order by run_order desc"):
         board.setdefault(r["requirement"], []).append(r)
     def board_link(k):
         row = fpga[k]
@@ -218,7 +218,7 @@ def render(db):
                          f'<p>{e(t["tested"])}</p><aside><b>Remaining work</b><p>{e(t["remaining"])}</p></aside>')
             else:
                 body += '<p>Build only. No physical board run recorded.</p>'
-            body += (f'<p><a href="{e(t["timing_report"])}">Vivado timing</a> · 100 MHz · '
+            body += (f'<p><a href="{e(t["timing_report"])}">Vivado timing</a> · {t["clock_mhz"]} MHz · '
                      f'Setup {t["setup_ns"]:+.3f} ns · Hold {t["hold_ns"]:+.3f} ns · '
                      f'<a href="{e(t["route_report"])}">Route</a></p>'
                      f'<small>Bitstream SHA-256 · {e(t["bitstream_sha256"][:16])}…</small>')

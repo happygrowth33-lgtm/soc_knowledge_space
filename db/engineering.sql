@@ -524,3 +524,22 @@ CREATE TABLE eng_channel_ss(
  CHECK(abs(edge_ps+inner_ps-io_ps)<0.001),
  FOREIGN KEY(archive,report) REFERENCES eng_member(archive,path)
 );
+
+CREATE TABLE eng_channel_iteration(
+ trial TEXT PRIMARY KEY REFERENCES eng_channel_grt,
+ started INTEGER NOT NULL CHECK(started>0),batches TEXT NOT NULL,
+ ndr_changes INTEGER NOT NULL CHECK(ndr_changes>=0),changed_nets TEXT NOT NULL
+);
+
+CREATE TABLE eng_channel_contacts(
+ top TEXT NOT NULL REFERENCES eng_channel_layout,first_pin TEXT NOT NULL,second_pin TEXT NOT NULL,
+ net_count INTEGER NOT NULL CHECK(net_count>0),PRIMARY KEY(top,first_pin,second_pin),
+ CHECK(first_pin IN ('layout','plan','port') AND second_pin IN ('layout','plan','port'))
+);
+
+CREATE TABLE eng_channel_stop(
+ trial TEXT PRIMARY KEY,top TEXT NOT NULL REFERENCES eng_channel_layout,
+ started INTEGER NOT NULL,batches INTEGER NOT NULL,changed_nets TEXT NOT NULL,
+ exit_code INTEGER NOT NULL CHECK(exit_code<>0),reason TEXT NOT NULL,archive TEXT NOT NULL,
+ report TEXT NOT NULL,FOREIGN KEY(archive,report) REFERENCES eng_member(archive,path)
+);

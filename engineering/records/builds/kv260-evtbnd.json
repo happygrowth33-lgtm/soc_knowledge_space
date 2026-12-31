@@ -1,0 +1,36 @@
+{
+  "archive": "gds-fpga-evtbnd",
+  "artifact_sha256": "8aa7c86666fbec04658f3e7510aa5d2a9127eecaac7b79385e3fdcd549474c80",
+  "base": "6dd5fdac2c6a52e9d67ab2ef8ccbecaf01c188b2",
+  "block": "ucie_adapter_rx",
+  "config": {
+    "board": "KV260 revB",
+    "constraints_sha256": "1af8f357e3ddd2f21753c193a9c05fddb0ad4f05193905dec92a0ae36b6c0ac3",
+    "frames_sha256": "a01ba61eff755bde7b8d61653413bb5c40f8f96ddb41db47138712449bf4cffe",
+    "frequency_hz": 50000000,
+    "inputs_manifest": "5114a14efa2cf49c21107998336af0e9b859dde76812403a33124a7ae846b869",
+    "parameters": [
+      "ACK_FLITS=8",
+      "ACK_CYCLES=16",
+      "samples=8x64"
+    ],
+    "probe_sha256": "f4df2e467a5abedb0fc01e18ba678e78dc44572d754e5bd88d888bd67bd00b16",
+    "target": "KV260 revB / xck26-sfvc784-2LV-c",
+    "tool": "Vivado 2022.2"
+  },
+  "files": {
+    "rtl/ucie/ucie_adapter_pkg.sv": "98c011652d2ab1dc5f0c9957bd71b1441c5aac4f0a41f85e5d2a39011b5c584c",
+    "rtl/ucie/ucie_adapter_rx.sv": "f6e18ecb2ee9abc840ef8aaaeb2578227edf4362363064bf3b91888c26699069"
+  },
+  "id": "kv260-evtbnd",
+  "member": "hardware/out/kv260-hbf-probe.bit.bin",
+  "origin": "working",
+  "requirements": [
+    "ucie/1014",
+    "ucie/999_2",
+    "UCIE-HDR",
+    "UCIE-CRC",
+    "UCIE-CANCEL"
+  ],
+  "stage": "FPGA"
+}

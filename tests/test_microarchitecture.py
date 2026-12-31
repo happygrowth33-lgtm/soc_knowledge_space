@@ -62,7 +62,7 @@ class PlanTests(unittest.TestCase):
 
     def test_board_evidence_is_separate(self):
         ips = self.catalog["ips"]
-        self.assertEqual(sum(any(f["board_log"] for f in v["fpga"]) for v in ips.values()), 9)
+        self.assertEqual(sum(any(f["board_log"] for f in v["fpga"]) for v in ips.values()), 12)
         for r in ips.values():
             for f in r["fpga"]:
                 self.assertTrue((ROOT / f["timing_report"]).is_file())

@@ -139,7 +139,8 @@ CREATE VIEW requirement_run AS
 CREATE TABLE fpga_run(
  id TEXT PRIMARY KEY, title TEXT NOT NULL, folder TEXT NOT NULL UNIQUE, bitstream_sha256 TEXT NOT NULL CHECK(length(bitstream_sha256)=64),
  setup_ns REAL NOT NULL,hold_ns REAL NOT NULL, route_report TEXT NOT NULL, timing_report TEXT NOT NULL, board_log TEXT,
- latest INTEGER NOT NULL CHECK(latest IN (0,1)));
+ latest INTEGER NOT NULL CHECK(latest IN (0,1)),
+ run_order INTEGER NOT NULL UNIQUE CHECK(run_order>0), clock_mhz INTEGER NOT NULL CHECK(clock_mhz>0));
 CREATE UNIQUE INDEX one_latest_probe ON fpga_run(latest) WHERE latest;
 CREATE TABLE fpga_case(
  requirement TEXT REFERENCES requirement, probe TEXT REFERENCES fpga_run,
@@ -147,7 +148,7 @@ CREATE TABLE fpga_case(
  tested TEXT NOT NULL, remaining TEXT NOT NULL, PRIMARY KEY(requirement,probe));
 CREATE VIEW fpga_evidence AS
  SELECT c.*, f.title,f.folder,f.setup_ns,f.hold_ns,f.bitstream_sha256,f.latest,
-        f.route_report,f.timing_report,f.board_log FROM fpga_case c JOIN fpga_run f ON f.id=c.probe;
+        f.route_report,f.timing_report,f.board_log,f.run_order,f.clock_mhz FROM fpga_case c JOIN fpga_run f ON f.id=c.probe;
 CREATE VIEW fpga_status AS
  SELECT r.id,r.ard,r.soc,r.subsystem,r.ip,r.verification,r.verification_status,
         CASE WHEN max(CASE WHEN e.board_log IS NOT NULL THEN e.latest END)=1 THEN 'Latest board run'

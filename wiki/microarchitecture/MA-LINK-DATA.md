@@ -129,6 +129,8 @@ Compare the header and each half of the flit against the reference encoding. Che
 - clause/ucie_1014 · [every_bit](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/92dd1d8558c73d1dc5f15be883d966d068b454da/ontology/mapping/mapwork/ac/runs/func.json) · pass · evaluated under ucie/1014
 - clause/ucie_1014 · [reference](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/92dd1d8558c73d1dc5f15be883d966d068b454da/ontology/mapping/mapwork/ac/runs/func.json) · pass · evaluated under ucie/1014
 
+**KV260** · K26-EVTBND · [Scenario · physical log](../../runs/2026-12-31-evtbnd/fpga/board.log) · The hardware compared 2,075 RX outputs on every cycle of eight 64-cycle reference sequences. Still open · Inject each individual payload and header bit and check the standard CRC independently. · [Timing](../../runs/2026-12-31-evtbnd/fpga/timing.rpt)
+
 **KV260** · K26-RETRY · [Component · physical log](../../runs/2026-12-29-retry/fpga/board.log) · Checked 765 header combinations and a 126-byte CRC input with 1,008 basis vectors, zeros and a ramp. Still open · Test both flit halves, injected errors, receiver rejection and retry. · [Timing](../../runs/2026-12-29-retry/fpga/timing.rpt)
 
 **PnR** · Physical scope for this IP
@@ -226,6 +228,8 @@ Drop, repeat and corrupt flits. Compare the delivered data with the original str
 - clause/ucie_999_2 · [lost_flits](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/92dd1d8558c73d1dc5f15be883d966d068b454da/ontology/mapping/mapwork/ac/runs/func.json) · pass · evaluated under ucie/999_2
 - clause/ucie_999_2 · [lost_flits](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/92dd1d8558c73d1dc5f15be883d966d068b454da/ontology/mapping/mapwork/ac/runs/link.json) · pass · evaluated under ucie/999_2
 - clause/ucie_999_2 · [repeat_lost](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/92dd1d8558c73d1dc5f15be883d966d068b454da/ontology/mapping/mapwork/ac/runs/func.json) · pass · evaluated under ucie/999_2
+
+**KV260** · K26-EVTBND · [Component · physical log](../../runs/2026-12-31-evtbnd/fpga/board.log) · The event-window RTL reported 21 sequence errors and 156 accepted payloads. All eight deliberate comparison errors were detected. Still open · Prove ordering across repeated losses and ACK drops with a sender and a complete link. · [Timing](../../runs/2026-12-31-evtbnd/fpga/timing.rpt)
 
 **PnR** · Physical scope for this IP
 

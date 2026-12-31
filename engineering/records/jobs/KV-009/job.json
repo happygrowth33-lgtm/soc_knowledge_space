@@ -1,0 +1,17 @@
+{
+  "build": "kv260-evtbnd",
+  "cycles": 512,
+  "detected": 8,
+  "ended": "2026-12-31T01:23:11+00:00",
+  "injected": 8,
+  "input_sha256": "8aa7c86666fbec04658f3e7510aa5d2a9127eecaac7b79385e3fdcd549474c80",
+  "job": "kv260",
+  "log_sha256": "6635e84f7741b30e9e213aeb9a7930d193aa2b60cfe6cb65e6a432b3e4fc12d3",
+  "pins": 2075,
+  "reference_sha256": "85e95958728c7bc49971977eb14023de643f5904480d57c507894c382ae7bf07",
+  "restored": "k26-starter-kits.bit.bin operating",
+  "seeds": 8,
+  "started": "2026-12-31T01:22:44+00:00",
+  "state": "pass",
+  "vectors_sha256": "85e95958728c7bc49971977eb14023de643f5904480d57c507894c382ae7bf07"
+}

@@ -1,0 +1,32 @@
+kv260-hbf-probe.bit.bin: OK
+kv260-hbf-probe.dtbo: OK
+shell.json: OK
+test_probe.c: OK
+run_board_test.sh: OK
+vectors.txt: OK
+BEFORE k26-starter-kits.bit.bin operating
+remove from slot 0 returns: 0 (Ok)
+kv260-hbf-probe: loaded to slot 0
+LOADED kv260-hbf-probe.bit.bin operating
+RX_PROBE mode=0 seed=1 word=80400313
+RX_PROBE mode=0 seed=2 word=80400314
+RX_PROBE mode=0 seed=3 word=80400212
+RX_PROBE mode=0 seed=4 word=80400315
+RX_PROBE mode=0 seed=5 word=80400214
+RX_PROBE mode=0 seed=6 word=80400215
+RX_PROBE mode=0 seed=7 word=80400313
+RX_PROBE mode=0 seed=8 word=80400312
+RX_PROBE mode=1 seed=1 word=c0400313
+RX_PROBE mode=1 seed=2 word=c0400314
+RX_PROBE mode=1 seed=3 word=c0400212
+RX_PROBE mode=1 seed=4 word=c0400315
+RX_PROBE mode=1 seed=5 word=c0400214
+RX_PROBE mode=1 seed=6 word=c0400215
+RX_PROBE mode=1 seed=7 word=c0400313
+RX_PROBE mode=1 seed=8 word=c0400312
+RX_BOARD_PASS sequences=8 cycles=512 pins=2075 injected=8 detected=8
+remove from slot 0 returns: 0 (Ok)
+k26-starter-kits: loaded to slot 0
+RESTORED k26-starter-kits.bit.bin operating
+BOOT_UNCHANGED
+PACKAGE_REMOVED

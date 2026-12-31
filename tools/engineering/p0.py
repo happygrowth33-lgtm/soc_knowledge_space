@@ -13,6 +13,26 @@ def populate(db, add, member):
         require(sha(raw) == member(archive, path), 'Wrong evidence ' + file)
         return json.loads(raw)
 
+    rx_board=load('records/builds/kv260-evtbnd.json')
+    board_root=ROOT/'runs/2026-12-31-evtbnd'
+    fp=rx_board['archive']
+    inputs=board_root/'fpga/inputs.sha256'
+    require(sha(inputs.read_bytes())==rx_board['config']['inputs_manifest']==member(fp,'hardware/inputs.sha256'),
+            'RX build inputs do not match')
+    for line in inputs.read_text().splitlines():
+        h,name=line.split()
+        require(h==member(fp,'hardware/'+name),'Wrong RX hardware source')
+    for path,h in rx_board['files'].items():
+        require(h==member(fp,'hardware/'+path.split('/')[-1]), 'Wrong RX RTL')
+    for i in range(1,9):
+        require(member(fp,f'comparison/frames_{i}.hex')==member('gds-rx-compare',f'compare/frames_{i}.hex'),
+                'Unmatched RX stimulus parent')
+    require(sha((board_root/'verilator.log').read_bytes())==sha((board_root/'xsim.log').read_bytes())
+            ==member(fp,'reference.log')==member(fp,'package/vectors.txt') and
+            member(fp,'hardware/frames.mem')==rx_board['config']['frames_sha256'] and
+            member(fp,'hardware/out/kv260-hbf-probe.bit.bin')==member(fp,'package/kv260-hbf-probe.bit.bin')
+            ==rx_board['artifact_sha256'] and sha((board_root/'fpga/board.log').read_bytes())==member(fp,'KV-009/run.log')
+            and member(fp,'package/SHA256SUMS')==sha((board_root/'fpga/MANIFEST').read_bytes()),'RX hardware link mismatch')
     sim = 'gds-p0-sim'
     proof = checked('rtlproof.json', sim, 'rtlproof.json')
     for folder in ('compare', 'compare2'):
@@ -78,7 +98,10 @@ def populate(db, add, member):
         sweeps = db.execute("""SELECT count(*),count(DISTINCT period_ps) FROM eng_gds_sweep
                                WHERE build=? AND archive=?""", (build, 'gds-'+series+'-sta')).fetchone()
         require(tuple(sweeps)==(10,5), 'Missing P0 sensitivity data')
-        board = {'tile':'KV-005','tileq':'KV-006','duoq':'KV-007','tagq':'KV-008'}.get(base)
+        board = {'tile':'KV-005','tileq':'KV-006','duoq':'KV-007','tagq':'KV-008','evtbnd':'KV-009'}.get(base)
+        if board=='KV-009':
+            require(rx_board['files']==load('records/builds/'+build+'.json')['files'],
+                    'Hardware evidence assigned to a different RX version')
         prior = cfg.get('rtl_parent',cfg.get('baseline'))
         mode = 'RTL' if 'rtl_parent' in cfg else 'physical'
         status = 'Same mapped netlist as parent'

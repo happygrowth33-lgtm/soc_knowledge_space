@@ -110,15 +110,24 @@ def pin_revision(add,member,prior,counts,ports,reference,original,base):
              'facing':(arc,prefix+a['file'],a['sha256'])}.get(name,(None,None,None))
         add('eng_channel_pin_eco',name,a['top'],p['moved'],s['drawn'],p['added'],p['retired'],p['undrawn'],
             s['with_plan'],s['length_um'],arc,d+'routed.def',p['direct'],*gds)
-    for r in study['runs']:
+    long_runs=(ROOT/'engineering/records/channel-iterations.json').read_bytes()
+    require(sha(long_runs)==member('gds-eco6-final','results/final.json'),'Wrong extended trial receipt')
+    extra=json.loads(long_runs)
+    require({r['name'] for r in extra}=={'facing-10','wide-20'} and len(extra)==2,'Partial trial set')
+    for r in study['runs']+extra:
         root='run/'+r['plan']+'/channel/'+r['sub']+'/'
-        package={1:'gds-eco6-route',6:'gds-eco6-more',20:'gds-eco6-final'}[r['iterations']]
+        package={1:'gds-eco6-route',6:'gds-eco6-more',10:'gds-eco6-final',20:'gds-eco6-final'}[r['iterations']]
         for key,f in [('log_sha256','route.log'),('guide_sha256','route.guide'),('def_sha256','grt.def')]:
             require(r[key]==member(package,root+f),'Unverified guide or log')
         require(sum(r['by_layer'].values())==r['overflow'] and r['guides']==used['signal_nets'],
                 'Incomplete global routing report')
         add('eng_channel_grt',r['name'],a['top'],1,r['layer'],r['iterations'],1,r['guides'],r['length_um'],
             r['overflow'],r['setup_ps'],r['hold_ps'],r['electrical'],package,root+'route.log')
+        if r in extra:
+            require(r['iterations'] in (10,20) and r['passes'] and all(0<i<=r['iterations'] for i in r['passes']),
+                    'Invalid iteration counts')
+            add('eng_channel_iteration',r['name'],sum(r['passes']),json.dumps(r['passes']),
+                len(r['relaxed_ndr']),json.dumps(r['relaxed_ndr']))
         for layer,value in r['by_layer'].items():
             add('eng_channel_overflow',r['name'],layer,value)
 
@@ -131,3 +140,36 @@ def pin_revision(add,member,prior,counts,ports,reference,original,base):
                 'Unverified SS timing input or report')
         add('eng_channel_ss',c['trial'],c['edge'],c['inner'],c['io'],
             *(c[k][key] for k in ('setup','hold') for key in ('slack_ps','start','end')),arc,path+'sta.log')
+
+    contacts=(ROOT/'engineering/records/channel-contacts.json').read_bytes()
+    require(sha(contacts)==member('gds-eco6-final','results/contacts.json'),'Changed endpoint audit')
+    audit=json.loads(contacts)
+    require(audit['def_sha256']==a['def_sha256'] and audit['wires']==used['wire_sha256'] and
+            audit['nets']==partial['drawn']==sum(audit['pairs'].values())==sum(audit['interfaces'].values())
+            and audit['endpoints']==2*audit['nets']==sum(audit['terminals'].values()),
+            'Wrong terminal count or route')
+    for path,h in audit['inputs'].items():
+        name=path.split('/')[-1]
+        want=used['changes'][name] if name in used['changes'] else member(original,path)
+        require(h==want,'Endpoint model mismatch for '+path)
+    totals={kind:0 for kind in audit['terminals']}
+    planned=0
+    for pair,count in audit['pairs'].items():
+        first,second=pair.split(' to ')
+        if 'plan' in (first,second):
+            planned+=count
+        totals[first]+=count
+        totals[second]+=count
+        add('eng_channel_contacts',a['top'],first,second,count)
+    require(totals==audit['terminals'] and planned==partial['with_plan'],'Wrong planned contact count')
+
+    raw=(ROOT/'engineering/records/channel-stopped.json').read_bytes()
+    stopped=json.loads(raw)
+    bundle='gds-eco6-final'
+    report='run/facing/channel/final/'
+    require(sha(raw)==member(bundle,'results/stopped.json') and stopped['state']=='stopped'
+            and stopped['log']==member(bundle,report+'route.log') and
+            sha((str(stopped['exit_code'])+'\n').encode())==member(bundle,report+'exit.rc')
+            and stopped['name'] not in {v['name'] for v in extra},'Invalid stopped run')
+    add('eng_channel_stop',stopped['name'],a['top'],stopped['started'],stopped['passes'],json.dumps(stopped['ndr']),
+        stopped['exit_code'],stopped['reason'],bundle,report+'route.log')

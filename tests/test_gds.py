@@ -104,13 +104,13 @@ class StreamTest(unittest.TestCase):
     def test_eco5_physical_and_board_scope(self):
         self.assertEqual(self.rows("""SELECT count(*),sum(replay='pass'),count(DISTINCT board_job),
             sum(board_job IS NOT NULL),count(DISTINCT version),sum(signoff='not assessed')
-            FROM eng_p0 WHERE campaign='ECO5'"""),[(26,20,2,4,6,26)])
+            FROM eng_p0 WHERE campaign='ECO5'"""),[(26,20,3,16,6,26)])
         self.assertEqual(self.rows("""SELECT board_job,count(*),sum(cycles=170769)
             FROM eng_p0 WHERE campaign='ECO5' AND board_job IS NOT NULL GROUP BY board_job ORDER BY board_job"""),
-            [('KV-007',2,1),('KV-008',2,1)])
+            [('KV-007',2,1),('KV-008',2,1),('KV-009',12,0)])
         self.assertEqual(self.rows("""SELECT count(*) FROM eng_gds_sweep WHERE archive='gds-eco5-sta'"""),[(260,)])
         self.assertEqual(self.rows("""SELECT count(*) FROM eng_p0 WHERE campaign='ECO5'
-            AND top='ucie_adapter_rx' AND board_job IS NOT NULL"""), [(0,)])
+            AND top='ucie_adapter_rx' AND board_job='KV-009' AND build LIKE 'gds-evtbnd-%'"""), [(12,)])
 
     def test_rx_event_margin_and_readback(self):
         self.assertEqual(self.rows("""SELECT build,worst_setup_ps,worst_hold_ps,cycles,router_drc,max_electrical
@@ -124,13 +124,13 @@ class StreamTest(unittest.TestCase):
         self.assertEqual(self.rows("""SELECT channels,std_per_channel,physical_pin_count,planned_pin_count,
             signal_ports,rails,signal_nets,drawn,undrawn,planned_endpoint,routed,signoff FROM eng_channel_layout"""),
             [(16,27377,25462,19879,9418,1152,54008,13113,40895,11234,0,0)])
-        self.assertEqual(self.rows("""SELECT count(*),sum(aligned),sum(overflow>0) FROM eng_channel_grt"""),[(11,8,11)])
+        self.assertEqual(self.rows("""SELECT count(*),sum(aligned),sum(overflow>0) FROM eng_channel_grt"""),[(13,10,13)])
         rows=collect(self.db,'hbf_base_die_ch',True)['requirements']
         self.assertEqual(len(rows),12)
         self.assertTrue({'NAND-BW-03','need/channels','need/rate'} <= {r['id'] for r in rows})
         self.assertEqual({r['id'] for r in rows},
             {r['id'] for r in collect(self.db,'gds-eco5-channel',True)['requirements']})
-        self.assertTrue(all(r['channel_layout']['routed']==0 and len(r['channel_grt'])==11 for r in rows))
+        self.assertTrue(all(r['channel_layout']['routed']==0 and len(r['channel_grt'])==13 for r in rows))
 
     def test_pin_changes_preserve_all_existing_physical_pairs(self):
         self.assertEqual(self.rows("""SELECT variant,moved,drawn,added,retired,undrawn,
@@ -142,7 +142,7 @@ class StreamTest(unittest.TestCase):
             [('control-1',600174),('facing-1',255297),('facing-6',98522),('north-1',255297),('wide-6',90400)])
         self.assertEqual(self.rows("""SELECT g.trial FROM eng_channel_grt g JOIN eng_channel_overflow l USING(trial)
             GROUP BY g.trial HAVING sum(l.overflow)<>g.overflow"""),[])
-        self.assertEqual(self.rows("""SELECT COUNT(DISTINCT trial) FROM eng_channel_overflow"""),[(6,)])
+        self.assertEqual(self.rows("""SELECT COUNT(DISTINCT trial) FROM eng_channel_overflow"""),[(8,)])
         self.assertEqual(self.rows("""SELECT trial,round(io_ps,3),setup_from,setup_ps,hold_ps
             FROM eng_channel_ss ORDER BY trial"""),
             [('facing-6',3760.529,'cold',-4552.179,-1372.685),('wide-6',3620.822,'cold',-4552.463,-1660.703)])
@@ -153,6 +153,30 @@ class StreamTest(unittest.TestCase):
         self.assertEqual(self.rows("""SELECT count(*) FROM eng_channel_pin_eco p
             JOIN eng_member m ON m.archive=p.gds_archive AND m.path=p.gds_member
             WHERE p.gds_sha256=m.sha256"""),[(2,)])
+
+    def test_channel_endpoint_classes(self):
+        self.assertEqual(self.rows("""SELECT first_pin,second_pin,net_count FROM eng_channel_contacts
+            ORDER BY first_pin,second_pin"""),[('layout','layout',1879),('layout','plan',6308),
+            ('plan','plan',948),('plan','port',3978)])
+        self.assertEqual(self.rows("""SELECT count(*) FROM eng_channel_iteration i
+            JOIN eng_channel_grt g USING(trial) WHERE g.iterations IN (10,20) AND i.started>=g.iterations
+            AND i.ndr_changes>=0"""),[(2,)])
+
+    def test_stopped_routing_is_separate_from_completed_guides(self):
+        self.assertEqual(self.rows("SELECT trial,started,ndr_changes FROM eng_channel_iteration ORDER BY trial"),
+                         [('facing-10',10,7),('wide-20',55,16)])
+        self.assertEqual(self.rows("SELECT trial,started,batches FROM eng_channel_stop"),[('facing-20',88,5)])
+        self.assertEqual(self.rows("SELECT trial FROM eng_channel_stop JOIN eng_channel_grt USING(trial)"),[])
+        self.assertEqual(self.rows("SELECT count(*) FROM eng_channel_grt"),[(13,)])
+
+    def test_rx_probe_rejects_false_passes(self):
+        from tools.engineering.runner import compare
+        raw=(ROOT/'runs/2026-12-31-evtbnd/fpga/board.log').read_bytes()
+        self.assertTrue(compare(raw,True,'kv260-evtbnd'))
+        for marker in (b'RESTORED',b'BOOT_UNCHANGED',b'PACKAGE_REMOVED',b'detected=8',b'word=c040',b'word=8040'):
+            self.assertIn(marker,raw)
+            with self.subTest(marker=marker),self.assertRaises(ValueError):
+                compare(raw.replace(marker,b'bad',1),True,'kv260-evtbnd')
 
     def test_p0_replay_and_power(self):
         self.assertEqual(self.rows("""SELECT count(*),sum(replay='pass'),sum(timing='met'),sum(board_job IS NOT NULL),

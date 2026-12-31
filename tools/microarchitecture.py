@@ -124,7 +124,7 @@ def catalog(db):
              from sdd_evidence e join sdd_source s on e.id=s.id and e.path=s.path and s.kind='evidence'
              where e.id=? order by 1,2,3,4,5""", k)
         r["fpga"] = rows("""select probe,coverage,tested,remaining,board_log,timing_report
-                             from fpga_evidence where requirement=? order by latest desc,probe""", k)
+                             from fpga_evidence where requirement=? order by run_order desc""", k)
         r["physical"] = rows("""select physical_id,block,stage,historical_stage,historical_run,
                 report_url,physical_review,latest_layout from architecture_trace where id=? order by block""", k)
         r["layout"] = rows("select path,block,relation from sdd_layout where id=? order by path,block", k)

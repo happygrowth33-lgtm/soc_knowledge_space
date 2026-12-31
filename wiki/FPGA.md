@@ -2,23 +2,34 @@
 
 [FPGA dashboard](../index.html#fpga/need/retry) · [SDD tracker](../sdd.html#need/retry) · [Database](../db/README.md)
 
-Of 262 requirements, 4 have evidence from the latest physical test and 5 more have evidence only from earlier tests. The other 253 have no recorded board test.
+Of 262 requirements, 5 have evidence from the latest physical test and 7 more have evidence only from earlier tests. The other 250 have no recorded board test.
 
 A **scenario** checks one defined behavior on a physical KV260. A **component** check covers part of a wider protocol or data path. Each row records the remaining acceptance conditions. Timing closure in Vivado alone gives no board credit.
 
 ## Implementation and board runs
 
-| Probe | Build at 100 MHz | Setup / hold (ns) | Physical log | Bitstream SHA-256 prefix |
-| --- | --- | --- | --- | --- |
-| [K26-TAGQ](../runs/2026-12-31-tagq/README.md) | [Queued directory · FIFO plane tags](../runs/2026-12-31-tagq/fpga/timing.rpt) | +3.383 / +0.016 | [KV260 pass](../runs/2026-12-31-tagq/fpga/board.log) | `415055e805c8` |
-| [K26-DUOQ](../runs/2026-12-31-duoq/README.md) | [Queued directory · transfer selects](../runs/2026-12-31-duoq/fpga/timing.rpt) | +2.945 / +0.016 | [KV260 pass](../runs/2026-12-31-duoq/fpga/board.log) | `3bd25762dc0a` |
-| [K26-TILEQ](../runs/2026-12-31-tileq/README.md) | [Grouped directory mux · queued](../runs/2026-12-31-tileq/fpga/timing.rpt) | +4.114 / +0.015 | [KV260 pass](../runs/2026-12-31-tileq/fpga/board.log) | `9f892d7cd850` |
-| [K26-TILE](../runs/2026-12-31-tile/README.md) | [Grouped directory mux · unqueued](../runs/2026-12-31-tile/fpga/timing.rpt) | +3.750 / +0.024 | [KV260 pass](../runs/2026-12-31-tile/fpga/board.log) | `292592c9b157` |
-| [K26-DIRECT](../runs/2026-12-31-direct/README.md) | [Direct grants on the 32-plane directory](../runs/2026-12-31-direct/fpga/timing.rpt) | +3.548 / +0.019 | [KV260 pass](../runs/2026-12-31-direct/fpga/board.log) | `3a024bcd8519` |
-| [K26-RESET](../runs/2026-12-31-reset/README.md) | [Reset candidate on the 32-plane directory](../runs/2026-12-31-reset/fpga/timing.rpt) | +3.658 / +0.011 | [KV260 pass](../runs/2026-12-31-reset/fpga/board.log) | `33ea2527a20b` |
-| [K26-STRESS](../runs/2026-12-30-cloud/README.md) | [Cancellation and retry](../runs/2026-12-30-cloud/fpga/timing.rpt) | +3.756 / +0.020 | [KV260 pass](../runs/2026-12-30-cloud/fpga/board.log) | `cc9c67fd8f31` |
-| [K26-GRANT](../runs/2026-12-30-directory/README.md) | [Directory grant and queue](../runs/2026-12-30-directory/fpga/timing.rpt) | +4.100 / +0.021 | [KV260 pass](../runs/2026-12-30-directory/fpga/board.log) | `58eb24031329` |
-| [K26-RETRY](../runs/2026-12-29-retry/README.md) | [Retry state and Format 6](../runs/2026-12-29-retry/fpga/timing.rpt) | +5.469 / +0.020 | [KV260 pass](../runs/2026-12-29-retry/fpga/board.log) | `ad5c3e47b15f` |
+| Probe | Implementation | MHz | Setup / hold (ns) | Physical log | Bitstream SHA-256 prefix |
+| --- | --- | --- | --- | --- | --- |
+| [K26-EVTBND](../runs/2026-12-31-evtbnd/README.md) | [RX sequence window · 50 MHz](../runs/2026-12-31-evtbnd/fpga/timing.rpt) | 50 | +14.276 / +0.013 | [KV260 pass](../runs/2026-12-31-evtbnd/fpga/board.log) | `8aa7c86666fb` |
+| [K26-TAGQ](../runs/2026-12-31-tagq/README.md) | [Queued directory · FIFO plane tags](../runs/2026-12-31-tagq/fpga/timing.rpt) | 100 | +3.383 / +0.016 | [KV260 pass](../runs/2026-12-31-tagq/fpga/board.log) | `415055e805c8` |
+| [K26-DUOQ](../runs/2026-12-31-duoq/README.md) | [Queued directory · transfer selects](../runs/2026-12-31-duoq/fpga/timing.rpt) | 100 | +2.945 / +0.016 | [KV260 pass](../runs/2026-12-31-duoq/fpga/board.log) | `3bd25762dc0a` |
+| [K26-TILEQ](../runs/2026-12-31-tileq/README.md) | [Grouped directory mux · queued](../runs/2026-12-31-tileq/fpga/timing.rpt) | 100 | +4.114 / +0.015 | [KV260 pass](../runs/2026-12-31-tileq/fpga/board.log) | `9f892d7cd850` |
+| [K26-TILE](../runs/2026-12-31-tile/README.md) | [Grouped directory mux · unqueued](../runs/2026-12-31-tile/fpga/timing.rpt) | 100 | +3.750 / +0.024 | [KV260 pass](../runs/2026-12-31-tile/fpga/board.log) | `292592c9b157` |
+| [K26-DIRECT](../runs/2026-12-31-direct/README.md) | [Direct grants on the 32-plane directory](../runs/2026-12-31-direct/fpga/timing.rpt) | 100 | +3.548 / +0.019 | [KV260 pass](../runs/2026-12-31-direct/fpga/board.log) | `3a024bcd8519` |
+| [K26-RESET](../runs/2026-12-31-reset/README.md) | [Reset candidate on the 32-plane directory](../runs/2026-12-31-reset/fpga/timing.rpt) | 100 | +3.658 / +0.011 | [KV260 pass](../runs/2026-12-31-reset/fpga/board.log) | `33ea2527a20b` |
+| [K26-STRESS](../runs/2026-12-30-cloud/README.md) | [Cancellation and retry](../runs/2026-12-30-cloud/fpga/timing.rpt) | 100 | +3.756 / +0.020 | [KV260 pass](../runs/2026-12-30-cloud/fpga/board.log) | `cc9c67fd8f31` |
+| [K26-GRANT](../runs/2026-12-30-directory/README.md) | [Directory grant and queue](../runs/2026-12-30-directory/fpga/timing.rpt) | 100 | +4.100 / +0.021 | [KV260 pass](../runs/2026-12-30-directory/fpga/board.log) | `58eb24031329` |
+| [K26-RETRY](../runs/2026-12-29-retry/README.md) | [Retry state and Format 6](../runs/2026-12-29-retry/fpga/timing.rpt) | 100 | +5.469 / +0.020 | [KV260 pass](../runs/2026-12-29-retry/fpga/board.log) | `ad5c3e47b15f` |
+
+## K26-EVTBND · RX sequence window · 50 MHz
+
+| Requirement | Scope | Passed on KV260 | Still unverified on this probe |
+| --- | --- | --- | --- |
+| [ucie/1014](trace/V-ucie-1014.md) | Scenario | The hardware compared 2,075 RX outputs on every cycle of eight 64-cycle reference sequences. | Inject each individual payload and header bit and check the standard CRC independently. |
+| [UCIE-CANCEL](trace/V-UCIE-CANCEL.md) | Component | All 145 cancel assertions matched the reference at the RX boundary. | Confirm cancelled data never reaches AXI or application state. |
+| [UCIE-CRC](trace/V-UCIE-CRC.md) | Component | RX replay matched 64 CRC or framing events across 512 cycles. | Check the independent padding oracle and each CRC bit. |
+| [UCIE-HDR](trace/V-UCIE-HDR.md) | Component | The receiver matched the reference on 45 ACK-valid cycles, including the response number and kind. | Cover reserved encodings, PID fields and exhaustive header mutations. |
+| [ucie/999_2](trace/V-ucie-999_2.md) | Component | The event-window RTL reported 21 sequence errors and 156 accepted payloads. All eight deliberate comparison errors were detected. | Prove ordering across repeated losses and ACK drops with a sender and a complete link. |
 
 ## K26-TAGQ · Queued directory · FIFO plane tags
 

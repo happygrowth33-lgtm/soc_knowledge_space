@@ -1,5 +1,11 @@
 # 변경 이력
 
+## 2026-12-31 · RX hardware verification and extended HBF routing
+
+[KV-009](../runs/2026-12-31-evtbnd/README.md) passed all 512 cycles at 50 MHz and detected all eight injected sequence errors. Five requirements now have a scoped result from the latest board run. Seven more retain earlier hardware evidence. The board returned to the starter firmware.
+
+The [routing trials](ChannelECO.md) left 77,746 units of overflow on M7 and 48,784 on M8. The M8 run relaxed special routing rules on 16 nets. Neither trial closed timing. A separate M7 run stopped after 88 iteration starts and remains outside the completed results. The partial base die still has 40,895 unwired nets per channel.
+
 ## 2026-12-31 · HBF channel pin alignment
 
 The [revised plan](ChannelECO.md#revised-channel-pin-plan) preserves the original 5,980 connections and adds 7,133 wires to planned endpoints. Both global routing and slow-corner timing remain open. The [pin change list](../engineering/gds/eco6/mapping.csv) records the old and new coordinates. The previous layout remains searchable by its archive and GDS hash.

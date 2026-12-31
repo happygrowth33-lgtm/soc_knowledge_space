@@ -131,10 +131,14 @@ function channelCard(){
   '<p>'+fmt(c.planned_endpoint)+' drawn nets reach a planned pin. The physical design still needs three macro implementations, memory device layouts and top-level interfaces. The rows below use estimated parasitics and macro models.</p>'+
   table(['Pin plan','Pins moved','Wires','Planned endpoints','Open nets','Wire length (µm)'],
     d.pinPlans.map(p=>[esc(p.variant),fmt(p.moved),fmt(p.drawn),fmt(p.planned_endpoint),fmt(p.undrawn),fmt(p.wire_length_um)]))+
+  '<details><summary>What do the wires connect?</summary><p>Layout comes from the measured block geometry. Plan means a proposed macro terminal. Port means a channel boundary.</p>'+
+  table(['First endpoint','Second endpoint','Signal nets'],d.contacts.map(p=>[esc(p.first_pin),esc(p.second_pin),fmt(p.net_count)]))+'</details>'+
   '<details><summary>Compare adapter pins and wire counts</summary><img style="display:block;width:100%;max-width:1100px;height:auto" src="wiki/channel-pins.svg" alt="The revised plan aligns 4,118 adapter terminals with the upper channel boundary"></details>'+
   '<p>Only facing is used for the current partial GDS. The remaining trials compare global routing guides. M8 needs a power-grid review.</p>'+
-  table(['Trial','Power grid','Pin map','Top layer','Passes','Guide nets','Overflow','Setup (ps)','Hold (ps)'],
+  table(['Trial','Power grid','Pin map','Top layer','Iterations requested','Guide nets','Overflow','Setup (ps)','Hold (ps)'],
     d.routing.map(x=>[esc(x.trial),x.power_grid?'Yes':'No',x.aligned?'Matched':'Superseded','M'+x.highest_layer,fmt(x.iterations),fmt(x.guide_nets),fmt(x.overflow),slack(x.estimated_setup_ps),slack(x.estimated_hold_ps)]))+
+  '<p>'+d.routing.filter(x=>x.started).map(x=>esc(x.trial)+' · '+fmt(x.started)+' iterations started, '+fmt(x.ndr_changes)+' nondefault routing rules relaxed').join(' · ')+'</p>'+
+  d.stops.map(r=>'<p>'+esc(r.trial)+' stopped after '+fmt(r.started)+' iterations started. '+esc(r.reason)+'</p>').join('')+
   '<h3>Slow corner with adapter clock latency</h3><p>These estimates reuse the six-iteration guides. The I/O clock includes the modeled 566 ps inside the adapter.</p>'+
   table(['Trial','I/O clock (ps)','Setup (ps)','Setup from','Hold (ps)','Hold from'],d.channelSS.map(r=>[esc(r.trial),Number(r.io_ps).toFixed(3),slack(r.setup_ps),esc(r.setup_from),slack(r.hold_ps),esc(r.hold_from)]))+
   '<p>'+link('wiki/ChannelECO.md','Scope and evidence')+' · '+go('archive',c.archive,'Restore partial GDS')+' · '+short(c.sha256)+'</p>');
@@ -149,7 +153,7 @@ function assemblyCard(){
   '<p>Open work · '+esc(JSON.parse(a.missing).join(', '))+'.</p><p>'+go('archive',a.archive,'Restore assembly')+' · '+short(a.sha256)+' · '+link('wiki/P0.md','P0 report')+'</p>');
 }
 function boardFor(job){
- return {'KV-005':'kv260-tile','KV-006':'kv260-tileq','KV-007':'kv260-duoq','KV-008':'kv260-tagq'}[job];
+ return {'KV-005':'kv260-tile','KV-006':'kv260-tileq','KV-007':'kv260-duoq','KV-008':'kv260-tagq','KV-009':'kv260-evtbnd'}[job];
 }
 function p0Card(){
  return card('P0 · verification, timing and power',
@@ -235,6 +239,7 @@ function buildPage(id){
   '<details><summary>Build identity and configuration</summary><pre>'+esc(b.build_sha256+'\n'+JSON.stringify(data,null,2))+'</pre></details>');
  $('panel').innerHTML=heading('Builds and physical design','A routed block has one implementation and several corner reports. The original block review is listed separately.')+selected+streamDetails(b.build)+gridCard(d.grid.filter(x=>x.build===b.build))+
  (['kv260-tile','kv260-tileq','kv260-duoq','kv260-tagq'].includes(b.build)?card('Grouped directory on KV260','<p>'+link('runs/2026-12-31-'+b.build.slice(6)+'/README.md','512 seeds on hardware')+' · '+go('archive','gds-fpga-'+b.build.slice(6),'Build package')+'</p>'):'')+
+ (b.build==='kv260-evtbnd'?card('KV260 RX regression','<p>'+link('runs/2026-12-31-evtbnd/README.md','512 cycles, 2,075 outputs and eight negative controls')+'</p>'):'')+
  (b.build==='kv260-direct'?card('KV260 direct grant regression','<p>'+link('runs/2026-12-31-direct/README.md','512 seeds on hardware')+' · '+go('archive','gds-fpga-direct','Implementation package')+'</p>'+jobTable(d.attempts.filter(x=>x.build===b.build))):'')+
  (b.build==='kv260-reset'?card('KV260 reset regression','<p>'+link('runs/2026-12-31-reset/README.md','512 seeds on hardware')+' · '+go('archive','gds-fpga-reset','Implementation package')+'</p>'+jobTable(d.attempts.filter(x=>x.build===b.build))):'')+
  card('Build observations',table(['Test','Scenario','Result','Scope'],d.observations.filter(x=>x.build===b.build).map(x=>[esc(x.test),esc(x.scenario),tag(x.outcome),esc(x.scope)])))+
@@ -269,7 +274,7 @@ function powerPage(){
  '<p>Idle energy per word is undefined. The values are historical estimates. '+link('wiki/Engineering.md#power-boundaries','Assumptions')+'</p>');
 }
 function verificationPage(){
- $('panel').innerHTML=heading('Verification and coverage','512 shared seeds · 32,768 reads per complete replay. Repeated runs measure repeatability under the same stimulus.')+
+ $('panel').innerHTML=heading('Verification and coverage','Directory runs use 512 seeds and 32,768 reads. RX checks use 512 cycles and eight negative controls. Repeated runs measure repeatability under the same stimulus.')+
  metrics(d.coverage.map(x=>[x.metric.replaceAll('_',' '),x.covered+' / '+x.total]))+
  card('Job history',jobTable(d.attempts)+'<p>Each successful board job requires matching vectors and restoration evidence. A failed attempt is retained.</p>')+
  card('Unhit Verilator points','<p>Line and branch points cover the directory and plane only. The assertion metric counts exercised antecedents, not proof or exhaustive assertion coverage.</p>'+

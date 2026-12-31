@@ -166,6 +166,9 @@ def collect(db, key, full=False):
                 item["channel_grt"]=rows("select * from eng_channel_grt order by trial")
                 item["channel_pins"]=rows("select * from eng_channel_pin_eco order by moved")
                 item["channel_ss"]=rows("select * from eng_channel_ss order by trial")
+                item["channel_iterations"]=rows("select * from eng_channel_iteration order by trial")
+                item["channel_contacts"]=rows("select * from eng_channel_contacts order by net_count desc")
+                item["channel_stops"]=rows("select * from eng_channel_stop order by trial")
         if ss=='SS-ECC':
             item["die_assembly"]=rows("select * from eng_die_assembly")[0]
             item["die_assembly"]["missing"]=json.loads(item["die_assembly"]["missing"])
@@ -201,7 +204,7 @@ def collect(db, key, full=False):
         item["ppa_changes"]=rows("select * from ppa_change_trace where requirement=? order by id",k)
         item["experiments"] = rows("select * from requirement_run where requirement=? order by run_date desc,id",k)
         item["fpga"] = rows("select fpga_status,board_runs,builds,strongest_coverage from fpga_status where id=?",k)[0]
-        item["fpga"]["evidence"] = rows("select * from fpga_evidence where requirement=? order by latest desc,probe",k)
+        item["fpga"]["evidence"] = rows("select * from fpga_evidence where requirement=? order by run_order desc",k)
         item["physical_trials"] = rows("""select * from linked_trial where requirement=?
             and (selected or name=?) order by block,corner desc""",k,key)
         for trial in item["physical_trials"]:

@@ -25,7 +25,13 @@ The synthesized `hbf_base_die_ch` has 13,735 standard cells, 9 macro instances a
 | [KV-007 · duoq](../runs/2026-12-31-duoq/README.md) | +2.945 / +0.016 | 11,388 | 512 matching seeds, 32,768 completions in 170,769 cycles |
 | [KV-008 · tagq](../runs/2026-12-31-tagq/README.md) | +3.383 / +0.016 | 11,753 | 512 matching seeds, 32,768 completions in 170,769 cycles |
 
-Each image had zero Vivado DRC violations. The runner verified the starter firmware, boot files and temporary package cleanup after each test. Both builds exercise `NAND-BW-02`, `nand/N29`, `need/read_status` and `need/retry` using modeled NAND responses. They repeat coverage on two new RTL versions. The number of distinct requirements with some board evidence remains nine out of 262. Neither test contains the RX, analog PHY or a real flash array.
+Each image had zero Vivado DRC violations. The runner verified the starter firmware, boot files and temporary package cleanup after each test. Both builds exercise `NAND-BW-02`, `nand/N29`, `need/read_status` and `need/retry` using modeled NAND responses. They repeat coverage on two new RTL versions. Neither directory image contains the RX, analog PHY or a real flash array.
+
+## KV260 receiver · 50 MHz
+
+[KV-009](../runs/2026-12-31-evtbnd/README.md) used the same receiver RTL as the 12 `evtbnd` layouts. This was one physical run. It compared all 2,075 outputs across 512 cycles. The eight normal traces matched. All eight deliberate flips in the expected final `ev_seq` bit triggered a mismatch. Vivado reported 17,221 routable nets, all routed, zero DRC violations, +14.276 ns setup and +0.013 ns hold. The board returned to the starter image with the boot tree unchanged.
+
+The five receiver evidence links cover `UCIE-HDR`, `UCIE-CRC`, `UCIE-CANCEL`, `ucie/1014` and `ucie/999_2`. Three had no prior board test. **12 of 262** requirements now have some board evidence. The scenario does not qualify a physical link or release an ASIC layout. [Hardware log](../runs/2026-12-31-evtbnd/fpga/board.log) · [Coverage and limitations](FPGA.md) · [Private archive](../engineering/records/archives/gds-20261231-rx-board.json)
 
 ## Revised channel pin plan
 
@@ -43,11 +49,13 @@ We froze the post-CTS DEF. The adapter's 4,118 top terminals already occupied th
 
 The selected layout contains 952 M4 and 12,161 M5 wires, totalling 100,145.484 µm per channel. Removing the route clauses reproduces the original DEF byte for byte. OpenDB returned the same net names. KLayout checked the signal rectangles after DEF import and again after streamout. An independent gdstk read found 16 channels, 128 pin-chain placements, all 9,418 upper signal labels and no unresolved references. The earlier child layouts remain in place. These edits do not add the missing adapter wrapper, read core, data block, memory devices, odd band, analog circuits, vertical connections or PHY.
 
+An [independent endpoint audit](../engineering/records/channel-contacts.json) checked both ends of every DEF segment against the measured block pins, the revised LEFs and the original channel ports. All 26,226 ends land on their named pin centers. The 13,113 wires split into 1,879 between measured block terminals, 6,308 between measured and planned terminals, 3,978 between planned terminals and channel ports, and 948 between two planned terminals. The pair counts are available in `eng_channel_contacts`. This check cannot establish connectivity inside a missing macro.
+
 ### How much did congestion change?
 
 These are **global routing experiments** on the same 54,008 nets. Each row uses a separate set of guides. The die GDS contains only the checked straight wires above.
 
-| Plan | Highest layer | Extra iterations | Overflow | Estimated setup / hold in ps | Electrical violations |
+| Plan | Highest layer | Iteration setting | Overflow | Estimated setup / hold in ps | Electrical violations |
 |---|---|---:|---:|---:|---:|
 | Control | M7 | 1 | 600,174 | -4552.405 / -4001.589 | 3,996 |
 | Adapter top | M7 | 1 | 255,297 | -4552.405 / -4001.589 | 3,532 |
@@ -55,6 +63,10 @@ These are **global routing experiments** on the same 54,008 nets. Each row uses 
 | Three interfaces | M8 | 1 | 207,576 | -4552.381 / -3985.457 | 3,444 |
 | Three interfaces | M7 | 6 | 98,522 | -4552.179 / -4243.889 | 4,175 |
 | Three interfaces | M8 | 6 | 90,400 | -4552.463 / -4151.062 | 3,991 |
+| Three interfaces | M7 | 10 | 77,746 | -4552.450 / -4421.714 | 4,145 |
+| Three interfaces | M8 | 20 | 48,784 | -7549.955 / -4722.019 | 4,398 |
+
+The [extended trials](../engineering/records/channel-iterations.json) changed special clock routing rules. M7 ran 10 iterations and relaxed nondefault rules on seven nets. M8 started 55 iterations in three batches of 15, 20 and 20, relaxing rules on 16 nets. Its lower overflow came with worse estimated timing. The [separate M7 attempt](../engineering/records/channel-stopped.json) at the 20-iteration setting restarted four times. We stopped it after 88 iterations had started and the router had disabled nondefault rules on 12 clock nets. It has no final result. The [archive](../engineering/records/archives/gds-20261231-eco6-final.json) keeps its log outside the completed measurements.
 
 The adapter-top edit alone reduced the M6 overflow from 321,760 to 16,498 in one iteration. Total overflow fell by 57.5%. The two other changes increased straight connections but did not improve that first overflow result. M8 competes with top-level power distribution. Its use here is exploratory. Guide-based delays use estimated macro models. In the six-iteration M7 trial, the worst reported setup path began at `cold` and the worst hold path at `r_pl_cfg[2]`. Both need a clock-domain and interface review.
 
@@ -119,10 +131,10 @@ Keep `tileq-base` as the comparison point. Its setup slack is −409.993 ps and 
 
 ## How to verify the results
 
-The [physical database](../db/soc.sqlite) links nine RX and directory requirements from the new ECOs and three existing channel allocations (`NAND-BW-03`, `need/channels` and `need/rate`). These are twelve context links. The board tests have a narrower scope. Search `hbf_base_die_ch` or `gds-eco5-channel` to see the partial layout and the routing trials.
+The [physical database](../db/soc.sqlite) links nine RX and directory requirements from the new ECOs and three existing channel allocations (`NAND-BW-03`, `need/channels` and `need/rate`). These are twelve context links. The board tests have a narrower scope. Search `hbf_base_die_ch` or `gds-eco6-channel` to see the partial layout and the routing trials.
 
 - `eng_p0` with `campaign='ECO5'` contains the 26 block runs. The 260 period checks in `eng_gds_sweep` use the same ODB and extracted SPEF as their respective targets. A relaxed period never overwrites target timing.
 - Eighteen RX netlists passed XSim replay of eight 4,096-cycle traces with 2,075 pins checked per cycle. The two base directory netlists passed Icarus replay of all 512 status words. The four early clock variants and two near-directory layouts have no netlist replay. See `eng_p0_path` for the endpoints and `eng_p0_power` for both corners.
 - `eng_channel_layout` records the partial GDS separately from the 98 block layouts. `eng_channel_grt` stores estimated timing from the global guides. `eng_channel_scope` links the twelve requirements to the layout. The new RX and directory candidates were tested separately and have not replaced the older blocks in this hierarchy.
 - Restore `gds-eco6-channel` member `run/facing/channel/detailDirect/hbf_base_die_detailDirect.gds.gz` using the [private archive procedure](Engineering.md#restore-one-file). The retrieved file matched the original byte for byte. The [raw signal list](../engineering/records/archives/gds-20261231-eco6.json) is indexed as `run/facing/channel/detailDirect/wires.json`. The preceding `gds-eco5-channel` object remains available under its own digest.
-- `eng_channel_pin_eco` compares the three partial DEF files. `eng_channel_overflow` gives layer totals for six global experiments. The [SQL examples](../db/engineering_queries.sql) include both tables.
+- `eng_channel_pin_eco` compares the three partial DEF files. `eng_channel_overflow` gives layer totals for eight global experiments. The [SQL examples](../db/engineering_queries.sql) include both tables.

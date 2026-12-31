@@ -9042,7 +9042,8 @@
    "summary_en": "Compare the header and each half of the flit against the reference encoding. Check the response to injected bit errors.",
    "note_en": "The corrected CRC matched the reference on 1,008 single-bit inputs. The result covers the CRC unit. Link interoperability still needs a separate test.",
    "fpga_probes": [
-    "K26-RETRY"
+    "K26-RETRY",
+    "K26-EVTBND"
    ]
   },
   {
@@ -9056,7 +9057,8 @@
    "summary_en": "Compare the header and each half of the flit against the reference encoding. Check the response to injected bit errors.",
    "note_en": "The corrected CRC matched the reference on 1,008 single-bit inputs. The result covers the CRC unit. Link interoperability still needs a separate test.",
    "fpga_probes": [
-    "K26-RETRY"
+    "K26-RETRY",
+    "K26-EVTBND"
    ]
   },
   {
@@ -9413,7 +9415,10 @@
    ],
    "title_en": "Replay damaged traffic in order",
    "summary_en": "Drop, repeat and corrupt flits. Compare the delivered data with the original stream and flag every missing or duplicated transfer.",
-   "note_en": "A later test found a problem. With no error signal from the partner, plain mode delivered bad data in all 20 drop trials and all 20 duplicate trials."
+   "note_en": "A later test found a problem. With no error signal from the partner, plain mode delivered bad data in all 20 drop trials and all 20 duplicate trials.",
+   "fpga_probes": [
+    "K26-EVTBND"
+   ]
   },
   {
    "id": "V-ucie-999_2",
@@ -9424,7 +9429,10 @@
    "observation": "경고 · 상대의 오류 표시가 없는 일반 모드에서 유실과 중복이 각각 20/20회 잘못된 데이터로 전달됐다. 내부 확장 모드와 분리해 검토한다.",
    "title_en": "Replay damaged traffic in order",
    "summary_en": "Drop, repeat and corrupt flits. Compare the delivered data with the original stream and flag every missing or duplicated transfer.",
-   "note_en": "A later test found a problem. With no error signal from the partner, plain mode delivered bad data in all 20 drop trials and all 20 duplicate trials."
+   "note_en": "A later test found a problem. With no error signal from the partner, plain mode delivered bad data in all 20 drop trials and all 20 duplicate trials.",
+   "fpga_probes": [
+    "K26-EVTBND"
+   ]
   },
   {
    "id": "IP-ucie-999_3",
@@ -10906,7 +10914,10 @@
     }
    ],
    "title_en": "Keep acknowledgements out of the flit type",
-   "summary_en": "Test all 255 sequence values with each of three header settings. Updating bits 13 and 12 must leave the flit type unchanged."
+   "summary_en": "Test all 255 sequence values with each of three header settings. Updating bits 13 and 12 must leave the flit type unchanged.",
+   "fpga_probes": [
+    "K26-EVTBND"
+   ]
   },
   {
    "id": "V-UCIE-HDR",
@@ -10917,7 +10928,10 @@
    "proposal": true,
    "observation": null,
    "title_en": "Keep acknowledgements out of the flit type",
-   "summary_en": "Test all 255 sequence values with each of three header settings. Updating bits 13 and 12 must leave the flit type unchanged."
+   "summary_en": "Test all 255 sequence values with each of three header settings. Updating bits 13 and 12 must leave the flit type unchanged.",
+   "fpga_probes": [
+    "K26-EVTBND"
+   ]
   },
   {
    "id": "IP-UCIE-CRC",
@@ -10953,7 +10967,8 @@
    "title_en": "Check both halves of each flit",
    "summary_en": "Compare both CRCs with the reference circuit using 1,008 single-bit inputs, all zeros and a byte ramp. A bad half must never reach the host as valid data.",
    "fpga_probes": [
-    "K26-RETRY"
+    "K26-RETRY",
+    "K26-EVTBND"
    ]
   },
   {
@@ -10967,7 +10982,8 @@
    "title_en": "Check both halves of each flit",
    "summary_en": "Compare both CRCs with the reference circuit using 1,008 single-bit inputs, all zeros and a byte ramp. A bad half must never reach the host as valid data.",
    "fpga_probes": [
-    "K26-RETRY"
+    "K26-RETRY",
+    "K26-EVTBND"
    ]
   },
   {
@@ -11566,7 +11582,10 @@
     }
    ],
    "title_en": "Cancel a damaged flit before AXI sees it",
-   "summary_en": "Corrupt either half while the receiver is stalled. Check that the cancelled copy is discarded and the corrected replay completes exactly once."
+   "summary_en": "Corrupt either half while the receiver is stalled. Check that the cancelled copy is discarded and the corrected replay completes exactly once.",
+   "fpga_probes": [
+    "K26-EVTBND"
+   ]
   },
   {
    "id": "V-UCIE-CANCEL",
@@ -11577,7 +11596,10 @@
    "proposal": true,
    "observation": null,
    "title_en": "Cancel a damaged flit before AXI sees it",
-   "summary_en": "Corrupt either half while the receiver is stalled. Check that the cancelled copy is discarded and the corrected replay completes exactly once."
+   "summary_en": "Corrupt either half while the receiver is stalled. Check that the cancelled copy is discarded and the corrected replay completes exactly once.",
+   "fpga_probes": [
+    "K26-EVTBND"
+   ]
   },
   {
    "id": "IP-UCIE-STALL",

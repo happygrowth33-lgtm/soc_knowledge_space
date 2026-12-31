@@ -18,9 +18,12 @@ def data(db):
         sensitivity=q("SELECT * FROM eng_gds_sweep ORDER BY build,period_ps,corner DESC"),
         assembly=q("SELECT * FROM eng_die_assembly")[0],
         channel=q("SELECT * FROM eng_channel_layout")[0],
-        routing=q("SELECT * FROM eng_channel_grt ORDER BY aligned DESC,overflow,trial"),
+        routing=q("""SELECT g.*,i.started,i.ndr_changes FROM eng_channel_grt g LEFT JOIN eng_channel_iteration i
+                     USING(trial) ORDER BY aligned DESC,overflow,trial"""),
         pinPlans=q("SELECT * FROM eng_channel_pin_eco ORDER BY moved"),
         channelSS=q("SELECT * FROM eng_channel_ss ORDER BY trial"),
+        contacts=q("SELECT * FROM eng_channel_contacts ORDER BY net_count DESC"),
+        stops=q("SELECT * FROM eng_channel_stop ORDER BY trial"),
         components=q("SELECT * FROM eng_die_component ORDER BY cell"),
         p0=q("SELECT * FROM eng_p0 ORDER BY top,worst_setup_ps DESC"),
         endpoints=q("SELECT * FROM eng_p0_path ORDER BY build,corner DESC,mode DESC"),
@@ -83,7 +86,7 @@ def outputs(db):
     for r in q('SELECT * FROM eng_coverage ORDER BY metric'):
         lines.append(f"- {r['metric']} · {r['covered']}/{r['total']} ({r['percent']}%)")
     lines+=['','## Private archive','',
-        f"{summary['files']:,} original files in {summary['packages']} archives. {summary['raw']:,} original bytes and {summary['compressed']:,} compressed bytes. See the [original catalog](../engineering/inputs/archive.json), [GDS catalog](../engineering/records/archives/gds-20261231.json), [follow-up catalog](../engineering/records/archives/gds-20261231-followup.json), [corner and RTL catalog](../engineering/records/archives/gds-20261231-pvt.json), [P0 results](../engineering/records/archives/gds-20261231-p0.json), [RX and directory ECOs](../engineering/records/archives/gds-20261231-eco5.json), [FPGA evidence](../engineering/records/archives/gds-20261231-eco5-board.json), [initial routing](../engineering/records/archives/gds-20261231-eco5-channel.json), [revised channel](../engineering/records/archives/gds-20261231-eco6.json) and [restore procedure](Engineering.md#restore-one-file)."]
+        f"{summary['files']:,} original files in {summary['packages']} archives. {summary['raw']:,} original bytes and {summary['compressed']:,} compressed bytes. See the [original catalog](../engineering/inputs/archive.json), [GDS catalog](../engineering/records/archives/gds-20261231.json), [follow-up catalog](../engineering/records/archives/gds-20261231-followup.json), [corner and RTL catalog](../engineering/records/archives/gds-20261231-pvt.json), [P0 results](../engineering/records/archives/gds-20261231-p0.json), [RX and directory ECOs](../engineering/records/archives/gds-20261231-eco5.json), [FPGA evidence](../engineering/records/archives/gds-20261231-eco5-board.json), [initial routing](../engineering/records/archives/gds-20261231-eco5-channel.json), [revised channel](../engineering/records/archives/gds-20261231-eco6.json), [long routing trials](../engineering/records/archives/gds-20261231-eco6-final.json), [RX board](../engineering/records/archives/gds-20261231-rx-board.json) and [restore procedure](Engineering.md#restore-one-file)."]
     summary=q("SELECT * FROM eng_gds_status ORDER BY kind DESC,build")
     out=io.StringIO()
     cols=[*summary[0],'requirements']

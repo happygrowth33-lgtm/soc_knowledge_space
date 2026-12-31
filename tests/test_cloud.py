@@ -11,8 +11,8 @@ from tools.context import collect
 
 ROOT = Path(__file__).resolve().parents[1]
 RUN = ROOT / 'runs/2026-12-30-cloud'
-LATEST = {'nand/N29', 'need/retry', 'need/read_status', 'NAND-BW-02'}
-EARLIER = {'nand/N30', 'NAND-ECC-03', 'UCIE-CRC', 'need/ucie', 'ucie/1014'}
+LATEST = {'UCIE-CRC', 'UCIE-HDR', 'UCIE-CANCEL', 'ucie/1014', 'ucie/999_2'}
+EARLIER = {'nand/N29', 'need/retry', 'need/read_status', 'NAND-BW-02', 'nand/N30', 'NAND-ECC-03', 'need/ucie'}
 
 
 def cases(path):
@@ -47,13 +47,22 @@ class Cloud(unittest.TestCase):
         rows = list(self.db.execute('SELECT * FROM fpga_status'))
         self.assertEqual(len({r['id'] for r in rows}), 262)
         self.assertEqual(Counter(r['fpga_status'] for r in rows),
-                         {'Latest board run': 4, 'Earlier board run': 5, 'No board record': 253})
+                         {'Latest board run': 5, 'Earlier board run': 7, 'No board record': 250})
         self.assertEqual({r['id'] for r in rows if r['board_runs']}, LATEST | EARLIER)
         probes = list(self.db.execute('SELECT * FROM fpga_evidence WHERE board_log IS NOT NULL'))
-        self.assertEqual(len(probes), 39)
+        self.assertEqual(len(probes), 44)
+        for row in self.db.execute("SELECT * FROM fpga_run ORDER BY run_order DESC"):
+            clock, = [s for s in (ROOT/row['timing_report']).read_text().splitlines()
+                      if s.startswith('clk_pl_0 ') and '{' in s]
+            self.assertEqual(float(clock.split()[-1]),row['clock_mhz'])
         self.assertEqual({r['requirement'] for r in probes if r['latest']}, LATEST)
         self.assertEqual({r['requirement'] for r in probes if r['latest'] and r['coverage']=='Scenario'},
-                         {'nand/N29', 'need/retry'})
+                         {'ucie/1014'})
+        directory = {r['requirement'] for r in probes if r['probe']=='K26-TAGQ' and r['coverage']=='Scenario'}
+        self.assertEqual(directory, {'nand/N29', 'need/retry'})
+        latest = collect(self.db, 'K26-EVTBND', full=True)['requirements']
+        self.assertEqual({r['id'] for r in latest},LATEST)
+        self.assertTrue(all(r['fpga']['evidence'][0]['probe']=='K26-EVTBND' for r in latest))
         for r in probes:
             log = ROOT / r['board_log']
             self.assertIn('PASS', log.read_text())

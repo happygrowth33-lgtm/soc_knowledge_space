@@ -20,6 +20,16 @@ Physical design · [ucie_adapter_wrap](PNR-ucie_adapter_wrap.md)
 
 Review the [subsystem test](SS-ADAPTER.md) and [Passed](V-ucie-999_2.md) for this requirement.
 
+## FPGA evidence · KV260
+
+The scenarios below passed on the board. Product acceptance remains separate.
+
+| Board log | Scope | What passed | What remains |
+| --- | --- | --- | --- |
+| [K26-EVTBND](../../runs/2026-12-31-evtbnd/fpga/board.log) | Component | The event-window RTL reported 21 sequence errors and 156 accepted payloads. All eight deliberate comparison errors were detected. | Prove ordering across repeated losses and ACK drops with a sender and a complete link. |
+
+[Compare FPGA runs](../FPGA.md)
+
 ## 설계 기록 · 플릿 재전송과 순서 보존
 
 [홈](../../README.md) · [전체 목록](index.md) · [판정 기준](../method.md) · [원문 목록](../../raw/README.md)
