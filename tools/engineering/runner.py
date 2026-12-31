@@ -40,6 +40,8 @@ def run(cmd,data=None,timeout=180):
     return subprocess.run(cmd,input=data,stdout=subprocess.PIPE,timeout=timeout,check=True).stdout
 
 def reference(build=None):
+    if build=='kv260-banks':
+        return ROOT/'wiki/evidence/eco8/xsim.log'
     if build=='kv260-evtbnd':
         return ROOT/'runs/2026-12-31-evtbnd/xsim.log'
     if build in ('kv260-pick0','kv260-slice0'):
@@ -72,7 +74,29 @@ def rx_compare(raw,frames):
         raise ValueError('Missing RX hardware or restoration evidence')
     return sha(frames)
 
+def bank_compare(raw):
+    # The low bits encode a signature of observed register contents.
+    reference_lines=reference('kv260-banks').read_text().splitlines()
+    lines=raw.decode().splitlines()
+    cases=[line for line in lines if line.startswith('BANK_CASE')]
+    if cases!=reference_lines or len(cases)!=512:
+        raise ValueError('Missing, reordered or mismatched register signatures')
+    vectors=[]
+    for i,line in enumerate(cases):
+        match=re.fullmatch(r'BANK_CASE seed=([0-9a-f]{4}) status=([0-9a-f]{8})',line)
+        if not match or int(match[1],16)!=(0x15a3+i*0x9e37)&0xffff or int(match[2],16)>>15!=0x10040:
+            raise ValueError('Invalid seed, capture error or wrong step count')
+        vectors.append(' '.join(match.groups())+'\n')
+    required=['BANK_PASS seeds=512 capture_steps=32768','RESTORED k26-starter-kits.bit.bin operating',
+              'BOOT_UNCHANGED','PACKAGE_REMOVED']
+    if not all(line in lines for line in required):
+        raise ValueError('Incomplete register test or restoration')
+    return sha(''.join(vectors).encode())
+
+
 def compare(raw,board,build=None):
+    if board and build=='kv260-banks':
+        return bank_compare(raw)
     if board and build=='kv260-evtbnd':
         return rx_compare(raw,reference(build).read_bytes())
     text=raw.decode()
@@ -157,7 +181,7 @@ def gate(a,r):
 def kv260(a,r):
     # Pass only the explicitly supplied package. The reference lives in this checkout.
     build=getattr(a,'build','kv260-stress')
-    if build not in ('kv260-stress','kv260-reset','kv260-direct','kv260-tile','kv260-tileq','kv260-duoq','kv260-tagq','kv260-evtbnd','kv260-capq','kv260-pick0','kv260-sliceq','kv260-slice0'):
+    if build not in ('kv260-stress','kv260-reset','kv260-direct','kv260-tile','kv260-tileq','kv260-duoq','kv260-tagq','kv260-evtbnd','kv260-capq','kv260-pick0','kv260-sliceq','kv260-slice0','kv260-banks'):
         raise ValueError('Unknown KV260 build')
     m=RUN/'fpga/package.sha256' if build=='kv260-stress' else ROOT/'engineering/records/board'/(build+'.sha256')
     files=verified(a.inputs,m)
@@ -202,7 +226,7 @@ def main():
     p.add_argument('out',type=Path)
     p.add_argument('--target',required=True)
     p.add_argument('--route',default='local_both')
-    p.add_argument('--build',choices=['kv260-stress','kv260-reset','kv260-direct','kv260-tile','kv260-tileq','kv260-duoq','kv260-tagq','kv260-evtbnd','kv260-capq','kv260-pick0','kv260-sliceq','kv260-slice0'],default='kv260-stress')
+    p.add_argument('--build',choices=['kv260-stress','kv260-reset','kv260-direct','kv260-tile','kv260-tileq','kv260-duoq','kv260-tagq','kv260-evtbnd','kv260-capq','kv260-pick0','kv260-sliceq','kv260-slice0','kv260-banks'],default='kv260-stress')
     p.add_argument('--project')
     p.add_argument('--zone')
     p.add_argument('--manage-vm',action='store_true')
@@ -227,6 +251,8 @@ def main():
         receipt.update(state='pass',vectors_sha256=proof,log_sha256=sha(raw))
         if a.job=='kv260' and a.build=='kv260-evtbnd':
             receipt.update(seeds=8,cycles=512,pins=2075,injected=8,detected=8)
+        elif a.job=='kv260' and a.build=='kv260-banks':
+            receipt.update(seeds=512,capture_steps=32768)
         else:
             receipt.update(seeds=512,reads=32768)
     except BaseException as error:
@@ -235,7 +261,7 @@ def main():
     finally:
         receipt['ended']=now()
         save()
-    print('PASS',receipt['job'],receipt['seeds'],receipt.get('cycles',receipt.get('reads')))
+    print('PASS',receipt['job'],receipt['seeds'],receipt.get('cycles',receipt.get('reads',receipt.get('capture_steps'))))
 
 if __name__=='__main__':
     main()

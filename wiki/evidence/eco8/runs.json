@@ -1,0 +1,2654 @@
+[
+  {
+    "archive": "gds-eco8-banks-data",
+    "arm": "banks",
+    "batch": "initial",
+    "control": "cd_v[0]",
+    "corners": [
+      {
+        "checks": "global-electrical.rpt",
+        "corner": "SS",
+        "electrical": 15038,
+        "hold": "global-hold.rpt",
+        "hold_ps": -1230.715,
+        "io_latency_ps": 600.0,
+        "log": "run.log",
+        "mw": 85.2,
+        "normalized_sdc": "59a9745e2938123abb4aeaa79f8c8bbf54101d0a6927607178d35adf92dd4558",
+        "power": "power.rpt",
+        "sdc": "applied.sdc",
+        "setup": "global-setup.rpt",
+        "setup_ps": -5166.248
+      },
+      {
+        "checks": "ff/electrical.rpt",
+        "corner": "FF",
+        "electrical": 406,
+        "hold": "ff/hold.rpt",
+        "hold_ps": -633.987,
+        "io_latency_ps": 600.0,
+        "log": "ff/run.log",
+        "mw": 118.0,
+        "normalized_sdc": "59a9745e2938123abb4aeaa79f8c8bbf54101d0a6927607178d35adf92dd4558",
+        "power": "ff/power.rpt",
+        "sdc": "ff/applied.sdc",
+        "setup": "ff/setup.rpt",
+        "setup_ps": -1767.293
+      }
+    ],
+    "fanout": 19,
+    "flow": {
+      "block": "hbf_dat",
+      "buffering": "repair",
+      "cluster": 0,
+      "density": "0.76,0.72,0.5",
+      "extra_iterations": 0,
+      "ff_sdc": "59a9745e2938123abb4aeaa79f8c8bbf54101d0a6927607178d35adf92dd4558",
+      "input_set": "47f4155234c3fdf61406c139bb0658ef6ec87605c156b72ff1a283b242d3ab1d",
+      "platform": "1575e3fe6a28e6239521ef8f3cb814389229bb1dafae36abf14dc1c51c7dc45e",
+      "sdc": "59a9745e2938123abb4aeaa79f8c8bbf54101d0a6927607178d35adf92dd4558",
+      "threads": 4
+    },
+    "id": "eco8-initial-banks-data",
+    "metrics": {
+      "nets": 129336,
+      "overflow": 3360937,
+      "std_cells": 126674,
+      "wire_um": 4908313
+    },
+    "model": "eco8-data",
+    "parent": null,
+    "parent_hash": null,
+    "parent_stage": null,
+    "prefix": "runs/banks/data/",
+    "recipe": "0ee0f7792a401fa380e6b9cf9ce9e148ab71372651c4c4ab3eccb92c98be7358",
+    "replay_of": null,
+    "steps": {
+      "cts": {
+        "def": "c70b1566b0c57a4bba1d375242b13fc3a4ffdf29ec6948f3ea51cb722b377861",
+        "instances": 126685,
+        "odb": "0b401adefbba08c42d736a715e221f7da1741474704dbbd6fdfa8e353fb52c70",
+        "timestamp": 1798691009
+      },
+      "floor": {
+        "def": "d8a584e2ad6814ee6bc2ed30d28b44a0d5b77becc83d6c2f4473e0a10877f4d5",
+        "instances": 83738,
+        "odb": "57c8911da3f69bc8fb49f2a11e71b3158a5176de81d426c21813251835626296",
+        "timestamp": 1798690927
+      },
+      "global": {
+        "def": "5193881996ce819beb1b585507f590c3ea0c9bff596656f0ca1f7c7847b7f290",
+        "instances": 83738,
+        "odb": "fef4e63486b3c6367ab8e40a098ad0671c15beaec4987deea34a57dd4eb27c2f",
+        "timestamp": 1798690985
+      },
+      "guides": {
+        "def": "8b2b39d591b3ee9470c1cd71599e302b55057bf0505da78736749bde793f8c68",
+        "instances": 126685,
+        "odb": "362703e23155f046fa3dc3c9c180897c310771b9d5ed48397a138f6156a808bb",
+        "timestamp": 1798691039
+      },
+      "placed": {
+        "def": "fd2e050548e70f2e83e17732b219cb22a35c71c8876e7e9ffb183e6fd35ea056",
+        "instances": 83738,
+        "odb": "62a935fce6480fecb9952707b2ee0df7b3ddf4b4fadb7f96f840e81f4fbee751",
+        "timestamp": 1798690989
+      },
+      "repaired": {
+        "def": "57e4f1cbad7e242353067ebe68676d70c3d6f901078c22e9f0f0a2dcb09ce225",
+        "instances": 124071,
+        "odb": "ac4844bb88345af3afe0a8d938606eeedb823c159478d6e8f95332f9c952a2d3",
+        "timestamp": 1798691004
+      }
+    },
+    "tool": "26Q4-5064-g53b84b1bfd"
+  },
+  {
+    "archive": "gds-eco8-initial",
+    "arm": "banks",
+    "batch": "initial",
+    "control": "nq_valid[0]",
+    "corners": [
+      {
+        "checks": "global-electrical.rpt",
+        "corner": "SS",
+        "electrical": 122725,
+        "hold": "global-hold.rpt",
+        "hold_ps": -811.529,
+        "io_latency_ps": 1156.0,
+        "log": "run.log",
+        "mw": 200.0,
+        "normalized_sdc": "cbc66a698a97e5fa7d3ce48f6f76f95d3a9903dfd370d4078db229533bddd3a4",
+        "power": "power.rpt",
+        "sdc": "applied.sdc",
+        "setup": "global-setup.rpt",
+        "setup_ps": -64026.652
+      },
+      {
+        "checks": "ff/electrical.rpt",
+        "corner": "FF",
+        "electrical": 111424,
+        "hold": "ff/hold.rpt",
+        "hold_ps": -561.286,
+        "io_latency_ps": 654.5,
+        "log": "ff/run.log",
+        "mw": 259.0,
+        "normalized_sdc": "eab907bde0351d4319d9894024fd234209ce0493a74461a18ba52505167084ce",
+        "power": "ff/power.rpt",
+        "sdc": "ff/applied.sdc",
+        "setup": "ff/setup.rpt",
+        "setup_ps": -50761.516
+      }
+    ],
+    "fanout": 33,
+    "flow": {
+      "block": "hbf_rd_core",
+      "buffering": "direct",
+      "cluster": 0,
+      "density": "0.76,0.72,0.5",
+      "extra_iterations": 0,
+      "ff_sdc": "eab907bde0351d4319d9894024fd234209ce0493a74461a18ba52505167084ce",
+      "input_set": "3b3ff5be0791424dda080d84d7d23b5152da8dc6394f784f598ccdc097c480ad",
+      "platform": "1575e3fe6a28e6239521ef8f3cb814389229bb1dafae36abf14dc1c51c7dc45e",
+      "sdc": "cbc66a698a97e5fa7d3ce48f6f76f95d3a9903dfd370d4078db229533bddd3a4",
+      "threads": 4
+    },
+    "id": "eco8-initial-banks-read",
+    "metrics": {
+      "nets": 78877,
+      "overflow": 2580109,
+      "std_cells": 64193,
+      "wire_um": 9977532
+    },
+    "model": "eco8-read",
+    "parent": null,
+    "parent_hash": null,
+    "parent_stage": null,
+    "prefix": "out/runs/banks/read/",
+    "recipe": "448d259f4d1881f9a44774ba2344b36112b621d2f87dbe0da2ce9904d327b2b6",
+    "replay_of": null,
+    "steps": {
+      "cts": {
+        "def": null,
+        "instances": 64249,
+        "odb": null,
+        "timestamp": 1798691040
+      },
+      "floor": {
+        "def": null,
+        "instances": 62121,
+        "odb": null,
+        "timestamp": 1798690945
+      },
+      "global": {
+        "def": null,
+        "instances": 62121,
+        "odb": null,
+        "timestamp": 1798691012
+      },
+      "guides": {
+        "def": null,
+        "instances": 64249,
+        "odb": null,
+        "timestamp": 1798691122
+      },
+      "placed": {
+        "def": null,
+        "instances": 62121,
+        "odb": null,
+        "timestamp": 1798691035
+      }
+    },
+    "tool": "26Q4-5064-g53b84b1bfd"
+  },
+  {
+    "archive": "gds-eco8-initial",
+    "arm": "banks_light",
+    "batch": "initial",
+    "control": "cd_v[0]",
+    "corners": [
+      {
+        "checks": "global-electrical.rpt",
+        "corner": "SS",
+        "electrical": 117066,
+        "hold": "global-hold.rpt",
+        "hold_ps": -1255.505,
+        "io_latency_ps": 600.0,
+        "log": "run.log",
+        "mw": 75.4,
+        "normalized_sdc": "59a9745e2938123abb4aeaa79f8c8bbf54101d0a6927607178d35adf92dd4558",
+        "power": "power.rpt",
+        "sdc": "applied.sdc",
+        "setup": "global-setup.rpt",
+        "setup_ps": -106199.492
+      },
+      {
+        "checks": "ff/electrical.rpt",
+        "corner": "FF",
+        "electrical": 70641,
+        "hold": "ff/hold.rpt",
+        "hold_ps": -682.847,
+        "io_latency_ps": 600.0,
+        "log": "ff/run.log",
+        "mw": 109.0,
+        "normalized_sdc": "59a9745e2938123abb4aeaa79f8c8bbf54101d0a6927607178d35adf92dd4558",
+        "power": "ff/power.rpt",
+        "sdc": "ff/applied.sdc",
+        "setup": "ff/setup.rpt",
+        "setup_ps": -102217.586
+      }
+    ],
+    "fanout": null,
+    "flow": {
+      "block": "hbf_dat",
+      "buffering": "direct",
+      "cluster": 0,
+      "density": "0.76,0.72,0.5",
+      "extra_iterations": 0,
+      "ff_sdc": "59a9745e2938123abb4aeaa79f8c8bbf54101d0a6927607178d35adf92dd4558",
+      "input_set": "47f4155234c3fdf61406c139bb0658ef6ec87605c156b72ff1a283b242d3ab1d",
+      "platform": "1575e3fe6a28e6239521ef8f3cb814389229bb1dafae36abf14dc1c51c7dc45e",
+      "sdc": "59a9745e2938123abb4aeaa79f8c8bbf54101d0a6927607178d35adf92dd4558",
+      "threads": 4
+    },
+    "id": "eco8-initial-banks-light-data",
+    "metrics": {
+      "nets": 89000,
+      "overflow": 1686123,
+      "std_cells": 86338,
+      "wire_um": 3662352
+    },
+    "model": "eco8-data",
+    "parent": "eco8-initial-banks-data",
+    "parent_hash": "62a935fce6480fecb9952707b2ee0df7b3ddf4b4fadb7f96f840e81f4fbee751",
+    "parent_stage": "placed",
+    "prefix": "out/runs/banks_light/data/",
+    "recipe": "aaee26f8ac6e4a8ba1382188fea94a3772d6cc2b338df57167c46f3015c6e8b9",
+    "replay_of": null,
+    "steps": {
+      "cts": {
+        "def": null,
+        "instances": 86349,
+        "odb": null,
+        "timestamp": 1798691150
+      },
+      "guides": {
+        "def": null,
+        "instances": 86349,
+        "odb": null,
+        "timestamp": 1798691174
+      }
+    },
+    "tool": "26Q4-5064-g53b84b1bfd"
+  },
+  {
+    "archive": "gds-eco8-original-data",
+    "arm": "original",
+    "batch": "initial",
+    "control": "cd_v[0]",
+    "corners": [
+      {
+        "checks": "global-electrical.rpt",
+        "corner": "SS",
+        "electrical": 15484,
+        "hold": "global-hold.rpt",
+        "hold_ps": -1067.977,
+        "io_latency_ps": 600.0,
+        "log": "run.log",
+        "mw": 83.9,
+        "normalized_sdc": "59a9745e2938123abb4aeaa79f8c8bbf54101d0a6927607178d35adf92dd4558",
+        "power": "power.rpt",
+        "sdc": "applied.sdc",
+        "setup": "global-setup.rpt",
+        "setup_ps": -5983.497
+      },
+      {
+        "checks": "ff/electrical.rpt",
+        "corner": "FF",
+        "electrical": 558,
+        "hold": "ff/hold.rpt",
+        "hold_ps": -526.355,
+        "io_latency_ps": 600.0,
+        "log": "ff/run.log",
+        "mw": 116.0,
+        "normalized_sdc": "59a9745e2938123abb4aeaa79f8c8bbf54101d0a6927607178d35adf92dd4558",
+        "power": "ff/power.rpt",
+        "sdc": "ff/applied.sdc",
+        "setup": "ff/setup.rpt",
+        "setup_ps": -2268.441
+      }
+    ],
+    "fanout": 1027,
+    "flow": {
+      "block": "hbf_dat",
+      "buffering": "repair",
+      "cluster": 0,
+      "density": "0.76,0.72,0.5",
+      "extra_iterations": 0,
+      "ff_sdc": "59a9745e2938123abb4aeaa79f8c8bbf54101d0a6927607178d35adf92dd4558",
+      "input_set": "47f4155234c3fdf61406c139bb0658ef6ec87605c156b72ff1a283b242d3ab1d",
+      "platform": "1575e3fe6a28e6239521ef8f3cb814389229bb1dafae36abf14dc1c51c7dc45e",
+      "sdc": "59a9745e2938123abb4aeaa79f8c8bbf54101d0a6927607178d35adf92dd4558",
+      "threads": 4
+    },
+    "id": "eco8-initial-original-data",
+    "metrics": {
+      "nets": 132009,
+      "overflow": 3936266,
+      "std_cells": 129347,
+      "wire_um": 5261642
+    },
+    "model": "eco7-data",
+    "parent": null,
+    "parent_hash": null,
+    "parent_stage": null,
+    "prefix": "runs/original/data/",
+    "recipe": "0ee0f7792a401fa380e6b9cf9ce9e148ab71372651c4c4ab3eccb92c98be7358",
+    "replay_of": null,
+    "steps": {
+      "cts": {
+        "def": "8823b500b6f9774238015d5651686cadc0d003fa6194260a43cc245c2db29b90",
+        "instances": 129358,
+        "odb": "a1b37ab8c7fc20ce37d9c04a51426203e339c88b8221c4fdf1699e386ac81fa1",
+        "timestamp": 1798691008
+      },
+      "floor": {
+        "def": "b50eb048830d22aef1f9f4073ca1b39c7167e8ec9ceb49fc8f37a8bb915b1f79",
+        "instances": 82405,
+        "odb": "3a2e7c845d8a2118232e462eb56c7ad5a51c4144508428e6e6f9b14b66549648",
+        "timestamp": 1798690927
+      },
+      "global": {
+        "def": "4fabaa394bc02ef2b63dee6e6db61aeb89ee46a61111015957d3e61f35c31285",
+        "instances": 82405,
+        "odb": "8d2f753594bfd8cb21e42931502fda2b85f8ad361c0fb2bb942c8e26130ffbf4",
+        "timestamp": 1798690984
+      },
+      "guides": {
+        "def": "fa27b7ce14a4dc9da380bf0c58a50472b1022f1ff620d1b5ea211cd9a582a0af",
+        "instances": 129358,
+        "odb": "a30c97e207f9ba5c7b1fe5a52c7eb2d3ede058d3eb466500f105100e8d22c2b3",
+        "timestamp": 1798691041
+      },
+      "placed": {
+        "def": "9c392f0cf5578c6419d6dd53a3a858de81a9a51ac4146608686556260ebeac03",
+        "instances": 82405,
+        "odb": "8d6b2fe58fbe6464fd715902d626d8f6fe12ada3f4c5acf66a66e7aed396f4db",
+        "timestamp": 1798690987
+      },
+      "repaired": {
+        "def": "d19b3b98e2e8c4e4168d8181b4f56d76cecf542b21701a60facad2847cb432e8",
+        "instances": 127662,
+        "odb": "aaf42440a606908041ad338313a1eb6d01b5737e3495d8fad6c9be1fd3b7c136",
+        "timestamp": 1798691003
+      }
+    },
+    "tool": "26Q4-5064-g53b84b1bfd"
+  },
+  {
+    "archive": "gds-eco8-initial",
+    "arm": "original",
+    "batch": "initial",
+    "control": "nq_valid[0]",
+    "corners": [
+      {
+        "checks": "global-electrical.rpt",
+        "corner": "SS",
+        "electrical": 139339,
+        "hold": "global-hold.rpt",
+        "hold_ps": -784.565,
+        "io_latency_ps": 1156.0,
+        "log": "run.log",
+        "mw": 197.0,
+        "normalized_sdc": "cbc66a698a97e5fa7d3ce48f6f76f95d3a9903dfd370d4078db229533bddd3a4",
+        "power": "power.rpt",
+        "sdc": "applied.sdc",
+        "setup": "global-setup.rpt",
+        "setup_ps": -62986.852
+      },
+      {
+        "checks": "ff/electrical.rpt",
+        "corner": "FF",
+        "electrical": 134346,
+        "hold": "ff/hold.rpt",
+        "hold_ps": -540.575,
+        "io_latency_ps": 654.5,
+        "log": "ff/run.log",
+        "mw": 259.0,
+        "normalized_sdc": "eab907bde0351d4319d9894024fd234209ce0493a74461a18ba52505167084ce",
+        "power": "ff/power.rpt",
+        "sdc": "ff/applied.sdc",
+        "setup": "ff/setup.rpt",
+        "setup_ps": -57260.855
+      }
+    ],
+    "fanout": 2305,
+    "flow": {
+      "block": "hbf_rd_core",
+      "buffering": "direct",
+      "cluster": 0,
+      "density": "0.76,0.72,0.5",
+      "extra_iterations": 0,
+      "ff_sdc": "eab907bde0351d4319d9894024fd234209ce0493a74461a18ba52505167084ce",
+      "input_set": "3b3ff5be0791424dda080d84d7d23b5152da8dc6394f784f598ccdc097c480ad",
+      "platform": "1575e3fe6a28e6239521ef8f3cb814389229bb1dafae36abf14dc1c51c7dc45e",
+      "sdc": "cbc66a698a97e5fa7d3ce48f6f76f95d3a9903dfd370d4078db229533bddd3a4",
+      "threads": 4
+    },
+    "id": "eco8-initial-original-read",
+    "metrics": {
+      "nets": 78499,
+      "overflow": 2336949,
+      "std_cells": 63815,
+      "wire_um": 9727164
+    },
+    "model": "eco7-read",
+    "parent": null,
+    "parent_hash": null,
+    "parent_stage": null,
+    "prefix": "out/runs/original/read/",
+    "recipe": "448d259f4d1881f9a44774ba2344b36112b621d2f87dbe0da2ce9904d327b2b6",
+    "replay_of": null,
+    "steps": {
+      "cts": {
+        "def": null,
+        "instances": 63871,
+        "odb": null,
+        "timestamp": 1798691033
+      },
+      "floor": {
+        "def": null,
+        "instances": 61735,
+        "odb": null,
+        "timestamp": 1798690945
+      },
+      "global": {
+        "def": null,
+        "instances": 61735,
+        "odb": null,
+        "timestamp": 1798691010
+      },
+      "guides": {
+        "def": null,
+        "instances": 63871,
+        "odb": null,
+        "timestamp": 1798691114
+      },
+      "placed": {
+        "def": null,
+        "instances": 61735,
+        "odb": null,
+        "timestamp": 1798691028
+      }
+    },
+    "tool": "26Q4-5064-g53b84b1bfd"
+  },
+  {
+    "archive": "gds-eco8-initial",
+    "arm": "original_light",
+    "batch": "initial",
+    "control": "cd_v[0]",
+    "corners": [
+      {
+        "checks": "global-electrical.rpt",
+        "corner": "SS",
+        "electrical": 132886,
+        "hold": "global-hold.rpt",
+        "hold_ps": -979.803,
+        "io_latency_ps": 600.0,
+        "log": "run.log",
+        "mw": 75.0,
+        "normalized_sdc": "59a9745e2938123abb4aeaa79f8c8bbf54101d0a6927607178d35adf92dd4558",
+        "power": "power.rpt",
+        "sdc": "applied.sdc",
+        "setup": "global-setup.rpt",
+        "setup_ps": -80859.406
+      },
+      {
+        "checks": "ff/electrical.rpt",
+        "corner": "FF",
+        "electrical": 91967,
+        "hold": "ff/hold.rpt",
+        "hold_ps": -475.189,
+        "io_latency_ps": 600.0,
+        "log": "ff/run.log",
+        "mw": 111.0,
+        "normalized_sdc": "59a9745e2938123abb4aeaa79f8c8bbf54101d0a6927607178d35adf92dd4558",
+        "power": "ff/power.rpt",
+        "sdc": "ff/applied.sdc",
+        "setup": "ff/setup.rpt",
+        "setup_ps": -77710.375
+      }
+    ],
+    "fanout": null,
+    "flow": {
+      "block": "hbf_dat",
+      "buffering": "direct",
+      "cluster": 0,
+      "density": "0.76,0.72,0.5",
+      "extra_iterations": 0,
+      "ff_sdc": "59a9745e2938123abb4aeaa79f8c8bbf54101d0a6927607178d35adf92dd4558",
+      "input_set": "47f4155234c3fdf61406c139bb0658ef6ec87605c156b72ff1a283b242d3ab1d",
+      "platform": "1575e3fe6a28e6239521ef8f3cb814389229bb1dafae36abf14dc1c51c7dc45e",
+      "sdc": "59a9745e2938123abb4aeaa79f8c8bbf54101d0a6927607178d35adf92dd4558",
+      "threads": 4
+    },
+    "id": "eco8-initial-original-light-data",
+    "metrics": {
+      "nets": 87655,
+      "overflow": 1983758,
+      "std_cells": 84993,
+      "wire_um": 3818595
+    },
+    "model": "eco7-data",
+    "parent": "eco8-initial-original-data",
+    "parent_hash": "8d6b2fe58fbe6464fd715902d626d8f6fe12ada3f4c5acf66a66e7aed396f4db",
+    "parent_stage": "placed",
+    "prefix": "out/runs/original_light/data/",
+    "recipe": "aaee26f8ac6e4a8ba1382188fea94a3772d6cc2b338df57167c46f3015c6e8b9",
+    "replay_of": null,
+    "steps": {
+      "cts": {
+        "def": null,
+        "instances": 85004,
+        "odb": null,
+        "timestamp": 1798691150
+      },
+      "guides": {
+        "def": null,
+        "instances": 85004,
+        "odb": null,
+        "timestamp": 1798691175
+      }
+    },
+    "tool": "26Q4-5064-g53b84b1bfd"
+  },
+  {
+    "archive": "gds-eco8-spread-data",
+    "arm": "spread",
+    "batch": "initial",
+    "control": "cd_v[0]",
+    "corners": [
+      {
+        "checks": "global-electrical.rpt",
+        "corner": "SS",
+        "electrical": 11825,
+        "hold": "global-hold.rpt",
+        "hold_ps": -965.221,
+        "io_latency_ps": 600.0,
+        "log": "run.log",
+        "mw": 83.6,
+        "normalized_sdc": "59a9745e2938123abb4aeaa79f8c8bbf54101d0a6927607178d35adf92dd4558",
+        "power": "power.rpt",
+        "sdc": "applied.sdc",
+        "setup": "global-setup.rpt",
+        "setup_ps": -4420.127
+      },
+      {
+        "checks": "ff/electrical.rpt",
+        "corner": "FF",
+        "electrical": 184,
+        "hold": "ff/hold.rpt",
+        "hold_ps": -458.03,
+        "io_latency_ps": 600.0,
+        "log": "ff/run.log",
+        "mw": 116.0,
+        "normalized_sdc": "59a9745e2938123abb4aeaa79f8c8bbf54101d0a6927607178d35adf92dd4558",
+        "power": "ff/power.rpt",
+        "sdc": "ff/applied.sdc",
+        "setup": "ff/setup.rpt",
+        "setup_ps": -1462.933
+      }
+    ],
+    "fanout": 19,
+    "flow": {
+      "block": "hbf_dat",
+      "buffering": "repair",
+      "cluster": 0,
+      "density": "0.66,0.63,0.5",
+      "extra_iterations": 0,
+      "ff_sdc": "59a9745e2938123abb4aeaa79f8c8bbf54101d0a6927607178d35adf92dd4558",
+      "input_set": "47f4155234c3fdf61406c139bb0658ef6ec87605c156b72ff1a283b242d3ab1d",
+      "platform": "1575e3fe6a28e6239521ef8f3cb814389229bb1dafae36abf14dc1c51c7dc45e",
+      "sdc": "59a9745e2938123abb4aeaa79f8c8bbf54101d0a6927607178d35adf92dd4558",
+      "threads": 4
+    },
+    "id": "eco8-initial-spread-data",
+    "metrics": {
+      "nets": 130714,
+      "overflow": 3151561,
+      "std_cells": 128052,
+      "wire_um": 4803488
+    },
+    "model": "eco8-data",
+    "parent": null,
+    "parent_hash": null,
+    "parent_stage": null,
+    "prefix": "runs/spread/data/",
+    "recipe": "54d150fdc8e1f2e09d083f0790ab5a11c612065875f4550639a9d814c38aeea2",
+    "replay_of": null,
+    "steps": {
+      "cts": {
+        "def": "bb090bea9079215875263f14b8c1a6c4d0e026b5574ddca4a8f972fe0079079c",
+        "instances": 128063,
+        "odb": "24114b805bd28540ca2de73ebc0ad3e522cf904057a0b9eca604b0b2ca9d3fca",
+        "timestamp": 1798691012
+      },
+      "floor": {
+        "def": "d8a584e2ad6814ee6bc2ed30d28b44a0d5b77becc83d6c2f4473e0a10877f4d5",
+        "instances": 83738,
+        "odb": "57c8911da3f69bc8fb49f2a11e71b3158a5176de81d426c21813251835626296",
+        "timestamp": 1798690927
+      },
+      "global": {
+        "def": "d1cd3729bf5954d53a3f33141ad6b29a760ee7fbc34278af564b635a769c63db",
+        "instances": 83738,
+        "odb": "990f602a088c4fb8f2a9abd6c7e8994ca16937579465bc681202e182ef61e5b3",
+        "timestamp": 1798690987
+      },
+      "guides": {
+        "def": "60daed1d73136cda96e7471be7655d796b089ef4fe2429f50cfd6d6e044f7ed1",
+        "instances": 128063,
+        "odb": "4786983cc424461134fbb2fbab6ed7c3ffa31897fb00fd750ca857b367c1fb6b",
+        "timestamp": 1798691040
+      },
+      "placed": {
+        "def": "8cef6bba13207c1094a4adad8298c49cd1043c1cf9ac2912e534a7695790782e",
+        "instances": 83738,
+        "odb": "f32d4e27f4f8753a92a1095a88633db8a579793f87108b8203622a59aa791c1a",
+        "timestamp": 1798690991
+      },
+      "repaired": {
+        "def": "c2bfa406ec4b57fbb8575bb31f33fa85bc13b1c9fbd3366e2b1cfd93a5e6abe9",
+        "instances": 125856,
+        "odb": "8d41a77d8825bfda3c1c1f7897275e6931cb98d7d8c803363e34c650fd1bfd5a",
+        "timestamp": 1798691007
+      }
+    },
+    "tool": "26Q4-5064-g53b84b1bfd"
+  },
+  {
+    "archive": "gds-eco8-initial",
+    "arm": "spread",
+    "batch": "initial",
+    "control": "nq_valid[0]",
+    "corners": [
+      {
+        "checks": "global-electrical.rpt",
+        "corner": "SS",
+        "electrical": 122735,
+        "hold": "global-hold.rpt",
+        "hold_ps": -854.884,
+        "io_latency_ps": 1156.0,
+        "log": "run.log",
+        "mw": 197.0,
+        "normalized_sdc": "cbc66a698a97e5fa7d3ce48f6f76f95d3a9903dfd370d4078db229533bddd3a4",
+        "power": "power.rpt",
+        "sdc": "applied.sdc",
+        "setup": "global-setup.rpt",
+        "setup_ps": -44388.609
+      },
+      {
+        "checks": "ff/electrical.rpt",
+        "corner": "FF",
+        "electrical": 109119,
+        "hold": "ff/hold.rpt",
+        "hold_ps": -592.061,
+        "io_latency_ps": 654.5,
+        "log": "ff/run.log",
+        "mw": 254.0,
+        "normalized_sdc": "eab907bde0351d4319d9894024fd234209ce0493a74461a18ba52505167084ce",
+        "power": "ff/power.rpt",
+        "sdc": "ff/applied.sdc",
+        "setup": "ff/setup.rpt",
+        "setup_ps": -43859.926
+      }
+    ],
+    "fanout": 33,
+    "flow": {
+      "block": "hbf_rd_core",
+      "buffering": "direct",
+      "cluster": 0,
+      "density": "0.66,0.63,0.5",
+      "extra_iterations": 0,
+      "ff_sdc": "eab907bde0351d4319d9894024fd234209ce0493a74461a18ba52505167084ce",
+      "input_set": "3b3ff5be0791424dda080d84d7d23b5152da8dc6394f784f598ccdc097c480ad",
+      "platform": "1575e3fe6a28e6239521ef8f3cb814389229bb1dafae36abf14dc1c51c7dc45e",
+      "sdc": "cbc66a698a97e5fa7d3ce48f6f76f95d3a9903dfd370d4078db229533bddd3a4",
+      "threads": 4
+    },
+    "id": "eco8-initial-spread-read",
+    "metrics": {
+      "nets": 79754,
+      "overflow": 2794544,
+      "std_cells": 65070,
+      "wire_um": 9711762
+    },
+    "model": "eco8-read",
+    "parent": null,
+    "parent_hash": null,
+    "parent_stage": null,
+    "prefix": "out/runs/spread/read/",
+    "recipe": "9ea4e65021eb4edc36bea55b4a71a6ec5dc5f144179fe2dcc957fe96ebe697da",
+    "replay_of": null,
+    "steps": {
+      "cts": {
+        "def": null,
+        "instances": 65126,
+        "odb": null,
+        "timestamp": 1798691036
+      },
+      "floor": {
+        "def": null,
+        "instances": 62121,
+        "odb": null,
+        "timestamp": 1798690945
+      },
+      "global": {
+        "def": null,
+        "instances": 62121,
+        "odb": null,
+        "timestamp": 1798691012
+      },
+      "guides": {
+        "def": null,
+        "instances": 65126,
+        "odb": null,
+        "timestamp": 1798691117
+      },
+      "placed": {
+        "def": null,
+        "instances": 62121,
+        "odb": null,
+        "timestamp": 1798691029
+      }
+    },
+    "tool": "26Q4-5064-g53b84b1bfd"
+  },
+  {
+    "archive": "gds-eco8-initial",
+    "arm": "spread_light",
+    "batch": "initial",
+    "control": "cd_v[0]",
+    "corners": [
+      {
+        "checks": "global-electrical.rpt",
+        "corner": "SS",
+        "electrical": 118045,
+        "hold": "global-hold.rpt",
+        "hold_ps": -935.127,
+        "io_latency_ps": 600.0,
+        "log": "run.log",
+        "mw": 71.0,
+        "normalized_sdc": "59a9745e2938123abb4aeaa79f8c8bbf54101d0a6927607178d35adf92dd4558",
+        "power": "power.rpt",
+        "sdc": "applied.sdc",
+        "setup": "global-setup.rpt",
+        "setup_ps": -105364.141
+      },
+      {
+        "checks": "ff/electrical.rpt",
+        "corner": "FF",
+        "electrical": 71274,
+        "hold": "ff/hold.rpt",
+        "hold_ps": -459.215,
+        "io_latency_ps": 600.0,
+        "log": "ff/run.log",
+        "mw": 102.0,
+        "normalized_sdc": "59a9745e2938123abb4aeaa79f8c8bbf54101d0a6927607178d35adf92dd4558",
+        "power": "ff/power.rpt",
+        "sdc": "ff/applied.sdc",
+        "setup": "ff/setup.rpt",
+        "setup_ps": -98952.203
+      }
+    ],
+    "fanout": null,
+    "flow": {
+      "block": "hbf_dat",
+      "buffering": "direct",
+      "cluster": 0,
+      "density": "0.66,0.63,0.5",
+      "extra_iterations": 0,
+      "ff_sdc": "59a9745e2938123abb4aeaa79f8c8bbf54101d0a6927607178d35adf92dd4558",
+      "input_set": "47f4155234c3fdf61406c139bb0658ef6ec87605c156b72ff1a283b242d3ab1d",
+      "platform": "1575e3fe6a28e6239521ef8f3cb814389229bb1dafae36abf14dc1c51c7dc45e",
+      "sdc": "59a9745e2938123abb4aeaa79f8c8bbf54101d0a6927607178d35adf92dd4558",
+      "threads": 4
+    },
+    "id": "eco8-initial-spread-light-data",
+    "metrics": {
+      "nets": 88078,
+      "overflow": 1679698,
+      "std_cells": 85416,
+      "wire_um": 3642192
+    },
+    "model": "eco8-data",
+    "parent": "eco8-initial-spread-data",
+    "parent_hash": "f32d4e27f4f8753a92a1095a88633db8a579793f87108b8203622a59aa791c1a",
+    "parent_stage": "placed",
+    "prefix": "out/runs/spread_light/data/",
+    "recipe": "adf3022643fb246f1a67294d805b6e82123b36b8e534b15554c18beb3cbbd2c3",
+    "replay_of": null,
+    "steps": {
+      "cts": {
+        "def": null,
+        "instances": 85427,
+        "odb": null,
+        "timestamp": 1798691150
+      },
+      "guides": {
+        "def": null,
+        "instances": 85427,
+        "odb": null,
+        "timestamp": 1798691173
+      }
+    },
+    "tool": "26Q4-5064-g53b84b1bfd"
+  },
+  {
+    "archive": "gds-eco8-rerun-banks-data",
+    "arm": "banks",
+    "batch": "rerun",
+    "control": "cd_v[0]",
+    "corners": [
+      {
+        "checks": "global-electrical.rpt",
+        "corner": "SS",
+        "electrical": 15038,
+        "hold": "global-hold.rpt",
+        "hold_ps": -1230.715,
+        "io_latency_ps": 600.0,
+        "log": "run.log",
+        "mw": 85.2,
+        "normalized_sdc": "59a9745e2938123abb4aeaa79f8c8bbf54101d0a6927607178d35adf92dd4558",
+        "power": "power.rpt",
+        "sdc": "applied.sdc",
+        "setup": "global-setup.rpt",
+        "setup_ps": -5166.248
+      },
+      {
+        "checks": "ff/electrical.rpt",
+        "corner": "FF",
+        "electrical": 406,
+        "hold": "ff/hold.rpt",
+        "hold_ps": -633.987,
+        "io_latency_ps": 600.0,
+        "log": "ff/run.log",
+        "mw": 118.0,
+        "normalized_sdc": "59a9745e2938123abb4aeaa79f8c8bbf54101d0a6927607178d35adf92dd4558",
+        "power": "ff/power.rpt",
+        "sdc": "ff/applied.sdc",
+        "setup": "ff/setup.rpt",
+        "setup_ps": -1767.293
+      }
+    ],
+    "fanout": 19,
+    "flow": {
+      "block": "hbf_dat",
+      "buffering": "repair",
+      "cluster": 0,
+      "density": "0.76,0.72,0.5",
+      "extra_iterations": 0,
+      "ff_sdc": "59a9745e2938123abb4aeaa79f8c8bbf54101d0a6927607178d35adf92dd4558",
+      "input_set": "47f4155234c3fdf61406c139bb0658ef6ec87605c156b72ff1a283b242d3ab1d",
+      "platform": "1575e3fe6a28e6239521ef8f3cb814389229bb1dafae36abf14dc1c51c7dc45e",
+      "sdc": "59a9745e2938123abb4aeaa79f8c8bbf54101d0a6927607178d35adf92dd4558",
+      "threads": 4
+    },
+    "id": "eco8-rerun-banks-data",
+    "metrics": {
+      "nets": 129336,
+      "overflow": 3360937,
+      "std_cells": 126674,
+      "wire_um": 4908313
+    },
+    "model": "eco8-data",
+    "parent": null,
+    "parent_hash": null,
+    "parent_stage": null,
+    "prefix": "runs/banks/data/",
+    "recipe": "0ee0f7792a401fa380e6b9cf9ce9e148ab71372651c4c4ab3eccb92c98be7358",
+    "replay_of": "eco8-initial-banks-data",
+    "steps": {
+      "cts": {
+        "def": "c70b1566b0c57a4bba1d375242b13fc3a4ffdf29ec6948f3ea51cb722b377861",
+        "instances": 126685,
+        "odb": "0b401adefbba08c42d736a715e221f7da1741474704dbbd6fdfa8e353fb52c70",
+        "timestamp": 1798691411
+      },
+      "floor": {
+        "def": "d8a584e2ad6814ee6bc2ed30d28b44a0d5b77becc83d6c2f4473e0a10877f4d5",
+        "instances": 83738,
+        "odb": "57c8911da3f69bc8fb49f2a11e71b3158a5176de81d426c21813251835626296",
+        "timestamp": 1798691328
+      },
+      "global": {
+        "def": "5193881996ce819beb1b585507f590c3ea0c9bff596656f0ca1f7c7847b7f290",
+        "instances": 83738,
+        "odb": "fef4e63486b3c6367ab8e40a098ad0671c15beaec4987deea34a57dd4eb27c2f",
+        "timestamp": 1798691386
+      },
+      "guides": {
+        "def": "8b2b39d591b3ee9470c1cd71599e302b55057bf0505da78736749bde793f8c68",
+        "instances": 126685,
+        "odb": "362703e23155f046fa3dc3c9c180897c310771b9d5ed48397a138f6156a808bb",
+        "timestamp": 1798691440
+      },
+      "placed": {
+        "def": "fd2e050548e70f2e83e17732b219cb22a35c71c8876e7e9ffb183e6fd35ea056",
+        "instances": 83738,
+        "odb": "62a935fce6480fecb9952707b2ee0df7b3ddf4b4fadb7f96f840e81f4fbee751",
+        "timestamp": 1798691390
+      },
+      "repaired": {
+        "def": "57e4f1cbad7e242353067ebe68676d70c3d6f901078c22e9f0f0a2dcb09ce225",
+        "instances": 124071,
+        "odb": "ac4844bb88345af3afe0a8d938606eeedb823c159478d6e8f95332f9c952a2d3",
+        "timestamp": 1798691405
+      }
+    },
+    "tool": "26Q4-5064-g53b84b1bfd"
+  },
+  {
+    "archive": "gds-eco8-rerun-banks-read",
+    "arm": "banks",
+    "batch": "rerun",
+    "control": "nq_valid[0]",
+    "corners": [
+      {
+        "checks": "global-electrical.rpt",
+        "corner": "SS",
+        "electrical": 122725,
+        "hold": "global-hold.rpt",
+        "hold_ps": -811.529,
+        "io_latency_ps": 1156.0,
+        "log": "run.log",
+        "mw": 200.0,
+        "normalized_sdc": "cbc66a698a97e5fa7d3ce48f6f76f95d3a9903dfd370d4078db229533bddd3a4",
+        "power": "power.rpt",
+        "sdc": "applied.sdc",
+        "setup": "global-setup.rpt",
+        "setup_ps": -64026.652
+      },
+      {
+        "checks": "ff/electrical.rpt",
+        "corner": "FF",
+        "electrical": 111424,
+        "hold": "ff/hold.rpt",
+        "hold_ps": -561.286,
+        "io_latency_ps": 654.5,
+        "log": "ff/run.log",
+        "mw": 259.0,
+        "normalized_sdc": "eab907bde0351d4319d9894024fd234209ce0493a74461a18ba52505167084ce",
+        "power": "ff/power.rpt",
+        "sdc": "ff/applied.sdc",
+        "setup": "ff/setup.rpt",
+        "setup_ps": -50761.516
+      }
+    ],
+    "fanout": 33,
+    "flow": {
+      "block": "hbf_rd_core",
+      "buffering": "direct",
+      "cluster": 0,
+      "density": "0.76,0.72,0.5",
+      "extra_iterations": 0,
+      "ff_sdc": "eab907bde0351d4319d9894024fd234209ce0493a74461a18ba52505167084ce",
+      "input_set": "3b3ff5be0791424dda080d84d7d23b5152da8dc6394f784f598ccdc097c480ad",
+      "platform": "1575e3fe6a28e6239521ef8f3cb814389229bb1dafae36abf14dc1c51c7dc45e",
+      "sdc": "cbc66a698a97e5fa7d3ce48f6f76f95d3a9903dfd370d4078db229533bddd3a4",
+      "threads": 4
+    },
+    "id": "eco8-rerun-banks-read",
+    "metrics": {
+      "nets": 78877,
+      "overflow": 2580109,
+      "std_cells": 64193,
+      "wire_um": 9977532
+    },
+    "model": "eco8-read",
+    "parent": null,
+    "parent_hash": null,
+    "parent_stage": null,
+    "prefix": "runs/banks/read/",
+    "recipe": "448d259f4d1881f9a44774ba2344b36112b621d2f87dbe0da2ce9904d327b2b6",
+    "replay_of": "eco8-initial-banks-read",
+    "steps": {
+      "cts": {
+        "def": "0ab87366c6ad4035575f24ca59f5583974b52a6f2cdd916e5553b2c85aa96487",
+        "instances": 64249,
+        "odb": "dbcbc7af93fd7ef4de59d2de85f6a40418a16f0cc6164a3a164356e2e8cc4d9e",
+        "timestamp": 1798691439
+      },
+      "floor": {
+        "def": "bc2c985fb11fa1c74749d892f9706e03e06c3b09d14e1329603094712284de8f",
+        "instances": 62121,
+        "odb": "fa8a5cd56ad095a86a1131c48a52ebe97e210324f29983f9de60b3babd6a40f3",
+        "timestamp": 1798691346
+      },
+      "global": {
+        "def": "1063b3e18a0e98ec52163f9e2dd50ecb3cff39d5eaab17bed932a27ce9fc464b",
+        "instances": 62121,
+        "odb": "f8a272e20831ac97dc3fc44306cdbe7866ae22ac2fb50d4cec74b3199958adb5",
+        "timestamp": 1798691410
+      },
+      "guides": {
+        "def": "2460f73f9eab3c487e89dcd0463f5438bcd055774dc8520de3e519265482db0d",
+        "instances": 64249,
+        "odb": "26cdf3f9b91e1083eedee9111f9f1f3b6521122c351975657190e0375df92231",
+        "timestamp": 1798691527
+      },
+      "placed": {
+        "def": "0c018f1c09bea608a90e9c1d4251f04e1ef286590efeb959aa0588bc8785d96b",
+        "instances": 62121,
+        "odb": "52588ce5aa20b1ab946ddd7227fa394af04b3a39b83b616349a824709724fa2a",
+        "timestamp": 1798691433
+      }
+    },
+    "tool": "26Q4-5064-g53b84b1bfd"
+  },
+  {
+    "archive": "gds-eco8-rerun-banks-light-data",
+    "arm": "banks_light",
+    "batch": "rerun",
+    "control": "cd_v[0]",
+    "corners": [
+      {
+        "checks": "global-electrical.rpt",
+        "corner": "SS",
+        "electrical": 117066,
+        "hold": "global-hold.rpt",
+        "hold_ps": -1255.505,
+        "io_latency_ps": 600.0,
+        "log": "run.log",
+        "mw": 75.4,
+        "normalized_sdc": "59a9745e2938123abb4aeaa79f8c8bbf54101d0a6927607178d35adf92dd4558",
+        "power": "power.rpt",
+        "sdc": "applied.sdc",
+        "setup": "global-setup.rpt",
+        "setup_ps": -106199.492
+      },
+      {
+        "checks": "ff/electrical.rpt",
+        "corner": "FF",
+        "electrical": 70641,
+        "hold": "ff/hold.rpt",
+        "hold_ps": -682.847,
+        "io_latency_ps": 600.0,
+        "log": "ff/run.log",
+        "mw": 109.0,
+        "normalized_sdc": "59a9745e2938123abb4aeaa79f8c8bbf54101d0a6927607178d35adf92dd4558",
+        "power": "ff/power.rpt",
+        "sdc": "ff/applied.sdc",
+        "setup": "ff/setup.rpt",
+        "setup_ps": -102217.586
+      }
+    ],
+    "fanout": null,
+    "flow": {
+      "block": "hbf_dat",
+      "buffering": "direct",
+      "cluster": 0,
+      "density": "0.76,0.72,0.5",
+      "extra_iterations": 0,
+      "ff_sdc": "59a9745e2938123abb4aeaa79f8c8bbf54101d0a6927607178d35adf92dd4558",
+      "input_set": "47f4155234c3fdf61406c139bb0658ef6ec87605c156b72ff1a283b242d3ab1d",
+      "platform": "1575e3fe6a28e6239521ef8f3cb814389229bb1dafae36abf14dc1c51c7dc45e",
+      "sdc": "59a9745e2938123abb4aeaa79f8c8bbf54101d0a6927607178d35adf92dd4558",
+      "threads": 4
+    },
+    "id": "eco8-rerun-banks-light-data",
+    "metrics": {
+      "nets": 89000,
+      "overflow": 1686123,
+      "std_cells": 86338,
+      "wire_um": 3662352
+    },
+    "model": "eco8-data",
+    "parent": "eco8-rerun-banks-data",
+    "parent_hash": "62a935fce6480fecb9952707b2ee0df7b3ddf4b4fadb7f96f840e81f4fbee751",
+    "parent_stage": "placed",
+    "prefix": "runs/banks_light/data/",
+    "recipe": "aaee26f8ac6e4a8ba1382188fea94a3772d6cc2b338df57167c46f3015c6e8b9",
+    "replay_of": "eco8-initial-banks-light-data",
+    "steps": {
+      "cts": {
+        "def": "22b5e7bea935deb520766a836fb5937baf4acdc5e757c67b6cf571fd676a529f",
+        "instances": 86349,
+        "odb": "bbee518285656a60a3a8d87a1b8adf9948c368ef039a00b0656eaa395ba72a5e",
+        "timestamp": 1798691447
+      },
+      "guides": {
+        "def": "7f0b27960d8143f275f41382bc817529b85a73390ac99d5d17dcef5b2782da21",
+        "instances": 86349,
+        "odb": "84e9d7b190a5e6cf155981ac16a5916dcb9ce6a07bfd1a5f98346c51045e6d80",
+        "timestamp": 1798691474
+      }
+    },
+    "tool": "26Q4-5064-g53b84b1bfd"
+  },
+  {
+    "archive": "gds-eco8-rerun-branch12-spread-data",
+    "arm": "branch12_spread",
+    "batch": "rerun",
+    "control": "cd_v[0]",
+    "corners": [
+      {
+        "checks": "global-electrical.rpt",
+        "corner": "SS",
+        "electrical": 80769,
+        "hold": "global-hold.rpt",
+        "hold_ps": -1015.563,
+        "io_latency_ps": 600.0,
+        "log": "run.log",
+        "mw": 74.8,
+        "normalized_sdc": "59a9745e2938123abb4aeaa79f8c8bbf54101d0a6927607178d35adf92dd4558",
+        "power": "power.rpt",
+        "sdc": "applied.sdc",
+        "setup": "global-setup.rpt",
+        "setup_ps": -8712.849
+      },
+      {
+        "checks": "ff/electrical.rpt",
+        "corner": "FF",
+        "electrical": 26317,
+        "hold": "ff/hold.rpt",
+        "hold_ps": -490.217,
+        "io_latency_ps": 600.0,
+        "log": "ff/run.log",
+        "mw": 103.0,
+        "normalized_sdc": "59a9745e2938123abb4aeaa79f8c8bbf54101d0a6927607178d35adf92dd4558",
+        "power": "ff/power.rpt",
+        "sdc": "ff/applied.sdc",
+        "setup": "ff/setup.rpt",
+        "setup_ps": -4109.208
+      }
+    ],
+    "fanout": null,
+    "flow": {
+      "block": "hbf_dat",
+      "buffering": "clustered",
+      "cluster": 12,
+      "density": "0.66,0.63,0.5",
+      "extra_iterations": 0,
+      "ff_sdc": "59a9745e2938123abb4aeaa79f8c8bbf54101d0a6927607178d35adf92dd4558",
+      "input_set": "7d0d4c0b425ce5b5c3e6e6617bf46ae5ed58e9a983ab38d90332ffba2fe40656",
+      "platform": "1575e3fe6a28e6239521ef8f3cb814389229bb1dafae36abf14dc1c51c7dc45e",
+      "sdc": "59a9745e2938123abb4aeaa79f8c8bbf54101d0a6927607178d35adf92dd4558",
+      "threads": 4
+    },
+    "id": "eco8-rerun-branch12-spread-data",
+    "metrics": {
+      "nets": 92060,
+      "overflow": 1901092,
+      "std_cells": 89398,
+      "wire_um": 3831600
+    },
+    "model": "eco8-data",
+    "parent": "eco8-rerun-spread-data",
+    "parent_hash": "f32d4e27f4f8753a92a1095a88633db8a579793f87108b8203622a59aa791c1a",
+    "parent_stage": "placed",
+    "prefix": "runs/branch12_spread/data/",
+    "recipe": "98ceca16c33abb47331235f060904d04bb96f06852e68dabdad14f483d1a348c",
+    "replay_of": null,
+    "steps": {
+      "branched": {
+        "def": "edce1283dde96da07a58a84c955c5d9d03400605da69b9587461733caa376fa0",
+        "instances": 87211,
+        "odb": "fe834e08a6a24623b2cf42de77d1323730931006ba4644cdcc43d1ae9968053b",
+        "timestamp": 1798691417
+      },
+      "cts": {
+        "def": "4b162da6f51766ecdd04bbaf4e3a73de9707f818a46fadb93d2dba5a9e3fdf98",
+        "instances": 89409,
+        "odb": "34128845349f7e9f001edcbc3c11b245b5d1aa8bf49c190281d8f77e95ca1572",
+        "timestamp": 1798691423
+      },
+      "guides": {
+        "def": "5a1bb8e77f5f22082e0dc2b60b055902cd526378a0613295b4404e37eab1f3f1",
+        "instances": 89409,
+        "odb": "facf1536f758557da90d0f5cbd8cba49aff3c46a58a1138c13732caafa7441ad",
+        "timestamp": 1798691449
+      }
+    },
+    "tool": "26Q4-5064-g53b84b1bfd"
+  },
+  {
+    "archive": "gds-eco8-rerun-branch12-spread-read",
+    "arm": "branch12_spread",
+    "batch": "rerun",
+    "control": "nq_valid[0]",
+    "corners": [
+      {
+        "checks": "global-electrical.rpt",
+        "corner": "SS",
+        "electrical": 69904,
+        "hold": "global-hold.rpt",
+        "hold_ps": -812.138,
+        "io_latency_ps": 1156.0,
+        "log": "run.log",
+        "mw": 209.0,
+        "normalized_sdc": "cbc66a698a97e5fa7d3ce48f6f76f95d3a9903dfd370d4078db229533bddd3a4",
+        "power": "power.rpt",
+        "sdc": "applied.sdc",
+        "setup": "global-setup.rpt",
+        "setup_ps": -8490.709
+      },
+      {
+        "checks": "ff/electrical.rpt",
+        "corner": "FF",
+        "electrical": 53220,
+        "hold": "ff/hold.rpt",
+        "hold_ps": -521.431,
+        "io_latency_ps": 654.5,
+        "log": "ff/run.log",
+        "mw": 262.0,
+        "normalized_sdc": "eab907bde0351d4319d9894024fd234209ce0493a74461a18ba52505167084ce",
+        "power": "ff/power.rpt",
+        "sdc": "ff/applied.sdc",
+        "setup": "ff/setup.rpt",
+        "setup_ps": -6527.556
+      }
+    ],
+    "fanout": null,
+    "flow": {
+      "block": "hbf_rd_core",
+      "buffering": "clustered",
+      "cluster": 12,
+      "density": "0.66,0.63,0.5",
+      "extra_iterations": 0,
+      "ff_sdc": "eab907bde0351d4319d9894024fd234209ce0493a74461a18ba52505167084ce",
+      "input_set": "1d839777888be668612d4f4fbe466966299f3c1255cbc0089adf16ca4e99002f",
+      "platform": "1575e3fe6a28e6239521ef8f3cb814389229bb1dafae36abf14dc1c51c7dc45e",
+      "sdc": "cbc66a698a97e5fa7d3ce48f6f76f95d3a9903dfd370d4078db229533bddd3a4",
+      "threads": 4
+    },
+    "id": "eco8-rerun-branch12-spread-read",
+    "metrics": {
+      "nets": 85734,
+      "overflow": 2921965,
+      "std_cells": 71050,
+      "wire_um": 10153924
+    },
+    "model": "eco8-read",
+    "parent": "eco8-rerun-spread-read",
+    "parent_hash": "635b67e4099f15fe9616edf40cc6ee2459eafea7c3a2be0f9884923303be5dcd",
+    "parent_stage": "placed",
+    "prefix": "runs/branch12_spread/read/",
+    "recipe": "c598ad8e2f3f9dd5fab8a67138ff2c35e4a758f7caf35952e32eead9a4361b84",
+    "replay_of": null,
+    "steps": {
+      "branched": {
+        "def": "7c49eb980052b3f4fab332d1ecb7d87760da6b96a0ebef9f98dc2139a16c9b34",
+        "instances": 68105,
+        "odb": "b38f8276a0bbc6fda19d3a0c9a698b5ffedeaccba396f11d44e9f1b5e2241974",
+        "timestamp": 1798691451
+      },
+      "cts": {
+        "def": "ac2c6147386792ccbd53c7e5083913a80034fd3020c766e26b1f56a6382e6d7f",
+        "instances": 71106,
+        "odb": "229f228f373f90180aa54d0bf7b5603cee09a2783b9000097b96d761345bdabc",
+        "timestamp": 1798691462
+      },
+      "guides": {
+        "def": "bd5b3effde5275d209f2ce131ce9da5604d4cab8457d94574e355cf666d2c0ab",
+        "instances": 71106,
+        "odb": "fbc2126bdf882228fbf39289ef2aad3700b063cf315c3e221939bf0072b6502d",
+        "timestamp": 1798691551
+      }
+    },
+    "tool": "26Q4-5064-g53b84b1bfd"
+  },
+  {
+    "archive": "gds-eco8-rerun-branch20-banks-data",
+    "arm": "branch20_banks",
+    "batch": "rerun",
+    "control": "cd_v[0]",
+    "corners": [
+      {
+        "checks": "global-electrical.rpt",
+        "corner": "SS",
+        "electrical": 79340,
+        "hold": "global-hold.rpt",
+        "hold_ps": -936.194,
+        "io_latency_ps": 600.0,
+        "log": "run.log",
+        "mw": 77.4,
+        "normalized_sdc": "59a9745e2938123abb4aeaa79f8c8bbf54101d0a6927607178d35adf92dd4558",
+        "power": "power.rpt",
+        "sdc": "applied.sdc",
+        "setup": "global-setup.rpt",
+        "setup_ps": -7935.736
+      },
+      {
+        "checks": "ff/electrical.rpt",
+        "corner": "FF",
+        "electrical": 25181,
+        "hold": "ff/hold.rpt",
+        "hold_ps": -425.829,
+        "io_latency_ps": 600.0,
+        "log": "ff/run.log",
+        "mw": 107.0,
+        "normalized_sdc": "59a9745e2938123abb4aeaa79f8c8bbf54101d0a6927607178d35adf92dd4558",
+        "power": "ff/power.rpt",
+        "sdc": "ff/applied.sdc",
+        "setup": "ff/setup.rpt",
+        "setup_ps": -3689.973
+      }
+    ],
+    "fanout": null,
+    "flow": {
+      "block": "hbf_dat",
+      "buffering": "clustered",
+      "cluster": 20,
+      "density": "0.76,0.72,0.5",
+      "extra_iterations": 0,
+      "ff_sdc": "59a9745e2938123abb4aeaa79f8c8bbf54101d0a6927607178d35adf92dd4558",
+      "input_set": "7d0d4c0b425ce5b5c3e6e6617bf46ae5ed58e9a983ab38d90332ffba2fe40656",
+      "platform": "1575e3fe6a28e6239521ef8f3cb814389229bb1dafae36abf14dc1c51c7dc45e",
+      "sdc": "59a9745e2938123abb4aeaa79f8c8bbf54101d0a6927607178d35adf92dd4558",
+      "threads": 4
+    },
+    "id": "eco8-rerun-branch20-banks-data",
+    "metrics": {
+      "nets": 91374,
+      "overflow": 1904421,
+      "std_cells": 88712,
+      "wire_um": 3832803
+    },
+    "model": "eco8-data",
+    "parent": "eco8-rerun-banks-data",
+    "parent_hash": "62a935fce6480fecb9952707b2ee0df7b3ddf4b4fadb7f96f840e81f4fbee751",
+    "parent_stage": "placed",
+    "prefix": "runs/branch20_banks/data/",
+    "recipe": "fd4891230f8e7859eccd242e057c30ffe5a23daf91369bf72e7c80f192bd8627",
+    "replay_of": null,
+    "steps": {
+      "branched": {
+        "def": "d94989daaa1fa48ca246b657c7650d40299c2f996aca5eb5b108f5c369ad6f0f",
+        "instances": 85830,
+        "odb": "e88197384c9b9f319faa8af6599d1158d408b60a5ba11e6a015a8fe2eeed3e9f",
+        "timestamp": 1798691417
+      },
+      "cts": {
+        "def": "30b01a8d54cfc20e0abe2d8d36bf7e8f2b8924ca00ba855d5b1891155c6d2357",
+        "instances": 88723,
+        "odb": "a9b319d5588517d37ee3a3f9a199e2dfe025a8183753ef1271284216abd0c4de",
+        "timestamp": 1798691423
+      },
+      "guides": {
+        "def": "ecccb37b61b3daaf9cbd2327b7e1f22b66737be980da136ba3526db58515cdd8",
+        "instances": 88723,
+        "odb": "01849aab7b16d119a30b4dec95062c77165213f3df9b275483073c25442eb27c",
+        "timestamp": 1798691450
+      }
+    },
+    "tool": "26Q4-5064-g53b84b1bfd"
+  },
+  {
+    "archive": "gds-eco8-rerun-branch20-banks-read",
+    "arm": "branch20_banks",
+    "batch": "rerun",
+    "control": "nq_valid[0]",
+    "corners": [
+      {
+        "checks": "global-electrical.rpt",
+        "corner": "SS",
+        "electrical": 70363,
+        "hold": "global-hold.rpt",
+        "hold_ps": -852.571,
+        "io_latency_ps": 1156.0,
+        "log": "run.log",
+        "mw": 217.0,
+        "normalized_sdc": "cbc66a698a97e5fa7d3ce48f6f76f95d3a9903dfd370d4078db229533bddd3a4",
+        "power": "power.rpt",
+        "sdc": "applied.sdc",
+        "setup": "global-setup.rpt",
+        "setup_ps": -17916.365
+      },
+      {
+        "checks": "ff/electrical.rpt",
+        "corner": "FF",
+        "electrical": 55794,
+        "hold": "ff/hold.rpt",
+        "hold_ps": -534.348,
+        "io_latency_ps": 654.5,
+        "log": "ff/run.log",
+        "mw": 274.0,
+        "normalized_sdc": "eab907bde0351d4319d9894024fd234209ce0493a74461a18ba52505167084ce",
+        "power": "ff/power.rpt",
+        "sdc": "ff/applied.sdc",
+        "setup": "ff/setup.rpt",
+        "setup_ps": -23517.477
+      }
+    ],
+    "fanout": null,
+    "flow": {
+      "block": "hbf_rd_core",
+      "buffering": "clustered",
+      "cluster": 20,
+      "density": "0.76,0.72,0.5",
+      "extra_iterations": 0,
+      "ff_sdc": "eab907bde0351d4319d9894024fd234209ce0493a74461a18ba52505167084ce",
+      "input_set": "1d839777888be668612d4f4fbe466966299f3c1255cbc0089adf16ca4e99002f",
+      "platform": "1575e3fe6a28e6239521ef8f3cb814389229bb1dafae36abf14dc1c51c7dc45e",
+      "sdc": "cbc66a698a97e5fa7d3ce48f6f76f95d3a9903dfd370d4078db229533bddd3a4",
+      "threads": 4
+    },
+    "id": "eco8-rerun-branch20-banks-read",
+    "metrics": {
+      "nets": 82897,
+      "overflow": 2728883,
+      "std_cells": 68213,
+      "wire_um": 10282581
+    },
+    "model": "eco8-read",
+    "parent": "eco8-rerun-banks-read",
+    "parent_hash": "52588ce5aa20b1ab946ddd7227fa394af04b3a39b83b616349a824709724fa2a",
+    "parent_stage": "placed",
+    "prefix": "runs/branch20_banks/read/",
+    "recipe": "9151c86e6cec2676846a9025c2a449c2463ba1c4d8df89c6ab5e34e1ef1e1ff2",
+    "replay_of": null,
+    "steps": {
+      "branched": {
+        "def": "a9747a9d35767f00121614cb314274345be06ecdbeecf6d50b6d2f65670fc344",
+        "instances": 65276,
+        "odb": "17b9d91e3cb42f3c42484ec8e3c516d00e33a04c454d93595e1c5e256f0c9071",
+        "timestamp": 1798691447
+      },
+      "cts": {
+        "def": "c9b1daed0a84aeb2a8d058399bb7dc02e7727d7b92eff669aca6ad8ddb16252f",
+        "instances": 68269,
+        "odb": "d6c109690a15868122143eaa3cc1169acfd2f25dbb30d970a3dee783bc7254d0",
+        "timestamp": 1798691456
+      },
+      "guides": {
+        "def": "e6db04db7fe1bbbd7b8e951fa8ae1f05c783658dfe2f49d5cc8ba6a021ef6c76",
+        "instances": 68269,
+        "odb": "f7d533aa4398544d3cfd4aae2b0151bd46de062dfb6ac4e1ca38eac414b9349a",
+        "timestamp": 1798691546
+      }
+    },
+    "tool": "26Q4-5064-g53b84b1bfd"
+  },
+  {
+    "archive": "gds-eco8-rerun-branch20-original-data",
+    "arm": "branch20_original",
+    "batch": "rerun",
+    "control": "cd_v[0]",
+    "corners": [
+      {
+        "checks": "global-electrical.rpt",
+        "corner": "SS",
+        "electrical": 82887,
+        "hold": "global-hold.rpt",
+        "hold_ps": -1000.473,
+        "io_latency_ps": 600.0,
+        "log": "run.log",
+        "mw": 79.4,
+        "normalized_sdc": "59a9745e2938123abb4aeaa79f8c8bbf54101d0a6927607178d35adf92dd4558",
+        "power": "power.rpt",
+        "sdc": "applied.sdc",
+        "setup": "global-setup.rpt",
+        "setup_ps": -10031.364
+      },
+      {
+        "checks": "ff/electrical.rpt",
+        "corner": "FF",
+        "electrical": 30484,
+        "hold": "ff/hold.rpt",
+        "hold_ps": -494.724,
+        "io_latency_ps": 600.0,
+        "log": "ff/run.log",
+        "mw": 110.0,
+        "normalized_sdc": "59a9745e2938123abb4aeaa79f8c8bbf54101d0a6927607178d35adf92dd4558",
+        "power": "ff/power.rpt",
+        "sdc": "ff/applied.sdc",
+        "setup": "ff/setup.rpt",
+        "setup_ps": -5018.713
+      }
+    ],
+    "fanout": null,
+    "flow": {
+      "block": "hbf_dat",
+      "buffering": "clustered",
+      "cluster": 20,
+      "density": "0.76,0.72,0.5",
+      "extra_iterations": 0,
+      "ff_sdc": "59a9745e2938123abb4aeaa79f8c8bbf54101d0a6927607178d35adf92dd4558",
+      "input_set": "7d0d4c0b425ce5b5c3e6e6617bf46ae5ed58e9a983ab38d90332ffba2fe40656",
+      "platform": "1575e3fe6a28e6239521ef8f3cb814389229bb1dafae36abf14dc1c51c7dc45e",
+      "sdc": "59a9745e2938123abb4aeaa79f8c8bbf54101d0a6927607178d35adf92dd4558",
+      "threads": 4
+    },
+    "id": "eco8-rerun-branch20-original-data",
+    "metrics": {
+      "nets": 90265,
+      "overflow": 2211327,
+      "std_cells": 87603,
+      "wire_um": 3995505
+    },
+    "model": "eco7-data",
+    "parent": "eco8-rerun-original-data",
+    "parent_hash": "8d6b2fe58fbe6464fd715902d626d8f6fe12ada3f4c5acf66a66e7aed396f4db",
+    "parent_stage": "placed",
+    "prefix": "runs/branch20_original/data/",
+    "recipe": "fd4891230f8e7859eccd242e057c30ffe5a23daf91369bf72e7c80f192bd8627",
+    "replay_of": null,
+    "steps": {
+      "branched": {
+        "def": "ff399db4bd730bfe859b72b8b98c02e2d1e16b3e6b47d2e98f36d95cf6db0553",
+        "instances": 84692,
+        "odb": "a34aa331880a805f18c3cb483605a741861bed54564899b84fc2bb29267ee4b6",
+        "timestamp": 1798691417
+      },
+      "cts": {
+        "def": "53715290d805ebf1df26921cc5f8297dd22ce87d4ee4bf11ad46d1e3498d0045",
+        "instances": 87614,
+        "odb": "b4d119423e17e12723e41f7866de03b9d076b7e88af0e19f8ab5eeadd24067da",
+        "timestamp": 1798691423
+      },
+      "guides": {
+        "def": "c010108e82fc3e65c3f77737a93775573a5c8c1a1f144aea3fd5f05ca9f8cbdd",
+        "instances": 87614,
+        "odb": "ce46725f32a981320f86bd02f158ae3c31baedb60e2efdd8a105bc8945932400",
+        "timestamp": 1798691451
+      }
+    },
+    "tool": "26Q4-5064-g53b84b1bfd"
+  },
+  {
+    "archive": "gds-eco8-rerun-branch20-original-read",
+    "arm": "branch20_original",
+    "batch": "rerun",
+    "control": "nq_valid[0]",
+    "corners": [
+      {
+        "checks": "global-electrical.rpt",
+        "corner": "SS",
+        "electrical": 69705,
+        "hold": "global-hold.rpt",
+        "hold_ps": -755.388,
+        "io_latency_ps": 1156.0,
+        "log": "run.log",
+        "mw": 214.0,
+        "normalized_sdc": "cbc66a698a97e5fa7d3ce48f6f76f95d3a9903dfd370d4078db229533bddd3a4",
+        "power": "power.rpt",
+        "sdc": "applied.sdc",
+        "setup": "global-setup.rpt",
+        "setup_ps": -16291.479
+      },
+      {
+        "checks": "ff/electrical.rpt",
+        "corner": "FF",
+        "electrical": 54982,
+        "hold": "ff/hold.rpt",
+        "hold_ps": -510.167,
+        "io_latency_ps": 654.5,
+        "log": "ff/run.log",
+        "mw": 270.0,
+        "normalized_sdc": "eab907bde0351d4319d9894024fd234209ce0493a74461a18ba52505167084ce",
+        "power": "ff/power.rpt",
+        "sdc": "ff/applied.sdc",
+        "setup": "ff/setup.rpt",
+        "setup_ps": -17241.348
+      }
+    ],
+    "fanout": null,
+    "flow": {
+      "block": "hbf_rd_core",
+      "buffering": "clustered",
+      "cluster": 20,
+      "density": "0.76,0.72,0.5",
+      "extra_iterations": 0,
+      "ff_sdc": "eab907bde0351d4319d9894024fd234209ce0493a74461a18ba52505167084ce",
+      "input_set": "1d839777888be668612d4f4fbe466966299f3c1255cbc0089adf16ca4e99002f",
+      "platform": "1575e3fe6a28e6239521ef8f3cb814389229bb1dafae36abf14dc1c51c7dc45e",
+      "sdc": "cbc66a698a97e5fa7d3ce48f6f76f95d3a9903dfd370d4078db229533bddd3a4",
+      "threads": 4
+    },
+    "id": "eco8-rerun-branch20-original-read",
+    "metrics": {
+      "nets": 82959,
+      "overflow": 2493590,
+      "std_cells": 68275,
+      "wire_um": 10013994
+    },
+    "model": "eco7-read",
+    "parent": "eco8-rerun-original-read",
+    "parent_hash": "71d7345267700b70ece004354c952bd925ff2fb92003b4e0a54e151fe40e038e",
+    "parent_stage": "placed",
+    "prefix": "runs/branch20_original/read/",
+    "recipe": "9151c86e6cec2676846a9025c2a449c2463ba1c4d8df89c6ab5e34e1ef1e1ff2",
+    "replay_of": null,
+    "steps": {
+      "branched": {
+        "def": "5edbb19633e87e595ab962a7ddb18c5f6a1a9dadf7840a1d4c3b13e1e131141e",
+        "instances": 65318,
+        "odb": "c0b027c71babf86408379bd54ad14717669c2c31f2f266b3cf2b1f4fbe091ca8",
+        "timestamp": 1798691447
+      },
+      "cts": {
+        "def": "07dce7ff8b3318743bbe46a88153c518650d2ee4c97d72109e0cda30027e6dda",
+        "instances": 68331,
+        "odb": "5b93502335fba69c1f9f6c3c81c031dafe156e8d26f699df1a3e60ee5c183ca9",
+        "timestamp": 1798691457
+      },
+      "guides": {
+        "def": "27bd9bad94b0c3ecf45bf0f7fa31684df64c4815cc610b4798434e7b2de151db",
+        "instances": 68331,
+        "odb": "9e0972518fb8441f2dd7e0ebf17f81cd448f45a95246818d4db76d0ba9648841",
+        "timestamp": 1798691542
+      }
+    },
+    "tool": "26Q4-5064-g53b84b1bfd"
+  },
+  {
+    "archive": "gds-eco8-rerun-iterate12-spread-data",
+    "arm": "iterate12_spread",
+    "batch": "rerun",
+    "control": "cd_v[0]",
+    "corners": [
+      {
+        "checks": "global-electrical.rpt",
+        "corner": "SS",
+        "electrical": 81715,
+        "hold": "global-hold.rpt",
+        "hold_ps": -1028.54,
+        "io_latency_ps": 600.0,
+        "log": "run.log",
+        "mw": 75.0,
+        "normalized_sdc": "59a9745e2938123abb4aeaa79f8c8bbf54101d0a6927607178d35adf92dd4558",
+        "power": "power.rpt",
+        "sdc": "applied.sdc",
+        "setup": "global-setup.rpt",
+        "setup_ps": -8599.833
+      },
+      {
+        "checks": "ff/electrical.rpt",
+        "corner": "FF",
+        "electrical": 27026,
+        "hold": "ff/hold.rpt",
+        "hold_ps": -499.352,
+        "io_latency_ps": 600.0,
+        "log": "ff/run.log",
+        "mw": 103.0,
+        "normalized_sdc": "59a9745e2938123abb4aeaa79f8c8bbf54101d0a6927607178d35adf92dd4558",
+        "power": "ff/power.rpt",
+        "sdc": "ff/applied.sdc",
+        "setup": "ff/setup.rpt",
+        "setup_ps": -4097.116
+      }
+    ],
+    "fanout": null,
+    "flow": {
+      "block": "hbf_dat",
+      "buffering": "clustered",
+      "cluster": 12,
+      "density": "0.66,0.63,0.5",
+      "extra_iterations": 1,
+      "ff_sdc": "59a9745e2938123abb4aeaa79f8c8bbf54101d0a6927607178d35adf92dd4558",
+      "input_set": "d95c40145e6a383b39f7cfd675a1dcb3cf2dcf61301dee9f5664d3c5e85cdcf7",
+      "platform": "1575e3fe6a28e6239521ef8f3cb814389229bb1dafae36abf14dc1c51c7dc45e",
+      "sdc": "59a9745e2938123abb4aeaa79f8c8bbf54101d0a6927607178d35adf92dd4558",
+      "threads": 4
+    },
+    "id": "eco8-rerun-iterate12-spread-data",
+    "metrics": {
+      "nets": 92060,
+      "overflow": 1833080,
+      "std_cells": 89398,
+      "wire_um": 3852321
+    },
+    "model": "eco8-data",
+    "parent": "eco8-rerun-branch12-spread-data",
+    "parent_hash": "34128845349f7e9f001edcbc3c11b245b5d1aa8bf49c190281d8f77e95ca1572",
+    "parent_stage": "cts",
+    "prefix": "runs/iterate12_spread/data/",
+    "recipe": "2eb70720969c033f73ed2b92648f7393c3ed116ea7642e8ee2db6b37446fe3f3",
+    "replay_of": null,
+    "steps": {
+      "guides": {
+        "def": "5a1bb8e77f5f22082e0dc2b60b055902cd526378a0613295b4404e37eab1f3f1",
+        "instances": 89409,
+        "odb": "7cdcf272b8c3a446b133501ad40c308f8acd17db693603ce8674c681e9ee90b2",
+        "timestamp": 1798691653
+      }
+    },
+    "tool": "26Q4-5064-g53b84b1bfd"
+  },
+  {
+    "archive": "gds-eco8-rerun-iterate12-spread-read",
+    "arm": "iterate12_spread",
+    "batch": "rerun",
+    "control": "nq_valid[0]",
+    "corners": [
+      {
+        "checks": "global-electrical.rpt",
+        "corner": "SS",
+        "electrical": 72607,
+        "hold": "global-hold.rpt",
+        "hold_ps": -964.742,
+        "io_latency_ps": 1156.0,
+        "log": "run.log",
+        "mw": 212.0,
+        "normalized_sdc": "cbc66a698a97e5fa7d3ce48f6f76f95d3a9903dfd370d4078db229533bddd3a4",
+        "power": "power.rpt",
+        "sdc": "applied.sdc",
+        "setup": "global-setup.rpt",
+        "setup_ps": -9610.837
+      },
+      {
+        "checks": "ff/electrical.rpt",
+        "corner": "FF",
+        "electrical": 55618,
+        "hold": "ff/hold.rpt",
+        "hold_ps": -605.233,
+        "io_latency_ps": 654.5,
+        "log": "ff/run.log",
+        "mw": 266.0,
+        "normalized_sdc": "eab907bde0351d4319d9894024fd234209ce0493a74461a18ba52505167084ce",
+        "power": "ff/power.rpt",
+        "sdc": "ff/applied.sdc",
+        "setup": "ff/setup.rpt",
+        "setup_ps": -7371.112
+      }
+    ],
+    "fanout": null,
+    "flow": {
+      "block": "hbf_rd_core",
+      "buffering": "clustered",
+      "cluster": 12,
+      "density": "0.66,0.63,0.5",
+      "extra_iterations": 1,
+      "ff_sdc": "eab907bde0351d4319d9894024fd234209ce0493a74461a18ba52505167084ce",
+      "input_set": "83d559dad8df8a3276530cb32cbfd39951c2d66cd57ebec61c9bf281b95cd29c",
+      "platform": "1575e3fe6a28e6239521ef8f3cb814389229bb1dafae36abf14dc1c51c7dc45e",
+      "sdc": "cbc66a698a97e5fa7d3ce48f6f76f95d3a9903dfd370d4078db229533bddd3a4",
+      "threads": 4
+    },
+    "id": "eco8-rerun-iterate12-spread-read",
+    "metrics": {
+      "nets": 85734,
+      "overflow": 2130781,
+      "std_cells": 71050,
+      "wire_um": 10496335
+    },
+    "model": "eco8-read",
+    "parent": "eco8-rerun-branch12-spread-read",
+    "parent_hash": "229f228f373f90180aa54d0bf7b5603cee09a2783b9000097b96d761345bdabc",
+    "parent_stage": "cts",
+    "prefix": "runs/iterate12_spread/read/",
+    "recipe": "3c17bb5ec8474757276e0fec954ca68d8f962ca7fdbcee16169c0529e686f246",
+    "replay_of": null,
+    "steps": {
+      "guides": {
+        "def": "bd5b3effde5275d209f2ce131ce9da5604d4cab8457d94574e355cf666d2c0ab",
+        "instances": 71106,
+        "odb": "e9c3915942e71d6cd044847a91952934dd55ca4e70b3899628c4662af9ea9454",
+        "timestamp": 1798691913
+      }
+    },
+    "tool": "26Q4-5064-g53b84b1bfd"
+  },
+  {
+    "archive": "gds-eco8-rerun-iterate20-banks-data",
+    "arm": "iterate20_banks",
+    "batch": "rerun",
+    "control": "cd_v[0]",
+    "corners": [
+      {
+        "checks": "global-electrical.rpt",
+        "corner": "SS",
+        "electrical": 88711,
+        "hold": "global-hold.rpt",
+        "hold_ps": -969.613,
+        "io_latency_ps": 600.0,
+        "log": "run.log",
+        "mw": 79.4,
+        "normalized_sdc": "59a9745e2938123abb4aeaa79f8c8bbf54101d0a6927607178d35adf92dd4558",
+        "power": "power.rpt",
+        "sdc": "applied.sdc",
+        "setup": "global-setup.rpt",
+        "setup_ps": -8587.445
+      },
+      {
+        "checks": "ff/electrical.rpt",
+        "corner": "FF",
+        "electrical": 33524,
+        "hold": "ff/hold.rpt",
+        "hold_ps": -469.133,
+        "io_latency_ps": 600.0,
+        "log": "ff/run.log",
+        "mw": 110.0,
+        "normalized_sdc": "59a9745e2938123abb4aeaa79f8c8bbf54101d0a6927607178d35adf92dd4558",
+        "power": "ff/power.rpt",
+        "sdc": "ff/applied.sdc",
+        "setup": "ff/setup.rpt",
+        "setup_ps": -4689.055
+      }
+    ],
+    "fanout": null,
+    "flow": {
+      "block": "hbf_dat",
+      "buffering": "clustered",
+      "cluster": 20,
+      "density": "0.76,0.72,0.5",
+      "extra_iterations": 1,
+      "ff_sdc": "59a9745e2938123abb4aeaa79f8c8bbf54101d0a6927607178d35adf92dd4558",
+      "input_set": "d95c40145e6a383b39f7cfd675a1dcb3cf2dcf61301dee9f5664d3c5e85cdcf7",
+      "platform": "1575e3fe6a28e6239521ef8f3cb814389229bb1dafae36abf14dc1c51c7dc45e",
+      "sdc": "59a9745e2938123abb4aeaa79f8c8bbf54101d0a6927607178d35adf92dd4558",
+      "threads": 4
+    },
+    "id": "eco8-rerun-iterate20-banks-data",
+    "metrics": {
+      "nets": 91374,
+      "overflow": 2226788,
+      "std_cells": 88712,
+      "wire_um": 4296650
+    },
+    "model": "eco8-data",
+    "parent": "eco8-rerun-branch20-banks-data",
+    "parent_hash": "a9b319d5588517d37ee3a3f9a199e2dfe025a8183753ef1271284216abd0c4de",
+    "parent_stage": "cts",
+    "prefix": "runs/iterate20_banks/data/",
+    "recipe": "918f061b63f663599c16d19bf36ec3c1f01f6a6f114222a80a696290c81ac196",
+    "replay_of": null,
+    "steps": {
+      "guides": {
+        "def": "ecccb37b61b3daaf9cbd2327b7e1f22b66737be980da136ba3526db58515cdd8",
+        "instances": 88723,
+        "odb": "e3d2284cc9ea0ca5b52158e6274fcc450aa9f7f0ce0eb84f5814e43a5399859e",
+        "timestamp": 1798691615
+      }
+    },
+    "tool": "26Q4-5064-g53b84b1bfd"
+  },
+  {
+    "archive": "gds-eco8-rerun-iterate20-banks-read",
+    "arm": "iterate20_banks",
+    "batch": "rerun",
+    "control": "nq_valid[0]",
+    "corners": [
+      {
+        "checks": "global-electrical.rpt",
+        "corner": "SS",
+        "electrical": 73193,
+        "hold": "global-hold.rpt",
+        "hold_ps": -896.04,
+        "io_latency_ps": 1156.0,
+        "log": "run.log",
+        "mw": 219.0,
+        "normalized_sdc": "cbc66a698a97e5fa7d3ce48f6f76f95d3a9903dfd370d4078db229533bddd3a4",
+        "power": "power.rpt",
+        "sdc": "applied.sdc",
+        "setup": "global-setup.rpt",
+        "setup_ps": -19167.906
+      },
+      {
+        "checks": "ff/electrical.rpt",
+        "corner": "FF",
+        "electrical": 57583,
+        "hold": "ff/hold.rpt",
+        "hold_ps": -594.961,
+        "io_latency_ps": 654.5,
+        "log": "ff/run.log",
+        "mw": 279.0,
+        "normalized_sdc": "eab907bde0351d4319d9894024fd234209ce0493a74461a18ba52505167084ce",
+        "power": "ff/power.rpt",
+        "sdc": "ff/applied.sdc",
+        "setup": "ff/setup.rpt",
+        "setup_ps": -24588.709
+      }
+    ],
+    "fanout": null,
+    "flow": {
+      "block": "hbf_rd_core",
+      "buffering": "clustered",
+      "cluster": 20,
+      "density": "0.76,0.72,0.5",
+      "extra_iterations": 1,
+      "ff_sdc": "eab907bde0351d4319d9894024fd234209ce0493a74461a18ba52505167084ce",
+      "input_set": "83d559dad8df8a3276530cb32cbfd39951c2d66cd57ebec61c9bf281b95cd29c",
+      "platform": "1575e3fe6a28e6239521ef8f3cb814389229bb1dafae36abf14dc1c51c7dc45e",
+      "sdc": "cbc66a698a97e5fa7d3ce48f6f76f95d3a9903dfd370d4078db229533bddd3a4",
+      "threads": 4
+    },
+    "id": "eco8-rerun-iterate20-banks-read",
+    "metrics": {
+      "nets": 82897,
+      "overflow": 2137846,
+      "std_cells": 68213,
+      "wire_um": 10677580
+    },
+    "model": "eco8-read",
+    "parent": "eco8-rerun-branch20-banks-read",
+    "parent_hash": "d6c109690a15868122143eaa3cc1169acfd2f25dbb30d970a3dee783bc7254d0",
+    "parent_stage": "cts",
+    "prefix": "runs/iterate20_banks/read/",
+    "recipe": "154fbf5b4ca1aa69667a9c079df767acdc411e4d444234f8ff31dda488cb51a6",
+    "replay_of": null,
+    "steps": {
+      "guides": {
+        "def": "e6db04db7fe1bbbd7b8e951fa8ae1f05c783658dfe2f49d5cc8ba6a021ef6c76",
+        "instances": 68269,
+        "odb": "5facd0304fc961c56ece8b05c9b5ff11cc77dbf3cb28a0bf5b39130b68a99dee",
+        "timestamp": 1798691923
+      }
+    },
+    "tool": "26Q4-5064-g53b84b1bfd"
+  },
+  {
+    "archive": "gds-eco8-rerun-iterate20-original-data",
+    "arm": "iterate20_original",
+    "batch": "rerun",
+    "control": "cd_v[0]",
+    "corners": [
+      {
+        "checks": "global-electrical.rpt",
+        "corner": "SS",
+        "electrical": 84006,
+        "hold": "global-hold.rpt",
+        "hold_ps": -1046.128,
+        "io_latency_ps": 600.0,
+        "log": "run.log",
+        "mw": 79.7,
+        "normalized_sdc": "59a9745e2938123abb4aeaa79f8c8bbf54101d0a6927607178d35adf92dd4558",
+        "power": "power.rpt",
+        "sdc": "applied.sdc",
+        "setup": "global-setup.rpt",
+        "setup_ps": -9894.359
+      },
+      {
+        "checks": "ff/electrical.rpt",
+        "corner": "FF",
+        "electrical": 31654,
+        "hold": "ff/hold.rpt",
+        "hold_ps": -529.655,
+        "io_latency_ps": 600.0,
+        "log": "ff/run.log",
+        "mw": 111.0,
+        "normalized_sdc": "59a9745e2938123abb4aeaa79f8c8bbf54101d0a6927607178d35adf92dd4558",
+        "power": "ff/power.rpt",
+        "sdc": "ff/applied.sdc",
+        "setup": "ff/setup.rpt",
+        "setup_ps": -4906.984
+      }
+    ],
+    "fanout": null,
+    "flow": {
+      "block": "hbf_dat",
+      "buffering": "clustered",
+      "cluster": 20,
+      "density": "0.76,0.72,0.5",
+      "extra_iterations": 1,
+      "ff_sdc": "59a9745e2938123abb4aeaa79f8c8bbf54101d0a6927607178d35adf92dd4558",
+      "input_set": "d95c40145e6a383b39f7cfd675a1dcb3cf2dcf61301dee9f5664d3c5e85cdcf7",
+      "platform": "1575e3fe6a28e6239521ef8f3cb814389229bb1dafae36abf14dc1c51c7dc45e",
+      "sdc": "59a9745e2938123abb4aeaa79f8c8bbf54101d0a6927607178d35adf92dd4558",
+      "threads": 4
+    },
+    "id": "eco8-rerun-iterate20-original-data",
+    "metrics": {
+      "nets": 90265,
+      "overflow": 2127796,
+      "std_cells": 87603,
+      "wire_um": 4030344
+    },
+    "model": "eco7-data",
+    "parent": "eco8-rerun-branch20-original-data",
+    "parent_hash": "b4d119423e17e12723e41f7866de03b9d076b7e88af0e19f8ab5eeadd24067da",
+    "parent_stage": "cts",
+    "prefix": "runs/iterate20_original/data/",
+    "recipe": "918f061b63f663599c16d19bf36ec3c1f01f6a6f114222a80a696290c81ac196",
+    "replay_of": null,
+    "steps": {
+      "guides": {
+        "def": "c010108e82fc3e65c3f77737a93775573a5c8c1a1f144aea3fd5f05ca9f8cbdd",
+        "instances": 87614,
+        "odb": "7427c79072fb7687be680c2b0158e132bc7273544d7c460d1ca8badfe64f76eb",
+        "timestamp": 1798691675
+      }
+    },
+    "tool": "26Q4-5064-g53b84b1bfd"
+  },
+  {
+    "archive": "gds-eco8-rerun-iterate20-original-read",
+    "arm": "iterate20_original",
+    "batch": "rerun",
+    "control": "nq_valid[0]",
+    "corners": [
+      {
+        "checks": "global-electrical.rpt",
+        "corner": "SS",
+        "electrical": 70985,
+        "hold": "global-hold.rpt",
+        "hold_ps": -848.823,
+        "io_latency_ps": 1156.0,
+        "log": "run.log",
+        "mw": 216.0,
+        "normalized_sdc": "cbc66a698a97e5fa7d3ce48f6f76f95d3a9903dfd370d4078db229533bddd3a4",
+        "power": "power.rpt",
+        "sdc": "applied.sdc",
+        "setup": "global-setup.rpt",
+        "setup_ps": -15864.224
+      },
+      {
+        "checks": "ff/electrical.rpt",
+        "corner": "FF",
+        "electrical": 56060,
+        "hold": "ff/hold.rpt",
+        "hold_ps": -574.13,
+        "io_latency_ps": 654.5,
+        "log": "ff/run.log",
+        "mw": 273.0,
+        "normalized_sdc": "eab907bde0351d4319d9894024fd234209ce0493a74461a18ba52505167084ce",
+        "power": "ff/power.rpt",
+        "sdc": "ff/applied.sdc",
+        "setup": "ff/setup.rpt",
+        "setup_ps": -19341.531
+      }
+    ],
+    "fanout": null,
+    "flow": {
+      "block": "hbf_rd_core",
+      "buffering": "clustered",
+      "cluster": 20,
+      "density": "0.76,0.72,0.5",
+      "extra_iterations": 1,
+      "ff_sdc": "eab907bde0351d4319d9894024fd234209ce0493a74461a18ba52505167084ce",
+      "input_set": "83d559dad8df8a3276530cb32cbfd39951c2d66cd57ebec61c9bf281b95cd29c",
+      "platform": "1575e3fe6a28e6239521ef8f3cb814389229bb1dafae36abf14dc1c51c7dc45e",
+      "sdc": "cbc66a698a97e5fa7d3ce48f6f76f95d3a9903dfd370d4078db229533bddd3a4",
+      "threads": 4
+    },
+    "id": "eco8-rerun-iterate20-original-read",
+    "metrics": {
+      "nets": 82959,
+      "overflow": 1662445,
+      "std_cells": 68275,
+      "wire_um": 10293860
+    },
+    "model": "eco7-read",
+    "parent": "eco8-rerun-branch20-original-read",
+    "parent_hash": "5b93502335fba69c1f9f6c3c81c031dafe156e8d26f699df1a3e60ee5c183ca9",
+    "parent_stage": "cts",
+    "prefix": "runs/iterate20_original/read/",
+    "recipe": "154fbf5b4ca1aa69667a9c079df767acdc411e4d444234f8ff31dda488cb51a6",
+    "replay_of": null,
+    "steps": {
+      "guides": {
+        "def": "27bd9bad94b0c3ecf45bf0f7fa31684df64c4815cc610b4798434e7b2de151db",
+        "instances": 68331,
+        "odb": "8b32ecf07e2736c54cf5159ef0426f4501f64441593202f3eb00a90119f905d3",
+        "timestamp": 1798691891
+      }
+    },
+    "tool": "26Q4-5064-g53b84b1bfd"
+  },
+  {
+    "archive": "gds-eco8-rerun-original-data",
+    "arm": "original",
+    "batch": "rerun",
+    "control": "cd_v[0]",
+    "corners": [
+      {
+        "checks": "global-electrical.rpt",
+        "corner": "SS",
+        "electrical": 15484,
+        "hold": "global-hold.rpt",
+        "hold_ps": -1067.977,
+        "io_latency_ps": 600.0,
+        "log": "run.log",
+        "mw": 83.9,
+        "normalized_sdc": "59a9745e2938123abb4aeaa79f8c8bbf54101d0a6927607178d35adf92dd4558",
+        "power": "power.rpt",
+        "sdc": "applied.sdc",
+        "setup": "global-setup.rpt",
+        "setup_ps": -5983.497
+      },
+      {
+        "checks": "ff/electrical.rpt",
+        "corner": "FF",
+        "electrical": 558,
+        "hold": "ff/hold.rpt",
+        "hold_ps": -526.355,
+        "io_latency_ps": 600.0,
+        "log": "ff/run.log",
+        "mw": 116.0,
+        "normalized_sdc": "59a9745e2938123abb4aeaa79f8c8bbf54101d0a6927607178d35adf92dd4558",
+        "power": "ff/power.rpt",
+        "sdc": "ff/applied.sdc",
+        "setup": "ff/setup.rpt",
+        "setup_ps": -2268.441
+      }
+    ],
+    "fanout": 1027,
+    "flow": {
+      "block": "hbf_dat",
+      "buffering": "repair",
+      "cluster": 0,
+      "density": "0.76,0.72,0.5",
+      "extra_iterations": 0,
+      "ff_sdc": "59a9745e2938123abb4aeaa79f8c8bbf54101d0a6927607178d35adf92dd4558",
+      "input_set": "47f4155234c3fdf61406c139bb0658ef6ec87605c156b72ff1a283b242d3ab1d",
+      "platform": "1575e3fe6a28e6239521ef8f3cb814389229bb1dafae36abf14dc1c51c7dc45e",
+      "sdc": "59a9745e2938123abb4aeaa79f8c8bbf54101d0a6927607178d35adf92dd4558",
+      "threads": 4
+    },
+    "id": "eco8-rerun-original-data",
+    "metrics": {
+      "nets": 132009,
+      "overflow": 3936266,
+      "std_cells": 129347,
+      "wire_um": 5261642
+    },
+    "model": "eco7-data",
+    "parent": null,
+    "parent_hash": null,
+    "parent_stage": null,
+    "prefix": "runs/original/data/",
+    "recipe": "0ee0f7792a401fa380e6b9cf9ce9e148ab71372651c4c4ab3eccb92c98be7358",
+    "replay_of": "eco8-initial-original-data",
+    "steps": {
+      "cts": {
+        "def": "8823b500b6f9774238015d5651686cadc0d003fa6194260a43cc245c2db29b90",
+        "instances": 129358,
+        "odb": "a1b37ab8c7fc20ce37d9c04a51426203e339c88b8221c4fdf1699e386ac81fa1",
+        "timestamp": 1798691412
+      },
+      "floor": {
+        "def": "b50eb048830d22aef1f9f4073ca1b39c7167e8ec9ceb49fc8f37a8bb915b1f79",
+        "instances": 82405,
+        "odb": "3a2e7c845d8a2118232e462eb56c7ad5a51c4144508428e6e6f9b14b66549648",
+        "timestamp": 1798691328
+      },
+      "global": {
+        "def": "4fabaa394bc02ef2b63dee6e6db61aeb89ee46a61111015957d3e61f35c31285",
+        "instances": 82405,
+        "odb": "8d2f753594bfd8cb21e42931502fda2b85f8ad361c0fb2bb942c8e26130ffbf4",
+        "timestamp": 1798691387
+      },
+      "guides": {
+        "def": "fa27b7ce14a4dc9da380bf0c58a50472b1022f1ff620d1b5ea211cd9a582a0af",
+        "instances": 129358,
+        "odb": "a30c97e207f9ba5c7b1fe5a52c7eb2d3ede058d3eb466500f105100e8d22c2b3",
+        "timestamp": 1798691445
+      },
+      "placed": {
+        "def": "9c392f0cf5578c6419d6dd53a3a858de81a9a51ac4146608686556260ebeac03",
+        "instances": 82405,
+        "odb": "8d6b2fe58fbe6464fd715902d626d8f6fe12ada3f4c5acf66a66e7aed396f4db",
+        "timestamp": 1798691390
+      },
+      "repaired": {
+        "def": "d19b3b98e2e8c4e4168d8181b4f56d76cecf542b21701a60facad2847cb432e8",
+        "instances": 127662,
+        "odb": "aaf42440a606908041ad338313a1eb6d01b5737e3495d8fad6c9be1fd3b7c136",
+        "timestamp": 1798691406
+      }
+    },
+    "tool": "26Q4-5064-g53b84b1bfd"
+  },
+  {
+    "archive": "gds-eco8-rerun-original-read",
+    "arm": "original",
+    "batch": "rerun",
+    "control": "nq_valid[0]",
+    "corners": [
+      {
+        "checks": "global-electrical.rpt",
+        "corner": "SS",
+        "electrical": 139339,
+        "hold": "global-hold.rpt",
+        "hold_ps": -784.565,
+        "io_latency_ps": 1156.0,
+        "log": "run.log",
+        "mw": 197.0,
+        "normalized_sdc": "cbc66a698a97e5fa7d3ce48f6f76f95d3a9903dfd370d4078db229533bddd3a4",
+        "power": "power.rpt",
+        "sdc": "applied.sdc",
+        "setup": "global-setup.rpt",
+        "setup_ps": -62986.852
+      },
+      {
+        "checks": "ff/electrical.rpt",
+        "corner": "FF",
+        "electrical": 134346,
+        "hold": "ff/hold.rpt",
+        "hold_ps": -540.575,
+        "io_latency_ps": 654.5,
+        "log": "ff/run.log",
+        "mw": 259.0,
+        "normalized_sdc": "eab907bde0351d4319d9894024fd234209ce0493a74461a18ba52505167084ce",
+        "power": "ff/power.rpt",
+        "sdc": "ff/applied.sdc",
+        "setup": "ff/setup.rpt",
+        "setup_ps": -57260.855
+      }
+    ],
+    "fanout": 2305,
+    "flow": {
+      "block": "hbf_rd_core",
+      "buffering": "direct",
+      "cluster": 0,
+      "density": "0.76,0.72,0.5",
+      "extra_iterations": 0,
+      "ff_sdc": "eab907bde0351d4319d9894024fd234209ce0493a74461a18ba52505167084ce",
+      "input_set": "3b3ff5be0791424dda080d84d7d23b5152da8dc6394f784f598ccdc097c480ad",
+      "platform": "1575e3fe6a28e6239521ef8f3cb814389229bb1dafae36abf14dc1c51c7dc45e",
+      "sdc": "cbc66a698a97e5fa7d3ce48f6f76f95d3a9903dfd370d4078db229533bddd3a4",
+      "threads": 4
+    },
+    "id": "eco8-rerun-original-read",
+    "metrics": {
+      "nets": 78499,
+      "overflow": 2336949,
+      "std_cells": 63815,
+      "wire_um": 9727164
+    },
+    "model": "eco7-read",
+    "parent": null,
+    "parent_hash": null,
+    "parent_stage": null,
+    "prefix": "runs/original/read/",
+    "recipe": "448d259f4d1881f9a44774ba2344b36112b621d2f87dbe0da2ce9904d327b2b6",
+    "replay_of": "eco8-initial-original-read",
+    "steps": {
+      "cts": {
+        "def": "9ff5ad92fa041529b9c6142e966ed6236315b7562b4e8520383e755d4ae4ca55",
+        "instances": 63871,
+        "odb": "31b3014c23f367098a42b077f337d7ae9844cc966f7d357c864be33fbc44b953",
+        "timestamp": 1798691437
+      },
+      "floor": {
+        "def": "22bddfc507ef94e2c4b3b59c2ec1522049ca495e8cdb0367f8fb209b8b4c9a7d",
+        "instances": 61735,
+        "odb": "c6f9709a65ed5a253c14840d771036b3af1fdadb16bcb5bfbe3185b474971101",
+        "timestamp": 1798691346
+      },
+      "global": {
+        "def": "e13317928723bc87e651984e683807be91c91e5a1a7d06adc34dc888bfbe0440",
+        "instances": 61735,
+        "odb": "d3033005e33957409c6a63e33cf55221cec885b54de2b33c2290db8aa74bd926",
+        "timestamp": 1798691412
+      },
+      "guides": {
+        "def": "d420e7b2f6ca42d9c71a3b203165241857675552bc314e034aaa58d040382353",
+        "instances": 63871,
+        "odb": "7060c85ec809fa353a7553a2ed20265d3925914261622263caa31a40d9a56722",
+        "timestamp": 1798691525
+      },
+      "placed": {
+        "def": "e1b1c86c5c8721c105210cba751df8af35fa93d62ac556608c72e1f711eb62d8",
+        "instances": 61735,
+        "odb": "71d7345267700b70ece004354c952bd925ff2fb92003b4e0a54e151fe40e038e",
+        "timestamp": 1798691431
+      }
+    },
+    "tool": "26Q4-5064-g53b84b1bfd"
+  },
+  {
+    "archive": "gds-eco8-rerun-original-light-data",
+    "arm": "original_light",
+    "batch": "rerun",
+    "control": "cd_v[0]",
+    "corners": [
+      {
+        "checks": "global-electrical.rpt",
+        "corner": "SS",
+        "electrical": 132886,
+        "hold": "global-hold.rpt",
+        "hold_ps": -979.803,
+        "io_latency_ps": 600.0,
+        "log": "run.log",
+        "mw": 75.0,
+        "normalized_sdc": "59a9745e2938123abb4aeaa79f8c8bbf54101d0a6927607178d35adf92dd4558",
+        "power": "power.rpt",
+        "sdc": "applied.sdc",
+        "setup": "global-setup.rpt",
+        "setup_ps": -80859.406
+      },
+      {
+        "checks": "ff/electrical.rpt",
+        "corner": "FF",
+        "electrical": 91967,
+        "hold": "ff/hold.rpt",
+        "hold_ps": -475.189,
+        "io_latency_ps": 600.0,
+        "log": "ff/run.log",
+        "mw": 111.0,
+        "normalized_sdc": "59a9745e2938123abb4aeaa79f8c8bbf54101d0a6927607178d35adf92dd4558",
+        "power": "ff/power.rpt",
+        "sdc": "ff/applied.sdc",
+        "setup": "ff/setup.rpt",
+        "setup_ps": -77710.375
+      }
+    ],
+    "fanout": null,
+    "flow": {
+      "block": "hbf_dat",
+      "buffering": "direct",
+      "cluster": 0,
+      "density": "0.76,0.72,0.5",
+      "extra_iterations": 0,
+      "ff_sdc": "59a9745e2938123abb4aeaa79f8c8bbf54101d0a6927607178d35adf92dd4558",
+      "input_set": "47f4155234c3fdf61406c139bb0658ef6ec87605c156b72ff1a283b242d3ab1d",
+      "platform": "1575e3fe6a28e6239521ef8f3cb814389229bb1dafae36abf14dc1c51c7dc45e",
+      "sdc": "59a9745e2938123abb4aeaa79f8c8bbf54101d0a6927607178d35adf92dd4558",
+      "threads": 4
+    },
+    "id": "eco8-rerun-original-light-data",
+    "metrics": {
+      "nets": 87655,
+      "overflow": 1983758,
+      "std_cells": 84993,
+      "wire_um": 3818595
+    },
+    "model": "eco7-data",
+    "parent": "eco8-rerun-original-data",
+    "parent_hash": "8d6b2fe58fbe6464fd715902d626d8f6fe12ada3f4c5acf66a66e7aed396f4db",
+    "parent_stage": "placed",
+    "prefix": "runs/original_light/data/",
+    "recipe": "aaee26f8ac6e4a8ba1382188fea94a3772d6cc2b338df57167c46f3015c6e8b9",
+    "replay_of": "eco8-initial-original-light-data",
+    "steps": {
+      "cts": {
+        "def": "a8dded4c8ee2cf9c8796136ac286ff851afc330c6f0ceb5a5d8c0dd726c1627b",
+        "instances": 85004,
+        "odb": "0850a949f9815d9575a1a56f49d32921878f4d2454afd737038bd5d6f60b759f",
+        "timestamp": 1798691446
+      },
+      "guides": {
+        "def": "11d76afba5db2cc68e3f3b1e25e440d930e493960fa7f79f8f8e2eef809e45bb",
+        "instances": 85004,
+        "odb": "b8173a465de17452634af3334392d081399c8d725331e970a4f27e584ddd6ad7",
+        "timestamp": 1798691474
+      }
+    },
+    "tool": "26Q4-5064-g53b84b1bfd"
+  },
+  {
+    "archive": "gds-eco8-rerun-spread-data",
+    "arm": "spread",
+    "batch": "rerun",
+    "control": "cd_v[0]",
+    "corners": [
+      {
+        "checks": "global-electrical.rpt",
+        "corner": "SS",
+        "electrical": 11825,
+        "hold": "global-hold.rpt",
+        "hold_ps": -965.221,
+        "io_latency_ps": 600.0,
+        "log": "run.log",
+        "mw": 83.6,
+        "normalized_sdc": "59a9745e2938123abb4aeaa79f8c8bbf54101d0a6927607178d35adf92dd4558",
+        "power": "power.rpt",
+        "sdc": "applied.sdc",
+        "setup": "global-setup.rpt",
+        "setup_ps": -4420.127
+      },
+      {
+        "checks": "ff/electrical.rpt",
+        "corner": "FF",
+        "electrical": 184,
+        "hold": "ff/hold.rpt",
+        "hold_ps": -458.03,
+        "io_latency_ps": 600.0,
+        "log": "ff/run.log",
+        "mw": 116.0,
+        "normalized_sdc": "59a9745e2938123abb4aeaa79f8c8bbf54101d0a6927607178d35adf92dd4558",
+        "power": "ff/power.rpt",
+        "sdc": "ff/applied.sdc",
+        "setup": "ff/setup.rpt",
+        "setup_ps": -1462.933
+      }
+    ],
+    "fanout": 19,
+    "flow": {
+      "block": "hbf_dat",
+      "buffering": "repair",
+      "cluster": 0,
+      "density": "0.66,0.63,0.5",
+      "extra_iterations": 0,
+      "ff_sdc": "59a9745e2938123abb4aeaa79f8c8bbf54101d0a6927607178d35adf92dd4558",
+      "input_set": "47f4155234c3fdf61406c139bb0658ef6ec87605c156b72ff1a283b242d3ab1d",
+      "platform": "1575e3fe6a28e6239521ef8f3cb814389229bb1dafae36abf14dc1c51c7dc45e",
+      "sdc": "59a9745e2938123abb4aeaa79f8c8bbf54101d0a6927607178d35adf92dd4558",
+      "threads": 4
+    },
+    "id": "eco8-rerun-spread-data",
+    "metrics": {
+      "nets": 130714,
+      "overflow": 3151561,
+      "std_cells": 128052,
+      "wire_um": 4803488
+    },
+    "model": "eco8-data",
+    "parent": null,
+    "parent_hash": null,
+    "parent_stage": null,
+    "prefix": "runs/spread/data/",
+    "recipe": "54d150fdc8e1f2e09d083f0790ab5a11c612065875f4550639a9d814c38aeea2",
+    "replay_of": "eco8-initial-spread-data",
+    "steps": {
+      "cts": {
+        "def": "bb090bea9079215875263f14b8c1a6c4d0e026b5574ddca4a8f972fe0079079c",
+        "instances": 128063,
+        "odb": "24114b805bd28540ca2de73ebc0ad3e522cf904057a0b9eca604b0b2ca9d3fca",
+        "timestamp": 1798691412
+      },
+      "floor": {
+        "def": "d8a584e2ad6814ee6bc2ed30d28b44a0d5b77becc83d6c2f4473e0a10877f4d5",
+        "instances": 83738,
+        "odb": "57c8911da3f69bc8fb49f2a11e71b3158a5176de81d426c21813251835626296",
+        "timestamp": 1798691328
+      },
+      "global": {
+        "def": "d1cd3729bf5954d53a3f33141ad6b29a760ee7fbc34278af564b635a769c63db",
+        "instances": 83738,
+        "odb": "990f602a088c4fb8f2a9abd6c7e8994ca16937579465bc681202e182ef61e5b3",
+        "timestamp": 1798691388
+      },
+      "guides": {
+        "def": "60daed1d73136cda96e7471be7655d796b089ef4fe2429f50cfd6d6e044f7ed1",
+        "instances": 128063,
+        "odb": "4786983cc424461134fbb2fbab6ed7c3ffa31897fb00fd750ca857b367c1fb6b",
+        "timestamp": 1798691441
+      },
+      "placed": {
+        "def": "8cef6bba13207c1094a4adad8298c49cd1043c1cf9ac2912e534a7695790782e",
+        "instances": 83738,
+        "odb": "f32d4e27f4f8753a92a1095a88633db8a579793f87108b8203622a59aa791c1a",
+        "timestamp": 1798691391
+      },
+      "repaired": {
+        "def": "c2bfa406ec4b57fbb8575bb31f33fa85bc13b1c9fbd3366e2b1cfd93a5e6abe9",
+        "instances": 125856,
+        "odb": "8d41a77d8825bfda3c1c1f7897275e6931cb98d7d8c803363e34c650fd1bfd5a",
+        "timestamp": 1798691407
+      }
+    },
+    "tool": "26Q4-5064-g53b84b1bfd"
+  },
+  {
+    "archive": "gds-eco8-rerun-spread-read",
+    "arm": "spread",
+    "batch": "rerun",
+    "control": "nq_valid[0]",
+    "corners": [
+      {
+        "checks": "global-electrical.rpt",
+        "corner": "SS",
+        "electrical": 122735,
+        "hold": "global-hold.rpt",
+        "hold_ps": -854.884,
+        "io_latency_ps": 1156.0,
+        "log": "run.log",
+        "mw": 197.0,
+        "normalized_sdc": "cbc66a698a97e5fa7d3ce48f6f76f95d3a9903dfd370d4078db229533bddd3a4",
+        "power": "power.rpt",
+        "sdc": "applied.sdc",
+        "setup": "global-setup.rpt",
+        "setup_ps": -44388.609
+      },
+      {
+        "checks": "ff/electrical.rpt",
+        "corner": "FF",
+        "electrical": 109119,
+        "hold": "ff/hold.rpt",
+        "hold_ps": -592.061,
+        "io_latency_ps": 654.5,
+        "log": "ff/run.log",
+        "mw": 254.0,
+        "normalized_sdc": "eab907bde0351d4319d9894024fd234209ce0493a74461a18ba52505167084ce",
+        "power": "ff/power.rpt",
+        "sdc": "ff/applied.sdc",
+        "setup": "ff/setup.rpt",
+        "setup_ps": -43859.926
+      }
+    ],
+    "fanout": 33,
+    "flow": {
+      "block": "hbf_rd_core",
+      "buffering": "direct",
+      "cluster": 0,
+      "density": "0.66,0.63,0.5",
+      "extra_iterations": 0,
+      "ff_sdc": "eab907bde0351d4319d9894024fd234209ce0493a74461a18ba52505167084ce",
+      "input_set": "3b3ff5be0791424dda080d84d7d23b5152da8dc6394f784f598ccdc097c480ad",
+      "platform": "1575e3fe6a28e6239521ef8f3cb814389229bb1dafae36abf14dc1c51c7dc45e",
+      "sdc": "cbc66a698a97e5fa7d3ce48f6f76f95d3a9903dfd370d4078db229533bddd3a4",
+      "threads": 4
+    },
+    "id": "eco8-rerun-spread-read",
+    "metrics": {
+      "nets": 79754,
+      "overflow": 2794544,
+      "std_cells": 65070,
+      "wire_um": 9711762
+    },
+    "model": "eco8-read",
+    "parent": null,
+    "parent_hash": null,
+    "parent_stage": null,
+    "prefix": "runs/spread/read/",
+    "recipe": "9ea4e65021eb4edc36bea55b4a71a6ec5dc5f144179fe2dcc957fe96ebe697da",
+    "replay_of": "eco8-initial-spread-read",
+    "steps": {
+      "cts": {
+        "def": "c1b8dfe9c20655e3f46a5698de2923d7b915307aa79e9b88880adfd7ce239096",
+        "instances": 65126,
+        "odb": "adc5428e35cbd2649ca7710d5b12b44741c597bcb0b951c710159179c836846a",
+        "timestamp": 1798691437
+      },
+      "floor": {
+        "def": "bc2c985fb11fa1c74749d892f9706e03e06c3b09d14e1329603094712284de8f",
+        "instances": 62121,
+        "odb": "fa8a5cd56ad095a86a1131c48a52ebe97e210324f29983f9de60b3babd6a40f3",
+        "timestamp": 1798691346
+      },
+      "global": {
+        "def": "2a06f8b11e8e2c0d34ce9fd436f550aa1117c8dd39e9f43a77a04f096a3beffc",
+        "instances": 62121,
+        "odb": "db449f3beaceaad8e84970fddccf7ef0aadc6131ba2f10837901bd0afce6c870",
+        "timestamp": 1798691412
+      },
+      "guides": {
+        "def": "ad1638ef4513965b8e5e66c5e75eb5edeed23c379115d03e40a8417906bac934",
+        "instances": 65126,
+        "odb": "64e63f6176bfc71f8b4c43b95445a0e1e592cd65c7906394c3d28d37734985a7",
+        "timestamp": 1798691524
+      },
+      "placed": {
+        "def": "392644f9637d135e511b18ac5e4235422723abef7b2a4b0fb0b60dc52f678e50",
+        "instances": 62121,
+        "odb": "635b67e4099f15fe9616edf40cc6ee2459eafea7c3a2be0f9884923303be5dcd",
+        "timestamp": 1798691429
+      }
+    },
+    "tool": "26Q4-5064-g53b84b1bfd"
+  },
+  {
+    "archive": "gds-eco8-rerun-spread-light-data",
+    "arm": "spread_light",
+    "batch": "rerun",
+    "control": "cd_v[0]",
+    "corners": [
+      {
+        "checks": "global-electrical.rpt",
+        "corner": "SS",
+        "electrical": 118045,
+        "hold": "global-hold.rpt",
+        "hold_ps": -935.127,
+        "io_latency_ps": 600.0,
+        "log": "run.log",
+        "mw": 71.0,
+        "normalized_sdc": "59a9745e2938123abb4aeaa79f8c8bbf54101d0a6927607178d35adf92dd4558",
+        "power": "power.rpt",
+        "sdc": "applied.sdc",
+        "setup": "global-setup.rpt",
+        "setup_ps": -105364.141
+      },
+      {
+        "checks": "ff/electrical.rpt",
+        "corner": "FF",
+        "electrical": 71274,
+        "hold": "ff/hold.rpt",
+        "hold_ps": -459.215,
+        "io_latency_ps": 600.0,
+        "log": "ff/run.log",
+        "mw": 102.0,
+        "normalized_sdc": "59a9745e2938123abb4aeaa79f8c8bbf54101d0a6927607178d35adf92dd4558",
+        "power": "ff/power.rpt",
+        "sdc": "ff/applied.sdc",
+        "setup": "ff/setup.rpt",
+        "setup_ps": -98952.203
+      }
+    ],
+    "fanout": null,
+    "flow": {
+      "block": "hbf_dat",
+      "buffering": "direct",
+      "cluster": 0,
+      "density": "0.66,0.63,0.5",
+      "extra_iterations": 0,
+      "ff_sdc": "59a9745e2938123abb4aeaa79f8c8bbf54101d0a6927607178d35adf92dd4558",
+      "input_set": "47f4155234c3fdf61406c139bb0658ef6ec87605c156b72ff1a283b242d3ab1d",
+      "platform": "1575e3fe6a28e6239521ef8f3cb814389229bb1dafae36abf14dc1c51c7dc45e",
+      "sdc": "59a9745e2938123abb4aeaa79f8c8bbf54101d0a6927607178d35adf92dd4558",
+      "threads": 4
+    },
+    "id": "eco8-rerun-spread-light-data",
+    "metrics": {
+      "nets": 88078,
+      "overflow": 1679698,
+      "std_cells": 85416,
+      "wire_um": 3642192
+    },
+    "model": "eco8-data",
+    "parent": "eco8-rerun-spread-data",
+    "parent_hash": "f32d4e27f4f8753a92a1095a88633db8a579793f87108b8203622a59aa791c1a",
+    "parent_stage": "placed",
+    "prefix": "runs/spread_light/data/",
+    "recipe": "adf3022643fb246f1a67294d805b6e82123b36b8e534b15554c18beb3cbbd2c3",
+    "replay_of": "eco8-initial-spread-light-data",
+    "steps": {
+      "cts": {
+        "def": "15aa35c81c27fb615217ca04d01cbab9554de77f3ff557523a7d9a90c181366f",
+        "instances": 85427,
+        "odb": "9bd34629f26da5c73f794d2b9cb46445367d1a3592a0afa4f03e6aa3b4647a78",
+        "timestamp": 1798691447
+      },
+      "guides": {
+        "def": "7623178e9322861567fb100ea5d7be0c61ad1c3f0407e8c9894cd5a76852360d",
+        "instances": 85427,
+        "odb": "b37a0e0a557643b925ac625af88293ca6d414fb0512562f8f8add1be2631cc0f",
+        "timestamp": 1798691473
+      }
+    },
+    "tool": "26Q4-5064-g53b84b1bfd"
+  }
+]

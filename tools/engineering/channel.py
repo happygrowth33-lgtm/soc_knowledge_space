@@ -50,6 +50,8 @@ def populate(db, add, member):
     pin_revision(add,member,a,counts,final,results,arc,base)
     from .integration import populate as integration
     integration(db,add,member)
+    from .parents import populate as parents
+    parents(db,add,member)
     for r in results['trials']:
         path='run/'+r['name']+'/'
         for field, name in [('log_sha256','route.log'),('guide_sha256','route.guide'),('def_sha256','grt.def')]:

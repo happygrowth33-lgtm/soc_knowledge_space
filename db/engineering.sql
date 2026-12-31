@@ -244,11 +244,12 @@ CREATE VIEW eng_release_trace AS
 CREATE VIEW eng_history AS
  SELECT v.id AS rtl,v.label,b.build,b.build_sha256,x.block,x.stage,b.status AS inputs_vs_snapshot,
         coalesce(m.routed_instances,g.components) AS routed_instances,g.non_fill_tap AS layout_cells,
-        coalesce(g.worst_setup_ps,m.worst_setup_ps) AS worst_setup_ps,
-        coalesce(g.worst_hold_ps,m.worst_hold_ps) AS worst_hold_ps,m.area_um2,m.selected,
+        coalesce(g.worst_setup_ps,m.worst_setup_ps,min(p.ss_setup_ps,p.ff_setup_ps)) AS worst_setup_ps,
+        coalesce(g.worst_hold_ps,m.worst_hold_ps,min(p.ss_hold_ps,p.ff_hold_ps)) AS worst_hold_ps,m.area_um2,m.selected,
         (SELECT count(*) FROM eng_attempt a WHERE a.build=b.build) AS attempts
  FROM rtl_version v JOIN rtl_build b ON b.version=v.id JOIN eng_build x ON x.id=b.build
- LEFT JOIN eng_route_summary m ON m.id=b.build LEFT JOIN eng_gds_status g ON g.build=b.build;
+ LEFT JOIN eng_route_summary m ON m.id=b.build LEFT JOIN eng_gds_status g ON g.build=b.build
+ LEFT JOIN eng_parent_history p ON p.build=b.build;
 
 CREATE TABLE eng_trial_archive(
  trial TEXT PRIMARY KEY REFERENCES physical_trial(name),
@@ -608,3 +609,92 @@ CREATE VIEW eng_parent_status AS
 CREATE VIEW eng_integration_scope AS
  SELECT DISTINCT s.requirement,i.revision,i.top,i.directory,i.sha256,i.routed,i.signoff
  FROM eng_channel_scope s JOIN eng_integration i USING(top);
+
+-- Every physical attempt keeps its own evidence even if the RTL and recipe repeat.
+CREATE TABLE eng_parent_model(
+ version TEXT PRIMARY KEY REFERENCES rtl_version, block TEXT NOT NULL, generation TEXT NOT NULL,
+ previous TEXT REFERENCES eng_parent_model, archive TEXT NOT NULL, manifest TEXT NOT NULL,
+ synth_script TEXT NOT NULL, synth_log TEXT NOT NULL, netlist TEXT NOT NULL, mapped_cells INTEGER NOT NULL,
+ macros INTEGER NOT NULL, pins INTEGER NOT NULL, period_ps INTEGER NOT NULL, UNIQUE(block,generation),
+ FOREIGN KEY(archive,manifest) REFERENCES eng_member(archive,path),
+ FOREIGN KEY(archive,synth_script) REFERENCES eng_member(archive,path),
+ FOREIGN KEY(archive,synth_log) REFERENCES eng_member(archive,path),
+ FOREIGN KEY(archive,netlist) REFERENCES eng_member(archive,path)
+);
+CREATE VIEW eng_parent_change AS
+ SELECT m.version,m.previous,m.block,f.path,b.sha256 AS before_sha256,f.sha256
+ FROM eng_parent_model m JOIN rtl_file f ON f.version=m.version
+ LEFT JOIN rtl_file b ON b.version=m.previous AND f.path=b.path
+ WHERE m.previous IS NOT NULL AND b.sha256 IS NOT f.sha256;
+CREATE TABLE eng_parent_run(
+ build TEXT PRIMARY KEY REFERENCES rtl_build, batch TEXT NOT NULL, arm TEXT NOT NULL,
+ recipe TEXT NOT NULL CHECK(length(recipe)=64), replay_of TEXT REFERENCES eng_parent_run,
+ parent TEXT REFERENCES eng_parent_run, restart_stage TEXT, restart_sha256 TEXT,
+ density TEXT NOT NULL, buffering TEXT NOT NULL, cluster INTEGER NOT NULL, iterations INTEGER NOT NULL,
+ tool TEXT NOT NULL, std_cells INTEGER NOT NULL, control TEXT, loads INTEGER,
+ nets INTEGER NOT NULL, wire_um INTEGER NOT NULL, overflow INTEGER NOT NULL CHECK(overflow>=0),
+ archive TEXT NOT NULL, run_log TEXT NOT NULL, guide_odb TEXT, guide_def TEXT,
+ CHECK((parent IS NULL AND restart_sha256 IS NULL AND restart_stage IS NULL)
+    OR (parent IS NOT NULL AND length(restart_sha256)=64 AND restart_stage IN ('placed','cts'))),
+ FOREIGN KEY(archive,run_log) REFERENCES eng_member(archive,path),
+ FOREIGN KEY(archive,guide_odb) REFERENCES eng_member(archive,path),
+ FOREIGN KEY(archive,guide_def) REFERENCES eng_member(archive,path)
+);
+CREATE TABLE eng_parent_step(
+ build TEXT REFERENCES eng_parent_run, stage TEXT, epoch INTEGER NOT NULL, instances INTEGER NOT NULL,
+ archive TEXT NOT NULL, odb TEXT, layout_def TEXT, PRIMARY KEY(build,stage),
+ FOREIGN KEY(archive,odb) REFERENCES eng_member(archive,path),
+ FOREIGN KEY(archive,layout_def) REFERENCES eng_member(archive,path)
+);
+CREATE TABLE eng_parent_estimate(
+ build TEXT REFERENCES eng_parent_run, corner TEXT CHECK(corner IN ('SS','FF')),
+ setup_ps REAL NOT NULL, hold_ps REAL NOT NULL, electrical INTEGER NOT NULL,
+ power_mw REAL NOT NULL, io_latency_ps REAL NOT NULL, constraints_sha256 TEXT NOT NULL,
+ archive TEXT NOT NULL, log TEXT NOT NULL, sdc TEXT NOT NULL, setup TEXT NOT NULL,
+ hold TEXT NOT NULL, checks TEXT NOT NULL, power TEXT NOT NULL, PRIMARY KEY(build,corner),
+ FOREIGN KEY(archive,log) REFERENCES eng_member(archive,path),
+ FOREIGN KEY(archive,sdc) REFERENCES eng_member(archive,path),
+ FOREIGN KEY(archive,setup) REFERENCES eng_member(archive,path),
+ FOREIGN KEY(archive,hold) REFERENCES eng_member(archive,path),
+ FOREIGN KEY(archive,checks) REFERENCES eng_member(archive,path),
+ FOREIGN KEY(archive,power) REFERENCES eng_member(archive,path)
+);
+CREATE TABLE eng_parent_check(
+ version TEXT REFERENCES eng_parent_model, test TEXT, scope TEXT NOT NULL,
+ passed INTEGER NOT NULL, unit TEXT NOT NULL, board_job TEXT REFERENCES eng_attempt,
+ archive TEXT NOT NULL, proof TEXT NOT NULL, PRIMARY KEY(version,test),
+ FOREIGN KEY(archive,proof) REFERENCES eng_member(archive,path)
+);
+CREATE TABLE eng_parent_connectivity(
+ build TEXT PRIMARY KEY REFERENCES eng_parent_run, buffers INTEGER NOT NULL, signals INTEGER NOT NULL,
+ terminals INTEGER NOT NULL, endpoints_sha256 TEXT NOT NULL, CHECK(length(endpoints_sha256)=64)
+);
+CREATE TABLE eng_candidate_layout(
+ revision TEXT PRIMARY KEY, predecessor TEXT NOT NULL REFERENCES eng_integration, archive TEXT NOT NULL,
+ member TEXT NOT NULL, channels INTEGER NOT NULL, signal_pins INTEGER NOT NULL,
+ open_per_channel INTEGER NOT NULL, fully_routed INTEGER NOT NULL CHECK(fully_routed=0),
+ signoff INTEGER NOT NULL CHECK(signoff=0),FOREIGN KEY(archive,member) REFERENCES eng_member(archive,path)
+);
+CREATE TABLE eng_candidate_parent(
+ revision TEXT REFERENCES eng_candidate_layout,version TEXT REFERENCES eng_parent_model,
+ build TEXT REFERENCES eng_parent_run,stage TEXT NOT NULL,def_sha256 TEXT NOT NULL,PRIMARY KEY(revision,version)
+);
+CREATE VIEW eng_parent_history AS
+ SELECT r.*,b.version,b.build_sha256,m.block,m.generation,m.mapped_cells,m.period_ps,n.sha256 AS netlist_sha256,
+        v.label,v.files_sha256,ss.setup_ps AS ss_setup_ps,ss.hold_ps AS ss_hold_ps,ss.power_mw AS ss_mw,
+        ff.setup_ps AS ff_setup_ps,ff.hold_ps AS ff_hold_ps,ff.power_mw AS ff_mw,
+        'global route' AS stage,'estimated' AS timing_basis,NULL AS detailed_drc,
+        CASE WHEN r.overflow>0 THEN 'congested' WHEN min(ss.setup_ps,ff.setup_ps,ss.hold_ps,ff.hold_ps)<0
+             THEN 'timing open' ELSE 'detail pending' END AS status
+ FROM eng_parent_run r JOIN rtl_build b USING(build) JOIN rtl_version v ON v.id=b.version
+ JOIN eng_parent_model m ON m.version=b.version JOIN eng_member n ON n.archive=m.archive AND n.path=m.netlist
+ JOIN eng_parent_estimate ss ON ss.build=r.build AND ss.corner='SS'
+ JOIN eng_parent_estimate ff ON ff.build=r.build AND ff.corner='FF';
+CREATE VIEW eng_parent_comparison AS
+ SELECT a.block,a.recipe,a.build AS baseline,b.build AS candidate,
+        b.mapped_cells-a.mapped_cells AS mapped_delta,b.std_cells-a.std_cells AS placed_delta,
+        b.overflow-a.overflow AS overflow_delta,b.ss_setup_ps-a.ss_setup_ps AS ss_setup_delta_ps,
+        b.ss_hold_ps-a.ss_hold_ps AS ss_hold_delta_ps,b.ff_setup_ps-a.ff_setup_ps AS ff_setup_delta_ps,
+        b.ff_hold_ps-a.ff_hold_ps AS ff_hold_delta_ps
+ FROM eng_parent_history a JOIN eng_parent_history b USING(block,batch,recipe)
+ JOIN eng_parent_model m ON b.version=m.version AND a.version=m.previous WHERE a.batch='rerun';

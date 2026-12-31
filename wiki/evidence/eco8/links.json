@@ -1,0 +1,110 @@
+{
+  "branch12_spread/data": {
+    "before": {
+      "sha256": "8cef6bba13207c1094a4adad8298c49cd1043c1cf9ac2912e534a7695790782e",
+      "nets": 86395,
+      "buffers": 0,
+      "signals": 86395,
+      "terminals": 288666,
+      "digest": "1ade766eee9982b72f4f89852cd1d849f3b404f6457c41e7da15b0c79bfe29cb"
+    },
+    "after": {
+      "sha256": "edce1283dde96da07a58a84c955c5d9d03400605da69b9587461733caa376fa0",
+      "nets": 89868,
+      "buffers": 3473,
+      "signals": 86395,
+      "terminals": 288666,
+      "digest": "1ade766eee9982b72f4f89852cd1d849f3b404f6457c41e7da15b0c79bfe29cb"
+    }
+  },
+  "branch12_spread/read": {
+    "before": {
+      "sha256": "392644f9637d135e511b18ac5e4235422723abef7b2a4b0fb0b60dc52f678e50",
+      "nets": 76802,
+      "buffers": 0,
+      "signals": 76802,
+      "terminals": 238835,
+      "digest": "ced1a59b49c6b7976b6c7b89050fa47c1c9c6f07436a6146edd0ab12fc90c2e1"
+    },
+    "after": {
+      "sha256": "7c49eb980052b3f4fab332d1ecb7d87760da6b96a0ebef9f98dc2139a16c9b34",
+      "nets": 82786,
+      "buffers": 5984,
+      "signals": 76802,
+      "terminals": 238835,
+      "digest": "ced1a59b49c6b7976b6c7b89050fa47c1c9c6f07436a6146edd0ab12fc90c2e1"
+    }
+  },
+  "branch20_banks/data": {
+    "before": {
+      "sha256": "fd2e050548e70f2e83e17732b219cb22a35c71c8876e7e9ffb183e6fd35ea056",
+      "nets": 86395,
+      "buffers": 0,
+      "signals": 86395,
+      "terminals": 288666,
+      "digest": "1ade766eee9982b72f4f89852cd1d849f3b404f6457c41e7da15b0c79bfe29cb"
+    },
+    "after": {
+      "sha256": "d94989daaa1fa48ca246b657c7650d40299c2f996aca5eb5b108f5c369ad6f0f",
+      "nets": 88487,
+      "buffers": 2092,
+      "signals": 86395,
+      "terminals": 288666,
+      "digest": "1ade766eee9982b72f4f89852cd1d849f3b404f6457c41e7da15b0c79bfe29cb"
+    }
+  },
+  "branch20_banks/read": {
+    "before": {
+      "sha256": "0c018f1c09bea608a90e9c1d4251f04e1ef286590efeb959aa0588bc8785d96b",
+      "nets": 76802,
+      "buffers": 0,
+      "signals": 76802,
+      "terminals": 238835,
+      "digest": "ced1a59b49c6b7976b6c7b89050fa47c1c9c6f07436a6146edd0ab12fc90c2e1"
+    },
+    "after": {
+      "sha256": "a9747a9d35767f00121614cb314274345be06ecdbeecf6d50b6d2f65670fc344",
+      "nets": 79957,
+      "buffers": 3155,
+      "signals": 76802,
+      "terminals": 238835,
+      "digest": "ced1a59b49c6b7976b6c7b89050fa47c1c9c6f07436a6146edd0ab12fc90c2e1"
+    }
+  },
+  "branch20_original/data": {
+    "before": {
+      "sha256": "9c392f0cf5578c6419d6dd53a3a858de81a9a51ac4146608686556260ebeac03",
+      "nets": 85062,
+      "buffers": 0,
+      "signals": 85062,
+      "terminals": 284975,
+      "digest": "b9a1d4a4a4ed443b479ad94514c1ce4f63d5050660323865fe76ba380fd5ee9a"
+    },
+    "after": {
+      "sha256": "ff399db4bd730bfe859b72b8b98c02e2d1e16b3e6b47d2e98f36d95cf6db0553",
+      "nets": 87349,
+      "buffers": 2287,
+      "signals": 85062,
+      "terminals": 284975,
+      "digest": "b9a1d4a4a4ed443b479ad94514c1ce4f63d5050660323865fe76ba380fd5ee9a"
+    }
+  },
+  "branch20_original/read": {
+    "before": {
+      "sha256": "e1b1c86c5c8721c105210cba751df8af35fa93d62ac556608c72e1f711eb62d8",
+      "nets": 76416,
+      "buffers": 0,
+      "signals": 76416,
+      "terminals": 238041,
+      "digest": "f701af8cd686ad53b3f759b7f466cd1c460b0460015b958f961e4582f69ba894"
+    },
+    "after": {
+      "sha256": "5edbb19633e87e595ab962a7ddb18c5f6a1a9dadf7840a1d4c3b13e1e131141e",
+      "nets": 79999,
+      "buffers": 3583,
+      "signals": 76416,
+      "terminals": 238041,
+      "digest": "f701af8cd686ad53b3f759b7f466cd1c460b0460015b958f961e4582f69ba894"
+    }
+  }
+}

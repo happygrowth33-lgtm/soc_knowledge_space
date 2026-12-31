@@ -1,0 +1,44 @@
+{
+  "def_sha256": "76ebb2860dae230292288eabf7ca2b99a92c7538480c2e3b3b8621ba2e08c1ba",
+  "wires": "0f23942fe7b6d7481453f63c4ecb9338df8a38096091017a7d48feb2c28e32ce",
+  "inputs": {
+    "macro/adapter/ports.json": "a053e01c6b6b140ec3b2a192492c25574454ceedf58a0f9e09bfe084c6ccfde0",
+    "pins/hbf_blk.json": "e409b748244341fafd6c9e7686f10c2fdf37e7adf4011b51f384f7f4fad46c16",
+    "pins/hbf_boot.json": "c259179f0dc6034eca1683dc3d5e6b028221ef0b7ad8b40d5b0269bb6731e8d9",
+    "pins/hbf_wr_ctl.json": "b299c6bc76ec16887d260f9aa24a1e95ab45c784b518c69cac9c85968640859c",
+    "macro/data/ports.json": "d4b5bde1fd74aa0d9c7e16809c52176c761fa3f1122f2cfdb77d85bfd22104ab",
+    "pins/hbf_mgt.json": "5bdf883f5e2b0f5f5ede9ec689f440b74178e0062de240c55dba356b1b75d073",
+    "macro/read/ports.json": "7ad6a7d4408e2d46d621e46fbb40768f514b88774c18516b1519cec9a16f7a4e",
+    "pins/hbf_route.json": "8324187cdfaac5ffe142931554649140166429e467eb0fcdba25cb0a7da3bc60",
+    "pins/hbf_link_dev.json": "483aeb7f414ee082b8f6c290492796d13ea1d44304264ade85661aef1bcba188",
+    "models/boundary.tcl": "3b741b1ddf8293ddba2a3a16dfd6e15fe5bd9a5fec465f8de057679feb1d3b10"
+  },
+  "endpoints": 26226,
+  "nets": 13113,
+  "terminals": {
+    "prior": 10066,
+    "routed": 7933,
+    "port": 3978,
+    "placed": 4249
+  },
+  "pairs": {
+    "prior to prior": 1879,
+    "prior to routed": 3956,
+    "placed to port": 1,
+    "port to routed": 3977,
+    "placed to prior": 2352,
+    "placed to placed": 948
+  },
+  "interfaces": {
+    "u_channel.u_route to u_link": 1358,
+    "u_adapter to u_link": 3956,
+    "PIN to u_channel.u_rd": 1,
+    "PIN to u_adapter": 3977,
+    "u_channel.u_blk to u_channel.u_mgt": 149,
+    "u_channel.u_rd to u_channel.u_route": 2348,
+    "u_channel.u_ctl to u_channel.u_route": 340,
+    "u_channel.u_dat to u_channel.u_rd": 948,
+    "u_channel.u_ctl to u_channel.u_rd": 4,
+    "u_channel.u_blk to u_channel.u_boot": 32
+  }
+}

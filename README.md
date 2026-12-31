@@ -1,5 +1,9 @@
 # SoC Knowledge Space
 
+**[ECO8 · RTL versions and P&R history](wiki/ParentECO8.md)** · [Compare read](engineering.html#rtl/eco8-read) · [Compare data](engineering.html#rtl/eco8-data) · [30 attempts](wiki/parent-runs.csv) · [KV-014](engineering.html#build/kv260-banks) · [Restore the partial GDS](engineering.html#archive/gds-eco8-assembly)
+
+The new data path improves under matched conditions. Read timing and congestion regress. The 16-channel HBF candidate reuses the routed ECO7 adapter. Timing and routing remain open.
+
 **[ECO7 · 16-channel partial GDS](wiki/IntegrationECO7.md)** · [Parent timing and power](engineering.html#gds) · [Restore the layout](engineering.html#archive/gds-eco7-assembly)
 
 The adapter has detailed wires. The read core and data block have placed cells and clock trees. Each channel still has 40,895 upper nets to route. The new directory fits all 64 positions and misses the 900 ps target.

@@ -51,6 +51,17 @@ def collect(db, key, full=False):
         union select requirement from ma_allocation where plan=?1
         union select requirement from eng_lookup where key=?1
         union select requirement from eng_gds_trace where ?1 in (archive,gds_sha256,def_sha256)
+        union select m.requirement from rtl_requirement m join eng_parent_model p using(version)
+              join eng_member a on a.archive=p.archive and a.path=p.netlist
+              join rtl_version v on v.id=m.version
+              where ?1 in (p.generation,p.block,p.archive,a.sha256,v.files_sha256)
+        union select m.requirement from rtl_requirement m join rtl_file f using(version)
+              join eng_parent_model p using(version) where ?1 in (f.path,f.sha256)
+        union select s.requirement from eng_build_scope s join eng_parent_history h using(build)
+              where ?1 in (h.build,h.recipe,h.build_sha256,h.archive,h.netlist_sha256,h.restart_sha256)
+        union select r.requirement from eng_candidate_layout c join eng_candidate_parent p using(revision)
+              join rtl_requirement r using(version) join eng_member m on m.archive=c.archive and m.path=c.member
+              where ?1 in (c.revision,c.archive,c.member,m.sha256)
         union select requirement from eng_channel_scope where ?1 in (channel,sha256,archive)
         union select s.requirement from eng_integration_scope s join eng_integration a using(revision)
               where ?1 in (a.revision,a.sha256,a.member,a.archive)
@@ -183,6 +194,21 @@ def collect(db, key, full=False):
             item["die_assembly"]["components"]=rows("select * from eng_die_component order by cell")
             if full:
                 item["die_assembly"]["memory"]=rows("select * from eng_die_ram order by cell")
+        item["parent_pnr"]=rows("""select h.build,h.label,h.version,h.block,h.batch,h.replay_of,h.parent,
+                 h.stage,h.status,h.mapped_cells,h.std_cells,h.overflow,h.ss_setup_ps,h.ss_hold_ps,h.ff_setup_ps,
+                 h.ff_hold_ps,h.timing_basis,h.archive from eng_parent_history h join eng_build_scope s using(build)
+                 where s.requirement=? order by h.build""",k)
+        item["parent_checks"]=rows("""select v.label,c.* from eng_parent_check c join rtl_requirement r using(version)
+                 join rtl_version v on v.id=c.version where r.requirement=? order by v.label,c.test""",k)
+        item["candidate_layouts"]=rows("""select l.*,v.label,p.build,p.stage,m.sha256 from eng_candidate_parent p
+                 join eng_candidate_layout l using(revision) join rtl_requirement r using(version)
+                 join rtl_version v on v.id=p.version join eng_member m on m.archive=l.archive and m.path=l.member
+                 where r.requirement=? order by v.label""",k)
+        if full:
+            item["parent_files"]=rows("""select v.label,f.* from eng_parent_change f join rtl_requirement r using(version)
+                 join rtl_version v on v.id=f.version where r.requirement=? order by v.label,f.path""",k)
+            item["parent_estimates"]=rows("""select e.* from eng_parent_estimate e join eng_build_scope s using(build)
+                 where s.requirement=? order by e.build,e.corner""",k)
         item["gds_candidates"]=rows("""select d.* from eng_candidate_delta d join eng_build_scope s using(build)
                              where s.requirement=? order by build""",k)
         item["gds"] = rows("select * from eng_gds_trace where requirement=? order by kind desc,build",k)

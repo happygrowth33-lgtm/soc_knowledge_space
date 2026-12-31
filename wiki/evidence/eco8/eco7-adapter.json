@@ -1,0 +1,10 @@
+{
+  "rtl/ucie/ucie_adapter_pkg.sv": "98c011652d2ab1dc5f0c9957bd71b1441c5aac4f0a41f85e5d2a39011b5c584c",
+  "rtl/ucie/ucie_adapter_tx.sv": "4ed948bca4c51f2cf5c9a73d73501c5b187e064b4d028cbf37e01c29c4a46604",
+  "gds-evtbnd-bank/synth/src/ucie_adapter_rx.sv": "f6e18ecb2ee9abc840ef8aaaeb2578227edf4362363064bf3b91888c26699069",
+  "rtl/ucie/ucie_adapter_sb.sv": "f4c903cc0aa4c4ff53699f7135ed961a38045897878ba33c198eb587ac4ae872",
+  "rtl/ucie/ucie_adapter_lsm.sv": "ec7803a240e3293eeedc0c4fb3e6b57c0c833167ac3ece2b677c56a7b4a1557a",
+  "rtl/ucie/ucie_adapter.sv": "896b8ddeb243d7230a71566b7fe1fe8ce0fd841fe41da72c72324932eb1fb050",
+  "rtl/ucie/ucie_adapter_wrap.sv": "d0f68761dfa4429b4368d189582509ccf286b4a988675bc0cf2ad56dc13b9805",
+  "lay/host/rams_adapter/rams.sv": "13fe6d669928a2a970a6eca460a1d2104973682fa68bada22042e03d6dc421a6"
+}

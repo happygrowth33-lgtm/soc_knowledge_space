@@ -1,0 +1,14 @@
+{
+  "build": "kv260-banks",
+  "capture_steps": 32768,
+  "ended": "2026-12-31T04:28:05+00:00",
+  "input_sha256": "0036a34ea750e4deedd7d3391a56e9f322e7fe3f50b52a931874c5c988b4913d",
+  "job": "kv260",
+  "log_sha256": "2c3fb1b625ff7f87388522f4f73076c787935c566769117e2f7de0280843edb8",
+  "reference_sha256": "248bfb85052768c37a83d7785360ae6a5c7e587770d5fabcea8e535af659a817",
+  "restored": "k26-starter-kits.bit.bin operating",
+  "seeds": 512,
+  "started": "2026-12-31T04:27:32+00:00",
+  "state": "pass",
+  "vectors_sha256": "a5898946841d3248846ec18cbcc0098493103b6ab3d50d691e8fc5d4abe4686b"
+}

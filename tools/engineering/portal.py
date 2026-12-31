@@ -19,6 +19,16 @@ def data(db):
         assembly=q("SELECT * FROM eng_die_assembly")[0],
         channel=q("SELECT * FROM eng_channel_layout")[0],
         integration=q("SELECT * FROM eng_integration WHERE revision='ECO7'")[0],
+        parentRuns=q('SELECT * FROM eng_parent_history ORDER BY batch DESC,block,arm'),
+        parentChecks=q('SELECT * FROM eng_parent_check ORDER BY version,test'),
+        parentCorners=q('SELECT * FROM eng_parent_estimate ORDER BY build,corner DESC'),
+        parentSteps=q('SELECT * FROM eng_parent_step ORDER BY build,epoch,stage'),
+        comparisons=q('SELECT * FROM eng_parent_comparison ORDER BY block,candidate'),
+        candidateParents=q("""SELECT p.*,v.label,m.block,m.mapped_cells FROM eng_candidate_parent p
+                            JOIN rtl_version v ON v.id=p.version JOIN eng_parent_model m USING(version) ORDER BY m.block"""),
+        candidateLayout=q("""SELECT l.*,a.sha256 FROM eng_candidate_layout l JOIN eng_member a
+                            ON a.archive=l.archive AND a.path=l.member WHERE revision='ECO8'""")[0],
+        bankProbe=json.loads((ROOT/'wiki/evidence/eco8/fpga.json').read_text()),
         parents=q("SELECT * FROM eng_parent_status WHERE revision='ECO7' ORDER BY overflow"),
         parentTiming=q("SELECT * FROM eng_parent_corner WHERE revision='ECO7' ORDER BY block,corner DESC"),
         routing=q("""SELECT g.*,i.started,i.ndr_changes FROM eng_channel_grt g LEFT JOIN eng_channel_iteration i
@@ -84,7 +94,8 @@ def outputs(db):
     lines+=['','## Regression attempts','','| Attempt | Target | Outcome | Restoration | Evidence |','|---|---|---|---|---|']
     for r in q('SELECT * FROM eng_attempt ORDER BY started'):
         log=f"[log](../{r['log_path']})" if r['log_path'] else r['notes']
-        lines.append(f"| [{r['id']}](../engineering/records/jobs/{r['id']}/job.json) | {r['build']} | {r['outcome']} | {r['restored'] or 'No receipt'} | {log} |")
+        job='evidence/eco8/kv260.json' if r['id']=='KV-014' else f"../engineering/records/jobs/{r['id']}/job.json"
+        lines.append(f"| [{r['id']}]({job}) | {r['build']} | {r['outcome']} | {r['restored'] or 'No receipt'} | {log} |")
     lines+=['','## Coverage','','The combined directory and plane ran under Verilator with 512 shared seeds. Counts refer to instrumented points. Activation records assertion prerequisites.','']
     for r in q('SELECT * FROM eng_coverage ORDER BY metric'):
         lines.append(f"- {r['metric']} · {r['covered']}/{r['total']} ({r['percent']}%)")
@@ -98,4 +109,13 @@ def outputs(db):
     for r in summary:
         reqs=[req for req, in db.execute("SELECT requirement FROM eng_build_scope WHERE build=? ORDER BY requirement",(r['build'],))]
         writer.writerow(dict(r,requirements=' '.join(reqs)))
-    return {ROOT/'wiki/gds.csv':out.getvalue(),ROOT/'wiki/V10.md':'\n'.join(lines)+'\n'}
+    parents=io.StringIO()
+    attempts=q("""SELECT label,version,files_sha256,netlist_sha256,build,build_sha256,recipe,batch,replay_of,parent,
+                   restart_stage,restart_sha256,block,stage,status,buffering,density,cluster,iterations,mapped_cells,
+                   std_cells,control,loads,nets,wire_um,overflow,timing_basis,ss_setup_ps,ss_hold_ps,ff_setup_ps,
+                   ff_hold_ps,ss_mw,ff_mw,detailed_drc,archive,run_log,guide_odb,guide_def
+                   FROM eng_parent_history ORDER BY batch DESC,block,arm""")
+    writer=csv.DictWriter(parents,fieldnames=list(attempts[0]),lineterminator='\n')
+    writer.writeheader()
+    writer.writerows(attempts)
+    return {ROOT/'wiki/parent-runs.csv':parents.getvalue(),ROOT/'wiki/gds.csv':out.getvalue(),ROOT/'wiki/V10.md':'\n'.join(lines)+'\n'}
