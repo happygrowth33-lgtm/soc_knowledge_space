@@ -123,14 +123,36 @@ class StreamTest(unittest.TestCase):
     def test_channel_layout_is_partial(self):
         self.assertEqual(self.rows("""SELECT channels,std_per_channel,physical_pin_count,planned_pin_count,
             signal_ports,rails,signal_nets,drawn,undrawn,planned_endpoint,routed,signoff FROM eng_channel_layout"""),
-            [(16,27377,25462,19879,9418,1152,54008,5980,48028,4101,0,0)])
-        self.assertEqual(self.rows("""SELECT count(*),sum(aligned),sum(overflow>0) FROM eng_channel_grt"""),[(5,2,5)])
+            [(16,27377,25462,19879,9418,1152,54008,13113,40895,11234,0,0)])
+        self.assertEqual(self.rows("""SELECT count(*),sum(aligned),sum(overflow>0) FROM eng_channel_grt"""),[(11,8,11)])
         rows=collect(self.db,'hbf_base_die_ch',True)['requirements']
         self.assertEqual(len(rows),12)
         self.assertTrue({'NAND-BW-03','need/channels','need/rate'} <= {r['id'] for r in rows})
         self.assertEqual({r['id'] for r in rows},
             {r['id'] for r in collect(self.db,'gds-eco5-channel',True)['requirements']})
-        self.assertTrue(all(r['channel_layout']['routed']==0 and len(r['channel_grt'])==5 for r in rows))
+        self.assertTrue(all(r['channel_layout']['routed']==0 and len(r['channel_grt'])==11 for r in rows))
+
+    def test_pin_changes_preserve_all_existing_physical_pairs(self):
+        self.assertEqual(self.rows("""SELECT variant,moved,drawn,added,retired,undrawn,
+            drawn-planned_endpoint, gds_sha256 IS NOT NULL FROM eng_channel_pin_eco ORDER BY moved"""),
+            [('control',0,5980,0,0,48028,1879,1),('north',3968,9810,3830,0,44198,1879,0),
+             ('facing',7383,13113,7133,0,40895,1879,1)])
+        self.assertEqual(self.rows("""SELECT trial,overflow FROM eng_channel_grt
+            WHERE trial IN ('control-1','north-1','facing-1','facing-6','wide-6') ORDER BY trial"""),
+            [('control-1',600174),('facing-1',255297),('facing-6',98522),('north-1',255297),('wide-6',90400)])
+        self.assertEqual(self.rows("""SELECT g.trial FROM eng_channel_grt g JOIN eng_channel_overflow l USING(trial)
+            GROUP BY g.trial HAVING sum(l.overflow)<>g.overflow"""),[])
+        self.assertEqual(self.rows("""SELECT COUNT(DISTINCT trial) FROM eng_channel_overflow"""),[(6,)])
+        self.assertEqual(self.rows("""SELECT trial,round(io_ps,3),setup_from,setup_ps,hold_ps
+            FROM eng_channel_ss ORDER BY trial"""),
+            [('facing-6',3760.529,'cold',-4552.179,-1372.685),('wide-6',3620.822,'cold',-4552.463,-1660.703)])
+        for term in ('gds-eco6-channel','facing-6','gds-eco6-route'):
+            rows=collect(self.db,term,True)['requirements']
+            self.assertEqual(len(rows),12)
+            self.assertTrue(all(r['channel_layout']['drawn']==13113 and len(r['channel_pins'])==3 for r in rows))
+        self.assertEqual(self.rows("""SELECT count(*) FROM eng_channel_pin_eco p
+            JOIN eng_member m ON m.archive=p.gds_archive AND m.path=p.gds_member
+            WHERE p.gds_sha256=m.sha256"""),[(2,)])
 
     def test_p0_replay_and_power(self):
         self.assertEqual(self.rows("""SELECT count(*),sum(replay='pass'),sum(timing='met'),sum(board_job IS NOT NULL),

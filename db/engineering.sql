@@ -491,6 +491,21 @@ CREATE TABLE eng_channel_grt(
  electrical INTEGER NOT NULL,archive TEXT NOT NULL,report TEXT NOT NULL,
  FOREIGN KEY(archive,report) REFERENCES eng_member(archive,path)
 );
+CREATE TABLE eng_channel_pin_eco(
+ variant TEXT PRIMARY KEY,top TEXT NOT NULL REFERENCES eng_channel_layout,
+ moved INTEGER NOT NULL,drawn INTEGER NOT NULL,added INTEGER NOT NULL,retired INTEGER NOT NULL,
+ undrawn INTEGER NOT NULL,planned_endpoint INTEGER NOT NULL,wire_length_um REAL NOT NULL,
+ archive TEXT NOT NULL,def_path TEXT NOT NULL,def_sha256 TEXT NOT NULL,
+ gds_archive TEXT,gds_member TEXT,gds_sha256 TEXT,
+ CHECK(0<=planned_endpoint AND planned_endpoint<=drawn AND undrawn>=0),
+ CHECK((gds_archive IS NULL)=(gds_member IS NULL) AND (gds_member IS NULL)=(gds_sha256 IS NULL)),
+ FOREIGN KEY(archive,def_path) REFERENCES eng_member(archive,path),
+ FOREIGN KEY(gds_archive,gds_member) REFERENCES eng_member(archive,path)
+);
+CREATE TABLE eng_channel_overflow(
+ trial TEXT NOT NULL REFERENCES eng_channel_grt,layer TEXT NOT NULL,
+ overflow INTEGER NOT NULL CHECK(overflow>=0),PRIMARY KEY(trial,layer)
+);
 CREATE VIEW eng_channel_scope AS
  SELECT DISTINCT requirement,c.top,c.channel,c.archive,c.sha256
  FROM eng_build_scope b JOIN eng_p0 p USING(build) CROSS JOIN eng_channel_layout c
@@ -498,3 +513,14 @@ CREATE VIEW eng_channel_scope AS
  UNION
  SELECT t.id,c.top,c.channel,c.archive,c.sha256
  FROM trace t JOIN eng_channel_layout c ON t.block=c.channel;
+
+-- Keep the slow-corner I/O alignment screen separate from the raw router reports.
+CREATE TABLE eng_channel_ss(
+ trial TEXT PRIMARY KEY REFERENCES eng_channel_grt,
+ edge_ps REAL NOT NULL,inner_ps REAL NOT NULL,io_ps REAL NOT NULL,
+ setup_ps REAL NOT NULL,setup_from TEXT NOT NULL,setup_to TEXT NOT NULL,
+ hold_ps REAL NOT NULL,hold_from TEXT NOT NULL,hold_to TEXT NOT NULL,
+ archive TEXT NOT NULL,report TEXT NOT NULL,
+ CHECK(abs(edge_ps+inner_ps-io_ps)<0.001),
+ FOREIGN KEY(archive,report) REFERENCES eng_member(archive,path)
+);

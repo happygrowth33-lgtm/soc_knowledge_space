@@ -1,0 +1,443 @@
+{
+  "source": "dd77cf89c9ed3310b26e67e80bb6c1ff6a77287be53963bb39e59e0659ba61c4",
+  "runs": [
+    {
+      "name": "control-1",
+      "plan": "control",
+      "sub": "aligned",
+      "layer": 7,
+      "iterations": 1,
+      "guides": 54008,
+      "length_um": 3056626,
+      "overflow": 600174,
+      "by_layer": {
+        "M1": 0,
+        "M2": 46803,
+        "M3": 79729,
+        "M4": 77174,
+        "M5": 72299,
+        "M6": 321760,
+        "M7": 2409
+      },
+      "setup_ps": -4552.405,
+      "hold_ps": -4001.589,
+      "electrical": 3996,
+      "log_sha256": "0905b81beb0210add420b8f754232da53b1079b83a55b6d248d181c999c2c5d1",
+      "guide_sha256": "f1e213e5d5aa5140374c4cc2b777bee8d7449a5ae55f7f6c2b9e50dda0b5e3ee",
+      "def_sha256": "e56a105ff183f04a9dadc3689c1dde6148a18fc63e7cbc3c6b7d05f6e7782707"
+    },
+    {
+      "name": "north-1",
+      "plan": "north",
+      "sub": "aligned",
+      "layer": 7,
+      "iterations": 1,
+      "guides": 54008,
+      "length_um": 2817511,
+      "overflow": 255297,
+      "by_layer": {
+        "M1": 0,
+        "M2": 48518,
+        "M3": 80079,
+        "M4": 77313,
+        "M5": 32889,
+        "M6": 16498,
+        "M7": 0
+      },
+      "setup_ps": -4552.405,
+      "hold_ps": -4001.589,
+      "electrical": 3532,
+      "log_sha256": "996a4705bd8b5bbd88c981c9bf8f68cb7612843b8e5191b86b809c2cbfe77f1d",
+      "guide_sha256": "3ed2d584cfda3d5ea82a418bde8036d70e2d214f3e047d0cf870bba814468b9f",
+      "def_sha256": "e56a105ff183f04a9dadc3689c1dde6148a18fc63e7cbc3c6b7d05f6e7782707"
+    },
+    {
+      "name": "facing-1",
+      "plan": "facing",
+      "sub": "aligned",
+      "layer": 7,
+      "iterations": 1,
+      "guides": 54008,
+      "length_um": 2817060,
+      "overflow": 255297,
+      "by_layer": {
+        "M1": 0,
+        "M2": 48518,
+        "M3": 80079,
+        "M4": 77313,
+        "M5": 32889,
+        "M6": 16498,
+        "M7": 0
+      },
+      "setup_ps": -4552.405,
+      "hold_ps": -4001.589,
+      "electrical": 3532,
+      "log_sha256": "acdb54464e374bd8ca01c4774d07452834d4b64665d88255e58b935a7f1d7504",
+      "guide_sha256": "478341a31b7a8a04677d543e88ab42f1ceeeef183acc703d57269f0e77df4b82",
+      "def_sha256": "e56a105ff183f04a9dadc3689c1dde6148a18fc63e7cbc3c6b7d05f6e7782707"
+    },
+    {
+      "name": "facing-6",
+      "plan": "facing",
+      "sub": "six",
+      "layer": 7,
+      "iterations": 6,
+      "guides": 54008,
+      "length_um": 2891839,
+      "overflow": 98522,
+      "by_layer": {
+        "M1": 0,
+        "M2": 5057,
+        "M3": 42999,
+        "M4": 5761,
+        "M5": 30519,
+        "M6": 13671,
+        "M7": 515
+      },
+      "setup_ps": -4552.179,
+      "hold_ps": -4243.889,
+      "electrical": 4175,
+      "log_sha256": "808381ca0895feee5292ca8e1c00f633f6e8006e6ad310fffe566a0caf34efaa",
+      "guide_sha256": "99955badf7068ee320e2fd22089578df355e4a9af0cac3a500c99bf40dae0183",
+      "def_sha256": "e56a105ff183f04a9dadc3689c1dde6148a18fc63e7cbc3c6b7d05f6e7782707"
+    },
+    {
+      "name": "wide-1",
+      "plan": "wide",
+      "sub": "aligned",
+      "layer": 8,
+      "iterations": 1,
+      "guides": 54008,
+      "length_um": 2805976,
+      "overflow": 207576,
+      "by_layer": {
+        "M1": 0,
+        "M2": 25620,
+        "M3": 79486,
+        "M4": 49348,
+        "M5": 33727,
+        "M6": 13886,
+        "M7": 0,
+        "M8": 5509
+      },
+      "setup_ps": -4552.381,
+      "hold_ps": -3985.457,
+      "electrical": 3444,
+      "log_sha256": "ad744a6bfc72f1d219d775a51c4db83b7b3cc18dad461fbbdbf4d6b518560049",
+      "guide_sha256": "1a731f7ac3db5567e5a1db474e117fb998e21d5ae142e2d369ae4d8cbb760bef",
+      "def_sha256": "e56a105ff183f04a9dadc3689c1dde6148a18fc63e7cbc3c6b7d05f6e7782707"
+    },
+    {
+      "name": "wide-6",
+      "plan": "wide",
+      "sub": "six",
+      "layer": 8,
+      "iterations": 6,
+      "guides": 54008,
+      "length_um": 2863649,
+      "overflow": 90400,
+      "by_layer": {
+        "M1": 0,
+        "M2": 2841,
+        "M3": 38137,
+        "M4": 5855,
+        "M5": 35294,
+        "M6": 6472,
+        "M7": 523,
+        "M8": 1278
+      },
+      "setup_ps": -4552.463,
+      "hold_ps": -4151.062,
+      "electrical": 3991,
+      "log_sha256": "418b8d8011dd010cf7a91c457ef0e9d61b53b08367249a1c6f0cc5a2137ef922",
+      "guide_sha256": "22c8c33b13904578d00a7539f84a7b5c2151b4df9500256371de75501c95d373",
+      "def_sha256": "e56a105ff183f04a9dadc3689c1dde6148a18fc63e7cbc3c6b7d05f6e7782707"
+    }
+  ],
+  "plans": [
+    {
+      "name": "control",
+      "moved": 0,
+      "groups": {
+        "PIN to u_adapter": {
+          "pairs": 4118,
+          "moved": 0,
+          "matched_before": 150,
+          "matched_after": 150,
+          "crossing_before": 1024,
+          "at_nm": 103608.5
+        },
+        "u_adapter to u_link": {
+          "pairs": 4102,
+          "moved": 0,
+          "matched_before": 1954,
+          "matched_after": 1954,
+          "crossing_before": 1,
+          "at_nm": 1560.5
+        },
+        "u_channel.u_rd to u_channel.u_route": {
+          "pairs": 2440,
+          "moved": 0,
+          "matched_before": 1173,
+          "matched_after": 1173,
+          "crossing_before": 1,
+          "at_nm": 2376.5
+        }
+      },
+      "summary": {
+        "nets": 54035,
+        "drawn": 5980,
+        "layers": {
+          "M4": 952,
+          "M5": 5028
+        },
+        "with_plan": 4101,
+        "length_um": 44857.152,
+        "wire_xor_dbu2": 0,
+        "scope": "Two-terminal straight routes only"
+      },
+      "direct": "8327056c5378dcc4f0d1d2904fddc8af61eaeb0a34ceed453db4ccd16c6aa24f",
+      "wire_sha256": "8f46a1541e6711377a55a7af99426fb642afa66eea7d0eb6056d316465d6170b",
+      "drawn_sha256": "28b90a0ec65e6312cdae6399cc230f15e14ee616dedb57eb3ad3bf1ca1a0276b",
+      "open_db": "a9773f077c894c6d5d1860730070de9d056c90b1fb9901dadd3a0a3722918b72",
+      "plan": "a5a1041041861114c320286bbe011f82244f4aef68cbb7aa4a44d36499fb887e",
+      "views": "8bde8e492a7fe4e5016f3d8083287a83f77457d5602cc11fb47847d019a6a21d",
+      "changes": {},
+      "added": 0,
+      "retired": 0,
+      "signal_nets": 54008,
+      "undrawn": 48028,
+      "routed": false,
+      "signoff": false
+    },
+    {
+      "name": "north",
+      "moved": 3968,
+      "groups": {
+        "PIN to u_adapter": {
+          "pairs": 4118,
+          "moved": 3968,
+          "matched_before": 150,
+          "matched_after": 4118,
+          "crossing_before": 1024,
+          "at_nm": 103608.5
+        },
+        "u_adapter to u_link": {
+          "pairs": 4102,
+          "moved": 0,
+          "matched_before": 1954,
+          "matched_after": 1954,
+          "crossing_before": 1,
+          "at_nm": 1560.5
+        },
+        "u_channel.u_rd to u_channel.u_route": {
+          "pairs": 2440,
+          "moved": 0,
+          "matched_before": 1173,
+          "matched_after": 1173,
+          "crossing_before": 1,
+          "at_nm": 2376.5
+        }
+      },
+      "summary": {
+        "nets": 54035,
+        "drawn": 9810,
+        "layers": {
+          "M4": 952,
+          "M5": 8858
+        },
+        "with_plan": 7931,
+        "length_um": 71330.112,
+        "wire_xor_dbu2": 0,
+        "scope": "Two-terminal straight routes only"
+      },
+      "direct": "e929af737f5511e332dc27736ec845d5d360ae5f9da0ff434d861743fd101bcd",
+      "wire_sha256": "16a57fcb3b99e7f09e074a62df36ac9e14f331749c573cf2a61ab7faf0d90c83",
+      "drawn_sha256": "e5abad614467de6090086bbbb7e8683be9c3afa4f2e6b1d38511968e377d24ad",
+      "open_db": "493eb4d8a4b5966e849c9c87608c93b4240c8778d7f61112efa3f9d233bb9d02",
+      "plan": "b2820dc4ad8683204cbcfee020f327e4559d69d607888ffdc9f41ad1161e449f",
+      "views": "7d81544766c5554b2beabe998b7b323d63cc1bb9f596571f73fcff656934c458",
+      "changes": {
+        "ucie_adapter_wrap.lef": "d3d5f1b41e4f1a647206c84a0610cab46defb927416111afa34c59b4211ab4a4"
+      },
+      "added": 3830,
+      "retired": 0,
+      "signal_nets": 54008,
+      "undrawn": 44198,
+      "routed": false,
+      "signoff": false
+    },
+    {
+      "name": "facing",
+      "moved": 7383,
+      "groups": {
+        "PIN to u_adapter": {
+          "pairs": 4118,
+          "moved": 3968,
+          "matched_before": 150,
+          "matched_after": 4118,
+          "crossing_before": 1024,
+          "at_nm": 103608.5
+        },
+        "u_adapter to u_link": {
+          "pairs": 4102,
+          "moved": 2148,
+          "matched_before": 1954,
+          "matched_after": 4102,
+          "crossing_before": 1,
+          "at_nm": 1560.5
+        },
+        "u_channel.u_rd to u_channel.u_route": {
+          "pairs": 2440,
+          "moved": 1267,
+          "matched_before": 1173,
+          "matched_after": 2440,
+          "crossing_before": 1,
+          "at_nm": 2376.5
+        }
+      },
+      "summary": {
+        "nets": 54035,
+        "drawn": 13113,
+        "layers": {
+          "M4": 952,
+          "M5": 12161
+        },
+        "with_plan": 11234,
+        "length_um": 100145.484,
+        "wire_xor_dbu2": 0,
+        "scope": "Two-terminal straight routes only"
+      },
+      "direct": "76ebb2860dae230292288eabf7ca2b99a92c7538480c2e3b3b8621ba2e08c1ba",
+      "wire_sha256": "0f23942fe7b6d7481453f63c4ecb9338df8a38096091017a7d48feb2c28e32ce",
+      "drawn_sha256": "dcd264b86c30682dce6ded7d4782bea1b7197276ff94473b9622d07fdafabd33",
+      "open_db": "3c99e0faa316b5e3b0f293a39abb4003e8a74a0d84fd8f6edcce2105cf8f1be6",
+      "plan": "02f4fa9f02af1d5d2052c7f5fb0ce745942b64b099727642c073c41b8cd862ff",
+      "views": "e9d16d65ebf8ac9353254512615ba01fe9d9cda0bbeb1e8643e780400545233b",
+      "changes": {
+        "ucie_adapter_wrap.lef": "02b7c58e35d91fc2e2b6e4cd44d65f590e96c22ab94888ec074125573586cd6c",
+        "hbf_rd_core.lef": "b75a9cb9b33c800c2e4787f8b420d77fef9cf9cc211a5f9b03a8cb5f0998c1f4"
+      },
+      "added": 7133,
+      "retired": 0,
+      "signal_nets": 54008,
+      "undrawn": 40895,
+      "routed": false,
+      "signoff": false
+    }
+  ],
+  "assembly": {
+    "top": "hbf_base_die",
+    "channel": "hbf_base_die_ch",
+    "stage": "detailDirect",
+    "channels": 16,
+    "children": 18,
+    "std_per_channel": 27377,
+    "source": "b555a45c659d91ae3015d3950230d406a2ec05ff718d44b662b1235d17c3072e",
+    "def_sha256": "76ebb2860dae230292288eabf7ca2b99a92c7538480c2e3b3b8621ba2e08c1ba",
+    "file": "hbf_base_die_detailDirect.gds.gz",
+    "sha256": "84c4b213fc7c4a44f1c994348669df1e0859dba5ed8de037d7870276ba12f6d0",
+    "cells": 1254,
+    "dbu_um": 0.00025,
+    "glue": "hbf_upper_detailDirect",
+    "bounds": "(-5487.5,-8000;5487.5,8000)",
+    "seams": {
+      "50": {
+        "original": 9418,
+        "DEF": 24275,
+        "uncovered_area_dbu2": 0,
+        "separate": 0
+      },
+      "80": {
+        "original": 1152,
+        "DEF": 1152,
+        "uncovered_area_dbu2": 0,
+        "separate": 0
+      }
+    },
+    "ram_abstracts": 21,
+    "state": "Partial channel signal routes",
+    "missing": [
+      "remaining upper channel signals",
+      "read core logic",
+      "data logic",
+      "adapter wrapper and PHY",
+      "RAM device layouts",
+      "odd band",
+      "vertical interconnect and analog",
+      "die-level timing, DRC, LVS"
+    ],
+    "partial": {
+      "nets": 54035,
+      "drawn": 13113,
+      "layers": {
+        "M4": 952,
+        "M5": 12161
+      },
+      "with_plan": 11234,
+      "length_um": 100145.484,
+      "wire_xor_dbu2": 0,
+      "scope": "Two-terminal straight routes only",
+      "readback": 13113
+    }
+  },
+  "independent": {
+    "reader": "gdstk 1.0.3",
+    "sha256": "84c4b213fc7c4a44f1c994348669df1e0859dba5ed8de037d7870276ba12f6d0",
+    "top": "hbf_base_die",
+    "channels": 16,
+    "retained_per_channel": 18,
+    "std_per_channel": 27377,
+    "upper_signal_labels": 9418,
+    "pin_chain": 128,
+    "unresolved": 0,
+    "cells": 1254,
+    "ram_abstracts": 21,
+    "status": "pass"
+  },
+  "assembly_record": "a4275e81357f1d889876f07db36d2df3ee64e1c54c6a388269d70c827ce17578",
+  "independent_record": "5bdb4cbc12929f68fadbe3410dcc0e0409de5d3dbca2c48faf49b0c0e4d38a0e",
+  "mapping": "f1ed4960d9eb91db603b5d643cba56f6412bd04c0e1cbc5fbe30753dc9dbba71",
+  "ss": [
+    {
+      "trial": "facing-6",
+      "edge": 3194.529297,
+      "inner": 566.0,
+      "io": 3760.529297,
+      "sta": "d496eec319189575cd1923e235596921f5c5c53f8478d0e8cbdfb9ccb537895c",
+      "odb": "a2fe5bd8f7d812619bac07ef816cb7820d8193b0cfa72609320e5310e1a32eed",
+      "setup": {
+        "slack_ps": -4552.179,
+        "start": "cold",
+        "end": "_22283_",
+        "sha256": "9bba3cd7947f332215a5474b061cea6416c7e0538af74f625f48ffce74db5356"
+      },
+      "hold": {
+        "slack_ps": -1372.685,
+        "start": "_22395_",
+        "end": "_22166_",
+        "sha256": "c4c4583a83f15776c3aff27998d6d2a4036215adaca255e81fdbec5bf5924c2c"
+      }
+    },
+    {
+      "trial": "wide-6",
+      "edge": 3054.822021,
+      "inner": 566.0,
+      "io": 3620.822021,
+      "sta": "5ed0180b987b5189325eab6974625d22d1a418fdae34c5f2735cbcd4a54ddba1",
+      "odb": "dce8b055046e28f76ccee64ecda84401605d7e2bc568b3d2191b7be8c60c81b7",
+      "setup": {
+        "slack_ps": -4552.463,
+        "start": "cold",
+        "end": "_22283_",
+        "sha256": "519383163dafba664588b623c3a7a3eb075f8e7d0767124e88265c40702590d7"
+      },
+      "hold": {
+        "slack_ps": -1660.703,
+        "start": "u_adapter",
+        "end": "_24694_",
+        "sha256": "9dd1958ce730b9f4dd3243b0fc2e593e7d84f6a148673ab41955112b6f1cdb6f"
+      }
+    }
+  ]
+}

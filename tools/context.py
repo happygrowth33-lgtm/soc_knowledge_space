@@ -52,6 +52,10 @@ def collect(db, key, full=False):
         union select requirement from eng_lookup where key=?1
         union select requirement from eng_gds_trace where ?1 in (archive,gds_sha256,def_sha256)
         union select requirement from eng_channel_scope where ?1 in (channel,sha256,archive)
+        union select c.requirement from eng_channel_scope c join eng_channel_pin_eco p using(top)
+              where ?1 in (p.gds_archive,p.gds_sha256,p.def_sha256)
+        union select c.requirement from eng_channel_scope c join eng_channel_grt g using(top)
+              where ?1 in (g.archive,g.trial)
         union select 'need/ecc' from eng_die_assembly where ?1 in (top,sha256,archive,'hbf_ecc_dec')
         union select requirement from eng_grid_history join eng_build_scope using(build) where archive=?1
         union select requirement from register_link where reg=upper(?1)
@@ -160,6 +164,8 @@ def collect(db, key, full=False):
             item["channel_layout"]=rows("select * from eng_channel_layout")[0]
             if full:
                 item["channel_grt"]=rows("select * from eng_channel_grt order by trial")
+                item["channel_pins"]=rows("select * from eng_channel_pin_eco order by moved")
+                item["channel_ss"]=rows("select * from eng_channel_ss order by trial")
         if ss=='SS-ECC':
             item["die_assembly"]=rows("select * from eng_die_assembly")[0]
             item["die_assembly"]["missing"]=json.loads(item["die_assembly"]["missing"])

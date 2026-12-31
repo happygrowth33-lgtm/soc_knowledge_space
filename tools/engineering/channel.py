@@ -47,12 +47,87 @@ def populate(db, add, member):
     require(results['drawn']==partial['drawn']==partial['readback']==sum(partial['layers'].values())
             and partial['wire_xor_dbu2']==0 and results['undrawn']>0
             and not results['routed'] and not results['signoff'], 'Overstated channel completion')
-    add('eng_channel_layout',a['top'],a['channel'],arc,base+a['file'],a['sha256'],a['source'],a['channels'],
-        a['std_per_channel'],counts['GDS'],counts['pin plan'],final['signals'],final['power'],
-        results['connected_terminals'],results['drawn'],results['undrawn'],partial['with_plan'],0,0)
+    pin_revision(add,member,a,counts,final,results,arc,base)
     for r in results['trials']:
         path='run/'+r['name']+'/'
         for field, name in [('log_sha256','route.log'),('guide_sha256','route.guide'),('def_sha256','grt.def')]:
             require(r[field]==member(arc,path+name), 'Wrong channel route or guides')
         add('eng_channel_grt',r['name'],a['top'],r['pdn'],r['layer'],r['iterations'],r['aligned'],
             r['guides'],r['length_um'],r['overflow'],r['setup_ps'],r['hold_ps'],r['electrical'],arc,path+'route.log')
+
+def pin_revision(add,member,prior,counts,ports,reference,original,base):
+    """Publish the latest partial die and retain the previous wire set for comparison."""
+    arc='gds-eco6-channel'
+    data=(ROOT/'engineering/records/channel-pins.json').read_bytes()
+    require(sha(data)==member(arc,'results/overview.json'),'Changed pin study')
+    study=json.loads(data)
+    require(study['source']==member(original,'run/aligned/cts.def') and
+            study['mapping']==member(arc,'results/mapping.csv')==
+            sha((ROOT/'engineering/gds/eco6/mapping.csv').read_bytes()),'Wrong frozen floorplan or pin changes')
+    a=study['assembly']
+    reader=study['independent']
+    prefix='run/facing/channel/detailDirect/'
+    require(all(a[k]==prior[k]==reader[k] for k in ('top','channels','std_per_channel','cells','ram_abstracts'))
+            and a['source']==prior['source'] and a['channel']==prior['channel']
+            and a['sha256']==reader['sha256']==member(arc,prefix+a['file'])
+            and study['assembly_record']==member(arc,prefix+'assembly.json')
+            and study['independent_record']==member(arc,prefix+'independent.json')
+            and reader['status']=='pass' and reader['unresolved']==0 and a['missing']
+            and reader['retained_per_channel']==prior['children'] and reader['pin_chain']==128
+            and a['seams']['50']['original']==ports['signals']==reader['upper_signal_labels']
+            and a['seams']['80']['original']==ports['power']
+            and all(s['uncovered_area_dbu2']==s['separate']==0 for s in a['seams'].values()),
+            'Revised GDS hierarchy or boundary differs')
+    plans={p['name']:p for p in study['plans']}
+    require(len(study['plans'])==3 and set(plans)=={'control','north','facing'} and
+            plans['control']['wire_sha256']==reference['wire_sha256'],'Different routing baseline')
+    used=plans['facing']
+    partial=a['partial']
+    require(a['def_sha256']==used['direct'] and partial['readback']==used['summary']['drawn']
+            and dict(used['summary'],readback=partial['readback'])==partial,'Unverified GDS wires')
+    add('eng_channel_layout',a['top'],a['channel'],arc,prefix+a['file'],a['sha256'],a['source'],a['channels'],
+        a['std_per_channel'],counts['GDS'],counts['pin plan'],ports['signals'],ports['power'],
+        used['signal_nets'],partial['drawn'],used['undrawn'],partial['with_plan'],0,0)
+    for name,p in plans.items():
+        root='run/'+name+'/'
+        d=root+'channel/detailDirect/'
+        for key,f in [('direct','routed.def'),('wire_sha256','wires.json'),('drawn_sha256','drawn.txt'),
+                      ('open_db','odb.log')]:
+            require(p[key]==member(arc,d+f),'Wrong partial DEF or readback')
+        require(p['plan']==member(arc,root+'plan.json') and
+                p['views']==member(arc,root+'scripts/channel/interfaces.json'),'Stale pin plan')
+        for lef,digest in p['changes'].items():
+            require(lef in ('ucie_adapter_wrap.lef','hbf_rd_core.lef') and digest==member(arc,root+'scripts/channel/'+lef),
+                    'Unexpected macro change')
+        s=p['summary']
+        require(p['signal_nets']==reference['connected_terminals']==s['drawn']+p['undrawn']
+                and reference['drawn']+p['added']-p['retired']==s['drawn']==sum(s['layers'].values())
+                and s['drawn']-s['with_plan']==prior['partial']['drawn']-prior['partial']['with_plan']
+                and p['moved']==sum(x['moved'] for x in p['groups'].values())
+                and p['undrawn']>0 and not p['routed'] and not p['signoff'] and not s['wire_xor_dbu2'],
+                'Incorrect wire count or claim of closure')
+        gds={'control':(original,base+prior['file'],prior['sha256']),
+             'facing':(arc,prefix+a['file'],a['sha256'])}.get(name,(None,None,None))
+        add('eng_channel_pin_eco',name,a['top'],p['moved'],s['drawn'],p['added'],p['retired'],p['undrawn'],
+            s['with_plan'],s['length_um'],arc,d+'routed.def',p['direct'],*gds)
+    for r in study['runs']:
+        root='run/'+r['plan']+'/channel/'+r['sub']+'/'
+        package={1:'gds-eco6-route',6:'gds-eco6-more',20:'gds-eco6-final'}[r['iterations']]
+        for key,f in [('log_sha256','route.log'),('guide_sha256','route.guide'),('def_sha256','grt.def')]:
+            require(r[key]==member(package,root+f),'Unverified guide or log')
+        require(sum(r['by_layer'].values())==r['overflow'] and r['guides']==used['signal_nets'],
+                'Incomplete global routing report')
+        add('eng_channel_grt',r['name'],a['top'],1,r['layer'],r['iterations'],1,r['guides'],r['length_um'],
+            r['overflow'],r['setup_ps'],r['hold_ps'],r['electrical'],package,root+'route.log')
+        for layer,value in r['by_layer'].items():
+            add('eng_channel_overflow',r['name'],layer,value)
+
+    for c in study['ss']:
+        root='run/'+c['trial'].split('-')[0]+'/channel/'
+        path=root+'estimate/'
+        require(c['odb']==member('gds-eco6-more',root+'six/grt.odb')
+                and c['sta']==member(arc,path+'sta.log')
+                and all(c[k]['sha256']==member(arc,path+k+'.rpt') for k in ('setup','hold')),
+                'Unverified SS timing input or report')
+        add('eng_channel_ss',c['trial'],c['edge'],c['inner'],c['io'],
+            *(c[k][key] for k in ('setup','hold') for key in ('slack_ps','start','end')),arc,path+'sta.log')

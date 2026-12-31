@@ -1,8 +1,8 @@
 # SoC Knowledge Space
 
-**[RX closure and HBF routing](wiki/ChannelECO.md)** · [Interactive results](engineering.html#gds) · [98 block layouts](wiki/gds.csv) · [Earlier P0 work](wiki/P0.md) · [Private channel archive](engineering/records/archives/gds-20261231-eco5-channel.json)
+**[RX closure and HBF routing](wiki/ChannelECO.md)** · [Interactive results](engineering.html#gds) · [98 block layouts](wiki/gds.csv) · [Earlier P0 work](wiki/P0.md) · [Private channel archive](engineering/records/archives/gds-20261231-eco6.json)
 
-Three RX layouts met the 1,000 ps target at SS and FF. The queued HBF directory still misses its 900 ps target. [KV-007](runs/2026-12-31-duoq/README.md) and [KV-008](runs/2026-12-31-tagq/README.md) each passed 32,768 modeled reads on a KV260 at 100 MHz. The [HBF base die](wiki/evidence/eco5/assembly.json) now has 5,980 of 54,008 upper signal nets drawn per channel. Physical signoff remains open.
+Three RX layouts met the 1,000 ps target at SS and FF. The queued HBF directory still misses its 900 ps target. [KV-007](runs/2026-12-31-duoq/README.md) and [KV-008](runs/2026-12-31-tagq/README.md) each passed 32,768 modeled reads on a KV260 at 100 MHz. The [HBF base die](wiki/ChannelECO.md#revised-channel-pin-plan) has 13,113 of 54,008 upper signal nets drawn per channel. Of these, 11,234 reach a planned macro pin. Physical signoff remains open.
 
 **[V10.1 · Physical design and PPA](wiki/physical/index.md)** · [NPU](wiki/physical/compute.md) · [HBF](wiki/physical/base.md) · [English dashboard](physical.html) · [SQL queries](db/physical_queries.sql)
 

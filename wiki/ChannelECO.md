@@ -1,6 +1,6 @@
 # RX events, HBF directory and channel routing
 
-[Previous P0 runs](P0.md) · [RTL, interface and result hashes](evidence/eco5/sim.json) · [Board coverage](FPGA.md)
+[Current HBF layout](#revised-channel-pin-plan) · [Previous P0 runs](P0.md) · [RTL, interface and result hashes](evidence/eco5/sim.json) · [Board coverage](FPGA.md)
 
 ## RTL comparison · 31 December 2026
 
@@ -27,7 +27,53 @@ The synthesized `hbf_base_die_ch` has 13,735 standard cells, 9 macro instances a
 
 Each image had zero Vivado DRC violations. The runner verified the starter firmware, boot files and temporary package cleanup after each test. Both builds exercise `NAND-BW-02`, `nand/N29`, `need/read_status` and `need/retry` using modeled NAND responses. They repeat coverage on two new RTL versions. The number of distinct requirements with some board evidence remains nine out of 262. Neither test contains the RX, analog PHY or a real flash array.
 
-## HBF base die · partial channel routing
+## Revised channel pin plan
+
+The current partial layout connects **13,113 of 54,008** upper signal nets per channel. OpenDB still reports an incomplete route. All 7,133 additions touch planned pins. The 1,879 wires between physical endpoints are unchanged, including their net names and endpoints. Full-die timing, DRC and LVS remain open.
+
+![Adapter terminals before and after the pin changes and actual wire counts](channel-pins.svg)
+
+We froze the post-CTS DEF. The adapter's 4,118 top terminals already occupied the correct set of locations, but only 150 names faced the matching signal. At x = 103.6085 µm, 1,024 of the original terminal pairs lie on opposite sides of a vertical line. Moving 3,968 names to their matching locations avoids the horizontal detour. This counts endpoint pairs, not routed crossings. The second adjustment moves 2,148 planned adapter pins facing the link and 1,267 read-core pins facing the route block. No RTL, hard block terminal, channel port or power rail moves.
+
+| Plan | Planned pin changes | Wires in DEF | Wires to planned pins | Nets still open |
+|---|---:|---:|---:|---:|
+| Original control | 0 | 5,980 | 4,101 | 48,028 |
+| Adapter top only | 3,968 | 9,810 | 7,931 | 44,198 |
+| Three interfaces, selected | 7,383 | 13,113 | 11,234 | 40,895 |
+
+The selected layout contains 952 M4 and 12,161 M5 wires, totalling 100,145.484 µm per channel. Removing the route clauses reproduces the original DEF byte for byte. OpenDB returned the same net names. KLayout checked the signal rectangles after DEF import and again after streamout. An independent gdstk read found 16 channels, 128 pin-chain placements, all 9,418 upper signal labels and no unresolved references. The earlier child layouts remain in place. These edits do not add the missing adapter wrapper, read core, data block, memory devices, odd band, analog circuits, vertical connections or PHY.
+
+### How much did congestion change?
+
+These are **global routing experiments** on the same 54,008 nets. Each row uses a separate set of guides. The die GDS contains only the checked straight wires above.
+
+| Plan | Highest layer | Extra iterations | Overflow | Estimated setup / hold in ps | Electrical violations |
+|---|---|---:|---:|---:|---:|
+| Control | M7 | 1 | 600,174 | -4552.405 / -4001.589 | 3,996 |
+| Adapter top | M7 | 1 | 255,297 | -4552.405 / -4001.589 | 3,532 |
+| Three interfaces | M7 | 1 | 255,297 | -4552.405 / -4001.589 | 3,532 |
+| Three interfaces | M8 | 1 | 207,576 | -4552.381 / -3985.457 | 3,444 |
+| Three interfaces | M7 | 6 | 98,522 | -4552.179 / -4243.889 | 4,175 |
+| Three interfaces | M8 | 6 | 90,400 | -4552.463 / -4151.062 | 3,991 |
+
+The adapter-top edit alone reduced the M6 overflow from 321,760 to 16,498 in one iteration. Total overflow fell by 57.5%. The two other changes increased straight connections but did not improve that first overflow result. M8 competes with top-level power distribution. Its use here is exploratory. Guide-based delays use estimated macro models. In the six-iteration M7 trial, the worst reported setup path began at `cold` and the worst hold path at `r_pl_cfg[2]`. Both need a clock-domain and interface review.
+
+[Pin-by-pin changes](../engineering/gds/eco6/mapping.csv) · [Reproduction steps](../engineering/gds/eco6/README.md) · [Results and hashes](../engineering/records/channel-pins.json) · [New archive receipts](../engineering/records/archives/gds-20261231-eco6.json)
+
+### Check the interface clocks separately
+
+The global router reports above use the placement flow's I/O model. We reopened both six-iteration databases and applied the project's SS setting to the estimated paths. The RDI clock uses the reported adapter clock arrival plus 566 ps inside the adapter. Neither recheck closes timing.
+
+| Layer limit | Adapter edge in ps | RDI clock in ps | Setup / hold in ps | Worst hold path |
+|---|---:|---:|---:|---|
+| M7 | 3,194.529 | 3,760.529 | −4,552.179 / −1,372.685 | `_22395_` to `_22166_` |
+| M8 | 3,054.822 | 3,620.822 | −4,552.463 / −1,660.703 | `u_adapter` to `_24694_` |
+
+For M7, `cold` arrives at 5,508.884 ps. This includes the 5,500 ps reference input delay and 8.884 ps of interconnect. The cross-domain max-delay rule allows 1,000 ps, reduced to 956.706 ps by setup time. Even a zero-delay wire would fail. Review the transfer protocol, synchronizer mapping and the reference point for the delay with the interface owner. The router logged zero matches for the synchronizer name filter. That observation calls for checking the flattened net names. It cannot establish whether the design has synchronizers. We kept the original rules and added no timing exceptions.
+
+For the SS evidence, query `eng_channel_ss` and restore `run/facing/channel/estimate/` or `run/wide/channel/estimate/` from `gds-eco6-channel`. Both results use estimated parasitics and planning models. See [the replay script](../engineering/gds/eco6/corner.tcl).
+
+## Earlier HBF base die · first partial route
 
 KLayout and gdstk reopened the 10,975 × 16,000 µm base die with all 16 channel instances, 288 existing child placements and 128 pin-chain sites. Each channel gained 27,377 standard cells including clock and repair buffers. All 1,254 cell definitions resolved. The 21 RAM abstracts still have no device geometry.
 
@@ -64,6 +110,8 @@ Use **bank** for further physical review. It has the largest minimum slack acros
 | [tagq-base](../engineering.html#build/gds-tagq-base) | 35,910 | −473.185 / +7.040 | `sn_row[5]` | KV-008 |
 | [tagq-near](../engineering.html#build/gds-tagq-near) | 36,914 | −514.994 / +6.503 | `sn_row[5]` | KV-008 |
 
+For `duoq-base`, the required time at `xf_lvl[2]` is 380 ps. The 900 ps period allows 495 ps for the downstream interface and 25 ps for clock uncertainty. The launch clock arrives at 217.800 ps. The flip-flop and data path add 608.377 ps, so the output arrives at 826.177 ps. That leaves a 446.177 ps deficit. The other three runs also need their outputs by 380 ps. Their critical `sn_row` bits arrive between 853.185 and 894.994 ps. See `route/ss/setup.rpt` for each build in the [layout catalog](../engineering/records/archives/gds-20261231-eco5.json).
+
 Keep `tileq-base` as the comparison point. Its setup slack is −409.993 ps and its hold slack is −0.148 ps. The two new RTL versions removed the hold deficit in these routes but made setup worse. Neither passed the sampled periods through 1,500 ps. A single-plane transfer change still leaves the sense and level paths exposed. The next design review should cover all three output muxes together and check the external timing budget before adding a pipeline stage. Any latency change needs a revised interface contract.
 
 [Block records](gds.csv) · [FPGA archive](../engineering/records/archives/gds-20261231-eco5-board.json) · [Layout archive](../engineering/records/archives/gds-20261231-eco5.json) · [Channel archive](../engineering/records/archives/gds-20261231-eco5-channel.json)
@@ -76,4 +124,5 @@ The [physical database](../db/soc.sqlite) links nine RX and directory requiremen
 - `eng_p0` with `campaign='ECO5'` contains the 26 block runs. The 260 period checks in `eng_gds_sweep` use the same ODB and extracted SPEF as their respective targets. A relaxed period never overwrites target timing.
 - Eighteen RX netlists passed XSim replay of eight 4,096-cycle traces with 2,075 pins checked per cycle. The two base directory netlists passed Icarus replay of all 512 status words. The four early clock variants and two near-directory layouts have no netlist replay. See `eng_p0_path` for the endpoints and `eng_p0_power` for both corners.
 - `eng_channel_layout` records the partial GDS separately from the 98 block layouts. `eng_channel_grt` stores estimated timing from the global guides. `eng_channel_scope` links the twelve requirements to the layout. The new RX and directory candidates were tested separately and have not replaced the older blocks in this hierarchy.
-- Restore `gds-eco5-channel` member `run/detailDirect/hbf_base_die_detailDirect.gds.gz` using the [private archive procedure](Engineering.md#restore-one-file). The retrieved file matched the original byte for byte. The [raw signal list](../engineering/records/archives/gds-20261231-eco5-channel.json) is indexed as `run/detailDirect/wires.json`.
+- Restore `gds-eco6-channel` member `run/facing/channel/detailDirect/hbf_base_die_detailDirect.gds.gz` using the [private archive procedure](Engineering.md#restore-one-file). The retrieved file matched the original byte for byte. The [raw signal list](../engineering/records/archives/gds-20261231-eco6.json) is indexed as `run/facing/channel/detailDirect/wires.json`. The preceding `gds-eco5-channel` object remains available under its own digest.
+- `eng_channel_pin_eco` compares the three partial DEF files. `eng_channel_overflow` gives layer totals for six global experiments. The [SQL examples](../db/engineering_queries.sql) include both tables.

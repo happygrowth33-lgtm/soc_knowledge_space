@@ -1,5 +1,9 @@
 # 변경 이력
 
+## 2026-12-31 · HBF channel pin alignment
+
+The [revised plan](ChannelECO.md#revised-channel-pin-plan) preserves the original 5,980 connections and adds 7,133 wires to planned endpoints. Both global routing and slow-corner timing remain open. The [pin change list](../engineering/gds/eco6/mapping.csv) records the old and new coordinates. The previous layout remains searchable by its archive and GDS hash.
+
 ## 2026-12-31 · RX at 1 GHz and the HBF routing limit
 
 [Measured results](ChannelECO.md) cover 26 new GDS files, 260 timing samples, the two KV260 builds and the partially routed HBF base die. Three receiver layouts meet both timing corners. The directory and full die remain open. The [dashboard](../engineering.html#gds) distinguishes per-build timing, estimates from global routing, and physical wire counts.

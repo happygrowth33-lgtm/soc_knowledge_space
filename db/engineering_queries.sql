@@ -87,3 +87,16 @@ SELECT s.requirement,p.build,p.board_job,a.outcome,a.restored FROM eng_p0 p
 SELECT * FROM eng_die_assembly;
 SELECT cell,placements,signals,pins_on_metal,errors FROM eng_die_component;
 SELECT cell,width_um,height_um,pins,member FROM eng_die_ram ORDER BY cell;
+
+-- Use the current channel assembly and inspect previous pin plans separately.
+SELECT channel,channels,std_per_channel,signal_nets,drawn,undrawn,drawn-planned_endpoint AS physical_pairs,
+       planned_endpoint,routed,signoff,archive,member,sha256 FROM eng_channel_layout;
+SELECT variant,moved,drawn,added,retired,undrawn,planned_endpoint,wire_length_um,gds_sha256
+  FROM eng_channel_pin_eco ORDER BY moved;
+SELECT trial,highest_layer,iterations,guide_nets,overflow,estimated_setup_ps,estimated_hold_ps,electrical
+  FROM eng_channel_grt WHERE aligned ORDER BY overflow;
+SELECT trial,layer,overflow FROM eng_channel_overflow WHERE trial IN ('facing-6','wide-6')
+  ORDER BY trial,overflow DESC;
+SELECT requirement,channel,archive,sha256 FROM eng_channel_scope ORDER BY requirement;
+SELECT trial,edge_ps,inner_ps,io_ps,setup_from,setup_to,setup_ps,hold_from,hold_to,hold_ps
+  FROM eng_channel_ss ORDER BY trial;
