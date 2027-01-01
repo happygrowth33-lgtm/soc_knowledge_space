@@ -1,18 +1,17 @@
 # SoC Knowledge Space
 
-## Project status through ECO32
+## Project status through ECO34
 
-**The integrated HBF layout remains partial.** Links below the summary point to an earlier public snapshot. The current database, detailed reports and raw build artifacts are held privately.
+**The integrated HBF layout remains partial.** The latest assembly experiment connected more channel signals. The selected layout still uses the earlier parent blocks. Full-chip timing, connectivity and physical signoff remain open.
 
 | Area | What changed | What remains open |
 |---|---|---|
-| Receiver | The revised receiver passed the KV260 diagnostic. A separate test found more switching when the input changed during a stall. | Full link interoperability and power under representative traffic |
-| Standalone implementation | The adapter passed the router and GDS connectivity checks. The independent rule deck and timing checks still fail. | Layout repair, setup and hold closure |
-| Power grid | Both supply networks passed connectivity checks after a local repair. A separate geometry check still flags potential shorts. | Supply and signal rule violations, timing and electrical qualification |
-| Integrated layout | Revised channel wiring reduced regional violations. The assembled layout retains earlier parent blocks. | Open connections, SRAM qualification, full-chip timing, DRC and LVS |
-| Traceability | Build history distinguishes the comparison run from the checkpoint used to restart P&R. Board results are tied to the tested image and workload. | Review and approval of a unified revision |
+| RTL and P&R | The transmitter experiment used revised RTL. Directory and power-grid studies reused existing logic. | Resolve setup and hold failures before integration. |
+| Layout | Local routing repairs reduced some violations. Clock transitions still exceed their limits. | Complete upper wiring and repeat independent rule and connectivity checks. |
+| FPGA | A KV260 diagnostic passed the scheduled transfer cases under backpressure. The board resumed its previous configuration. | The diagnostic covers a modeled interface. Device qualification remains open. |
+| Traceability | The review distinguishes source changes, physical reruns and assembly experiments. | A change to the selected layout requires a separate integration review. |
 
-**ECO33 trials remain separate.** Additional wiring reduced the open count but exposed clock transition failures. Transmitter and directory changes improved selected paths while other paths became slower. These experiments have no board or full-chip approval.
+The current database, detailed results and build artifacts are private. Links below refer to an earlier public snapshot.
 
 ## Earlier public snapshot
 
