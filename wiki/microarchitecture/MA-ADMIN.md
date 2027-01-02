@@ -56,7 +56,7 @@ Other plans · [MA-ER-SEC](MA-ER-SEC.md)
 
 **RTL Implementation** · full · [rtl/hbf/hbf_csr.sv L397](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_csr.sv#L397) · [rtl/hbf/hbf_csr_regs.sv L132](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_csr_regs.sv#L132)
 
-**Verification** · [V-hbf-admin_reg](../trace/V-hbf-admin_reg.md) · gap · 5/6 criteria passed · 7 evidence records · [Revalidation · review](../../sdd.html#need/admin_reg)
+**Verification** · [V-hbf-admin_reg](../trace/V-hbf-admin_reg.md) · gap · 5/6 criteria passed · 7 evidence records · [Revalidation · required](../../sdd.html#need/admin_reg)
 
 - clause/admin_reg_1627 · [test/tb/hbf_csr/test_cmd.py::nobody_answers](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/92dd1d8558c73d1dc5f15be883d966d068b454da/results/hbf_csr_tests.json) · pass · evaluated under need/admin_reg
 - clause/admin_reg_1933 · [test/tb/hbf_csr/test_regs.py::after_reset](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/92dd1d8558c73d1dc5f15be883d966d068b454da/results/hbf_csr_tests.json) · pass · evaluated under need/admin_reg
@@ -85,7 +85,7 @@ Read the always-on registers before and after power transitions. Check which val
 
 **RTL Implementation** · full · [rtl/hbf/hbf_aon.sv L124](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_aon.sv#L124) · [rtl/hbf/hbf_aon.sv L160](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_aon.sv#L160)
 
-**Verification** · [V-hbf-always_on](../trace/V-hbf-always_on.md) · gap · 1/9 criteria passed · 1 evidence records · [Revalidation · review](../../sdd.html#need/always_on)
+**Verification** · [V-hbf-always_on](../trace/V-hbf-always_on.md) · gap · 1/9 criteria passed · 1 evidence records · [Revalidation · required](../../sdd.html#need/always_on)
 
 - clause/always_on_2926 · [test/tb/hbf_csr/test_regs.py::always_on](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/92dd1d8558c73d1dc5f15be883d966d068b454da/results/hbf_csr_tests.json) · pass · evaluated under need/always_on
 
@@ -181,7 +181,7 @@ Other plans · [MA-CHANNEL](MA-CHANNEL.md) · [MA-LINK-DATA](MA-LINK-DATA.md) ·
 
 **RTL Implementation** · full · [rtl/hbf/hbf_route.sv L270](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_route.sv#L270) · [rtl/hbf/hbf_route.sv L386](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_route.sv#L386) · [rtl/hbf/hbf_wr_ans.sv L389](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_wr_ans.sv#L389)
 
-**Verification** · [V-hbf-types](../trace/V-hbf-types.md) · gap · 6/7 criteria passed · 7 evidence records · [Revalidation · required](../../sdd.html#need/types)
+**Verification** · [V-hbf-types](../trace/V-hbf-types.md) · gap · 6/7 criteria passed · 7 evidence records · [Revalidation · review](../../sdd.html#need/types)
 
 - clause/types_1379 · [test/tb/hbf_csr/test_route.py::flash_alone](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/92dd1d8558c73d1dc5f15be883d966d068b454da/results/hbf_csr_tests.json) · pass · evaluated under need/types
 - clause/types_1380 · [test/tb/hbf_csr/test_cmd.py::unknown](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/92dd1d8558c73d1dc5f15be883d966d068b454da/results/hbf_csr_tests.json) · pass · evaluated under need/types

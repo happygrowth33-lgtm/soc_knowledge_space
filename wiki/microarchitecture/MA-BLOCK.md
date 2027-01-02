@@ -28,7 +28,7 @@ Other plans · [MA-ER-AUTO](MA-ER-AUTO.md)
 
 **RTL Implementation** · full · [rtl/hbf/hbf_blk_eng.sv L153](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_blk_eng.sv#L153) · [rtl/hbf/hbf_boot.sv L747](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_boot.sv#L747)
 
-**Verification** · [V-nand-N23](../trace/V-nand-N23.md) · pass · 2/2 criteria passed · 2 evidence records · [Revalidation · review](../../sdd.html#nand/N23)
+**Verification** · [V-nand-N23](../trace/V-nand-N23.md) · pass · 2/2 criteria passed · 2 evidence records · [Revalidation · required](../../sdd.html#nand/N23)
 
 - boot.first_start · [first_start](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/92dd1d8558c73d1dc5f15be883d966d068b454da/ontology/mapping/mapwork/ac/runs/storage.json) · pass · evaluated under nand/N23
 - clause/bad_blocks_560_2 · [test/tb/hbf_blk/test_hbf_blk.py::jobs](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/92dd1d8558c73d1dc5f15be883d966d068b454da/results/hbf_blk_tests.json) · pass · evaluated under need/bad_blocks
@@ -54,7 +54,7 @@ Other plans · [MA-WR-RESP](MA-WR-RESP.md)
 
 **RTL Implementation** · full · [rtl/hbf/hbf_blk_eng.sv L1172](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_blk_eng.sv#L1172) · [rtl/hbf/hbf_blk_eng.sv L1223](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_blk_eng.sv#L1223)
 
-**Verification** · [V-nand-N35](../trace/V-nand-N35.md) · pass · 4/4 criteria passed · 4 evidence records · [Revalidation · review](../../sdd.html#nand/N35)
+**Verification** · [V-nand-N35](../trace/V-nand-N35.md) · pass · 4/4 criteria passed · 4 evidence records · [Revalidation · required](../../sdd.html#nand/N35)
 
 - clause/program_fail_2509 · [test/tb/hbf_wr/test_hbf_wr.py::program_fails](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/92dd1d8558c73d1dc5f15be883d966d068b454da/ontology/mapping/generated/code/checks/write.xml) · pass · evaluated under need/program_fail
 - clause/program_fail_2519 · [test/tb/hbf_blk/test_hbf_blk.py::spare_blocks](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/92dd1d8558c73d1dc5f15be883d966d068b454da/results/hbf_blk_tests.json) · pass · evaluated under need/program_fail
@@ -108,7 +108,7 @@ Other plans · [MA-READ-RETRY](MA-READ-RETRY.md)
 
 **RTL Implementation** · full · [rtl/hbf/hbf_blk_eng.sv L153](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_blk_eng.sv#L153) · [rtl/hbf/hbf_blk_eng.sv L1172](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_blk_eng.sv#L1172) · [rtl/hbf/hbf_blk_eng.sv L1223](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_blk_eng.sv#L1223)
 
-**Verification** · [V-hbf-bad_blocks](../trace/V-hbf-bad_blocks.md) · gap · 6/8 criteria passed · 13 evidence records · [Revalidation · review](../../sdd.html#need/bad_blocks)
+**Verification** · [V-hbf-bad_blocks](../trace/V-hbf-bad_blocks.md) · gap · 6/8 criteria passed · 13 evidence records · [Revalidation · required](../../sdd.html#need/bad_blocks)
 
 - clause/bad_blocks_2527 · [test/tb/hbf_blk/test_hbf_blk.py::spare_blocks](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/92dd1d8558c73d1dc5f15be883d966d068b454da/results/hbf_blk_tests.json) · pass · evaluated under need/bad_blocks
 - clause/bad_blocks_2529 · [test/tb/hbf_blk/test_hbf_blk.py::spare_blocks](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/92dd1d8558c73d1dc5f15be883d966d068b454da/results/hbf_blk_tests.json) · pass · evaluated under need/bad_blocks

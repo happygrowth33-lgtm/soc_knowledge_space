@@ -26,7 +26,7 @@ Switch modes while the device is active. Check that only permitted moves occur a
 
 **RTL Implementation** · full · [rtl/hbf/hbf_blk_eng.sv L876](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_blk_eng.sv#L876) · [rtl/hbf/hbf_blk_eng.sv L955](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_blk_eng.sv#L955)
 
-**Verification** · [V-nand-N37](../trace/V-nand-N37.md) · pass · 3/3 criteria passed · 6 evidence records · [Revalidation · review](../../sdd.html#nand/N37)
+**Verification** · [V-nand-N37](../trace/V-nand-N37.md) · pass · 3/3 criteria passed · 6 evidence records · [Revalidation · required](../../sdd.html#nand/N37)
 
 - clause/wear_3067 · [test/tb/hbf_csr/test_regs.py::every_bit](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/92dd1d8558c73d1dc5f15be883d966d068b454da/results/hbf_csr_tests.json) · pass · evaluated under need/wear
 - clause/wear_3067 · [test/tb/hbf_csr/test_regs.py::features](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/92dd1d8558c73d1dc5f15be883d966d068b454da/results/hbf_csr_tests.json) · pass · evaluated under need/wear
@@ -53,7 +53,7 @@ Compare the current, average and maximum program/erase counts against the refere
 
 **RTL Implementation** · full · [rtl/hbf/hbf_csr_regs.sv L280](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_csr_regs.sv#L280) · [rtl/hbf/hbf_csr_regs.sv L281](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_csr_regs.sv#L281)
 
-**Verification** · [V-nand-N38](../trace/V-nand-N38.md) · pass · 2/2 criteria passed · 6 evidence records · [Revalidation · review](../../sdd.html#nand/N38)
+**Verification** · [V-nand-N38](../trace/V-nand-N38.md) · pass · 2/2 criteria passed · 6 evidence records · [Revalidation · required](../../sdd.html#nand/N38)
 
 - clause/wear_3295 · [test/tb/hbf_csr/test_regs.py::after_reset](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/92dd1d8558c73d1dc5f15be883d966d068b454da/results/hbf_csr_tests.json) · pass · evaluated under need/wear
 - clause/wear_3295 · [test/tb/hbf_csr/test_regs.py::every_bit](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/92dd1d8558c73d1dc5f15be883d966d068b454da/results/hbf_csr_tests.json) · pass · evaluated under need/wear
@@ -80,7 +80,7 @@ Track reads per physical block and verify that a refresh starts before the safe 
 
 **RTL Implementation** · full · [rtl/hbf/hbf_blk_rdc.sv L79](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_blk_rdc.sv#L79) · [rtl/hbf/hbf_blk_rdc.sv L82](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_blk_rdc.sv#L82)
 
-**Verification** · [V-nand-N39](../trace/V-nand-N39.md) · pass · 4/4 criteria passed · 11 evidence records · [Revalidation · review](../../sdd.html#nand/N39)
+**Verification** · [V-nand-N39](../trace/V-nand-N39.md) · pass · 4/4 criteria passed · 11 evidence records · [Revalidation · required](../../sdd.html#nand/N39)
 
 - clause/read_count_5004 · [test/tb/hbf_blk/test_hbf_blk.py::counters](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/92dd1d8558c73d1dc5f15be883d966d068b454da/results/hbf_blk_tests.json) · pass · evaluated under need/read_count
 - clause/read_count_5004 · [test/tb/hbf_blk/test_hbf_blk.py::random_traffic](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/92dd1d8558c73d1dc5f15be883d966d068b454da/results/hbf_blk_tests.json) · pass · evaluated under need/read_count
@@ -191,7 +191,7 @@ Check automatic, host-managed and disabled wear leveling. Every valid address mu
 
 **RTL Implementation** · full · [rtl/hbf/hbf_blk_eng.sv L876](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_blk_eng.sv#L876) · [rtl/hbf/hbf_blk_eng.sv L1201](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_blk_eng.sv#L1201)
 
-**Verification** · [V-hbf-wear](../trace/V-hbf-wear.md) · gap · 6/7 criteria passed · 13 evidence records · [Revalidation · review](../../sdd.html#need/wear)
+**Verification** · [V-hbf-wear](../trace/V-hbf-wear.md) · gap · 6/7 criteria passed · 13 evidence records · [Revalidation · required](../../sdd.html#need/wear)
 
 - clause/wear_3067 · [test/tb/hbf_csr/test_regs.py::every_bit](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/92dd1d8558c73d1dc5f15be883d966d068b454da/results/hbf_csr_tests.json) · pass · evaluated under need/wear
 - clause/wear_3067 · [test/tb/hbf_csr/test_regs.py::features](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/92dd1d8558c73d1dc5f15be883d966d068b454da/results/hbf_csr_tests.json) · pass · evaluated under need/wear
@@ -223,7 +223,7 @@ Check addresses, data and erase counts after a swap. Reject an invalid swap with
 
 **RTL Implementation** · full · [rtl/hbf/hbf_blk_eng.sv L1115](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_blk_eng.sv#L1115) · [rtl/hbf/hbf_csr.sv L376](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_csr.sv#L376)
 
-**Verification** · [V-hbf-zones](../trace/V-hbf-zones.md) · pass · 8/8 criteria passed · 10 evidence records · [Revalidation · review](../../sdd.html#need/zones)
+**Verification** · [V-hbf-zones](../trace/V-hbf-zones.md) · pass · 8/8 criteria passed · 10 evidence records · [Revalidation · required](../../sdd.html#need/zones)
 
 - clause/zones_1764 · [test/tb/hbf_csr/test_cmd.py::remap](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/92dd1d8558c73d1dc5f15be883d966d068b454da/results/hbf_csr_tests.json) · pass · evaluated under need/zones
 - clause/zones_1766 · [test/tb/hbf_blk/test_hbf_blk.py::jobs](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/92dd1d8558c73d1dc5f15be883d966d068b454da/results/hbf_blk_tests.json) · pass · evaluated under need/zones

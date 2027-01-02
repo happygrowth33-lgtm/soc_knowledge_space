@@ -61,7 +61,7 @@ Inject flit errors, retries and retraining. Compare the hardware counters with t
 
 **RTL Implementation** · partial · [rtl/hbf/hbf_csr.sv L383](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_csr.sv#L383) · [rtl/ucie/ucie_adapter_tx.sv L133](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/ucie/ucie_adapter_tx.sv#L133)
 
-**Verification** · [V-hbf-admin_ucie](../trace/V-hbf-admin_ucie.md) · gap · 1/2 criteria passed · 1 evidence records · [Revalidation · review](../../sdd.html#need/admin_ucie)
+**Verification** · [V-hbf-admin_ucie](../trace/V-hbf-admin_ucie.md) · gap · 1/2 criteria passed · 1 evidence records · [Revalidation · required](../../sdd.html#need/admin_ucie)
 
 - clause/admin_ucie_1486 · [test/tb/hbf_csr/test_cmd.py::link_counters](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/92dd1d8558c73d1dc5f15be883d966d068b454da/results/hbf_csr_tests.json) · pass · evaluated under need/admin_ucie
 
@@ -86,7 +86,7 @@ Trigger each interrupt source alone and in combination. Check masking, clearing 
 
 **RTL Implementation** · full · [rtl/hbf/hbf_csr_regs.sv L196](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_csr_regs.sv#L196) · [rtl/hbf/hbf_csr_regs.sv L204](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_csr_regs.sv#L204)
 
-**Verification** · [V-hbf-irq](../trace/V-hbf-irq.md) · gap · 2/5 criteria passed · 2 evidence records · [Revalidation · review](../../sdd.html#need/irq)
+**Verification** · [V-hbf-irq](../trace/V-hbf-irq.md) · gap · 2/5 criteria passed · 2 evidence records · [Revalidation · required](../../sdd.html#need/irq)
 
 - clause/irq_2137 · [test/tb/hbf_csr/test_log.py::interrupt](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/92dd1d8558c73d1dc5f15be883d966d068b454da/results/hbf_csr_tests.json) · pass · evaluated under need/irq
 - clause/irq_2137_2 · [test/tb/hbf_csr/test_log.py::interrupt](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/92dd1d8558c73d1dc5f15be883d966d068b454da/results/hbf_csr_tests.json) · pass · evaluated under need/irq

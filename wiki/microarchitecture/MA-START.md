@@ -49,7 +49,7 @@ Initialize the core dies and rebuild the required mapping state. Keep user traff
 
 **RTL Implementation** · partial · [rtl/hbf/hbf_boot.sv L410](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_boot.sv#L410) · [rtl/hbf/hbf_boot.sv L614](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_boot.sv#L614)
 
-**Verification** · [V-hbf-nand_init](../trace/V-hbf-nand_init.md) · gap · 2/10 criteria passed · 2 evidence records · [Revalidation · review](../../sdd.html#need/nand_init)
+**Verification** · [V-hbf-nand_init](../trace/V-hbf-nand_init.md) · gap · 2/10 criteria passed · 2 evidence records · [Revalidation · required](../../sdd.html#need/nand_init)
 
 - clause/nand_init_3094 · [test/tb/hbf_csr/test_route.py::not_ready](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/92dd1d8558c73d1dc5f15be883d966d068b454da/results/hbf_csr_tests.json) · pass · evaluated under need/nand_init
 - clause/nand_init_3607 · [test/tb/hbf_die/test_rst.py::test_rst_heat](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/92dd1d8558c73d1dc5f15be883d966d068b454da/results/hbf_die_tests.json) · pass · evaluated under need/nand_init

@@ -226,7 +226,7 @@ Stop accepting work, finish pending operations and save the mapping. Verify the 
 
 **RTL Implementation** · full · [rtl/hbf/hbf_boot.sv L632](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_boot.sv#L632) · [rtl/hbf/hbf_boot.sv L788](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_boot.sv#L788)
 
-**Verification** · [V-hbf-stop](../trace/V-hbf-stop.md) · gap · 3/8 criteria passed · 4 evidence records · [Revalidation · review](../../sdd.html#need/stop)
+**Verification** · [V-hbf-stop](../trace/V-hbf-stop.md) · gap · 3/8 criteria passed · 4 evidence records · [Revalidation · required](../../sdd.html#need/stop)
 
 - clause/stop_3074 · [test/tb/hbf_csr/test_route.py::not_ready](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/92dd1d8558c73d1dc5f15be883d966d068b454da/results/hbf_csr_tests.json) · pass · evaluated under need/stop
 - clause/stop_3074 · [test/tb/hbf_csr/test_route.py::on_and_off](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/92dd1d8558c73d1dc5f15be883d966d068b454da/results/hbf_csr_tests.json) · pass · evaluated under need/stop

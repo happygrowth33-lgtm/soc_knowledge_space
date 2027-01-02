@@ -28,7 +28,7 @@ Other plans · [MA-TRIP](MA-TRIP.md)
 
 **RTL Implementation** · partial · [rtl/hbf/hbf_aon.sv L193](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_aon.sv#L193) · [rtl/hbf/hbf_therm.sv L89](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_therm.sv#L89)
 
-**Verification** · [V-hbf-cattrip](../trace/V-hbf-cattrip.md) · gap · 4/6 criteria passed · 15 evidence records · [Revalidation · review](../../sdd.html#need/cattrip)
+**Verification** · [V-hbf-cattrip](../trace/V-hbf-cattrip.md) · gap · 4/6 criteria passed · 15 evidence records · [Revalidation · required](../../sdd.html#need/cattrip)
 
 - clause/cattrip_3133 · [test/tb/hbf_boot/test_hbf_therm.py::states](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/92dd1d8558c73d1dc5f15be883d966d068b454da/results/hbf_boot_tests.json) · pass · evaluated under need/cattrip
 - clause/cattrip_3133 · [test/tb/hbf_csr/test_regs.py::things_that_happen](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/92dd1d8558c73d1dc5f15be883d966d068b454da/results/hbf_csr_tests.json) · pass · evaluated under need/cattrip
@@ -58,7 +58,7 @@ Check the rate limits, temperature thresholds and recovery behavior as the stack
 
 **RTL Implementation** · full · [rtl/hbf/hbf_therm.sv L84](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_therm.sv#L84) · [rtl/hbf/hbf_therm.sv L89](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_therm.sv#L89) · [rtl/hbf/hbf_therm.sv L150](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_therm.sv#L150)
 
-**Verification** · [V-hbf-heat](../trace/V-hbf-heat.md) · gap · 7/11 criteria passed · 17 evidence records · [Revalidation · review](../../sdd.html#need/heat)
+**Verification** · [V-hbf-heat](../trace/V-hbf-heat.md) · gap · 7/11 criteria passed · 17 evidence records · [Revalidation · required](../../sdd.html#need/heat)
 
 - clause/heat_3330 · [test/tb/hbf_boot/test_hbf_therm.py::states](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/92dd1d8558c73d1dc5f15be883d966d068b454da/results/hbf_boot_tests.json) · pass · evaluated under need/heat
 - clause/heat_4657 · [test/tb/hbf_csr/test_regs.py::state_of_the_hardware](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/92dd1d8558c73d1dc5f15be883d966d068b454da/results/hbf_csr_tests.json) · pass · evaluated under need/heat
