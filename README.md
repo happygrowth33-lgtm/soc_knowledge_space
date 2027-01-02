@@ -1,5 +1,20 @@
 # SoC Knowledge Space
 
+## DeepSeek V4 Flash experiment · 2 January 2027
+
+A host decoder used the NPU's simulated routed expert path in all **43 layers**. Attention, routing, shared experts and token selection ran in software. The flash and HBM interfaces used behavioral models.
+
+| Check | Result |
+|---|---|
+| RTL arithmetic | 160,628,736 accumulators matched the integer reference. |
+| Base die | A separate replay connected the read controller and error correction RTL to modeled NAND. All 258 expert samples matched. |
+| Late input | All 258 sampled experts reproduced the same results after staging through modeled HBM. |
+| KV260 | 12,384 sampled results matched across all 43 layers. The FPGA exercised a PE row on a single prefill position. |
+| Short regression | The RTL-assisted run matched 3/3 CPU token sequences and answered 2/3 questions correctly. |
+| Elapsed time | The RTL-assisted batch took 2838.8 s and the cloud CPU control took 398.7 s. Simulation and checking time do not predict silicon speed. |
+
+These observations relate to ARD-03 and ARD-04. Existing acceptance decisions, ASIC timing and layout status remain unchanged. Detailed traces and the current database remain private.
+
 ## Project status through ECO34
 
 **The integrated HBF layout remains partial.** The latest assembly experiment connected more channel signals. The selected layout still uses the earlier parent blocks. Full-chip timing, connectivity and physical signoff remain open.
