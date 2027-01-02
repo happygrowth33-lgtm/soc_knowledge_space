@@ -1,5 +1,28 @@
 # SoC Knowledge Space
 
+## NPU and HBF integration · 2 January 2027
+
+The compute top now performs projection, rotary position embedding,
+attention, softmax, KV caching and expert selection. It sends packed
+activations and selected experts directly to the existing engine. Firmware supplies weights, rotation coefficients,
+router scores and gates. **Full-chip GDS remains blocked.**
+
+| Test | Result and scope |
+|---|---|
+| KV260 at 50 MHz | Both front-end replays passed, covering 64,293 and 387,433 records including resets and expected rejections. The original starter image was restored after each test. |
+| Captured attention | One selected query and head from each of 43 layers. All 22,016 quantized output values and 258 expert IDs matched their fixed-point references. Mean output cosine against floating point was 0.999589 with a substitute zero sink logit. |
+| Synthetic network | The integrated expert engine simulated 43 dependent layers with two channels, 512-wide queries, six of eight candidates and memory models. All 11,008 sums matched. A repeat produced identical output in 1,978,474 cycles. |
+| Two-die simulation | Three layers with 512-wide queries passed twice from cold boot and once with link and flash faults. Each run checked 61,440 lane words and 768 sums. The PHY and external memories were modeled. |
+| HBF path across all 43 layers | Eight separately booted segments matched the continuous synthetic run at every layer. All 880,640 lane words and 11,008 sums passed. Seven boundaries used recorded state. |
+| Other models | All 36 synthetic configurations across 35 profiles passed attention checks. 28 sent all choices, seven checked ranking only and one was dense. Four MiniMax profiles exercised native Top-4 or Top-8. |
+| Default 16-channel configuration | Structural checks completed without errors. Product mapping and routing remain open. |
+| Exploratory layout | Four standalone logic blocks reached GDS. The combined front end has a partial stream with 19 missing SRAM layouts. Setup and hold were positive at both corners on a repaired trial. Well-tap distance violations fell to zero. The independent geometry check still found 27,778 markers and electrical violations remain. |
+
+The board image covers the front end. The engine and base die were
+tested in simulation. This revision has no checkpoint text-generation
+benchmark or fabrication approval. The earlier decoder comparison below
+uses the previous design.
+
 ## DeepSeek V4 Flash · 43-layer comparison · 2 January 2027
 
 The decoder used simulated attention products, KV cache reads and expert
