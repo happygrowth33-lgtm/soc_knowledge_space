@@ -1,6 +1,29 @@
 # SoC Knowledge Space
 
-## DeepSeek V4 Flash experiment · 2 January 2027
+## Attention, KV cache and expert selection · 2 January 2027
+
+The new RTL supplied attention products, cache reads and expert IDs to every
+layer of a 43-layer DeepSeek V4 Flash decoder. The host handled projections,
+softmax, compression, router scores, expert math and other operators for
+this comparison. The first three layers used the checkpoint's ordered table.
+
+| Same three short prompts | CPU | Three blocks in RTL simulation |
+|---|---|---|
+| Wall time with checks | 264.61 s | 417.32 s |
+| Exact answers | 2 of 3 | 2 of 3 |
+
+All eight token IDs including stop tokens matched. Both runs answered one
+bit question incorrectly. This sample measures agreement on three prompts.
+These host times include reference checks and give no device throughput estimate.
+
+The KV260 reproduced 708 query-key scores, 22,016 output components and
+258 expert IDs from one prefill position and one head per layer. Separate
+synthetic tests exercised 36 attention configurations from 35 profiles,
+including MiniMax. Full checkpoint inference was limited to DeepSeek.
+The board returned to its original firmware. Product acceptance and ASIC
+layout status remain unchanged. Detailed evidence stays private.
+
+## Earlier expert-only experiment · 2 January 2027
 
 A host decoder used the NPU's simulated routed expert path in all **43 layers**. Attention, routing, shared experts and token selection ran in software. The flash and HBM interfaces used behavioral models.
 
