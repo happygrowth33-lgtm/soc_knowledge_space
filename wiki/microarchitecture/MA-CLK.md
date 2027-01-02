@@ -28,7 +28,7 @@ Other plans · [MA-START](MA-START.md)
 
 **RTL Implementation** · full · [rtl/hbf/hbf_rst.sv L139](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_rst.sv#L139) · [rtl/hbf/hbf_rst.sv L215](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_rst.sv#L215)
 
-**Verification** · [V-hbf-resets](../trace/V-hbf-resets.md) · gap · 6/7 criteria passed · 18 evidence records · [Revalidation · unchanged](../../sdd.html#need/resets)
+**Verification** · [V-hbf-resets](../trace/V-hbf-resets.md) · gap · 6/7 criteria passed · 18 evidence records · [Revalidation · required](../../sdd.html#need/resets)
 
 - clause/resets_3509 · [test/tb/hbf_blk/test_hbf_blk.py::resets](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/92dd1d8558c73d1dc5f15be883d966d068b454da/results/hbf_blk_tests.json) · pass · evaluated under need/resets
 - clause/resets_3524 · [test/tb/hbf_die/test_rst.py::test_rst_pins](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/92dd1d8558c73d1dc5f15be883d966d068b454da/results/hbf_die_tests.json) · pass · evaluated under need/resets

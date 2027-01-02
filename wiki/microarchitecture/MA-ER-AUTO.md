@@ -155,7 +155,7 @@ Other plans · [MA-WR-PROG](MA-WR-PROG.md)
 
 **RTL Implementation** · partial · [rtl/hbf/hbf_blk_eng.sv L415](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_blk_eng.sv#L415) · [rtl/hbf/hbf_blk_eng.sv L1238](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_blk_eng.sv#L1238) · [rtl/hbf/hbf_wr_pln.sv L234](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_wr_pln.sv#L234)
 
-**Verification** · [V-hbf-write_order](../trace/V-hbf-write_order.md) · gap · 10/11 criteria passed · 12 evidence records · [Revalidation · review](../../sdd.html#need/write_order)
+**Verification** · [V-hbf-write_order](../trace/V-hbf-write_order.md) · gap · 10/11 criteria passed · 12 evidence records · [Revalidation · required](../../sdd.html#need/write_order)
 
 - clause/write_order_2274 · [test/tb/hbf_wr/test_hbf_wr.py::rounds](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/92dd1d8558c73d1dc5f15be883d966d068b454da/ontology/mapping/generated/code/checks/write.xml) · pass · evaluated under need/write_order
 - clause/write_order_2285 · [test/tb/hbf_wr/test_hbf_wr.py::chain](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/92dd1d8558c73d1dc5f15be883d966d068b454da/ontology/mapping/generated/code/checks/write.xml) · pass · evaluated under need/write_order

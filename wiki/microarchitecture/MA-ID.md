@@ -65,7 +65,7 @@ Other plans · [MA-ISSUE](MA-ISSUE.md)
 
 **RTL Implementation** · partial · [rtl/soc/ctl_tile.sv L92](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/soc/ctl_tile.sv#L92) · [rtl/soc/mesh_router.sv L160](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/soc/mesh_router.sv#L160)
 
-**Verification** · [V-sys-S32](../trace/V-sys-S32.md) · gap · 0/1 criteria passed · 0 evidence records · [Revalidation · unchanged](../../sdd.html#sys/S32)
+**Verification** · [V-sys-S32](../trace/V-sys-S32.md) · gap · 0/1 criteria passed · 0 evidence records · [Revalidation · required](../../sdd.html#sys/S32)
 
 **PnR** · Physical scope for this IP
 
@@ -81,7 +81,7 @@ Hold a response across a step boundary and check that it cannot complete work fo
 
 **RTL Implementation** · partial · [rtl/soc/mem_node.sv L149](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/soc/mem_node.sv#L149)
 
-**Verification** · [V-sys-S33](../trace/V-sys-S33.md) · gap · 0/1 criteria passed · 0 evidence records · [Revalidation · unchanged](../../sdd.html#sys/S33)
+**Verification** · [V-sys-S33](../trace/V-sys-S33.md) · gap · 0/1 criteria passed · 0 evidence records · [Revalidation · required](../../sdd.html#sys/S33)
 
 **PnR** · Physical scope for this IP
 

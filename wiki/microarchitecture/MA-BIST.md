@@ -28,7 +28,7 @@ Other plans · [MA-TSV-ADMIN](MA-TSV-ADMIN.md)
 
 **RTL Implementation** · deferred · [rtl/hbf/hbf_csr.sv L375](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_csr.sv#L375)
 
-**Verification** · [V-hbf-admin_bist](../trace/V-hbf-admin_bist.md) · deferred · 1/1 criteria passed · 1 evidence records · [Revalidation · unchanged](../../sdd.html#need/admin_bist)
+**Verification** · [V-hbf-admin_bist](../trace/V-hbf-admin_bist.md) · deferred · 1/1 criteria passed · 1 evidence records · [Revalidation · review](../../sdd.html#need/admin_bist)
 
 - clause/admin_bist_1697 · [test/tb/hbf_csr/test_cmd.py::bist_and_capacity](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/92dd1d8558c73d1dc5f15be883d966d068b454da/results/hbf_csr_tests.json) · pass · evaluated under need/admin_bist
 

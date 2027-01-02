@@ -46,7 +46,7 @@ Other plans · [MA-CONFIG](MA-CONFIG.md)
 
 **RTL Implementation** · partial · No reviewed RTL location
 
-**Verification** · [V-npu-R22](../trace/V-npu-R22.md) · gap · 0/2 criteria passed · 0 evidence records · [Revalidation · unchanged](../../sdd.html#npu/R22)
+**Verification** · [V-npu-R22](../trace/V-npu-R22.md) · gap · 0/2 criteria passed · 0 evidence records · [Revalidation · required](../../sdd.html#npu/R22)
 
 **PnR** · Physical scope for this IP
 
@@ -64,7 +64,7 @@ Other plans · [MA-DMA](MA-DMA.md) · [MA-FAULT](MA-FAULT.md)
 
 **RTL Implementation** · partial · [rtl/soc/chan_dma.sv L192](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/soc/chan_dma.sv#L192)
 
-**Verification** · [V-sys-S31](../trace/V-sys-S31.md) · gap · 0/1 criteria passed · 0 evidence records · [Revalidation · unchanged](../../sdd.html#sys/S31)
+**Verification** · [V-sys-S31](../trace/V-sys-S31.md) · gap · 0/1 criteria passed · 0 evidence records · [Revalidation · required](../../sdd.html#sys/S31)
 
 **PnR** · Physical scope for this IP
 

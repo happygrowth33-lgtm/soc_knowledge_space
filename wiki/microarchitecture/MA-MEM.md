@@ -26,7 +26,7 @@ For a 4 KiB return, the 99th percentile may take up to 600 cycles for attention,
 
 **RTL Implementation** · full · [rtl/soc/mem_end.sv L75](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/soc/mem_end.sv#L75) · [rtl/soc/mem_node.sv L134](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/soc/mem_node.sv#L134) · [rtl/soc/mem_port.sv L111](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/soc/mem_port.sv#L111)
 
-**Verification** · [V-npu-R10](../trace/V-npu-R10.md) · gap · 0/3 criteria passed · 0 evidence records · [Revalidation · unchanged](../../sdd.html#npu/R10)
+**Verification** · [V-npu-R10](../trace/V-npu-R10.md) · gap · 0/3 criteria passed · 0 evidence records · [Revalidation · required](../../sdd.html#npu/R10)
 
 **PnR** · Physical scope for this IP
 
@@ -42,7 +42,7 @@ In one interval, reach 200 GB/s of reads and 60 GB/s of writes through the 30-st
 
 **RTL Implementation** · full · [rtl/soc/mem_end.sv L76](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/soc/mem_end.sv#L76) · [rtl/soc/mem_end.sv L97](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/soc/mem_end.sv#L97) · [rtl/soc/mem_port.sv L107](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/soc/mem_port.sv#L107)
 
-**Verification** · [V-npu-R11](../trace/V-npu-R11.md) · gap · 0/1 criteria passed · 0 evidence records · [Revalidation · unchanged](../../sdd.html#npu/R11)
+**Verification** · [V-npu-R11](../trace/V-npu-R11.md) · gap · 0/1 criteria passed · 0 evidence records · [Revalidation · required](../../sdd.html#npu/R11)
 
 **PnR** · Physical scope for this IP
 
@@ -60,7 +60,7 @@ Other plans · [MA-WEIGHT](MA-WEIGHT.md)
 
 **RTL Implementation** · full · [rtl/hbm/hbm_ctrl.sv L1](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbm/hbm_ctrl.sv#L1) · [rtl/soc/mem_end.sv L97](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/soc/mem_end.sv#L97) · [rtl/soc/ring_link.sv L53](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/soc/ring_link.sv#L53)
 
-**Verification** · [V-npu-R2](../trace/V-npu-R2.md) · gap · 0/4 criteria passed · 0 evidence records · [Revalidation · unchanged](../../sdd.html#npu/R2)
+**Verification** · [V-npu-R2](../trace/V-npu-R2.md) · gap · 0/4 criteria passed · 0 evidence records · [Revalidation · required](../../sdd.html#npu/R2)
 
 **PnR** · Physical scope for this IP
 
@@ -78,7 +78,7 @@ Measure all 32 tiles with and without ring traffic. Check 64 B per cycle and 95%
 
 **RTL Implementation** · full · [rtl/soc/mem_node.sv L149](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/soc/mem_node.sv#L149) · [rtl/soc/mem_port.sv L107](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/soc/mem_port.sv#L107) · [rtl/soc/mesh_router.sv L160](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/soc/mesh_router.sv#L160)
 
-**Verification** · [V-npu-R9](../trace/V-npu-R9.md) · gap · 0/4 criteria passed · 0 evidence records · [Revalidation · unchanged](../../sdd.html#npu/R9)
+**Verification** · [V-npu-R9](../trace/V-npu-R9.md) · gap · 0/4 criteria passed · 0 evidence records · [Revalidation · required](../../sdd.html#npu/R9)
 
 **PnR** · Physical scope for this IP
 
@@ -94,7 +94,7 @@ Run competing workloads for an extended period and measure service latency and s
 
 **RTL Implementation** · partial · [rtl/soc/mem_node.sv L149](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/soc/mem_node.sv#L149) · [rtl/soc/mesh_router.sv L160](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/soc/mesh_router.sv#L160)
 
-**Verification** · [V-sys-S36](../trace/V-sys-S36.md) · gap · 0/1 criteria passed · 0 evidence records · [Revalidation · unchanged](../../sdd.html#sys/S36)
+**Verification** · [V-sys-S36](../trace/V-sys-S36.md) · gap · 0/1 criteria passed · 0 evidence records · [Revalidation · required](../../sdd.html#sys/S36)
 
 **PnR** · Physical scope for this IP
 

@@ -42,7 +42,7 @@ On each 33 × 26 mm die, allow up to 60 mm² for added cells and RAM. Check each
 
 **RTL Implementation** · partial · No reviewed RTL location
 
-**Verification** · [V-npu-R20](../trace/V-npu-R20.md) · gap · 0/4 criteria passed · 0 evidence records · [Revalidation · unchanged](../../sdd.html#npu/R20)
+**Verification** · [V-npu-R20](../trace/V-npu-R20.md) · gap · 0/4 criteria passed · 0 evidence records · [Revalidation · required](../../sdd.html#npu/R20)
 
 **PnR** · Physical scope for this IP
 

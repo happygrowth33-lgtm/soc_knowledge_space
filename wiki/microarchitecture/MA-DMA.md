@@ -28,7 +28,7 @@ Other plans · [MA-FAULT](MA-FAULT.md) · [MA-HOST](MA-HOST.md)
 
 **RTL Implementation** · partial · [rtl/soc/chan_dma.sv L192](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/soc/chan_dma.sv#L192)
 
-**Verification** · [V-sys-S31](../trace/V-sys-S31.md) · gap · 0/1 criteria passed · 0 evidence records · [Revalidation · unchanged](../../sdd.html#sys/S31)
+**Verification** · [V-sys-S31](../trace/V-sys-S31.md) · gap · 0/1 criteria passed · 0 evidence records · [Revalidation · required](../../sdd.html#sys/S31)
 
 **PnR** · Physical scope for this IP
 

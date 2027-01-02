@@ -28,7 +28,7 @@ Other plans · [MA-HOST](MA-HOST.md)
 
 **RTL Implementation** · partial · No reviewed RTL location
 
-**Verification** · [V-npu-R22](../trace/V-npu-R22.md) · gap · 0/2 criteria passed · 0 evidence records · [Revalidation · unchanged](../../sdd.html#npu/R22)
+**Verification** · [V-npu-R22](../trace/V-npu-R22.md) · gap · 0/2 criteria passed · 0 evidence records · [Revalidation · required](../../sdd.html#npu/R22)
 
 **PnR** · Physical scope for this IP
 

@@ -140,7 +140,7 @@ Check the retirement map and usable capacity before and after a restart. Reject 
 
 **RTL Implementation** · full · [rtl/hbf/hbf_blk_eng.sv L1172](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_blk_eng.sv#L1172) · [rtl/hbf/hbf_csr.sv L388](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_csr.sv#L388)
 
-**Verification** · [V-hbf-reduced](../trace/V-hbf-reduced.md) · gap · 5/6 criteria passed · 6 evidence records · [Revalidation · review](../../sdd.html#need/reduced)
+**Verification** · [V-hbf-reduced](../trace/V-hbf-reduced.md) · gap · 5/6 criteria passed · 6 evidence records · [Revalidation · required](../../sdd.html#need/reduced)
 
 - clause/reduced_1857 · [test/tb/hbf_csr/test_cmd.py::bist_and_capacity](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/92dd1d8558c73d1dc5f15be883d966d068b454da/results/hbf_csr_tests.json) · pass · evaluated under need/reduced
 - clause/reduced_1899 · [test/tb/hbf_csr/test_cmd.py::bist_and_capacity](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/92dd1d8558c73d1dc5f15be883d966d068b454da/results/hbf_csr_tests.json) · pass · evaluated under need/reduced

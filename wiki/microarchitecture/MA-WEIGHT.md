@@ -28,7 +28,7 @@ Other plans · [MA-CHANNEL](MA-CHANNEL.md)
 
 **RTL Implementation** · full · [rtl/hbf/hbf_base_die.sv L19](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_base_die.sv#L19) · [rtl/hbf/hbf_rd_core.sv L294](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_rd_core.sv#L294) · [rtl/link/hbf_link_dev.sv L42](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/link/hbf_link_dev.sv#L42)
 
-**Verification** · [V-hbf-rate](../trace/V-hbf-rate.md) · gap · 0/4 criteria passed · 0 evidence records · [Revalidation · review](../../sdd.html#need/rate)
+**Verification** · [V-hbf-rate](../trace/V-hbf-rate.md) · gap · 0/4 criteria passed · 0 evidence records · [Revalidation · required](../../sdd.html#need/rate)
 
 **PnR** · Physical scope for this IP
 
@@ -75,7 +75,7 @@ Other plans · [MA-MEM](MA-MEM.md)
 
 **RTL Implementation** · full · [rtl/hbm/hbm_ctrl.sv L1](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbm/hbm_ctrl.sv#L1) · [rtl/soc/mem_end.sv L97](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/soc/mem_end.sv#L97) · [rtl/soc/ring_link.sv L53](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/soc/ring_link.sv#L53)
 
-**Verification** · [V-npu-R2](../trace/V-npu-R2.md) · gap · 0/4 criteria passed · 0 evidence records · [Revalidation · unchanged](../../sdd.html#npu/R2)
+**Verification** · [V-npu-R2](../trace/V-npu-R2.md) · gap · 0/4 criteria passed · 0 evidence records · [Revalidation · required](../../sdd.html#npu/R2)
 
 **PnR** · Physical scope for this IP
 

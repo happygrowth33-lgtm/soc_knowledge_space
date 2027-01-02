@@ -84,7 +84,7 @@ Review each crossing and exercise reset release at different clock phases.
 
 **RTL Implementation** · partial · [rtl/hbf/hbf_sync.sv L1](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_sync.sv#L1) · [rtl/hbf/hbf_sync_rst.sv L1](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_sync_rst.sv#L1) · [rtl/soc/gray_port.sv L83](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/soc/gray_port.sv#L83)
 
-**Verification** · [V-sys-S37](../trace/V-sys-S37.md) · gap · 0/1 criteria passed · 0 evidence records · [Revalidation · unchanged](../../sdd.html#sys/S37)
+**Verification** · [V-sys-S37](../trace/V-sys-S37.md) · gap · 0/1 criteria passed · 0 evidence records · [Revalidation · required](../../sdd.html#sys/S37)
 
 **PnR** · Physical scope for this IP
 

@@ -90,7 +90,7 @@ Measure timing, voltage and temperature together under the most demanding suppor
 
 **RTL Implementation** · unknown · No reviewed RTL location
 
-**Verification** · [V-sys-S29](../trace/V-sys-S29.md) · gap · 0/1 criteria passed · 0 evidence records · [Revalidation · unchanged](../../sdd.html#sys/S29)
+**Verification** · [V-sys-S29](../trace/V-sys-S29.md) · gap · 0/1 criteria passed · 0 evidence records · [Revalidation · required](../../sdd.html#sys/S29)
 
 **PnR** · Physical scope for this IP
 
@@ -106,7 +106,7 @@ Compare the final pin assignment, orientation and electrical connections with th
 
 **RTL Implementation** · unknown · No reviewed RTL location
 
-**Verification** · [V-sys-S30](../trace/V-sys-S30.md) · gap · 0/1 criteria passed · 0 evidence records · [Revalidation · unchanged](../../sdd.html#sys/S30)
+**Verification** · [V-sys-S30](../trace/V-sys-S30.md) · gap · 0/1 criteria passed · 0 evidence records · [Revalidation · required](../../sdd.html#sys/S30)
 
 **PnR** · Physical scope for this IP
 
@@ -122,7 +122,7 @@ Mix supported and unsupported revisions. Confirm that firmware detects the inter
 
 **RTL Implementation** · unknown · No reviewed RTL location
 
-**Verification** · [V-sys-S38](../trace/V-sys-S38.md) · gap · 0/1 criteria passed · 0 evidence records · [Revalidation · unchanged](../../sdd.html#sys/S38)
+**Verification** · [V-sys-S38](../trace/V-sys-S38.md) · gap · 0/1 criteria passed · 0 evidence records · [Revalidation · required](../../sdd.html#sys/S38)
 
 **PnR** · Physical scope for this IP
 

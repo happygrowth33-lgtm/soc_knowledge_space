@@ -65,7 +65,7 @@ Other plans · [MA-WR-RESP](MA-WR-RESP.md)
 
 **RTL Implementation** · full · [rtl/hbf/hbf_wr_ans.sv L384](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_wr_ans.sv#L384) · [rtl/hbf/hbf_wr_ans.sv L390](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_wr_ans.sv#L390) · [rtl/hbf/hbf_wr_pln.sv L272](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_wr_pln.sv#L272)
 
-**Verification** · [V-hbf-write_answer](../trace/V-hbf-write_answer.md) · gap · 6/10 criteria passed · 8 evidence records · [Revalidation · review](../../sdd.html#need/write_answer)
+**Verification** · [V-hbf-write_answer](../trace/V-hbf-write_answer.md) · gap · 6/10 criteria passed · 8 evidence records · [Revalidation · required](../../sdd.html#need/write_answer)
 
 - clause/write_answer_1461 · [test/tb/hbf_wr/test_hbf_wr.py::one_id](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/92dd1d8558c73d1dc5f15be883d966d068b454da/ontology/mapping/generated/code/checks/write.xml) · pass · evaluated under need/write_answer
 - clause/write_answer_1461 · [test/tb/hbf_wr/test_hbf_wr.py::same_id](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/92dd1d8558c73d1dc5f15be883d966d068b454da/ontology/mapping/generated/code/checks/write.xml) · pass · evaluated under need/write_answer
@@ -97,7 +97,7 @@ Read back the latest committed write and compare results while changing delays, 
 
 **RTL Implementation** · partial · [rtl/soc/mem_end.sv L97](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/soc/mem_end.sv#L97) · [rtl/soc/mem_node.sv L149](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/soc/mem_node.sv#L149)
 
-**Verification** · [V-npu-R23](../trace/V-npu-R23.md) · gap · 0/4 criteria passed · 0 evidence records · [Revalidation · unchanged](../../sdd.html#npu/R23)
+**Verification** · [V-npu-R23](../trace/V-npu-R23.md) · gap · 0/4 criteria passed · 0 evidence records · [Revalidation · required](../../sdd.html#npu/R23)
 
 **PnR** · Physical scope for this IP
 

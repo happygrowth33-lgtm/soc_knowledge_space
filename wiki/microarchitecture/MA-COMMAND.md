@@ -256,7 +256,7 @@ Compete reads, programs and erases at the busy boundary. No command may run twic
 
 **RTL Implementation** · full · [rtl/hbf/hbf_cmd.sv L126](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_cmd.sv#L126) · [rtl/hbf/hbf_cmd.sv L228](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_cmd.sv#L228) · [rtl/hbf/hbf_wr_pln.sv L165](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_wr_pln.sv#L165)
 
-**Verification** · [V-hbf-nand_cmd](../trace/V-hbf-nand_cmd.md) · gap · 4/6 criteria passed · 13 evidence records · [Revalidation · review](../../sdd.html#need/nand_cmd)
+**Verification** · [V-hbf-nand_cmd](../trace/V-hbf-nand_cmd.md) · gap · 4/6 criteria passed · 13 evidence records · [Revalidation · required](../../sdd.html#need/nand_cmd)
 
 - clause/nand_cmd_694 · [traffic](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/92dd1d8558c73d1dc5f15be883d966d068b454da/ontology/mapping/mapwork/ac/runs/storage.json) · pass · evaluated under need/nand_cmd
 - clause/nand_cmd_698_2 · [test/tb/hbf_wr/test_hbf_wr.py::limits](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/92dd1d8558c73d1dc5f15be883d966d068b454da/ontology/mapping/generated/code/checks/write.xml) · pass · evaluated under need/nand_cmd

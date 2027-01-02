@@ -132,7 +132,7 @@ Count physical reads, check the warning threshold and verify how each counter ch
 
 **RTL Implementation** · full · [rtl/hbf/hbf_blk_rdc.sv L79](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_blk_rdc.sv#L79) · [rtl/hbf/hbf_blk_rdc.sv L82](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_blk_rdc.sv#L82) · [rtl/hbf/hbf_csr_regs.sv L229](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_csr_regs.sv#L229)
 
-**Verification** · [V-hbf-read_count](../trace/V-hbf-read_count.md) · pass · 6/6 criteria passed · 15 evidence records · [Revalidation · review](../../sdd.html#need/read_count)
+**Verification** · [V-hbf-read_count](../trace/V-hbf-read_count.md) · pass · 6/6 criteria passed · 15 evidence records · [Revalidation · required](../../sdd.html#need/read_count)
 
 - clause/read_count_5004 · [test/tb/hbf_blk/test_hbf_blk.py::counters](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/92dd1d8558c73d1dc5f15be883d966d068b454da/results/hbf_blk_tests.json) · pass · evaluated under need/read_count
 - clause/read_count_5004 · [test/tb/hbf_blk/test_hbf_blk.py::random_traffic](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/92dd1d8558c73d1dc5f15be883d966d068b454da/results/hbf_blk_tests.json) · pass · evaluated under need/read_count
@@ -165,7 +165,7 @@ Trigger a rewrite at the read or retention limit. Verify data, counters and conc
 
 **RTL Implementation** · full · [rtl/hbf/hbf_blk_eng.sv L876](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_blk_eng.sv#L876) · [rtl/hbf/hbf_blk_rdc.sv L82](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_blk_rdc.sv#L82) · [rtl/hbf/hbf_wr_pln.sv L234](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_wr_pln.sv#L234)
 
-**Verification** · [V-hbf-refresh](../trace/V-hbf-refresh.md) · gap · 1/5 criteria passed · 1 evidence records · [Revalidation · review](../../sdd.html#need/refresh)
+**Verification** · [V-hbf-refresh](../trace/V-hbf-refresh.md) · gap · 1/5 criteria passed · 1 evidence records · [Revalidation · required](../../sdd.html#need/refresh)
 
 - clause/refresh_5004 · [test/tb/hbf_blk/test_hbf_blk.py::counters](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/92dd1d8558c73d1dc5f15be883d966d068b454da/results/hbf_blk_tests.json) · pass · evaluated under need/refresh
 

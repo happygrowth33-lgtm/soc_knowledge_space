@@ -77,7 +77,7 @@ Other plans · [MA-DMA](MA-DMA.md) · [MA-HOST](MA-HOST.md)
 
 **RTL Implementation** · partial · [rtl/soc/chan_dma.sv L192](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/soc/chan_dma.sv#L192)
 
-**Verification** · [V-sys-S31](../trace/V-sys-S31.md) · gap · 0/1 criteria passed · 0 evidence records · [Revalidation · unchanged](../../sdd.html#sys/S31)
+**Verification** · [V-sys-S31](../trace/V-sys-S31.md) · gap · 0/1 criteria passed · 0 evidence records · [Revalidation · required](../../sdd.html#sys/S31)
 
 **PnR** · Physical scope for this IP
 
@@ -93,7 +93,7 @@ Take one stack offline, report its state and measure which operations can still 
 
 **RTL Implementation** · partial · [rtl/hbf/hbf_base_die.sv L19](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/hbf/hbf_base_die.sv#L19) · [rtl/soc/mem_end.sv L97](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/soc/mem_end.sv#L97)
 
-**Verification** · [V-sys-S34](../trace/V-sys-S34.md) · gap · 0/1 criteria passed · 0 evidence records · [Revalidation · unchanged](../../sdd.html#sys/S34)
+**Verification** · [V-sys-S34](../trace/V-sys-S34.md) · gap · 0/1 criteria passed · 0 evidence records · [Revalidation · required](../../sdd.html#sys/S34)
 
 **PnR** · Physical scope for this IP
 
@@ -109,7 +109,7 @@ Inject a fault on each channel and verify that the host receives the right sourc
 
 **RTL Implementation** · partial · [rtl/soc/eng_adapter.sv L121](https://github.com/happygrowth33-lgtm/Anthropic_concept_to_gds/blob/c7a349799b765724603b5a0f43693a98dc12babf/rtl/soc/eng_adapter.sv#L121)
 
-**Verification** · [V-sys-S35](../trace/V-sys-S35.md) · gap · 0/1 criteria passed · 0 evidence records · [Revalidation · unchanged](../../sdd.html#sys/S35)
+**Verification** · [V-sys-S35](../trace/V-sys-S35.md) · gap · 0/1 criteria passed · 0 evidence records · [Revalidation · required](../../sdd.html#sys/S35)
 
 **PnR** · Physical scope for this IP
 
