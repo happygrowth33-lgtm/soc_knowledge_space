@@ -1,27 +1,35 @@
 # SoC Knowledge Space
 
-## Attention, KV cache and expert selection · 2 January 2027
+## DeepSeek V4 Flash · 43-layer comparison · 2 January 2027
 
-The new RTL supplied attention products, cache reads and expert IDs to every
-layer of a 43-layer DeepSeek V4 Flash decoder. The host handled projections,
-softmax, compression, router scores, expert math and other operators for
-this comparison. The first three layers used the checkpoint's ordered table.
+The decoder used simulated attention products, KV cache reads and expert
+IDs in all 43 layers. The combined run also used the existing FP4 expert
+engine. The host computed projections, compression, softmax, routing scores,
+shared experts, residuals and output tokens. The first three layers used
+the checkpoint's ordered routing table.
 
-| Same three short prompts | CPU | Three blocks in RTL simulation |
-|---|---|---|
-| Wall time with checks | 264.61 s | 417.32 s |
-| Exact answers | 2 of 3 | 2 of 3 |
+| Same three short prompts | First batch output | Total time | Exact answers |
+|---|---|---|---|
+| CPU control | 183.39 s | 264.61 s | 2 of 3 |
+| Attention, KV and routing RTL with CPU experts | 312.38 s | 417.32 s | 2 of 3 |
+| Three blocks and routed FP4 expert RTL | 1,970.33 s | 2,806.68 s | 2 of 3 |
 
-All eight token IDs including stop tokens matched. Both runs answered one
-bit question incorrectly. This sample measures agreement on three prompts.
-These host times include reference checks and give no device throughput estimate.
+All eight emitted IDs including stop tokens matched across the three paths.
+Every path missed the same bit question. This measures agreement on three
+prompts. The host times include simulation and reference checks and give
+no device throughput estimate.
 
-The KV260 reproduced 708 query-key scores, 22,016 output components and
-258 expert IDs from one prefill position and one head per layer. Separate
-synthetic tests exercised 36 attention configurations from 35 profiles,
-including MiniMax. Full checkpoint inference was limited to DeepSeek.
-The board returned to its original firmware. Product acceptance and ASIC
-layout status remain unchanged. Detailed evidence stays private.
+| Verification | Measured coverage |
+|---|---|
+| Combined run | 172 layer visits. All checked integer attention and expert results matched their arithmetic references. |
+| Numerical comparison | Relative attention output error was 4.36%. Median matched expert output error was 1.23%. The combined run shared 93.02% of selected expert IDs with the CPU. |
+| HBF | A separate read-controller and error-correction replay with modeled NAND matched 258 expert results. Delayed delivery also matched. |
+| KV260 | One prefill position per layer. One attention head and all six selected IDs matched. The separate FP4 image reproduced 12,384 sampled accumulators. Starter firmware was restored. |
+| Other models | Synthetic tests exercised 36 attention configurations from 35 profiles, including MiniMax. Only DeepSeek used a complete checkpoint. |
+
+These observations add no product acceptance or ASIC layout credit.
+The board ran sampled replays. The full decoder ran on the host with RTL
+simulation. Detailed records and the current database remain private.
 
 ## Earlier expert-only experiment · 2 January 2027
 
